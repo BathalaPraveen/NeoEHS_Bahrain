@@ -1,0 +1,610 @@
+<?php
+
+namespace App\Http\Controllers\Admin\Incident;
+
+use Exception;
+use DataTables;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use App\Models\Admin\Master\Unit;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use App\Models\Admin\Master\Company;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\Incident\IncReportEmail;
+use App\Models\Admin\Master\Location;
+use Illuminate\Support\Facades\Session;
+
+use Spatie\SimpleExcel\SimpleExcelWriter;
+use App\Mail\Incident\IncReportUpdateEmail;
+use App\Mail\Incident\InvrequireEmail;
+use App\Models\Admin\EmployeeManagement\Employee;
+use App\Models\Admin\Incident\Incident_Emp_Details;
+use App\Models\Admin\Incident\Incident_Body_Parts;
+use App\Models\Admin\Incident\Incident_Contractor_Details;
+use App\Models\Admin\Incident\Incident_Investigation;
+use App\Models\Admin\Incident\Incident_Investigation_Team;
+use App\Models\Admin\Incident\Masters\Incident_Event_Type;
+use App\Models\Admin\Incident\Masters\Incident_Event_Relate;
+use App\Models\Admin\Incident\Notification\Incident_Notif_Person;
+use App\Models\Admin\Incident\Notification\Incident_Notification;
+
+
+use App\Models\Admin\Incident\Notification\Incident_Notif_Attachment;
+use App\Models\Admin\Incident\Notification\Incident_Notif_Contractor;
+use App\Models\Admin\Incident\Notification\Incident_Notification_Status_Master;
+
+class Incident_Reporting extends Controller
+{
+
+    private $inc_notif;
+    private $company;
+    private $location;
+    private $unit;
+    private $employee;
+    private $event_type;
+    private $event_related;
+    private $inc_status;
+    private $inc_notf_person;
+    private $inc_notf_contr;
+    private $inc_notf_attach;
+    private $inc_emp_details;
+    private $inc_body_parts;
+    private $inc_inv_team;
+    private $inc_investigation;
+    private $inc_cont_details;
+
+
+
+    public function __construct()
+    {
+        $this->inc_notif = new Incident_Notification();
+        $this->company = new Company();
+        $this->unit = new Unit();
+        $this->location = new Location();
+        $this->event_type = new Incident_Event_Type();
+        $this->employee = new Employee();
+        $this->inc_notf_person = new Incident_Notif_Person();
+        $this->event_related = new Incident_Event_Relate();
+        $this->inc_notf_contr = new Incident_Notif_Contractor();
+        $this->inc_status = new Incident_Notification_Status_Master();
+        $this->inc_notf_attach = new Incident_Notif_Attachment();
+        $this->inc_emp_details = new Incident_Emp_Details();
+        $this->inc_body_parts = new Incident_Body_Parts();
+        $this->inc_inv_team = new Incident_Investigation_Team();
+        $this->inc_investigation = new Incident_Investigation();
+        $this->inc_cont_details = new Incident_Contractor_Details();
+
+
+    }
+    public function index(Request $request)
+    {
+        if (Auth::check()) {
+            if ($request->ajax()) {
+                try {
+                    $data =  $this->inc_notif->list();
+                    // dd($data);
+                    $datatables = Datatables::of($data['data'])
+                        ->addIndexColumn()
+                        ->addColumn('event_datetime', function ($row) {
+                            if (isset($row->event_date) && isset($row->event_time)) {
+                                $datetime = $row->event_date . ' ' . $row->event_time;
+                                return Displaydatetimeformat($datetime);
+                            }
+                        })
+                        ->editColumn('status_text', function ($row) {
+                            return $row->status_text;
+                        })
+                        ->addColumn('action', function ($row) {
+                            $btn = '';
+                            if (CheckUserPermission('edit') && $row->ins_app_status == '1') {
+                                $btn .= '<a href="' . admin_url('incident/reporting/edit/' . encryptId($row->incident_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                            }
+                            // if (CheckUserPermission('view')) {
+                                $btn .= ' <a href="' . admin_url('incident/reporting/view/' . encryptId($row->incident_id)) . '" class="" title="View">
+                                <i class="fa-solid fa-eye"></i>
+                                </a>';
+                            // }
+                            if (CheckUserPermission('pdf')) {
+                                $btn .= ' <a href="' . admin_url('incident/reporting/pdf/' . encryptId($row->incident_id)) . '" class="" title="PDF">
+                                <i class="fas fa-file-pdf"></i>
+                                </a>';
+                            }
+                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->incident_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                     </a>';
+
+                            return $btn;
+                        })
+                        ->rawColumns(['action', 'created_date','status_text','event_datetime'])
+                        ->setFilteredRecords($data['total_records'])
+                        ->setTotalRecords($data['total_records'])
+                        ->skipPaging()
+                        ->make(true);
+                    return $datatables;
+                } catch (Exception $ex) {
+                    dd($ex);
+                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                }
+            }
+        }
+        $companyList  = $this->company->CompanyList();
+        $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
+        $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+        $incidenttype  = $this->event_type->select('event_type_id', 'event_type_name')->where('event_type_status', '1')->get();
+        $incidentStatus  = $this->inc_status
+        ->select('inc_notify_status_id', 'inc_form_status_name')
+        ->where('status', '1')
+        ->get()
+        ->map(function ($item) {
+            $item->inc_form_status_name = strip_tags($item->inc_form_status_name);
+            return $item;
+        });
+        $data = array(
+            'companyList' => $companyList,
+            'locationList' => $locationList,
+            'unitList' => $unitList,
+            'incidenttype' => $incidenttype,
+            'incidentStatus' => $incidentStatus,
+            'month' => $request->get('dashboard_month'),
+            'company' => $request->get('company'),
+            'unit' => $request->get('unit'),
+            'location' => $request->get('location'),
+            'department' => $request->get('department'),
+            'start_date' => $request->get('start_date'),
+            'end_date' => $request->get('end_date'),
+            'dashboard_status' => $request->get('dashboard_status'),
+            'event_type' => $request->get('event_type'),
+            'delete_url' => admin_url('incident/reporting/delete'),
+        );
+        return view('admin.incident.reporting.list',$data);
+    }
+    public function add(Request $request)
+    {
+        try {
+            $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
+            $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
+            $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+            $user_id = Auth::id();
+            $user = Auth::user();
+            $username = getUserRoleName($user_id);
+            $Designation = getUserdesignation($user_id);
+            $Desig_id = getdesignationid($user_id);
+            $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
+            $event_related = $this->event_related->select('incident_event_id', 'incident_event_name')->where('incident_event_status', '1')->get();
+            $event_type = $this->event_type->select('event_type_id', 'event_type_name')->where('event_type_status', '1')->get();
+            $employee  = $this->employee->emp_with_des();
+            $data = array(
+                'companyList' => $companyList,
+                'locationList' => $locationList,
+                'unitList' => $unitList,
+                'username' => $username,
+                'user_id' => $user_id,
+                'user' => $user,
+                'currentDateTime' => $currentDateTime,
+                'Designation' => $Designation,
+                'Desig_id' => $Desig_id,
+                'event_related' => $event_related,
+                'event_type' => $event_type,
+                'employee' => $employee,
+            );
+            return view('admin.incident.reporting.add', $data);
+        } catch (Exception $ex) {
+            report($ex);
+        }
+
+    }
+    public function store(Request $request)
+    {
+        try {
+            $incdata = $this->inc_notif->store($request);
+            $employee = $this->inc_notf_person->store($request,$incdata);
+            $contractor = $this->inc_notf_contr->storeContractorData($request,$incdata);
+            $photos = $this->inc_notf_attach->storeIncidentPhotos($request,$incdata);
+            if ($request->action_type != 0) {
+                $details = [
+                    'incident_id' => $incdata->incident_id,
+                    'incident_notify_id' => $incdata->incident_notify_id, //NOI-2025001
+                    'location_id' => $incdata->location_id,
+                    'specific_location_id' => $incdata->specific_location_id,
+                    'dept_id' => $incdata->dept_id,
+                    'event_reported_by' => $incdata->event_reported_by,
+                ];
+                $dept_head_role = ROLE_DEPT_HEAD;
+                $dept_heads = [];
+                $dept_id = $details['dept_id'];
+                $heads = getDeptHead($dept_id, $dept_head_role);
+                // dd($heads);
+
+                $head_ids = array_map(function ($head) {
+                    return is_object($head) ? $head->user_id : $head;
+                }, $heads);
+                $head_emails = array_map(function ($head) {
+                    return is_object($head) ? $head->email : $head;
+                }, $heads);
+                $dept_heads = array_merge($dept_heads, $head_ids);
+                $head_emails = array_merge( $head_emails);
+                Mail::to($head_emails)->queue(new IncReportEmail($details));
+                // Notification
+                $notfid = $details['incident_id'];
+                $message = 'New Incident Reporting has been created';
+                $img = url('public/assets/images/notifcation.png');
+                $notificationData = array(
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode(value: array(
+                        'title' => $message,
+                        'message' => getUsername($details['event_reported_by']) . ' has created a New Incident Report ' ,
+                        'icon' => $img,
+                        'module' => 8,
+                        'style' => 'font-size: 1rem;'
+                    )),
+                    'web_link' => admin_url('incident/reporting/view/' . encryptId($notfid)),
+                    'assigned_user' => implode(',', $head_ids),
+                    'created_by' => Auth::id(),
+                );
+                notificationSave($notificationData);
+            }
+            Session::flash('success', 'Investigation Team Details has been Created successfully!');
+            return redirect(admin_url('incident/reporting/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', 'Something went wrong, Please try again later!');
+            return redirect(admin_url('incident/reporting/list'));
+        }
+
+    }
+    public function Delete(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $this->inc_notif->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => 'Incident Reporting deleted successfully'], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+    public function edit(Request $request)
+    {
+        try {
+            $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
+            $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
+            $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+            $user_id = Auth::id();
+            $user = Auth::user();
+            $username = getUserRoleName($user_id);
+            $Designation = getUserdesignation($user_id);
+            $Desig_id = getdesignationid($user_id);
+            $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
+            $event_related = $this->event_related->select('incident_event_id', 'incident_event_name')->where('incident_event_status', '1')->get();
+            $event_type = $this->event_type->select('event_type_id', 'event_type_name')->where('event_type_status', '1')->get();
+            $employee  = $this->employee->emp_with_des();
+
+            $incident_id = decryptId($request->incident_id);
+            $inc_nodif_data = $this->inc_notif->find($incident_id);
+            $IncidentPhotos = $this->inc_notf_attach->getIncidentPhotos($incident_id);
+            $Incidentemployee = $this->inc_notf_person->getpersondetails($incident_id);
+            $Incidentcontractor = $this->inc_notf_contr->getcontdetails($incident_id);
+            $data = array(
+                'companyList' => $companyList,
+                'locationList' => $locationList,
+                'unitList' => $unitList,
+                'username' => $username,
+                'user_id' => $user_id,
+                'user' => $user,
+                'currentDateTime' => $currentDateTime,
+                'Designation' => $Designation,
+                'Desig_id' => $Desig_id,
+                'event_related' => $event_related,
+                'event_type' => $event_type,
+                'employee' => $employee,
+                'incident_id' => $incident_id,
+                'inc_nodif_data' => $inc_nodif_data,
+                'IncidentPhotos' => $IncidentPhotos,
+                'Incidentemployee' => $Incidentemployee,
+                'Incidentcontractor' => $Incidentcontractor,
+            );
+            return view('admin.incident.reporting.edit', $data);
+        } catch (Exception $ex) {
+            report($ex);
+        }
+
+    }
+    public function update(Request $request)
+    {
+        try {
+            $incdata = $this->inc_notif->ins_rep_update($request);
+            $employee = $this->inc_notf_person->inc_emp_update($request,$incdata);
+            $contractor = $this->inc_notf_contr->UpdateContractorData($request,$incdata);
+            $photos = $this->inc_notf_attach->updateIncidentPhotos($request,$incdata);
+            if ($request->action_type != 0) {
+                $details = [
+                    'incident_id' => $incdata['incId'],
+                    'incident_notify_id' => $incdata['record']['incident_notify_id'], //NOI-2025001
+                    'location_id' => $incdata['record']['location_id'],
+                    'specific_location_id' => $incdata['record']['specific_location_id'],
+                    'dept_id' => $incdata['record']['dept_id'],
+                    'event_reported_by' => $incdata['record']['event_reported_by'],
+                ];
+                $dept_head_role = ROLE_DEPT_HEAD;
+                $dept_heads = [];
+                $dept_id = $details['dept_id'];
+                $heads = getDeptHead($dept_id, $dept_head_role);
+                $head_ids = array_map(function ($head) {
+                    return is_object($head) ? $head->user_id : $head;
+                }, $heads);
+                $head_emails = array_map(function ($head) {
+                    return is_object($head) ? $head->email : $head;
+                }, $heads);
+                $dept_heads = array_merge($dept_heads, $head_ids);
+                $head_emails = array_merge( $head_emails);
+                Mail::to($head_emails)->queue(new IncReportUpdateEmail($details));
+                $notfid = $details['incident_id'];
+                $message = 'Incident Reporting has been updated';
+                $img = url('public/assets/images/notifcation.png');
+                $notificationData = array(
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode(value: array(
+                        'title' => $message,
+                        'message' => getUsername($details['event_reported_by']) . ' has updated a Incident Report ' ,
+                        'icon' => $img,
+                        'module' => 1,
+                        'style' => 'font-size: 1rem;'
+                    )),
+                    'web_link' => admin_url('incident/reporting/edit/' . encryptId($notfid)),
+                    'assigned_user' => implode(',', $head_ids),
+                    'created_by' => Auth::id(),
+                );
+                notificationSave($notificationData);
+            }
+            Session::flash('success', 'Your Incident Report has been Updated successfully!');
+            return redirect(admin_url('incident/reporting/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Log::error('Error in IncidentReport: ' . $ex->getMessage());
+            Session::flash('error', 'Something went wrong, Please try again later!');
+            return redirect(admin_url('incident/reporting/list'));
+        }
+
+    }
+    public function view(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $user_type = $user->role;
+            $notif_main_id = decryptId($request->incident_id);
+            $NotificationDetails = $this->inc_notif->find($notif_main_id);
+            $EmployeeDetails = $this->inc_notf_person->getpersondetails($notif_main_id);
+            $ContractorDetails = $this->inc_notf_contr->getcontdetails($notif_main_id);
+            $Attachments=$this->inc_notf_attach->getattachments($notif_main_id);
+            $employee  = $this->employee->emp_with_des();
+            $Empdepthead  = $this->employee->emp_depthead();
+            $Empdetailswithdept = $this->employee->emp_with_dept();
+            $NotReqEmpDetails = $this->inc_emp_details->getempdetails($notif_main_id);
+            $data = array(
+                'NotificationDetails' => $NotificationDetails,
+                'EmployeeDetails' => $EmployeeDetails,
+                'ContractorDetails' => $ContractorDetails,
+                'Attachments' => $Attachments,
+                'employee' => $employee,
+                'Empdepthead' => $Empdepthead,
+                'Empdetailswithdept' => $Empdetailswithdept,
+                'NotReqEmpDetails' => $NotReqEmpDetails,
+                'user_type' => $user_type
+            );
+            // dd($data);
+            return view('admin.incident.reporting.view', $data);
+        } catch (Exception $error) {
+            dd($error);
+            report($error->getMessage());
+        }
+    }
+    public function getEmpdetails(Request $request)
+    {
+        try {
+            $getEmpdetails = $this->inc_body_parts->getEmpdetails();
+            return $getEmpdetails;
+        } catch (Exception $ex) {
+            dd( $ex);
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+    public function addInjury(Request $request)
+    {
+        try {
+            $addInjury = $this->inc_body_parts->addInjury();
+            return $addInjury;
+        } catch (Exception $ex) {
+            dd( $ex);
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+    public function empwithtoe(Request $request)
+    {
+
+        try {
+            if (!empty($request->lead_personDatas)) {
+                $incdata = $this->inc_inv_team->store($request);
+                $mainstatus=$this->inc_notif->reqstatus_update($request);
+                $investigation=$this->inc_investigation->invstore($request);
+                $getinvestigation=$this->inc_notif->getinvdetails( $investigation['incident_notify_id']);
+                $getinvestigation = $getinvestigation->first();
+                $details = [
+                    'incident_id' => $getinvestigation->incident_id,
+                    'incident_notify_id' => $getinvestigation->incident_notify_id, //NOI-2025001
+                    'location_id' => $getinvestigation->location_id,
+                    'specific_location_id' => $getinvestigation->specific_location_id,
+                    'dept_id' => $getinvestigation->dept_id,
+                    'event_reported_by' => $getinvestigation->event_reported_by,
+                    'lead_investigator_id' => $getinvestigation->lead_investigator_id,
+                ];
+                // dd($details);
+                $officer_email = getsingleUseremail($details['lead_investigator_id']);
+                Mail::to($officer_email)->queue(new InvrequireEmail($details));
+                // Notification
+                $notfid = $investigation['incident_investigation_id'];
+                $message = 'An Incident Report Requested for Investigation';
+                $img = url('public/assets/images/notifcation.png');
+                $notificationData = array(
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode(value: array(
+                        'title' => $message,
+                        'message' => 'Incident Report Id ' . $details['incident_notify_id'] . ' has Requested for Investigation ' ,
+                        'icon' => $img,
+                        'module' => 1,
+                        'style' => 'font-size: 1rem;'
+                    )),
+                    'web_link' => admin_url('incident/investigation/investigate/' . encryptId($notfid)),
+                    'assigned_user' =>$details['lead_investigator_id'],
+                    'created_by' => Auth::id(),
+                );
+                notificationSave($notificationData);
+            }
+            if (!empty($request->noninvestigation_des)) {
+                $employee = $this->inc_emp_details->store();
+                $contractor = $this->inc_cont_details->store();
+                $notreqstatus=$this->inc_notif->notreqstatus_update( $request);
+            }
+            Session::flash('success', 'Your Incident Report has been Created successfully!');
+            return redirect(admin_url('incident/investigation/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Log::error('Error in IncidentReport: ' . $ex->getMessage());
+            Session::flash('error', 'Something went wrong, Please try again later!');
+            return redirect(admin_url('incident/reporting/list'));
+        }
+
+    }
+    public function Pdf(Request $request)
+    {
+        try {
+            $notif_main_id = decryptId($request->incident_id);
+            $NotificationDetails = $this->inc_notif->find($notif_main_id);
+            $EmployeeDetails = $this->inc_notf_person->getpersondetails($notif_main_id);
+            $ContractorDetails = $this->inc_notf_contr->getcontdetails($notif_main_id);
+            $Attachments=$this->inc_notf_attach->getattachments($notif_main_id);
+            $data = array(
+                'NotificationDetails' => $NotificationDetails,
+                'EmployeeDetails' => $EmployeeDetails,
+                'ContractorDetails' => $ContractorDetails,
+                'Attachments' => $Attachments,
+                'pagetitle' => "Incident Reporting",
+            );
+            $property = [
+                'tempDir' => 'public/pdf/temp/',
+                'mode' => 'c',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $view = view('admin.incident.reporting.exportpdf', $data);
+            $html = $view->render();
+            $mpdf->WriteHTML($html);
+            $filename = "Incident Reporting.pdf";
+            $mpdf->Output($filename, 'D');
+        } catch (Exception $error) {
+            dd($error);
+            report($error->getMessage());
+        }
+    }
+    public function ExportExcel(Request $request)
+    {
+        try {
+            $allData = $this->inc_notif->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'Incident ID',
+               __('common.company_name'),
+                __("common.loc_name"),
+                __("common.unit_name"),
+                __("common.dept_name"),
+                'Incident Type',
+                'Incident Date and Time',
+                'Reported By',
+                'Status',
+            ];
+            $i = 1;
+            foreach ($allData as $data) {
+                $export = [];
+                $eventDateTime = $data->event_date . ' ' . $data->event_time;
+                $export[] =  $i;
+                $export[] =  $data->incident_notify_id;
+                $export[] =  $data->company_name;
+                $export[] =  $data->location_name;
+                $export[] =  $data->unit_name;
+                $export[] =  $data->department_name;
+                $export[] =  $data->event_type_names;
+                $export[] =  Displaydatetimeformat($eventDateTime);
+                $export[] =  $data->event_report_name;
+                $export[] = strip_tags( $data->inc_form_status_name);
+                $exportData[] = $export;
+                $i++;
+            }
+            $writer = SimpleExcelWriter::streamDownload('Incident Reporting.xlsx')
+                ->addHeader($header)
+                ->addRows(
+                    $exportData
+                );
+        } catch (Exception $ex) {
+            report($ex);
+            dd($ex);
+        }
+    }
+    public function exportPdf(Request $request)
+    {
+        try {
+            $allData = $this->inc_notif->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'Incident ID',
+                __('common.company_name'),
+                __("common.loc_name"),
+                __("common.unit_name"),
+                __("common.dept_name"),
+                'Incident Type',
+                'Incident Date and Time',
+                'Reported By',
+                'Status',
+            ];
+            $data = array(
+                'header' => $header,
+                'content' => $allData,
+                'pagetitle' => "Incident Reporting Details",
+            );
+            $property = [
+                'tempDir' => 'public/pdf/temp/',
+                'mode' => 'c',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->showWatermarkText = true;
+            $view = view('admin.incident.reporting.pdf', $data);
+            $html = $view->render();
+            $mpdf->WriteHTML($html);
+            $filename = "Incident Reporting.pdf";
+            $mpdf->Output($filename, 'D');
+        } catch (Exception $ex) {
+            report($ex);
+            dd($ex);
+        }
+    }
+
+}

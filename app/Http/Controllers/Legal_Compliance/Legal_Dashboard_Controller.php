@@ -1,0 +1,228 @@
+<?php
+
+namespace App\Http\Controllers\Legal_Compliance;
+
+use Exception;
+use Carbon\Carbon;
+use App\Models\User;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\Admin\Master\Company;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Admin\Master\Location;
+use App\Models\Policy_Management\Policy\Policy_Main_Model;
+use App\Models\Policy_Management\Policy\Policy_Assign_Model;
+use App\Models\Legal_Compliance\Legal_Compliance_Model;
+class Legal_Dashboard_Controller extends Controller
+{
+    private $User;
+    private $unit;
+    private $location;
+    private $company;
+
+    private $policy;
+    private $assignpolicy;
+    private $legal;
+
+    public function __construct()
+    {
+        $this->User = new User();
+        $this->company = new Company();
+        $this->location = new Location();
+        $this->policy = new Policy_Main_Model();
+        $this->assignpolicy = new Policy_Assign_Model();
+        $this->legal = new Legal_Compliance_Model();
+    }
+    public function index(Request $request)
+    {
+        if (Auth::check()) {
+            $user = Auth::user();
+            $data = [];
+            if (
+                in_array(ROLE_SUPERADMIN, getUserRoleId(Auth::id())) ||
+                in_array(ROLE_ADMIN, getUserRoleId(Auth::id())) ||
+                in_array(ROLE_NORMALUSER, getUserRoleId(Auth::id())) ||
+                in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
+                in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
+                in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
+
+            ) {
+                $masterLink = [
+                    [
+                        'link' => 'legal_compliance/list',
+                        'name' => 'legal compliance',
+                        'count' => gettotalCount('legal'),
+                        'icon' => 'bx bx-message-square-detail',
+                        'icon_color' => 'text-primary',
+                    ]
+                ];
+
+                $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
+
+                $data = [
+                    'masterLink' => $masterLink,
+                    'companyList' => $companyList,
+
+                ];
+            }
+            return view('legal_compliance.dashboard.dashboard', $data);
+        }
+    }
+
+    public function LegalDisplayCardDashboard(Request $request)
+    {
+        try {
+
+            $company_id    = $request->input('company_id');
+            $location_id   = $request->input('location_id');
+            $unit_id       = $request->input('unit_id');
+            $department_id = $request->input('department_id');
+            $start_date = $request->input('start_date');
+            $end_date = $request->input('end_date');
+            $LegalCard = $this->legal->getLegalCardStatus(
+                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+            );
+            return response()->json([
+                'LegalCard' => $LegalCard
+            ]);
+        } catch (\Exception $ex) {
+            report($ex);
+            return response()->json(['error' => 'Something went wrong'], 500);
+        }
+    }
+    public function LegalMonthchart(Request $request)
+    {
+        try {
+            $company_id    = $request->company_id;
+            $location_id   = $request->location_id;
+            $unit_id       = $request->unit_id;
+            $department_id       = $request->department_id;
+            $start_date = $request->input('start_date');
+            $end_date = $request->input('end_date');
+
+            $rows = $this->legal->getlegalmonthwise($company_id, $location_id, $unit_id,$department_id, $start_date , $end_date )
+                ->keyBy('month'); // important
+            $categories = [];
+            $data = [];
+            $months = [];
+            for ($m = 1; $m <= 12; $m++) {
+                $categories[] = Carbon::create()->month($m)->format('F');
+                $months[] = $m;
+                $data[] = isset($rows[$m]) ? (int) $rows[$m]->count : 0;
+            }
+            return response()->json([
+                'categories' => $categories,
+                'series' => [
+                    [
+                        'name' => 'Leagl',
+                        'data' => $data
+                    ]
+                ],
+                'months' => $months
+            ]);
+        } catch (\Exception $ex) {
+            report($ex);
+            dd($ex);
+            return response()->json(['error' => 'Something went wrong'], 500);
+        }
+    }
+public function LegalStatus(Request $request)
+    {
+        try {
+            $company_id    = $request->company_id;
+            $location_id   = $request->location_id;
+            $unit_id       = $request->unit_id;
+            $department_id = $request->department_id;
+            $start_date       = $request->start_date;
+            $end_date       = $request->end_date;
+
+            $statusData = $this->legal->getLegalStatusCount(
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,$start_date, $end_date
+            );
+
+            return response()->json([
+                'status_data' => $statusData
+            ]);
+
+        } catch (\Exception $ex) {
+            report($ex);
+            return response()->json([
+                'error' => 'Something went wrong'
+            ], 500);
+        }
+    }
+  public function AssignMonthCount(Request $request)
+    {
+        try {
+            $company_id    = $request->company_id;
+            $location_id   = $request->location_id;
+            $unit_id       = $request->unit_id;
+            $department_id = $request->department_id;
+            $start_date       = $request->start_date;
+            $end_date       = $request->end_date;
+
+
+            $rows = $this->assignpolicy
+                ->getassignpolicyByMonth($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date  )
+                ->keyBy('month');
+
+            $categories = [];
+            $data = [];
+            $months = [];
+
+            for ($m = 1; $m <= 12; $m++) {
+                $categories[] = Carbon::create()->month($m)->format('F');
+                $months[] = $m;
+                $data[] = isset($rows[$m]) ? (int)$rows[$m]->count : 0;
+            }
+
+            return response()->json([
+                'categories' => $categories,
+                'series' => [
+                    [
+                        'name' => 'Assign Policy',
+                        'data' => $data
+                    ]
+                ],
+                'months' => $months
+            ]);
+        } catch (\Exception $e) {
+            report($e);
+            return response()->json(['error' => 'Something went wrong'], 500);
+        }
+    }
+
+
+   public function AssignStatus(Request $request)
+    {
+        try {
+            $company_id    = $request->company_id;
+            $location_id   = $request->location_id;
+            $unit_id       = $request->unit_id;
+            $department_id = $request->department_id;
+            $start_date       = $request->start_date;
+            $end_date       = $request->end_date;
+
+            $statusData = $this->assignpolicy->getAssignStatusCount(
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,$start_date, $end_date
+            );
+
+            return response()->json([
+                'status_data' => $statusData
+            ]);
+
+        } catch (\Exception $ex) {
+            report($ex);
+            return response()->json([
+                'error' => 'Something went wrong'
+            ], 500);
+        }
+    }
+
+}

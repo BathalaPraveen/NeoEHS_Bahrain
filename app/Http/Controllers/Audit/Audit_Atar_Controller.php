@@ -1,0 +1,580 @@
+<?php
+
+namespace App\Http\Controllers\Audit;
+use Illuminate\Support\Facades\Session;
+use Exception;
+use DataTables;
+use Illuminate\Http\Request;
+use App\Models\Audit\Audit_Plan_Model;
+use App\Models\Audit\Audit_report\Audit_Report_Model;
+use App\Models\Audit\Audit_Atar_Status;
+use App\Models\Audit\Audit_report\Audit_Ca_Log;
+use App\Models\Audit\Audit_Img_Upl;
+use App\Models\Audit\Audit_report\Atar_Ca_Act_Log;
+use Illuminate\Support\Carbon;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
+use Spatie\SimpleExcel\SimpleExcelWriter;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use App\Models\Audit\Audit_type_model;
+use App\Models\Audit\Audit_CA_Model;
+use App\Models\Admin\EmployeeManagement\Employee;
+use App\Models\Audit\Audit_report\Audit_Report_Escalation_log;
+use App\Mail\Audit\CronAtarEmail;
+use App\Mail\Audit\ATARCAEmail;
+use App\Mail\Audit\ATARApprovalEmail;
+use App\Models\Admin\Master\Unit;
+use App\Models\Admin\Master\Location;
+use App\Models\Admin\Master\Company;
+use App\Models\Admin\Master\Department;
+class Audit_Atar_Controller extends Controller
+{
+    private $audit_plan;
+    private $audit_report;
+    private $auditca_log;
+    private $atar_img;
+    private $atar_act_log;
+    private $location;
+    private $unit;
+    private $audit_type;
+    private $StatusMain;
+    private $atar;
+    private $company;
+
+    private $employee;
+
+    private $auditescalation_log;
+    public function __construct()
+    {
+
+        $this->audit_plan = new Audit_Plan_Model();
+        $this->audit_report = new Audit_Report_Model();
+        $this->atar = new Audit_CA_Model();
+        $this->auditca_log= new Audit_Ca_Log();
+        $this->atar_img= new Audit_Img_Upl();
+        $this->atar_act_log= new Atar_Ca_Act_Log();
+        $this->unit = new Unit();
+        $this->location = new Location();
+        $this->audit_type = new Audit_type_model();
+        $this->StatusMain = new Audit_Atar_Status();
+        $this->company = new Company();
+        $this->employee = new Employee();
+        $this->auditescalation_log= new Audit_Report_Escalation_log();
+    }
+    public function index(Request $request)
+    {
+        if (Auth::check()) {
+            if ($request->ajax()) {
+                // dd($request);
+                try {
+                    $data =  $this->atar->list();
+                    $datatables = Datatables::of($data['data'])
+                        ->addIndexColumn()
+                        ->addColumn('created_at', function ($row) {
+                            return Displaydatetimeformat($row->created_at);
+                        })
+                        ->addColumn('target_date', function ($row) {
+                            return Displaydateformat($row->target_date);
+                        })
+
+                        ->editColumn('status_text', function ($row) {
+                            return $row->status_text;
+                        })
+                        ->addColumn('action_by', function ($row) {
+                            return getUsername($row->action_by);
+                        })
+
+                        ->addColumn('nc_type', function ($row) {
+                            $text = '';
+                            if ($row->nc_type == 0) {
+                                $text = "<span data-id='" . encryptId($row->nc_id) . "' data-type='1'>Critical</span>";
+                            } else if ($row->nc_type == 1) {
+                                $text = "<span data-id='" . encryptId($row->nc_id) . "' data-type='0'>Major</span>";
+                            } else if ($row->nc_type == 2) {
+                                $text = "<span data-id='" . encryptId($row->nc_id) . "' data-type='0'>Minor</span>";
+                            }
+                            return $text;
+                        })
+
+                        ->addColumn('action', function ($row) {
+                            $btn = '';
+                            if (CheckUserPermission('view')) {
+                                $btn .= ' <a href="' . admin_url('audit/atar/report/' . encryptId($row->nc_id)) . '" class="" title="View">
+                                <i class="fa-solid fa-eye"></i>
+                                </a>';
+                            }
+
+                            // if (CheckUserPermission('pdf')) {
+                                $btn .= ' <a href="' . admin_url('audit/atar/pdf/' . encryptId($row->nc_id)) . '" class="" title="PDF">
+                                    <i class="fas fa-file-pdf"></i>
+                                    </a>';
+                                // }
+                            return $btn;
+                        })
+                        ->rawColumns(['action', 'created_at', 'status_text','nc_type','target_date'])
+                        ->setFilteredRecords($data['total_records'])
+                        ->setTotalRecords($data['total_records'])
+                        ->skipPaging()
+                        ->make(true);
+                    return $datatables;
+                } catch (Exception $ex) {
+                    dd($ex);
+                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                }
+            }
+        }
+        $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+        $AuditStatus  = $this->StatusMain
+            ->select('status_id', 'status_text')
+            ->where('status', '1')
+            ->get()
+            ->map(function ($item) {
+                $item->status_text = strip_tags($item->status_text);
+                return $item;
+            });
+        $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
+        $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
+        $auditList  = $this->audit_type->select('audit_id', 'audit_type')->where('audit_type_status', '1')->get();
+        $conformity_type = [
+            '0' => 'Critical',
+            '1' => 'Major',
+            '2' => 'Minor',
+        ];
+        $data = array(
+            'companyList' => $companyList,
+            'locationList' => $locationList,
+            'auditList' => $auditList,
+            'AuditPlanStatus' => $AuditStatus,
+            'unitList' => $unitList,
+            'conformity_type' => $conformity_type,
+            'month' => $request->get('month'),
+            'audit_plan_app_status' => $request->get('audit_app_status'),
+            'company' => $request->get('company'),
+            'location' => $request->get('location'),
+            'unit' => $request->get('unit'),
+        );
+        return view('audit_management.atar.list', $data);
+    }
+
+    public function ExportExcel(Request $request)
+    {
+        try {
+            $allData = $this->atar->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'CA No',
+                'Audit No',
+                'Action By',
+                __("common.company_name"),
+                __("common.loc_name"),
+                __("common.unit_name"),
+                'Type',
+                'Target Date',
+                'Reported Date & Time',
+                'Status',
+            ];
+            $i = 1;
+            foreach ($allData as $data) {
+                    if ($data->nc_type == 0) {
+                        $text = "<span data-id='" . encryptId($data->nc_id) . "' data-type='1'>Critical</span>";
+                    } else if ($data->nc_type == 1) {
+                        $text = "<span data-id='" . encryptId($data->nc_id) . "' data-type='0'>Major</span>";
+                    } else if ($data->nc_type == 2) {
+                        $text = "<span data-id='" . encryptId($data->nc_id) . "' data-type='0'>Minor</span>";
+                    }
+                $export = [];
+                $export[] =  $i;
+                $export[] =  $data->ca_reference_no;
+                $export[] =   $data->audit_id;
+                $export[] =   getUsername($data->action_by);
+                $export[] =   $data->company_name;
+                $export[] =   $data->location_name;
+                $export[] =   $data->unit_name;
+                $export[] =   strip_tags($text);
+                $export[] =   Displaydateformat($data->target_date);
+                $export[] =   Displaydatetimeformat($data->created_at);
+                $export[] =  strip_tags(getAuditAtarStatus($data->audit_app_status));
+                $exportData[] = $export;
+                $i++;
+            }
+            SimpleExcelWriter::streamDownload('Audit Report.xlsx')
+                ->addHeader($header)
+                ->addRows($exportData);
+        } catch (Exception $ex) {
+            report($ex);
+            return redirect()->back()->with('error', 'An error occurred while generating the report.');
+        }
+    }
+    public function exportPdf(Request $request)
+    {
+        try {
+            $allData = $this->atar->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'CA No',
+                'Audit No',
+                'Action By',
+                __("common.company_name"),
+                __("common.loc_name"),
+                __("common.unit_name"),
+                'Type',
+                'Target Date',
+                'Reported Date & Time',
+                'Status',
+            ];
+            $data = array(
+                'header' => $header,
+                'content' => $allData,
+                'pagetitle' => "Atar Details",
+            );
+            $property = [
+                'tempDir' => 'public/pdf/temp/',
+                'mode' => 'c',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->showWatermarkText = true;
+            $view = view('audit_management.atar.pdf', $data);
+            $html = $view->render();
+            $mpdf->WriteHTML($html);
+            $filename = "Atar Report.pdf";
+            $mpdf->Output($filename, 'D');
+        } catch (Exception $ex) {
+            report($ex);
+        }
+    }
+    public function Pdf(Request $request)
+    {
+        try {
+            $ca_id = decryptId($request->nc_id);
+            $AatarCaData = $this->atar->find($ca_id);
+            $Auditfkid = $AatarCaData->audit_plan_id;
+            $AuditMainData= $this->audit_plan->getplandata($Auditfkid);
+            $AuditMainid= $AatarCaData->audit_plan_loc_id;
+            $AuditReportData= $this->audit_report->find($AuditMainid);
+            $log_data = $this->atar_act_log->CaActionget($ca_id);
+            $image = $this->atar_img->imageget($ca_id);
+            $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
+            $user_id = Auth::id();
+            $user = Auth::user();
+            $username = getUserRoleName($user_id);
+            $Designation = getUserdesignation($user_id);
+            $data = array(
+                'AuditMainData' => $AuditMainData,
+                'AuditReportData' => $AuditReportData,
+                'AatarCaData' => $AatarCaData,
+                'user_id' => $user_id,
+                'user' => $user,
+                'username' => $username,
+                'Designation' => $Designation,
+                'log_data' => $log_data,
+                'image' => $image,
+                'PlantApprovalDetails' => $PlantApprovalDetails,
+                'pagetitle' => "AUDIT [CA REPORT]",
+            );
+            $property = [
+                'tempDir' => 'public/pdf/temp/',
+                'mode' => 'c',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $view = view('audit_management.atar.atar_pdf', $data);
+            $html = $view->render();
+            $mpdf->WriteHTML($html);
+            $filename = "atar.pdf";
+            $mpdf->Output($filename, 'D');
+        } catch (Exception $ex) {
+            report($ex);
+            dd($ex);
+        }
+    }
+     public function AtarApprovals(Request $request)
+    {
+        try {
+            $ca_id = decryptId($request->nc_id);
+            $AatarCaData = $this->atar->find($ca_id);
+            $Auditfkid = $AatarCaData->audit_plan_id;
+            $AuditMainData= $this->audit_plan->getplandata($Auditfkid);
+            $AuditMainid= $AatarCaData->audit_plan_loc_id;
+            $AuditReportData= $this->audit_report->find($AuditMainid);
+            $log_data = $this->atar_act_log->CaActionget($ca_id);
+            $image = $this->atar_img->imageget($ca_id);
+            $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
+            $employee  = $this->employee->select('id', 'emp_name')->where('status', '2')->get();
+
+            $user_id = Auth::id();
+            $user = Auth::user();
+            $user_type = $user->role;
+            $username = getUserRoleName($user_id);
+            $Designation = getUserdesignation($user_id);
+            $data = array(
+                'AuditMainData' => $AuditMainData,
+                'AuditReportData' => $AuditReportData,
+                'AatarCaData' => $AatarCaData,
+                'user_id' => $user_id,
+                'employee' => $employee,
+                'user' => $user,
+                'username' => $username,
+                'Designation' => $Designation,
+                'log_data' => $log_data,
+                'image' => $image,
+                'user_type' => $user_type,
+                'PlantApprovalDetails' => $PlantApprovalDetails,
+            );
+            return view('audit_management.atar.view', $data);
+        } catch (Exception $error) {
+            dd($error);
+            report($error->getMessage());
+        }
+    }
+
+  public function saveCADetails(Request $request)
+  {
+      try {
+          $rules = [
+              'assigner_desc' => 'required',
+          ];
+          $messages = [
+              'assigner_desc.required' => 'Discription is required.',
+          ];
+          $validator = Validator::make($request->all(), $rules, $messages);
+          if ($validator->fails()) {
+              return redirect()->back()->withErrors($validator)->withInput();
+          }
+          $data = $this->atar_act_log->CaActionSave();
+          $ca_statusupd = $this->atar->actstatusupdate();
+          $files = $request->file('useeafterfix');
+          if (!empty($files)) {
+              $destinationPath = storage_path('app/public/atar');
+              if (!File::exists($destinationPath)) {
+                  File::makeDirectory($destinationPath, 0777, true, true);
+              }
+              if ($files && is_array($files)) {
+                  foreach ($files as $file) {
+                      $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
+                      $fileExt = $file->getClientOriginalExtension();
+                      $fileSize = $file->getSize();
+                      $fileType = $file->getMimeType();
+                      $file->move($destinationPath, $fileName);
+                      $filePath = 'storage/atar/' . $fileName;
+                      $this->atar_img->store_image((int) $request->ca_id,(int) $data, $fileName, $fileExt, $fileSize, $filePath, $fileType);
+                  }
+              }
+              if (!$files) {
+                  throw new Exception("No images uploaded.");
+              }
+          }
+            $notifyto=$this->audit_plan->find( $request->main_id);
+            $plant_id= $notifyto->audit_loc_id;
+            $plant_head_role=ROLE_PLANTHEAD;
+            $plantheads = getPlantHead($plant_id, $plant_head_role);
+            $ids = array_map(function ($item) {
+                return $item->id;
+            }, $plantheads);
+            $notid = $request['ca_id'];
+            $message = 'Waiting for Plant Head Approval, details are as follows :';
+            $assigned_user = implode(',', $ids);
+            $details = [
+                'fk_audit_assigner_login_id' => $data['fk_audit_assigner_login_id'],
+                'fk_audit_assigner_des_id' => $data['fk_audit_assigner_des_id'],
+                'fk_audit_ca_desc' => $data['fk_audit_ca_desc'],
+                'fk_audit_ca_datetime' => $data['fk_audit_ca_datetime'],
+            ];
+            $officer_email = getUseremail([$assigned_user]);
+            Mail::to($officer_email)->queue(new ATARCAEmail($details));
+            $img = asset('assets/images/notifcation.png');
+            $notificationMessage = 'Waiting for Plant Head Approval';
+            $notificationData = [
+                'notification_type' => 1,
+                'module_type' => 6,
+                'notification_message' => $message,
+                'mobile_notification' => json_encode([
+                    'title' => $message,
+                    'message' => $notificationMessage,
+                    'icon' => $img,
+                    'module' => 1,
+                    'style' => 'font-size: 1rem;',
+                ]),
+                'web_link' => admin_url('audit/report/' . encryptId($notid)),
+                'assigned_user' => $assigned_user,
+                'created_by' => Auth::id(),
+            ];
+            notificationSave($notificationData);
+          Session::flash('success', 'Your data has been updated successfully!');
+          return redirect(admin_url('audit/atar/list'));
+      } catch (Exception $ex) {
+          dd($ex);
+          Log::error('Error in saveCADetails: ' . $ex->getMessage());
+          Session::flash('error', 'Something went wrong, Please try again later!');
+          return redirect(admin_url('audit/atar/list'));
+      }
+  }
+  public function savePlantHeadApprove(Request $request)
+  {
+      $id = $request->ca_id;
+      try {
+          $rules = [
+              'atar_plant_hd_approve_res' => 'required|string|max:255',
+          ];
+          $messages = [
+              'atar_plant_hd_approve_res.required' => 'Remarks is required.',
+          ];
+          $validator = Validator::make($request->all(), $rules, $messages);
+          if ($validator->fails()) {
+              return redirect()->back()->withErrors($validator)->withInput();
+          }
+          try {
+          $data = $this->auditca_log->plantheadapproval($id);
+          $dataReport = $this->atar->plantheadappr_rejstatus($id);
+          // Notification
+          $getCaData= $this->atar->find($id);
+          $notid = $id;
+          if ($request->approve == "Approve") {
+              $message = 'Plant Head Approved And Closed, details are as follows:';
+                $assigned_user = $getCaData['nc_created_by'];
+          } else {
+              $message = 'Plant Head rejected. Details are as follows:';
+              $assigned_user = $getCaData['action_by'];
+          }
+
+            $details = [
+                'approval_type_id' => $data['approval_type_id'],
+                'fk_uh_login_id' => $data['fk_uh_login_id'],//aprovaldoneby
+                'fk_uh_datetime' => $data['fk_uh_datetime'],
+                'fk_uh_app_desc' => $data['fk_uh_app_desc'],
+                'fk_assigner_login_id' => $data['fk_assigner_login_id'],//Actiontakendoneby
+            ];
+
+            $officer_email = getUseremail([$assigned_user]);
+            Mail::to($officer_email)->queue(new ATARApprovalEmail($details));
+            $img = asset('assets/images/notifcation.png');
+          $notificationMessage = getUsername($request['user_id']) . ' Was ' ;
+          if ($request->approve == "Approve") {
+              $notificationMessage .= 'Closed CA';
+          } else {
+              $notificationMessage .= 'Rejected CA. Details are as follows:';
+          }
+          $notificationData = [
+              'notification_type' => 1,
+              'module_type' => 6,
+              'notification_message' => $message,
+              'mobile_notification' => json_encode([
+                  'title' => $message,
+                  'message' => $notificationMessage,
+                  'icon' => $img,
+                  'module' => 1,
+                  'style' => 'font-size: 1rem;',
+              ]),
+              'web_link' => admin_url('audit/report/' . encryptId($notid)),
+              'assigned_user' => $assigned_user,
+              'updated_by' => Auth::id(),
+          ];
+          notificationSave($notificationData);
+              Session::flash('success', 'Your data has been Updated successfully!');
+          } catch (Exception $ex) {
+              dd($ex);
+              Session::flash('error', 'Something went wrong, Please try after sometimes!');
+          }
+          return redirect(admin_url('audit/atar/list'));
+      } catch (Exception $ex) {
+          dd($ex);
+          Session::flash('error', 'Something went wrong, Please try after sometimes!');
+          return redirect(admin_url('audit/atar/list'));
+      }
+  }
+
+    public function overdue_update(Request $request)
+    {
+        try {
+            $this->atar->overdue_update($request);
+            Session::flash('success', 'Your data has been Updated successfully!');
+            return redirect(admin_url('audit/atar/list'));
+        }
+        catch (Exception $error) {
+            dd($error);
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('audit/atar/list'));
+        }
+    }
+
+
+
+public function task_overdue_status_update()
+{
+    try {
+        $currentDate = todayDbdate();
+        $task_data = $this->atar
+            ->where('target_date', '<',  $currentDate)
+            ->whereIn('audit_app_status', [1, 4])
+            ->where(function ($query) use ($currentDate) {
+                $query->whereNull('cron_sent_data')
+                      ->orWhere('cron_sent_data', '!=', $currentDate);
+            })
+            ->get();
+        if (!$task_data->isEmpty()) {
+            foreach ($task_data as $task) {
+                $taskDetails = [
+                    'nc_id' => $task->nc_id,
+                    'ca_reference_no' => $task->ca_reference_no,
+                    'nc_description' => $task->nc_description,
+                    'nc_created_by' => $task->nc_created_by,
+                    'target_date' => $task->target_date,
+                    'action_by' => $task->action_by,
+                ];
+                $officer_email = getsingleUseremail($taskDetails['nc_created_by']);
+                // Send email
+                Mail::to($officer_email)->queue(new CronAtarEmail($taskDetails));
+                // Send notification
+                $message = 'The Audit Atar is overdue. Please update the target date.';
+                $img = asset('assets/images/notifcation.png');
+                $notificationData = [
+                    'notification_type' => 1,
+                    'module_type' => 6,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode([
+                        'title' => $message,
+                        'message' => 'An overdue Audit Atar reported by ' . getUsername($task['nc_created_by']) . ' was assigned to ' . getUsername($task['action_by']) . '. The previous target date was ' . Displaydatetimeformat($task['target_date']) . '. Please update the target date and reassign the employee.',
+                        'icon' => $img,
+                        'module' => 1,
+                        'style' => 'font-size: 1rem;'
+                    ]),
+                    'web_link' => admin_url('audit/atar/report/' . encryptId($task->nc_id)),
+                    'assigned_user' => $task['nc_created_by'],
+                    'created_by' => Auth::id(),
+                ];
+                notificationSave($notificationData);
+                $this->auditescalation_log->cronstore(
+                    $taskDetails,
+                    $officer_email,
+                );
+                $taskdataupdate = $this->atar->cronststus($taskDetails);
+            }
+        }
+        Session::flash('success', 'Overdue Atar processed successfully!');
+    } catch (Exception $ex) {
+        report($ex);
+        Session::flash('error', 'Something went wrong. Please try again.');
+    }
+    return redirect(admin_url('audit/atar/report'));
+}
+
+
+
+}

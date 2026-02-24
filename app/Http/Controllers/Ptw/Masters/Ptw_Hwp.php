@@ -1,0 +1,256 @@
+<?php
+
+namespace App\Http\Controllers\Ptw\Masters;
+
+use App\Http\Controllers\Controller;
+use App\Models\Ptw\Masters\PTW_HWP_Model;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Spatie\SimpleExcel\SimpleExcelWriter;
+
+use Illuminate\Support\Facades\Session;
+use Exception;
+use DataTables;
+
+class Ptw_Hwp extends Controller
+{
+    private $ptw;
+
+    public function __construct()
+    {
+        $this->ptw = new PTW_HWP_Model();
+    }
+
+    public function index(Request $request)
+    {
+
+        if ($request->ajax()) {
+            try {
+
+                $data = $this->ptw->list();
+
+
+                return DataTables::of($data['data'])
+                    ->addIndexColumn()
+                    ->addColumn('created_at', function ($row) {
+                        return Displaydateformat($row->created_at);
+                    })
+                    ->addColumn('action', function ($row) {
+                        $btn = '';
+
+                        $btn .= '<a href="' . admin_url('ptw/hwp_edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+
+                        $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                     </a>';
+                        return $btn;
+                    })
+                    ->rawColumns(['action'])
+                    ->setTotalRecords($data['total_records'])
+                    ->setFilteredRecords($data['filter_records'])
+                    ->skipPaging()
+                    ->make(true);
+            } catch (Exception $ex) {
+                // dd($ex);
+                return response()->json(['status' => 'error'], 500);
+            }
+        }
+        $data = array(
+            'delete_url' => admin_url('ptw/hwp_delete'),
+        );
+
+        return view('ptw.master.hwp.list',$data);
+    }
+
+    public function add()
+    {
+        return view('ptw.master.hwp.add');
+    }
+
+
+    /* =========================
+       STORE
+    ========================= */
+    public function store(Request $request)
+    {
+        $rules = [
+            'precaution'       => 'required',
+            'required_status'  => 'required'
+        ];
+
+        $messages = [
+            'precaution.required'      => 'Please enter precaution',
+            'required_status.required' => 'Please select required status'
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        // ✅ Prepare data for insert
+        $data = [
+            'precaution'      => $request->precaution,
+            'required_status' => $request->required_status,
+            'created_by'      => Auth::id(),
+            'created_at'      => now(),
+            'updated_by'      => Auth::id(),
+            'trash'           => 'NO'
+        ];
+
+        // ✅ Save
+        $this->ptw->store($data);
+
+        return redirect(admin_url('ptw/hwp_list'))
+            ->with('success', 'HWP created successfully');
+    }
+
+
+public function edit($id)
+{
+    $id = decryptId($id);
+
+    $data = $this->ptw->where('id', $id)->first();
+
+    if (!$data) {
+        abort(404);
+    }
+
+    return view('ptw.master.hwp.edit', compact('data'));
+}
+
+
+
+    public function ExportExcel(Request $request)
+    {
+        try {
+            $allData = $this->ptw->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'Risk control measures ',
+                __("common.created_date"),
+            ];
+            $i = 1;
+            foreach ($allData as $data) {
+                $export = [];
+                $export[] =  $i;
+                $export[] =  $data->precaution;
+                $export[] =  Displaydateformat($data->created_at);
+                $exportData[] = $export;
+                $i++;
+            }
+            $writer = SimpleExcelWriter::streamDownload('HWP_Master.xlsx')
+                ->addHeader($header)
+                ->addRows(
+                    $exportData
+                );
+        } catch (Exception $ex) {
+            report($ex);
+        }
+    }
+
+    public function exportPdf(Request $request)
+    {
+        try {
+            // dd($request);
+            $allData = $this->ptw->exportdata();
+
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'Risk control measures',
+                __("common.created_date"),
+            ];
+            $data = array(
+                'header' => $header,
+                'content' => $allData,
+                'pagetitle' => "HWP - Risk Control",
+            );
+
+            $property = [
+                'tempDir' => 'public/pdf/temp/',
+                'mode' => 'c',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->showWatermarkText = true;
+            $view = view('ptw.master.hwp.export_pdf', $data);
+            $html = $view->render();
+            $mpdf->WriteHTML($html);
+            $filename = "HWP_Master.pdf";
+            $mpdf->Output($filename, 'D');
+        } catch (Exception $ex) {
+     
+            report($ex);
+        }
+    }
+
+    /* =========================
+       UPDATE
+    ========================= */
+    public function update(Request $request)
+{
+    $id = decryptId($request->gwt_id);
+
+    $request->validate([
+        'precaution'      => 'required',
+        'required_status' => 'required'
+    ]);
+
+    $this->ptw->where('id', $id)->update([
+        'precaution'      => $request->precaution,
+        'required_status' => $request->required_status,
+        'updated_by'      => Auth::id(),
+        'updated_at'      => now()
+    ]);
+
+    return redirect(admin_url('ptw/hwp_list'))
+        ->with('success', 'HWP updated successfully');
+}
+
+    /* =========================
+       DELETE (trash)
+    ========================= */
+    public function delete(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $this->ptw->deleterecord($id);
+
+            return response()->json([
+                'status' => 'success',
+                'msg' => 'Record deleted successfully'
+            ]);
+        } catch (Exception $ex) {
+            return response()->json([
+                'status' => 'error'
+            ], 500);
+        }
+    }
+
+    /* =========================
+       UNIQUE CHECK
+    ========================= */
+    public function checkUnique(Request $request)
+    {
+        $exists = $this->ptw->checkUnique(
+            $request->precaution,
+            decryptId($request->id)
+        );
+
+        return response()->json(!$exists);
+    }
+}

@@ -1,0 +1,201 @@
+@extends('admin.layouts.pdf-layout')
+@section('title', 'Safety Equipment Issue')
+<style>
+    @page {
+        margin-bottom: 80px;
+        /* Reserve space for footer */
+    }
+
+    .section-header {
+        background-color: #203669;
+        color: white;
+        text-align: center;
+        padding: 8px 0;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .sub-header {
+        background-color: orange;
+        color: white;
+        text-align: center;
+        padding: 6px 0;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    .info-table td {
+        border: 1px solid black;
+        padding: 8px;
+        vertical-align: top;
+        word-wrap: break-word;
+        word-break: break-word;
+        white-space: pre-wrap;
+    }
+
+    .label-cell {
+        width: 25%;
+        background-color: #f2f2f2;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .value-cell {
+        width: 25%;
+        text-align: left;
+    }
+
+    .full-value-cell {
+        width: 75%;
+        text-align: left;
+    }
+
+    .image-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+    .image-container {
+        width: 150px;
+        height: 120px;
+        border: 1px solid #ddd;
+        overflow: hidden;
+        display: flex;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .status-badge {
+        padding: 3px 8px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .status-approved {
+        color: green;
+        font-weight: bold;
+    }
+
+    .status-rejected {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+@section('pdf')
+    <div style="width:100%;">
+        {{-- Main Header --}}
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <tr>
+                <td class="section-header">
+                    Safety Equipment Issue
+                </td>
+            </tr>
+        </table>
+<table class="info-table">
+    <tr>
+        <td colspan="4" class="section-header">Basic Details</td>
+    </tr>
+
+    <tr>
+        <td class="label-cell">{{ __('common.company_name') }}</td>
+        <td class="value-cell">
+            {{ getCompanyname($listissuedata[0]->company) }}
+        </td>
+
+        <td class="label-cell">{{ __('common.loc_name') }}</td>
+        <td class="value-cell">
+            {{ getLocationname($listissuedata[0]->location) }}
+        </td>
+    </tr>
+
+    <tr>
+        <td class="label-cell">{{ __('common.unit_name') }}</td>
+        <td class="value-cell">
+            {{ getUnitname($listissuedata[0]->plant) }}
+        </td>
+
+        <td class="label-cell">{{ __('common.dept_name') }}</td>
+        <td class="value-cell">
+            {{ getDepartment($listissuedata[0]->department) }}
+        </td>
+    </tr>
+
+    <tr>
+        <td class="label-cell">Employee Name</td>
+        <td class="value-cell" colspan="3">
+            {{ getUsername($listissuedata[0]->emp_id) }}
+        </td>
+    </tr>
+
+    <tr>
+        <td class="label-cell">Category</td>
+        <td class="value-cell" colspan="3">
+            {{ $catname ?? '-' }}
+        </td>
+    </tr>
+
+    <tr>
+        <td class="label-cell">Subcategory</td>
+        <td class="value-cell" colspan="3">
+            {{ $subcatname ?? '-' }}
+        </td>
+    </tr>
+</table>
+
+<table class="info-table">
+    <tr>
+        <td colspan="4" class="section-header">Issued Equipment Details</td>
+    </tr>
+
+    <tr class="table-head">
+        <td>Equipment Name</td>
+        <td>Equipment Image</td>
+        <td>Quantity Issued</td>
+        <td>Issued Date</td>
+    </tr>
+
+    @if (!empty($viewequipdata) && count($viewequipdata))
+        @foreach ($viewequipdata as $data)
+            <tr>
+                <td class="value-cell text-center">
+                    {{ $data->equipment ?? '-' }}
+                </td>
+
+                <td class="value-cell text-center">
+                    @if (!empty($data->equipment_filepath))
+                        <img src="{{ asset($data->equipment_filepath) }}"
+                             style="width:50px; height:50px; object-fit:contain;">
+                    @else
+                        -
+                    @endif
+                </td>
+
+                <td class="value-cell text-center">
+                    {{ ($data->quantity_issued ?? 0) > 0 ? $data->quantity_issued : '-' }}
+                </td>
+
+                <td class="value-cell text-center">
+                    {{ !empty($data->created_at) ? Displaydateformat($data->created_at) : '-' }}
+                </td>
+            </tr>
+        @endforeach
+    @else
+        <tr>
+            <td colspan="4" class="value-cell text-center">
+                No data found
+            </td>
+        </tr>
+    @endif
+</table>
+
+    </div>
+@endsection
