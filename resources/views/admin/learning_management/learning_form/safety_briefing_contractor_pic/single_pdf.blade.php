@@ -1,0 +1,164 @@
+@extends('admin.layouts.pdf-layout')
+
+@section('pdf')
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #000;
+        }
+
+        .section-header {
+            background-color: #4a5fc1;
+            color: white;
+            padding: 8px 10px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .info-table th,
+        .info-table td {
+            border: 1px solid #999;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+
+        .info-table th {
+            background-color: #f2f2f2;
+            text-align: left;
+            font-weight: bold;
+            width: 25%;
+        }
+
+        .full-width {
+            width: 100%;
+        }
+
+        .pdf-container {
+            padding: 10px 20px;
+        }
+
+        a {
+            color: #0000EE;
+            text-decoration: underline;
+        }
+    </style>
+
+    <div class="pdf-container">
+
+        <!-- Section: General Information -->
+        <div class="section-header">General Information</div>
+        <table class="info-table">
+            <tr>
+                <th>Safety Briefing Id</th>
+                <td>{{ $safetyBriefingByContractor->safety_briefing_auto_id ?? '-' }}</td>
+                <th>Company</th>
+                <td>{{ $safetyBriefingByContractor->company_name ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>Contractor ID</th>
+                <td>{{ $safetyBriefingByContractor->contractor_id ?? '-' }}</td>
+                <th>Contractor PIC</th>
+                <td>{{ $safetyBriefingByContractor->contractor_pic ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>Contractor PIC Email ID</th>
+                <td colspan="3">{{ $safetyBriefingByContractor->contractor_pic_email ?? '-' }}</td>
+            </tr>
+        </table>
+
+        <!-- Section: Safety Briefing By Contractor PIC -->
+        <div class="section-header">Safety Briefing By Contractor PIC</div>
+        <table class="info-table">
+            <tr>
+                <th>Business Unit</th>
+                <td>{{ getBusinessUnit($safetyBriefingByContractor->business_unit) ?? '-' }}</td>
+                @if ($safetyBriefingByContractor->business_unit == 1)
+                    <th>Line</th>
+                    <td>{{ getLineNamebyId($safetyBriefingByContractor->line_id) ?? '-' }}</td>
+                @else
+                    <th>Location</th>
+                    <td>{{ getLocationName($safetyBriefingByContractor->location) ?? '-' }}</td>
+                @endif
+            </tr>
+
+            @if ($safetyBriefingByContractor->business_unit == 1)
+                <tr>
+                    <th>Type Name</th>
+                    <td>{{ getTypeNamebyId($safetyBriefingByContractor->type_id) ?? '-' }}</td>
+                    <th>Sub Location Name</th>
+                    <td>{{ getSubLocationName($safetyBriefingByContractor->sub_location_id) ?? '-' }}</td>
+                </tr>
+            @endif
+
+            <tr>
+                <th>Title/Project of Job Awarded</th>
+                <td colspan="3">{{ $safetyBriefingByContractor->title_project_job_awarded ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>No Of Workers Participating</th>
+                <td>{{ $safetyBriefingByContractor->no_of_workers ?? '-' }}</td>
+                <th>Start Date</th>
+                <td>{{ displayDateFormat($safetyBriefingByContractor->start_date) }}</td>
+            </tr>
+            <tr>
+                <th>End Date</th>
+                <td>{{ displayDateFormat($safetyBriefingByContractor->end_date) }}</td>
+                <th>Safety Briefing Type</th>
+                <td>{{ getLearningManagementType($safetyBriefingByContractor->briefing_type) ?? '-' }}</td>
+            </tr>
+        </table>
+
+        <!-- Section: Attachments -->
+        <div class="section-header">Attachments</div>
+        <table class="info-table">
+            <tr>
+                <th>Payment Receipt</th>
+                <td colspan="3">
+                    @if (!empty($safetyBriefingByContractorPaymentReceiptUploads->file_path))
+                        <a href="{{ asset('storage/' . $safetyBriefingByContractorPaymentReceiptUploads->file_path) }}"
+                            target="_blank">
+                            {{ $safetyBriefingByContractorPaymentReceiptUploads->file_original_name ?? '-' }}
+                        </a>
+                    @else
+                        -
+                    @endif
+                </td>
+            </tr>
+            <tr>
+                <th>Letter Of Award</th>
+                <td colspan="3">
+                    @if (!empty($safetyBriefingByContractorAwardUploads->file_path))
+                        <a href="{{ asset('storage/' . $safetyBriefingByContractorAwardUploads->file_path) }}"
+                            target="_blank">
+                            {{ $safetyBriefingByContractorAwardUploads->file_original_name ?? '-' }}
+                        </a>
+                    @else
+                        -
+                    @endif
+                </td>
+            </tr>
+        </table>
+
+        <!-- Section: HSE Approval -->
+        @if ($safetyBriefingByContractor->contractor_pic_form_status > 1)
+            <div class="section-header">HSE Approval</div>
+            <table class="info-table">
+                <tr>
+                    <th>Validity</th>
+                    <td colspan="3">
+                        {{ in_array($safetyBriefingByContractor->validity, [6, 12]) ? $safetyBriefingByContractor->validity . ' Months' : '-' }}
+                    </td>
+                </tr>
+            </table>
+        @endif
+
+    </div>
+@endsection

@@ -1,0 +1,93 @@
+<html>
+
+<head>
+    <style>
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .success-button,
+        .danger-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+
+        .success-button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .success-button:hover {
+            background-color: #218838;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            border: 1px solid #ccc;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0056A7;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div>
+        <div class="container">
+            <p><strong>{{ $details['title'] }}</strong></p>
+            <p><strong>Hi User,</strong></p>
+            <p><strong>Your Login Access Has Been Enabled</strong></p>
+            <p>Use this Credentials to Login and click the Add New Button To Request For Safety Breif</p>
+            <table>
+                <tr>
+                    <td><strong>User Name:</strong></td>
+                    <td>{{ $details['user_name'] ?? '' }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Password:</strong></td>
+                    <td>{{ $details['password'] ?? '' }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <br>
+    <footer style="font-size: 14px; color: #666; text-align: center;">
+        <a href="{{ admin_url($details['web_link']) }}"><button class="success-button">View</button></a>
+    </footer>
+    <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
+
+
+</body>
+
+</html>

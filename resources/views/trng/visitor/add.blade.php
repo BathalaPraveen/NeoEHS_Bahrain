@@ -1,0 +1,848 @@
+@extends('admin.layouts.layout')
+@section('title', 'Add Induction')
+@section('pageurl', admin_url('trng/visitor/list'))
+@section('content')
+<style>
+    .invalid-input {
+        border: 1px solid red;
+    }
+
+
+
+    .btn-info {
+        border-radius: 7px;
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
+
+    .btn-info:hover {
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
+
+    .btn-info:focus {
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
+
+    .fa {
+        color: #fff !important;
+        font-size: 13px;
+    }
+</style>
+@push('style')
+<style>
+    .require::after {
+        content: ' *';
+        color: red;
+    }
+</style>
+@endpush
+<div class="main-content app-content">
+    <div class="container-fluid">
+        <!--breadcrumb-->
+        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+            <div class="">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
+                        <li class="breadcrumb-item" aria-current="page">Visitor Induction</li>
+                        <li class="breadcrumb-item active" aria-current="page">Induction Add</li>
+                    </ol>
+                </nav>
+            </div>
+
+        </div>
+        <!--end breadcrumb-->
+        <div class="row">
+            <div class="col">
+                <div class="card mainCard">
+
+                    <div class="card border-top border-0 border-4 border-primary">
+                        <div class="card-body">
+                            <div class="card-header">
+                                <div class="d-lg-flex align-items-center gap-3">
+
+                                    <div class="position-relative">
+                                        <h5 class="card-title">Induction Add</h5>
+                                    </div>
+                                    <div class="ms-auto">
+                                        <x-button-back href="{{ admin_url('trng/visitor/list') }}"></x-button-back>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                            <form id="visitoradd" novalidate method="POST" action="{{ admin_url('trng/visitor/add/submit') }}" autocomplete="off" enctype="multipart/form-data" novalidate>
+
+                                <div class="p-4 border rounded">
+                                    @csrf
+                                    <div class="row g-3">
+
+
+                                        <div class="container-bg">
+                                            <h5>Reporter Details</h5>
+                                        </div>
+
+
+
+                                        <div class="col-md-4 form-input">
+                                            <label class="form-label">Reporter</label>
+                                            <input type="text" readonly name="vst_reporter" id='vst_reporter'
+                                                class="form-control" value="{{ $username }}">
+                                        </div>
+
+
+                                        <div class="col-md-4 form-input" style="display:none;">
+                                            <label class="form-label">Reporter ID </label>
+                                            <input type="text" readonly name="vst_reporter_id" id='vst_reporter_id'
+                                                class="form-control" value="{{ $user_id }}">
+                                        </div>
+
+
+                                        <div class="col-md-4 form-input" style="display:none;">
+                                            <label class="form-label">Role ID </label>
+                                            <input type="text" readonly name="vst_reporter_role_id"
+                                                id='obs_reporter_id' class="form-control" value="{{ $user->role }}">
+                                        </div>
+
+
+                                        <div class="col-md-4 form-input">
+                                            <label class="form-label">{{ __('common.des_name') }}</label>
+                                            <input type="text" readonly name="DES_NAME" id='DES_NAME'
+                                                class="form-control" value="{{ $Designation }}">
+                                        </div>
+                                        <div class="col-md-4 form-input" style="display:none;">
+                                            <label class="form-label">Position ID </label>
+                                            <input type="text" readonly name="user_desgination_id"
+                                                id='user_desgination_id' class="form-control"
+                                                value="{{ $user->designation_id }}">
+                                        </div>
+
+
+                                        <div class="col-md-4 form-input">
+                                            <label class="form-label">Reported Date and Time</label>
+                                            <input type="text" readonly name="vst_report_datetime" id='vst_report_datetime'
+                                                class="form-control"
+                                                value="{{ Displaydatetimeformat($currentDateTime) }}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row g-3" style="padding-top: 50px;">
+                                        <div class="container-bg">
+                                            <h5>Operating Management Details</h5>
+                                        </div>
+
+                                        <div class="col-md-4 form-input">
+                                            <label class="form-label require">{{ __('common.company_name') }}</label>
+                                            <select name="cont_company" id="cont_company" class=" form-control select2"
+                                                style="width: 100%">
+                                                <option value="">{{ __('common.select_comp') }}
+                                                </option>
+                                                @foreach ($companyList as $company)
+                                                <option value="{{ encryptId($company->id) }}">
+                                                    {{ $company->company_name }}
+                                                </option>
+                                                @endforeach
+                                            </select>
+                                            <span class="text-danger cont_company_error"
+                                                style="font-size: 12px;"></span>
+                                        </div>
+
+
+                                        <div class="col-md-4 form-input">
+                                            <label class="form-label require">{{ __('common.loc_name') }}</label>
+                                            <select name="cont_location" id="cont_location"
+                                                class=" form-control select2" style="width: 100%">
+                                                <option value="">{{ __('common.select_loc') }}
+                                                </option>
+                                            </select>
+                                            <span class="text-danger cont_location_error"
+                                                style="font-size: 12px;"></span>
+                                        </div>
+
+
+                                        <div class="col-md-4 form-input">
+                                            <label class="form-label require">{{ __('common.unit_name') }}</label>
+                                            <select name="cont_unit" id="cont_unit" class=" form-control select2"
+                                                style="width: 100%">
+                                                <option value="">{{ __('common.select_unit') }}
+                                                </option>
+                                            </select>
+                                            <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
+                                        </div>
+
+
+                                        <div class="col-md-4 form-input">
+                                            <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                            <select name="cont_dept" id="cont_dept" class=" form-control select2"
+                                                style="width: 100%">
+                                                <option value="">{{ __('common.select_dept') }}
+                                                </option>
+                                            </select>
+                                            <span class="text-danger cont_dept_error" style="font-size: 12px;"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-3" style="padding-top: 50px;">
+                                        <div class="container-bg">
+                                            <h5>Induction Details</h5>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">Venue Description</label>
+                                                <textarea
+                                                    name="vst_venue_desc"
+                                                    id="vst_venue_desc"
+                                                    class="form-control"
+                                                    rows="3"
+                                                    placeholder="Enter Venue Description"></textarea>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">Induction Description</label>
+                                                <textarea
+                                                    name="vst_induction_desc"
+                                                    id="vst_induction_desc"
+                                                    class="form-control"
+                                                    rows="3"
+                                                    placeholder="Enter Induction Description"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 form-input">
+                                            <label class="form-label require">Induction Conducted By</label>
+                                            <input
+                                                type="text"
+                                                name="vst_conducted_by"
+                                                id="vst_conducted_by"
+                                                class="form-control"
+                                                placeholder="Enter Induction Conducted By">
+                                        </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">Start Date</label>
+                                                <input type="date" name="start_date"
+                                                    class="form-control start_date">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">End Date</label>
+                                                <input type="date" name="end_date"
+                                                    class="form-control end_date">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input clockpicker"
+                                                data-autoclose="true">
+                                                <label class="form-label require">Start Time</label>
+                                                <input type="text" name="start_time"
+                                                    id="start_time"
+                                                    class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input clockpicker"
+                                                data-autoclose="true">
+                                                <label class="form-label require">End Time</label>
+                                                <input type="text" name="end_time"
+                                                    id="end_time"
+                                                    class="form-control">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-3" style="padding-top: 50px;">
+                                        <div class="container-bg p-2 mb-2 d-flex justify-content-between align-items-center">
+                                            <h5 class="mb-0">Visitor Details</h5>
+                                            <button type="button" class="btn btn-warning btn-sm addPersonInter text-black">
+                                                Add
+                                            </button>
+                                        </div>
+                                        <div class="container mt-4">
+
+
+
+                                            <!-- Table -->
+                                            <table class="table table-bordered align-middle">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th style="width:20%">Visitor Name</th>
+                                                        <th style="width:25%">Signature Upload</th>
+                                                        <th style="width:20%">PPE</th>
+                                                        <th style="width:20%">Allowed / Not Allowed</th>
+                                                        <th style="width:5%">Action</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody class="visitor-wrapper">
+
+                                                    <!-- FIRST ROW -->
+                                                    <tr>
+                                                        <td>
+                                                            <input type="text" name="vst_name[1]" class="form-control"
+                                                                placeholder="Enter Visitor Name">
+                                                        </td>
+
+                                                        <td>
+                                                            <div class="form-group">
+                                                                <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                                    <div class="fileinput-preview img-thumbnail"
+                                                                        style="width: 200px; height: 150px;">
+                                                                        <img src="{{ asset('assets/images/photo.png') }}">
+                                                                    </div>
+
+                                                                    <div class="mt-1">
+                                                                        <span class="btn-file">
+                                                                            <span class="btn btn-sm btn-primary fileinput-new">
+                                                                                Upload Signature
+                                                                            </span>
+                                                                            <span class="btn btn-sm btn-warning fileinput-exists">
+                                                                                Change
+                                                                            </span>
+                                                                            <input type="file"
+                                                                                name="signatureUploaded[1]"
+                                                                                accept="image/png,image/jpeg,image/jpg">
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+
+                                                        <td>
+                                                            <select name="ppe[1][]" class="form-control select2" multiple>
+                                                                @foreach ($ppe as $key => $value)
+                                                                <option value="{{ $key }}">{{ $value }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </td>
+
+                                                        <td>
+                                                            <select name="is_allowed[1]" class="form-control is_allowed">
+                                                                @foreach ($visitor_allowance as $key => $value)
+                                                                <option value="{{ $key }}">{{ $value }}</option>
+                                                                @endforeach
+                                                            </select>
+
+                                                            <div class="remarks d-none mt-2">
+                                                                <textarea name="remarks[1]" class="form-control"
+                                                                    placeholder="Enter Remarks"></textarea>
+                                                            </div>
+                                                        </td>
+
+                                                        <td class="text-center">
+                                                            <button type="button" class="btn btn-danger btn-sm removeRow">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+
+
+
+                                </div>
+
+                        </div>
+                        <div class="row card-bottom d-flex">
+                            <div class="col-12 mt-2 mb-3 text-center">
+                                <hr>
+                                <input type="hidden" name="action_type" id="action_type" value="1">
+                                <x-button-submit></x-button-submit>
+                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">{{__('common.draft')}}</button>
+                            </div>
+                        </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end row-->
+</div>
+</div>
+@stop
+@push('script')
+
+
+<script type="text/javascript" nonce="projectcab">
+    $(document).ready(function() {
+        $('#resetform').on('click', function(e) {
+            e.preventDefault();
+            location.reload();
+        });
+    });
+    $(document).ready(function() {
+        $(document).on('change', '.is_allowed', function() {
+            var value = $(this).val();
+            var $remarks = $(this).closest('td').find('.remarks');
+            if (value == 2) {
+                $remarks.removeClass('d-none');
+            } else {
+                $remarks.addClass('d-none');
+            }
+        });
+
+        $('.clockpicker').clockpicker({
+            autoclose: true,
+            donetext: 'Done',
+            afterDone: function() {
+                $('#meetingAdd').validate().element('#start_time');
+                $('#meetingAdd').validate().element('#end_time');
+            }
+        });
+
+        var today = new Date().toISOString().split('T')[0];
+
+        $('.start_date, .end_date').attr('min', today);
+
+        $(document).on('change', '.start_date', function() {
+            var startDate = $(this).val();
+
+            var endDateInput = $(this).closest('.row').find('.end_date');
+            endDateInput.attr('min', startDate);
+            endDateInput.val(startDate);
+        });
+
+        $.validator.addMethod("greaterThanStartTime", function(value, element) {
+            var startDate = $('.start_date').val();
+            var endDate = $('.end_date').val();
+            var startTime = $('#start_time').val();
+            var endTime = $('#end_time').val();
+
+            if (!startDate || !endDate || !startTime || !endTime) {
+                return true;
+            }
+
+            function convertTo24Hour(timeStr) {
+                var match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
+                if (!match) return timeStr;
+                var hours = parseInt(match[1], 10);
+                var minutes = parseInt(match[2], 10);
+                var meridian = match[3].toUpperCase();
+                if (meridian === "PM" && hours < 12) hours += 12;
+                if (meridian === "AM" && hours === 12) hours = 0;
+                return (hours < 10 ? "0" +
+                    hours : hours) + ":" + (minutes < 10 ? "0" + minutes : minutes);
+            }
+            var startTime24 = convertTo24Hour(startTime);
+            var
+                endTime24 = convertTo24Hour(endTime);
+            var start = new Date(startDate + "T" + startTime24 + ":00");
+            var end = new
+            Date(endDate + "T" + endTime24 + ":00");
+            return end.getTime() > start.getTime();
+        }, "End Date/Time must be greater than Start Date/Time");
+
+
+
+    });
+
+
+
+    $(document).on('change', '#cont_company', function() {
+        var companyId = $(this).val();
+        if (companyId) {
+            $.ajax({
+                url: "{{ admin_url('location/ajax-list') }}/" + companyId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $.each(data, function(key, value) {
+                        $('#cont_location').append('<option value="' + value.id + '">' +
+                            value
+                            .name + '</option>');
+                    });
+                    $('#cont_location').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching locations. Please try again.');
+                }
+            });
+        } else {
+            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').trigger('change.');
+        }
+    });
+    $(document).on('change', '#cont_location', function() {
+        var locationId = $(this).val();
+        if (locationId) {
+            $.ajax({
+                url: "{{ admin_url('unit/ajax-list') }}/" + locationId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $.each(data, function(key, value) {
+                        $('#cont_unit').append('<option value="' + value.id + '">' + value
+                            .name + '</option>');
+                    });
+                    $('#cont_unit').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching unit. Please try again.');
+                }
+            });
+        } else {
+            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').trigger('change.');
+        }
+    });
+    $(document).on('change', '#cont_unit', function() {
+        var departmentId = $(this).val();
+        if (departmentId) {
+            $.ajax({
+                url: "{{ admin_url('department/ajax-list') }}/" + departmentId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#cont_dept').empty().append(
+                        '<option value="">Select Department</option>');
+                    $.each(data, function(key, value) {
+                        $('#cont_dept').append('<option value="' + value.id + '">' +
+                            value
+                            .name + '</option>');
+                    });
+                    $('#cont_dept').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching Department. Please try again.');
+                }
+            });
+        } else {
+            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').trigger('change.');
+        }
+    });
+
+    $.validator.addMethod("imageExtension", function(value, element) {
+        if (!element.files || element.files.length === 0) return true;
+        return ["image/jpeg", "image/png", "image/jpg"].includes(element.files[0].type);
+    }, "Only JPG, JPEG, and PNG files are allowed.");
+
+    $.validator.setDefaults({
+        ignore: []
+    });
+    $(document).ready(function() {
+
+        function initializeValidation(isDraft) {
+
+            if ($('#visitoradd').data('validator')) {
+                $('#visitoradd').validate().destroy();
+            }
+
+            var validator = $('#visitoradd').validate({
+                ignore: [],
+                errorElement: 'span',
+                errorClass: 'invalid-feedback',
+                errorPlacement: function(error, element) {
+                    element.closest('.form-input, td').append(error);
+                },
+                highlight: function(element) {
+                    $(element).addClass('is-invalid');
+                },
+                unhighlight: function(element) {
+                    $(element).removeClass('is-invalid');
+                }
+            });
+
+            let rules = {
+                cont_company: {
+                    required: true
+                },
+                cont_location: {
+                    required: true
+                },
+                cont_unit: {
+                    required: true
+                },
+                cont_dept: {
+                    required: true
+                }
+            };
+
+            let messages = {
+                cont_company: {
+                    required: "Select Company"
+                },
+                cont_location: {
+                    required: "Select Location"
+                },
+                cont_unit: {
+                    required: "Select Unit"
+                },
+                cont_dept: {
+                    required: "Select Department"
+                }
+            };
+
+            if (!isDraft) {
+                Object.assign(rules, {
+                    vst_conducted_by: {
+                        required: true,
+                        minlength: 3
+                    },
+                    start_date: {
+                        required: true
+                    },
+                    end_date: {
+                        required: true
+                    },
+                    start_time: {
+                        required: true
+                    },
+                    end_time: {
+                        required: true,
+                        greaterThanStartTime: true
+
+                    },
+                    vst_venue_desc: {
+                        required: true,
+                        minlength: 5
+                    },
+                    vst_induction_desc: {
+                        required: true,
+                        minlength: 5
+                    }
+                });
+
+                Object.assign(messages, {
+                    vst_conducted_by: {
+                        required: "Enter Induction Conducted By",
+                        minlength: "Minimum 3 characters"
+                    },
+                    start_date: {
+                        required: "Select Start Date"
+                    },
+                    end_date: {
+                        required: "Select End Date"
+                    },
+                    start_time: {
+                        required: "Select Start Time"
+                    },
+                    end_time: {
+                        required: "Select End Time"
+                    },
+                    vst_venue_desc: {
+                        required: "Enter Venue Description",
+                        minlength: "Minimum 5 characters"
+                    },
+                    vst_induction_desc: {
+                        required: "Enter Induction Description",
+                        minlength: "Minimum 5 characters"
+                    }
+                });
+            }
+
+            validator.settings.rules = rules;
+            validator.settings.messages = messages;
+
+            if (!isDraft) {
+
+                $('input[name^="vst_name"]').each(function() {
+                    $(this).rules("add", {
+                        required: true,
+                        minlength: 3,
+                        messages: {
+                            required: "Visitor Name is required",
+                            minlength: "Visitor Name must be at least 3 characters"
+                        }
+                    });
+                });
+
+
+                $('input[name^="signatureUploaded"]').each(function() {
+
+                    $(this).rules("remove");
+
+                    $(this).rules("add", {
+                        required: !isDraft,
+                        imageExtension: true,
+                        messages: {
+                            required: "Signature Upload is Required"
+                        }
+                    });
+                });
+
+
+                $('select[name^="ppe"]').each(function() {
+                    $(this).rules("add", {
+                        required: true,
+                        messages: {
+                            required: "Select PPE"
+                        }
+                    });
+                });
+
+
+                $('select[name^="is_allowed"]').each(function() {
+                    $(this).rules("add", {
+                        required: true
+                    });
+                });
+
+                $('textarea[name^="remarks"]').each(function() {
+                    let allowVal = $(this).closest('tr')
+                        .find('select[name^="is_allowed"]').val();
+
+                    $(this).rules("remove");
+
+                    if (allowVal == 2) {
+                        $(this).rules("add", {
+                            required: true,
+                            minlength: 3,
+                            messages: {
+                                required: "Enter Remarks"
+                            }
+                        });
+                    }
+                });
+            }
+        }
+
+        $("#drafted").on("click", function(e) {
+            e.preventDefault();
+            initializeValidation(true);
+
+            if ($("#visitoradd").valid()) {
+                $("#action_type").val(0);
+                $("#visitoradd").submit();
+            }
+        });
+
+        $(".submit-buttons").on("click", function(e) {
+            e.preventDefault();
+            initializeValidation(false);
+
+            if ($("#visitoradd").valid()) {
+                $("#action_type").val(1);
+                $("#visitoradd").submit();
+            }
+        });
+        let rowCount = 1;
+        $(document).on('click', '.addPersonInter', function() {
+            rowCount++;
+
+            let html = `
+            <tr>
+                <td>
+                    <input type="text" name="vst_name[${rowCount}]"
+                        class="form-control" placeholder="Enter Visitor Name">
+                </td>
+
+                <td>
+                    <div class="form-group">
+                        <div class="fileinput fileinput-new" data-provides="fileinput">
+                            <div class="fileinput-preview img-thumbnail"
+                                style="width: 200px; height: 150px;">
+                                <img src="{{ asset('assets/images/photo.png') }}">
+                            </div>
+
+                            <div class="mt-1">
+                                <span class="btn-file">
+                                    <span class="btn btn-sm btn-primary fileinput-new">
+                                        Upload Signature
+                                    </span>
+                                    <span class="btn btn-sm btn-warning fileinput-exists">
+                                        Change
+                                    </span>
+                                    <input type="file"
+                                        name="signatureUploaded[${rowCount}]"
+                                        accept="image/png,image/jpeg,image/jpg">
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+
+                <td>
+                    <select name="ppe[${rowCount}][]" class="form-control select2" multiple>
+                        @foreach ($ppe as $key => $value)
+                            <option value="{{ $key }}">{{ $value }}</option>
+                        @endforeach
+                    </select>
+                </td>
+
+                <td>
+                    <select name="is_allowed[${rowCount}]" class="form-control is_allowed">
+                        @foreach ($visitor_allowance as $key => $value)
+                            <option value="{{ $key }}">{{ $value }}</option>
+                        @endforeach
+                    </select>
+
+                    <div class="remarks d-none mt-2">
+                        <textarea name="remarks[${rowCount}]"
+                            class="form-control"
+                            placeholder="Enter Remarks"></textarea>
+                    </div>
+                </td>
+
+                <td class="text-center">
+                    <button type="button" class="btn btn-danger btn-sm removeRow">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+            `;
+
+            $('.visitor-wrapper').append(html);
+
+            $('.select2').select2();
+        });
+
+        $(document).on('click', '.removeRow', function() {
+
+            let rowCount = $('.visitor-wrapper tr').length;
+
+            if (rowCount <= 1) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Warning',
+                    text: 'At least one visitor is required.',
+                });
+                return;
+            }
+
+            let imageId = $(this).closest('tr').find('.image_id').val();
+
+            if (imageId) {
+                $('<input>', {
+                    type: 'hidden',
+                    name: 'deletedId[]',
+                    value: imageId
+                }).appendTo('form');
+            }
+
+            $(this).closest('tr').remove();
+        });
+
+        $(document).on('change', '.is_allowed', function() {
+            let val = $(this).val();
+            let remarksDiv = $(this).closest('td').find('.remarks_div');
+
+            if (val == 0) {
+                remarksDiv.removeClass('d-none');
+            } else {
+                remarksDiv.addClass('d-none');
+            }
+        });
+
+
+
+
+    });
+</script>
+@endpush

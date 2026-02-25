@@ -1,0 +1,209 @@
+<?php
+
+namespace App\Http\Controllers\Document_management;
+use App\Models\Document_management\Document_Type_Model;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Spatie\SimpleExcel\SimpleExcelWriter;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
+use Exception;
+use DataTables;
+use Response;
+
+class Document_Type extends Controller
+{
+    private $document_type;
+    public function __construct()
+    {
+        $this->document_type = new Document_Type_Model();
+    }
+    public function index(Request $request)
+    {
+        if (Auth::check()) {
+            if ($request->ajax()) {
+                try {
+                    $data =  $this->document_type->list();
+                    $datatables = Datatables::of($data['data'])
+                        ->addIndexColumn()
+                        ->addColumn('created_at', function ($row) {
+                            return Displaydateformat($row->created_at);
+                        })
+                        ->addColumn('action', function ($row) {
+                            $btn = '';
+                            if (CheckUserPermission('edit')) {
+                                $btn .= '<a href="#" class="edit-btn" data-id="' . $row->doc_document_id . '" data-bs-toggle="modal" data-bs-target="#editModal">
+                                        <i class="fa-solid fa-pen-to-square text-info"></i>
+                                    </a>';
+                            }
+                            if (CheckUserPermission('delete')) {
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->doc_document_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                     </a>';
+                            }
+
+                            return $btn;
+                        })
+                        ->rawColumns(['action', 'created_date'])
+                        ->setFilteredRecords($data['total_records'])
+                        ->setTotalRecords($data['total_records'])
+                        ->skipPaging()
+                        ->make(true);
+                    return $datatables;
+                } catch (Exception $ex) {
+                    dd($ex);
+
+                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                }
+            }
+             $data = array(
+                'delete_url' =>  admin_url('document_type/delete')
+            );
+        }
+        return view('document_management.document_type.list',$data);
+    }
+    public function Store(Request $request)
+    {
+        try {
+            $rules = [
+                'doc_document_type' => 'required',
+            ];
+            $messages = [
+                'doc_document_type.required' => 'Please enter Document Type',
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            try {
+                $doctypedata = $this->document_type->store();
+                Session::flash('success', 'Your data has been created successfully!');
+            } catch (Exception $ex) {
+                dd($ex);
+                report($ex);
+                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            }
+            return redirect(admin_url('document_type/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('document_type/list'));
+        }
+    }
+    public function edit($id)
+    {
+        $hse_id = $id;
+        $data = $this->document_type->where('doc_document_id', '=', $hse_id)->first();
+        if ($data) {
+            $encrypted_id = encryptId($data->doc_document_id);
+            return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Data not found']);
+        }
+    }
+    public function update(Request $request)
+    {
+        try {
+            $id = decryptId($request->doc_document_id);
+            $rules = [
+                'doc_document_type' => 'required',
+            ];
+            $messages = [
+                'doc_document_type.required' => 'Please enter Observation Type',
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            $this->document_type->updates($id);
+            Session::flash('success', 'Your data has been updated successfully!');
+            return redirect(admin_url('document_type/list'));
+        } catch (Exception $ex) {
+            report($ex);
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('document_type/list'));
+        }
+    }
+    public function Delete(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $this->document_type->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => 'Document Type deleted successfully'], 200);
+        } catch (Exception $ex) {
+
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+    public function exportPdf(Request $request)
+    {
+        try {
+            $allData = $this->document_type->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'Document Type ID',
+                'Document Type',
+                __("common.created_date"),
+            ];
+            $data = array(
+                'header' => $header,
+                'content' => $allData,
+                'pagetitle' => "Document Type Details",
+            );
+            $property = [
+                'tempDir' => 'public/pdf/temp/',
+                'mode' => 'c',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $view = view('document_management.document_type.pdf', $data);
+            $html = $view->render();
+            $mpdf->WriteHTML($html);
+            $filename = "Document Type.pdf";
+            $mpdf->Output($filename, 'D');
+        } catch (Exception $ex) {
+            report($ex);
+        }
+    }
+    public function ExportExcel(Request $request)
+    {
+        try {
+            $allData = $this->document_type->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'Document Type ID',
+                'Document Type',
+                __("common.created_date"),
+            ];
+            $i = 1;
+            foreach ($allData as $data) {
+                $export = [];
+                $export[] =  $i;
+                $export[] =  $data->doc_un_id;
+                $export[] =  $data->doc_document_type;
+                $export[] =  Displaydateformat($data->created_at);
+                $exportData[] = $export;
+                $i++;
+            }
+            $writer = SimpleExcelWriter::streamDownload('Document Type.xlsx')
+                ->addHeader($header)
+                ->addRows(
+                    $exportData
+                );
+        } catch (Exception $ex) {
+            report($ex);
+        }
+    }
+
+}

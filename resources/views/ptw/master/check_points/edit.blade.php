@@ -1,0 +1,349 @@
+@extends('admin.layouts.layout')
+@section('title', 'Edit Check Points')
+@section('pageurl', admin_url('inspection_subcategorydata/list'))
+@section('content')
+    <style>
+        .invalid-input {
+            border: 1px solid red;
+        }
+    </style>
+    <div class="main-content app-content">
+        <div class="container-fluid">
+            <!--breadcrumb-->
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <div class="">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item">PTW</li>
+                            <li class="breadcrumb-item">Master</li>
+                            <li class="breadcrumb-item">Excavation Work Permit</li>
+                            <li class="breadcrumb-item active">Check Points List</li>
+                            <li class="breadcrumb-item active" aria-current="page">Edit Check Points</li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="card mainCard">
+                        <div class="card border-top border-0 border-4 border-primary">
+
+                            <div class="card-body">
+                                <div class="card-header">
+                                    <div class="d-lg-flex align-items-center gap-3">
+
+                                        <div class="position-relative">
+                                            <h5 class="card-title">Add Check Points</h5>
+                                        </div>
+                                        <div class="ms-auto">
+                                            <x-button-back
+                                                href="{{ admin_url('ptw/exc_checkpoints_list') }}"></x-button-back>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
+                                <form id="check_point_edit" method="POST"
+                                    action="{{ admin_url('ptw/check_point/edit/submit') }}" autocomplete="off">
+                                    @csrf
+                                    <div class="row g-3 border rounded m-2 p-3">
+
+                                        {{-- CATEGORY --}}
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">Category</label>
+                                                <select name="category" id="category" class="form-control select2">
+                                                    <option value="">Select Category</option>
+                                                    @foreach ($categoryList as $category)
+                                                        <option value="{{ encryptId($category->id) }}"
+                                                            {{ $category->id == $category_id ? 'selected' : '' }}>
+                                                            {{ $category->category }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-8"></div>
+
+                                        {{-- HEADER --}}
+                                        <div class="col-12">
+                                            <div
+                                                class="container-bg d-flex justify-content-between align-items-center p-2 rounded">
+                                                <h5 class="mb-0">Check Points</h5>
+                                                <button type="button" class="btn btn-success btn-sm addMore">
+                                                    <i class="fa fa-plus-square"></i> Add More
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {{-- CHECK POINTS --}}
+                                        <div class="col-12" id="subcat-section">
+
+                                            @foreach ($subcategorydatas as $i => $row)
+                                                <div class="row subcat-box mt-2 align-items-center g-2">
+
+                                                    {{-- ID for update --}}
+                                                    <input type="hidden" name="subcategorydata[{{ $i }}][id]"
+                                                        value="{{ encryptId($row->id) }}">
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-input">
+                                                            <input type="text"
+                                                                name="subcategorydata[{{ $i }}][text]"
+                                                                class="form-control" value="{{ $row->subcategorydata }}"
+                                                                placeholder="Enter Check Point">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-input">
+                                                            <select name="subcategorydata[{{ $i }}][required]"
+                                                                class="form-control select2">
+                                                                <option value="1"
+                                                                    {{ $row->required_status == '1' ? 'selected' : '' }}>
+                                                                    Yes</option>
+                                                                <option value="2"
+                                                                    {{ $row->required_status == '2' ? 'selected' : '' }}>No
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-1 ps-1 d-flex align-items-center">
+                                                        <button type="button" class="btn btn-danger delete-subcat">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row card-bottom d-flex">
+                                        <div class="col-12 mt-2 mb-3 text-center">
+                                            <hr>
+                                            <input type="hidden" name="action_type" id="action_type" value="1">
+                                            <x-button-submit></x-button-submit>
+                                            <x-button-reset class=""></x-button-reset>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@stop
+@push('script')
+    <script type="text/javascript" nonce="projectcab">
+        $(document).ready(function() {
+
+            let index = {{ count($subcategorydatas) - 1 }};
+
+            $('.select2').select2();
+
+            // INIT VALIDATOR FIRST
+            var validator = $('#check_point_edit').validate({
+                ignore: [],
+                errorElement: 'span',
+                errorClass: 'text-danger mt-1 d-block',
+
+                rules: {
+                    category: {
+                        required: true
+                    }
+                },
+
+                messages: {
+                    category: {
+                        required: "Category is required"
+                    }
+                },
+
+                errorPlacement: function(error, element) {
+                    if (element.hasClass('select2')) {
+                        error.insertAfter(element.next('.select2'));
+                    } else {
+                        error.appendTo(element.closest('.form-input'));
+                    }
+                },
+
+                highlight: function(element) {
+                    $(element).addClass('is-invalid');
+                    if ($(element).hasClass('select2')) {
+                        $(element).next('.select2')
+                            .find('.select2-selection')
+                            .addClass('is-invalid');
+                    }
+                },
+
+                unhighlight: function(element) {
+                    $(element).removeClass('is-invalid');
+                    if ($(element).hasClass('select2')) {
+                        $(element).next('.select2')
+                            .find('.select2-selection')
+                            .removeClass('is-invalid');
+                    }
+                }
+            });
+
+            // ADD VALIDATION FOR EXISTING ROWS (AFTER VALIDATOR INIT)
+            @foreach ($subcategorydatas as $i => $row)
+                addValidation({{ $i }});
+            @endforeach
+
+            // ADD MORE
+            $('.addMore').on('click', function() {
+                index++;
+
+                let html = `
+        <div class="row subcat-box mt-3 align-items-center g-2">
+            <div class="col-md-6">
+                <div class="form-input">
+                    <input type="text"
+                        name="subcategorydata[${index}][text]"
+                        class="form-control"
+                        placeholder="Enter Check Point">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-input">
+                    <select name="subcategorydata[${index}][required]"
+                        class="form-control select2">
+                        <option value="">Select Mandatory</option>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-1 ps-1 d-flex align-items-center">
+                <button type="button" class="btn btn-danger delete-subcat">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </div>
+        </div>
+        `;
+
+                $('#subcat-section').append(html);
+                $('.select2').select2();
+
+                addValidation(index);
+            });
+
+            // DELETE
+            $(document).on('click', '.delete-subcat', function() {
+                if ($('.subcat-box').length > 1) {
+                    $(this).closest('.subcat-box').remove();
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'At least one Check Point is required!'
+                    });
+                }
+            });
+
+            // VALIDATION RULES
+            function addValidation(i) {
+
+                let textField = $(`input[name="subcategorydata[${i}][text]"]`);
+                let reqField = $(`select[name="subcategorydata[${i}][required]"]`);
+
+                if (textField.length) {
+                    textField.rules("add", {
+                        required: true,
+                        messages: {
+                            required: "Check Point is required"
+                        }
+                    });
+                }
+
+                if (reqField.length) {
+                    reqField.rules("add", {
+                        required: true,
+                        messages: {
+                            required: "Required status is required"
+                        }
+                    });
+                }
+            }
+
+        });
+        $(document).ready(function() {
+            $('#resetform').on('click', function(e) {
+                e.preventDefault();
+                location.reload();
+            });
+        });
+
+        $(document).on('click', '.delete-subcat', function (e) {
+    e.preventDefault();
+
+    let row = $(this).closest('.subcat-box');
+    let hiddenInput = row.find('input[name$="[id]"]');
+    let subcategoryId = hiddenInput.length ? hiddenInput.val() : null;
+    let totalRows = $('.subcat-box').length;
+
+    if (totalRows <= 1) {
+        Swal.fire({
+            title: "Warning",
+            text: "At least one record must be present",
+            icon: "warning",
+            confirmButtonText: "OK"
+        });
+        return;
+    }
+
+    // If record exists in DB → confirm & ajax delete
+    if (subcategoryId) {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You want to delete this Check Point",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes",
+            cancelButtonText: "No"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: "{{ admin_url('ptw/check_point/delete_one') }}",
+                    type: "POST",
+                    headers: {
+                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
+                    },
+                    data: {
+                        id: subcategoryId
+                    },
+                    success: function (response) {
+                        row.remove();
+
+                        Swal.fire({
+                            icon: "success",
+                            title: response.msg,
+                            toast: true,
+                            position: "top-end",
+                            timer: 3000,
+                            showConfirmButton: false
+                        });
+                    }
+                });
+            }
+        });
+    }
+    // New row (not saved yet)
+    else {
+        row.remove();
+    }
+});
+
+    </script>
+@endpush
