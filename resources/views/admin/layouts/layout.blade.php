@@ -1311,6 +1311,35 @@
         });
     </script>
     <script>
+        document.addEventListener('click', function(e) {
+            const submitBtn = e.target.closest('.submit-buttons');
+            if (!submitBtn) return;
+            const form = submitBtn.closest('form');
+            if (!form) return;
+            e.preventDefault();
+            if (typeof $ !== 'undefined' && $(form).data('validator')) {
+                if (!$(form).valid()) {
+                    return; 
+                }
+            }
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to submit?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0cac1a',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    submitBtn.disabled = true;
+                    form.submit();
+                }
+            });
+        });
+    </script>
+    <script>
         var deleteUrl = "{{ $delete_url ?? '' }}";
         $(document).on('click', '.recordDelete1', function() {
             if (!deleteUrl) return;
