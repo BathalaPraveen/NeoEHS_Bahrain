@@ -1,1 +1,0 @@
-<?php /**PATH C:\xampp8.2\htdocs\NeoEHS_Laravel_Complete_Pack\resources\views\admin\hira_management\email\hira_atar_email.blade.php ENDPATH**/ ?>
