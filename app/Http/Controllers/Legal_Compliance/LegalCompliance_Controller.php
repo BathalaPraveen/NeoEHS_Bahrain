@@ -194,7 +194,7 @@ class   LegalCompliance_Controller extends Controller
                 $id = $this->legal_compliance->store();
                 $files = $request->file('useeafterfix');
                 if (!empty($files)) {
-                    $destinationPath = public_path('uploads/legal_compliance/');
+                    $destinationPath = storage_path('app/public/legal_compliance/');
                     if (!File::exists($destinationPath)) {
                         File::makeDirectory($destinationPath, 0777, true, true);
                     }
@@ -205,7 +205,7 @@ class   LegalCompliance_Controller extends Controller
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
                             $file->move($destinationPath, $fileName);
-                            $filePath = 'uploads/legal_compliance/' . $fileName;
+                            $filePath = 'storage/legal_compliance/' . $fileName;
                             $this->Legal_compliance_images->store_image((int) $id->atar_auto_id, $fileName, $fileExt, $fileSize, $filePath, $fileType);
                         }
                     }
@@ -328,7 +328,7 @@ class   LegalCompliance_Controller extends Controller
             }
             $userdataUpdate =  $this->legal_compliance->updatelegalcompliance($id);
             $files = $request->file('useeafterfix') ?? [];
-            $destinationPath = public_path('uploads/legal_compliance/');
+            $destinationPath = storage_path('app/public/legal_compliance/');
             $atar_att_ids = $request->atar_att_id ? array_map('decryptId', $request->atar_att_id) : [];
             $atar_file_paths = $request->atar_file_paths ?? [];
             foreach ($files as $index => $file) {
@@ -338,7 +338,7 @@ class   LegalCompliance_Controller extends Controller
                     $fileSize = $file->getSize();
                     $fileType = $file->getMimeType();
                     $file->move($destinationPath, $fileName);
-                    $filePath = 'uploads/legal_compliance/' . $fileName;
+                    $filePath = 'storage/legal_compliance/' . $fileName;
                     if (!empty($atar_file_paths[$index])) {
                         $atar_att_ids = $atar_file_paths[$index];
                         $this->Legal_compliance_images->updates($id, $atar_att_ids,   $fileName, $fileExt, $fileSize, $filePath, $fileType);
@@ -628,7 +628,7 @@ class   LegalCompliance_Controller extends Controller
             $ca_log_id = $this->LegalAction_log->legalstatus($id);
             $files = $request->file('useeafterfix');
             if (!empty($files)) {
-                $destinationPath = public_path('uploads/legal_compliance/');
+                $destinationPath = storage_path('app/public/legal_compliance/');
                 if (!File::exists($destinationPath)) {
                     File::makeDirectory($destinationPath, 0777, true, true);
                 }
@@ -639,7 +639,7 @@ class   LegalCompliance_Controller extends Controller
                         $fileSize = $file->getSize();
                         $fileType = $file->getMimeType();
                         $file->move($destinationPath, $fileName);
-                        $filePath = 'uploads/legal_compliance/' . $fileName;
+                        $filePath = 'storage/legal_compliance/' . $fileName;
                         $this->Legal_compliance_images->store_action($id, $ca_log_id, $fileName, $fileExt, $fileSize, $filePath, $fileType);
                     }
                 }
