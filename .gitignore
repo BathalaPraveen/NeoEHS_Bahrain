@@ -9,12 +9,11 @@
 # /storage/*.key
 /storage/pail
 /vendor
- 
- 
+/public/assets/home_img/slider/uploads
+/public/assets/login/slider/uploads
 /storage
 /bootstrap/cache/*.php
 /bootstrap/cache/*.json
- 
 .env
 .env.backup
 .env.production
@@ -25,13 +24,11 @@
 *.log
 npm-debug.log
 yarn-error.log
- 
 # ===============================
 # PHPUnit
 # ===============================
 .phpunit.cache
 .phpunit.result.cache
- 
 # ===============================
 # IDE / Editor Files
 # ===============================
@@ -39,9 +36,8 @@ yarn-error.log
 /.vscode
 /.fleet
 /.zed
- 
 /cgi-bin
 /docker
 /.history
- 
 .htaccess
+composer
