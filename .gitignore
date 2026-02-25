@@ -9,6 +9,8 @@
 /storage/*.key
 /storage/pail
 /storage/app/public
+/storage/framework/*
+!/storage/framework/.gitignore
 /vendor
 /public/assets/home_img/slider/uploads
 /public/assets/login/slider/uploads
