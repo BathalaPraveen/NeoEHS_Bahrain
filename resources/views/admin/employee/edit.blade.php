@@ -400,7 +400,7 @@
     }, "Please enter a valid email address");
     $(function() {
         var today = new Date().toISOString().split('T')[0];
-        $('#joining_date').attr('min', today);
+        $('#joining_date').attr('min');
         var today = new Date();
         var minAgeDate = new Date(today.setFullYear(today.getFullYear() - 18)).toISOString().split('T')[0];
         $('#dob').attr('max', minAgeDate);
