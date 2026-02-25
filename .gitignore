@@ -9,7 +9,8 @@
 # /storage/*.key
 /storage/pail
 /vendor
- 
+/public/assets/home_img/slider/uploads
+/public/assets/login/slider/uploads
  
 /storage
 /bootstrap/cache/*.php
