@@ -1,0 +1,3658 @@
+<?php $__env->startSection('title', 'Admin Dasboard'); ?>
+<?php $__env->startSection('pageurl', admin_url('dashboard')); ?>
+<?php $__env->startSection('content'); ?>
+<style>
+    .custom-add-btn {
+        background-color: #4b65fb;
+        color: #ffffff;
+    }
+
+    .custom-add-btn:hover {
+        background-color: #9ea3ea !important;
+        color: #ffffff;
+    }
+
+    .card-dashbaord {
+        box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
+    }
+
+    .countclass {
+        font-size: 30px;
+        /* color: black; */
+    }
+
+    .dashboard_metric_name {
+        font-weight: bold;
+        /* color: #fff; */
+        text-transform: uppercase;
+    }
+
+    .maindash-widgets-icons {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ededed;
+        font-size: 26px;
+        border-radius: 10px;
+        font-size: 40px;
+    }
+
+    .maindash-widgets-icons {
+        background-image: linear-gradient(to bottom right, red, yellow);
+        color: white;
+    }
+</style>
+<div class="main-content app-content">
+    <div class="container-fluid">
+        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+            <div class="">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="<?php echo e(admin_url('home')); ?>"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item " aria-current="page">Admin</li>
+                        <li class="breadcrumb-item active" aria-current="page">Admin Dashboard</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <div class="card mainCard border-top border-0 border-4 border-primary">
+            <div class="card-header">
+                <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
+                    <h5 class="card-title mb-0">Admin Dashboard</h5>
+                    <?php if (isset($component)) { $__componentOriginal5a54bbd74bc33de364555fd11507ba2d = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal5a54bbd74bc33de364555fd11507ba2d = $attributes; } ?>
+<?php $component = App\View\Components\ButtonFilter::resolve(['dataId' => '','class' => 'search me-1','href' => ''] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('button-filter'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\App\View\Components\ButtonFilter::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::processComponentKey($component); ?>
+ <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal5a54bbd74bc33de364555fd11507ba2d)): ?>
+<?php $attributes = $__attributesOriginal5a54bbd74bc33de364555fd11507ba2d; ?>
+<?php unset($__attributesOriginal5a54bbd74bc33de364555fd11507ba2d); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal5a54bbd74bc33de364555fd11507ba2d)): ?>
+<?php $component = $__componentOriginal5a54bbd74bc33de364555fd11507ba2d; ?>
+<?php unset($__componentOriginal5a54bbd74bc33de364555fd11507ba2d); ?>
+<?php endif; ?>
+                </div>
+            </div>
+            <div id="search" class="collapse">
+                <form action="" id="formsearch">
+                    <div class="card-body">
+                        <div class="col-md-12">
+                            <div class="row location-group-data">
+                                <div class="col-md-3 mb-3 form-input">
+                                    <label for="company_id" class="form-label ">Company Name</label>
+                                    <select name="company_id" id="company_id" class=" form-control select2"
+                                        style="width: 100%">
+                                        <option value="">Select Company Name</option>
+                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $companyList; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $company): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoop($loop->index); ?><?php endif; ?>
+                                        <option value="<?php echo e(encryptId($company->id)); ?>">
+                                            <?php echo e($company->company_name); ?>
+
+                                        </option>
+                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3 form-input">
+                                    <label for="location_id" class="form-label ">Location Name </label>
+                                    <select name="location_id" id="location_id" class=" form-control select2"
+                                        style="width: 100%">
+                                        <option value="">Select Location Name</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3 form-input">
+                                    <label for="unit_id" class="form-label ">Unit Name </label>
+                                    <select name="unit_id" id="unit_id" class=" form-control select2"
+                                        style="width: 100%">
+                                        <option value="">Select Unit Name</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3 form-input">
+                                    <label for="department_id" class="form-label ">Department Name </label>
+                                    <select name="department_id" id="department_id" class=" form-control select2"
+                                        style="width: 100%">
+                                        <option value="">Select Department Name</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3 form-input">
+                                    <div class="form-group form-input">
+                                        <label class="form-label"><?php echo e(__('common.start_date')); ?></label>
+                                        <input type="text" name="start_date" id="start_date"
+                                            class="form-control start_date dates">
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3 form-input">
+                                    <div class="form-group form-input">
+                                        <label class="form-label"><?php echo e(__('common.end_date')); ?></label>
+                                        <input type="text" name="end_date" id="end_date"
+                                            class="form-control end_date dates">
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
+                                    <button type="submit" class="btn search-btn" id="searchBtn">
+                                        Search
+                                    </button>
+                                    <?php if (isset($component)) { $__componentOriginalb720666b224a65d75384b6acce3e14b7 = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginalb720666b224a65d75384b6acce3e14b7 = $attributes; } ?>
+<?php $component = App\View\Components\ButtonReset::resolve(['class' => 'ms-1'] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('button-reset'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\App\View\Components\ButtonReset::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::processComponentKey($component); ?>
+ <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginalb720666b224a65d75384b6acce3e14b7)): ?>
+<?php $attributes = $__attributesOriginalb720666b224a65d75384b6acce3e14b7; ?>
+<?php unset($__attributesOriginalb720666b224a65d75384b6acce3e14b7); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalb720666b224a65d75384b6acce3e14b7)): ?>
+<?php $component = $__componentOriginalb720666b224a65d75384b6acce3e14b7; ?>
+<?php unset($__componentOriginalb720666b224a65d75384b6acce3e14b7); ?>
+<?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <hr>
+            </div>
+            <div class="col-md-12 p-2">
+                <div class="card radius-10 p-2">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col col-md-4 companycard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[0]['name']) ? $masterLink[0]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="company_total">
+                                                        <?php echo e(isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-check-square mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 locationcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[1]['name']) ? $masterLink[1]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="location_total">
+                                                        <?php echo e(isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-rss mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 unitcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[2]['name']) ? $masterLink[2]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="unit_total">
+                                                        <?php echo e(isset($masterLink[2]['count']) ? $masterLink[2]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fa fa fa-sitemap mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 departmentcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[3]['name']) ? $masterLink[3]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="department_total">
+                                                        <?php echo e(isset($masterLink[3]['count']) ? $masterLink[3]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fa fa fa-balance-scale mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col col-md-4 employeecard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[4]['name']) ? $masterLink[4]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="employee_total">
+                                                        <?php echo e(isset($masterLink[4]['count']) ? $masterLink[4]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fa fa-user mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 contractorcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[5]['name']) ? $masterLink[5]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="contractor_total">
+                                                        <?php echo e(isset($masterLink[5]['count']) ? $masterLink[5]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-hard-hat mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 project_total" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">Project
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="project_total">
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13" id="project_pending_count">Closure Percentage <span
+                                                        class="text-success font-14" id="insp_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-project-diagram mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col col-md-4 hiracard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">Hira
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="report_total">
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure
+                                                    Percentage <span class="text-success font-14"
+                                                        id="report_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-clipboard-list mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col col-md-4 observation_total" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[16]['name']) ? $masterLink[16]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="observation_total">
+                                                        <?php echo e(isset($masterLink[16]['count']) ? $masterLink[16]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="observation_closer">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-users mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 incident_status" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        Incident
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                        id="incident_total">
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14"
+                                                        id="incident_pending_count">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-exclamation-triangle mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 induction_total" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        Total HSE Induction Total
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="induction_total">
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="induc_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fa fa-chalkboard-teacher mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 vst_total" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        Total Visitor Induction
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="vst_total">
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="vst_closer">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fa fa-user-check mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 trng_total" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        Total HSE Training
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="trng_total">
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="trng_closer">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fa fa-users mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 tool_total" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        Total Toolbox Talk Meeting
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="tool_total">
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="tool_closer">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fa fa-bullhorn mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 auditplancard1" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[6]['name']) ? $masterLink[6]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="auditplan_total">
+                                                        <?php echo e(isset($masterLink[6]['count']) ? $masterLink[6]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13" id="auditplancard">Closure
+                                                    Percentage <span class="text-success font-14"
+                                                        id="auditplan_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-clipboard-list mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 inspectioncard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[7]['name']) ? $masterLink[7]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="inspection_total">
+                                                        <?php echo e(isset($masterLink[7]['count']) ? $masterLink[7]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="inspection_closer">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-clipboard-check mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 generalptwcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[8]['name']) ? $masterLink[8]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="general_total">
+                                                        <?php echo e(isset($masterLink[8]['count']) ? $masterLink[8]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="general_closer">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-file-signature mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 policycard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[9]['name']) ? $masterLink[9]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="policy_total">
+                                                        <?php echo e(isset($masterLink[9]['count']) ? $masterLink[9]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
+                                                    Percentage <span class="text-success font-14"
+                                                        id="policy_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-file-contract mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 stockcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[10]['name']) ? $masterLink[10]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="stock_total">
+                                                        <?php echo e(isset($masterLink[10]['count']) ? $masterLink[10]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-boxes mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col col-md-4 chemicalcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[11]['name']) ? $masterLink[11]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="chem_stock_total">
+                                                        <?php echo e(isset($masterLink[11]['count']) ? $masterLink[11]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-boxes mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col col-md-4 wastecard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[12]['name']) ? $masterLink[12]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="waste_total">
+                                                        <?php echo e(isset($masterLink[12]['count']) ? $masterLink[12]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
+                                                    Percentage <span class="text-success font-14"
+                                                        id="waste_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-trash-alt mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 safetymeetingcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[13]['name']) ? $masterLink[13]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="meeting_total">
+                                                        <?php echo e(isset($masterLink[13]['count']) ? $masterLink[13]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="meeting_closer">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-users mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 machinerycard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[14]['name']) ? $masterLink[14]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="machsche_total">
+                                                        <?php echo e(isset($masterLink[14]['count']) ? $masterLink[14]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
+                                                    Percentage <span class="text-success font-14"
+                                                        id="machsche_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-industry mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 legalcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[15]['name']) ? $masterLink[15]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="legal_total">
+                                                        <?php echo e(isset($masterLink[15]['count']) ? $masterLink[15]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure
+                                                    Percentage <span class="text-success font-14"
+                                                        id="legal_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-balance-scale mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-md-4 managedoc" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        <?php echo e(isset($masterLink[16]['name']) ? $masterLink[16]['name'] : ''); ?>
+
+                                                    </p>
+                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
+                                                        id="managedoc_total">
+                                                        <?php echo e(isset($masterLink[16]['count']) ? $masterLink[16]['count'] : 0); ?>
+
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
+                                                    Percentage <span class="text-success font-14"
+                                                        id="managedoc_closure">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-file-alt mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Project Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="projectMonth"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">HIRA - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="hiraMonthwise"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Observation Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="observation_month"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Incident Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="incidentChart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Training Calendar</h5>
+                    </div>
+                    <div class="card-body" id="trainingCalender"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Audit Plan - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="auditplanmonth"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Inspection Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="insection_month_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">General Permit - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="general_permit_month"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Policy Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="policybarchat"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">PPE Stock Report - Based on Month</h5>
+                    </div>
+                    <div class="card-body" id="stock_month"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Chemical Stock Report - Based on Month</h5>
+                    </div>
+                    <div class="card-body" id="chemical_stock_month_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Waste Stoke Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="wastestoke"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Safety Meeting - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="meeting_month"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Machinery Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="machinebarchat"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Legal Compliance Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="legalbarchat"></div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Document Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="docbarchat"></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<?php $__env->stopSection(); ?>
+<?php $__env->startPush('script'); ?>
+<script type="text/javascript">
+    $('#start_date').datepicker({
+        autoclose: true,
+        format: 'dd-mm-yyyy',
+        todayHighlight: true
+    });
+    $('#end_date').datepicker({
+        autoclose: true,
+        format: 'dd-mm-yyyy',
+        todayHighlight: true
+    });
+    $(document).ready(function() {
+        AdminDisplayDashboardCards();
+        DisplayProjectMonthCount();
+        DisplayhiraMonthwiseCount();
+        DisplayAuditPlanMonthCount();
+        DisplayInspectionMonthCount();
+        DisplayGeneralPermitMonthCount();
+        DisplayPolicyMonthCount();
+        DisplayStockMonthCount();
+        loadChemicalStockMonthChart();
+        DisplayWasteStokeMonthCount();
+        DisplayMeetingMonthCount();
+        DisplayMachineMonthCount();
+        DisplayLegalMonthCount();
+        DisplayDocMonthCount();
+        ProjectDisplayDashboardCount();
+        DisplayObservationMonthCount();
+        DisplayIncidentMonthCount();
+        DisplayTrainingCalendar();
+    });
+
+    function AdminDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
+        var url = "<?php echo e(admin_url('dashboard/AdminDisplayCardDashboard')); ?>";
+        $.ajax({
+            type: 'get',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            cache: false,
+            success: function(response) {
+                if (response.CompanyCard) {
+                    let rs = response.CompanyCard;
+                    let company_total = parseInt(rs.company_total) || 0;
+                    $('#company_total').html(company_total);
+                }
+                if (response.LocationCard) {
+                    let rs = response.LocationCard;
+                    let location_total = parseInt(rs.location_total) || 0;
+                    $('#location_total').html(location_total);
+                }
+                if (response.UnitCard) {
+                    let rs = response.UnitCard;
+                    let unit_total = parseInt(rs.unit_total) || 0;
+                    $('#unit_total').html(unit_total);
+                }
+                if (response.DepartmentCard) {
+                    let rs = response.DepartmentCard;
+                    let department_total = parseInt(rs.department_total) || 0;
+                    $('#department_total').html(department_total);
+                }
+                if (response.EmployeeCard) {
+                    let rs = response.EmployeeCard;
+                    let employee_total = parseInt(rs.employee_total) || 0;
+                    $('#employee_total').html(employee_total);
+                }
+                if (response.ContractorCard) {
+                    let rs = response.ContractorCard;
+                    let contractor_total = parseInt(rs.contractor_total) || 0;
+                    $('#contractor_total').html(contractor_total);
+                }
+                if (response.HiraCard) {
+                    let rs = response.HiraCard;
+                    let hira_total = parseInt(rs.hira_total) || 0;
+                    let closingPercentage = parseFloat(rs.hira_closing_percentage) || 0;
+                    $('#report_total').html(hira_total);
+                    $('#report_closure').html(closingPercentage.toFixed(2));
+                }
+                if (response.AuditPlanStatus) {
+                    let ps = response.AuditPlanStatus;
+                    let audit_total = parseInt(ps.audit_total) || 0;
+                    let closingPercentage = parseFloat(ps.audit_closing_percentage) || 0;
+                    $('#auditplan_total').html(audit_total);
+                    $('#auditplan_closure').html(closingPercentage.toFixed(2));
+
+                }
+                if (response.InspectionStatus) {
+                    let ps = response.InspectionStatus;
+                    let inspection_total = parseInt(ps.inspection_total) || 0;
+                    let closingPercentage = parseFloat(ps.inspection_closing_percentage) || 0;
+                    $('#inspection_total').html(inspection_total);
+                    $('#inspection_closer').html(closingPercentage.toFixed(2));
+                }
+                if (response.GeneralStatus) {
+
+                    let ps = response.GeneralStatus;
+
+                    let general_total = parseInt(ps.general_total) || 0;
+                    let closingPercentage = parseFloat(ps.general_closing_percentage) || 0;
+
+                    $('#general_total').html(general_total);
+                    $('#general_closer').html(closingPercentage.toFixed(2));
+                }
+                if (response.PolicyCard) {
+                    let rs = response.PolicyCard;
+
+                    let policy_total = parseInt(rs.policy_total) || 0;
+                    let policy_closure = parseFloat(rs.policy_closing_percentage) || 0;
+
+                    $('#policy_total').html(policy_total);
+                    $('#policy_closure').html(policy_closure.toFixed(2));
+                }
+                if (response.StockStatus) {
+                    let ps = response.StockStatus;
+                    let stock_total = parseInt(ps.stock_total) || 0;
+                    $('#stock_total').html(stock_total);
+                }
+                if (response.ChemStockStatus) {
+                    let ps = response.ChemStockStatus;
+                    let chem_stock_total = parseInt(ps.stock_total) || 0;
+                    $('#chem_stock_total').html(chem_stock_total);
+                }
+
+                if (response.WasteCard) {
+                    let rs = response.WasteCard;
+
+                    let waste_total = parseInt(rs.waste_total) || 0;
+                    let waste_closure = parseFloat(rs.waste_closing_percentage) || 0;
+
+                    $('#waste_total').html(waste_total);
+                    $('#waste_closure').html(waste_closure.toFixed(2));
+                }
+                if (response.MeetingStatus) {
+
+                    let ps = response.MeetingStatus;
+
+                    let meeting_total = parseInt(ps.meeting_total) || 0;
+                    let closingPercentage = parseFloat(ps.meeting_closing_percentage) || 0;
+
+                    $('#meeting_total').html(meeting_total);
+                    $('#meeting_closer').html(closingPercentage.toFixed(2));
+                }
+                if (response.MachineCard) {
+                    let ms = response.MachineCard;
+                    let machine_total = parseInt(ms.machine_total) || 0;
+                    $('#machsche_total').html(machine_total);
+                    $('#machsche_closure').html('0.00');
+                }
+                if (response.LegalCard) {
+                    let rs = response.LegalCard;
+
+                    let legal_total = parseInt(rs.legal_total) || 0;
+                    let legal_closure = parseFloat(rs.legal_closing_percentage) || 0;
+
+                    $('#legal_total').html(legal_total);
+                    $('#legal_closure').html(legal_closure.toFixed(2));
+                }
+                if (response.MangeDocCard) {
+                    let rs = response.MangeDocCard;
+                    let managedoc_total = parseInt(rs.managedoc_total) || 0;
+                    let managedoc_closure = parseFloat(rs.managedoc_closing_percentage) || 0;
+                    $('#managedoc_total').html(managedoc_total);
+                    $('#managedoc_closure').html(managedoc_closure.toFixed(2));
+                }
+                if (response.ObservationStatus) {
+
+                    let ps = response.ObservationStatus;
+
+                    let observation_total = parseInt(ps.observation_total) || 0;
+                    let closingPercentage = parseFloat(ps.observation_closing_percentage) || 0;
+
+                    $('#observation_total').html(observation_total);
+                    $('#observation_closer').html(closingPercentage.toFixed(2));
+                }
+                if (response.Incident_status) {
+                    var StatusData = response.Incident_status;
+                    var closingPercentage = parseFloat(StatusData.Incident_closing_percentage) || 0;
+                    console.log(response);
+
+                    $('#incident_total').html((StatusData['Incident_total'] ||
+                        0));
+                    $('#incident_pending_count').html(closingPercentage.toFixed(2));
+
+                }
+                if (response.inductionCount) {
+
+                    var StatusData = response.inductionCount;
+
+                    var total = parseInt(StatusData['induction_total']) || 0;
+                    var percentage = parseFloat(StatusData['induction_percentage']) || 0;
+
+                    $('#induction_total').html(total);
+                    $('#induc_closure').html(percentage.toFixed(2));
+                }
+                if (response.visitorCount) {
+
+                    var StatusData = response.visitorCount;
+
+                    var total = parseInt(StatusData['vst_total']) || 0;
+                    var percentage = parseFloat(StatusData['vst_percentage']) || 0;
+
+                    $('#vst_total').html(total);
+                    $('#vst_closer').html(percentage.toFixed(2));
+                }
+                if (response.trainingCount) {
+
+                    var StatusData = response.trainingCount;
+
+                    var total = parseInt(StatusData['tr_total']) || 0;
+                    var percentage = parseFloat(StatusData['tr_percentage']) || 0;
+
+                    $('#trng_total').html(total);
+                    $('#trng_closer').html(percentage.toFixed(2));
+                }
+                if (response.toolCount) {
+                    console.log(response);
+
+                    var StatusData = response.toolCount;
+
+                    var total = parseInt(StatusData['tr_total']) || 0;
+                    var percentage = parseFloat(StatusData['tr_percentage']) || 0;
+
+                    $('#tool_total').html(total);
+                    $('#tool_closer').html(percentage.toFixed(2));
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("Error fetching data: ", error);
+            }
+        });
+    }
+
+    function ProjectDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        var url = "<?php echo e(admin_url('project_management/dashboard/ProjectDisplayCardDashboard')); ?>";
+
+        // Reset UI
+
+        $('#project_pending_count').html(
+            'Closure Percentage <span class="text-success font-14">0.00</span>%'
+        );
+        $('#task_pending_count').html(
+            'Closure Percentage <span class="text-success font-14">0.00</span>%'
+        );
+
+        $.ajax({
+            type: 'get',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            cache: false,
+            success: function(response) {
+                console.log(response);
+
+                /* ---------------- PROJECT CARD ---------------- */
+                if (response.ProjectStatus) {
+                    let ps = response.ProjectStatus;
+
+                    let projectTotal = parseInt(ps.project_total) || 0;
+                    let projectCompleted = parseInt(ps.project_pending_count) || 0;
+
+                    let projectClosure = projectTotal > 0 ?
+                        ((projectCompleted / projectTotal) * 100).toFixed(2) :
+                        '0.00';
+
+                    $('#project_total').html(projectTotal);
+                    $('#project_pending_count').html(
+                        'Closure Percentage <span class="text-success font-14">' +
+                        projectClosure +
+                        '</span>%'
+                    );
+                }
+
+                /* ---------------- TASK CARD ---------------- */
+                if (response.TaskStatus) {
+                    let ts = response.TaskStatus;
+
+                    let taskTotal = parseInt(ts.task_total) || 0;
+                    let taskCompleted = parseInt(ts.task_pending_count) || 0;
+
+                    let taskClosure = taskTotal > 0 ?
+                        ((taskCompleted / taskTotal) * 100).toFixed(2) :
+                        '0.00';
+
+                    $('#task_total').html(taskTotal);
+                    $('#task_pending_count').html(
+                        'Closure Percentage <span class="text-success font-14">' +
+                        taskClosure +
+                        '</span>%'
+                    );
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("Error fetching data: ", error);
+            }
+        });
+    }
+
+    //Project bar chat
+    var projectMonthChart = null;
+
+    function DisplayProjectMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
+
+        var url = "<?php echo e(admin_url('project_management/dashboard/ProjectMonthCount')); ?>";
+
+        // Clear container
+        $('#projectMonth').html('');
+
+        // Destroy old chart if exists
+        if (projectMonthChart) {
+            projectMonthChart.destroy();
+            projectMonthChart = null;
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+
+                // No data case
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#projectMonth').html(`
+                        <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                            No Data Found
+                        </div>
+                    `);
+                    return;
+                }
+
+                projectMonthChart = new ApexCharts(
+                    document.querySelector("#projectMonth"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Project_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Count"
+                                    },
+                                    svg: {
+                                        filename: "Project_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Project_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+
+                                    if (!months[index] || count === 0) return;
+
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date,
+                                    });
+
+                                    window.location.href =
+                                        "<?php echo e(admin_url('project_management/project/list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#ec4899'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + " Projects"
+                            }
+                        }
+                    }
+                );
+
+                projectMonthChart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#projectMonth').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+
+    var ObservationMonthchart = null;
+
+    function DisplayObservationMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+        var url = "<?php echo e(admin_url('observation/dashboard/ObservationMonthCount')); ?>";
+        $('observation_month').html('');
+        if (ObservationMonthchart) {
+            ObservationMonthchart.destroy();
+            ObservationMonthchart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                $('#observation_month').html('');
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#observation_month').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                ObservationMonthchart = new ApexCharts(
+                    document.querySelector("#observation_month"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Observation_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Observation Count"
+                                    },
+                                    svg: {
+                                        filename: "Observation_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Observation_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date,
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('observation/list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#536bf5'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Observation"
+                            }
+                        }
+                    }
+                );
+
+                ObservationMonthchart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#observation_month').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+    let incidentMonthChart = null;
+
+    function DisplayIncidentMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        var url = "<?php echo e(admin_url('incident/incidentMonthCount')); ?>";
+
+        // Clear container
+        $('#incidentChart').html('');
+
+        // Destroy old chart if exists
+        if (incidentMonthChart) {
+            incidentMonthChart.destroy();
+            incidentMonthChart = null;
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+
+                // No data case
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#incidentChart').html(`
+                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                        No Data Found
+                    </div>
+                `);
+                    return; // Stop chart creation
+                }
+
+                // Create new chart and save to global variable
+                incidentMonthChart = new ApexCharts(
+                    document.querySelector("#incidentChart"), {
+                        chart: {
+                            type: 'bar',
+                            height: 350,
+                            stacked: true,
+                            toolbar: {
+                                show: true
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    var index = config.dataPointIndex;
+                                    if (index < 0) return;
+
+                                    var months = formattedData.months || [];
+                                    var counts = formattedData.series[0].data || [];
+
+                                    if (!months[index] || counts[index] === 0) return;
+
+                                    let params = new URLSearchParams({
+                                        dashboard_month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date,
+                                    });
+
+                                    window.location.href =
+                                        "<?php echo e(admin_url('incident/reporting/list')); ?>?" + params
+                                        .toString();
+
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom',
+                            horizontalAlign: 'center'
+                        },
+                        colors: ['hsl(273, 88%, 38%)', '#7dbb7f', '#53c1be', '#ffd966', '#4a90e2',
+                            '#eb2f96', '#b6d7a8', '#f4cccc', '#a2c4c9', '#e06666'
+                        ],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + " incident"
+                            }
+                        }
+                    }
+                );
+
+                incidentMonthChart.render();
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX error:", xhr.status, xhr.responseText);
+                $('#incidentChart').html("<div class='no-data'>Failed to load data</div>");
+            }
+        });
+    }
+
+    //Audit plan  barchat
+    var auditPlanMonthchart = null;
+
+    function DisplayAuditPlanMonthCount(company_id = "", location_id = "", unit_id = "", start_date = "", end_date =
+        "") {
+        var url = "<?php echo e(admin_url('audit/dashboard/AuditPlanMonth')); ?>";
+        $('#auditplanmonth').html('');
+        if (auditPlanMonthchart) {
+            auditPlanMonthchart.destroy();
+            auditPlanMonthchart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                start_date: start_date,
+                end_date: end_date
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#auditplanmonth').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                auditPlanMonthchart = new ApexCharts(
+                    document.querySelector("#auditplanmonth"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Audit_Plan_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Audit Count"
+                                    },
+                                    svg: {
+                                        filename: "Audit_Plan_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Audit_Plan_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        start_date: start_date,
+                                        end_date: end_date
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('audit/audit_plan/list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#8b5cf6'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Audit Plan"
+                            }
+                        }
+                    }
+                );
+
+                auditPlanMonthchart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#projectMonth').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+    //Inspection Report - Based on Months
+
+    var inspectionMonthchart = null;
+
+    function DisplayInspectionMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        var url = "<?php echo e(admin_url('inspection/dashboard/InspectionMonth')); ?>";
+
+        $('#insection_month_chart').html('');
+
+        if (inspectionMonthchart) {
+            inspectionMonthchart.destroy();
+            inspectionMonthchart = null;
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id,
+                location_id,
+                unit_id,
+                department_id,
+                start_date,
+                end_date
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+
+                if (!formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)) {
+
+                    $('#insection_month_chart').html(`
+                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                        No Data Found
+                    </div>
+                `);
+                    return;
+                }
+
+                let maxValue = Math.max(...formattedData.series[0].data);
+                inspectionMonthchart = new ApexCharts(
+                    document.querySelector("#insection_month_chart"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Inspection_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Inspection Count"
+                                    },
+                                    svg: {
+                                        filename: "Inspection_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Inspection_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+
+                                    if (!months[index] || count === 0) return;
+
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date,
+                                        end_date
+                                    });
+
+                                    window.location.href =
+                                        "<?php echo e(admin_url('monthly_inspection/list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+
+                        series: formattedData.series,
+
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+
+                        legend: {
+                            position: 'bottom'
+                        },
+
+                        colors: ['#14b8a6'],
+
+                        dataLabels: {
+                            enabled: false
+                        },
+
+                        tooltip: {
+                            y: {
+                                formatter: function(val) {
+                                    return val + " Inspection";
+                                }
+                            }
+                        }
+                    }
+                );
+
+                inspectionMonthchart.render();
+            },
+
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#insection_month_chart').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+    //ptw general bar chat
+    var generalMonthchart = null;
+
+    function DisplayGeneralPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+        var url = "<?php echo e(admin_url('ptw/dashboard/GeneralPermitMonth')); ?>";
+        $('#general_permit_month').html('');
+        if (generalMonthchart) {
+            generalMonthchart.destroy();
+            generalMonthchart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#general_permit_month').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                generalMonthchart = new ApexCharts(
+                    document.querySelector("#general_permit_month"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "General_Permit_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "General Permit Count"
+                                    },
+                                    svg: {
+                                        filename: "General_Permit_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "General_Permit_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date,
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('ptw/general_work_permit_list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#f43f5e'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "General Permit"
+                            }
+                        }
+                    }
+                );
+
+                generalMonthchart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#general_permit_month').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+    //Policy  barchat
+    var PolicyMonthChart = null;
+
+    function DisplayPolicyMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
+        "", end_date = "") {
+        var url = "<?php echo e(admin_url('policy/dashboard/PolicyMonthBarchat')); ?>";
+        $('#policybarchat').html('');
+        if (PolicyMonthChart) {
+            PolicyMonthChart.destroy();
+            PolicyMonthChart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#policybarchat').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                PolicyMonthChart = new ApexCharts(
+                    document.querySelector("#policybarchat"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Policy_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Policy"
+                                    },
+                                    svg: {
+                                        filename: "Policy_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Policy_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('policy/policylist')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#dc3545'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Policy"
+                            }
+                        }
+                    }
+                );
+                PolicyMonthChart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#policybarchat').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+    //Safety PPE
+    var stockMonthchart = null
+
+    function DisplayStockMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+        var url = "<?php echo e(admin_url('safety/dashboard/StockMonthCount')); ?>";
+        $('#stock_month').html('');
+        if (stockMonthchart) {
+            stockMonthchart.destroy();
+            stockMonthchart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#stock_month').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                stockMonthchart = new ApexCharts(
+                    document.querySelector("#stock_month"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Equipment_Stock",
+                                        headerCategory: "Month",
+                                        headerValue: "Equipment Stock"
+                                    },
+                                    svg: {
+                                        filename: "Equipment_Stock"
+                                    },
+                                    png: {
+                                        filename: "Equipment_Stock"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date,
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('safety/ppe/stock')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#22c55e'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Equipment Stock"
+                            }
+                        }
+                    }
+                );
+                stockMonthchart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#stock_month').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+    // Chemical Management
+    var chemicalStockMonthChart = null;
+
+    function loadChemicalStockMonthChart(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+        var url = "<?php echo e(admin_url('chemical/dashboard/StockMonthCount')); ?>";
+        $('#chemical_stock_month_chart').html('');
+        if (chemicalStockMonthChart) {
+            chemicalStockMonthChart.destroy();
+            chemicalStockMonthChart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+
+                let maxValue = Math.max(...formattedData.series[0].data);
+
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#chemical_stock_month_chart').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+
+                chemicalStockMonthChart = new ApexCharts(
+                    document.querySelector("#chemical_stock_month_chart"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Chemical_Stock",
+                                        headerCategory: "Month",
+                                        headerValue: "Chemical Stock"
+                                    },
+                                    svg: {
+                                        filename: "Chemical_Stock"
+                                    },
+                                    png: {
+                                        filename: "Chemical_Stock"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+
+                                    if (!months[index] || count === 0) return;
+
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company_id: company_id,
+                                        location_id: location_id,
+                                        unit_id: unit_id,
+                                        department_id: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date,
+                                    });
+
+                                    window.location.href =
+                                        "<?php echo e(admin_url('chemical/stock')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#536bf5'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + " Chemical Stock"
+                            }
+                        }
+                    }
+                );
+
+                chemicalStockMonthChart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#chemical_stock_month_chart').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+    // Waste Stoke  barchat
+    var WasteStokeMonthChart = null;
+
+    function DisplayWasteStokeMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date =
+        "", end_date = "") {
+        var url = "<?php echo e(admin_url('waste/dashboard/WasteStokeMonthBarchat')); ?>";
+        $('#wastestoke').html('');
+        if (WasteStokeMonthChart) {
+            WasteStokeMonthChart.destroy();
+            WasteStokeMonthChart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#wastestoke').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                WasteStokeMonthChart = new ApexCharts(
+                    document.querySelector("#wastestoke"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Waste_Stoke_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Waste"
+                                    },
+                                    svg: {
+                                        filename: "Waste_Stoke_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Waste_Stoke_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('waste_management/disposal')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#ffc107'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Waste Stoke"
+                            }
+                        }
+                    }
+                );
+                WasteStokeMonthChart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#wastestoke').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+    //safety meeting barchat
+    var meetingMonthchart = null;
+
+    function DisplayMeetingMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+        var url = "<?php echo e(admin_url('meeting/dashboard/MeetingMonthCount')); ?>";
+        $('#meeting_month').html('');
+        if (meetingMonthchart) {
+            meetingMonthchart.destroy();
+            meetingMonthchart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#meeting_month').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                meetingMonthchart = new ApexCharts(
+                    document.querySelector("#meeting_month"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Meeting_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Meeting Count"
+                                    },
+                                    svg: {
+                                        filename: "Meeting_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Meeting_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date,
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('meeting/list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#22c55e'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Meeting"
+                            }
+                        }
+                    }
+                );
+
+                meetingMonthchart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#meeting_month').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+    //Machine  barchat
+    var MachineMonthchart = null;
+
+    function DisplayMachineMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
+        "", end_date =
+        "") {
+        var url = "<?php echo e(admin_url('machinary/dashboard/MachineMonthBarchat')); ?>";
+        $('#auditplanmonth').html('');
+        if (MachineMonthchart) {
+            MachineMonthchart.destroy();
+            MachineMonthchart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#machinebarchat').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                MachineMonthchart = new ApexCharts(
+                    document.querySelector("#machinebarchat"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Machine_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Machine"
+                                    },
+                                    svg: {
+                                        filename: "Machine_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Machine_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department_id: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('machinary/machine')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#28a745'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Machine"
+                            }
+                        }
+                    }
+                );
+                MachineMonthchart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#machinebarchat').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+    //plan  Monthwise HIRA
+    var hiraMonthwisechart = null;
+
+    function DisplayhiraMonthwiseCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+        fk_project_id = "", start_date = "", end_date =
+        "") {
+        var url = "<?php echo e(admin_url('hira/dashboard/hiraMonthwise')); ?>";
+        $('#hiraMonthwise').html('');
+        if (hiraMonthwisechart) {
+            hiraMonthwisechart.destroy();
+            hiraMonthwisechart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                fk_project_id: fk_project_id,
+                start_date: start_date,
+                end_date: end_date
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#hiraMonthwise').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                hiraMonthwisechart = new ApexCharts(
+                    document.querySelector("#hiraMonthwise"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Hira_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Hira Count"
+                                    },
+                                    svg: {
+                                        filename: "Hira_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Hira_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        fk_project_id: fk_project_id,
+                                        start_date: start_date,
+                                        end_date: end_date
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('hira/list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            max: Math.max(...formattedData.series[0].data),
+                            tickAmount: Math.max(...formattedData.series[0].data),
+                            forceNiceScale: false,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#536bf5'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val
+                            }
+                        }
+                    }
+                );
+
+                hiraMonthwisechart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#hiraMonthwise').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+
+    //Legal  barchat
+    var LegalMonthChart = null;
+
+    function DisplayLegalMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
+        "", end_date = "") {
+        var url = "<?php echo e(admin_url('legal/dashboard/LegalMonthBarchat')); ?>";
+        $('#legalbarchat').html('');
+        if (LegalMonthChart) {
+            LegalMonthChart.destroy();
+            LegalMonthChart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#legalbarchat').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                LegalMonthChart = new ApexCharts(
+                    document.querySelector("#legalbarchat"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Legal_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Legal"
+                                    },
+                                    svg: {
+                                        filename: "Legal_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Legal_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('legal_compliance/list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#17a2b8'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Legal"
+                            }
+                        }
+                    }
+                );
+                LegalMonthChart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#legalbarchat').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+    //Document  barchat
+    var DocumentMonthChart = null;
+
+    function DisplayDocMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
+        "", end_date = "") {
+        var url = "<?php echo e(admin_url('document/dashboard/DocumentMonthBarchat')); ?>";
+        $('#docbarchat').html('');
+        if (DocumentMonthChart) {
+            DocumentMonthChart.destroy();
+            DocumentMonthChart = null;
+        }
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+                let maxValue = Math.max(...formattedData.series[0].data);
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#docbarchat').html(`
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                                No Data Found
+                            </div>
+                        `);
+                    return;
+                }
+                DocumentMonthChart = new ApexCharts(
+                    document.querySelector("#docbarchat"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Document_Monthwise",
+                                        headerCategory: "Month",
+                                        headerValue: "Document"
+                                    },
+                                    svg: {
+                                        filename: "Document_Monthwise"
+                                    },
+                                    png: {
+                                        filename: "Document_Monthwise"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+                                    if (!months[index] || count === 0) return;
+                                    let params = new URLSearchParams({
+                                        month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date
+                                    });
+                                    window.location.href =
+                                        "<?php echo e(admin_url('manage_document/list')); ?>?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories,
+                            labels: {
+                                rotate: -45,
+                                hideOverlappingLabels: false
+                            }
+                        },
+                        yaxis: {
+                            min: 0,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
+                            labels: {
+                                formatter: function(val) {
+                                    return Number.isInteger(val) ? val : '';
+                                }
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#536bf5'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + "Document"
+                            }
+                        }
+                    }
+                );
+                DocumentMonthChart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#docbarchat').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+
+    var trainingCalender = null;
+
+    function DisplayTrainingCalendar(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
+
+        var url = "<?php echo e(admin_url('trng/dashboard/TrainingCalendar')); ?>";
+
+        $('#trainingCalender').html('');
+
+        if (trainingCalender) {
+            trainingCalender.destroy();
+            trainingCalender = null;
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(events) {
+
+                if (!events || events.length === 0) {
+                    $('#trainingCalender').html(`
+                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                        No Data Found
+                    </div>
+                `);
+                    return;
+                }
+
+                trainingCalender = new FullCalendar.Calendar(
+                    document.getElementById('trainingCalender'), {
+                        initialView: 'dayGridMonth',
+                        height: 'auto', // 👈 KEY
+                        expandRows: true, // fill available space
+                        contentHeight: 'auto', // no internal scroll
+                        aspectRatio: 1.8, // optional: controls height/width ratio
+                        headerToolbar: {
+                            left: 'prev,next today',
+                            center: 'title',
+                            right: ''
+                        },
+                        events: events,
+                        eventClick: function(info) {
+                            info.jsEvent.preventDefault();
+                            let clickedDate = info.event.startStr;
+
+                            let params = new URLSearchParams({
+                                calendar_date: clickedDate,
+                                company: company_id,
+                                location: location_id,
+                                unit: unit_id,
+                                department: department_id,
+                                start_date: start_date,
+                                end_date: end_date,
+                            });
+
+                            window.location.href = info.event.url;
+
+                        }
+                    }
+                );
+
+                trainingCalender.render();
+            },
+            error: function(xhr) {
+                console.error("Calendar error:", xhr.responseText);
+                $('#trainingCalender').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+    $(document).on('change', '#company_id', function() {
+        var companyId = $(this).val();
+        if (companyId) {
+            $.ajax({
+                url: "<?php echo e(admin_url('location/ajax-list')); ?>/" + companyId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#location_id').empty().append('<option value="">Select Location</option>');
+                    $.each(data, function(key, value) {
+                        $('#location_id').append('<option value="' + value.id + '">' + value
+                            .name + '</option>');
+                    });
+                    $('#location_id').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching locations. Please try again.');
+                }
+            });
+        } else {
+            $('#location_id').empty().append('<option value="">Select Location</option>');
+            $('#location_id').trigger('change.');
+        }
+    });
+    $(document).on('change', '#location_id', function() {
+        var locationId = $(this).val();
+        if (locationId) {
+            $.ajax({
+                url: "<?php echo e(admin_url('unit/ajax-list')); ?>/" + locationId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                    $.each(data, function(key, value) {
+                        $('#unit_id').append('<option value="' + value.id + '">' + value
+                            .name + '</option>');
+                    });
+                    $('#unit_id').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching unit. Please try again.');
+                }
+            });
+        } else {
+            $('#unit_id').empty().append('<option value="">Select Unit</option>');
+            $('#unit_id').trigger('change.');
+        }
+    });
+    $(document).on('change', '#unit_id', function() {
+        var unitId = $(this).val();
+        if (unitId) {
+            $.ajax({
+                url: "<?php echo e(admin_url('department/ajax-list')); ?>/" + unitId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#department_id').empty().append(
+                        '<option value="">Select Department</option>');
+                    $.each(data, function(index, department) {
+                        $('#department_id').append(
+                            '<option value="' + department.id + '">' + department.name +
+                            '</option>'
+                        );
+                    });
+                    $('#department_id').trigger('change');
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error fetching departments:", status, error);
+                    alert('Error fetching Department. Please try again.');
+                },
+            });
+        } else {
+            $('#department_id').empty().append('<option value="">Select Department</option>');
+            $('#department_id').trigger('change');
+        }
+    });
+    // filter dashboard
+    function filterDashboard() {
+        let company_id = $("#company_id").val();
+        let location_id = $("#location_id").val();
+        let unit_id = $('#unit_id').val();
+        let department_id = $('#department_id').val();
+        let start_date = $('#start_date').val();
+        let end_date = $('#end_date').val();
+        // All cards
+        AdminDisplayDashboardCards(company_id, location_id, unit_id, department_id, start_date, end_date);
+        ProjectDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayProjectMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayhiraMonthwiseCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayAuditPlanMonthCount(company_id, location_id, unit_id, start_date, end_date);
+        DisplayInspectionMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayGeneralPermitMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayPolicyMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayStockMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        loadChemicalStockMonthChart(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayWasteStokeMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayMeetingMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayMachineMonthCount(company_id, location_id, unit_id, start_date, end_date);
+        DisplayLegalMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayDocMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayObservationMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayIncidentMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayTrainingCalendar(company_id, location_id, unit_id, department_id, start_date, end_date);
+
+    }
+    $('#formsearch').submit(function(e) {
+        e.preventDefault();
+        filterDashboard();
+    });
+    $(document).on('click', '#resetform', function() {
+        $('#formsearch .select2').val(null).trigger('change');
+        $('#formsearch .date-reset').val('').trigger('change');
+        $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
+        $('#formsearch .dates').val('');
+        $('#formsearch .dates').trigger('change');
+        filterDashboard();
+    });
+
+    function cardRedirectUrl(url) {
+        let company_id = $('#company_id').val();
+        let location_id = $('#location_id').val();
+        let unit_id = $('#unit_id').val();
+        let department_id = $('#department_id').val();
+        let start_date = $('#start_date').val();
+        let end_date = $('#end_date').val();
+        let form = $('<form>', {
+            method: 'POST',
+            action: url
+        });
+        form.append($('<input>', {
+            type: 'hidden',
+            name: '_token',
+            value: "<?php echo e(csrf_token()); ?>"
+        }));
+        if (company_id) {
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'company',
+                value: company_id
+            }));
+        }
+        if (location_id) {
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'location',
+                value: location_id
+            }));
+        }
+        if (unit_id) {
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'unit',
+                value: unit_id
+            }));
+        }
+        if (department_id) {
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'department',
+                value: department_id
+            }));
+        }
+        if (start_date) {
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'start_date',
+                value: start_date
+            }));
+        }
+        if (end_date) {
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'end_date',
+                value: end_date
+            }));
+        }
+        $('body').append(form);
+        form.submit();
+    }
+    $('.companycard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('company/list')); ?>");
+    });
+    $('.locationcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('location/list')); ?>");
+    });
+    $('.unitcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('unit/list')); ?>");
+    });
+    $('.departmentcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('department/list')); ?>");
+    });
+    $('.employeecard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('employee/list')); ?>");
+    });
+    $('.contractorcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('contractor/list')); ?>");
+    });
+    $('.auditplancard1').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('audit/audit_plan/list')); ?>");
+    });
+    $('.inspectioncard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('monthly_inspection/list')); ?>");
+    });
+    $('.policycard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('policy/policylist')); ?>");
+    });
+    $('.stockcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('safety/ppe/stock')); ?>");
+    });
+    $('.chemicalcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('chemical/stock')); ?>");
+    });
+    $('.wastecard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('waste_management/disposal')); ?>");
+    });
+    $('.safetymeetingcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('meeting/list')); ?>");
+    });
+    $('.machinerycard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('machinary/machine')); ?>");
+    });
+    $('.legalcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('legal_compliance/list')); ?>");
+    });
+    $('.legalcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('legal_compliance/list')); ?>");
+    });
+    $('.hiracard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('hira/list')); ?>");
+    });
+    $('.generalptwcard').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('ptw/general_work_permit_list')); ?>");
+    });
+    $('.observation_total').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('observation/list')); ?>");
+    });
+    $('.incident_status').on('click', function() {
+        var url = "<?php echo e(admin_url('incident/reporting/list')); ?>";
+        cardRedirectUrl(url);
+    });
+    $('.project_total').on('click', function() {
+        cardRedirectUrl("<?php echo e(admin_url('project_management/project/list')); ?>");
+    });
+
+    $('.induction_total').on('click', function() {
+        var url = "<?php echo e(admin_url('trng/hse/list')); ?>";
+        cardRedirectUrl(url);
+    });
+
+    $('.vst_total').on('click', function() {
+        var url = "<?php echo e(admin_url('trng/visitor/list')); ?>";
+        cardRedirectUrl(url);
+    });
+
+    $('.trng_total').on('click', function() {
+        var url = "<?php echo e(admin_url('trng/training/list')); ?>";
+        cardRedirectUrl(url);
+    });
+
+    $('.tool_total').on('click', function() {
+        var url = "<?php echo e(admin_url('trng/tool/list')); ?>";
+        cardRedirectUrl(url);
+    });
+</script>
+<?php $__env->stopPush(); ?>
+
+<?php echo $__env->make('admin.layouts.layout', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp8.2\htdocs\NeoEHS_Laravel_Complete_Pack\resources\views/admin/dashboard/dashboard.blade.php ENDPATH**/ ?>
