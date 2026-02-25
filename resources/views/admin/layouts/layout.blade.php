@@ -1310,6 +1310,49 @@
             @endif
         });
     </script>
+
+    <script>
+    document.addEventListener('click', function(e) {
+
+        const submitBtn = e.target.closest('.submit-buttons');
+        if (!submitBtn) return;
+
+        const form = submitBtn.closest('form');
+        if (!form) return;
+
+        // Prevent normal submit
+        e.preventDefault();
+
+        // If jQuery validation exists
+        if (typeof $ !== 'undefined' && $(form).data('validator')) {
+
+            // Check validation
+            if (!$(form).valid()) {
+                return; // Stop if invalid
+            }
+        }
+
+        // Show SweetAlert
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to submit?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#0cac1a',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                // Disable button to prevent double submit
+                submitBtn.disabled = true;
+                form.submit();
+            }
+        });
+    });
+    </script>
     <script>
         var deleteUrl = "{{ $delete_url ?? '' }}";
         $(document).on('click', '.recordDelete1', function() {
@@ -1371,7 +1414,7 @@
                 }
             });
         });
-                
+
     </script>
     @stack('scripts')
     @stack('script')

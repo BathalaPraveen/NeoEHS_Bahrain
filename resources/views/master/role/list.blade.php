@@ -46,8 +46,6 @@
                                 </div>
                             </div>
                             <hr />
-
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
