@@ -53,7 +53,7 @@
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                     <thead class="thead-primary">
                                         <tr>
-                                            <th>No.</th>
+                                            <th>S No</th>
                                             <th>Role ID</th>
                                             <th>Role Name</th>
                                             <th>Status</th>

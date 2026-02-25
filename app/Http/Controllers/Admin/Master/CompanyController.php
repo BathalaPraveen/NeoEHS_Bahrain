@@ -234,7 +234,7 @@ class CompanyController extends Controller
                 $path = $uploadpath . "/" . $filenewname;
                 $user_id = Auth::id();
                 $insert_data = array(
-                    'upload_type' => 1,
+                    'upload_type' => 8,
                     'upload_status' => 0,
                     'file_name' => $filenewname,
                     'file_orgname' => $fileName,

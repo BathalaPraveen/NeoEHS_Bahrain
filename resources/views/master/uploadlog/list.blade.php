@@ -45,7 +45,7 @@
                                 <table id="example2" class="table table-striped table-bordered datatable-list">
                                     <thead>
                                         <tr>
-                                            <th>No.</th>
+                                            <th>S No</th>
                                             <th>Module Name</th>
                                             <th>File Name</th>
                                             <th>Date & Time</th>
@@ -64,7 +64,7 @@
             </div>
         </div>
     </div>
-   
+
 @stop
 
 @push('script')
