@@ -149,8 +149,8 @@ class AppServiceProvider extends ServiceProvider
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
 
             'fix' => [3],
-            'approve' => [6], 
-            'approve_final' => [8], 
+            'approve' => [6],
+            'approve_final' => [8],
 
             //Log
             'view_approval_log' => [2, 6, 7, 8],
@@ -701,7 +701,7 @@ class AppServiceProvider extends ServiceProvider
                 8 => '<label class="bg-danger p-1 small rounded">OverDue</label>',
             ]
         ]);
-     
+
 
         config([
             'visitor_allowance' => [
