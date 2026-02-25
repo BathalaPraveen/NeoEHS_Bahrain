@@ -371,13 +371,15 @@
 
     function toggleFields() {
         var obsType = $('#obs_type_id').val();
-        if (obsType == 1 || obsType == 2) {
+
+        if (obsType) {
             $('.risk_rating').show();
         } else {
             $('.risk_rating').hide();
             $('#obs_risk_id').val('').trigger('change');
         }
     }
+    
     $(document).ready(function() {
         toggleFields();
         $('#obs_type_id').on('change', function() {
