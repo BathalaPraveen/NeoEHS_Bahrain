@@ -1351,7 +1351,6 @@
                 form.submit();
             }
         });
-
     });
     </script>
     <script>
@@ -1415,7 +1414,7 @@
                 }
             });
         });
-                
+
     </script>
     @stack('scripts')
     @stack('script')
