@@ -306,7 +306,6 @@
                                                         <td>
                                                             <div class="d-flex align-items-center gap-2">
                                                                 <div style="width:35px;height:18px;border:1px solid #ddd;background:{{ $risk->fk_risk_level_col_code ?? '#fff' }}"></div>
-                                                                <span>{{ $risk->fk_risk_level_col_code ?? '' }}</span>
                                                             </div>
                                                         </td>
                                                         <td>
