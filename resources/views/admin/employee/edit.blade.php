@@ -176,14 +176,9 @@
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.des_name') }}</label>
                                                     <select name="designation" id="designation"
-                                                        class="form-control select2" style="width: 100%">
+                                                        class=" form-control select2" style="width: 100%">
                                                         <option value="">{{ __('common.select_des') }}</option>
-                                                        @foreach ($designation as $desiglist)
-                                                        <option value="{{ encryptId($desiglist->id) }}"
-                                                            @if ($employee->designation == $desiglist->id) selected @endif>
-                                                            {{ $desiglist->designation_name }}
-                                                        </option>
-                                                        @endforeach
+
                                                     </select>
                                                 </div>
                                             </div>
@@ -281,6 +276,45 @@
             location.reload();
         });
     });
+    $(document).ready(function() {
+        var initialRoleId = $('#role').val();
+        var preselectedDesignationId = "{{ encryptId($employee->designation) ?? '0' }}";
+        if (initialRoleId) {
+            fetchdesignations(initialRoleId, preselectedDesignationId, function() {
+            });
+        }
+        $('#role').on('change', function() {
+            var role = $(this).val();
+            fetchdesignations(role, preselectedDesignationId, function() {
+                $('#designation').trigger('change');
+            });
+        });
+
+        function fetchdesignations(role, preselectedDesignationId, callback) {
+            if (role) {
+                $.ajax({
+                    url: "{{ admin_url('designation/ajax-list/') }}" + role + '/' +
+                        preselectedDesignationId,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#designation').empty().append(
+                            '<option value="">Select Designation Name</option>');
+                        $.each(data, function(key, value) {
+                            var selected = (value.id == preselectedDesignationId) ?
+                                'selected' : '';
+                            $('#designation').append('<option value="' + value.id + '" ' +
+                                selected + '>' + value.name + '</option>');
+                        });
+                        if (callback) callback();
+                    }
+                });
+            } else {
+                $('#designation').empty().append('<option value="">Select Designation Name</option>');
+            }
+        }
+    });
+
     $(document).ready(function() {
         var initialCompanyId = $('#company_id').val();
         var preselectedLocationId = "{{ encryptId($employee->location) ?? '0' }}";
@@ -400,7 +434,7 @@
     }, "Please enter a valid email address");
     $(function() {
         var today = new Date().toISOString().split('T')[0];
-        $('#joining_date').attr('min', today);
+        $('#joining_date').attr('min');
         var today = new Date();
         var minAgeDate = new Date(today.setFullYear(today.getFullYear() - 18)).toISOString().split('T')[0];
         $('#dob').attr('max', minAgeDate);
