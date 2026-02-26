@@ -162,6 +162,27 @@ class Designation extends Model
         );
         return $this->where('id', $id)->update($update_data);
     }
+    public function ajaxList($roleId = '', $designationId ='')
+    {
+        $query = $this->select('id', 'designation_name')->where('status', 1);
+        if ($roleId != '') {
+            $query->where('role', $roleId);
+        }
+        if (!empty($roleId) && !empty($designationId)) {
+            $query = $query->where('role', $roleId)->where('status', 1)->orWhere(function ($query) use ($designationId, $roleId) {
+                $query->where('role', $roleId)->where('id', $designationId);
+            });
+        }
+        $datas = $query->get();
+        $list = [];
+        foreach ($datas as $data) {
+            $listvalue = [];
+            $listvalue['id'] = encryptId($data->id);
+            $listvalue['name'] = $data->designation_name;
+            $list[] = $listvalue;
+        }
+        return $list;
+    }
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope('masters_designation'));

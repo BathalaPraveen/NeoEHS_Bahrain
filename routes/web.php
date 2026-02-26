@@ -154,7 +154,7 @@ Route::middleware(['securityheader'])->group(function () {
             Route::get('dashboard', [DashboardController::class, 'indexDashboard']);
             Route::get('dashboard/AdminDisplayCardDashboard', [DashboardController::class, 'AdminDisplayCardDashboard']);
 
-          
+
             Route::group(['prefix' => 'admin/login_slider/'], function () {
                 Route::get('add', [LoginPageImagesController::class, 'add']);
                 Route::post('add/submit', [LoginPageImagesController::class, 'store']);
@@ -253,6 +253,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/unique', [DesignationController::class, 'Uniquecheck']);
                 Route::get('/sampledownload', [DesignationController::class, 'DownloadSample']);
                 Route::post('import/submit', [DesignationController::class, 'importSubmit']);
+                Route::get('/ajax-list/{roleId}/{id}', [DesignationController::class, 'list']);
             });
 
             // employee master
