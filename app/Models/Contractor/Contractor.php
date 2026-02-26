@@ -7,13 +7,14 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Http\Request;
 class Contractor extends Model
 {
     protected $table = CONTOR;
     protected $primaryKey = 'id';
     protected $fillable = [
         'cont_id',
+        'user_id',
         'cont_name',
         'cont_gender',
         'cont_dob',
@@ -145,11 +146,12 @@ class Contractor extends Model
         );
         return $datas;
     }
-    public function store()
+    public function store( $id)
     {
         $request = request();
         $insert_array = array(
             'cont_id' => $request->cont_id,
+            'user_id' => $id,
             'cont_name' => $request->cont_name,
             'cont_gender' => $request->cont_gender,
             'cont_dob' => $request->cont_dob,
@@ -371,6 +373,21 @@ class Contractor extends Model
     return [
         'contractor_total' => $ContractorTotal
     ];
+    }
+
+   public function ContractorActivate($id)
+    {
+        $update_data = array(
+            'status' => 2,
+        );
+        return $this->where('user_id', $id)->update($update_data);
+    }
+      public function ContractorDeActivate($id)
+    {
+        $update_data = array(
+            'status' => 3,
+        );
+        return $this->where('user_id', $id)->update($update_data);
     }
     protected static function booted()
     {

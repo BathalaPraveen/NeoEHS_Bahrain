@@ -24,7 +24,8 @@ use Illuminate\Support\Facades\Session;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
-
+use App\Models\User;
+use App\Mail\ContractorActivationEmail;
 class ContractorController extends Controller
 {
     private $company;
@@ -35,6 +36,7 @@ class ContractorController extends Controller
     private $UserRole;
     private $Designation;
     private $EmployeeType;
+    private $User;
 
     public function __construct()
     {
@@ -46,6 +48,7 @@ class ContractorController extends Controller
         $this->UserRole = new UserRole();
         $this->Designation = new Designation();
         $this->EmployeeType = new EmployeeType();
+        $this->User = new User();
     }
     public function index(Request $request)
     {
@@ -59,6 +62,17 @@ class ContractorController extends Controller
                          ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
+                         ->addColumn('status', function ($row) {
+                            if ($row->status == 1) {
+                                $text = "<span style='color:black;background-color:orange;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>Pending</span>";
+                            } else if ($row->status == 2) {
+                                $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Activated<span>";
+                            } else if ($row->status == 3) {
+                                $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >De-Activated<span>";
+                            }
+
+                            return $text;
+                        })
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
@@ -67,12 +81,16 @@ class ContractorController extends Controller
                             if (CheckUserPermission('edit')) {
                                 $btn .= '<a href="' . admin_url('contractor/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
+                              $btn .= '<a href="' . admin_url('contractor/list/' . encryptId($row->id)) . '" class="emplStatus">
+                                        <i class="fa-solid fa-user-check" style="color:green;"></i>
+                                        </a>';
                             if (CheckUserPermission('delete')) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                                 return $btn;
                             }
+
                         })
-                        ->rawColumns(['action','created_at'])
+                        ->rawColumns(['action','created_at','status'])
                         ->setFilteredRecords($data['filter_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -184,7 +202,8 @@ class ContractorController extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                $contractor = $this->contractor->store();
+                $newUser = $this->User->contactorstore();
+                $contractor = $this->contractor->store($newUser->id);
                 $contractor_id = $contractor->id;
                 $file = $request->file('competency_certi');
                 $file2 = $request->file('other_competency_certi');
@@ -542,6 +561,84 @@ class ContractorController extends Controller
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
+        }
+    }
+
+      public function getContractor(Request $request)
+    {
+        $contractorList = $this->contractor
+            ->where('id', decryptId($request->id))
+            ->where('trash', 'NO')
+            ->first();
+        return response()->json($contractorList);
+    }
+     public function contractorActivate(Request $request)
+    {
+        $id = $request->login_id;
+        try {
+            $this->contractor->ContractorActivate($id);
+            $this->User->contractoractivatepassword($id);
+            $Contractordata = $this->User->where('id', $id)->first();
+            $details = [
+                'username' => $Contractordata->username,
+                'emp_id' => $Contractordata->emp_id,
+                'user_id' => $request->login_id,
+                'created_at' => $Contractordata->created_at,
+                'email' => $Contractordata->email,
+                'password_text' =>$Contractordata->password_text,
+            ];
+            $Registration_email = getUseremail([$details['user_id']]);
+            Mail::to($Registration_email)
+                ->queue(new ContractorActivationEmail($details));
+            return response()->json(['status' => 'success', 'msg' => 'Contractor Activated'], 200);
+        } catch (Exception $ex) {
+            dd($ex);
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+
+        public function contractorDeActivate(Request $request)
+    {
+        $id = $request->login_id;
+        try {
+            $this->contractor->ContractorDeActivate($id);
+            $this->User->ContractorDeActivate($id);
+            return response()->json(['status' => 'success', 'msg' => 'Contractor De-Activated'], 200);
+        } catch (Exception $ex) {
+            dd( $ex);
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+
+     public function passwordstore(Request $request)
+    {
+        try {
+
+            $id = $request->id;
+            $rules = [
+                'password' => 'required',
+                'confirm_password' => 'required',
+            ];
+            $messages = [
+                'password.required' => 'Please Enter Password',
+                'confirm_password.required' => 'Please Enter Confirm Password',
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            try {
+                $newUser = $this->User->contractorpasswordupdate($id);
+                Session::flash('success', 'Your data has been Upadated successfully!');
+                return redirect(admin_url('contractor/list'));
+            } catch (Exception $ex) {
+                report($ex);
+                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            }
+            return redirect(admin_url('contractor/list'));
+        } catch (Exception $ex) {
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('contractor/list'));
         }
     }
 }

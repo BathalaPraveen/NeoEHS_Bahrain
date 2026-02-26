@@ -52,7 +52,6 @@
                                 @csrf
                                 <input type="hidden" name="id" id="id"
                                     value="{{ encryptId($employee->user_id) }}">
-
                                     <div>
                                         <div class="row g-3 border rounded m-3 p-2 pb-4">
                                             <label for="" class="fw-bold p-2" style="background-color:#262b66; color:white;" id="card-header-box">Personal
