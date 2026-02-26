@@ -108,6 +108,7 @@
                                                         <div class="container-bg p-9">
                                                             <b>Basic Details</b>
                                                         </div>
+                                                        {{-- @dd($atarData); --}}
                                                         <div class="card-body p-0">
                                                             <div class="table-responsive table-bordered">
                                                                 <table class="table"
@@ -202,6 +203,15 @@
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 {{ strip_tags($atarData->atar_recommended) }}
+                                                                            </td>
+                                                                        </tr>
+                                                                         <tr>
+                                                                            <td style="width: 20%; text-align: left;">
+                                                                                <b>Status</b></td>
+                                                                            <td style="width: 5%; text-align: center;">:
+                                                                            </td>
+                                                                             <td style="width: 75%; text-align: left;" colspan="4" >
+                                                                              {!! Hira_atar_status[$atarData->atar_app_status] ?? '<label class="btn btn-xs btn-secondary">Unknown</label>' !!}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>

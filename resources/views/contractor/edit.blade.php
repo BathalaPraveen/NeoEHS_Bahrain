@@ -317,7 +317,7 @@
                                                     <label>Competency Certificate </label>
                                                     <div id="fileuploadrow" class="row">
                                                         <div class="fileinput fileinput-new" data-provides="fileinput">
-                                                            <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
+                                                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
                                                                 @if(isset($competencyCertificates) && $competencyCertificates->first()->cert_path)
 
                                                                 <img src="{{ asset($competencyCertificates->first()->cert_path) }}" alt="Competency Certificate" style="max-width: 100%; max-height: 100%;" />
