@@ -302,7 +302,7 @@
                                                     <div id="fileuploadrow" class="row">
                                                         <div class="fileinput fileinput-new" data-provides="fileinput">
                                                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                                                <img src="{{ asset('/assets/images/photo.png') }}" />
+                                                                <img src="{{ asset('assets/images/photo.png') }}" />
                                                             </div>
                                                             <div style="margin-right: 5px;">
                                                                 <span class="btn-file" style="display: inline-block;">
@@ -353,7 +353,7 @@
                                                             <label>Competency Certificate</label>
                                                             <div class="fileinput fileinput-new" data-provides="fileinput">
                                                                 <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                                                    <img src="{{ asset('/assets/images/photo.png') }}" />
+                                                                    <img src="{{ asset('assets/images/photo.png') }}" />
                                                                 </div>
                                                                 <div style="margin-right: 5px;">
                                                                     <span class="btn-file" style="display: inline-block;">
@@ -542,7 +542,7 @@
                             <label>Competency Certificate</label>
                             <div class="fileinput fileinput-new" data-provides="fileinput">
                                 <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                    <img src="{{ asset('public/assets/images/photo.png') }}" />
+                                    <img src="{{ asset('assets/images/photo.png') }}" />
                                 </div>
                                 <div style="margin-right: 5px;">
                                     <span class="btn-file" style="display: inline-block;">
@@ -962,7 +962,7 @@
             } else {
                 console.log("Form validation failed.");
             }
- 
+
         });
     });
 </script>

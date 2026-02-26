@@ -397,7 +397,7 @@
                                                             <div class="fileinput fileinput-new" data-provides="fileinput">
                                                                 <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
                                                                     @if(!empty($certificate->cert_path))
-                                                                    <img data-id="{{ $certificate->comp_cert_id }}" src="{{ asset('/'.$certificate->cert_path) }}" name="other_competency_certi" alt="Certificate Image" style="max-width: 100%; max-height: 100%;" />
+                                                                    <img data-id="{{ $certificate->comp_cert_id }}" src="{{ asset($certificate->cert_path) }}" name="other_competency_certi" alt="Certificate Image" style="max-width: 100%; max-height: 100%;" />
                                                                     @else
                                                                     <img src="{{ asset('public/assets/images/photo.png') }}" alt="No certificate image" />
                                                                     @endif
