@@ -164,10 +164,19 @@
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Title of the Project</label>
-                                                <input type="text" name="project_title" id='project_title'
-                                                    class="form-control" placeholder="Enter Title of Project"
-                                                    value="{{ $ProjectData->project_title }}">
+                                                <label class="form-label require">Project</label>
+                                                <select name="project_title" id="project_title" class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">Select Project</option>
+                                                    @foreach ($projectList as $project)
+                                                    <option value="{{ encryptId($project->id) }}"
+                                                        @if ($ProjectData->project_title == $project->id) selected @endif>
+                                                        {{ $project->project_name }}
+                                                    </option>
+                                                    @endforeach
+                                                </select>
+                                                <span class="text-danger cont_project_error"
+                                                    style="font-size: 12px;"></span>
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">

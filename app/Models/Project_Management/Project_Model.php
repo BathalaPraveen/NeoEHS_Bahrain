@@ -62,6 +62,7 @@ class Project_Model extends Model
             ->leftJoin(LOC, 's.location_id', '=', LOC . '.id')
             ->leftJoin(DEPT, 's.department', '=', DEPT . '.id')
             ->leftJoin(UNT, 's.plant_id', '=', UNT . '.id')
+            ->leftJoin(PRO, 's.project_title', '=', PRO . '.id')
             ->where('s.status', '=', '1');
 
         $query->select(
@@ -69,7 +70,8 @@ class Project_Model extends Model
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
             DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
-            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name")
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+            DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name")
         );
 
         if (in_array($user_type, $MeetingPermission['view_supadmin'])) {
@@ -257,7 +259,7 @@ class Project_Model extends Model
             'location_id'           => decryptId($request->cont_location),
             'plant_id'              => decryptId($request->cont_unit),
             'department'            => decryptId($request->cont_dept),
-            'project_title'         => $request->project_title,
+            'project_title'         => decryptId($request->project_title),
             'project_description'   => $request->project_description,
             'sdate'                 => DBdateformat($request->start_date),
             'edate'                 => DBdateformat($request->end_date),
@@ -302,7 +304,7 @@ class Project_Model extends Model
                 'plant_id'              => decryptId($request->cont_unit),
                 'location_id'           => decryptId($request->cont_location),
                 'department'            => decryptId($request->cont_dept),
-                'project_title'         => $request->project_title,
+                'project_title'         => decryptId($request->project_title),
                 'project_description'   => $request->project_decription,
                 'sdate'                 => DBdateformat($request->start_date),
                 'edate'                 => DBdateformat($request->end_date),
@@ -360,13 +362,15 @@ class Project_Model extends Model
                 ->leftJoin(LOC, 's.location_id', '=', LOC . '.id')
                 ->leftJoin(DEPT, 's.department', '=', DEPT . '.id')
                 ->leftJoin(UNT, 's.plant_id', '=', UNT . '.id')
+                ->leftJoin(PRO, 's.project_title', '=', PRO . '.id')
                 ->where('s.status', '=', '1');
             $query->select(
                 's.*',
                 DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
                 DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
                 DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
-                DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name")
+                DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+                DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name")
             );
             if (in_array($user_type, $MeetingPermission['view_supadmin'])) {
                 $query->where('s.status', '1');

@@ -175,7 +175,7 @@
                                         </div>
                                         <div class="card p-3">
                                             <div class="container-bg p-9">
-                                                <h5>Meeting Details</h5>
+                                                <h5>Project Details</h5>
                                             </div>
                                             <div class="card-body p-0">
                                                 <div class="table-responsive table-bordered">
@@ -526,7 +526,7 @@
                                                             <div class="col-md-12 competency-details">
                                                                 <div class="row">
                                                                     <div class="col-md-4 mt-2">
-                                                                        <label class="mb-2">Image Upload</label>
+                                                                        <label class="mb-2">Upload</label>
                                                                         <div class="form-group form-input">
                                                                             <div class="fileinput fileinput-new"
                                                                                 data-provides="fileinput">
@@ -548,6 +548,9 @@
                                                                                             name="useeafterfix[]"
                                                                                             class="form-control other_competency_certi"
                                                                                             accept="image/*,application/pdf"><br>
+                                                                                              <p class="mini-txt">Accepts only PDF, DOC,
+                                                                                                DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                                            </p>
                                                                                 </div>
                                                                             </div>
                                                                             <span class="error fileuploaderror"></span>
@@ -746,6 +749,9 @@
                                 <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                                 <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
+                                <p class="mini-txt">Accepts only PDF, DOC,
+                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                </p>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>
                         </div>
