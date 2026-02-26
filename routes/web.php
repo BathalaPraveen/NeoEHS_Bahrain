@@ -1136,6 +1136,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [RiskmatrixController::class, 'delete']);
                 Route::get('/export/excel', [RiskmatrixController::class, 'exportExcel']);
                 Route::get('/export/pdf', [RiskmatrixController::class, 'exportPdf']);
+                Route::post('/unique', [RiskmatrixController::class, 'uniqueCheck']);
             });
 
 

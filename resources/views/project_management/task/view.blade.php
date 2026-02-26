@@ -547,7 +547,7 @@
                                                                                         <input type="file"
                                                                                             name="useeafterfix[]"
                                                                                             class="form-control other_competency_certi"
-                                                                                            accept="image/*,application/pdf"><br>
+                                                                                            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"><br>
                                                                                               <p class="mini-txt">Accepts only PDF, DOC,
                                                                                                 DOCX, XLS, XLSX, JPG, JPEG, PNG files
                                                                                             </p>
