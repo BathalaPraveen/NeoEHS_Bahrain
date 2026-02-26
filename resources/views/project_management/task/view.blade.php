@@ -749,6 +749,9 @@
                                 <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                                 <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
+                                <p class="mini-txt">Accepts only PDF, DOC,
+                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                </p>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>
                         </div>
