@@ -55,6 +55,13 @@ class Hira_Atar_Controller extends Controller
     private $location;
     private $project;
     private $unit;
+
+
+    private $Hira_atar_images;
+    private $Hira_risk_flow;
+    private $Hira_hazard_modal;
+    private $Hira_cause_modal;
+    private $Hira_ex_risk_modal;
     private $UserRole;
     private $Designation;
     private $EmployeeType;
@@ -212,7 +219,7 @@ public function view(Request $request)
             ->where('trash', 'NO')
             ->get();
 
-
+        $Hira_atar_status = Hira_atar_status;
 
         $data = array(
             'atarData' => $atarData,
@@ -229,6 +236,7 @@ public function view(Request $request)
             'gethirafinalApproval' => $gethirafinalApproval,
             'hiracastatus' => $hiracastatus,
             'gethirafinalApproval' => $gethirafinalApproval,
+            'Hira_atar_status' => $Hira_atar_status,
         );
         // dd($risks);
         return view('admin.hira_management.atar_view', $data);
