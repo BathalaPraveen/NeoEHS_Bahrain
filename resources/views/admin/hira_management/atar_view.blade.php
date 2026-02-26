@@ -712,7 +712,7 @@
                                                                     <div class="col-md-12 competency-details">
                                                                         <div class="row">
                                                                             <div class="col-md-4 mt-2">
-                                                                                <label class="mb-2">Image Upload</label>
+                                                                                <label class="mb-2 require">Image Upload</label>
                                                                                 <div class="form-group form-input">
                                                                                     <div class="fileinput fileinput-new"
                                                                                         data-provides="fileinput">
