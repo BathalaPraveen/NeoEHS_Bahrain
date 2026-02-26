@@ -398,6 +398,9 @@
 
 @push('script')
 <script type="text/javascript" nonce="projectcab">
+    $(document).on('click', '#contractoradd .submit-buttons', function(e) {
+        e.stopImmediatePropagation(); 
+    });
     $.validator.addMethod(
         "pattern",
         function(value, element, param) {
@@ -938,8 +941,24 @@
             if (!contIdValid || !emailValid) {
                 valid = false;
             }
-            if (valid) {
-                $('#contractoradd')[0].submit();
+           if (valid) {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Do you want to submit?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#0cac1a',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No'
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+                        $('#contractoradd')[0].submit();
+                    }
+
+                });
+
             } else {
                 console.log("Form validation failed.");
             }
