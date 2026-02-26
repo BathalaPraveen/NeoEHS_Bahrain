@@ -399,7 +399,7 @@
 @push('script')
 <script type="text/javascript" nonce="projectcab">
     $(document).on('click', '#contractoradd .submit-buttons', function(e) {
-        e.stopImmediatePropagation();
+        e.stopImmediatePropagation(); 
     });
     $.validator.addMethod(
         "pattern",
@@ -941,7 +941,7 @@
             if (!contIdValid || !emailValid) {
                 valid = false;
             }
-            if (valid) {
+           if (valid) {
                 Swal.fire({
                     title: 'Are you sure?',
                     text: "Do you want to submit?",

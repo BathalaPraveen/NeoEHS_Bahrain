@@ -695,15 +695,15 @@ html, body {
                     $("#hiraadd").submit();
                 }
             });
-            $(".submit-buttons").on("click", function(e) {
+           $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();
                 initializeValidation(false);
                 if ($("#hiraadd").valid()) {
                     $("#action_type").val(1);
-                    $("#hiraadd").submit();
+                    $(this).off("click");
+                    this.click();
                 }
             });
-
         });
 
 
