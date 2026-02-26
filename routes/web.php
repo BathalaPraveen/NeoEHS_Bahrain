@@ -253,6 +253,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/unique', [DesignationController::class, 'Uniquecheck']);
                 Route::get('/sampledownload', [DesignationController::class, 'DownloadSample']);
                 Route::post('import/submit', [DesignationController::class, 'importSubmit']);
+                Route::get('/ajax-list/{roleId}/{id}', [DesignationController::class, 'list']);
             });
 
             // employee master
@@ -1139,6 +1140,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [RiskmatrixController::class, 'delete']);
                 Route::get('/export/excel', [RiskmatrixController::class, 'exportExcel']);
                 Route::get('/export/pdf', [RiskmatrixController::class, 'exportPdf']);
+                Route::post('/unique', [RiskmatrixController::class, 'uniqueCheck']);
             });
 
 

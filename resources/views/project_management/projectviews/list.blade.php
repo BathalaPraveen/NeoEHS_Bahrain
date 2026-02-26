@@ -131,7 +131,7 @@
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Project Title</th>
+                                        <th>Project</th>
                                         <th>Start Date</th>
                                         <th>End Date</th>
                                         <th>{{ __('common.status') }}</th>
@@ -312,8 +312,8 @@ $(function () {
                         name: 'department_name',
                     },
                     {
-                        data: 'project_title',
-                        name: 'project_title',
+                        data: 'project_name',
+                        name: 'project_name',
                     },
                     {
                         data: 'sdate',
