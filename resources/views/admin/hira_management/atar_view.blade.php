@@ -223,6 +223,7 @@
                                                                     Assign Details</b></div>
                                                             <div class="card-body p-0">
                                                                 <div class="table-responsive table-bordered">
+                                                                    {{dd($atarlogstatus)}}
                                                                     @foreach ($atarlogstatus as $lgesc)
                                                                         <table class="table mt-2"
                                                                             style="width: 100%; margin-bottom: 0;">
