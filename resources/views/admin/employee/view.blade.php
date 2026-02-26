@@ -166,7 +166,7 @@
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;" colspan ="4">
                                                             {{ getProjectname(isset($employee->project) ? $employee->project : '-') }}
-                                                        </td> 
+                                                        </td>
                                                     </tr>
                                                 </tbody>
                                             </table>
