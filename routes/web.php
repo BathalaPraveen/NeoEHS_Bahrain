@@ -154,7 +154,7 @@ Route::middleware(['securityheader'])->group(function () {
             Route::get('dashboard', [DashboardController::class, 'indexDashboard']);
             Route::get('dashboard/AdminDisplayCardDashboard', [DashboardController::class, 'AdminDisplayCardDashboard']);
 
-          
+
             Route::group(['prefix' => 'admin/login_slider/'], function () {
                 Route::get('add', [LoginPageImagesController::class, 'add']);
                 Route::post('add/submit', [LoginPageImagesController::class, 'store']);
@@ -253,6 +253,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/unique', [DesignationController::class, 'Uniquecheck']);
                 Route::get('/sampledownload', [DesignationController::class, 'DownloadSample']);
                 Route::post('import/submit', [DesignationController::class, 'importSubmit']);
+                Route::get('/ajax-list/{roleId}/{id}', [DesignationController::class, 'list']);
             });
 
             // employee master
@@ -417,6 +418,10 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/export/excel', [ContractorController::class, 'exportExcel']);
                 Route::get('/export/pdf', [ContractorController::class, 'ExportPdf']);
                 Route::get('view', [ContractorController::class, 'view']);
+                Route::post('/getContractor', [ContractorController::class, 'getContractor']);
+                Route::post('/activate', [ContractorController::class, 'contractorActivate']);
+                Route::post('/Deactivate', [ContractorController::class, 'contractorDeActivate']);
+                Route::post('/password', [ContractorController::class, 'passwordstore']);
             });
 
 
@@ -1135,6 +1140,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [RiskmatrixController::class, 'delete']);
                 Route::get('/export/excel', [RiskmatrixController::class, 'exportExcel']);
                 Route::get('/export/pdf', [RiskmatrixController::class, 'exportPdf']);
+                Route::post('/unique', [RiskmatrixController::class, 'uniqueCheck']);
             });
 
 

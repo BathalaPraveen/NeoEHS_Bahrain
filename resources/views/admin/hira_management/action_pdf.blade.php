@@ -278,11 +278,20 @@
 
                         <td class="risk-small">{{ $risk->fk_risk_rate ?? '-' }}</td>
 
-                        <td>
-                            <div
-                                style="width:35px;height:18px;border:1px solid #ddd;background:{{ $risk->fk_risk_level_col_code ?? '#fff' }}">
-                            </div>
-                            <span>{{ $risk->fk_risk_level_col_code ?? '' }}</span>
+                        <td style="text-align:center; vertical-align:middle;">
+
+                            <table cellpadding="0" cellspacing="0" style="margin:auto; border-collapse:collapse;">
+                                <tr>
+                                    <td style="
+                                        width:28px;
+                                        height:16px;
+                                        background-color: {{ $risk->fk_risk_level_col_code ?? '#ffffff' }};
+                                        border:1px solid #000;
+                                    ">
+                                    </td>
+                                </tr>
+                            </table>
+
                         </td>
 
                         <td>

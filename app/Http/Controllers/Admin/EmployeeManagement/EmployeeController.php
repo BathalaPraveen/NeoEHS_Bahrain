@@ -527,8 +527,12 @@ class EmployeeController extends Controller
     public function employeedeActivate(Request $request)
     {
         $id = $request->id;
+        // dd( $id);
         try {
             $this->employee->employeedeActivate($id);
+
+            $this->User->userActivate($id);
+
             return response()->json(['status' => 'success', 'msg' => 'Employee De-Activated'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);

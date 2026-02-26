@@ -140,7 +140,7 @@
 </table>
 <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Meeting Details</td>
+        <td colspan="4" class="section-header">Project Details</td>
     </tr>
 
     <tr>

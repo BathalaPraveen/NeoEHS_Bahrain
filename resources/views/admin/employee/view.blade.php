@@ -112,6 +112,40 @@
                                                             {{ getEmployeetype(isset($employee->employee_type) ? $employee->employee_type : '-') }}
                                                         </td>
                                                     </tr>
+                                                    <tr>
+                                                        <td style="width: 20%; text-align: left;">
+                                                            <b>Date of Birth</b>
+                                                        </td>
+                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                        <td style="width: 25%; text-align: left;">
+                                                            {{ $employee->dob ? Displaydateformat($employee->dob) : '-' }}
+                                                        </td>
+
+                                                        <td style="width: 20%; text-align: left;">
+                                                            <b>Phone Number</b>
+                                                        </td>
+                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                        <td style="width: 25%; text-align: left;">
+                                                            {{ isset($employee->mobile_no) ? $employee->mobile_no : '-' }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="width: 20%; text-align: left;">
+                                                            <b>Experience</b>
+                                                        </td>
+                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                        <td style="width: 25%; text-align: left;">
+                                                            {{ isset($employee->experience) ? $employee->experience : '-' }}
+                                                        </td>
+
+                                                        <td style="width: 20%; text-align: left;">
+                                                            <b>Nationality</b>
+                                                        </td>
+                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                        <td style="width: 25%; text-align: left;">
+                                                            {{ isset($employee->nationality) ? $employee->nationality : '-' }}
+                                                        </td>
+                                                    </tr>
                                                 </tbody>
                                             </table>
                                         </div>
@@ -159,14 +193,14 @@
                                                             {{ getDepartment(isset($employee->department) ? $employee->department : '-') }}
                                                         </td>
                                                     </tr>
-                                                    <tr >
-                                                       <td style="width: 20%; text-align: left;">
+                                                    <tr>
+                                                        <td style="width: 20%; text-align: left;">
                                                             <b>{{ __('common.proj_name') }}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
-                                                        <td style="width: 25%; text-align: left;" colspan ="4">
+                                                        <td style="width: 25%; text-align: left;" colspan="4">
                                                             {{ getProjectname(isset($employee->project) ? $employee->project : '-') }}
-                                                        </td> 
+                                                        </td>
                                                     </tr>
                                                 </tbody>
                                             </table>

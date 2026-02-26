@@ -803,7 +803,7 @@
                             required: "Activity Details is Required"
                         },
                         issue_no: {
-                            required: "Issue No Description is Required"
+                            required: "Issue No is Required"
                         },
                         issue_date: {
                             required: "Issue Date required"
