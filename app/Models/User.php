@@ -146,6 +146,25 @@ class User extends Authenticatable
         $data = $this->create($data);
         return $data;
     }
+
+     public function contactorUpdate($user_id)
+    {
+        $request = request();
+        $data = array(
+            'name' => $request->cont_name,
+            'email' => $request->cont_email_id,
+            'username' => $request->cont_id,
+            'user_type' => 2,
+            'role' => ROLE_CONTRACTOR,
+            'company_id' => decryptId($request->cont_company),
+            'location_id' => decryptId($request->cont_location),
+            'unit_id' => decryptId($request->cont_unit),
+            'department_id' => decryptId($request->cont_dept),
+            'mobile' => $request->cont_phone_no,
+            'updated_by' => Auth::id()
+        );
+        return $this->where('id', $user_id)->update($data);
+    }
     public function passwordstore($id)
     {
         $request = request();

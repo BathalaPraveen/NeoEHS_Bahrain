@@ -331,6 +331,7 @@ class ContractorController extends Controller
 
         try {
             $contractor_id = decryptId($request->contractor_id);
+            $user_id = $request->user_id;
             $rules = [
                 'cont_id' => 'required|numeric',
                 'cont_name' => 'required|string|max:255',
@@ -378,6 +379,7 @@ class ContractorController extends Controller
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
+            $userdataUpdate =  $this->User->contactorUpdate($user_id);
             $this->contractor->updatecontractor($contractor_id);
             $file = $request->file('competency_certi');
             // dd($request->file('competency_certi'));
@@ -493,6 +495,7 @@ class ContractorController extends Controller
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
+                __("common.status"),
                 __("common.created_date"),
             ];
 
@@ -506,6 +509,7 @@ class ContractorController extends Controller
                 $export[] =  getLocationname($data->cont_location);
                 $export[] =  getUnitname($data->cont_unit);
                 $export[] =  getDepartment($data->cont_dept);
+                $export[] = $data->status == 1 ? 'Pending' : ($data->status == 2 ? 'Active' : ($data->status == 3 ? 'De-Active' : 'Unknown'));
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
@@ -535,6 +539,7 @@ class ContractorController extends Controller
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
+                __("common.status"),
                 __("common.created_date"),
             ];
             $data = array(

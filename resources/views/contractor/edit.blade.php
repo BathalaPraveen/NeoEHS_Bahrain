@@ -64,7 +64,8 @@
                                                 id="card-header-box">Basic Details</label>
                                             <input type="hidden" name="contractor_id" id="contractor_id"
                                                 value="{{ encryptId($contractor->id) }}">
-
+                                            <input type="hidden" name="user_id" id="user_id"
+                                                        class="form-control" value="{{ $contractor->user_id }}">
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.contract_id') }}</label>
