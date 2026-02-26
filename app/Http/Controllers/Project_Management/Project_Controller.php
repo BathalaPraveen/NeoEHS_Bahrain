@@ -20,6 +20,7 @@ use App\Models\Project_Management\Project_Employee_model;
 use App\Models\Project_Management\Project_Model;
 use App\Models\Project_Management\Project_Task_Model;
 use App\Models\Project_Management\Project_Status_Model;
+use App\Models\Admin\Master\Project;
 
 use Illuminate\Support\Facades\DB;
 use Exception;
@@ -38,6 +39,7 @@ class Project_Controller extends Controller
     private $task_project;
     private $pro_status;
     private $company;
+    private $Project_MAS;
 
 
     public function __construct()
@@ -46,6 +48,7 @@ class Project_Controller extends Controller
         $this->project = new Project_Model();
         $this->task_project = new Project_Task_Model();
         $this->unit = new Unit();
+        $this->Project_MAS = new Project();
         $this->department = new Department();
         $this->location = new Location();
         $this->employee = new Employee();
@@ -173,12 +176,13 @@ class Project_Controller extends Controller
     }
 
 
-    public function Add_Meetig()
+    public function Add_Project()
     {
         try {
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
+            $projectList  = $this->Project_MAS->select('id', 'project_name')->where('status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
@@ -192,6 +196,7 @@ class Project_Controller extends Controller
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
                 'user_id' => $user_id,
+                'projectList' => $projectList,
             );
             return view('project_management.projectviews.add', $data);
         } catch (Exception $ex) {
@@ -331,6 +336,7 @@ class Project_Controller extends Controller
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
+            $projectList  = $this->Project_MAS->select('id', 'project_name')->where('status', '1')->get();
             $data = [
                 'companyList' => $companyList,
                 'unitList' => $unitList,
@@ -346,6 +352,7 @@ class Project_Controller extends Controller
                 'selecteddepartment' => $selecteddepartment,
                 'selectedEmployee' => $selectedEmployee,
                 'decryptedDepartments' => $decryptedDepartments,
+                'projectList' => $projectList,
                 'action' => $action,
             ];
 
@@ -478,7 +485,7 @@ class Project_Controller extends Controller
             $data = [
                 'ProjectData' => $ProjectData,
                 'attendanceData' => $attendanceData,
-                'pagetitle' => "Project Pdf"
+                'pagetitle' => "Project"
             ];
             $property = [
                 'tempDir' => 'public/pdf/temp/',
