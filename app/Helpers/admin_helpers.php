@@ -362,7 +362,7 @@ if (!function_exists('getsequence')) {
             case 'role':
                 $count = UserRole::withoutGlobalScopes()->count();
                 $count = $count + 1;
-                $sequence = 'ROL-' . getautogen($count);
+                $sequence = 'ROLE-' . getautogen($count);
                 break;
 
             case 'businessUnitManagement':

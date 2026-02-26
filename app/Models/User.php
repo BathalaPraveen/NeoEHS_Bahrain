@@ -105,6 +105,7 @@ class User extends Authenticatable
             'email' => $request->email,
             'emp_id' => $request->emp_id,
             'username' => $request->emp_id,
+            'user_type' => 1,
             'role' => decryptId($request->role),
             'company_id' => decryptId($request->company_id),
             'location_id' => decryptId($request->location_id),
@@ -120,6 +121,49 @@ class User extends Authenticatable
         // dd(\DB::getQueryLog());
 
         return $data;
+    }
+
+
+     public function contactorstore()
+    {
+        $request = request();
+        $uploadpath = '1736416275KPyBziuQg7.png';
+        $data = array(
+            'name' => $request->cont_name,
+            'email' => $request->cont_email_id,
+            'emp_id' => $request->cont_id,
+            'username' => $request->cont_id,
+            'role' => ROLE_CONTRACTOR,
+            'user_type' => 2,
+            'company_id' => decryptId($request->cont_company),
+            'location_id' => decryptId($request->cont_location),
+            'unit_id' => decryptId($request->cont_unit),
+            'department_id' => decryptId($request->cont_dept),
+            'mobile' => $request->cont_phone_no,
+            'profile_image' => $uploadpath,
+            'created_by' => Auth::id(),
+        );
+        $data = $this->create($data);
+        return $data;
+    }
+
+     public function contactorUpdate($user_id)
+    {
+        $request = request();
+        $data = array(
+            'name' => $request->cont_name,
+            'email' => $request->cont_email_id,
+            'username' => $request->cont_id,
+            'user_type' => 2,
+            'role' => ROLE_CONTRACTOR,
+            'company_id' => decryptId($request->cont_company),
+            'location_id' => decryptId($request->cont_location),
+            'unit_id' => decryptId($request->cont_unit),
+            'department_id' => decryptId($request->cont_dept),
+            'mobile' => $request->cont_phone_no,
+            'updated_by' => Auth::id()
+        );
+        return $this->where('id', $user_id)->update($data);
     }
     public function passwordstore($id)
     {
@@ -137,9 +181,31 @@ class User extends Authenticatable
         $data = array(
             'password_text' =>'User@' . $id,
             'password' => Hash::make('User@' . $id),
+            'status' => 1,
         );
         return $this->where('username', $id)->update($data);
     }
+     public function contractoractivatepassword($id)
+    {
+        $request = request();
+        $contid=$request->id;
+        $data = array(
+            'password_text' =>'Contractor@' . $contid,
+            'password' => Hash::make('Contractor@' . $contid),
+            'status' => 1,
+        );
+        return $this->where('id', $id)->update($data);
+    }
+       public function contractorpasswordupdate($id)
+    {
+        $request = request();
+        $data = array(
+            'password_text' => $request->password,
+            'password' => Hash::make($request->password),
+        );
+        return $this->where('id', $id)->update($data);
+    }
+
     public function getFirstLoginUser($user_id)
     {
         try {
@@ -155,6 +221,7 @@ class User extends Authenticatable
             'name' => $request->emp_name,
             'email' => $request->email,
             'username' => $request->emp_id,
+            'user_type' => 1,
             'role' => decryptId($request->role),
             'company_id' => decryptId($request->company),
             'location_id' => decryptId($request->location),
@@ -175,7 +242,20 @@ class User extends Authenticatable
         return $this->where('id', $id)->update($update_data);
     }
 
-
+ public function userActivate($id)
+    {
+        $update_data = array(
+            'status' => 0,
+        );
+        return $this->where('emp_id', $id)->update($update_data);
+    }
+    public function ContractorDeActivate($id)
+    {
+        $update_data = array(
+            'status' => 0,
+        );
+        return $this->where('id', $id)->update($update_data);
+    }
     public function selectOne($id)
     {
         $data = $this->select(USRS . '.*', COMP . '.company_name', DEPT . '.department_name', UNT . '.unit_name', USR_ROLE . '.role_name', LOC . '.location_name', DES . '.designation_name')

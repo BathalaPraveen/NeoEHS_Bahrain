@@ -302,7 +302,7 @@
                                                     <div id="fileuploadrow" class="row">
                                                         <div class="fileinput fileinput-new" data-provides="fileinput">
                                                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                                                <img src="{{ asset('/assets/images/photo.png') }}" />
+                                                                <img src="{{ asset('assets/images/photo.png') }}" />
                                                             </div>
                                                             <div style="margin-right: 5px;">
                                                                 <span class="btn-file" style="display: inline-block;">
@@ -353,7 +353,7 @@
                                                             <label>Competency Certificate</label>
                                                             <div class="fileinput fileinput-new" data-provides="fileinput">
                                                                 <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                                                    <img src="{{ asset('/assets/images/photo.png') }}" />
+                                                                    <img src="{{ asset('assets/images/photo.png') }}" />
                                                                 </div>
                                                                 <div style="margin-right: 5px;">
                                                                     <span class="btn-file" style="display: inline-block;">
@@ -398,6 +398,9 @@
 
 @push('script')
 <script type="text/javascript" nonce="projectcab">
+    $(document).on('click', '#contractoradd .submit-buttons', function(e) {
+        e.stopImmediatePropagation();
+    });
     $.validator.addMethod(
         "pattern",
         function(value, element, param) {
@@ -500,7 +503,7 @@
         let newFields = `
                 <div class="row mt-2 competency-row" style="border: 2px solid rgb(238, 100, 21); border-radius: 5px; padding: 10px;">
                     <div>
-                    <a href="javascript:void(0);" 
+                    <a href="javascript:void(0);"
                         class="remove-btn btn btn-danger float-end mr-2 shadow-sm d-flex align-items-center justify-content-center"
                         style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
                             <i class="fa fa-minus"></i>
@@ -539,7 +542,7 @@
                             <label>Competency Certificate</label>
                             <div class="fileinput fileinput-new" data-provides="fileinput">
                                 <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                    <img src="{{ asset('public/assets/images/photo.png') }}" />
+                                    <img src="{{ asset('assets/images/photo.png') }}" />
                                 </div>
                                 <div style="margin-right: 5px;">
                                     <span class="btn-file" style="display: inline-block;">
@@ -939,10 +942,27 @@
                 valid = false;
             }
             if (valid) {
-                $('#contractoradd')[0].submit();
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Do you want to submit?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#0cac1a',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No'
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+                        $('#contractoradd')[0].submit();
+                    }
+
+                });
+
             } else {
                 console.log("Form validation failed.");
             }
+
         });
     });
 </script>

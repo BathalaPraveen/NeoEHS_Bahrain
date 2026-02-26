@@ -418,6 +418,10 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/export/excel', [ContractorController::class, 'exportExcel']);
                 Route::get('/export/pdf', [ContractorController::class, 'ExportPdf']);
                 Route::get('view', [ContractorController::class, 'view']);
+                Route::post('/getContractor', [ContractorController::class, 'getContractor']);
+                Route::post('/activate', [ContractorController::class, 'contractorActivate']);
+                Route::post('/Deactivate', [ContractorController::class, 'contractorDeActivate']);
+                Route::post('/password', [ContractorController::class, 'passwordstore']);
             });
 
 
