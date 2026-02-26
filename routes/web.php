@@ -418,6 +418,10 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/export/excel', [ContractorController::class, 'exportExcel']);
                 Route::get('/export/pdf', [ContractorController::class, 'ExportPdf']);
                 Route::get('view', [ContractorController::class, 'view']);
+                Route::post('/getContractor', [ContractorController::class, 'getContractor']);
+                Route::post('/activate', [ContractorController::class, 'contractorActivate']);
+                Route::post('/Deactivate', [ContractorController::class, 'contractorDeActivate']);
+                Route::post('/password', [ContractorController::class, 'passwordstore']);
             });
 
 
@@ -660,7 +664,7 @@ Route::middleware(['securityheader'])->group(function () {
                 // Project
                 Route::get('project/list', [Project_Controller::class, 'index']);
                 Route::post('project/list', [Project_Controller::class, 'index']);
-                Route::get('/add', [Project_Controller::class, 'Add_Meetig']);
+                Route::get('/add', [Project_Controller::class, 'Add_Project']);
                 Route::post('/add/submit', [Project_Controller::class, 'Store']);
                 Route::post('/acknowldge/submit', [Project_Controller::class, 'ack_store']);
                 Route::post('/actionTaken/submit', [Project_Controller::class, 'action_taken']);

@@ -1309,30 +1309,50 @@
                 });
             @endif
         });
-    </script>
+</script>
 
-    <script>
+
+<script>
     document.addEventListener('click', function(e) {
-
         const submitBtn = e.target.closest('.submit-buttons');
         if (!submitBtn) return;
-
         const form = submitBtn.closest('form');
         if (!form) return;
-
-        // Prevent normal submit
         e.preventDefault();
-
-        // If jQuery validation exists
         if (typeof $ !== 'undefined' && $(form).data('validator')) {
+            const validator = $(form).data('validator');
 
-            // Check validation
-            if (!$(form).valid()) {
-                return; // Stop if invalid
+            if (!validator.form()) {
+                return; 
             }
+
+            if (validator.pendingRequest > 0) {
+
+                const wait = setInterval(function() {
+
+                    if (validator.pendingRequest === 0) {
+
+                        clearInterval(wait);
+
+                        if (validator.form()) {
+                            showSwal(submitBtn, form);
+                        }
+
+                    }
+
+                }, 100);
+
+                return;
+            }
+
         }
 
-        // Show SweetAlert
+        showSwal(submitBtn, form);
+
+    });
+
+    function showSwal(submitBtn, form) {
+
         Swal.fire({
             title: 'Are you sure?',
             text: "Do you want to submit?",
@@ -1345,14 +1365,16 @@
         }).then((result) => {
 
             if (result.isConfirmed) {
-
-                // Disable button to prevent double submit
                 submitBtn.disabled = true;
                 form.submit();
             }
+
         });
-    });
-    </script>
+
+    }
+</script>
+
+
     <script>
         var deleteUrl = "{{ $delete_url ?? '' }}";
         $(document).on('click', '.recordDelete1', function() {

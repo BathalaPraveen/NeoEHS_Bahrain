@@ -93,6 +93,7 @@ class AppServiceProvider extends ServiceProvider
         defined('ROLE_TRAINER') or define('ROLE_TRAINER', 13);
         defined('ROLE_DEPT_HEAD') or define('ROLE_DEPT_HEAD', 14);
         defined('ROLE_REVIEWER') or define('ROLE_REVIEWER', 15);
+        defined('ROLE_CONTRACTOR') or define('ROLE_CONTRACTOR', 16);
 
         defined('COMP') or define('COMP', 'company_management');
         defined('LOC') or define('LOC', 'masters_location');

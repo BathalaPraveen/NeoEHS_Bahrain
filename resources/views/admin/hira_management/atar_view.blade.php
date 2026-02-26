@@ -50,7 +50,7 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">ATAR[HIRA] Managementt</li>
+                            <li class="breadcrumb-item">ATAR[HIRA] Management</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('hira_atar/list') }}"
                                     class="">ATAR[HIRA] Management List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">view</li>
@@ -108,6 +108,7 @@
                                                         <div class="container-bg p-9">
                                                             <b>Basic Details</b>
                                                         </div>
+                                                        {{-- @dd($atarData); --}}
                                                         <div class="card-body p-0">
                                                             <div class="table-responsive table-bordered">
                                                                 <table class="table"
@@ -204,6 +205,15 @@
                                                                                 {{ strip_tags($atarData->atar_recommended) }}
                                                                             </td>
                                                                         </tr>
+                                                                         <tr>
+                                                                            <td style="width: 20%; text-align: left;">
+                                                                                <b>Status</b></td>
+                                                                            <td style="width: 5%; text-align: center;">:
+                                                                            </td>
+                                                                             <td style="width: 75%; text-align: left;" colspan="4" >
+                                                                              {!! Hira_atar_status[$atarData->atar_app_status] ?? '<label class="btn btn-xs btn-secondary">Unknown</label>' !!}
+                                                                            </td>
+                                                                        </tr>
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -273,7 +283,7 @@
                                                                                         :</td>
                                                                                     <td
                                                                                         style="width: 25%; text-align: left;">
-                                                                                        {{ Displaydatetimeformat($lgesc->fk_atar_man_new_target_datetime) }}
+                                                                                        {{ Displaydatetimeformat($lgesc->log_created_date) }}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>

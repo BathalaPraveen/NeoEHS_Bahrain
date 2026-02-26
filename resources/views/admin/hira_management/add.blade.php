@@ -614,7 +614,7 @@ html, body {
                             required: "Activity Details is Required"
                         },
                         issue_no: {
-                            required: "Issue No Description is Required",
+                            required: "Issue No is Required",
                         },
                         issue_date: {
                             required: "Issue Date required"
@@ -695,15 +695,15 @@ html, body {
                     $("#hiraadd").submit();
                 }
             });
-            $(".submit-buttons").on("click", function(e) {
+           $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();
                 initializeValidation(false);
                 if ($("#hiraadd").valid()) {
                     $("#action_type").val(1);
-                    $("#hiraadd").submit();
+                    $(this).off("click");
+                    this.click();
                 }
             });
-
         });
 
 
