@@ -664,7 +664,7 @@ Route::middleware(['securityheader'])->group(function () {
                 // Project
                 Route::get('project/list', [Project_Controller::class, 'index']);
                 Route::post('project/list', [Project_Controller::class, 'index']);
-                Route::get('/add', [Project_Controller::class, 'Add_Meetig']);
+                Route::get('/add', [Project_Controller::class, 'Add_Project']);
                 Route::post('/add/submit', [Project_Controller::class, 'Store']);
                 Route::post('/acknowldge/submit', [Project_Controller::class, 'ack_store']);
                 Route::post('/actionTaken/submit', [Project_Controller::class, 'action_taken']);
