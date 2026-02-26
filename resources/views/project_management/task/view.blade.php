@@ -346,8 +346,8 @@
                                                                             <td>No attachments</td>
                                                                         @endif
                                                                     </tr>
-
                                                                     @foreach ($matchingFiles->slice(1) as $file)
+                                                                    
                                                                         @php
                                                                             $ext = strtolower(
                                                                                 pathinfo(
