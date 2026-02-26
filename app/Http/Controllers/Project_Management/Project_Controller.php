@@ -286,7 +286,7 @@ class Project_Controller extends Controller
                         'module' => 7,
                         'style' => 'font-size: 1rem;'
                     )),
-                    'web_link' => admin_url('project_management/view/' . encryptId($notfid)),
+                    'web_link' => admin_url('acknowledgeForm/view/' . encryptId($notfid)),
                     'assigned_user' => implode(',', [$project_data['reporter_id'], $project_data['team_members']]),
                     'created_by' => Auth::id(),
                 );
@@ -408,7 +408,7 @@ class Project_Controller extends Controller
                     'module' => 7,
                     'style' => 'font-size: 1rem;'
                 )),
-                'web_link' => admin_url('project_management/view/' . encryptId($notfid)),
+                'web_link' => admin_url('acknowledgeForm/view/' . encryptId($notfid)),
                 'assigned_user' => implode(',', [$project_data['reporter_id'], $project_data['team_members']]),
                 'created_by' => Auth::id(),
             );
