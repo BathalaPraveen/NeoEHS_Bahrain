@@ -3700,12 +3700,12 @@ function DisplayInspectionListStatus($status)
 }
 
 if (!function_exists('getInspStatus')) {
- 
+
     function getInspStatus($userid)
     {
- 
+
         $Obs_status = DB::table(INS_MON_STATUS)->select('status_text')->where('status_id', $userid)->where('trash', 'NO')->first();
- 
+
         if ($Obs_status == null) {
             return '';
         } else {
@@ -3732,12 +3732,12 @@ if (!function_exists('getInsRiskLevel')) {
     }
 }
 if (!function_exists('getProject')) {
- 
+
     function getProject($userid)
     {
- 
+
         $project_name = DB::table(MAS_PROJ)->select('project_name')->where('project_id', $userid)->where('project_status', '1')->first();
- 
+
         if ($project_name == null) {
             return '';
         } else {
@@ -5082,17 +5082,20 @@ function getAuditClause($id)
 if (!function_exists('getRoleName')) {
     function getRoleName($roleId)
     {
-        $userRole = string_to_array($roleId); // assuming it converts "3,4,5" to [3,4,5]
-        $roles = [];
-
-        foreach ($userRole as $role) {
-            $roleData = DB::table('template_user_role')->select('role_name')->where('id', $role)->first();
-            if ($roleData) {
-                $roles[] = $roleData->role_name;
-            }
+        if (empty($roleId)) {
+            return '-';
         }
+        if (is_array($roleId)) {
+            $userRole = $roleId;
+        } else {
+            $userRole = explode(',', $roleId);
+        }
+        $roles = DB::table('template_user_role')
+            ->whereIn('id', $userRole)
+            ->pluck('role_name')
+            ->toArray();
 
-        return implode(', ', $roles);
+        return !empty($roles) ? implode(', ', $roles) : '-';
     }
 }
 
@@ -5844,7 +5847,7 @@ if (!function_exists('getEmployeedata')) {
                     'emp.*',
                     'des.designation_name as designation_name'
                 )
-                ->first(); 
+                ->first();
         }
     }
 }
