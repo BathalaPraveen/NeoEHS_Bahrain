@@ -277,7 +277,7 @@ class Project_Controller extends Controller
                 );
                 $notfid = $project_data['project_id'];
                 $message = 'New Project has been created';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 7,
@@ -401,7 +401,7 @@ class Project_Controller extends Controller
             );
             $notfid = $project_data['project_id'];
             $message = 'The Project has been Updated';
-            $img = url('public/assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
                 'module_type' => 7,
@@ -696,7 +696,7 @@ class Project_Controller extends Controller
                 );
                 $notfid = $task['task_id'];
                 $message = 'Activity of the CA has been assigned';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 7,
