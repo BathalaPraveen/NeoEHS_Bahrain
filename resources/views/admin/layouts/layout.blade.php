@@ -1309,7 +1309,8 @@
                 });
             @endif
         });
-    </script>
+</script>
+
 
 <script>
     document.addEventListener('click', function(e) {
@@ -1371,7 +1372,9 @@
         });
 
     }
-    </script>
+</script>
+
+
     <script>
         var deleteUrl = "{{ $delete_url ?? '' }}";
         $(document).on('click', '.recordDelete1', function() {

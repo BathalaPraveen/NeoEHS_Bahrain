@@ -50,7 +50,7 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">ATAR[HIRA] Managementt</li>
+                            <li class="breadcrumb-item">ATAR[HIRA] Management</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('hira_atar/list') }}"
                                     class="">ATAR[HIRA] Management List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">view</li>
@@ -272,7 +272,7 @@
                                                                                         :</td>
                                                                                     <td
                                                                                         style="width: 25%; text-align: left;">
-                                                                                        {{ Displaydatetimeformat($lgesc->fk_atar_man_new_target_datetime) }}
+                                                                                        {{ Displaydatetimeformat($lgesc->log_created_date) }}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
