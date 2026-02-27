@@ -483,10 +483,7 @@
                                                 + Add Row
                                             </button>
                                         </div>
-
-
                                     </div>
-
                             </div>
                             <div class="row card-bottom d-flex">
                                 <div class="col-12 mt-2 mb-3 text-center">

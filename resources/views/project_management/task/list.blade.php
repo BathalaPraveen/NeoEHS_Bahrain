@@ -524,8 +524,10 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-            $(document).on('click', '#resetform', function() {
+            $(document).on('click', '#resetform', function () {
                 $('#formsearch .select2').val('');
+                $('#start_date').val('');
+                $('#end_date').val('');
                 $('#formsearch .select2').trigger('change');
                 setTimeout(function() {
                     table.draw();

@@ -481,8 +481,13 @@ $(function () {
     });
 
     $(document).on('click', '#resetform', function () {
-        $('#formsearch .select2').val('').trigger('change');
-        $('.datatable-list').DataTable().draw();
+        $('#formsearch .select2').val('');
+        $('#start_date').val('');
+        $('#end_date').val('');
+        $('#formsearch .select2').trigger('change');
+        setTimeout(function() {
+            table.draw();
+        }, 150);
     });
 
 });
