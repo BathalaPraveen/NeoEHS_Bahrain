@@ -71,14 +71,12 @@
                                     <div class="position-relative">
                                         <h5 class="card-title">Maintanence Report List</h5>
                                     </div>
-                                 
+
                                 </div>
                             </div>
                             <hr />
                             <div class="card">
                                 <div class="card-body">
-
-
                                     <div class="table-responsive">
                                         <table id="datatable-list"
                                             class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
