@@ -589,6 +589,7 @@ class Policy_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
+            $approvelog=$this->polyapplog->finalactionviewdata( $id);
             $data = array(
                 'PolicyData' => $PolicyData,
                 'referenceimage' => $referenceimage,
@@ -596,6 +597,7 @@ class Policy_Controller extends Controller
                 'user_id' => $user_id,
                 'user_type' => $user_type,
                 'user' => $user,
+                'approvelog' => $approvelog,
             );
             return view('policy_management.policy.view', $data);
         } catch (Exception $error) {
