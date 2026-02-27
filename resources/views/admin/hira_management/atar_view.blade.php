@@ -211,7 +211,7 @@
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                              <td style="width: 75%; text-align: left;" colspan="4" >
-                                                                              {!! Hira_atar_status[$atarData->atar_app_status] ?? '<label class="btn btn-xs btn-secondary">Unknown</label>' !!}
+                                                                             {{ strip_tags(Hira_atar_status[$atarData->atar_app_status] ?? 'Unknown') }}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
