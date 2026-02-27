@@ -1415,7 +1415,6 @@ if (!function_exists('getEmployeeprojectid')) {
         $projectid = DB::table(MAS_EMP)->select('project')->where('user_id', $userid)->where('trash', 'NO')->first();
 
         if ($projectid == null) {
-            return '';
             return null;
         } else {
             return $projectid->project;
