@@ -211,7 +211,7 @@
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                              <td style="width: 75%; text-align: left;" colspan="4" >
-                                                                              {!! Hira_atar_status[$atarData->atar_app_status] ?? '<label class="btn btn-xs btn-secondary">Unknown</label>' !!}
+                                                                             {{ strip_tags(Hira_atar_status[$atarData->atar_app_status] ?? 'Unknown') }}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -233,7 +233,6 @@
                                                                     Assign Details</b></div>
                                                             <div class="card-body p-0">
                                                                 <div class="table-responsive table-bordered">
-                                                                    {{dd($atarlogstatus)}}
                                                                     @foreach ($atarlogstatus as $lgesc)
                                                                         <table class="table mt-2"
                                                                             style="width: 100%; margin-bottom: 0;">
@@ -707,13 +706,13 @@
                                                                     <div class="col-md-12 mt-2 float-end">
                                                                         <span
                                                                             class="btn btn-xs btn-success float-end addMorcerti"><i
-                                                                                class="fa fa-plus-square"> Add
-                                                                                More</i></span>
+                                                                                class="fa fa-plus-square"></i> Add
+                                                                                More</span>
                                                                     </div>
                                                                     <div class="col-md-12 competency-details">
                                                                         <div class="row">
                                                                             <div class="col-md-4 mt-2">
-                                                                                <label class="mb-2 require">Image Upload</label>
+                                                                                <label class="mb-2 require">Upload</label>
                                                                                 <div class="form-group form-input">
                                                                                     <div class="fileinput fileinput-new"
                                                                                         data-provides="fileinput">

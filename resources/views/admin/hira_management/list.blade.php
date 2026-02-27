@@ -136,7 +136,7 @@
 
 
                                             <div class="col-md-3 form-input">
-                                                <label class="form-label">{{ __('common.end_date') }}</label>
+                                                <label class="form-label">{{ __('common.end_date') }}d</label>
                                                 <input type="text" name="end_date" id="end_date"
                                                     class="form-control end_date">
                                             </div>
@@ -547,6 +547,27 @@
                 table.draw();
             }, 150);
         });
+    });
+
+   $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
+        });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
     });
 </script>
 @endpush

@@ -36,7 +36,7 @@ class Observation_Category extends Controller
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
 
-                            $btn .= '<a href="javascript:void(0);" class="recordDelete" data-id="' . encryptId($row->hse_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->hse_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
 
@@ -58,7 +58,7 @@ class Observation_Category extends Controller
          $data = array(
             'delete_url' => admin_url('observation_category/delete'),
         );
-        return view('admin.observation.observation_category.list');
+        return view('admin.observation.observation_category.list',$data);
     }
     public function Store(Request $request)
     {
@@ -201,6 +201,24 @@ class Observation_Category extends Controller
                 );
         } catch (Exception $ex) {
             report($ex);
+        }
+    }
+
+     public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $hse_cat = $request->hse_cat;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->observation_category->uniqueCheck($hse_cat);
+            } else {
+                $id = decryptId($id);
+                $record = $this->observation_category->ExistuniqueCheck($hse_cat, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
         }
     }
 

@@ -39,7 +39,7 @@ use App\Models\Admin\Observation\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Admin\Observation\ObservationUpdateEmail;
-use App\Mail\observationCaemail;
+use App\Mail\ObservationCaEmail;
 use App\Mail\observationEPCApproval;
 use App\Mail\observationPCApproval;
 use App\Mail\Observation\CronObsEmail;
