@@ -83,6 +83,7 @@ class Hira_atar_flow extends Model
             ATAR_FLOW_HIRA . '.atar_report_datetime',
             ATAR_FLOW_HIRA . '.atar_final_tar_date_time',
             ATAR_FLOW_HIRA . '.atar_app_status',
+            ATAR_FLOW_HIRA . '.atar_assign_hod_date',
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
             DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
