@@ -125,6 +125,7 @@ class AppServiceProvider extends ServiceProvider
             'plant_head' => [2], // plant_head
             'listadd' => [2, 5, 6, 8, 9, 11],
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
+            'approve_final' => [8],
 
             'fix' => [3], // Normal User
             'verifier' => [6], // Verifier

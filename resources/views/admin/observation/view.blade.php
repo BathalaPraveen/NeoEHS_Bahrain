@@ -254,7 +254,7 @@
 
                                     @if ($image->isNotEmpty())
                                     <div class="mt-4">
-                                        <label class="form-label">Uploaded Images</label>
+                                        <label class="form-label">Upload</label>
                                         <div class="image-gallery">
                                             @foreach ($image as $images)
                                             <div class="image-thumbnail">
@@ -378,7 +378,7 @@
                                                 <div class="view-data">{{ $status->fk_obs_ca_desc }}</div>
                                             </div>
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Uploaded Images</label>
+                                                <label class="form-label">Uploads</label>
                                                 @php
                                                 $filteredImages = $actionimage->where('fk_ca_log_id', $status->ca_log_id);
                                                 @endphp
@@ -576,7 +576,7 @@
                                         <div class="col-md-12 competency-details">
                                             <div class="row">
                                                 <div class="col-md-4 mt-2">
-                                                    <label class="mb-2">Image Upload</label>
+                                                    <label class="mb-2">Upload</label>
                                                     <div class="form-group form-input">
                                                         <div class="fileinput fileinput-new" data-provides="fileinput">
                                                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -590,6 +590,9 @@
                                                                 </span>
                                                             </div>
                                                         </div>
+                                                         <p class="mini-txt">Accepts only PDF, DOC,
+                                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                                </p>
                                                         <span class="error fileuploaderror"></span>
                                                     </div>
                                                 </div>
@@ -862,7 +865,7 @@
                             return this.value !== "";
                         }).length === 0;
                     },
-                    extension: "jpg|jpeg|png|gif|bmp",
+                     extension: "jpg|jpeg|png|gif|bmp|pdf|doc|docx|xls|xlsx",
                 },
                 obs_hsse_es_type_id: {
                     required: true
@@ -888,8 +891,8 @@
                     required: "{{ __('Reason required') }}"
                 },
                 'useeafterfix[]': {
-                    required: "{{ __('Image upload is required') }}",
-                    extension: "Please upload a valid image (jpg, jpeg, png, gif, bmp).",
+                    required: "{{ __('upload is required') }}",
+                    extension: "Please upload a valid image (PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG, GIF, BMP).",
                 },
                 obs_hsse_es_type_id: {
                     required: "{{ __('Reason required') }}"

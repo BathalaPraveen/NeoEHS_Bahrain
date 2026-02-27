@@ -18,10 +18,10 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use App\Models\Admin\Incident\Atar\Atar_Inc_Img_Upl;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\incident\InvestigationStoreEmail;
-use App\Mail\incident\InvestigationUpdateEmail;
-use App\Mail\incident\InvestigationApprovalsEmail;
-use App\Mail\incident\InvestigationAtarSend;
+use App\Mail\Incident\InvestigationStoreEmail;
+use App\Mail\Incident\InvestigationUpdateEmail;
+use App\Mail\Incident\InvestigationApprovalsEmail;
+use App\Mail\Incident\InvestigationAtarSend;
 
 
 

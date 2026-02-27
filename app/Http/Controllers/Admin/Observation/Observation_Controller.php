@@ -39,7 +39,7 @@ use App\Models\Admin\Observation\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Admin\Observation\ObservationUpdateEmail;
-use App\Mail\observationCaemail;
+use App\Mail\ObservationCaEmail;
 use App\Mail\observationEPCApproval;
 use App\Mail\observationPCApproval;
 use App\Mail\Observation\CronObsEmail;
@@ -221,9 +221,10 @@ class Observation_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             // dd($user);
+
             $userRole = getUserRoleName($user_id);
             $username = getUsername($user_id);
-            $Designation = getUserdesignation($user_id);
+            $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
 
             $risk_rating = [
