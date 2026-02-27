@@ -82,6 +82,7 @@ class Policy_Main_Model extends Model
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(POLI_TYP . '.policy_type', 'LIKE', '%' . $search . '%');
             });
               $query->orWhereDate(POLI_MAIN . '.created_at', DBdatetimeformat($search));
@@ -239,14 +240,15 @@ class Policy_Main_Model extends Model
                 ->whereDate('assign.end_date', '>=', $today);
         }
         // Search
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
+        if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
                 $query->orWhere(POLI_MAIN . '.unique_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
+                     ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(POLI_TYP . '.policy_type', 'LIKE', '%' . $search . '%');
             });
              $query->orWhereDate(POLI_MAIN . '.created_at', DBdatetimeformat($search));
