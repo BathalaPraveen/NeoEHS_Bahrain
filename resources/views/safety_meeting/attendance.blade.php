@@ -228,15 +228,14 @@
                                                 </div>
                                                 <div class="card-body">
                                                     <div class="row viewpage">
-                                                        <div class="col-12 table-responsive table-bordered">
-                                                            <table class="table "
-                                                                style="width: 100%; margin-bottom: 0;">
-                                                                <thead>
+                                                        <div class="col-12 table-responsive">
+                                                            <table class="table table-bordered text-center align-middle mb-0">
+                                                                <thead class="table-light">
                                                                     <tr>
-                                                                        <th>S.No</th>
-                                                                        <th>Employee Id</th>
-                                                                        <th>Employee Name</th>
-                                                                        <th>Attendance (Present / Absent)</th>
+                                                                        <th class="text-center">S.No</th>
+                                                                        <th class="text-center">Employee Id</th>
+                                                                        <th class="text-center">Employee Name</th>
+                                                                        <th class="text-center">Attendance (Present / Absent)</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
