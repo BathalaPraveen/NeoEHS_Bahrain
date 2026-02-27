@@ -417,6 +417,7 @@
 
                     let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
+                    let statusIds = data.map(item => item.status_id);
                     let total = values.reduce((a, b) => a + b, 0);
 
                     if (total === 0) {
@@ -460,23 +461,12 @@
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
 
-                                    let selectedStatus =
-                                        chartContext.w.globals.labels[config.dataPointIndex];
+                                    let selectedStatusId = statusIds[config.dataPointIndex];
 
-                                    let statusMap = {
-                                        'Scheduled': 1,
-                                        'In Progress': 2,
-                                        'Over Due': 3,
-                                        'Completed': 4,
-
-                                    }
-
-                                    let task_status = statusMap[selectedStatus];
-
-                                    if (task_status === undefined) return;
+                                    if (selectedStatusId === undefined) return;
 
                                     let params = new URLSearchParams({
-                                        app_status: task_status,
+                                        app_status: selectedStatusId,
                                         company: company_id,
                                         location: location_id,
                                         unit: unit_id,
