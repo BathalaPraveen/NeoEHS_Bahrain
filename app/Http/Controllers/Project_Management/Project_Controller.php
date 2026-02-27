@@ -610,7 +610,7 @@ class Project_Controller extends Controller
                 $export[] =  $data->location_name ?: '-';
                 $export[] =  $data->unit_name ?: '-';
                 $export[] =  $data->department_name ?: '-';
-                $export[] =  $data->project_title ?: '-';
+                $export[] =  $data->project_name ?: '-';
                 $export[] = Displaydateformat($data->sdate);
                 $export[] = Displaydateformat($data->edate);
                 $export[] =  $titileStat1;

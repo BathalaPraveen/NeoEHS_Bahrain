@@ -125,6 +125,17 @@ class Project_Model extends Model
 
             $query->where('s.created_at', '<=', $endDate);
         }
+        $search = $request->input('search.value');
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('s.project_unique_id', 'like', "%{$search}%")
+                ->orWhere(COMP . '.company_name', 'like', "%{$search}%")
+                ->orWhere(LOC . '.location_name', 'like', "%{$search}%")
+                ->orWhere(UNT . '.unit_name', 'like', "%{$search}%")
+                ->orWhere(DEPT . '.department_name', 'like', "%{$search}%")
+                ->orWhere(PRO . '.project_name', 'like', "%{$search}%");
+            });
+        }
         //dashboard filters
         if ($request->has('dashboard_comp') && $request->dashboard_comp) {
             $query = $query->where('s.company_id', decryptId($request->dashboard_comp));
@@ -416,6 +427,20 @@ class Project_Model extends Model
                 $query->where('s.created_at', '<=', $endDate);
             }
 
+            $search = $request->search ?? $request->input('search.value');
+
+            if (!empty($search)) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('s.project_unique_id', 'like', "%{$search}%")
+                    ->orWhere(COMP . '.company_name', 'like', "%{$search}%")
+                    ->orWhere(LOC . '.location_name', 'like', "%{$search}%")
+                    ->orWhere(UNT . '.unit_name', 'like', "%{$search}%")
+                    ->orWhere(DEPT . '.department_name', 'like', "%{$search}%")
+                    ->orWhere(PRO . '.project_name', 'like', "%{$search}%")
+                    ->orWhere('s.sdate', 'like', "%{$search}%")
+                    ->orWhere('s.edate', 'like', "%{$search}%");
+                });
+            }
 
             ///dashboard filters
             if ($request->has('dashboard_comp') && $request->dashboard_comp) {

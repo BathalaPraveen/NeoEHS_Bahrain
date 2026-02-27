@@ -441,14 +441,16 @@ class Project_Task_Model extends Model
             $query->where('s.assigned_to', $userid);
         }
 
-        if (!empty($search)) {
+         if (!empty($request->search)) {
+                $search = $request->search;
             $query->where(function ($query) use ($search) {
-                $query
-                    ->orWhere(PRO_TAS . '.task_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(PRO_TAS . '.task_assigner_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
+                $query->where('s.task_id', 'LIKE', "%{$search}%")
+                ->orWhere(COMP . '.company_name', 'LIKE', "%{$search}%")
+                ->orWhere(LOC . '.location_name', 'LIKE', "%{$search}%")
+                ->orWhere(UNT . '.unit_name', 'LIKE', "%{$search}%")
+                ->orWhere(DEPT . '.department_name', 'LIKE', "%{$search}%")
+                ->orWhere(PROJECTS . '.project_unique_id', 'LIKE', "%{$search}%")
+                ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%");
             });
         }
         if ($request->has('cont_company') && $request->cont_company) {
