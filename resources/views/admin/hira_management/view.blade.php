@@ -197,7 +197,7 @@
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">Reporter's Designation</label>
-                                            <div class="view-data">{{ getUserdesignation($hiraData->reporter_designation) }}</div>
+                                            <div class="view-data">{{ getUserdesignation($hiraData->reporter_designation_id) }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">Reported Date and Time</label>

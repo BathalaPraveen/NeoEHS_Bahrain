@@ -401,6 +401,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [Observation_Category::class, 'delete'])->middleware('role:observation_category,delete');
                 Route::get('/export/excel', [Observation_Category::class, 'exportExcel']);
                 Route::get('/export/pdf', [Observation_Category::class, 'exportPdf']);
+                Route::post('/unique', [Observation_Category::class, 'Uniquecheck']);
             });
 
 

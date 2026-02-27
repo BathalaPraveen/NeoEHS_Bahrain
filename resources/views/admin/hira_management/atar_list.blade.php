@@ -369,8 +369,8 @@
                     data: 'responsibe_person_name',
                     name: 'responsibe_person_name',
                 }, {
-                    data: 'atar_final_tar_date_time',
-                    name: 'atar_final_tar_date_time',
+                    data: 'atar_assign_hod_date',
+                    name: 'atar_assign_hod_date',
                 },
                 {
                     data: 'atar_report_datetime',
@@ -528,6 +528,27 @@
             setTimeout(function() {
                 table.draw();
             }, 150);
+        });
+
+        $(document).ready(function () {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
         });
     });
 </script>

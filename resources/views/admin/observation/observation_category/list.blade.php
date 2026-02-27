@@ -133,7 +133,7 @@
                             <input type="text" name="hse_cat" id="edit_hse_cat" class="form-control">
                         </div>
                         <div class="mb-2">
-                            <label class="form-label require">HSE Category Description</label>
+                            <label class="form-label">HSE Category Description</label>
                             <input type="text" name="hse_cat_desc" id="edit_hse_cat_desc" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -301,13 +301,24 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                               remote: {
+                            url: "{{ admin_url('observation_category/unique')}}",
+                            type: 'post',
+                            data: {
+                                hse_cat: function() {
+                                    return $('#hse_cat').val();
+                                },
+                                _token: '{{ csrf_token() }}'
+
+                            }
+                        }
                         },
-                        hse_cat_desc: {
-                            required: true,
-                            minlength: 3,
-                            maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
-                        },
+                        // hse_cat_desc: {
+                        //     required: true,
+                        //     minlength: 3,
+                        //     maxlength: 100,
+                        //     pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        // },
                     },
                     messages: {
                         hse_cat: {
@@ -315,13 +326,15 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                          remote: "HSE Category already exists"
+
                         },
-                        hse_cat_desc: {
-                            required: "HSE Category Description is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                        },
+                        // hse_cat_desc: {
+                        //     required: "HSE Category Description is required",
+                        //     minlength: "Minimum 3 characters required",
+                        //     maxlength: "Maximum 100 characters allowed",
+                        //     pattern: "The first three characters must be alphanumeric.",
+                        // },
                     },
                     errorElement: 'span',
                     errorPlacement: function(error, element) {

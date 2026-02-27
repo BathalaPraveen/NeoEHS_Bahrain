@@ -385,7 +385,7 @@ class Hira_Controller extends Controller
                                     'module_type'          => 14,
                                     'notification_message' => $message,
                                     'mobile_notification'  => json_encode($mobilePayload),
-                                    'web_link'             => 'hira/atar/view/' . encryptId($atar->atar_auto_id ?? $atar->atar_auto_id),
+                                    'web_link'             => 'hira_atar/view/' . encryptId($atar->atar_auto_id ?? $atar->atar_auto_id),
                                     'assigned_user'        => $assignedUser,
                                     'created_by'           => Auth::id(),
                                 ];
@@ -724,7 +724,7 @@ public function update(Request $request)
                     'module_type'          => 14,
                     'notification_message' => $message,
                     'mobile_notification'  => json_encode($mobilePayload),
-                    'web_link'             => 'hira/atar/view/' . encryptId($atar->atar_auto_id ?? $atar->atar_auto_id),
+                    'web_link'             => 'hira_atar/view/' . encryptId($atar->atar_auto_id ?? $atar->atar_auto_id),
                     'assigned_user'        => $assignedUser,
                     'created_by'           => Auth::id(),
                 ];
@@ -1236,10 +1236,10 @@ public function view(Request $request)
 
 
                if ($details['hirarc_flow_status'] == 3) {
-                 $message = 'Reviewer has  been "Approved" the HIRA - ' . ($details['hirarc_unique_id'] ?? '')  . ' and is "Waiting for Verifier Approval."';
+                 $message = 'HIRA-Reviewer has  been "Approved" the HIRA - ' . ($details['hirarc_unique_id'] ?? '')  . ' and is "Waiting for Verifier Approval."';
 
                 } else {
-                    $message = 'Reviewer has "Rejected"';
+                    $message = 'HIRA-Reviewer has "Rejected"';
                 }
 
                 $img = url('assets/images/notifcation.png');
@@ -1247,14 +1247,14 @@ public function view(Request $request)
                 $notificationMessage = getUsername($details['reported_hod_id']) . ' has ';
 
                 if ($details['hirarc_flow_status'] == 3) {
-                    $notificationMessage .= 'Approved and is Waiting for Verifier Approval';
+                    $notificationMessage .= 'HIRA-Approved and is Waiting for Verifier Approval';
 
                     $verifier = $this->getHiraVerifier($details['fk_company_id']);
 
                     $employeeId = array_unique($verifier);
 
                 } else {
-                    $notificationMessage .= 'Rejected';
+                    $notificationMessage .= 'HIRA -Verifier Rejected';
 
                      $employeeId = $details['reporter_id'];
                 }
@@ -1393,7 +1393,7 @@ public function view(Request $request)
                  $message = 'Verifier has been "Approved" the HIRA - ' . ($details['hirarc_unique_id'] ?? '')  . ' and is "Hira Completed."';
 
                 } else {
-                    $message = 'Verifier has "Rejected"';
+                    $message = 'HIRA-Verifier has "Rejected"';
                 }
 
                 $img = url('assets/images/notifcation.png');
