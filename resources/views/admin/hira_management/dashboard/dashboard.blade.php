@@ -353,7 +353,7 @@
             "") {
             var url = "{{ admin_url('hira/dashboard/hiraMonthwise') }}";
             $('#hiraMonthwise').html('');
-              let maxValue = Math.max(...formattedData.series[0].data);
+
             if (hiraMonthwisechart) {
                 hiraMonthwisechart.destroy();
                 hiraMonthwisechart = null;
@@ -372,6 +372,7 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
+                    let maxValue = Math.max(...formattedData.series[0].data);
                     if (
                         !formattedData ||
                         !formattedData.series ||
@@ -1121,7 +1122,6 @@
             start_date = "", end_date = "") {
             var url = "{{ admin_url('hira/dashboard/HiraAtarMonthchart') }}";
             $('#atarmonthwise').html('');
-            let maxValue = Math.max(...formattedData.series[0].data);
             if (atarMonthChart) {
                 atarMonthChart.destroy();
                 atarMonthChart = null;
@@ -1140,6 +1140,7 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
+                            let maxValue = Math.max(...formattedData.series[0].data);
                     if (
                         !formattedData ||
                         !formattedData.series ||
@@ -1207,7 +1208,7 @@
                                     hideOverlappingLabels: false
                                 }
                             },
-                            yaxis: {
+                           yaxis: {
                                 min: 0,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
