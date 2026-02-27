@@ -10,7 +10,10 @@
                 content: ' *';
                 color: red;
             }
-
+            html, body {
+            max-width: 100%;
+            overflow-x: hidden!important;
+            }
 
             .risk-table-wrapper {
                 overflow-x: auto;
@@ -31,8 +34,9 @@
 
             #risk_table input,
             #risk_table select {
-                min-width: 120px;
+                min-width: 150px;
             }
+
         </style>
     @endpush
 
@@ -284,7 +288,7 @@
                                                 </thead>
 
                                                 <tbody id="risk_body">
-                                                    @foreach ($risks as $i => $risk)
+                                                    @forelse($risks as $i => $risk)
                                                         <tr id="row_{{ $i }}">
 
                                                             <input type="hidden"
@@ -320,7 +324,7 @@
                                                             </td>
                                                             <td>
                                                                 <div id="hazard_block_{{ $i }}">
-                                                                    @foreach ($risk->hazards as $hz)
+                                                                    @forelse ($risk->hazards as $hz)
                                                                         <div class="d-flex mb-1 hazard-row"
                                                                             data-id="{{ $hz->haz_id }}">
                                                                             <input type="text"
@@ -333,13 +337,21 @@
                                                                             <button type="button"
                                                                                 class="btn btn-danger btn-sm remove-existing-hazard">-</button>
                                                                         </div>
-                                                                    @endforeach
-
-                                                                    <button type="button" class="btn btn-success btn-sm"
-                                                                        onclick="add_hazard({{ $i }})">+</button>
+                                                                      @empty
+                                                                        {{-- ✅ default empty box --}}
+                                                                        <div class="d-flex mb-1 hazard-row">
+                                                                            <input type="text"
+                                                                                name="risk[{{ $i }}][hazard_name][]"
+                                                                                class="form-control me-1"
+                                                                                value="">
+                                                                            <input type="hidden"
+                                                                                name="risk[{{ $i }}][haz_hidden_id][]"
+                                                                                value="">
+                                                                        </div>
+                                                                    @endforelse
+                                                                   <button type="button" class="btn btn-success btn-sm"  onclick="add_hazard({{ $i }})">+</button>
                                                                 </div>
                                                             </td>
-
                                                             <td>
                                                                 <select name="risk[{{ $i }}][severity]"
                                                                     id="seve_{{ $i }}" class="form-control"
@@ -383,7 +395,7 @@
                                                             </td>
                                                             <td>
                                                                 <div id="latest_action_block_{{ $i }}">
-                                                                    @foreach ($risk->latestActions as $la)
+                                                                    @forelse ($risk->latestActions as $la)
                                                                         <div class="d-flex mb-1 latest-action-row"
                                                                             data-id="{{ $la->cause_auto_id }}">
                                                                             <input type="text"
@@ -395,14 +407,24 @@
                                                                             <button type="button"
                                                                                 class="btn btn-danger btn-sm remove-existing-latest-action">-</button>
                                                                         </div>
-                                                                    @endforeach
+                                                                      @empty
+                                                                        <div class="d-flex mb-1">
+                                                                            <input type="text"
+                                                                                name="risk[{{ $i }}][latest_action][]"
+                                                                                class="form-control me-1"
+                                                                                value="">
+                                                                            <input type="hidden"
+                                                                                name="risk[{{ $i }}][latest_action_id][]"
+                                                                                value="">
+                                                                        </div>
+                                                                    @endforelse
                                                                     <button type="button" class="btn btn-success btn-sm"
                                                                         onclick="add_latest_action({{ $i }})">+</button>
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div id="required_action_block_{{ $i }}">
-                                                                    @foreach ($risk->requiredActions as $ra)
+                                                                    @forelse ($risk->requiredActions as $ra)
                                                                         <div class="d-flex mb-1 required-row"
                                                                             data-id="{{ $ra->control_auto_id }}">
                                                                             <input type="text"
@@ -414,7 +436,17 @@
                                                                             <button type="button"
                                                                                 class="btn btn-danger btn-sm remove-existing-required-action">-</button>
                                                                         </div>
-                                                                    @endforeach
+                                                                         @empty
+                                                                       <div class="d-flex mb-1 required-row">
+                                                                            <input type="text"
+                                                                                name="risk[{{ $i }}][required_action][]"
+                                                                                class="form-control me-1"
+                                                                                value="">
+                                                                            <input type="hidden"
+                                                                                name="risk[{{ $i }}][required_action_id][]"
+                                                                                value="">
+                                                                        </div>
+                                                                    @endforelse
                                                                     <button type="button" class="btn btn-success btn-sm"
                                                                         onclick="add_required_action({{ $i }})">+</button>
                                                                 </div>
@@ -473,7 +505,106 @@
 
 
                                                         </tr>
-                                                    @endforeach
+                                                    @empty
+                                                     <tr id="row_0">
+                                                        <td>
+                                                            <input type="text" name="risk[0][hira_no]" class="form-control">
+                                                        </td>
+
+                                                        <td style="width:170px">
+                                                            <input type="hidden" name="risk[0][department_old]" id="dept_old_0" value="">
+                                                            <select name="risk[0][department]" id="dept_0" class="form-control select2 specificDepartment_Risk">
+                                                                <option value="">Select Department</option>
+                                                            </select>
+                                                        </td>
+
+                                                        <td style="width:300px">
+                                                            <input type="text" name="risk[0][activity]" class="form-control">
+                                                        </td>
+
+                                                        <td style="width:300px">
+                                                            <div id="hazard_block_0">
+                                                                <div class="d-flex">
+                                                                    <input type="text" name="risk[0][hazard][]" class="form-control me-1">
+                                                                    <button type="button" class="btn btn-success btn-sm" onclick="add_hazard(0)">+</button>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+
+                                                        <td style="width:90px">
+                                                            <select name="risk[0][severity]" id="seve_0" class="form-control" onchange="getriskmatrix(0)">
+                                                                @foreach ($severity as $k => $v)
+                                                                    <option value="{{ $k }}">{{ $v }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </td>
+
+                                                        <td style="width:90px">
+                                                            <select name="risk[0][likelihood]" id="likel_0" class="form-control" onchange="getriskmatrix(0)">
+                                                                @foreach ($likelihood as $k => $v)
+                                                                    <option value="{{ $k }}">{{ $v }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </td>
+
+                                                        <td style="width:60px">
+                                                            <input type="hidden" name="risk[0][risk_rate]" id="risk_val_0">
+                                                            <div id="risk_val_show_0"></div>
+                                                        </td>
+
+                                                        <td style="width:60px">
+                                                            <input type="hidden" name="risk[0][color_code]" id="color_0">
+                                                            <div id="risk_clr_0" style="height:20px;"></div>
+                                                        </td>
+
+                                                        <td style="width:300px">
+                                                            <div id="latest_action_block_0">
+                                                                <div class="d-flex mb-1">
+                                                                    <input type="text" name="risk[0][latest_action][]" class="form-control me-1">
+                                                                    <button type="button" class="btn btn-success btn-sm" onclick="add_latest_action(0)">+</button>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+
+                                                        <td style="width:300px">
+                                                            <div id="required_action_block_0">
+                                                                <div class="d-flex mb-1">
+                                                                    <input type="text" name="risk[0][required_action][]" class="form-control me-1">
+                                                                    <button type="button" class="btn btn-success btn-sm" onclick="add_required_action(0)">+</button>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+
+                                                        <td style="width:100px">
+                                                            <select name="risk[0][hazard_status]" class="form-control select2">
+                                                                @foreach ($statusDatas as $k => $v)
+                                                                    <option value="{{ $k }}">{{ $v }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </td>
+
+                                                        <td style="width:220px">
+                                                            <select name="risk[0][recommendation]" class="form-control select2 recommendation" data-index="0">
+                                                                @foreach ($RecoCntrlDatas as $k => $vr)
+                                                                    <option value="{{ $k }}">{{ $vr }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <input type="text" name="risk[0][rec_yes_text]" class="form-control mt-1 rec-yes-text" id="rec_yes_0" placeholder="Enter Recommendation" style="display:none;">
+                                                        </td>
+
+                                                       <td style="width:100px">
+                                                            <select name="risk[0][status]" class="form-control select2">
+                                                                @foreach ($atarStatus as $k => $v)
+                                                                    <option value="{{ $k }}">{{ $v }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </td>
+
+                                                        <td>
+                                                            {{-- <button type="button" class="btn btn-danger btn-sm" onclick="remove_row(0)">X</button> --}}
+                                                        </td>
+                                                    </tr>
+                                                    @endforelse
                                                 </tbody>
                                             </table>
                                         </div>
@@ -483,7 +614,10 @@
                                                 + Add Row
                                             </button>
                                         </div>
+
+
                                     </div>
+
                             </div>
                             <div class="row card-bottom d-flex">
                                 <div class="col-12 mt-2 mb-3 text-center">
@@ -927,7 +1061,9 @@
 
                         if (old) $sel.val(old);
 
-                        $sel.trigger('change.select2');
+                          $sel.select2({ width: '100%' });
+
+                          $sel.trigger('change');
                     });
                 }
             });
@@ -943,7 +1079,7 @@
         });
 
 
-        let rowCount = {{ count($risks) }};
+        let rowCount = {{ max(count($risks), 1) }};
 
         function add_more() {
 
@@ -968,7 +1104,7 @@
             <div id="hazard_block_${i}">
                 <div class="d-flex mb-1">
                     <input type="text"
-                           name="risk[${i}][hazard][]"
+                           name="risk[${i}][hazard_name][]"
                            class="form-control me-1">
                     <button type="button"
                             class="btn btn-success btn-sm"
@@ -1458,7 +1594,7 @@
                         if (res.status) {
                             $tr.remove();
                             Swal.fire("Deleted!", res.msg || "Deleted successfully", "success");
-                            ensureMinOneRiskRow(); // ✅ update button visibility
+                            ensureMinOneRiskRow();
                         } else {
                             Swal.fire("Error!", res.msg || "Delete failed", "error");
                         }
