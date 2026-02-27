@@ -462,12 +462,33 @@
                 table.draw();
             });
             $(document).on('click', '#resetform', function() {
-                $('#formsearch .select2').val('');
-                $('#formsearch .select2').trigger('change');
-                setTimeout(function() {
-                    table.draw();
-                }, 150);
+                $('#formsearch .select2').val(null).trigger('change');
+                $('#formsearch .date-reset').val('').trigger('change');
+                $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
+                $('#start_date').val('');
+                $('#end_date').val('');
+                filterDashboard();
             });
+        });
+        $(document).ready(function () {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
         });
     </script>
 @endpush
