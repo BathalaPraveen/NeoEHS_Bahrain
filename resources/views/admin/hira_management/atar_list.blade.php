@@ -105,38 +105,38 @@
                                             </div>
 
 
-                                            <div class="col-md-3 mb-3 form-input">
-                                                        <div class="form-group form-input">
-                                                            <label class="form-label ">Responsible Person</label>
-                                                            <select name="hira_assigner_id" id="hira_assigner_id"
-                                                                class="form-control select2" style="width: 100%">
-                                                                <option value="">Select Responsible Person</option>
-                                                                @foreach ($employeeList as $employee)
-                                                                    <option value="{{ encryptId($employee->user_id) }}"
-                                                                        @if ($employee->emp_name == $employee->user_id) selected @endif>
-                                                                        {{ $employee->emp_name }}
-                                                                    </option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
-                                                    </div>
+                                            <div class="col-md-3 mb-3 form-input mt-2">
+                                                <div class="form-group form-input">
+                                                    <label class="form-label ">Responsible Person</label>
+                                                    <select name="hira_assigner_id" id="hira_assigner_id"
+                                                        class="form-control select2" style="width: 100%">
+                                                        <option value="">Select Responsible Person</option>
+                                                        @foreach ($employeeList as $employee)
+                                                            <option value="{{ encryptId($employee->user_id) }}"
+                                                                @if ($employee->emp_name == $employee->user_id) selected @endif>
+                                                                {{ $employee->emp_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
 
 
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
                                                 <input type="text" name="start_date" id="start_date"
                                                     class="form-control start_date">
                                             </div>
 
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.end_date') }}</label>
                                                 <input type="text" name="end_date" id="end_date"
                                                     class="form-control end_date">
                                             </div>
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.status') }}</label>
                                                 <select name="atar_app_status" id="atar_app_status"
                                                     class="form-control select2" style="width: 100%">
@@ -152,7 +152,7 @@
 
 
 
-                                            <div class="col-md-3 mt-3 mb-3 d-flex align-items-end gap-2">
+                                            <div class="col-md-3 mt-2 d-flex align-items-end gap-2">
                                                 <x-button-search class="me-2"></x-button-search>
                                                 <x-button-reset class=""></x-button-reset>
                                             </div>
