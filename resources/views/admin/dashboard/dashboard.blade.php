@@ -2857,6 +2857,7 @@
             },
             dataType: 'json',
             success: function(formattedData) {
+                 let maxValue = Math.max(...formattedData.series[0].data);
                 if (
                     !formattedData ||
                     !formattedData.series ||
@@ -2926,11 +2927,10 @@
                         },
                         yaxis: {
                             min: 0,
-                            max: Math.max(...formattedData.series[0].data),
-                            tickAmount: Math.max(...formattedData.series[0].data),
-                            forceNiceScale: false,
+                            tickAmount: maxValue <= 5 ? maxValue : 6,
+                            forceNiceScale: true,
                             labels: {
-                                formatter: function(val) {
+                                formatter: function (val) {
                                     return Number.isInteger(val) ? val : '';
                                 }
                             }
