@@ -221,9 +221,10 @@ class Observation_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             // dd($user);
+
             $userRole = getUserRoleName($user_id);
             $username = getUsername($user_id);
-            $Designation = getUserdesignation($user_id);
+            $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
 
             $risk_rating = [
