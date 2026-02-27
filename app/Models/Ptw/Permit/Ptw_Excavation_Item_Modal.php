@@ -93,6 +93,7 @@ class Ptw_Excavation_Item_Modal extends Model
         $remarks           = $request->item['remarks'] ?? [];
 
         //   dd($request);
+        $itemIdsByPrecaution = [];
 
         foreach ($precautionIds as $key => $precautionId) {
 

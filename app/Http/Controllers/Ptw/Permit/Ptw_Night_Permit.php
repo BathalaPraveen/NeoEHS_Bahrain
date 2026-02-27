@@ -661,7 +661,6 @@ class Ptw_Night_Permit extends Controller
                     'ptw_approved_by' => $ptw_night_permit->ptw_approved_by,
                     'ptw_valid_to' => $ptw_night_permit->ptw_valid_to,
                     'ptw_valid_from' => $ptw_night_permit->ptw_valid_from,
-                    'ptw_valid_from' => $ptw_night_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_night_permit->ptw_app_status,
                 ];
 
@@ -821,7 +820,6 @@ class Ptw_Night_Permit extends Controller
                     'ptw_approved_by' => $ptw_night_permit->ptw_approved_by,
                     'ptw_valid_to' => $ptw_night_permit->ptw_valid_to,
                     'ptw_valid_from' => $ptw_night_permit->ptw_valid_from,
-                    'ptw_valid_from' => $ptw_night_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_night_permit->ptw_app_status,
                 ];
                 if ($approve === "Approve") {
@@ -980,7 +978,6 @@ class Ptw_Night_Permit extends Controller
                     'ptw_project_id' => $ptw_night_permit->ptw_project_id,
                     'ptw_approved_by' => $ptw_night_permit->ptw_approved_by,
                     'ptw_valid_to' => $ptw_night_permit->ptw_valid_to,
-                    'ptw_valid_from' => $ptw_night_permit->ptw_valid_from,
                     'ptw_valid_from' => $ptw_night_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_night_permit->ptw_app_status,
                 ];

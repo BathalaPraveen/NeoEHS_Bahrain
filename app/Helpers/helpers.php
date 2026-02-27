@@ -1416,6 +1416,7 @@ if (!function_exists('getEmployeeprojectid')) {
 
         if ($projectid == null) {
             return '';
+            return null;
         } else {
             return $projectid->project;
         }
@@ -5246,7 +5247,7 @@ if (!function_exists('getMulEmpIds')) {
             ->get();
 
         if (!$Empautid->isEmpty()) {
-            return $Empautid->pluck('id')->toArray();
+            return $Empautid->pluck('user_id')->toArray();
         }
 
         return [];
@@ -5820,7 +5821,7 @@ if (!function_exists('getemployeesuserid')) {
     {
         $query = DB::table(MAS_EMP)
             ->select('*')
-            ->whereIn('id', $id)
+            ->whereIn('user_id', $id)
             ->where('trash', 'NO');
         return $query->get();
     }
