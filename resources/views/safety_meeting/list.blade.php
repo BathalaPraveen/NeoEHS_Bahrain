@@ -461,13 +461,14 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-            $(document).on('click', '#resetform', function() {
-                $('#formsearch .select2').val(null).trigger('change');
-                $('#formsearch .date-reset').val('').trigger('change');
-                $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
+            $(document).on('click', '#resetform', function () {
+                $('#formsearch .select2').val('');
                 $('#start_date').val('');
                 $('#end_date').val('');
-                filterDashboard();
+                $('#formsearch .select2').trigger('change');
+                setTimeout(function() {
+                    table.draw();
+                }, 150);
             });
         });
         $(document).ready(function () {
