@@ -611,12 +611,14 @@
 
 
 
-        $(".submit-buttons").on("click", function(e) {
+       $(".submit-buttons").on("click", function(e) {
+
             e.preventDefault();
+
             let isValid = true;
 
-            // Validate each row in the subcategory table
             $('#subcategory_table tr').each(function() {
+
                 const $row = $(this);
                 const dropdown = $row.find('select[name^="item[outcome]"]');
                 const notesInput = $row.find('textarea[name^="item[notes]"]');
@@ -624,40 +626,26 @@
                 const errorMessage = notesInput.siblings('.error-message');
                 const outcomeValue = dropdown.val();
 
-                // Reset error message initially
                 errorMessage.hide();
 
-                // Validation logic
                 if ((isChecked && notesInput.val().trim() === '') ||
-                    (!isChecked && (outcomeValue === '2' || outcomeValue === '1') && notesInput
-                        .val().trim() === '')) {
+                    (!isChecked && (outcomeValue === '2' || outcomeValue === '1') &&
+                    notesInput.val().trim() === '')) {
+
                     isValid = false;
                     errorMessage.show();
-                    // Scroll to first error
-                    if (isValid) {
-                        $('html, body').animate({
-                            scrollTop: $row.offset().top - 100
-                        }, 500);
-                    }
+
+                    $('html, body').animate({
+                        scrollTop: $row.offset().top - 100
+                    }, 500);
                 }
             });
 
-            // Set action type and validate
-            $("#action_type").val(1);
-
-
-            // Submit if valid
-            if (isValid && $("#inspectionadd").valid() && validateFieldGroup('.useeafterfix',
-                    'Image is required')) {
-                $("#inspectionadd").submit();
-            } else if (!isValid) {
-                Swal.fire({
-                    title: 'Validation Error',
-                    text: 'Please fill in all required fields',
-                    icon: 'error',
-                    confirmButtonText: 'OK'
-                });
+            if (isValid) {
+                $(this).off("click");
+                this.click();
             }
+
         });
 
 
