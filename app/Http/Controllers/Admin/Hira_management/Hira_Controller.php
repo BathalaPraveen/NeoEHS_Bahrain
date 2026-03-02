@@ -603,7 +603,7 @@ public function update(Request $request)
                 empty($row['severity']) &&
                 empty($row['likelihood']) &&
                 empty($row['risk_rate']) &&
-                empty(array_filter($row['hazard'] ?? [])) &&
+                empty(array_filter($row['hazard_name'] ?? [])) &&
                 empty(array_filter($row['required_action'] ?? [])) &&
                 empty(array_filter($row['latest_action'] ?? []));
 

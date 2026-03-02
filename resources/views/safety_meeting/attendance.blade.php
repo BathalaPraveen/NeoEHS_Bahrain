@@ -335,7 +335,8 @@
 
                     if (isValid) {
                         $("#action_type").val(1);
-                        $(".attendence").submit();
+                         $(this).off("click");
+                         this.click();
                     }
                 });
 
