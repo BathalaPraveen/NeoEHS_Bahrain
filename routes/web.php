@@ -1599,6 +1599,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/category/delete',  [Policy_Category_Controller::class, 'delete']);
                 Route::get('/category/export/pdf', [Policy_Category_Controller::class, 'exportPdf']);
                 Route::get('/category/export/excel', [Policy_Category_Controller::class, 'ExportExcel']);
+                Route::post('/unique', [Policy_Category_Controller::class, 'Uniquecheck']);
 
                 Route::get('/policy_type', [Policy_Type_Controller::class, 'index']);
                 Route::post('/policy_type', [Policy_Type_Controller::class, 'index']);
