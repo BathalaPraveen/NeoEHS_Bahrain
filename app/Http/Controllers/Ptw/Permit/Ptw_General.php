@@ -873,7 +873,6 @@ class Ptw_General extends Controller
                     'ptw_approved_by' => $ptw_general_main->ptw_approved_by,
                     'ptw_valid_to' => $ptw_general_main->ptw_valid_to,
                     'ptw_valid_from' => $ptw_general_main->ptw_valid_from,
-                    'ptw_valid_from' => $ptw_general_main->ptw_valid_from,
                     'ptw_app_status' => $ptw_general_main->ptw_app_status,
                 ];
                 if ($approve === "Approve") {
