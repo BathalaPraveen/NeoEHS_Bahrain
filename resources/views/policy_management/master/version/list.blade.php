@@ -242,7 +242,7 @@
                     table.draw();
                 }, 150);
             });
-      
+
         });
         $(document).ready(function() {
             function validateForms(formId) {
@@ -252,14 +252,37 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/
+                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            remote: {
+                                url: "{{ admin_url('policy/version/unique')}}",
+                                type: 'post',
+                                data: {
+                                    version: function() {
+                                        return $('#version').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
 ,
                         },
                         edit_version: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/
+                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            remote: {
+                                url: "{{ admin_url('policy/version/unique')}}",
+                                type: 'post',
+                                data: {
+                                    version: function() {
+                                        return $('#edit_version').val();
+                                    },
+                                    id: function() {
+                                        return $('#edit_id').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
 ,
                         },
                     },
@@ -269,12 +292,14 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Version already exists"
                         },
                         edit_version: {
                             required: "Version  is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Version already exists"
                         },
                     },
                     errorElement: 'span',
