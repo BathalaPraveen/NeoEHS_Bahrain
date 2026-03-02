@@ -20,7 +20,7 @@ use App\Http\Controllers\Inspection\Dashboard\Inspection_Dashboard;
 
 use App\Http\Controllers\Admin\Incident\{Event_Relate, Event_Type, FishboneAnalysis};
 use App\Http\Controllers\Admin\Hira_management\{RiskmatrixController, Hira_Controller, Hira_Atar_Controller, Hira_Dashboard_Controller};
-use App\Http\Controllers\Waste_Management\{Waste_category, Waste_Management_Controller, Waste_SubCategory, Waste_Uom, Waste_Vendor, Waste_Wastetype, Waste_Dashboard_Controller};
+use App\Http\Controllers\Waste_Management\{Waste_Category, Waste_Management_Controller, Waste_SubCategory, Waste_Uom, Waste_Vendor, Waste_Wastetype, Waste_Dashboard_Controller};
 use App\Http\Controllers\Document_management\{Document_Type, Document_Manage_Controller, Document_Assign_Controller, Document_Dashboard_Controller};
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\Incident\Incident_Reporting;
