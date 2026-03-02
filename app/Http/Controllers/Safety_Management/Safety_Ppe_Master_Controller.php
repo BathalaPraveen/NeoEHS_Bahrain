@@ -591,24 +591,30 @@ class Safety_Ppe_Master_Controller extends Controller
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
+
             $company_name = $request->company_name;
-            $edit_company_name = $request->edit_company_name;
             $id = $request->id;
+
             if (empty($id)) {
-                $record = $this->supplier->uniqueCheck($company_name);
-            }else{
+
+                // Add mode
+                $exists = $this->supplier
+                    ->where('company_name', $company_name)
+                    ->exists();
+
+            } else {
+
+                // Edit mode
                 $id = decryptId($id);
-                $record = $this->ExistuniqueCheck($edit_company_name, $id);
+
+                $exists = $this->supplier
+                    ->where('company_name', $company_name)
+                    ->where('supplier_un_id', '!=', $id)
+                    ->exists();
             }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return response()->json(true);
+
+            return response()->json(!$exists);
         }
-    }
-    public function ExistuniqueCheck($data,$id)
-    {
-            return $this->where('company_name',  $data)->where('supplier_un_id', '!=', $id)->get();
     }
 
     public function equipment_store(Request $request)

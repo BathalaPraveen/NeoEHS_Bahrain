@@ -406,10 +406,9 @@ class Safety_Ppe_Supplier_Model extends Model
     }
     public function UniqueCheck($data)
     {
-            if($data)
-            {
-                return $this->where(column: 'company_name', $data)->get();
-            }
+        if ($data) {
+            return $this->where('company_name', $data)->exists();
+        }
     }
     public function view($id)
     {

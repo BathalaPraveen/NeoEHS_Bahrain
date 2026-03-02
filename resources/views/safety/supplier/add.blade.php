@@ -166,62 +166,68 @@
     </div>
 @stop
 @push('script')
-    <script type="text/javascript" nonce="projectcab">
-        $(document).ready(function() {
-            $('#resetform').on('click', function(e) {
-                e.preventDefault();
-                location.reload();
-            });
-        });
-        $(document).ready(function() {
-            $(document).on('submit', '#supplier_form', function(e) {
-                e.preventDefault();
-            });
+<script type="text/javascript" nonce="projectcab">
+$(document).ready(function () {
 
+    $('#resetform').on('click', function(e) {
+        e.preventDefault();
+        location.reload();
+    });
 
-            $('#supplier_form').validate({
-                rules: {
-                    company_name: {
-                        required: true,
-                        minlength: 3,
-                        normalizer: function(value) {
-                            return $.trim(value);
+    $('#supplier_form').validate({
+
+        rules: {
+            company_name: {
+                required: true,
+                minlength: 3,
+                normalizer: function(value) {
+                    return $.trim(value);
+                },
+                remote: {
+                    url: "{{ admin_url('safety/ppe/supplier/unique') }}",
+                    type: "post",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        company_name: function () {
+                            return $('#company_name').val();
                         },
-
-                    },
-
-                },
-                messages: {
-                    company_name: {
-                        required: "Supplier Company Name is required",
-                        minlength: "Minimum 3 characters required"
-                    },
-
-                },
-                errorElement: 'span',
-                errorPlacement: function(error, element) {
-                    error.addClass('invalid-feedback');
-                    element.closest('.form-input').append(error);
-                },
-                highlight: function(element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function(element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                },
-                submitHandler: function(form) {
-                    if ($(form).valid()) {
-                        form
-                            .submit();
+                        id: function () {
+                            return $('#id').val(); // empty in add, filled in edit
+                        }
                     }
-                    return false;
                 }
-            });
+            }
+        },
 
+        messages: {
+            company_name: {
+                required: "Supplier Company Name is required",
+                minlength: "Minimum 3 characters required",
+                remote: "Supplier Company Name already exists"
+            }
+        },
 
+        errorElement: 'span',
 
+        errorPlacement: function(error, element) {
+            error.addClass('invalid-feedback');
+            element.closest('.form-input').append(error);
+        },
 
+        highlight: function(element) {
+            $(element).addClass('is-invalid');
+        },
 
-        });
-    </script>
+        unhighlight: function(element) {
+            $(element).removeClass('is-invalid');
+        },
+
+        submitHandler: function(form) {
+            form.submit();
+        }
+
+    });
+
+});
+</script>
 @endpush
