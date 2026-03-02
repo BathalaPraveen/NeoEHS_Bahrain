@@ -73,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add HSE Category</h5>
+                    <h5 class="modal-title" id="addLabel">Add Waste Category</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -274,6 +274,7 @@
                                     id: function() {
                                         return $('#edit_id').val();
                                     },
+                                     _token: "{{ csrf_token() }}",
                                     edit_was_main_cat_name: function() {
                                         return $('#edit_was_main_cat_name').val();
                                     }
