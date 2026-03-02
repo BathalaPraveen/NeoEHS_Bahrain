@@ -5152,8 +5152,6 @@ if (!function_exists('getIncRepStatus')) {
     }
 }
 
-
-
 if (!function_exists('getUserdesignation')) {
 
     function getUserdesignation($userid)
@@ -5210,7 +5208,6 @@ if (!function_exists('getemailbyrole')) {
     }
 }
 
-
 if (!function_exists('last_query')) {
     function last_query()
     {
@@ -5225,7 +5222,6 @@ if (!function_exists('last_query')) {
         );
     }
 }
-
 
 if (!function_exists('getcontractoremail')) {
 
