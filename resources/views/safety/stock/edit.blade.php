@@ -483,7 +483,7 @@
                         required: "Location is required"
                     },
                     cont_dept: {
-                        required: "Departmnet is required"
+                        required: "Department is required"
                     }
                 },
                 errorElement: 'span',

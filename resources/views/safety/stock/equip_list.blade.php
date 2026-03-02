@@ -200,14 +200,14 @@
                                                 <label class="form-label">Purchase Date
                                                 </label>
                                                 <input type="text" name="start_date" id="start_date"
-                                                    class="form-control">
+                                                    class="form-control start_date">
                                             </div>
                                         </div>
                                         <div class="col-md-3 ">
                                             <div class="form-group form-input">
                                                 <label class="form-label">Expiry Date</label>
                                                 <input type="text" id='end_date' name="end_date"
-                                                    class="form-control">
+                                                    class="form-control end_date">
                                             </div>
                                         </div>
                                         <div class="col-md-3 mt-3">
@@ -630,13 +630,35 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-            $(document).on('click', '#resetform', function() {
+            $(document).on('click', '#resetform', function () {
                 $('#formsearch .select2').val('');
+                $('#start_date').val('');
+                $('#end_date').val('');
                 $('#formsearch .select2').trigger('change');
                 setTimeout(function() {
                     table.draw();
                 }, 150);
             });
+        });
+        $(document).ready(function () {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
         });
     </script>
 @endpush
