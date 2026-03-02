@@ -66,7 +66,7 @@
                                 </div>
                                 <hr />
                                 <form id="supplier_form" novalidate method="POST"
-                                    action="{{ admin_url('safety/ppe/add_supplier/submit') }}" autocomplete="off"
+                                    action="{{ admin_url('safety/ppe/supplier/update') }}" autocomplete="off"
                                     enctype="multipart/form-data" novalidate>
                                     @csrf
                                     <div class="row m-1">
@@ -191,7 +191,23 @@
                 },
                 messages: {
                     company_name: {
-                        required: "Supplier Company Name is required"
+                        required: true,
+                        remote: {
+                                url: "{{ admin_url('safety/ppe/supplier/unique') }}",
+                                type: 'post',
+                                data: {
+                                    company_name: function() {
+                                        return $('#company_name').val();
+                                    },
+                                    id: function() {
+                                        return $('#id').val();
+                                    },
+                                     _token: "{{ csrf_token() }}",
+                                    company_name: function() {
+                                        return $('#company_name').val();
+                                    }
+                                }
+                            },
                     },
                 },
                 errorElement: 'span',

@@ -404,6 +404,13 @@ class Safety_Ppe_Supplier_Model extends Model
             return collect([]);
         }
     }
+    public function UniqueCheck($data)
+    {
+            if($data)
+            {
+                return $this->where(column: 'company_name', $data)->get();
+            }
+    }
     public function view($id)
     {
         $query = DB::table(PPE_SUP)
