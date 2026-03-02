@@ -5202,8 +5202,6 @@ if (!function_exists('getemailbyrole')) {
             ->where('trash', 'NO')
             ->pluck('email','id')
             ->toArray();
-
-        // dd($users);
         return $users;
     }
 }

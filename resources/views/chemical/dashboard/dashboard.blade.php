@@ -274,6 +274,26 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
+        $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
+        });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
+    });
         $(document).ready(function() {
             StockDisplayDashboardCount();
             IssueDisplayDashboardCount();
@@ -903,7 +923,7 @@
             let unit_id = $('#unit_id').val();
             let department_id = $('#department_id').val();
             let start_date = $('#start_date').val();
-        
+
             let end_date = $('#end_date').val();
 
             let form = $('<form>', {
