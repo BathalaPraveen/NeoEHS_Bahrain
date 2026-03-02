@@ -106,11 +106,11 @@ class Incident_Reporting extends Controller
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             // }
-                            if (CheckUserPermission('pdf')) {
+                            // if (CheckUserPermission('pdf')) {
                                 $btn .= ' <a href="' . admin_url('incident/reporting/pdf/' . encryptId($row->incident_id)) . '" class="" title="PDF">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
-                            }
+                            // }
                             $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->incident_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
