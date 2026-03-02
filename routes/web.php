@@ -1621,6 +1621,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/version/delete',  [Policy_Version_Controller::class, 'delete']);
                 Route::get('/version/export/pdf', [Policy_Version_Controller::class, 'exportPdf']);
                 Route::get('/version/export/excel', [Policy_Version_Controller::class, 'ExportExcel']);
+                Route::post('/version/unique', [Policy_Version_Controller::class, 'uniqueCheck']);
 
                 Route::get('/policylist', [Policy_Controller::class, 'index']);
                 Route::post('/policylist', [Policy_Controller::class, 'index']);

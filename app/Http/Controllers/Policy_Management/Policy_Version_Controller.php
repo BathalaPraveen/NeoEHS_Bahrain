@@ -202,4 +202,22 @@ class Policy_Version_Controller extends Controller
             report($ex);
         }
     }
+
+    public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $version = $request->version;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->poli_version->uniqueCheck($version);
+            } else {
+                $id = decryptId($id);
+                $record = $this->poli_version->ExistuniqueCheck($version, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 }
