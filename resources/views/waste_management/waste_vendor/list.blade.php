@@ -454,8 +454,8 @@
                 table.draw();
             });
             $(document).on('click', '#resetform', function() {
-                $('#formsearch .select 2').val('');
-                $('#formsearch .select 2').trigger('change');
+                $('#formsearch .select2').val('');
+                $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
 
