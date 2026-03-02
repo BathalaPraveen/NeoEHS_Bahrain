@@ -1293,7 +1293,7 @@ class Monthly_Controller extends Controller
                 'employeeList' => $employeeList,
                 'evidenceData' => $getEvidencedatas,
                 'monthly_status' => $monthly_status,
-                'pagetitle' => "Monthly Inspection Report",
+                'pagetitle' => "Inspection Report",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',

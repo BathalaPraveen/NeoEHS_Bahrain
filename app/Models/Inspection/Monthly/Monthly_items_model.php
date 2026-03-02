@@ -621,65 +621,67 @@ class Monthly_items_model extends Model
     }
 
     public function inspectionataropenclosedStatusCount(
-        $company_id = null,
-        $location_id = null,
-        $unit_id = null,
-        $department_id = null,
-        $start_date = null,
-        $end_date = null
-    ) {
+            $company_id = null,
+            $location_id = null,
+            $unit_id = null,
+            $department_id = null,
+            $start_date = null,
+            $end_date = null
+        ) {
 
-        $query = self::query()
-            ->where(INS_MON_ITEMS . '.trash', 'NO')
-            ->where(INS_MON_ITEMS . '.insp_status', '!=', 0);
+            $query = self::query()
+                ->where(INS_MON_ITEMS . '.trash', 'NO')
+                ->where(INS_MON_ITEMS . '.insp_status', '1') // match list()
+                ->where(INS_MON_ITEMS . '.insp_app_status', '!=', '0') // ADD THIS
+                ->where(INS_MON_ITEMS . '.send_to_atar', '1'); // ADD THIS
 
-        // Company Filter
-        if (!empty($company_id)) {
-            $query->where(INS_MON_ITEMS . '.insp_comp_id', decryptId($company_id));
+            // Company Filter
+            if (!empty($company_id)) {
+                $query->where(INS_MON_ITEMS . '.insp_comp_id', decryptId($company_id));
+            }
+
+            // Department Filter
+            if (!empty($department_id)) {
+                $query->where(INS_MON_ITEMS . '.insp_dept_id', decryptId($department_id));
+            }
+
+            // Date Filters
+            if (!empty($start_date)) {
+                $query->where(
+                    INS_MON_ITEMS . '.created_at',
+                    '>=',
+                    Carbon::parse($start_date)->startOfDay()
+                );
+            }
+
+            if (!empty($end_date)) {
+                $query->where(
+                    INS_MON_ITEMS . '.created_at',
+                    '<=',
+                    Carbon::parse($end_date)->endOfDay()
+                );
+            }
+
+            $results = $query
+                ->select(
+                    INS_MON_ITEMS . '.is_closed',
+                    DB::raw('COUNT(*) as total')
+                )
+                ->groupBy(INS_MON_ITEMS . '.is_closed')
+                ->pluck('total', 'is_closed')
+                ->toArray();
+
+            return [
+                [
+                    'status' => 'Open',
+                    'count'  => $results['0'] ?? 0
+                ],
+                [
+                    'status' => 'Closed',
+                    'count'  => $results['1'] ?? 0
+                ]
+            ];
         }
-
-        // Department Filter
-        if (!empty($department_id)) {
-            $query->where(INS_MON_ITEMS . '.insp_dept_id', decryptId($department_id));
-        }
-
-        // Date Filters
-        if (!empty($start_date)) {
-            $startDate = Carbon::parse($start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(INS_MON_ITEMS . '.created_at', '>=', $startDate);
-        }
-
-        if (!empty($end_date)) {
-            $endDate = Carbon::parse($end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(INS_MON_ITEMS . '.created_at', '<=', $endDate);
-        }
-
-        $results = $query
-            ->select(
-                INS_MON_ITEMS . '.is_closed',
-                DB::raw('COUNT(*) as total')
-            )
-            ->groupBy(INS_MON_ITEMS . '.is_closed')
-            ->pluck('total', 'is_closed')
-            ->toArray();
-        // dd($results);
-        return [
-            [
-                'status' => 'Open',
-                'count'  => $results[0] ?? 0
-            ],
-            [
-                'status' => 'Closed',
-                'count'  => $results[1] ?? 0
-            ]
-        ];
-    }
 
 
     public function inspectionriskratingStatusCount(
