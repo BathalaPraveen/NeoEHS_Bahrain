@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Monthly Inspection')
-@section('pageurl', admin_url('inspection_category/list'))
+@section('pageurl', admin_url('monthly_inspection/list'))
 @section('content')
     <style>
         .invalid-input {
@@ -289,7 +289,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('common.dept_name') }}</label>
-                                                <select name="cont_dept" id="cont_dept" class=" form-control select2"
+                                                <select name="cont_dept" id="cont_dept" disabled class=" form-control select2"
                                                     style="width: 100%">
                                                     <option value="">{{ __('common.select_dept') }}
                                                     </option>
@@ -299,14 +299,17 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Project </label>
+                                                <label class="form-label require">Project</label>
                                                 <select name="ins_project_id" id="ins_project_id" disabled
                                                     class="form-control select2" style="width: 100%">
+
                                                     <option value="">Select Project</option>
-                                                    <option value="NEOEHS"
-                                                        {{ $inspectionData->ins_project_id == '1' ? 'selected' : '' }}>
-                                                        1100MWac AHK Solar PV Independent Power Plant
-                                                    </option>
+                                                    @foreach ($projectList as $project)
+                                                        <option value="{{ encryptId($project->id) }}"
+                                                            {{ isset($inspectionData) && $inspectionData->ins_project_id == $project->id ? 'selected' : '' }}>
+                                                            {{ $project->project_name }}
+                                                        </option>
+                                                    @endforeach
                                                 </select>
                                             </div>
                                             <input type="hidden" name="ins_project_id" id="ins_project_id"

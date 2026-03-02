@@ -21,6 +21,7 @@ class MonthlyEscalation_log extends Model
         'fk_insp_supervisor_role_id',
         'fk_insp_supervisor_des_id',
         'fk_insp_supervisor_desc',
+        'insp_supervisor_risk_id',
         'fk_new_assigner_type_id',
         'fk_new_assigner_id',
         'fk_insp_new_target_date',
@@ -56,6 +57,7 @@ class MonthlyEscalation_log extends Model
         $insert_array = [
             "fk_insp_auto_main_id" => $request->insp_item_auto_id,
             "fk_insp_main_stat" => $prevStatus,
+            'insp_supervisor_risk_id' => $request->insp_risk_id,
             "fk_insp_supervisor_login_id" => $request->supperviser_reporter_id,
             "fk_insp_supervisor_role_id" => $request->insp_reporter_id,
             "fk_insp_supervisor_des_id" => $request->fk_insp_supervisor_des_id,
