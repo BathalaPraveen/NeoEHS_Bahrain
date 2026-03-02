@@ -52,7 +52,7 @@
                                 </div>
                                 <hr />
                                 <div class="basic-form">
-                                    <form method="POST" id="observationadd"
+                                    <form method="POST" id="wasteadd"
                                         action="{{ admin_url('waste_vendor/add/submit') }}" enctype="multipart/form-data">
                                         @csrf
                                         <div class="row">
@@ -246,21 +246,7 @@
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
-        CKEDITOR.replace('atar_desc', {
-            toolbar: [{
-                    name: 'basicstyles',
-                    items: ['Bold', 'Italic', 'Underline', 'Strike', 'RemoveFormat', 'Subscript', 'Superscript']
-                },
-                {
-                    name: 'paragraph',
-                    items: ['NumberedList', 'BulletedList']
-                },
-                {
-                    name: 'colors',
-                    items: ['TextColor', ]
-                }
-            ]
-        });
+
         $(document).ready(function() {
             $('#resetform').on('click', function(e) {
                 e.preventDefault();
@@ -345,177 +331,68 @@
         $.validator.setDefaults({
             ignore: []
         });
-        $(document).ready(function() {
-            function validateFieldGroup(selector, errorMessage) {
-                let isValid = true;
-                $(selector).each(function() {
-                    let field = $(this);
-                    let errorSpan = field.closest('.form-group').find('.useeafterfix_error');
-                    errorSpan.text('');
-                    field.removeClass('invalid-input');
-                    if (!field.val()) {
-                        errorSpan.text(errorMessage);
-                        field.addClass('invalid-input');
-                        isValid = false;
-                    }
-                });
-                return isValid;
+      $(document).ready(function() {
+
+    $('#wasteadd').validate({
+        ignore: [],
+        rules: {
+
+            cont_company: {
+                required: true
+            },
+            cont_location: {
+                required: true
+            },
+            cont_unit: {
+                required: true
+            },
+            cont_dept: {
+                required: true
+            },
+            vendor_name: {
+                required: true
+            },
+            main_category_id: {
+                required: true
             }
 
-            function initializeValidation(isDraft) {
-                $('#observationadd').validate({
-                    ignore: [],
-                    rules: {
-                        legal_comp_title: {
-                            required: !isDraft
-                        },
-                        legal_comp_freq: {
-                            required: !isDraft
-                        },
-                        legal_comp_type: {
-                            required: !isDraft
-                        },
-                        cont_company: {
-                            required: true
-                        },
-                        cont_location: {
-                            required: true
-                        },
-                        cont_unit: {
-                            required: true
-                        },
-                        cont_dept: {
-                            required: true
-                        },
-                        main_category_id: {
-                            required: true
-                        },
-                        atar_desc: {
-                            required: function() {
-                                if (isDraft) return false;
-                                return CKEDITOR.instances['atar_desc'].getData().trim() === '';
-                            },
-                            minlength: isDraft ? 0 : 5,
-                            maxlength: 600,
-                        },
-                        "useeafterfix[]": {
-                            required: !isDraft
-                        }
-                    },
-                    messages: {
-                        legal_comp_title: {
-                            required: "Select Title"
-                        },
-                        cont_company: {
-                            required: "Select Company"
-                        },
-                        cont_location: {
-                            required: "Select Location"
-                        },
-                        cont_unit: {
-                            required: "Select Unit"
-                        },
-                        cont_dept: {
-                            required: "Select Department"
-                        },
-                        main_category_id: {
-                            required: "Select Main Category"
-                        },
-                        atar_desc: {
-                            required: "Compliance Description is Required",
-                            minlength: "Minimum 5 characters required",
-                            maxlength: "Maximum 600 characters allowed",
-                        },
-                        // obs_risk_id: { required: "Select Risk Rating" },
-                        "useeafterfix[]": {
-                            required: ""
-                        }
-                    },
-                    errorElement: 'span',
-                    errorPlacement: function(error, element) {
-                        error.addClass('invalid-feedback');
-                        element.closest('.form-input').append(error);
-                    },
-                    highlight: function(element) {
-                        $(element).addClass('is-invalid');
-                    },
-                    unhighlight: function(element) {
-                        $(element).removeClass('is-invalid');
-                    },
-                    invalidHandler: function() {
-                        if (!isDraft) {
-                            validateFieldGroup('.useeafterfix', 'Image is required');
-                        }
-                    },
-                    submitHandler: function(form) {
-                        if (!isDraft) { // Only validate images for submit
-                            let fileValid = validateFieldGroup('.useeafterfix', 'Image is required');
-                            if (!fileValid) return false;
-                        }
-                        for (instance in CKEDITOR.instances) {
-                            CKEDITOR.instances[instance].updateElement();
-                        }
-                        form.submit();
-                    },
-                });
-                CKEDITOR.instances['atar_desc'].on('change', function() {
-                    $('#atar_desc').valid();
-                });
+        },
+        messages: {
+            cont_company: {
+                required: "Company Name is Required"
+            },
+            cont_location: {
+                required: "Location Name is Required"
+            },
+            cont_unit: {
+                required: "Unit Name is Required"
+            },
+            cont_dept: {
+                required: "Department Name is Required"
+            },
+            vendor_name: {
+                required: "Vendor Name is Required"
+            },
+            main_category_id: {  
+                required: "Vendor Category is Required"
             }
-            initializeValidation(false);
-            $("#drafted, .submit").on("click", function(e) {
-                e.preventDefault();
-                let actionType = $(this).attr("id") === "drafted" ? 0 : 1;
-                $("#action_type").val(actionType);
-                $('#observationadd').validate().destroy();
-                initializeValidation(actionType === 0);
-                let isValid = $("#observationadd").valid();
-                if (actionType === 1) {
-                    isValid = isValid && validateFieldGroup('.useeafterfix', 'Image is required');
-                }
-                if (isValid) {
-                    $("#observationadd").submit();
-                }
-            });
-            $(document).on('change', '.useeafterfix', function() {
-                if ($("#action_type").val() == 1) {
-                    validateFieldGroup('.useeafterfix', 'Image is required');
-                }
-            });
-            $(document).on('click', '.addMorcerti', function(e) {
-                e.preventDefault();
-                let newFields = `
-                    <div class="col-sm-4 mt-3">
-                        <span class="float-right removeCertinew"><i class="fa fa-trash"></i></span>
-                        <div class="form-group form-input">
-                            <div class="fileinput fileinput-new" data-provides="fileinput">
-                                <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                    <img src="{{ asset('public/assets/images/photo.png') }}" />
-                                </div>
-                                <div style="margin-right: 5px;">
-                                    <span class="btn-file" style="display: inline-block;">
-                                        <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                        <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*,application/pdf"><br>
-                                        <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
-                                    </span>
-                                </div>
-                            </div>
-                            <span class="error fileuploaderror"></span>
-                        </div>
-                    </div>
-                `;
-                $('.competency-details .row').append(newFields);
-                $(".useeafterfix").last().rules("add", {
-                    required: true,
-                    messages: {
-                        required: ""
-                    }
-                });
-            });
-            $(document).on('click', '.removeCertinew', function() {
-                $(this).closest('.col-sm-4').remove();
-            });
-        });
+        },
+        errorElement: 'span',
+        errorPlacement: function(error, element) {
+            error.addClass('invalid-feedback');
+            element.closest('.form-input').append(error);
+        },
+        highlight: function(element) {
+            $(element).addClass('is-invalid');
+        },
+        unhighlight: function(element) {
+            $(element).removeClass('is-invalid');
+        },
+        submitHandler: function(form) {
+            form.submit();
+        }
+    });
+
+});
     </script>
 @endpush

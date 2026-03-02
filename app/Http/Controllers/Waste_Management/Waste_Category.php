@@ -55,7 +55,7 @@ class Waste_Category extends Controller
                 }
             }
         }
-        
+
         $data = array(
             'delete_url' => admin_url('waste_category/delete'),
         );
@@ -206,23 +206,28 @@ class Waste_Category extends Controller
         }
     }
 public function Uniquecheck(Request $request)
-    {
-        if ($request->ajax()) {
-            $was_main_cat_name = $request->was_main_cat_name;
-            $edit_was_main_cat_name = $request->edit_was_main_cat_name;
-            $id = $request->id;
-            if (empty($id)) {
-                $record = $this->waste_category->uniqueCheck($was_main_cat_name);
-            }else{
-                $id = decryptId($id);
-                $record = $this->waste_category->ExistuniqueCheck($edit_was_main_cat_name, $id);
-            }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return response()->json(true);
+{
+    if ($request->ajax()) {
+
+        $name = $request->was_main_cat_name;
+        $id = $request->id;
+
+        if (empty($id)) {
+            $exists = $this->waste_category
+                ->where('was_main_cat_name', $name)
+                ->exists();
+        } else {
+            $id = decryptId($id);
+            $exists = $this->waste_category
+                ->where('was_main_cat_name', $name)
+                ->where('was_main_cat_id', '!=', $id)
+                ->exists();
         }
+
+        return response()->json(!$exists);
     }
+}
+
 
 
 

@@ -216,7 +216,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Description</b>
+                                                                                <b>Create New Policy</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>

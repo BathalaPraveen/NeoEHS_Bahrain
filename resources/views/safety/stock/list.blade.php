@@ -109,12 +109,12 @@
 
                                     <div class="col-md-3 mt-2 form-input">
                                         <label class="form-label">{{ __('common.start_date') }}</label>
-                                        <input type="text" id="start_date" class="form-control start_date">
+                                        <input type="text" id="start_date" class="form-control start_date dates">
                                     </div>
 
                                     <div class="col-md-3 mt-2 form-input">
                                         <label class="form-label">{{ __('common.end_date') }}</label>
-                                        <input type="text" id="end_date" class="form-control end_date">
+                                        <input type="text" id="end_date" class="form-control end_date dates">
                                     </div>
 
                                     <div class="col-md-4 mt-3 d-flex gap-2">
@@ -174,6 +174,26 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
+        $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
+        });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
+    });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -464,6 +484,9 @@
             $(document).on('click', '#resetform', function() {
                 $('#formsearch .select2').val('');
                 $('#formsearch .select2').trigger('change');
+                $('#formsearch .dates').val('');
+                $('#formsearch .dates').trigger('change');
+
                 setTimeout(function() {
                     table.draw();
                 }, 150);
