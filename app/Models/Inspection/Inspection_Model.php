@@ -233,6 +233,7 @@ class Inspection_Model extends Model
     public function store()
     {
         $request = request();
+        // dd(decryptId($request->ins_project_id));
         $projNameThreeLetters = 'INS-';
         $areaShortName = getLocationname(decryptId($request->cont_location));
         $areaShortTwoLetters = strtoupper(substr($areaShortName, 0, 2));
@@ -253,7 +254,7 @@ class Inspection_Model extends Model
             'ins_area_id' => decryptId($request->cont_location) ?? null,
             'ins_building_id' => decryptId($request->cont_unit) ?? null,
             'ins_dept_id' => decryptId($request->cont_dept) ?? null,
-            'ins_project_id' => $request->ins_project_id ?? null,
+            'ins_project_id' => decryptId($request->ins_project_id) ?? null,
             'ins_cat_id' => $request->ins_cat_id ?? null,
             'ins_app_status' => $request->action_type,
         );

@@ -16,6 +16,7 @@ use App\Models\UserRole;
 use App\Models\Contractor\Competency;
 use App\Models\Contractor\Contractor;
 use App\Models\Admin\Master\Designation;
+use App\Models\Admin\Master\Project;
 use App\Models\Admin\EmployeeManagement\EmployeeType;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -70,6 +71,7 @@ class Monthly_Controller extends Controller
     private $MonthlyApproval_log;
     private $StatusMain;
     private $category;
+    private $Project;
     private $sub_category;
     private $sub_category_data;
     private $Monthly_images;
@@ -94,6 +96,7 @@ class Monthly_Controller extends Controller
         $this->inspection_category = new Inspection_Category_Model();
         $this->observation_activities = new Observation_Activities_Model();
         $this->Obs_images = new Obs_images();
+        $this->Project = new Project();
         $this->employee = new Employee();
         $this->MonthlyRisk_log = new MonthlyRisk_log();
         $this->MonthlyEscalation_log = new MonthlyEscalation_log();
@@ -208,6 +211,8 @@ class Monthly_Controller extends Controller
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
+            $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
+           
             $owner_list = [
                 '' => 'Select Owner',
                 '1' => 'Owner Sana Taibah',
@@ -234,6 +239,7 @@ class Monthly_Controller extends Controller
                 'username' => $username,
                 'user_id' => $user_id,
                 'user' => $user,
+                'projectList' => $projectList,
                 'owner_list' => $owner_list,
                 'owner_engineer_list' => $owner_engineer_list,
                 'EPC_list' => $EPC_list,
@@ -508,6 +514,8 @@ class Monthly_Controller extends Controller
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $inspection_category  = $this->inspection_category->select('id', 'category')->where('trash', 'NO')->get();
             $editOwner_id = array_key_exists('', $owner_list) ? '1' : key($owner_list);
+            $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
+           
             $data = array(
                 'inspectionData' => $inspectionData,
                 'companyList' => $companyList,
@@ -515,6 +523,7 @@ class Monthly_Controller extends Controller
                 'editOwner_id' => $editOwner_id,
                 'owner_engineer_list' => $owner_engineer_list,
                 'EPC_list' => $EPC_list,
+                'projectList' => $projectList,
                 'risk_rating' => $risk_rating,
                 'inspection_category' => $inspection_category,
                 'dropmonthlystatus' => MONTH_STATUS,
