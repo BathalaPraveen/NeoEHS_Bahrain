@@ -1215,7 +1215,6 @@ class Monthly_Controller extends Controller
                 'user_type' => $user_type,
                 'user_des' => $user_des,
             );
-            // dd($data);
             return view('inspection.monthly_inspection.atarview', $data);
         } catch (Exception $error) {
             dd($error);
@@ -1322,7 +1321,7 @@ class Monthly_Controller extends Controller
     public function exportExcel(Request $request)
     {
         try {
-            $allData = $this->inspection->exportdata();
+            $allData = $this->inspection->master_projectexportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -1369,7 +1368,7 @@ class Monthly_Controller extends Controller
     public function exportPdf(Request $request)
     {
         try {
-            $allData = $this->inspection->exportdata();
+            $allData = $this->inspection->master_projectexportdata();
 
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');

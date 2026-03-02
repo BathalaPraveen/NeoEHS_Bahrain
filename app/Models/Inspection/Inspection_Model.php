@@ -95,8 +95,7 @@ class Inspection_Model extends Model
         } elseif (in_array($user_type, $insPermission['fix'])) {
             $query->where(INS_MON_FLO . '.ins_status', 'Y')
                 ->where(function ($query) use ($userid) {
-                    $query->orWhere(INS_MON_FLO . '.ins_assigner_id', $userid)
-                        ->orWhere(INS_MON_FLO . '.ins_reporter_id', $userid);
+                    $query->orWhere(INS_MON_FLO . '.ins_reporter_id', $userid);
                 });
         } elseif (in_array($user_type, $insPermission['approve'])) {
             $query->where(INS_MON_FLO . '.ins_status', 'Y');
@@ -145,7 +144,7 @@ class Inspection_Model extends Model
             $startDate = Carbon::createFromFormat('d-m-Y', $request->start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
-             
+
             $query->where(INS_MON_FLO . '.created_at', '>=', $startDate);
         }
         if ($request->has('end_date') && !empty($request->end_date)) {
@@ -179,7 +178,7 @@ class Inspection_Model extends Model
             $startDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
-       
+
             $query->where(INS_MON_FLO . '.created_at', '>=', $startDate);
         }
         if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
@@ -401,7 +400,7 @@ class Inspection_Model extends Model
     }
 
 
-    public function exportdata()
+    public function master_projectexportdata()
     {
         $request = request();
         // dd($request);
@@ -447,8 +446,7 @@ class Inspection_Model extends Model
         } elseif (in_array($user_type, $insPermission['fix'])) {
             $query->where(INS_MON_FLO . '.ins_status', 'Y')
                 ->where(function ($query) use ($userid) {
-                    $query->orWhere(INS_MON_FLO . '.ins_assigner_id', $userid)
-                        ->orWhere(INS_MON_FLO . '.ins_reporter_id', $userid);
+                    $query->orWhere(INS_MON_FLO . '.ins_reporter_id', $userid);
                 });
         } elseif (in_array($user_type, $insPermission['approve'])) {
             $query->where(INS_MON_FLO . '.ins_status', 'Y');
@@ -490,9 +488,7 @@ class Inspection_Model extends Model
         if ($request->has('insp_project_id') && $request->insp_project_id) {
             $query = $query->where(INS_MON_FLO . '.ins_project_id', decryptId($request->insp_project_id));
         }
-        // if ($request->has('insp_assigner_id') && $request->insp_assigner_id) {
-        //     $query = $query->where('insp_monthly_main_flow.ins_assigner_id', decryptId($request->insp_assigner_id));
-        // }
+
         if ($request->has('insp_cat_id') && $request->insp_cat_id) {
             $query = $query->where(INS_MON_FLO . '.ins_cat_id', decryptId($request->insp_cat_id));
         }
@@ -709,8 +705,8 @@ class Inspection_Model extends Model
         ];
     }
 
-  
-    
+
+
 
 
     public function monthlyStatusCounts()
