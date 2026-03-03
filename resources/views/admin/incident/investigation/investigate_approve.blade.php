@@ -4088,11 +4088,11 @@
                         }
                     },
                     approvedBy: {
-                        required: function() {
-                            return $(".approved").is(":visible");
-                        },
-                        noLeadingSpaces: true
+                    required: function() {
+                        return $(".approved").is(":visible");
                     },
+                    noLeadingSpaces: true
+                },
                     ApprovedAcpRej: {
                         required: function() {
                             return $(".approved").is(":visible");
@@ -4110,10 +4110,10 @@
                         noLeadingSpaces: "Verification remark cannot start with spaces"
                     },
                     VerifiedAcpRej: "Please select Verify or Revert",
-                    approvedBy: {
-                        required: "Approval remark is required",
-                        noLeadingSpaces: "Approval remark cannot start with spaces"
-                    },
+                  approvedBy: {
+    required: "Approval remark is required",
+    noLeadingSpaces: "Approval remark cannot start with spaces"
+},
                     ApprovedAcpRej: "Please select Approve or Revert"
                 },
                 errorPlacement: function(error, element) {
