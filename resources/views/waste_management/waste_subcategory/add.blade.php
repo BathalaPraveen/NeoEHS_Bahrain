@@ -96,6 +96,22 @@
                 e.preventDefault();
                 location.reload();
             });
+            // ===== Duplicate Check Inside Form =====
+            $.validator.addMethod("uniqueSubCategoryInForm", function(value, element) {
+
+                let currentVal = $.trim(value).toLowerCase();
+                let isDuplicate = false;
+
+                $('input[name^="sub_categories["][name$="[name]"]').not(element).each(function() {
+                    if ($.trim($(this).val()).toLowerCase() === currentVal) {
+                        isDuplicate = true;
+                        return false;
+                    }
+                });
+
+                return !isDuplicate;
+
+            }, "Duplicate Sub Category in the form");
             // Initialize form validation
             $('#waste_subcategory').validate({
                 rules: {
@@ -125,13 +141,40 @@
             });
             // Function to add validation rules to a subcategory field
             function addSubCategoryValidation(field) {
+
                 $(field).rules('add', {
                     required: true,
-                    // minlength: 3,
-                    // maxlength: 10,
-                    // pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"]*$/,
+                    minlength: 3,
+                    maxlength: 50,
+                    uniqueSubCategoryInForm: true,
+
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
+
+                    remote: {
+                        url: "{{ admin_url('waste_subcategory/SubCategoryUniqueCheck') }}",
+                        type: "POST",
+                        cache: false,
+                        data: {
+                            _token: "{{ csrf_token() }}",
+
+                            name: function() {
+                                return $(field).val();
+                            },
+
+                            main_category_id: function() {
+                                return $('#main_category_id').val();
+                            }
+                        }
+                    },
+
                     messages: {
                         required: "{{ __('Sub Category is Required') }}",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 50 characters",
+                        uniqueSubCategoryInForm: "Duplicate Sub Category in the form",
+                        remote: "Sub Category already exists for this category"
                     }
                 });
             }
@@ -167,6 +210,11 @@
                     }
                     newRow.remove();
                 });
+            });
+        });
+        $('#main_category_id').change(function() {
+            $('input[name^="sub_categories["][name$="[name]"]').each(function() {
+                $(this).valid();
             });
         });
     </script>
