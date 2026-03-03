@@ -244,7 +244,7 @@ class Ptw_Hira extends Controller
                 'created_at'             => $ptw_hira->created_at,
                 'updated_at'             => $ptw_hira->updated_at,
             ];
-//  dd($approver_project_email);
+          //  dd($approver_project_email);
             Mail::to($approver_project_email)->queue(new HiraEmail($details));
             $notfid = $details['id'];
             $message = 'New Hira has been created, details are as follows';

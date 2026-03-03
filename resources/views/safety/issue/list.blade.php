@@ -90,9 +90,10 @@
                         <div class="d-lg-flex align-items-center gap-3">
                             <h5 class="card-title">Safety Equipment Issue List</h5>
                             <div class="ms-auto">
+                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('safety/issue/add') }}" dataId=""
                                     class=""></x-button-add>
-                                <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
+
                             </div>
                         </div>
                     </div>
@@ -193,15 +194,15 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label">From Date
                                                 </label>
-                                                <input type="text" name ="start_date" id="start_date"
-                                                    class="form-control">
+                                                <input type="text" name ="start_date " id="start_date"
+                                                    class="form-control start_date dates">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group form-input">
                                                 <label class="form-label">To Date</label>
                                                 <input type="text" id='end_date' name="end_date"
-                                                    class="form-control">
+                                                    class="form-control end_date dates">
                                             </div>
                                         </div>
                                         <div class="col-md-3 mt-3">
@@ -261,6 +262,26 @@
             todayHighlight: true
         });
 
+    $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
+        });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
+    });
         $(document).ready(function() {
             $(document).on('change', '.cat_id', function() {
                 var catId = $(this).val();
@@ -561,6 +582,9 @@
             $(document).on('click', '#resetform', function() {
                 $('#formsearch .select2').val('');
                 $('#formsearch .select2').trigger('change');
+                   $('#formsearch .dates').val('');
+                $('#formsearch .dates').trigger('change');
+
                 setTimeout(function() {
                     table.draw();
                 }, 150);

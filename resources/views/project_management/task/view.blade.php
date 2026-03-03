@@ -549,15 +549,15 @@
                                                                                     name="useeafterfix[]"
                                                                                     class="form-control other_competency_certi"
                                                                                     accept="
-        application/pdf,
-        application/msword,
-        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
-        application/vnd.ms-excel,
-        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
-        image/jpeg,
-        image/jpg,
-        image/png
-    "><br>
+                                                                                        application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png
+                                                                                    "><br>
                                                                                 <p class="mini-txt">Accepts only PDF, DOC,
                                                                                     DOCX, XLS, XLSX, JPG, JPEG, PNG files
                                                                                 </p>
@@ -758,7 +758,16 @@
                             <span class="btn-file" style="display: inline-block;">
                                 <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                                 <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
+                                <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="
+                                    application/pdf,
+                                    application/msword,
+                                    application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                    application/vnd.ms-excel,
+                                    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                    image/jpeg,
+                                    image/jpg,
+                                    image/png
+                                "><br>
                                 <p class="mini-txt">Accepts only PDF, DOC,
                                     DOCX, XLS, XLSX, JPG, JPEG, PNG files
                                 </p>

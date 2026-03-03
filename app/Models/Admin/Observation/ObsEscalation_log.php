@@ -66,7 +66,7 @@ class ObsEscalation_log extends Model
             "fk_obs_main_stat" => $prevStatus,
             "fk_obs_supervisor_login_id" => $request->supperviser_reporter_id,
             "fk_obs_supervisor_role_id" => $request->supperviser_role_id,
-            "fk_obs_supervisor_des_id" => $request->fk_obs_supervisor_des_id,
+            "fk_obs_supervisor_des_id" => $request->supperviser_desig_id,
             "fk_obs_supervisor_desc" =>  $request->assigner_desc,
             "fk_new_assigner_type_id" => $request->assigner_type_id,
             "fk_new_assigner_id" => decryptId( $request->obs_assigner_id),

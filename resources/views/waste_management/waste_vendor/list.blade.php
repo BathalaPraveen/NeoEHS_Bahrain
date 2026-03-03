@@ -176,6 +176,26 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
+             $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
+        });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
+    });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -434,8 +454,8 @@
                 table.draw();
             });
             $(document).on('click', '#resetform', function() {
-                $('#formsearch .select 2').val('');
-                $('#formsearch .select 2').trigger('change');
+                $('#formsearch .select2').val('');
+                $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
 
@@ -443,7 +463,7 @@
                     table.draw();
                 }, 150);
             });
-          
+
         });
     </script>
 @endpush

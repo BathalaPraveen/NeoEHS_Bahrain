@@ -39,7 +39,7 @@ use App\Models\Admin\Observation\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Admin\Observation\ObservationUpdateEmail;
-use App\Mail\observationCaemail;
+use App\Mail\ObservationCaEmail;
 use App\Mail\observationEPCApproval;
 use App\Mail\observationPCApproval;
 use App\Mail\Observation\CronObsEmail;
@@ -221,9 +221,10 @@ class Observation_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             // dd($user);
+
             $userRole = getUserRoleName($user_id);
             $username = getUsername($user_id);
-            $Designation = getUserdesignation($user_id);
+            $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
 
             $risk_rating = [
@@ -406,6 +407,7 @@ class Observation_Controller extends Controller
     public function Edit(Request $request)
     {
         try {
+            $user = Auth::user();
             $id = decryptId($request->obs_auto_id);
             $observationData = $this->observation->find($id);
             if (isset($observationData['obs_date']) && ($observationData['obs_date'] === '1970-01-01' || $observationData['obs_date'] === '0000-00-00' || empty($observationData['obs_date']))) {
@@ -421,11 +423,14 @@ class Observation_Controller extends Controller
             $observationcat  = $this->observation_category->select('hse_id', 'hse_cat')->where('hse_status', '1')->get();
             $ProjectList  = $this->project->select('id', 'project_name')->where('status', '1')->get();
             $observationimage  = $this->Obs_images->where('fk_obs_main_id', $id)->get(['obs_att_id', 'obs_file_path']);
+            $Designation = getUserdesignation($user->designation_id);
+            
             $data = array(
                 'observationData' => $observationData,
                 'companyList' => $companyList,
                 'risk_rating' => $risk_rating,
                 'observationtype' => $observationtype,
+                'Designation' => $Designation,
                 'ProjectList' => $ProjectList,
                 'observationcat' => $observationcat,
                 'observationimage' => $observationimage,

@@ -146,7 +146,7 @@
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
-                                                                            {{ $warrantyTypes[$listScheduledata->alert_before_type] ?: '-' }}
+                                                                        {{ $warrantyTypes[$listScheduledata->alert_before_type] ?? '-' }}
                                                                         <td style="width: 20%; text-align: left;">
                                                                             <b>Alert Interval</b>
                                                                         </td>
@@ -160,7 +160,7 @@
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
-                                                                            {{ $warrantyTypes[$listScheduledata->alert_interval_type] ?: '-' }}
+                                                                            {{ $warrantyTypes[$listScheduledata->alert_interval_type] ?? '-' }}
                                                                         <td style="width: 20%; text-align: left;">
                                                                             <b>Alert Format</b>
                                                                         </td>

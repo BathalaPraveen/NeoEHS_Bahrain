@@ -705,7 +705,6 @@ class Ptw_Lifting_Permit extends Controller
                     'ptw_approved_by' => $ptw_lifting_permit->ptw_approved_by,
                     'ptw_valid_to' => $ptw_lifting_permit->ptw_valid_to,
                     'ptw_valid_from' => $ptw_lifting_permit->ptw_valid_from,
-                    'ptw_valid_from' => $ptw_lifting_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_lifting_permit->ptw_app_status,
                 ];
 
@@ -865,7 +864,6 @@ class Ptw_Lifting_Permit extends Controller
                     'ptw_approved_by' => $ptw_lifting_permit->ptw_approved_by,
                     'ptw_valid_to' => $ptw_lifting_permit->ptw_valid_to,
                     'ptw_valid_from' => $ptw_lifting_permit->ptw_valid_from,
-                    'ptw_valid_from' => $ptw_lifting_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_lifting_permit->ptw_app_status,
                 ];
                 if ($approve === "Approve") {
@@ -1024,7 +1022,6 @@ class Ptw_Lifting_Permit extends Controller
                     'ptw_project_id' => $ptw_lifting_permit->ptw_project_id,
                     'ptw_approved_by' => $ptw_lifting_permit->ptw_approved_by,
                     'ptw_valid_to' => $ptw_lifting_permit->ptw_valid_to,
-                    'ptw_valid_from' => $ptw_lifting_permit->ptw_valid_from,
                     'ptw_valid_from' => $ptw_lifting_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_lifting_permit->ptw_app_status,
                 ];

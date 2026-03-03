@@ -588,6 +588,11 @@ class Safety_Ppe_Master_Controller extends Controller
         return response()->json($subcategory);
     }
 
+    public function ExistuniqueCheck($data,$id)
+    {
+            return $this->where('company_name',  $data)->where('supplier_un_id', '!=', $id)->get();
+    }
+
     public function equipment_store(Request $request)
     {
         try {
@@ -808,6 +813,7 @@ class Safety_Ppe_Master_Controller extends Controller
     {
         try {
             $id = $request->id;
+
             $rules = [
                 'company_name' => 'required',
             ];
@@ -927,6 +933,66 @@ class Safety_Ppe_Master_Controller extends Controller
         } catch (Exception $error) {
             dd($error);
             report($error->getMessage());
+        }
+    }
+
+    public function CatUniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $category = $request->category;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->category->uniqueCheck($category);
+            } else {
+                $id = decryptId($id);
+                $record = $this->category->ExistuniqueCheck($category, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
+
+    public function SubuniqueCheck(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $sub_cat = trim($request->sub_cat);
+            $category = decryptId($request->cat_id);
+            $id = $request->id ?? null;
+            if (!$id) {
+                $exists = $this->subcat->where('subcategory', $sub_cat)
+                    ->where('fk_cat_id', $category)
+                    ->exists();
+            } else {
+                $exists = $this->subcat->where('subcategory', $sub_cat)
+                    ->where('fk_cat_id', $category)
+                    ->where('id', '!=', decryptId($id))
+                    ->exists();
+            }
+            // dd($exists);
+            return response()->json(!$exists);
+        }
+    }
+
+    public function EquipuniqueCheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $equipment = trim($request->equipment);
+            $catId = decryptId($request->cat_id);
+            $subcatId = decryptId($request->subcat_id);
+            $id = $request->id ?? null;
+            $query = $this->equipment
+                ->where('equipment', $equipment)
+                ->where('fk_cat_id', $catId)
+                ->where('fk_subcat_id', $subcatId);
+
+            if ($id) {
+                $query->where('id', '!=', $id);
+            }
+
+            return response()->json(!$query->exists());
         }
     }
 }

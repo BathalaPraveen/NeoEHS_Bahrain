@@ -404,6 +404,7 @@ class Safety_Ppe_Supplier_Model extends Model
             return collect([]);
         }
     }
+
     public function view($id)
     {
         $query = DB::table(PPE_SUP)

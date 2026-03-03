@@ -202,4 +202,21 @@ class Policy_Category_Controller extends Controller
             report($ex);
         }
     }
+      public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $category = $request->category;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->poli_cat->uniqueCheck($category);
+            } else {
+                $id = decryptId($id);
+                $record = $this->poli_cat->ExistuniqueCheck($category, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 }

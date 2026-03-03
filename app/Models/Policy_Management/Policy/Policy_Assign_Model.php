@@ -250,9 +250,9 @@ class Policy_Assign_Model extends Model
                 ->where(POLI_ASSIGN . '.reported_by', $userid);
         }
         // Search
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
+       if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
                   $query ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')

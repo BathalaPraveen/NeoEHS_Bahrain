@@ -216,7 +216,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Description</b>
+                                                                                <b>Create New Policy</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -347,6 +347,103 @@
                                                             </div>
                                                         @endif
                                                     </div>
+                                                      @if ($approvelog->count() > 0)
+                                                        <div class="card p-3">
+                                                            <div class="container-bg p-9">
+                                                                <b>Approval Details</b>
+                                                            </div>
+                                                            <div class="card-body p-0 ">
+                                                                @foreach ($approvelog as $data)
+                                                                    <div class="table-responsive table-bordered">
+                                                                        <table class="table mt-2"
+                                                                            style="width: 100%; margin-bottom: 0;">
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td
+                                                                                        style="width: 20%; text-align: left;">
+                                                                                        <b>Status</b>
+                                                                                    </td>
+                                                                                    <td
+                                                                                        style="width: 5%; text-align: center;">
+                                                                                        :</td>
+                                                                                    <td
+                                                                                        style="width: 25%; text-align: left;">
+                                                                                        @if ($data->approval_type_id == 1)
+                                                                                            <span
+                                                                                                class="badge bg-success">Approved</span>
+                                                                                        @else
+                                                                                            <span
+                                                                                                class="badge bg-danger">Rejected</span>
+                                                                                        @endif
+                                                                                    </td>
+                                                                                    <td
+                                                                                        style="width: 20%; text-align: left;">
+                                                                                        <b>Approved/Rejected Date & Time</b>
+                                                                                    </td>
+                                                                                    <td
+                                                                                        style="width: 5%; text-align: center;">
+                                                                                        :</td>
+                                                                                    <td
+                                                                                        style="width: 25%; text-align: left;">
+                                                                                        {{ Displaydatetimeformat($data->fk_uh_datetime) ?? '-' }}
+                                                                                    </td>
+                                                                                </tr>
+
+                                                                                <tr>
+                                                                                    <td
+                                                                                        style="width: 20%; text-align: left;">
+                                                                                        <b>Approved/Rejected By</b>
+                                                                                    </td>
+                                                                                    <td
+                                                                                        style="width: 5%; text-align: center;">
+                                                                                        :</td>
+                                                                                    <td
+                                                                                        style="width: 25%; text-align: left;" colspan="4">
+                                                                                        {{ getUsername($data->fk_uh_login_id) ?? '-' }}
+                                                                                    </td>
+
+                                                                                </tr>
+                                                                                @if ($data->approval_type_id == 2)
+                                                                                    <tr>
+                                                                                        <td
+                                                                                            style="width: 20%; text-align: left;">
+                                                                                            <b>Rejected for Reason</b>
+                                                                                        </td>
+                                                                                        <td
+                                                                                            style="width: 5%; text-align: center;">
+                                                                                            :
+                                                                                        </td>
+                                                                                        <td style="width: 75%; text-align: left;"
+                                                                                            colspan="5">
+                                                                                            {{ $data->fk_uh_rej_desc }}
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                @endif
+
+                                                                                @if ($data->approval_type_id == 1)
+                                                                                    <tr>
+                                                                                        <td
+                                                                                            style="width: 20%; text-align: left;">
+                                                                                            <b>Approved Reason</b>
+                                                                                        </td>
+                                                                                        <td
+                                                                                            style="width: 5%; text-align: center;">
+                                                                                            :
+                                                                                        </td>
+                                                                                        <td style="width: 75%; text-align: left;"
+                                                                                            colspan="5">
+                                                                                            {{ $data->fk_uh_app_desc }}
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                @endif
+                                                                                </td>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                @endforeach
+                                                            </div>
+                                                        </div>
+                                                    @endif
                                                     @if (
                                                         (in_array((int) $user_type, $Permission['approve']) || in_array((int) $user_type, $Permission['view_supadmin'])) &&
                                                             $PolicyData->operational_status == 1)
@@ -417,6 +514,9 @@
                                                             </div>
                                                         </div>
                                                     @endif
+
+
+
                                                 </div>
                                             </div>
                                         </div>

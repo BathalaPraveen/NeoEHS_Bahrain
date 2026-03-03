@@ -71,8 +71,14 @@ class Mach_Schedule_Model extends Model
         } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
             $query->where(MACH_SCHE . '.status', '1');
         } else {
+
             $query->where(MACH_SCHE . '.status', '1')
-                ->where(MACH_SCHE . '.reported_by', $userid);
+                ->where(function ($q) use ($userid) {
+
+                    $q->where(MACH_SCHE . '.reported_by', $userid)
+                        ->orWhere(MACH_SCHE . '.engineer_name', $userid);
+
+                });
         }
 
         // Search
@@ -261,15 +267,21 @@ class Mach_Schedule_Model extends Model
             $query->where(MACH_SCHE . '.status', '1');
         } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
             $query->where(MACH_SCHE . '.status', '1');
-        } else {
+        }  else {
+
             $query->where(MACH_SCHE . '.status', '1')
-                ->where(MACH_SCHE . '.reported_by', $userid);
+                ->where(function ($q) use ($userid) {
+
+                    $q->where(MACH_SCHE . '.reported_by', $userid)
+                        ->orWhere(MACH_SCHE . '.engineer_name', $userid);
+
+                });
         }
 
         // Search
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
+        if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
                 $query->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%$search%")
                     ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%$search%")
@@ -691,13 +703,11 @@ class Mach_Schedule_Model extends Model
         |--------------------------------------------------------------------------
         */
 
-        if (!empty($request->search['value'])) {
+        if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
 
-            $search = trim($request->search['value']);
-
-            $query->where(function ($q) use ($search) {
-
-                $q->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', "%{$search}%")
+                $query->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', "%{$search}%")
                 ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%{$search}%")

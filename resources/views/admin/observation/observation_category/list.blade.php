@@ -276,13 +276,13 @@
                 }, 150);
             });
             /* Delete Record */
-           
+
         });
 
-        
+
         $(document).ready(function() {
 
-          
+
             function validateForms(formId) {
                             $.validator.addMethod(
                     "pattern",
@@ -301,7 +301,7 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
-                               remote: {
+                            remote: {
                             url: "{{ admin_url('observation_category/unique')}}",
                             type: 'post',
                             data: {
@@ -326,7 +326,7 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
-                          remote: "HSE Category already exists"
+                            remote: "HSE Category already exists"
 
                         },
                         // hse_cat_desc: {
