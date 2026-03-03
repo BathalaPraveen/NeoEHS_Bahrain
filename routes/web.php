@@ -1473,7 +1473,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/ppe/supplier/view/{id}', [Safety_Ppe_Master_Controller::class, 'supplier_view']);
                 Route::get('ppe/supplier/export/pdf', [Safety_Ppe_Master_Controller::class, 'supplier_exportPdf']);
                 Route::get('/ppe/supplier/export/excel', [Safety_Ppe_Master_Controller::class, 'supplier_ExportExcel']);
-                Route::get('/ppe/supplier/unique', [Safety_Ppe_Master_Controller::class, 'Uniquecheck']);
+                Route::post('/ppe/supplier/unique', [Safety_Ppe_Master_Controller::class, 'Uniquecheck']);
 
                 // stock
                 Route::get('/ppe/stock', [Safety_Ppe_Main_Controller::class, 'stock_list']);

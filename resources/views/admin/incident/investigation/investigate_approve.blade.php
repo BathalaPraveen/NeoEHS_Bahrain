@@ -1569,9 +1569,6 @@
                                                             </td>
 
                                                             <td>
-                                                                @if ($i == 0)
-                                                                {{ ' - ' }}
-                                                                @else
                                                                 <a href="javascript:void(0);"
                                                                     data-id="{{ $details['activePlanAllDetails'][$i]['action_plan_id'] }}"
                                                                     data-row="{{ $i }}"
@@ -1579,8 +1576,6 @@
                                                                     style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
                                                                     <i class="fa fa-trash"></i>
                                                                 </a>
-                                                                @endif
-
                                                             </td>
 
                                                             <td>
@@ -3435,7 +3430,6 @@
                 format: 'dd-mm-yyyy',
                 autoclose: true
             });
-            // $('.select2').select2();
 
             // Add new row
             $(document).on('click', '.addActionPlanDet', function() {
@@ -3491,6 +3485,9 @@
                     $('#RowActionPlan' + rowCount + ' .datepick').datepicker({
                         format: 'dd-mm-yyyy',
                         autoclose: true
+                    });
+                    $('.select2').select2({
+                        width: '100%'
                     });
                     $('#RowActionPlan' + rowCount + ' .select2');
 
@@ -3963,9 +3960,18 @@
         $(document).on('click', '.recordDelete_act', function() {
             var deleteBtn = $(this);
             var id = deleteBtn.data('id');
-            var rowId = deleteBtn.data('row'); // Use the correct reference
-            // alert(id); // For debugging if needed
+            var rowId = deleteBtn.data('row');
+            var totalRows = $('.ActivePlanTable tbody tr').length;
 
+            if (totalRows <= 1) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Warning',
+                    text: 'At least one Action Plan is required.',
+                    confirmButtonColor: '#dc3545'
+                });
+                return;
+            }
             Swal.fire({
                 title: "Are you sure?",
                 text: "You want to delete this entry?",
@@ -4088,11 +4094,11 @@
                         }
                     },
                     approvedBy: {
-                        required: function() {
-                            return $(".approved").is(":visible");
-                        },
-                        noLeadingSpaces: true
+                    required: function() {
+                        return $(".approved").is(":visible");
                     },
+                    noLeadingSpaces: true
+                },
                     ApprovedAcpRej: {
                         required: function() {
                             return $(".approved").is(":visible");
@@ -4110,10 +4116,10 @@
                         noLeadingSpaces: "Verification remark cannot start with spaces"
                     },
                     VerifiedAcpRej: "Please select Verify or Revert",
-                    approvedBy: {
-                        required: "Approval remark is required",
-                        noLeadingSpaces: "Approval remark cannot start with spaces"
-                    },
+                  approvedBy: {
+    required: "Approval remark is required",
+    noLeadingSpaces: "Approval remark cannot start with spaces"
+},
                     ApprovedAcpRej: "Please select Approve or Revert"
                 },
                 errorPlacement: function(error, element) {
