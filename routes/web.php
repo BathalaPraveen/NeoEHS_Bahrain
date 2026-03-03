@@ -1424,7 +1424,7 @@ Route::middleware(['securityheader'])->group(function () {
 
                 Route::get('/ppe/cat', [Safety_Ppe_Master_Controller::class, 'index']);
                 Route::post('/ppe/cat', [Safety_Ppe_Master_Controller::class, 'index']);
-                Route::post('/ppe/unique', [Safety_Ppe_Master_Controller::class, 'UniqueCheck']);
+                Route::post('/ppe/unique', [Safety_Ppe_Master_Controller::class, 'CatUniquecheck']);
                 Route::post('/ppe/add/submit', [Safety_Ppe_Master_Controller::class, 'Store']);
                 Route::get('/ppe/cat/edit/{id}', [Safety_Ppe_Master_Controller::class, 'edit']);
                 Route::post('/ppe/cat/update', [Safety_Ppe_Master_Controller::class, 'update']);
