@@ -1026,6 +1026,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete_sub', [Waste_SubCategory::class, 'delete_sub']);
                 Route::get('/export/excel', [Waste_SubCategory::class, 'exportExcel']);
                 Route::get('/export/pdf', [Waste_SubCategory::class, 'exportPdf']);
+                Route::post('/SubCategoryUniqueCheck', [Waste_SubCategory::class, 'SubCategoryUniqueCheck']);
             });
 
             Route::group(['prefix' => 'waste_was_type'], function () {
