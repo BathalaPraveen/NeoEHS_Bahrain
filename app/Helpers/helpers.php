@@ -5246,7 +5246,7 @@ if (!function_exists('getMulEmpIds')) {
             ->get();
 
         if (!$Empautid->isEmpty()) {
-            return $Empautid->pluck('id')->toArray();
+            return $Empautid->pluck('user_id')->toArray();
         }
 
         return [];

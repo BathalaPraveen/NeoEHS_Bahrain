@@ -356,11 +356,14 @@ class Observation_Controller extends Controller
 
                     ];
                     $employeeData = getMulEmpIds($Permission['view_assigner']);
+                    // $sup_admin = getMulEmpIds($Permission['view_supadmin']);
+                    // dd($sup_admin);
                     $employeeIds = $employeeData;
                     $assignedUsers = array_unique(
                         array_merge(
                             [(string)$details['obs_reporter_id']],
-                            $employeeIds
+                            $employeeIds,
+                            $sup_admin
                         )
                     );
                     $officer_email = getUseremail($assignedUsers);
@@ -519,11 +522,14 @@ class Observation_Controller extends Controller
                     'updated_at' => $observation_category->updated_at,
                 ];
                 $employeeData = getMulEmpIds($Permission['view_assigner']);
+                // $sup_admin = getMulEmpIds($Permission['view_supadmin']);
+
                 $employeeIds = $employeeData;
                 $assignedUsers = array_unique(
                     array_merge(
                         [(string)$details['obs_reporter_id']],
-                        $employeeIds
+                        $employeeIds,
+                        
                     )
                 );
                 $officer_email = getUseremail($assignedUsers);
@@ -584,7 +590,7 @@ class Observation_Controller extends Controller
             ];
             $risk_ratingdropdown = $risk_rating;
             $risk_name = $risk_rating[$observationData->obs_risk_id] ?? 'Unknown';
-            $employeeList  = $this->employee->select('id', 'user_id','emp_name', 'user_role')->where('status', '2')->get();
+            $employeeList  = $this->employee->select('id', 'user_id', 'emp_name', 'user_role')->where('status', '2')->get();
             $obslogstatus = $this->ObsEscalation_log->selectData($obs_auto_id);
             $obscastatus = $this->ObsAction_log->selectOne($obs_auto_id);
             $actionimage = $this->Obs_images->actionimg($obs_auto_id);
@@ -992,10 +998,9 @@ class Observation_Controller extends Controller
                     );
                 } else {
                     $notificationMessage .= 'Rejected';
-                    $planthead = getMulEmpIds($Permission['plant_head']);
-                    $assignedUsers = array_unique(
-                        array_merge($planthead)
-                    );
+                    $assigner = $details['obs_assigner_id'];
+
+                    $assignedUsers = [$assigner];
                 }
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new observationEPCApproval($details));
@@ -1016,6 +1021,8 @@ class Observation_Controller extends Controller
                     'updated_by' => Auth::id(),
                     'created_by' => Auth::id(),
                 ];
+                //   dd($notificationData);
+
                 notificationSave($notificationData);
 
                 Session::flash('success', 'Your data has been Updated successfully!');
@@ -1096,9 +1103,9 @@ class Observation_Controller extends Controller
                     $notificationMessage .= 'Rejected';
                     $sup_admin = getMulEmpIds($Permission['view_supadmin']);
                     $admin = getMulEmpIds(roleid: $Permission['view_ad']);
-                    $planthead = getMulEmpIds($Permission['plant_head']);
+                    $approve = getMulEmpIds($Permission['approve']);
                     $assignedUsers = array_unique(
-                        array_merge($sup_admin, $admin, $planthead)
+                        array_merge($sup_admin, $admin, $approve)
                     );
                 }
                 $officer_email = getUseremail($assignedUsers);
