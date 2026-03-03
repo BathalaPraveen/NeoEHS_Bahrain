@@ -103,6 +103,17 @@ class Safety_Ppe_Master_Model extends Model
                 ->unique()
                 ->implode(',');
     }
+    public function UniqueCheck($data)
+    {
+        return $this->where('category',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('category',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
 
     protected static function booted()
     {

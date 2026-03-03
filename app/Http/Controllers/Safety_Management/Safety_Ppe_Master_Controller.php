@@ -588,24 +588,6 @@ class Safety_Ppe_Master_Controller extends Controller
         return response()->json($subcategory);
     }
 
-    public function Uniquecheck(Request $request)
-    {
-        if ($request->ajax()) {
-            $company_name = $request->company_name;
-            $edit_company_name = $request->edit_company_name;
-            $id = $request->id;
-            if (empty($id)) {
-                $record = $this->supplier->uniqueCheck($company_name);
-            }else{
-                $id = decryptId($id);
-                $record = $this->ExistuniqueCheck($edit_company_name, $id);
-            }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return response()->json(true);
-        }
-    }
     public function ExistuniqueCheck($data,$id)
     {
             return $this->where('company_name',  $data)->where('supplier_un_id', '!=', $id)->get();
@@ -831,7 +813,7 @@ class Safety_Ppe_Master_Controller extends Controller
     {
         try {
             $id = $request->id;
-           
+
             $rules = [
                 'company_name' => 'required',
             ];
@@ -954,7 +936,7 @@ class Safety_Ppe_Master_Controller extends Controller
         }
     }
 
-    public function Uniquecheck(Request $request)
+    public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $category = $request->category;
