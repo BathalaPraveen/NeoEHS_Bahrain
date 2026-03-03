@@ -22,6 +22,7 @@
             color: white;
             background-color: rgb(10, 108, 255);
         }
+   
     </style>
     <div class="main-content app-content">
         <div class="container-fluid main-content">
@@ -224,7 +225,7 @@
                                                         UPLOAD DETAILS
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
-                                                            <i class="fa fa-plus-square"> Add More</i>
+                                                            <i class="fa fa-plus-square"></i> Add More
                                                         </span>
                                                     </label>
                                                     <div class="competency-details">
@@ -296,6 +297,10 @@
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
+      
+         $(document).on('click', '.submit-buttons', function(e) {
+           e.stopImmediatePropagation();
+       });
         CKEDITOR.replace('atar_desc', {
             toolbar: [{
                     name: 'basicstyles',
@@ -411,6 +416,24 @@
                 });
                 return isValid;
             }
+            function validateFileTypes(selector) {
+                let allowedExtensions = [
+                    'pdf','doc','docx','xls','xlsx','jpg','jpeg','png'
+                ];
+                let isValid = true;
+                $(selector).each(function () {
+                    if (this.files.length > 0) {
+                        let fileName = this.files[0].name;
+                        let extension = fileName.split('.').pop().toLowerCase();
+                        if (!allowedExtensions.includes(extension)) {
+                            // alert("Invalid file type. Allowed: PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG");
+                            $(this).val('');
+                            isValid = false;
+                        }
+                    }
+                });
+                return isValid;
+            }
             function initializeValidation(isDraft) {
                 $('#observationadd').validate({
                     ignore: [],
@@ -496,14 +519,31 @@
                         }
                     },
                     submitHandler: function(form) {
-                        if (!isDraft) { // Only validate images for submit
+                        if (!isDraft) { 
                             let fileValid = validateFieldGroup('.useeafterfix', 'Upload is required');
                             if (!fileValid) return false;
+
+                            let fileTypeValid = validateFileTypes('input[name="useeafterfix[]"]');
+                            if (!fileTypeValid) return false;
                         }
                         for (instance in CKEDITOR.instances) {
                             CKEDITOR.instances[instance].updateElement();
                         }
-                        form.submit();
+                        Swal.fire({
+                            title: 'Are you sure?',
+                            text: "Do you want to submit?",
+                            icon: 'question',
+                            showCancelButton: true,
+                            confirmButtonColor: '#0cac1a',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Yes',
+                            cancelButtonText: 'No'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                form.submit(); 
+                            }
+                        });
+                        return false; 
                     },
                 });
                 CKEDITOR.instances['atar_desc'].on('change', function() {

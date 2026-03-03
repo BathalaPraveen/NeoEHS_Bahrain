@@ -48,15 +48,24 @@ class LegalEscalation_log extends Model
         $atar_hsse_type_id = getUserRoleId($user_id)[0] ?? null;
         $unitDatasId       = $request->atar_assign_unit_id;
         $designation_id  = getEmployeedesignationid($user_id)[0] ?? null;
-        $givenDate = DBdateformat($request->atar_hsse_date);
-        $currenttime = currenttime();
-        $currentdate = todayDbdate();
-        $timestamp1 = strtotime($givenDate);
-        $timestamp2 = strtotime($currentdate);
-        if ($timestamp1 === $timestamp2) {
-            $finalTargetDateTime = $givenDate . " 23:59:00";
-        } else {
-            $finalTargetDateTime = $givenDate . " " . $currenttime;
+        $givenDate = !empty($request->atar_hsse_date)
+        ? date("Y-m-d", strtotime($request->atar_hsse_date))
+        : null;
+
+        $currenttime = date("H:i:s");
+
+        $finalTargetDateTime = null; // default
+
+        if (!empty($givenDate)) {
+
+            $timestamp1 = strtotime($givenDate);
+            $timestamp2 = strtotime(date("Y-m-d"));
+
+            if ($timestamp1 === $timestamp2) {
+                $finalTargetDateTime = $givenDate . " 23:59:00";
+            } else {
+                $finalTargetDateTime = $givenDate . " " . $currenttime;
+            }
         }
         $prevStatus = $request->atar_app_statusS;
         if ($prevStatus == 8) {
@@ -75,7 +84,7 @@ class LegalEscalation_log extends Model
             "fk_new_assign_hod_id"              => $unitDatasId ?? null,
             "fk_new_hod_unithead_man_logid"     => $unitDatasId ?? null,
             "fk_atar_new_target_date"           => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
-            "fk_atar_man_new_target_datetime"   => $givenDate ?? null,
+            "fk_atar_man_new_target_datetime"   => $finalTargetDateTime ?? null,
             "atar_assigned_type_id"             => $atar_assigned_type_id ?? null,
         ];
 

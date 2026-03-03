@@ -257,7 +257,7 @@
                                                         UPLOAD DETAILS
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
-                                                            <i class="fa fa-plus-square"> Add More</i>
+                                                            <i class="fa fa-plus-square"></i> Add More
                                                         </span>
                                                     </label>
                                                     <div class="competency-details">
@@ -277,14 +277,22 @@
                                                                                 <div class="fileinput-preview img-thumbnail"
                                                                                     data-trigger="fileinput"
                                                                                     style="width: 200px; height: 150px;">
-                                                                                    @php
-                                                                                        $imageUrl = asset(
-                                                                                            '' .
-                                                                                                ($image->atar_file_path ??
-                                                                                                    ''),
-                                                                                        );
+                                                                                     @php
+                                                                                        $filePath = $image->atar_file_path ?? '';
+                                                                                        $fileUrl  = asset($filePath);
+                                                                                        $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+                                                                                        $imageExtensions = ['jpg','jpeg','png'];
                                                                                     @endphp
-                                                                                    <img src="{{ $imageUrl }}" />
+
+                                                                                    @if(in_array($extension, $imageExtensions))
+                                                                                        <img src="{{ $fileUrl }}" style="max-width:100%; max-height:100%;" />
+                                                                                    @else
+                                                                                        <div class="text-center mt-4">
+                                                                                            <a href="{{ $fileUrl }}" target="_blank" class="btn btn-sm btn-info">
+                                                                                                View Document
+                                                                                            </a>
+                                                                                        </div>
+                                                                                    @endif
                                                                                 </div>
                                                                                 <div style="margin-right: 5px;">
                                                                                     <span class="btn-file"
@@ -362,8 +370,12 @@
                                                     <input type="hidden" name="action_type" id="action_type"
                                                         value="1">
                                                     <x-button-submit class="submit" attr_sub="1"></x-button-submit>
-                                                    <button type="button" id="drafted" attr_drft="0"
-                                                        class="btn btn-info">{{ __('common.draft') }}</button>
+                                                    @if($complianceData->atar_app_status != 0 && $complianceData->atar_app_status != 1)
+                                                        <button type="button" id="drafted" attr_drft="0"
+                                                            class="btn btn-info">
+                                                            {{ __('common.draft') }}
+                                                        </button>
+                                                    @endif
                                                 </div>
                                             </div>
                                     </form>
@@ -378,6 +390,9 @@
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
+        $(document).on('click', '.submit-buttons', function(e) {
+           e.stopImmediatePropagation();
+       });
         CKEDITOR.replace('atar_desc', {
             toolbar: [{
                     name: 'basicstyles',
@@ -556,6 +571,24 @@
                 });
                 return isValid;
             }
+            function validateFileTypes(selector) {
+                let allowedExtensions = [
+                    'pdf','doc','docx','xls','xlsx','jpg','jpeg','png'
+                ];
+                let isValid = true;
+                $(selector).each(function () {
+                    if (this.files.length > 0) {
+                        let fileName = this.files[0].name;
+                        let extension = fileName.split('.').pop().toLowerCase();
+                        if (!allowedExtensions.includes(extension)) {
+                            // alert("Invalid file type. Allowed: PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG");
+                            $(this).val('');
+                            isValid = false;
+                        }
+                    }
+                });
+                return isValid;
+            }
             function initializeValidation(isDraft) {
                 $('#legaledit').validate({
                     ignore: [],
@@ -645,14 +678,35 @@
                         }
                     },
                     submitHandler: function(form) {
-                        if (!isDraft) {
-                            let fileValid = validateFieldGroup('.useeafterfix', 'Upload is required');
-                            if (!fileValid) return false;
-                        }
-                        for (instance in CKEDITOR.instances) {
+                        for (var instance in CKEDITOR.instances) {
                             CKEDITOR.instances[instance].updateElement();
                         }
-                        form.submit();
+                        if (!isDraft) {
+                            let editorData = CKEDITOR.instances['atar_desc'].getData().trim();
+                            if (editorData === '' || editorData.length < 5) {
+                                return false;
+                            }
+                          let fileRequiredValid = validateFieldGroup('.useeafterfix', 'Upload is required');
+                          if (!fileRequiredValid) return false;
+
+                        let fileTypeValid = validateFileTypes('input[name="useeafterfix[]"]');
+                        if (!fileTypeValid) return false;
+                        }
+                        Swal.fire({
+                            title: 'Are you sure?',
+                            text: "Do you want to submit?",
+                            icon: 'question',
+                            showCancelButton: true,
+                            confirmButtonColor: '#0cac1a',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Yes',
+                            cancelButtonText: 'No'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                form.submit();
+                            }
+                        });
+                        return false;
                     },
                 });
                 CKEDITOR.instances['atar_desc'].on('change', function() {
