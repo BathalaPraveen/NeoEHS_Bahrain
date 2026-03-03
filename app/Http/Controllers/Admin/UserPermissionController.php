@@ -172,7 +172,7 @@ class UserPermissionController extends Controller
                 );
             }
 
-            Session::flash('success', 'User Role Permision successfully updated!');
+            Session::flash('success', 'User Role Permission successfully updated!');
 
             return redirect(admin_url('administration/permission/list'));
         } catch (\Throwable $th) {

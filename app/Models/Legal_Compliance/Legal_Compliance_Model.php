@@ -243,7 +243,6 @@ class Legal_Compliance_Model extends Model
         public function store()
         {
         $request = request();
-        //    dd($request);
         $projNameThreeLetters = 'LEGAL';
         $areaShortName = getLocationname(decryptId($request->cont_location));
         $areaShortTwoLetters = strtoupper(substr($areaShortName, 0, 2));

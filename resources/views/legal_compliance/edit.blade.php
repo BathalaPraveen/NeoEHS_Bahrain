@@ -84,7 +84,7 @@
                                 </div>
                                 <hr />
                                 <div class="basic-form">
-                                    <form method="POST" id="observationedit"
+                                    <form method="POST" id="legaledit"
                                         action="{{ admin_url('legal_compliance/edit/submit') }}"
                                         enctype="multipart/form-data">
                                         @csrf
@@ -111,8 +111,10 @@
                                                             <label class="form-label">{{ __('common.des_name') }}</label>
                                                             <input type="text" readonly name="DES_NAME" id='DES_NAME'
                                                                 class="form-control"
-                                                                value="{{ getDesignationname($Designation) }}">
+                                                                value="{{ $Designation }}">
                                                         </div>
+                                                           <input type="hidden" name="user_desgination_id" id="user_desgination_id"
+                                                            value={{ $user->designation_id }}>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
@@ -252,7 +254,7 @@
                                                     <label for="" class="fw-bold p-2"
                                                         style="background-color:#262b66; color:white; font-size:18px;"
                                                         id="card-header-box">
-                                                        PHOTO DETAILS
+                                                        UPLOAD DETAILS
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
                                                             <i class="fa fa-plus-square"> Add More</i>
@@ -268,7 +270,7 @@
                                                                     <input type="hidden" name="atar_file_paths[]"
                                                                         value="{{ $image->atar_file_path }}">
                                                                     <div class="col-md-4 mt-2">
-                                                                        <label class="mb-2">Image Upload</label>
+                                                                        <label class="mb-2 require">Image Upload</label>
                                                                         <div class="form-group form-input">
                                                                             <div class="fileinput fileinput-new"
                                                                                 data-provides="fileinput">
@@ -295,16 +297,26 @@
                                                                                         <input type="file"
                                                                                             name="useeafterfix[]"
                                                                                             class="form-control other_competency_certi"
-                                                                                            accept="image/*"><br>
+                                                                                            accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                                                                                 </div>
                                                                             </div>
                                                                             <span class="error fileuploaderror"></span>
+                                                                             <p class="mini-txt">Accepts only PDF, DOC,
+                                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                                </p>
                                                                         </div><br>
                                                                     </div>
                                                                 @endforeach
                                                             @else
                                                                 <div class="col-md-4 mt-2">
-                                                                    <label class="mb-2">Image Upload</label>
+                                                                    <label class="mb-2">Upload</label>
                                                                     <div class="form-group form-input">
                                                                         <div class="fileinput fileinput-new"
                                                                             data-provides="fileinput">
@@ -325,7 +337,14 @@
                                                                                     <input type="file"
                                                                                         name="useeafterfix[]"
                                                                                         class="form-control useeafterfix"
-                                                                                        accept="image/*,application/pdf"><br>
+                                                                                        accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                                                                                     <span
                                                                                         class="text-danger useeafterfix_error"
                                                                                         style="font-size: 12px;"></span>
@@ -538,7 +557,7 @@
                 return isValid;
             }
             function initializeValidation(isDraft) {
-                $('#observationedit').validate({
+                $('#legaledit').validate({
                     ignore: [],
                     rules: {
                         legal_comp_title: {
@@ -549,6 +568,9 @@
                         },
                         legal_comp_type: {
                             required: !isDraft
+                        },
+                        cont_company: {
+                            required: true
                         },
                         cont_location: {
                             required: true
@@ -577,16 +599,25 @@
                     },
                     messages: {
                         legal_comp_title: {
-                            required: "Select Title"
+                            required: "Legal Compliance Title is required"
                         },
-                        cont_location: {
-                            required: "Select Location"
+                        legal_comp_freq: {
+                            required: "Frequency is required"
+                        },
+                        legal_comp_type: {
+                            required: "Type of Legal Compliance is required"
+                        },
+                        cont_company: {
+                            required: "Company Name is required"
+                        },
+                         cont_location: {
+                            required: "Location Name is required"
                         },
                         cont_unit: {
-                            required: "Select Unit"
+                            required: "Unit Name is required"
                         },
                         cont_dept: {
-                            required: "Select Department"
+                            required: "Department Name is required"
                         },
                         atar_desc: {
                             required: "Compliance Description is Required",
@@ -610,12 +641,12 @@
                     },
                     invalidHandler: function() {
                         if (!isDraft) {
-                            validateFieldGroup('.useeafterfix', 'Image is required');
+                            validateFieldGroup('.useeafterfix', 'Upload is required');
                         }
                     },
                     submitHandler: function(form) {
                         if (!isDraft) {
-                            let fileValid = validateFieldGroup('.useeafterfix', 'Image is required');
+                            let fileValid = validateFieldGroup('.useeafterfix', 'Upload is required');
                             if (!fileValid) return false;
                         }
                         for (instance in CKEDITOR.instances) {
@@ -633,14 +664,14 @@
                 e.preventDefault();
                 let actionType = $(this).attr("id") === "drafted" ? 0 : 1;
                 $("#action_type").val(actionType);
-                let validator = $("#observationedit").data('validator');
+                let validator = $("#legaledit").data('validator');
                 if (validator) {
                     validator.destroy();
                 }
                 initializeValidation(actionType === 0);
-                let isValid = $("#observationedit").valid();
+                let isValid = $("#legaledit").valid();
                 if (actionType === 1) {
-                    isValid = isValid && validateFieldGroup('.useeafterfix', 'Image is required');
+                    isValid = isValid && validateFieldGroup('.useeafterfix', 'Upload is required');
                 } else {
                     $(".useeafterfix").each(function() {
                         let field = $(this);
@@ -650,12 +681,12 @@
                     });
                 }
                 if (isValid) {
-                    $("#observationedit").submit();
+                    $("#legaledit").submit();
                 }
             });
             $(document).on('change', '.useeafterfix', function() {
                 if ($("#action_type").val() == 1) {
-                    validateFieldGroup('.useeafterfix', 'Image is required');
+                    validateFieldGroup('.useeafterfix', 'Upload is required');
                 }
             });
             $(document).on('click', '.addMorcerti', function(e) {
@@ -672,7 +703,14 @@
                         <span class="btn-file" style="display: inline-block;">
                             <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                             <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                            <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*"><br>
+                            <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                             <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                         </span>
                     </div>

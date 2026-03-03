@@ -1026,6 +1026,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete_sub', [Waste_SubCategory::class, 'delete_sub']);
                 Route::get('/export/excel', [Waste_SubCategory::class, 'exportExcel']);
                 Route::get('/export/pdf', [Waste_SubCategory::class, 'exportPdf']);
+                Route::post('/SubCategoryUniqueCheck', [Waste_SubCategory::class, 'SubCategoryUniqueCheck']);
             });
 
             Route::group(['prefix' => 'waste_was_type'], function () {
@@ -1424,6 +1425,7 @@ Route::middleware(['securityheader'])->group(function () {
 
                 Route::get('/ppe/cat', [Safety_Ppe_Master_Controller::class, 'index']);
                 Route::post('/ppe/cat', [Safety_Ppe_Master_Controller::class, 'index']);
+                Route::post('/ppe/unique', [Safety_Ppe_Master_Controller::class, 'CatUniquecheck']);
                 Route::post('/ppe/add/submit', [Safety_Ppe_Master_Controller::class, 'Store']);
                 Route::get('/ppe/cat/edit/{id}', [Safety_Ppe_Master_Controller::class, 'edit']);
                 Route::post('/ppe/cat/update', [Safety_Ppe_Master_Controller::class, 'update']);
@@ -1441,6 +1443,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/subcat/delete',  [Safety_Ppe_Master_Controller::class, 'subcat_delete']);
                 Route::get('ppe/subcat/export/pdf', [Safety_Ppe_Master_Controller::class, 'sub_exportPdf']);
                 Route::get('ppe/subcat/export/excel', [Safety_Ppe_Master_Controller::class, 'sub_ExportExcel']);
+                Route::post('ppe/subcat/unique', [Safety_Ppe_Master_Controller::class, 'SubuniqueCheck']);
 
                 //PPE Equipment master
                 Route::get('/ppe/equipment', [Safety_Ppe_Master_Controller::class, 'equipment_list']);
@@ -1454,6 +1457,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/equipment/delete',  [Safety_Ppe_Master_Controller::class, 'update_delete']);
                 Route::get('ppe/equipment/export/pdf', [Safety_Ppe_Master_Controller::class, 'equipment_exportPdf']);
                 Route::get('ppe/equipment/export/excel', [Safety_Ppe_Master_Controller::class, 'equipment_ExportExcel']);
+                Route::post('ppe/equipment/unique',  [Safety_Ppe_Master_Controller::class, 'EquipuniqueCheck']);
+
 
                 //PPE Supplier master
                 Route::get('/ppe/supplier', [Safety_Ppe_Master_Controller::class, 'supplier_list']);

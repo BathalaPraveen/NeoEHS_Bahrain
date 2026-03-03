@@ -1857,7 +1857,7 @@
                                                         <label>Employee ID</label>
                                                         <input type="text" name="Revuserid"
                                                             id="Revuserid" class="form-control"
-                                                            value="{{ $user->employee_id }}" readonly>
+                                                            value="{{ $user->emp_id }}" readonly>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <label>Designation</label>
@@ -1933,7 +1933,7 @@
                                                         <label>Employee ID</label>
                                                         <input type="text" name="Revuserid"
                                                             id="Revuserid" class="form-control"
-                                                            value="{{ $user->employee_id }}" readonly>
+                                                            value="{{ $user->emp_id }}" readonly>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <label>Designation</label>
@@ -2010,7 +2010,7 @@
                                                         <label>Employee ID</label>
                                                         <input type="text" name="Revuserid"
                                                             id="Revuserid" class="form-control"
-                                                            value="{{ $user->employee_id }}" readonly>
+                                                            value="{{ $user->emp_id }}" readonly>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <label>Designation</label>

@@ -146,7 +146,7 @@
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
-                                                                            {{ $warrantyTypes[$listScheduledata->alert_before_type] ?: '-' }}
+                                                                        {{ $warrantyTypes[$listScheduledata->alert_before_type] ?? '-' }}
                                                                         <td style="width: 20%; text-align: left;">
                                                                             <b>Alert Interval</b>
                                                                         </td>
@@ -160,7 +160,7 @@
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
-                                                                            {{ $warrantyTypes[$listScheduledata->alert_interval_type] ?: '-' }}
+                                                                            {{ $warrantyTypes[$listScheduledata->alert_interval_type] ?? '-' }}
                                                                         <td style="width: 20%; text-align: left;">
                                                                             <b>Alert Format</b>
                                                                         </td>
@@ -300,6 +300,8 @@
                                                     <form method="POST" id="schedule_form"
                                                         action="{{ admin_url($url) }}"enctype="multipart/form-data">
                                                         @csrf
+                                                          <input type="hidden" name="engineer" id="engineer"
+                                                            value="{{ $listScheduledata->engineer_name}}">
                                                         <input type="hidden" name="reported_by" id="reported_by"
                                                             value="{{ $user_id }}">
                                                         <input type="hidden" name="scheduled_by" id="scheduled_by"
