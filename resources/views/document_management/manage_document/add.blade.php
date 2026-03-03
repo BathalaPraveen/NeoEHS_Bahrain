@@ -242,7 +242,7 @@
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                     <label for="" class="fw-bold p-2 bg-primary"
                                                         style=" color:white; font-size:18px;" id="card-header-box">
-                                                        PHOTO DETAILS
+                                                        UPLOAD DETAILS
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
                                                             <i class="fa fa-plus-square"> Add More</i>
@@ -251,7 +251,7 @@
                                                     <div class="competency-details">
                                                         <div class="row">
                                                             <div class="col-md-4 mt-2">
-                                                                <label class="mb-2 ">Image Upload</label>
+                                                                <label class="mb-2 ">Upload</label>
                                                                 <div class="form-group form-input">
                                                                     <div class="fileinput fileinput-new"
                                                                         data-provides="fileinput">
@@ -272,12 +272,22 @@
                                                                                 <input type="file"
                                                                                     name="useeafterfix[]"
                                                                                     class="form-control useeafterfix"
-                                                                                    accept="image/*,application/pdf"><br>
+                                                                                    accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                                                                                 <span
                                                                                     class="text-danger useeafterfix_error"
                                                                                     style="font-size: 12px;"></span>
                                                                         </div>
                                                                     </div>
+                                                                     <p class="mini-txt">Accepts only PDF, DOC,
+                                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                                </p>
                                                                     <span class="error fileuploaderror"></span>
                                                                 </div><br>
                                                             </div>
@@ -458,16 +468,16 @@
                 };
                 const messages = {
                     cont_company: {
-                        required: "Select Company"
+                        required: "Company Name is require"
                     },
                     cont_location: {
-                        required: "Select Location"
+                        required: "Location Name is require"
                     },
                     cont_unit: {
-                        required: "Select Unit"
+                        required: "Unit Name is require"
                     },
                     cont_dept: {
-                        required: "Select Department"
+                        required: "Department Name is require"
                     },
                 };
                 if (!isDraft) {
@@ -495,10 +505,10 @@
                     });
                     Object.assign(messages, {
                         document_doc_name: {
-                            required: "Select HSE Category"
+                            required: "Document Name is require"
                         },
                         document_doc_type: {
-                            required: "Select Observation Type"
+                            required: "Document Type is require"
                         },
                         document_desc: {
                             required: "Document Description is Required",
@@ -563,13 +573,13 @@
                 e.preventDefault();
                 initializeValidation(false);
                 if ($("#managedocadd").valid() && validateFieldGroup('.useeafterfix',
-                        'Image is required')) {
+                        'Upload is required')) {
                     $("#action_type").val(1);
                     $("#managedocadd").submit();
                 }
             });
             $(document).on('change', '.useeafterfix', function() {
-                validateFieldGroup('.useeafterfix', 'Image is required');
+                validateFieldGroup('.useeafterfix', 'Upload is required');
             });
             $(document).on('click', '.addMorcerti', function(e) {
                 e.preventDefault();
@@ -585,7 +595,14 @@
                                     <span class="btn-file" style="display: inline-block;">
                                         <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                                         <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*,application/pdf"><br>
+                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                                         <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                                     </span>
                                 </div>
