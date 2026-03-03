@@ -957,5 +957,30 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
+ public function Uniquecheck(Request $request)
+{
+    if ($request->ajax()) {
 
+        $company_name = $request->company_name;
+        $id = $request->id;
+
+        if (empty($id)) {
+
+            // Add mode
+            $exists = $this->supplier
+                ->where('company_name', $company_name)
+                ->exists();
+
+        } else {
+
+            // Edit mode
+            $exists = $this->supplier
+                ->where('company_name', $company_name)
+                ->where('id', '!=', $id) // use correct column
+                ->exists();
+        }
+
+        return response()->json(!$exists);
+    }
+}
 }

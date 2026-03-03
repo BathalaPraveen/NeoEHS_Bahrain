@@ -1363,6 +1363,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/supplier/view/{id}', [Chem_Master_Controller::class, 'supplier_view']);
                 Route::get('/supplier/export/pdf', [Chem_Master_Controller::class, 'supplier_exportPdf']);
                 Route::get('/supplier/export/excel', [Chem_Master_Controller::class, 'supplier_ExportExcel']);
+                Route::post('/supplier/unique', [Chem_Master_Controller::class, 'Uniquecheck']);
 
                 // stock
                 Route::get('/stock', [Chem_Main_Controller::class, 'stock_list']);
