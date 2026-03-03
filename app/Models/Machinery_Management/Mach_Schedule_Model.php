@@ -71,8 +71,14 @@ class Mach_Schedule_Model extends Model
         } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
             $query->where(MACH_SCHE . '.status', '1');
         } else {
+
             $query->where(MACH_SCHE . '.status', '1')
-                ->where(MACH_SCHE . '.reported_by', $userid);
+                ->where(function ($q) use ($userid) {
+
+                    $q->where(MACH_SCHE . '.reported_by', $userid)
+                        ->orWhere(MACH_SCHE . '.engineer_name', $userid);
+
+                });
         }
 
         // Search
@@ -261,9 +267,15 @@ class Mach_Schedule_Model extends Model
             $query->where(MACH_SCHE . '.status', '1');
         } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
             $query->where(MACH_SCHE . '.status', '1');
-        } else {
+        }  else {
+
             $query->where(MACH_SCHE . '.status', '1')
-                ->where(MACH_SCHE . '.reported_by', $userid);
+                ->where(function ($q) use ($userid) {
+
+                    $q->where(MACH_SCHE . '.reported_by', $userid)
+                        ->orWhere(MACH_SCHE . '.engineer_name', $userid);
+
+                });
         }
 
         // Search

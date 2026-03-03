@@ -556,7 +556,7 @@ class EmployeeController extends Controller
             }
             try {
                 $newUser = $this->User->passwordstore($id);
-                Session::flash('success', 'Your data has been Upadated successfully!');
+                Session::flash('success', 'Your data has been Updated successfully!');
                 return redirect(admin_url('employee/list'));
             } catch (Exception $ex) {
                 report($ex);

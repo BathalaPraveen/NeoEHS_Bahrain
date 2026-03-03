@@ -264,22 +264,19 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
-                            remote: {
+                           remote: {
                                 url: "{{ admin_url('waste_category/unique') }}",
                                 type: 'post',
                                 data: {
                                     was_main_cat_name: function() {
-                                        return $('#was_main_cat_name').val();
+                                        return $(formId).find('[name="was_main_cat_name"]').val();
                                     },
                                     id: function() {
                                         return $('#edit_id').val();
                                     },
-                                     _token: "{{ csrf_token() }}",
-                                    edit_was_main_cat_name: function() {
-                                        return $('#edit_was_main_cat_name').val();
-                                    }
+                                    _token: "{{ csrf_token() }}"
                                 }
-                            },
+                            }
                         },
                     },
                     messages: {
