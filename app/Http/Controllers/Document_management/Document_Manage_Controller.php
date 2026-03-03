@@ -223,7 +223,7 @@ class Document_Manage_Controller extends Controller
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
                             $file->move($destinationPath, $fileName);
-                            $filePath = 'storage/app/public/manage_document/' . $fileName;
+                            $filePath = 'storage/manage_document/' . $fileName;
                             $this->Doc_images->store_image((int) $id->document_auto_id, $fileName, $fileExt, $fileSize, $filePath, $fileType);
                         }
                     }
@@ -348,7 +348,7 @@ class Document_Manage_Controller extends Controller
                     $fileSize = $file->getSize();
                     $fileType = $file->getMimeType();
                     $file->move($destinationPath, $fileName);
-                    $filePath = 'storage/app/public/manage_document/' . $fileName;
+                    $filePath = 'storage/manage_document/' . $fileName;
                     if (!empty($doc_file_paths[$index])) {
                         $doc_att_ids = $doc_file_paths[$index];
                         $this->Doc_images->updates($id, $doc_att_ids,  $fileName, $fileExt, $fileSize, $filePath, $fileType);

@@ -527,11 +527,18 @@
                     unhighlight: function(element) {
                         $(element).removeClass('is-invalid');
                     },
-                    submitHandler: function(form) {
-                        for (instance in CKEDITOR.instances) {
+                    submitHandler: function(form, event) {
+                        if (event) {
+                            event.preventDefault();
+                        }
+                        for (var instance in CKEDITOR.instances) {
                             CKEDITOR.instances[instance].updateElement();
                         }
-                        form.submit();
+                        if ($("#action_type").val() == "0") {
+                            form.submit(); 
+                            return;
+                        }
+                        return false;
                     },
                 });
                 if (!isDraft) {
