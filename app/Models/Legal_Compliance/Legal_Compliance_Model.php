@@ -30,6 +30,7 @@ class Legal_Compliance_Model extends Model
         'cron_send',
         'atar_proj_name',
         'atar_proj_id',
+        'atar_hsse_date',
         'atar_hsse_type_id',
         'atar_hsse_id',
         'atar_hsse_type_desc',
@@ -487,10 +488,7 @@ class Legal_Compliance_Model extends Model
     $atar_hsse_id      = $user_id;
     $unitDatasId       = $request->atar_assign_unit_id;
     $hodDatasGroupId   = getUserRoleId($unitDatasId)[0] ?? null;
-    $givenDate = !empty($request->atar_hsse_date)
-        ? date("Y-m-d", strtotime($request->atar_hsse_date))
-        : null;
-
+    $givenDate   = date("Y-m-d", strtotime($request->atar_assigner_target_date));
     $currenttime = date("H:i:s");
 
     $finalTargetDateTime = null; // default
@@ -526,7 +524,7 @@ class Legal_Compliance_Model extends Model
         'atar_hsse_type_id'         => $atar_hsse_type_id ?? null,
         'atar_hsse_id'              => $atar_hsse_id ?? null,
         'atar_hsse_descr'           => $request->assigner_desc ?? null,
-        'atar_hsse_date'            => $request->atar_hsse_date ? DBdateformat($request->atar_hsse_date) : null,
+        'atar_hsse_date'            => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
         'atar_app_status'           => $stat ?? null,
         'atar_assign_hod_type_id'   => $hodDatasGroupId ?? null,
         'atar_assign_hod_id'        => $unitDatasId ?? null,

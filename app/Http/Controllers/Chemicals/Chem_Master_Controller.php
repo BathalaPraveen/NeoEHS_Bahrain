@@ -216,7 +216,23 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
-
+    public function CatUniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $category = $request->category;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->category->uniqueCheck($category);
+            } else {
+                $id = decryptId($id);
+                $record = $this->category->ExistuniqueCheck($category, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 
     // subcat start here
     public function subcat_list(Request $request)

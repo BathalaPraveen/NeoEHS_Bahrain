@@ -196,6 +196,7 @@ class Document_Manage_Model extends Model
     public function store()
     {
         $request = request();
+
         $projNameThreeLetters = 'DOC-MAN';
         $areaShortName = getLocationname(decryptId($request->cont_location));
         $areaShortTwoLetters = strtoupper(substr($areaShortName, 0, 2));

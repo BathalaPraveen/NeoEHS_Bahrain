@@ -220,8 +220,8 @@
                                                                 </table>
                                                             </div>
                                                             @if (!empty($image))
-                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploaded
-                                                                    Images:</label>
+                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploads
+                                                                    </label>
                                                                 <div class="row col-md-12">
                                                                     @foreach ($image as $akey => $attachmnt)
                                                                         @php
@@ -367,6 +367,10 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                </div>
+                </div>
+                </div>
                 </div>
             @stop
             @push('script')
