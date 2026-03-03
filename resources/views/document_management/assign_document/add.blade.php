@@ -613,7 +613,10 @@
                             validateFieldGroup('.useeafterfix', 'Image is required');
                         }
                     },
-                    submitHandler: function(form) {
+                    submitHandler: function(form, event) {
+                        if (event) {
+                            event.preventDefault();
+                        }
                         if (!isDraft) {
                             const fileValid = validateFieldGroup('.useeafterfix', 'Image is required');
                             if (!fileValid) return false;
@@ -621,7 +624,11 @@
                         for (instance in CKEDITOR.instances) {
                             CKEDITOR.instances[instance].updateElement();
                         }
-                        form.submit();
+                        if ($("#action_type").val() == "0") {
+                            form.submit(); 
+                            return;
+                        }
+                        return false; 
                     },
                 });
             }
