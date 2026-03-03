@@ -78,7 +78,7 @@
                                                     value="{{ $supplier->company_name }}">
                                             </div>
                                         </div>
-                                        <input type="hidden" name="id" id="id" value="{{ $supplier->id }}">
+                                        <input type="hidden" name="id" id="id" value="{{ encryptId($supplier->supplier_un_id) }}">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
                                                 <label class="form-label">Contact Person</label>
@@ -172,63 +172,63 @@
     </div>
 @stop
 @push('script')
-    <script type="text/javascript" nonce="projectcab">
-        $(document).ready(function() {
-            $('#resetform').on('click', function(e) {
-                e.preventDefault();
-                location.reload();
-            });
-        });
-        $(document).ready(function() {
-            $(document).on('submit', '#supplier_form', function(e) {
-                e.preventDefault();
-            });
-            $('#supplier_form').validate({
-                rules: {
-                    company_name: {
-                        required: true,
-                    },
-                },
-                messages: {
-                    company_name: {
-                        required: true,
-                        remote: {
-                                url: "{{ admin_url('safety/ppe/supplier/unique') }}",
-                                type: 'post',
-                                data: {
-                                    company_name: function() {
-                                        return $('#company_name').val();
-                                    },
-                                    id: function() {
-                                        return $('#id').val();
-                                    },
-                                     _token: "{{ csrf_token() }}",
-                                    company_name: function() {
-                                        return $('#company_name').val();
-                                    }
-                                }
-                            },
-                    },
-                },
-                errorElement: 'span',
-                errorPlacement: function(error, element) {
-                    error.addClass('invalid-feedback');
-                    element.closest('.form-input').append(error);
-                },
-                highlight: function(element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function(element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                },
-                submitHandler: function(form) {
-                    if ($(form).valid()) {
-                        form
-                            .submit();
+<script type="text/javascript" nonce="projectcab">
+$(document).ready(function () {
+
+    $('#resetform').on('click', function (e) {
+        e.preventDefault();
+        location.reload();
+    });
+
+    $('#supplier_form').validate({
+
+        rules: {
+            company_name: {
+                required: true,
+                remote: {
+                    url: "{{ admin_url('safety/ppe/supplier/unique') }}",
+                    type: "post",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        company_name: function () {
+                            return $('#company_name').val();
+                        },
+                        id: function () {
+                            return $('#id').val(); 
+                        }
                     }
-                    return false;
                 }
-            });
-        });
-    </script>
+            }
+        },
+
+        messages: {
+            company_name: {
+                required: "Company Name is required",
+                remote: "Company Name already exists"
+            }
+        },
+
+        errorElement: 'span',
+
+        errorPlacement: function (error, element) {
+            error.addClass('invalid-feedback');
+            element.closest('.form-input').append(error);
+        },
+
+        highlight: function (element) {
+            $(element).addClass('is-invalid');
+        },
+
+        unhighlight: function (element) {
+            $(element).removeClass('is-invalid');
+        },
+
+        submitHandler: function (form) {
+            form.submit();
+        }
+
+    });
+
+});
+</script>
 @endpush

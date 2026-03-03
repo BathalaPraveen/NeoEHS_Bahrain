@@ -1857,7 +1857,7 @@
                                                         <label>Employee ID</label>
                                                         <input type="text" name="Revuserid"
                                                             id="Revuserid" class="form-control"
-                                                            value="{{ $user->employee_id }}" readonly>
+                                                            value="{{ $user->emp_id }}" readonly>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <label>Designation</label>
@@ -1933,7 +1933,7 @@
                                                         <label>Employee ID</label>
                                                         <input type="text" name="Revuserid"
                                                             id="Revuserid" class="form-control"
-                                                            value="{{ $user->employee_id }}" readonly>
+                                                            value="{{ $user->emp_id }}" readonly>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <label>Designation</label>
@@ -2010,7 +2010,7 @@
                                                         <label>Employee ID</label>
                                                         <input type="text" name="Revuserid"
                                                             id="Revuserid" class="form-control"
-                                                            value="{{ $user->employee_id }}" readonly>
+                                                            value="{{ $user->emp_id }}" readonly>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <label>Designation</label>
@@ -4088,11 +4088,11 @@
                         }
                     },
                     approvedBy: {
-                        required: function() {
-                            return $(".approved").is(":visible");
-                        },
-                        noLeadingSpaces: true
+                    required: function() {
+                        return $(".approved").is(":visible");
                     },
+                    noLeadingSpaces: true
+                },
                     ApprovedAcpRej: {
                         required: function() {
                             return $(".approved").is(":visible");
@@ -4110,10 +4110,10 @@
                         noLeadingSpaces: "Verification remark cannot start with spaces"
                     },
                     VerifiedAcpRej: "Please select Verify or Revert",
-                    approvedBy: {
-                        required: "Approval remark is required",
-                        noLeadingSpaces: "Approval remark cannot start with spaces"
-                    },
+                  approvedBy: {
+    required: "Approval remark is required",
+    noLeadingSpaces: "Approval remark cannot start with spaces"
+},
                     ApprovedAcpRej: "Please select Approve or Revert"
                 },
                 errorPlacement: function(error, element) {

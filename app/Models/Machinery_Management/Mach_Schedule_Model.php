@@ -70,6 +70,8 @@ class Mach_Schedule_Model extends Model
             $query->where(MACH_SCHE . '.status', '1');
         } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
             $query->where(MACH_SCHE . '.status', '1');
+        }elseif (in_array($user_type, $MachinePermission['approve'])) {
+            $query->where(MACH_SCHE . '.status', '1');
         } else {
 
             $query->where(MACH_SCHE . '.status', '1')
@@ -266,6 +268,8 @@ class Mach_Schedule_Model extends Model
         } elseif (in_array($user_type, $MachinePermission['view_assigner'])) {
             $query->where(MACH_SCHE . '.status', '1');
         } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
+            $query->where(MACH_SCHE . '.status', '1');
+        } elseif (in_array($user_type, $MachinePermission['approve'])) {
             $query->where(MACH_SCHE . '.status', '1');
         }  else {
 
