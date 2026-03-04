@@ -534,8 +534,8 @@
             autoclose: true,
             donetext: 'Done',
             afterDone: function() {
-                $('#meetingAdd').validate().element('#start_time');
-                $('#meetingAdd').validate().element('#end_time');
+                $('#trainingadd').validate().element('#start_time');
+                $('#trainingadd').validate().element('#end_time');
             }
         });
 
@@ -998,8 +998,10 @@
                     start_time: {
                         required: true
                     },
-                    end_time: {
-                        required: true
+                       end_time: {
+                        required: true,
+                        greaterThanStartTime: true
+
                     },
                     tr_venue_desc: {
                         required: true,

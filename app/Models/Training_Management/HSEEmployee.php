@@ -445,8 +445,8 @@ class HSEEmployee extends Model
             )
 
             ->where(TRNG_IND_EMP_DETAILS . '.fk_training_id', $id)
+            ->where(TRNG_IND_EMP_DETAILS . '.status', 1)
             ->get();
-
         return $data;
     }
 

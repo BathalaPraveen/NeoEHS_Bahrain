@@ -492,7 +492,6 @@ class AppServiceProvider extends ServiceProvider
             'plant_head' => [2],
             'listadd' => [2, 5, 6, 8, 9, 11],
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
-
             'fix' => [3],
             'approve' => [6], //verifier
             'approve_final' => [8], //EPC E&S Manager

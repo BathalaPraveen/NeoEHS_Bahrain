@@ -756,9 +756,11 @@
                         required: "Select Start Time"
                     },
                     end_time: {
-                        required: "Select End Time"
+                        required: "Select End Time",
+                        greaterThanStartTime: true
+
                     },
-                  
+
                     tr_venue_desc: {
                         required: "Enter Venue",
                         minlength: "Minimum 5 characters"
