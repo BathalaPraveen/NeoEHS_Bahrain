@@ -542,6 +542,7 @@ class HSEInductionController extends Controller
             return redirect(admin_url('trng/hse/list'))
                 ->with('success', 'Attendance Submitted Successfully');
         } catch (\Exception $e) {
+            dd($e);
             return redirect(admin_url('trng/hse/list'))
                 ->with('error', 'Attendance cannot be Submitted');
         }
@@ -1086,28 +1087,7 @@ class HSEInductionController extends Controller
                                     <i class="fa-solid fa-eye"></i>
                                     </a>';
                             }
-                            if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('trng/hse/edit/' . encryptId($row->tr_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
-                            }
-                            if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete" data-id="' . encryptId($row->tr_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
-                                            <i class="fa-solid fa-trash text-danger"></i>
-                                        </a>';
-                            }
-
-                            $btn .= ' <a href="' . admin_url('trng/hse/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="PDF">
-                                    <i class="fas fa-file-pdf text-info"></i>
-                                    </a>';
-                            if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/hse/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="assignview">
-                                    <i class="fas fa-user text-info"></i>
-                                    </a>';
-                            }
-                            if ($stat != 0 && $current_date >= $start_date) {
-                                $btn .= ' <a href="' . admin_url('trng/hse/attendenceview/' . encryptId($row->tr_auto_id)) . '" class="" title="Mark Attendance">
-                                    <i class="fas fa-id-card text-info"></i>
-                                    </a>';
-                            }
+                           
 
                             return $btn;
                         })

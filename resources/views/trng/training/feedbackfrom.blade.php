@@ -4,25 +4,10 @@
 
 @section('style')
 <style>
-
-    label.error {
-    color: #dc3545 !important;
-}
-
-form label.error {
-    color: #dc3545 !important;
-}
-
-#attendenceView label.error {
-    color: #dc3545 !important;
-}
-    .require::after {
-        content: ' *';
-        color: red;
+    .text-danger {
+        color: #dc3545 !important;
+        font-size: 13px;
     }
-
-
-
 </style>
 
 @endsection
@@ -325,49 +310,43 @@ form label.error {
         $('input[name="attendance_method"]').on('change', toggleAttendanceMethod);
 
         toggleAttendanceMethod();
-        $("#attendenceView").validate({
-            ignore: [],
-            rules: {
-                "tr_overall_rating": {
-                    required: true
-                },
-                "tr_learnings_desc": {
-                    required: true
-                },
-                "other_comments": {
-                    required: true
-                },
-            },
-            messages: {
-                "tr_overall_rating": {
-                    required: "Overall Rating is Required"
-                },
-                "tr_learnings_desc": {
-                    required: "Three main aspects is Required"
-                },
-                "other_comments": {
-                    required: "Other Comments is Required"
-                },
-            },
-            errorPlacement: function(error, element) {
-
-                if (element.hasClass('select2')) {
-                    error.insertAfter(element.next('span'));
-                } else if (element.attr('name') == 'nom[1][attendance]') {
-                    error.appendTo('span#assetDetail_error');
-                } else if (element.attr('name') == 'tr_overall_rating') {
-                    error.appendTo('.overall_error_message');
-                } else {
-                    error.insertAfter(element);
-                }
-
-            },
-
-            submitHandler: function(form) {
-                form.submit();
-            }
-        });
-
+    $("#attendenceView").validate({
+    ignore: [],
+    errorClass: "text-danger",
+    errorElement: "span",
+    rules: {
+        tr_overall_rating: {
+            required: true
+        },
+        tr_learnings_desc: {
+            required: true
+        },
+        other_comments: {
+            required: true
+        }
+    },
+    messages: {
+        tr_overall_rating: {
+            required: "Overall Rating is Required"
+        },
+        tr_learnings_desc: {
+            required: "Three main aspects is Required"
+        },
+        other_comments: {
+            required: "Other Comments is Required"
+        }
+    },
+    errorPlacement: function(error, element) {
+        if (element.attr('name') == 'tr_overall_rating') {
+            error.appendTo('.overall_error_message');
+        } else {
+            error.insertAfter(element);
+        }
+    },
+    submitHandler: function(form) {
+        form.submit();
+    }
+});
     });
 </script>
 
