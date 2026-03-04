@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Add Check Points')
-@section('pageurl', admin_url('inspection_subcategorydata/list'))
+@section('pageurl', admin_url('ptw/exc_checkpoints_list/list'))
 @section('content')
     <style>
         .invalid-input {
