@@ -205,10 +205,7 @@ class LoginController extends Controller
                     if ($user->is_twoFactor == 1) {
                         try {
                             $user = Auth::user();
-                            // dd(   $user);
-
                             $Twofactorcode = $user->regenerateTwoFactorCode();
-// dd( $Twofactorcode);
                             $details = [
                                 'two_factor_code' => $Twofactorcode['two_factor_code'],
                                 'action_taken_by' => Auth::id(),
