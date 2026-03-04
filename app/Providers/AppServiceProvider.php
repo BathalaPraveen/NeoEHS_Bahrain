@@ -115,6 +115,7 @@ class AppServiceProvider extends ServiceProvider
         defined('USR_TYP') or define('USR_TYP', 'user_type');
         defined('MODULES') or define('MODULES', 'modules');
         defined('MAS_ZONE') or define('MAS_ZONE', 'master_zone');
+        defined('TABL_CANST') or define('TABL_CANST', 'template_constants');
 
 
           $Permission = [

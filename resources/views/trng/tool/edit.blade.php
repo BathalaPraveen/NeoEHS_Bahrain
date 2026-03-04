@@ -495,7 +495,11 @@
                                 <hr>
                                 <input type="hidden" name="action_type" id="action_type" value="1">
                                 <x-button-submit></x-button-submit>
-                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">{{__('common.draft')}}</button>
+                                @if(isset($hseData) && $hseData->tr_app_status == 0)
+                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">
+                                    {{ __('common.draft') }}
+                                </button>
+                                @endif
                             </div>
                         </div>
 
@@ -998,7 +1002,7 @@
                     start_time: {
                         required: true
                     },
-                       end_time: {
+                    end_time: {
                         required: true,
                         greaterThanStartTime: true
 
@@ -1015,7 +1019,10 @@
                     start_date: "Select Start Date",
                     end_date: "Select End Date",
                     start_time: "Select Start Time",
-                    end_time: "Select End Time",
+                    end_time: {
+                        required: "Select End Time",
+                        greaterThanStartTime: "End Date/Time must be greater than Start Date/Time"
+                    },
                     tr_venue_desc: "Enter Venue"
                 });
             }

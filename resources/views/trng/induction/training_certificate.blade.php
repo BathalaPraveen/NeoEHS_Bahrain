@@ -1,14 +1,15 @@
 @php
-    $plantLogoPath = isset($terminallogo) && !empty($terminallogo) ? public_path($terminallogo) : '';
-    $start_date = !empty($editData->tr_start_date) ? \Carbon\Carbon::parse($editData->tr_start_date)->format('d-m-Y') : '-';
-    $end_date   = !empty($editData->tr_end_date) ? \Carbon\Carbon::parse($editData->tr_end_date)->format('d-m-Y') : '-';
-    $start_time = !empty($editData->tr_start_time) ? \Carbon\Carbon::parse($editData->tr_start_time)->format('H:i') : '-';
-    $end_time   = !empty($editData->tr_end_time) ? \Carbon\Carbon::parse($editData->tr_end_time)->format('H:i') : '-';
-    $sdate = $start_date . ' ' . $start_time . ' TO ' . $end_date . ' ' . $end_time;
+$plantLogoPath = isset($terminallogo) && !empty($terminallogo) ? public_path($terminallogo) : '';
+$start_date = !empty($editData->tr_start_date) ? \Carbon\Carbon::parse($editData->tr_start_date)->format('d-m-Y') : '-';
+$end_date = !empty($editData->tr_end_date) ? \Carbon\Carbon::parse($editData->tr_end_date)->format('d-m-Y') : '-';
+$start_time = !empty($editData->tr_start_time) ? \Carbon\Carbon::parse($editData->tr_start_time)->format('H:i') : '-';
+$end_time = !empty($editData->tr_end_time) ? \Carbon\Carbon::parse($editData->tr_end_time)->format('H:i') : '-';
+$sdate = $start_date . ' ' . $start_time . ' TO ' . $end_date . ' ' . $end_time;
 @endphp
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <style>
         body {
@@ -65,15 +66,15 @@
         }
     </style>
 </head>
+
 <body>
     <div id="document-container" class="pm-certificate-container text-center">
         <div class="pm-certificate-border">
             <div class="pm-certificate-title">
-                @if($plantLogoPath)
-                    <div style="text-align: center;">
-                        <img src="{{ $plantLogoPath }}" alt="Company Logo" style="width:30%; height:20%; padding:10px;" />
-                    </div>
-                @endif
+                <div style="text-align: center;">
+                    <img src="{{ public_path('assets/pdf-images/logo-img.png') }}" style="width:20%;">
+                </div>
+
                 <h1>Certificate</h1>
                 <h4>OF</h4>
                 <h4>Completion of HSE Induction</h4>
@@ -90,7 +91,7 @@
 
             {{-- Footer --}}
             <div class="pm-certificate-footer" style="text-align:center; margin-top:30px;">
-                <img src="{{ public_path('assets/images/certificate/shapes.png') }}" style="width:15%;" />
+                <img src="{{ public_path('assets/pdf-images/logo-img.png') }}" style="width:20%;">
                 <p style="font-size:18px; font-weight:bold; margin-top:10px;">
                     This is a system generated certificate and does not need a signature.
                 </p>
@@ -98,4 +99,5 @@
         </div>
     </div>
 </body>
+
 </html>
