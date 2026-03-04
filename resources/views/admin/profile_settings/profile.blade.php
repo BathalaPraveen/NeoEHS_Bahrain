@@ -133,6 +133,10 @@
                             data-bs-target="#changePasswordModal">
                             Change Password
                         </button>
+                         <button type="button" class="btn btn-primary ms-2 mt-2" data-bs-toggle="modal"
+                            data-bs-target="#twoFactorModal">
+                            Two Factor Auth
+                        </button>
                     </div>
                 </div>
             </div>
@@ -185,7 +189,7 @@
         <div class="modal-content">
             <form action="{{ admin_url('profile/password/update') }}" method="POST">
                 @csrf
-                <div class="modal-header">
+                <div class="modal-header bg-primary">
                     <h5 class="modal-title" id="changePasswordModalLabel">Change Password</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -241,7 +245,7 @@
         <form action="{{ admin_url('profile/image/update') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header bg-primary">
                     <h5 class="modal-title" id="changeImageModalLabel">Change Profile Image</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -268,6 +272,70 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">Update Image</button>
                 </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="twoFactorModal" tabindex="-1">
+    <div class="modal-dialog">
+        <form action="{{ admin_url('profile/update-twofa') }}" method="POST">
+            @csrf
+
+            <div class="modal-content">
+
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title">
+                        <i class="bx bx-shield-quarter"></i>
+                        Two Factor Authentication
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <label class="form-label mb-3">
+                        Enable Two Factor Authentication
+                    </label>
+
+                    <div class="form-check mb-2">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="is_twoFactor"
+                               value="1"
+                               {{ Auth::user()->is_twoFactor == 1 ? 'checked' : '' }}>
+                        <label class="form-check-label text-success fw-bold">
+                            Enable
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="is_twoFactor"
+                               value="0"
+                               {{ Auth::user()->is_twoFactor == 0 ? 'checked' : '' }}>
+                        <label class="form-check-label text-danger fw-bold">
+                            Disable
+                        </label>
+                    </div>
+
+                    <small class="text-muted mt-3 d-block">
+                        When enabled, you will receive an OTP during login.
+                    </small>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                     <div class="submit-button" style="text-align: right;">
+                        <x-button-submit class="submit"></x-button-submit>
+                    </div>
+                </div>
+
             </div>
         </form>
     </div>

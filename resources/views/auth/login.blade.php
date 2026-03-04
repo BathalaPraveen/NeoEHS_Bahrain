@@ -32,7 +32,7 @@
     <div class="auth-wrapper">
 
         <!-- Form starts -->
-        <form action="{{ admin_url('logintry') }}" method="POST">
+        <form id="loginForm" action="{{ admin_url('logintry') }}" method="POST">
             @csrf
 
             <div class="auth-box">
@@ -54,10 +54,11 @@
                         </span>
                     </div>
                 </div>
-                <div class="mb-3">
-                    <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}"></div>
+                {{-- <div class="mb-3">
+                    <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.key') }}"></div>
                     <div class="recaptcha-error" style="color:red;"></div>
-                </div>
+
+                </div> --}}
                 <div class="d-flex justify-content-between mb-3">
                     <!-- <a href="{{ admin_url('visitor/registration') }}" class="text-decoration-underline">Visitor
                         Registration</a> -->
@@ -84,6 +85,19 @@
 @push('script')
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script>
+        // document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+        //     let response = grecaptcha.getResponse();
+        //     let errorDiv = document.querySelector(".recaptcha-error");
+
+        //     if(response.length === 0) {
+        //         e.preventDefault();
+        //         errorDiv.innerHTML = "Please verify that you are not a robot.";
+        //     } else {
+        //         errorDiv.innerHTML = "";
+        //     }
+
+        // });
         document.getElementById("togglePassword").addEventListener("click", function() {
             let passwordField = document.getElementById("password");
             let icon = this;

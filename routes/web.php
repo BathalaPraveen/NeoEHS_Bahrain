@@ -146,6 +146,7 @@ Route::middleware(['securityheader'])->group(function () {
         Route::middleware(['islogin', 'language'])->group(function () {
             Route::get('home', [HomePageImageController::class, 'index'])->name('home');
             Route::get('profile', [ProfileController::class, 'index']);
+            Route::post('profile/update-twofa', [ProfileController::class,'updateTwoFactor']);
             Route::post('profile/image/update', [AdminController::class, 'profileUpdate']);
             Route::post('update', [AdminController::class, 'Update']);
             Route::post('profile/password/update', [AdminController::class, 'changeProfilePassword']);
@@ -229,6 +230,7 @@ Route::middleware(['securityheader'])->group(function () {
 
             Route::group(['prefix' => 'admin/'], function () {
                 Route::get('setting', [SettingsController::class, 'index']);
+                Route::post('settings/update-twofa', [SettingsController::class, 'updateTwoFactor'])->name('settings.updateTwoFactor');
             });
             Route::get('log_device/list', [UserLoginDetailsController::class, 'index']);
             Route::post('log_device/list', [UserLoginDetailsController::class, 'index']);

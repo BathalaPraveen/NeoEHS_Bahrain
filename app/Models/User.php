@@ -269,6 +269,17 @@ class User extends Authenticatable
             ->first();
         return $data;
     }
+    public function regenerateTwoFactorCode()
+{
+    $this->two_factor_code = rand(100000, 999999);
+    $this->two_factor_expires_at = now()->addMinutes(10);
+
+    $this->save();
+
+    return [
+        'two_factor_code' => $this->two_factor_code
+    ];
+}
     public function fcmTokens()
     {
         return $this->hasMany(FcmToken::class);
