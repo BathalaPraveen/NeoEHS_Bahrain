@@ -135,39 +135,26 @@ class Investigation extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-                            // if ($row->ins_app_status == 4) {
-                            //     $btn .= ' <a href="' . admin_url('incident/investigation/investigate/' . encryptId($row->incident_investigation_id)) . '" class="" title="Investigate">
-                            //                 <i class="fa fa-search" style="color:blue !important;"></i>
-                            //             </a>';
-                            // }
-                            // if ($row->ins_app_status !== 4 && $row->ins_app_status !== 12) {
-                            //     $btn .= ' <a href="' . admin_url('incident/investigation/investigate_approve/' . encryptId($row->incident_investigation_id)) . '" class="" title="Investigate">
-                            //                 <i class="fa fa-search" style="color:blue !important;"></i>
-                            //             </a>';
-                            // }
-
                             $user_id = Auth::id();
                             $user = Auth::user();
                             $user_type = $user->role;
-                            $userRoles  = array_map('intval', explode(',', $user_type));
                             $status = $row->ins_app_status;
                             $url = '';
                             $canAct = false;
 
-
-
                             if ($status == 4 && ($user_type == ROLE_SUPERADMIN || $row->lead_investigator_id == $user_id)) {
                                 $canAct = true;
-                            } elseif ($status == 13 && in_array($user_type, [ROLE_SUPERADMIN, ROLE_REVIEWER])) {
-                                $canAct = true;
-                            } elseif ($status == 6 && in_array($user_type, [ROLE_SUPERADMIN, ROLE_VERIFIER])) {
-                                $canAct = true;
-                            } elseif ($status == 8 && in_array($user_type, [ROLE_SUPERADMIN, ROLE_APPROVAL])) {
+                            }
+                            elseif (in_array($status, [13, 9]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_REVIEWER])) {
                                 $canAct = true;
                             }
-
+                            elseif (in_array($status, [6, 11]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_VERIFIER])) {
+                                $canAct = true;
+                            }
+                            elseif (in_array($status, [8, 7]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_APPROVAL])) {
+                                $canAct = true;
+                            }
                             if ($canAct) {
-
                                 if ($status == 4) {
                                     $url = admin_url('incident/investigation/investigate/' . encryptId($row->incident_investigation_id));
                                 } else {
@@ -175,8 +162,8 @@ class Investigation extends Controller
                                 }
 
                                 $btn .= '<a href="' . $url . '" title="Take Action">
-                                    <i class="fa fa-search" style="color:blue !important;"></i>
-                                </a>';
+                                            <i class="fa fa-search" style="color:blue !important;"></i>
+                                        </a>';
                             }
 
                             if (CheckUserPermission('view')) {
