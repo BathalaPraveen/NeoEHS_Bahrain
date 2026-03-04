@@ -922,7 +922,7 @@ class HSEInduction extends Model
                     ->addDay()
                     ->format('Y-m-d'),
                 'url'   => admin_url(
-                    'trng/tool/view/' . encryptId($row->tr_auto_id)
+                    'trng/hse/view/' . encryptId($row->tr_auto_id)
                 ),
             ];
         })->values();

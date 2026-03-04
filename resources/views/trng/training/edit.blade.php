@@ -427,7 +427,11 @@
                                 <hr>
                                 <input type="hidden" name="action_type" id="action_type" value="1">
                                 <x-button-submit></x-button-submit>
-                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">{{__('common.draft')}}</button>
+                                @if(isset($hseData) && $hseData->tr_app_status == 0)
+                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">
+                                    {{ __('common.draft') }}
+                                </button>
+                                @endif
                             </div>
                         </div>
 
