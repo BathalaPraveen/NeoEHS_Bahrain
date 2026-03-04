@@ -448,12 +448,7 @@ class Mach_Schedule_Model extends Model
         $userid = $user->id;
         $MachinePermission = PERMIS;
 
-        /*
-        |--------------------------------------------------------------------------
-        | Spare Parts Subquery (IMPORTANT FIX)
-        |--------------------------------------------------------------------------
-        | This avoids GROUP BY issue in main query
-        */
+
 
         $sparePartsSub = DB::table(MACH_SCHE_REP)
             ->select(
@@ -468,11 +463,7 @@ class Mach_Schedule_Model extends Model
             )
             ->groupBy(MACH_SCHE_REP . '.fk_main_id');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Main Query
-        |--------------------------------------------------------------------------
-        */
+
 
         $query = $this->select(
 
@@ -518,11 +509,7 @@ class Mach_Schedule_Model extends Model
             $join->on('sp.fk_main_id', '=', MACH_SCHE . '.id');
         });
 
-        /*
-        |--------------------------------------------------------------------------
-        | Permission Filters
-        |--------------------------------------------------------------------------
-        */
+
 
         if (in_array($user_type, $MachinePermission['view_supadmin'])) {
 
@@ -549,11 +536,6 @@ class Mach_Schedule_Model extends Model
 
         $query->where(MACH_SCHE . '.opertional_status', 4);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Search
-        |--------------------------------------------------------------------------
-        */
 
         if (!empty($request->search['value'])) {
 
@@ -565,25 +547,17 @@ class Mach_Schedule_Model extends Model
                 ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%{$search}%")
+               ->orWhere('sp.spare_parts', 'LIKE', "%{$search}%")
                 ->orWhereDate(MACH_SCHE . '.maintenance_date', DBdateformat($search))
                 ->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
             });
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Count (IMPORTANT: Clone before limit)
-        |--------------------------------------------------------------------------
-        */
 
         $countQuery = clone $query;
         $org_total_counts = $countQuery->count();
 
-        /*
-        |--------------------------------------------------------------------------
-        | Pagination
-        |--------------------------------------------------------------------------
-        */
+
 
         if ($request->length != -1) {
             $query->offset($request->start)
@@ -715,6 +689,7 @@ class Mach_Schedule_Model extends Model
                 ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%{$search}%")
+                 ->orWhere('sp.spare_parts', 'LIKE', "%{$search}%")
                 ->orWhereDate(MACH_SCHE . '.maintenance_date', DBdateformat($search))
                 ->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
             });

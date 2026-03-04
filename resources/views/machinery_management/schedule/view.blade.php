@@ -551,8 +551,9 @@
             });
             $('#schedule_form').validate({
                 rules: {
-                    spare_part: {
+                     "spare_part[]": {
                         required: true,
+                        minlength: 1
                     },
                     status: {
                         required: true,
@@ -562,8 +563,9 @@
                     },
                 },
                 messages: {
-                    spare_part: {
+                     "spare_part[]": {
                         required: "Spare Part is required",
+                        minlength: "Select at least one Spare Part"
                     },
                     status: {
                         required: "Status is required",

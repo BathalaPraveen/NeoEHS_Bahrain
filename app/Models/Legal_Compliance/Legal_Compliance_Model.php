@@ -30,6 +30,7 @@ class Legal_Compliance_Model extends Model
         'cron_send',
         'atar_proj_name',
         'atar_proj_id',
+        'atar_hsse_date',
         'atar_hsse_type_id',
         'atar_hsse_id',
         'atar_hsse_type_desc',
@@ -184,7 +185,7 @@ class Legal_Compliance_Model extends Model
         if ($request->has('dashboard_department') && $request->dashboard_department) {
             $query = $query->where(LEG_MAIN_FLOW .'.atar_dept_id', decryptId($request->dashboard_department));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
+        if ($request->has('dashboard_status') && ($request->dashboard_status || $request->dashboard_status == '0')) {
             $query = $query->where(LEG_MAIN_FLOW .'.atar_app_status', $request->dashboard_status);
         }
         if ($request->has('dashboard_month') && $request->dashboard_month) {
@@ -424,7 +425,7 @@ class Legal_Compliance_Model extends Model
         if ($request->has('dashboard_department') && $request->dashboard_department) {
             $query = $query->where(LEG_MAIN_FLOW .'.atar_dept_id', decryptId($request->dashboard_department));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
+        if ($request->has('dashboard_status') && ($request->dashboard_status || $request->dashboard_status == '0')) {
             $query = $query->where(LEG_MAIN_FLOW .'.atar_app_status', $request->dashboard_status);
         }
         if ($request->has('dashboard_month') && $request->dashboard_month) {
@@ -487,16 +488,21 @@ class Legal_Compliance_Model extends Model
     $atar_hsse_id      = $user_id;
     $unitDatasId       = $request->atar_assign_unit_id;
     $hodDatasGroupId   = getUserRoleId($unitDatasId)[0] ?? null;
-    $givenDate   = date("Y-m-d", strtotime($request->atar_hsse_date));
+    $givenDate   = date("Y-m-d", strtotime($request->atar_assigner_target_date));
     $currenttime = date("H:i:s");
 
-    $timestamp1 = strtotime($givenDate);
-    $timestamp2 = strtotime(date("Y-m-d"));
+    $finalTargetDateTime = null; // default
 
-    if ($timestamp1 === $timestamp2) {
-        $finalTargetDateTime = $givenDate . " 23:59:00";
-    } else {
-        $finalTargetDateTime = $givenDate . " " . $currenttime;
+    if (!empty($givenDate)) {
+
+        $timestamp1 = strtotime($givenDate);
+        $timestamp2 = strtotime(date("Y-m-d"));
+
+        if ($timestamp1 === $timestamp2) {
+            $finalTargetDateTime = $givenDate . " 23:59:00";
+        } else {
+            $finalTargetDateTime = $givenDate . " " . $currenttime;
+        }
     }
     $id=$request->atar_auto_id;
     $cronSentData    = DB::table(LEG_MAIN_FLOW)->select('cron_sent_times')->where('atar_auto_id', $id)->first();
@@ -518,7 +524,7 @@ class Legal_Compliance_Model extends Model
         'atar_hsse_type_id'         => $atar_hsse_type_id ?? null,
         'atar_hsse_id'              => $atar_hsse_id ?? null,
         'atar_hsse_descr'           => $request->assigner_desc ?? null,
-        'atar_hsse_date'            => $request->atar_hsse_date ? DBdateformat($request->atar_hsse_date) : null,
+        'atar_hsse_date'            => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
         'atar_app_status'           => $stat ?? null,
         'atar_assign_hod_type_id'   => $hodDatasGroupId ?? null,
         'atar_assign_hod_id'        => $unitDatasId ?? null,

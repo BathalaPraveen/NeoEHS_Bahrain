@@ -218,21 +218,41 @@
                                                                         <div class="col-md-3 mb-2">
                                                                             <div class="fileinput-preview img-thumbnail"
                                                                                 style="width: 200px; height: 150px; text-align: center;">
-                                                                                @if (!empty($images->atar_file_path))
+                                                                               @if (!empty($images->atar_file_path))
                                                                                     @php
-                                                                                        $fileFullpath = asset(
-                                                                                            '' .
-                                                                                                $images->atar_file_path,
-                                                                                        );
-                                                                                        // Full image path
+                                                                                        $filePath = $images->atar_file_path;
+                                                                                        $fileFullpath = asset($filePath);
+                                                                                        $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+                                                                                        $imageExtensions = ['jpg','jpeg','png'];
                                                                                     @endphp
-                                                                                    <a data-fancybox="gallery"
-                                                                                        href="{{ $fileFullpath }}">
-                                                                                        <img src="{{ $fileFullpath }}"
-                                                                                            alt="Legal Compliance Image"
-                                                                                            style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
-                                                                                    </a>
+
+                                                                                    @if(in_array($extension, $imageExtensions))
+
+                                                                                        {{-- IMAGE PREVIEW --}}
+                                                                                        <a data-fancybox="gallery" href="{{ $fileFullpath }}">
+                                                                                            <img src="{{ $fileFullpath }}"
+                                                                                                alt="Legal Compliance Image"
+                                                                                                style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
+                                                                                        </a>
+                                                                                    @else
+                                                                                        {{-- DOCUMENT VIEW --}}
+                                                                                        <div class="text-center">
+                                                                                            @if($extension == 'pdf')
+                                                                                                <i class="fa fa-file-pdf-o text-danger fa-3x"></i>
+                                                                                            @elseif(in_array($extension, ['doc','docx']))
+                                                                                                <i class="fa fa-file-word-o text-primary fa-3x"></i>
+                                                                                            @elseif(in_array($extension, ['xls','xlsx']))
+                                                                                                <i class="fa fa-file-excel-o text-success fa-3x"></i>
+                                                                                            @else
+                                                                                                <i class="fa fa-file-o fa-3x"></i>
+                                                                                            @endif
+
+                                                                                            <br>
+                                                                                            <a href="{{ $fileFullpath }}" target="_blank">View File</a>
+                                                                                        </div>
+                                                                                    @endif
                                                                                 @else
+                                                                                    {{-- DEFAULT IMAGE --}}
                                                                                     <img src="{{ asset('assets/images/photo.png') }}"
                                                                                         alt="No file selected"
                                                                                         style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
@@ -307,7 +327,7 @@
                                                                                         :</td>
                                                                                     <td
                                                                                         style="width: 25%; text-align: left;">
-                                                                                        {{ Displaydatetimeformat($lgesc->fk_atar_man_new_target_datetime) }}
+                                                                                        {{ Displaydatetimeformat($lgesc->created_at) }}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
@@ -637,9 +657,7 @@
                                                                         }
                                                                     @endphp
                                                                     <div class="col-md-4">
-                                                                        <label>{{ __('common.status') }} <span
-                                                                                class="error"> *
-                                                                            </span></label>
+                                                                        <label class="form-label require">{{ __('common.status') }}</label>
                                                                         <select class="form-control select2"
                                                                             checkSelect="select2" name="atar_app_statusS"
                                                                             id="atar_app_statusS" {{ $disabled }}
@@ -662,8 +680,7 @@
                                                                     @endif
                                                                     <div class="col-md-4  status_post">
                                                                         <div class="form-group form-input">
-                                                                            <label>Department Head <span class="error"> *
-                                                                                </span></label>
+                                                                            <label class="form-label require">Department Head</label>
                                                                             <select class="form-control specificdh select2"
                                                                                 checkSelect="select2"
                                                                                 name="atar_assign_unit_id"
@@ -676,7 +693,7 @@
                                                                     </div>
                                                                     <div class="col-md-4 status_post">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Target Date</label>
+                                                                            <label class="form-label require">Target Date</label>
                                                                             <input type="text"
                                                                                 name="atar_assigner_target_date"
                                                                                 id="atar_assigner_target_date"
@@ -803,7 +820,7 @@
                                                                             <input type="text" readonly
                                                                                 name="so_desg_name" id='atar_by_des'
                                                                                 class="form-control"
-                                                                                value="{{ getDesignationname($LegalComplianceData->user_desgination_id) }}">
+                                                                                value="{{ getDesignationname($LegalComplianceData->atar_reporter_desg_id) }}">
                                                                         </div>
                                                                     </div>
                                                                     <input type="hidden" id="fk_atar_so_role_id"

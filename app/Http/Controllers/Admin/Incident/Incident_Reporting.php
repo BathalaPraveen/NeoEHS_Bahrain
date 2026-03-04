@@ -168,7 +168,7 @@ class Incident_Reporting extends Controller
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_id);
             $Desig_id = getdesignationid($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
@@ -274,7 +274,7 @@ class Incident_Reporting extends Controller
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_id);
             $Desig_id = getdesignationid($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');

@@ -481,8 +481,8 @@
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
 
-                                        let opertional_status = statusMap[selectedStatus] ?? '';
-                                        if (!opertional_status) return;
+                                         let opertional_status = statusMap[selectedStatus] ?? null;
+                                         if (opertional_status === null) return;  
 
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,

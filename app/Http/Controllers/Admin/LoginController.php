@@ -62,7 +62,6 @@ class LoginController extends Controller
         $this->users = new User();
         $this->twoFactor = new TwoFactorController();
 
-        // $this->visitor_registration = new VisitorsRegistration();
         $this->users = new User();
         $this->location = new Location();
         $this->hse_ind_emp = new InductionEmployee();
@@ -92,8 +91,8 @@ class LoginController extends Controller
 
         $data = [
             'constants' => $constants,
-            // 'captcha' => $captcha,
-            // 'captchaInput' => $captchaInput,
+            'captcha' => $captcha,
+            'captchaInput' => $captchaInput,
         ];
         if (Auth::check()) {
             return redirect('dashboard');
@@ -144,13 +143,12 @@ class LoginController extends Controller
         $rules = [
             'username' => 'required',
             'password' => 'required',
-            // 'captcha' => 'required|captcha',
+            'g-recaptcha-response' => 'required'
         ];
         $messages = [
             'username.required' => 'Please enter your username!',
             'password.required' => 'Please enter your password',
-            // 'captcha.required' => 'Please enter the CAPTCHA!',
-            // 'captcha.captcha' => 'Invalid CAPTCHA! Try again.',
+            'g-recaptcha-response.required' => 'Please verify you are not a robot.',
         ];
         $validator = Validator::make($request->all(), $rules, $messages);
 
