@@ -65,7 +65,7 @@ class Ptw_Night_Permit_Modal extends Model
 
         'ptw_safety_sup_id',
         'ptw_electrician_id',
-        'ptw_project_eng_id',
+        'ptw_project_id',
 
         'ptw_sufficient_lighting',
         'ptw_area_cleaned',
@@ -311,7 +311,7 @@ class Ptw_Night_Permit_Modal extends Model
 
             'ptw_safety_sup_id'      => decryptId($request->safety_sup_id),
             'ptw_electrician_id'      => decryptId($request->electrician_id),
-            'ptw_project_eng_id'      => decryptId($request->project_eng_id),
+            'ptw_project_id'      => decryptId($request->project_eng_id),
             'ptw_sufficient_lighting'      => $request->sufficient_lighting,
             'ptw_area_cleaned'      => $request->area_cleaned,
             'ptw_emergency_vehicle'      => $request->emergency_vehicle,
@@ -383,7 +383,7 @@ class Ptw_Night_Permit_Modal extends Model
 
             'ptw_safety_sup_id'      => decryptId($request->safety_sup_id),
             'ptw_electrician_id'      => decryptId($request->electrician_id),
-            'ptw_project_eng_id'      => decryptId($request->project_eng_id),
+            'ptw_project_id'      => decryptId($request->project_eng_id),
             'ptw_sufficient_lighting'      => $request->sufficient_lighting,
             'ptw_area_cleaned'      => $request->area_cleaned,
             'ptw_emergency_vehicle'      => $request->emergency_vehicle,
