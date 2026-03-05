@@ -48,6 +48,16 @@ public function approve()
     }
     return $this->create($insert_array);
 }
+   public function finalactionviewdata($id)
+    {
+        $data = $this->select(POLI_APP_LOG .'.*')
+            ->where(POLI_APP_LOG .'.fk_policymain_id', $id)
+            ->whereIn('approval_type_id', [1, 2])
+            ->get();
+
+        return $data;
+    }
+
 public function cronstore($taskDetails, $officer_email)
 {
     $employees = $taskDetails['employees'] ?? null;

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Audit;
 use Illuminate\Support\Facades\Session;
 use Exception;
@@ -43,14 +42,10 @@ class Audit_Report_Controller extends Controller
     private $atar;
     private $atar_other;
     private $unit;
-
     private $employee;
     private $company;
-
-
     public function __construct()
     {
-
         $this->audit_plan = new Audit_Plan_Model();
         $this->audit_report= new Audit_Report_Model();
         $this->audit_type= new Audit_type_model();
@@ -66,7 +61,6 @@ class Audit_Report_Controller extends Controller
     }
     public function index(Request $request)
     {
-
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
@@ -86,7 +80,6 @@ class Audit_Report_Controller extends Controller
                         ->editColumn('status_text', function ($row) {
                             return $row->status_text;
                         })
-
                         ->addColumn('action', function ($row) {
                             $user = Auth::user();
                             $user_id = Auth::id();
@@ -95,9 +88,7 @@ class Audit_Report_Controller extends Controller
                             $btn = '';
                             $btn .= ' <a href="' . admin_url('audit/report/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
                             <i class="fa-solid fa-square-check"></i>
-
                             </a>';
-
                             if (
                                 $row->audit_plan_app_status == 6 &&
                                 (
@@ -111,7 +102,6 @@ class Audit_Report_Controller extends Controller
                                             <i class="fa-solid  fa-clipboard-list text-orange"></i>
                                         </a>';
                             }
-
                             if ($row->audit_plan_app_status == 10 || $row->audit_plan_app_status == 7) {
                                 $btn .= ' <a href="' . admin_url('audit/ca_report_edit/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
                                 <i class="fa-solid fa-clipboard-list text-orange"></i>
@@ -127,7 +117,6 @@ class Audit_Report_Controller extends Controller
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
-
                             return $btn;
                         })
                         ->rawColumns(['action','start_date','status_text','audit_reference'])
@@ -166,11 +155,9 @@ class Audit_Report_Controller extends Controller
             'start_date' => $request->get('start_date'),
             'end_date' => $request->get('end_date'),
             'delete_url' => admin_url('audit/audit_report/delete'),
-
         );
         return view('audit_management.audit_report.list',$data);
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -181,7 +168,6 @@ class Audit_Report_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -272,8 +258,6 @@ class Audit_Report_Controller extends Controller
             dd($ex);
         }
     }
-
-
      public function ReportApprovals(Request $request)
     {
         try {
@@ -346,7 +330,6 @@ class Audit_Report_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function CaReport_edit(Request $request)
     {
         try {
@@ -391,7 +374,6 @@ class Audit_Report_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
         }
     }
-
     public function recmd_deleteone(Request $request)
     {
         try {
@@ -406,8 +388,6 @@ class Audit_Report_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
         }
     }
-
-
     public function getAuditreport(Request $request)
     {
         try {
@@ -445,21 +425,17 @@ class Audit_Report_Controller extends Controller
                 'nc_overall_image_upload' => $imgpath,
             ];
             $this->audit_report->find($planId)->update($auditOverl);
-
             //Notification And Mail
            $actionItems = $request->input('corrective_preventive', []);
-
             foreach ($actionItems as $key => $item) {
                 if (!empty($item['action_by'])) {
                     $actionItems[$key]['action_by'] = decryptId($item['action_by']);
                 }
             }
-
             // overwrite request data
             $request->merge([
                 'corrective_preventive' => $actionItems
             ]);
-
             if ($request->action_type == '2') {
                 $auditNcFormUpdateData = [
                     'audit_plan_app_status' => 8,
@@ -480,11 +456,8 @@ class Audit_Report_Controller extends Controller
                     $head_ids = array_map(function ($head) {
                         return is_object($head) ? $head->id : $head;
                     }, $heads);
-
                     $assignedUsers = getUseremail(array_merge((array)$head_ids, (array)$actiontakenby));
-                    $officer_email = array_unique(
-                    array_merge($assignedUsers)
-                    );
+                    $officer_email = array_unique((array)$assignedUsers);
                     Mail::to($officer_email)->queue(new AuditAtarEmail($item));
                     $message = 'CA has been Created And Waiting for Department Head Approval, Details Are Follows:';
                     $img = asset('assets/images/notifcation.png');
@@ -669,7 +642,6 @@ class Audit_Report_Controller extends Controller
                     'assigned_user' =>implode(',', $assignedUsers),
                     'updated_by' => Auth::id(),
                 ];
-
                 notificationSave($notificationData);
                 Session::flash('success', 'Your data has been Updated successfully!');
             } catch (Exception $ex) {
@@ -757,7 +729,6 @@ class Audit_Report_Controller extends Controller
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
-
     public function recheduling_reject(Request $request)
     {
         $id = $request->audit_plan_auto_id;
@@ -874,9 +845,7 @@ class Audit_Report_Controller extends Controller
             $ids = array_map(function ($item) {
                 return $item->id;
             }, $plantheads);
-
             $notid = $details['fk_audit_plan_id'];
-
             if ($request->approve == "Approve") {
                 $message = 'Audit plan has been Approved by the Department Head, Waiting For Plant Head Approval. Details are as follows:';
                 $assigned_user = implode(',', $ids);
@@ -884,7 +853,6 @@ class Audit_Report_Controller extends Controller
                 $message = 'Audit Plan has been Rejected by the Department Head, Details are as follows:';
                 $assigned_user = implode(',', [$notifyto['auditor'], $notifyto['auditee']]);
             }
-
             $officer_email = getUseremail([$assigned_user]);
             Mail::to($officer_email)->queue(new AuditHodApproval($details));
             $img = asset('assets/images/notifcation.png');
@@ -922,7 +890,6 @@ class Audit_Report_Controller extends Controller
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
-
     public function savePlantHeadApprove(Request $request)
     {
         $id = $request->audit_plan_auto_id;
@@ -967,7 +934,6 @@ class Audit_Report_Controller extends Controller
                 $message = 'Audit Plan has been Rejected by the Plant Head, Details are as follows:';
                 $assigned_user = implode(',', $ids);
             }
-
             $officer_email = getUseremail([$assigned_user]);
             Mail::to($officer_email)->queue(new AuditPlantHeadApproval($details));
             $img = asset('assets/images/notifcation.png');
@@ -991,7 +957,6 @@ class Audit_Report_Controller extends Controller
                 'web_link' => admin_url('audit/report/' . encryptId($notid)),
                 'assigned_user' => $assigned_user,
                 'updated_by' => Auth::id(),
-
             ];
             notificationSave($notificationData);
                 Session::flash('success', 'Your data has been Updated successfully!');
@@ -1006,9 +971,6 @@ class Audit_Report_Controller extends Controller
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
-
-
-
     public function Pdf(Request $request)
     {
         try {

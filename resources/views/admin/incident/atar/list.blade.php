@@ -287,6 +287,7 @@
                         d.atar_assign_unit_id = $('#atar_assign_unit_id').val();
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
+                        d.atar_app_status = $('#atar_app_status').val();
                         d.atar_status = "{{ request('dashboard_atarstatus') }}";
                         d.dashboard_comp = "{{ request('company_id') }}";
                         d.dashboard_loc = "{{ request('location_id') }}";
@@ -373,8 +374,9 @@
                                     atar_assign_unit_id = $('#atar_assign_unit_id').val();
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
+                                    atar_app_status = $('#atar_app_status').val();
 
-                                    atar_app_status = "{{ request('dashboard_atarstatus') }}";
+                                    atar_status = "{{ request('dashboard_atarstatus') }}";
                                     dashboard_comp = "{{ request('company_id') }}";
                                     dashboard_loc = "{{ request('location_id') }}";
                                     dashboard_unit = "{{ request('unit_id') }}";
@@ -393,13 +395,14 @@
                                         '&atar_assign_unit_id=' + atar_assign_unit_id +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
+                                        '&atar_app_status=' + atar_app_status +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_loc=' + dashboard_loc +
                                         '&dashboard_unit=' + dashboard_dept +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +
-                                        '&atar_status=' + atar_app_status;
+                                        '&atar_status=' + atar_status;
 
                                 }
                             },
@@ -415,7 +418,9 @@
                                     atar_assign_unit_id = $('#atar_assign_unit_id').val();
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
-                                    atar_app_status = "{{ request('dashboard_atarstatus') }}";
+                                    atar_app_status = $('#atar_app_status').val();
+
+                                    atar_status = "{{ request('dashboard_atarstatus') }}";
                                     dashboard_comp = "{{ request('company_id') }}";
                                     dashboard_loc = "{{ request('location_id') }}";
                                     dashboard_unit = "{{ request('unit_id') }}";
@@ -432,13 +437,16 @@
                                         '&cont_unit=' + cont_unit +
                                         '&cont_dept=' + cont_dept +
                                         '&atar_assign_unit_id=' + atar_assign_unit_id +
+                                        '&start_date=' + start_date +
+                                        '&end_date=' + end_date +
+                                        '&atar_app_status=' + atar_app_status +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_loc=' + dashboard_loc +
                                         '&dashboard_unit=' + dashboard_dept +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +
-                                        '&atar_status=' + atar_app_status;
+                                        '&atar_status=' + atar_status;
                                 }
                             },
                         ]
@@ -458,11 +466,36 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-            $(document).on('click', '#resetform', function() {
-                $('#formsearch .select2').val('').trigger('change');
-                $('.datatable-list').DataTable().draw();
+            $(document).on('click', '#resetform', function () {
+                $('#formsearch .select2').val('');
+                $('#start_date').val('');
+                $('#end_date').val('');
+                $('#formsearch .select2').trigger('change');
+                setTimeout(function() {
+                    table.draw();
+                }, 150);
             });
-           
+
+        });
+        $(document).ready(function () {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
         });
     </script>
 @endpush

@@ -538,7 +538,7 @@
                                                             <div class="col-md-12 competency-details">
                                                                 <div class="row">
                                                                     <div class="col-md-4 mt-2">
-                                                                        <label class="mb-2">Image Upload</label>
+                                                                        <label class="mb-2">Upload</label>
                                                                         <div class="form-group form-input">
                                                                             <div class="fileinput fileinput-new"
                                                                                 data-provides="fileinput">
@@ -556,10 +556,22 @@
                                                                                             attachment</span>
                                                                                         <span
                                                                                             class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                                                                        <input type="file"
-                                                                                            name="useeafterfix[]"
-                                                                                            class="form-control other_competency_certi"
-                                                                                            accept="image/*,application/pdf"><br>
+                                                                                            <input type="file"
+                                                                                                name="useeafterfix[]"
+                                                                                                class="form-control other_competency_certi"
+                                                                                                accept="
+                                                                                                        application/pdf,
+                                                                                                        application/msword,
+                                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                                        application/vnd.ms-excel,
+                                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                                        image/jpeg,
+                                                                                                        image/jpg,
+                                                                                                        image/png
+                                                                                                    "><br>
+                                                                                    <p class="mini-txt">Accepts only PDF, DOC,
+                                                                                        DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                                    </p>
                                                                                 </div>
                                                                             </div>
                                                                             <span class="error fileuploaderror"></span>
@@ -806,12 +818,29 @@
                                 <img src="{{ asset('public/assets/images/photo.png') }}" />
                             </div>
                             <div style="margin-right: 5px;">
-                                <span class="btn-file" style="display: inline-block;">
-                                    <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                    <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                    <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
-                                    <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
-                                </span>
+                                <span class="btn-file"
+                                    style="display: inline-block;">
+                                    <span
+                                        class="btn btn-sm btn-primary fileinput-new">Upload
+                                        attachment</span>
+                                    <span
+                                        class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                        <input type="file"
+                                            name="useeafterfix[]"
+                                            class="form-control other_competency_certi"
+                                            accept="
+                                                    application/pdf,
+                                                    application/msword,
+                                                    application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                    application/vnd.ms-excel,
+                                                    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                    image/jpeg,
+                                                    image/jpg,
+                                                    image/png
+                                                "><br>
+                                <p class="mini-txt">Accepts only PDF, DOC,
+                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                </p>
                             </div>
                         </div>
                         <span class="error fileuploaderror"></span>

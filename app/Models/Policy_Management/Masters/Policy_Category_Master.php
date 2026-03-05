@@ -91,6 +91,17 @@ class Policy_Category_Master extends Model
             return collect([]);
         }
     }
+     public function UniqueCheck($data)
+    {
+        return $this->where('category',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('category',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(POLI_CAT));

@@ -134,156 +134,188 @@
     </div>
 @stop
 @push('script')
-    <script type="text/javascript" nonce="projectcab">
-        $(document).ready(function() {
-            $('#resetform').on('click', function(e) {
-                e.preventDefault();
-                location.reload();
-            });
-        });
-        $(document).ready(function() {
-            $(document).on('submit', '#subcatdata', function(e) {
-                e.preventDefault();
-            });
-            $('#subcatdata').validate({
-                rules: {
-                    cat_id: {
-                        required: true,
-                    },
-                },
-                messages: {
-                    cat_id: {
-                        required: "Category is required",
-                    },
+<script type="text/javascript">
 
-                },
-                errorElement: 'span',
-                errorPlacement: function(error, element) {
-                    error.addClass('invalid-feedback');
-                    if (element.closest('.form-input').length) {
-                        element.closest('.form-input').append(error);
-                    } else {
-                        error.insertAfter(element);
-                    }
-                },
-                highlight: function(element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function(element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                },
-                submitHandler: function(form) {
-                    form.submit();
-                }
+$(document).ready(function () {
 
+    /* ================================
+       FORM VALIDATION INIT
+    ================================== */
+
+    let validator = $('#subcatdata').validate({
+        rules: {
+            cat_id: {
+                required: true
+            }
+        },
+        messages: {
+            cat_id: {
+                required: "Category is required"
+            }
+        },
+        errorElement: 'span',
+        errorClass: 'invalid-feedback',
+        errorPlacement: function (error, element) {
+            error.insertAfter(element);
+        },
+        highlight: function (element) {
+            $(element).addClass('is-invalid');
+        },
+        unhighlight: function (element) {
+            $(element).removeClass('is-invalid');
+        },
+        submitHandler: function (form) {
+            form.submit();
+        }
+    });
+
+    /* ================================
+       APPLY VALIDATION TO EXISTING ROWS
+    ================================== */
+
+    $('input[name^="sub_cat["]').each(function () {
+
+        let input = $(this);
+        let index = input.attr('name').match(/\d+/)[0];
+        let hiddenId = $(`input[name="sub_cat_id[${index}]"]`).val();
+
+        addSubcatValidation(input, hiddenId);
+    });
+
+    /* ================================
+       ADD MORE SUBCATEGORY
+    ================================== */
+
+    let id = $('.subcat-box').length;
+
+    $('.addMorcerti').click(function () {
+
+        id++;
+
+        let inputName = `sub_cat[${id}]`;
+
+        let html = `
+            <div class="col-md-12 mt-3 subcat-box">
+                <div class="d-flex gap-2">
+                    <div class="flex-grow-1">
+                        <input type="text"
+                               name="${inputName}"
+                               class="form-control subcat-field"
+                               placeholder="Enter Subcategory">
+
+                        <input type="hidden" name="sub_cat_id[${id}]">
+                    </div>
+                    <button type="button" class="btn btn-danger delete-subcat">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+
+        $('#subcat-section').append(html);
+
+        let newInput = $(`input[name="${inputName}"]`);
+
+        addSubcatValidation(newInput, '');
+    });
+
+    /* ================================
+       DELETE SUBCATEGORY
+    ================================== */
+
+    $(document).on('click', '.delete-subcat', function () {
+
+        let total = $('.subcat-box').length;
+
+        if (total <= 1) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'At least one subcategory is required!'
             });
-            $(document).ready(function() {
-                $('input[name^="sub_cat["]').each(function() {
-                    $(this).rules("add", {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 20,
-                        normalizer: function(value) {
-                            return $.trim(value);
-                        },
-                        messages: {
-                            required: "Subcategory is required",
-                            minlength: "Please enter at least 3 characters",
-                            maxlength: "Maximum 20 characters"
+            return;
+        }
+
+        let box = $(this).closest('.subcat-box');
+        let subcatId = box.data('id');
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to delete this subcategory?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes'
+        }).then((result) => {
+
+            if (!result.isConfirmed) return;
+
+            if (subcatId) {
+                $.ajax({
+                    url: "{{ admin_url('safety/subcat/delete') }}",
+                    type: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: { id: subcatId },
+                    success: function (response) {
+
+                        if (response.status === 'success') {
+                            box.remove();
+                        } else {
+                            Swal.fire('Error', 'Unable to delete.', 'error');
                         }
-                    });
-                });
-            });
-
-            // Add More Subcategories
-            var id = $('.subcat-box').length;
-            $('.addMorcerti').click(function() {
-                id++;
-                let inputGroup = `
-                        <div class="col-md-12 mt-3 subcat-box">
-                        <div class="d-flex position-relative gap-2">
-                            <div class="flex-grow-1">
-                                <input type="text" name="sub_cat[${id}]" class="form-control subcat-field" placeholder="Enter Subcategory">
-                                <input type="hidden" name="sub_cat_id[${id}]">
-                            </div>
-                            <button type="button" class="btn btn-danger delete-subcat" style="height: 100%;">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </div>
-                        </div>
-                        `;
-
-                $('#subcat-section').append(inputGroup);
-                $(`input[name="sub_cat[${id}]"]`).rules("add", {
-                    required: true,
-                    minlength: 3,
-                    maxlength: 20,
-                    normalizer: function(value) {
-                        return $.trim(value);
                     },
-                    messages: {
-                        required: "Subcategory is required",
-                        minlength: "Please enter at least 3 characters",
-                        maxlength: "Maximum 20 characters"
+                    error: function () {
+                        Swal.fire('Error', 'Server error.', 'error');
                     }
                 });
-            });
-            $(document).on('click', '.delete-subcat', function() {
-                let subcatBoxes = $('.subcat-box');
-                if (subcatBoxes.length > 1) {
-                    let box = $(this).closest('.subcat-box');
-                    let subcatId = box.data('id');
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: "Do you really want to delete this subcategory?",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            if (subcatId) {
-                                $.ajax({
-                                    url: "{{ admin_url('safety/subcat/delete') }}",
-                                    type: 'POST',
-                                    headers: {
-                                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
-                                            'content')
-                                    },
-                                    data: {
-                                        id: subcatId
-                                    },
-                                    success: function(response) {
-                                        if (response.status === 'success') {
-                                            box.remove();
-                                            renumberInputs();
-                                        } else {
-                                            Swal.fire('Error',
-                                                'Unable to delete subcategory.',
-                                                'error');
-                                        }
-                                    },
-                                    error: function() {
-                                        Swal.fire('Error', 'Server error occurred.',
-                                            'error');
-                                    }
-                                });
-                            } else {
-                                box.remove();
-                                renumberInputs();
-                            }
-                        }
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'Warning',
-                        text: 'At least one subcategory is required.',
-                        confirmButtonColor: '#d33'
-                    });
-                }
-            });
+            } else {
+                box.remove();
+            }
+
         });
-    </script>
+
+    });
+
+
+    /* ================================
+       FUNCTION: ADD VALIDATION RULE
+    ================================== */
+
+    function addSubcatValidation(input, hiddenId) {
+
+        input.rules("add", {
+            required: true,
+            minlength: 3,
+            maxlength: 20,
+            normalizer: function (value) {
+                return $.trim(value);
+            },
+            remote: {
+                url: "{{ admin_url('safety/ppe/subcat/unique') }}",
+                type: "post",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    sub_cat: function () {
+                        return input.val();
+                    },
+                    cat_id: function () {
+                        return $('#cat_id').val();
+                    },
+                    id: function () {
+                        return hiddenId ? hiddenId : '';
+                    }
+                }
+            },
+            messages: {
+                required: "Subcategory is required",
+                minlength: "Minimum 3 characters",
+                maxlength: "Maximum 20 characters",
+                remote: "SubCategory already exists for selected category"
+            }
+        });
+
+    }
+
+});
+</script>
 @endpush

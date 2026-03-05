@@ -133,6 +133,7 @@
                                             <th>{{ __('common.unit_name') }}</th>
                                             <th>{{ __('common.loc_name') }}</th>
                                             <th>{{ __('common.dept_name') }}</th>
+                                            <th>{{ __('common.status') }}</th>
                                             <th>{{ __('common.created_at') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -149,7 +150,108 @@
     </div>
 
 
-
+ <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-light modal-lg-custom">
+                <div class="modal-header btn-primary">
+                    <h5 class="modal-title" id="exampleModalLabel">Activate/Deactivate Contractor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="regForm" action="{{ admin_url('contractor/password') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="id" id="model_user_id_hidden" value="">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="emp_id">Contractor ID</label>
+                                    <input type="text" name="emp_id" id="model_emp_id" class="form-control" value=""
+                                        readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="emp_name">Contractor Name</label>
+                                    <input type="text" name="emp_name" id="model_emp_name" class="form-control"
+                                        readonly>
+                                </div>
+                            </div>
+                              <div class="col-md-4 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="mail">Contractor Email</label>
+                                    <input type="text" name="mail" id="model_emp_mail" class="form-control"
+                                        readonly>
+                                </div>
+                            </div>
+                             <div class="col-md-4 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="mobile">Mobile Number</label>
+                                    <input type="text" name="mobile" id="model_emp_mobile" class="form-control"
+                                        readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="status">Status</label>
+                                    <button type="button" id="model_status_button" class="btn form-control"
+                                        style=" border-radius: 7px;"> Status</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="passwordFields" class="row d-none">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="password">New Password</label>
+                                    <input type="password" name="password" id="password" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="confirm_password">Confirm Password</label>
+                                    <input type="password" name="confirm_password" id="confirm_password"
+                                        class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-flex justify-content-left">
+                                <button type="submit"
+                                    style="border-radius: 7px;" name="action"
+                                    value="change_password" class="btn btn-primary">Submit</button>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-left col-md-4 gap-2 mx-auto">
+                           <div class="text-center mt-3">
+                                <button type="submit"
+                                    name="action"
+                                    value="activate"
+                                    id="activate"
+                                    class="btn btn-success"
+                                    style="border-radius:7px; font-size:14px;">
+                                    Activate Contractor
+                                </button>
+                            </div>
+                            <button type="submit" style="border-radius: 7px; padding: 3px 6px; font-size: 14px;" name="action" value="deactivate"
+                                id="deactivate" class="btn btn-danger custom-button">
+                                De-Activate Cotractor
+                            </button>
+                            <button type="submit" style="border-radius: 7px; padding: 3px 6px; font-size: 14px;" name="action" value="password"
+                                id="changePasswordButton" class="btn btn-warning custom-button">
+                                Change Password
+                            </button>
+                        </div>
+                        @if ($errors->any())
+                        <div class="alert alert-danger mt-3">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
 @stop
 
@@ -324,6 +426,10 @@
                         data: 'department_name',
                         name: 'department_name'
                     },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
                      {
                         data: 'created_at',
                         name: 'created_at'
@@ -453,7 +559,252 @@
                 }, 150);
             });
 
-           
+        $(document).on('click', '.emplStatus', function(e) {
+            e.preventDefault();
+            var url = $(this).attr('href');
+            var employeeId = url.split('/').pop();
+
+            $.ajax({
+                url: '{{admin_url('contractor/getContractor')}}',
+                method: 'post',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    id: employeeId,
+                },
+                success: function(response) {
+                    $('#model_emp_id').val(response.cont_id);
+                    $('#model_emp_name').val(response.cont_name);
+                    $('#model_emp_mail').val(response.cont_email_id);
+                    $('#model_emp_mobile').val(response.cont_phone_no);
+                    $('#model_user_id_hidden').val(response.user_id);
+                    var statusButton = $('#model_status_button');
+                    if (response.status == 1) {
+                        statusButton.text('Pending').removeClass('btn-success btn-danger').addClass('btn-warning');
+                        $('#regForm button[name="action"][value="activate"]').removeClass('d-none');
+                        $('#regForm button[name="action"][value="deactivate"]').addClass('d-none');
+                        $('#changePasswordButton').addClass('d-none');
+                    } else if (response.status == 2) {
+                        statusButton.text('Activated').removeClass('btn-warning btn-danger').addClass('btn-success');
+                        $('#regForm button[name="action"][value="activate"]').addClass('d-none');
+                        $('#regForm button[name="action"][value="deactivate"]').removeClass('d-none');
+                        $('#changePasswordButton').removeClass('d-none');
+                    } else if (response.status == 3) {
+                        statusButton.text('Deactivated').removeClass('btn-warning btn-success').addClass('btn-danger');
+                        $('#regForm button[name="action"][value="activate"]').removeClass('d-none');
+                        $('#regForm button[name="action"][value="deactivate"]').addClass('d-none');
+                        $('#changePasswordButton').addClass('d-none');
+                    }
+                    $('#exampleModal').modal('show');
+                },
+                error: function() {
+                    alert('Error loading data.');
+                }
+            });
         });
+         $(function() {
+                $('#changePasswordButton').on('click', function(event) {
+                    event.preventDefault();
+                    $('#passwordFields').toggleClass('d-none');
+                    if ($('#passwordFields').hasClass('d-none')) {
+                        $(this).text('Change Password');
+                    } else {
+                        $(this).text('Hide Password Fields');
+                    }
+                });
+                $('#regForm').validate({
+                    rules: {
+                        password: {
+                            required: function() {
+                                return $('#passwordFields').is(':visible');
+                            },
+                            minlength: 6,
+                        },
+                        confirm_password: {
+                            required: function() {
+                                return $('#passwordFields').is(':visible');
+                            },
+                            equalTo: "#password"
+                        }
+                    },
+                    messages: {
+                        password: {
+                            required: "Password is required",
+                            minlength: "Password must be at least 6 characters long"
+                        },
+                        confirm_password: {
+                            required: "Confirm Password is required",
+                            equalTo: "Passwords do not match!"
+                        }
+                    },
+                    errorElement: 'span',
+                    errorPlacement: function(error, element) {
+                        error.addClass('invalid-feedback');
+                        element.closest('.form-group').append(error);
+                    },
+                    highlight: function(element, errorClass) {
+                        $(element).addClass('is-invalid');
+                    },
+                    unhighlight: function(element, errorClass) {
+                        $(element).removeClass('is-invalid');
+                    },
+                    onkeyup: false,
+                    onfocusout: function(element) {
+                        $(element).valid();
+                    },
+                    submitHandler: function(form, event) {
+                        let action = $(document.activeElement).attr('value');
+                        if (action === 'change_password') {
+                            if (!$('#passwordFields').is(':visible')) {
+                                event.preventDefault();
+                                return;
+                            }
+                        }
+                        form.submit();
+                    }
+                });
+            });
+
+        $(document).on('click', '#activate', function(e) {
+            e.preventDefault();
+            var title = '{{ __('Do You want to Activate Contractor') }}';
+            var text = '{{ __('YES') }}';
+            var btncolor = '#dc3545';
+            Swal.fire({
+                title: title,
+                icon: 'warning',
+                showDenyButton: false,
+                showCancelButton: true,
+                confirmButtonText: text,
+                confirmButtonColor: btncolor,
+                denyButtonColor: '#28a745',
+                customClass: {
+                    confirmButton: 'btn-skew',
+                    cancelButton: 'btn-skew'
+                },
+            }).then((result) => {
+                if (result.value) {
+                    var id = $('#model_emp_id').val();
+                    var login_id = $('#model_user_id_hidden').val();
+                    $.ajax({
+                        url: "{{ url('contractor/activate') }}",
+                        type: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        data: {
+                            id: id,
+                            login_id: login_id
+                        },
+                        success: function(response) {
+                            console.log(response);
+                            const Toast = Swal.mixin({
+                                toast: true,
+                                position: 'top-right',
+                                showConfirmButton: false,
+                                timer: 3000,
+                                timerProgressBar: true,
+                                didOpen: (toast) => {
+                                    toast.addEventListener('mouseenter', Swal.stopTimer);
+                                    toast.addEventListener('mouseleave', Swal.resumeTimer);
+                                }
+                            });
+                            Toast.fire({
+                                icon: 'success',
+                                title: response.msg
+                            });
+                            location.reload();
+                            table.draw();
+                        },
+                        error: function(data) {
+                            let msg = "Something went wrong";
+
+                            if (data.responseJSON && data.responseJSON.msg) {
+                                msg = data.responseJSON.msg;
+                            }
+                            Swal.fire({
+                                    icon: "error",
+                                    title: "Error",
+                                    text: msg
+                                });
+                        }
+
+                    });
+                } else if (result.isDenied) {
+                    Swal.fire('Something went wrong', '', 'info');
+                }
+            });
+        });
+
+         $(document).on('click', '#deactivate', function(e) {
+            e.preventDefault();
+            var title = '{{ __(' Do You want to De - Activate Contractor ') }}';
+            var text = '{{ __('YES ') }}';
+            var btncolor = '#dc3545';
+            Swal.fire({
+                title: title,
+                icon: 'warning',
+                showDenyButton: false,
+                showCancelButton: true,
+                confirmButtonText: text,
+                confirmButtonColor: btncolor,
+                denyButtonColor: '#28a745',
+                customClass: {
+                    confirmButton: 'btn-skew',
+                    cancelButton: 'btn-skew'
+                },
+            }).then((result) => {
+                if (result.value) {
+                    var id = $('#model_emp_id').val();
+                    var login_id = $('#model_user_id_hidden').val();
+                    $.ajax({
+                        url: "{{ url('contractor/Deactivate') }}",
+                        type: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        data: {
+                            id: id,
+                            login_id: login_id
+                        },
+                        success: function(response) {
+                            const Toast = Swal.mixin({
+                                toast: true,
+                                position: 'top-right',
+                                showConfirmButton: false,
+                                timer: 3000,
+                                timerProgressBar: true,
+                                didOpen: (toast) => {
+                                    toast.addEventListener('mouseenter', Swal.stopTimer);
+                                    toast.addEventListener('mouseleave', Swal.resumeTimer);
+                                }
+                            });
+                            Toast.fire({
+                                icon: 'success',
+                                title: response.msg
+                            });
+                            location.reload();
+                            table.draw();
+                        },
+                        error: function(data) {
+                            if (data.status === 406 && data.responseJSON.msg === 'module_exits') {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: 'Contractor Activation Failed.',
+                                });
+                            } else {
+                                $.notify(data.responseJSON.msg, "error");
+                            }
+                        }
+                    });
+                } else if (result.isDenied) {
+                    Swal.fire('Something went wrong', '', 'info');
+                }
+            });
+        });
+        });
+
     </script>
 @endpush

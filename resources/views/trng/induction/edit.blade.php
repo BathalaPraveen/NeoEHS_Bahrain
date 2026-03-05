@@ -324,7 +324,11 @@
                                 <hr>
                                 <input type="hidden" name="action_type" id="action_type" value="1">
                                 <x-button-submit></x-button-submit>
-                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">{{__('common.draft')}}</button>
+                                @if(isset($hseData) && $hseData->tr_app_status == 0)
+                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">
+                                    {{ __('common.draft') }}
+                                </button>
+                                @endif
                             </div>
                         </div>
 
@@ -347,68 +351,15 @@
             e.preventDefault();
             location.reload();
         });
-
-        $('.clockpicker').clockpicker({
-            autoclose: true,
-            donetext: 'Done',
-            afterDone: function() {
-                $('#meetingAdd').validate().element('#start_time');
-                $('#meetingAdd').validate().element('#end_time');
-            }
-        });
-
-        var today = new Date().toISOString().split('T')[0];
-
-        $('.start_date, .end_date').attr('min', today);
-
-        $(document).on('change', '.start_date', function() {
-            var startDate = $(this).val();
-
-            var endDateInput = $(this).closest('.row').find('.end_date');
-            endDateInput.attr('min', startDate);
-            endDateInput.val(startDate);
-        });
-
-        $.validator.addMethod("greaterThanStartTime", function(value, element) {
-            var startDate = $('.start_date').val();
-            var endDate = $('.end_date').val();
-            var startTime = $('#start_time').val();
-            var endTime = $('#end_time').val();
-
-            if (!startDate || !endDate || !startTime || !endTime) {
-                return true;
-            }
-
-            function convertTo24Hour(timeStr) {
-                var match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
-                if (!match) return timeStr;
-                var hours = parseInt(match[1], 10);
-                var minutes = parseInt(match[2], 10);
-                var meridian = match[3].toUpperCase();
-                if (meridian === "PM" && hours < 12) hours += 12;
-                if (meridian === "AM" && hours === 12) hours = 0;
-                return (hours < 10 ? "0" +
-                    hours : hours) + ":" + (minutes < 10 ? "0" + minutes : minutes);
-            }
-            var startTime24 = convertTo24Hour(startTime);
-            var
-                endTime24 = convertTo24Hour(endTime);
-            var start = new Date(startDate + "T" + startTime24 + ":00");
-            var end = new
-            Date(endDate + "T" + endTime24 + ":00");
-            return end.getTime() > start.getTime();
-        }, "End Date/Time must be greater than Start Date/Time");
-
     });
     $(document).ready(function() {
 
-
         $('.clockpicker').clockpicker({
             autoclose: true,
             donetext: 'Done',
             afterDone: function() {
-                $('#meetingAdd').validate().element('#start_time');
-                $('#meetingAdd').validate().element('#end_time');
+                $('#trainingedit').validate().element('#start_time');
+                $('#trainingedit').validate().element('#end_time');
             }
         });
 
@@ -453,6 +404,7 @@
             Date(endDate + "T" + endTime24 + ":00");
             return end.getTime() > start.getTime();
         }, "End Date/Time must be greater than Start Date/Time");
+
 
 
     });
@@ -756,9 +708,10 @@
                         required: "Select Start Time"
                     },
                     end_time: {
-                        required: "Select End Time"
+                        required: "Select End Time",
+                        greaterThanStartTime: "End Date/Time must be greater than Start Date/Time"
                     },
-                  
+
                     tr_venue_desc: {
                         required: "Enter Venue",
                         minlength: "Minimum 5 characters"

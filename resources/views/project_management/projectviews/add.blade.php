@@ -156,9 +156,17 @@
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Title of the Project</label>
-                                                <input type="text" name="project_title" id='project_title'
-                                                    class="form-control" placeholder="Enter Title of Project">
+                                                <label class="form-label require">Project</label>
+                                                <select name="project_title" id="project_title" class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">Select Project</option>
+                                                    @foreach ($projectList as $project)
+                                                        <option value="{{ encryptId($project->id) }}">
+                                                            {{ $project->project_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <span class="text-danger cont_project_error"
+                                                    style="font-size: 12px;"></span>
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
@@ -277,10 +285,6 @@
                     },
                     project_title: {
                         required: true,
-                        normalizer: function(value) {
-                            return $.trim(value);
-                        },
-                        minlength: 3,
                     },
                     start_date: {
                         required: true
@@ -325,7 +329,6 @@
                     },
                     project_title: {
                         required: "Title of the Project is required",
-                        minlength: "Minimum 3 characters required",
 
                     },
                     start_date: {

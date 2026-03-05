@@ -527,8 +527,12 @@ class EmployeeController extends Controller
     public function employeedeActivate(Request $request)
     {
         $id = $request->id;
+        // dd( $id);
         try {
             $this->employee->employeedeActivate($id);
+
+            $this->User->userActivate($id);
+
             return response()->json(['status' => 'success', 'msg' => 'Employee De-Activated'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
@@ -552,7 +556,7 @@ class EmployeeController extends Controller
             }
             try {
                 $newUser = $this->User->passwordstore($id);
-                Session::flash('success', 'Your data has been Upadated successfully!');
+                Session::flash('success', 'Your data has been Updated successfully!');
                 return redirect(admin_url('employee/list'));
             } catch (Exception $ex) {
                 report($ex);

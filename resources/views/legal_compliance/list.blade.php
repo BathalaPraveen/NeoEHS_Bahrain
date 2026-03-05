@@ -82,7 +82,7 @@
                                 </div>
                             </div>
                             <hr />
-                             <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp"
+                            <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp"
                                 value="{{ $company }}">
                             <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit"
                                 value="{{ $unit }}">
@@ -93,11 +93,11 @@
                             <input type="hidden" class="" name="dashboard_month" id="dashboard_month"
                                 value="{{ $month }}">
                             <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
-                                    value="{{ $start_date }}">
+                                value="{{ $start_date }}">
                             <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
-                                    value="{{ $end_date }}">
+                                value="{{ $end_date }}">
                             <input type="hidden" class="" name="dashboard_status" id="dashboard_status"
-                                    value="{{ $opertional_status }}">
+                                value="{{ $opertional_status }}">
                             <div class="card">
                                 <div id="search" class="collapse">
                                     <form action="" id="formsearch">
@@ -160,14 +160,14 @@
                                                             <label
                                                                 class="form-label">{{ __('common.start_date') }}</label>
                                                             <input type="text" name="start_date" id="start_date"
-                                                                class="form-control start_date">
+                                                                class="form-control dates start_date">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-3 mb-3 form-input">
                                                         <div class="form-group form-input">
                                                             <label class="form-label">{{ __('common.end_date') }}</label>
                                                             <input type="text" name="end_date" id="end_date"
-                                                                class="form-control end_date">
+                                                                class="form-control dates end_date">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-3 mb-3 form-input">
@@ -242,6 +242,26 @@
             autoclose: true,
             format: 'dd-mm-yyyy',
             todayHighlight: true
+        });
+        $(document).ready(function() {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function(e) {
+
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function(e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
         });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
@@ -477,7 +497,7 @@
                                         '&cont_resp=' + cont_resp +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
-                                        '&atar_app_status=' + atar_app_status+
+                                        '&atar_app_status=' + atar_app_status +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_loc=' + dashboard_loc +
@@ -522,7 +542,7 @@
                                         '&cont_resp=' + cont_resp +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
-                                        '&atar_app_status=' + atar_app_status+
+                                        '&atar_app_status=' + atar_app_status +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_loc=' + dashboard_loc +
@@ -555,6 +575,8 @@
             $(document).on('click', '#resetform', function() {
                 $('#formsearch .select2').val('');
                 $('#formsearch .select2').trigger('change');
+                   $('#formsearch .dates').val('');
+                $('#formsearch .dates').trigger('change');
                 setTimeout(function() {
                     table.draw();
                 }, 150);

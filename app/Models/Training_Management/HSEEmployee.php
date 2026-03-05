@@ -445,8 +445,8 @@ class HSEEmployee extends Model
             )
 
             ->where(TRNG_IND_EMP_DETAILS . '.fk_training_id', $id)
+            ->where(TRNG_IND_EMP_DETAILS . '.status', 1)
             ->get();
-
         return $data;
     }
 
@@ -454,29 +454,33 @@ class HSEEmployee extends Model
     {
         $request = request();
         $nomData = $request->nom;
+
         $trainingId = $request->main_id;
         $attendanceMethod = $request->attendance_method;
-        $trainerLoginId   = auth::id();
+        $trainerLoginId   = Auth::id();
         $todayDate        = now()->format('Y-m-d');
 
         foreach ($nomData as $row) {
-            $query = DB::table(TRNG_IND_EMP_DETAILS)
-                ->where('id', $row['tr_ev_auto_id'])
+
+            DB::table(TRNG_IND_EMP_DETAILS)
+                ->where('fk_training_id', $trainingId)
+                ->where('fk_employee_id', $row['fk_tr_emp_id'])
                 ->update([
                     'att_reporter_login_id' => $trainerLoginId,
                     'attendance_submit_date' => $todayDate,
-                    'attendance_method' => 1,
+                    'attendance_method' => $attendanceMethod,
                     'tr_attendence_status' => $row['attendance'],
                     'updated_at' => now()
                 ]);
-            DB::table(TRNG_EMP_FLOW_SEE)
-                ->where('id', $trainingId)
-                ->update([
-                    'img_att_reporter_login_id' => $trainerLoginId,
-                    'img_attendance_submit_date' => date('Y-m-d'),
-                    'img_attendance_submit_method' => 1,
-                ]);
         }
+
+        DB::table(TRNG_EMP_FLOW_SEE)
+            ->where('tr_auto_id', $trainingId)
+            ->update([
+                'img_att_reporter_login_id' => $trainerLoginId,
+                'img_attendance_submit_date' => $todayDate,
+                'img_attendance_submit_method' => $attendanceMethod,
+            ]);
     }
 
     public function saveManualAttendance()

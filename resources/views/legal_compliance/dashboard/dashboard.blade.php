@@ -201,6 +201,26 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
+             $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
+        });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
+    });
         $(document).ready(function() {
             LegalDisplayDashboardCards();
             DisplayLegalMonthCount();
@@ -461,8 +481,8 @@
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
 
-                                        let opertional_status = statusMap[selectedStatus] ?? '';
-                                        if (!opertional_status) return;
+                                         let opertional_status = statusMap[selectedStatus] ?? null;
+                                         if (opertional_status === null) return;  
 
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,

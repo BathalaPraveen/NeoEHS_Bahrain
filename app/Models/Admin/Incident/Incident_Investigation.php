@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models\Admin\Incident;
 
 use Illuminate\Database\Eloquent\Model;
@@ -9,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+
 class Incident_Investigation extends Model
 {
     use  HasFactory;
@@ -116,19 +118,22 @@ class Incident_Investigation extends Model
             $query->where(INS_INVESTIGATION . '.status', '1');
         } elseif (in_array($user_type, $IncidentPermission['listadd'])) {
             $query->where(INS_INVESTIGATION . '.status', '1');
-        }
-         elseif (in_array($user_type, $IncidentPermission['view_filter'])) {
+        } elseif (in_array($user_type, $IncidentPermission['view_filter'])) {
             $query->where(INS_INVESTIGATION . '.status', '1')
-                  ->where(function($query) use ($userid) {
-                      $query->orWhere(INS_INVESTIGATION . '.verified_by', $userid);
-                  });
-        }
-        elseif (in_array($user_type, $IncidentPermission['reviewer'])) {
+                ->where(function ($query) use ($userid) {
+                    $query->orWhere(INS_INVESTIGATION . '.verified_by', $userid);
+                });
+        } elseif (in_array($user_type, $IncidentPermission['reviewer'])) {
             $query->where(INS_INVESTIGATION . '.status', '1');
-        }
-        else {
+        } else {
+
+            // 🔥 Normal user OR Lead Investigator
             $query->where(INS_INVESTIGATION . '.status', '1')
-                  ->where(INS_INVESTIGATION . '.created_by', $userid);
+                ->where(function ($q) use ($userid) {
+
+                    $q->where(INS_INVESTIGATION . '.created_by', $userid)
+                        ->orWhere(MAIN_INS_NOTIF . '.lead_investigator_id', $userid);
+                });
         }
 
         // Search
@@ -165,7 +170,7 @@ class Incident_Investigation extends Model
             $query->where(MAIN_INS_NOTIF . '.ins_app_status', decryptId($request->inc_app_status));
         }
         if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse( $request->start_date)
+            $startDate = Carbon::parse($request->start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
 
@@ -173,7 +178,7 @@ class Incident_Investigation extends Model
         }
 
         if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse( $request->end_date)
+            $endDate = Carbon::parse($request->end_date)
                 ->endOfDay()
                 ->format('Y-m-d H:i:s');
 
@@ -183,7 +188,7 @@ class Incident_Investigation extends Model
 
         $org_total_counts = $query->count();
 
-        $query->orderBy(INS_INVESTIGATION .'.incident_investigation_id', 'DESC');
+        $query->orderBy(INS_INVESTIGATION . '.incident_investigation_id', 'DESC');
         if ($request->length != -1) {
             $query->offset($request->start)->limit($request->length);
         }
@@ -236,19 +241,18 @@ class Incident_Investigation extends Model
         $query = $query->leftJoin(UNT, MAIN_INS_NOTIF . '.location_id', '=', UNT . '.id');
         $query = $query->leftJoin(LOC, MAIN_INS_NOTIF . '.specific_location_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, MAIN_INS_NOTIF . '.dept_id', '=', DEPT . '.id');
-        $query = $query ->leftJoin(INS_NOTIF_STA, MAIN_INS_NOTIF . '.ins_app_status', '=', INS_NOTIF_STA . '.inc_notify_status_id');
+        $query = $query->leftJoin(INS_NOTIF_STA, MAIN_INS_NOTIF . '.ins_app_status', '=', INS_NOTIF_STA . '.inc_notify_status_id');
         if (!empty($request->search)) {
             $search = $request->search;
             $query->where(function ($query) use ($search) {
                 $query->orWhere(INS_INVESTIGATION . '.incident_notify_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.cont_unit', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
-
             });
         }
 
 
- // Permission-based filters
+        // Permission-based filters
 
         if (in_array($user_type, $IncidentPermission['view_supadmin'])) {
             $query->where(INS_INVESTIGATION . '.status', '1');
@@ -258,19 +262,22 @@ class Incident_Investigation extends Model
             $query->where(INS_INVESTIGATION . '.status', '1');
         } elseif (in_array($user_type, $IncidentPermission['listadd'])) {
             $query->where(INS_INVESTIGATION . '.status', '1');
-        }
-         elseif (in_array($user_type, $IncidentPermission['view_filter'])) {
+        } elseif (in_array($user_type, $IncidentPermission['view_filter'])) {
             $query->where(INS_INVESTIGATION . '.status', '1')
-                  ->where(function($query) use ($userid) {
-                      $query->orWhere(INS_INVESTIGATION . '.verified_by', $userid);
-                  });
-        }
-        elseif (in_array($user_type, $IncidentPermission['reviewer'])) {
+                ->where(function ($query) use ($userid) {
+                    $query->orWhere(INS_INVESTIGATION . '.verified_by', $userid);
+                });
+        } elseif (in_array($user_type, $IncidentPermission['reviewer'])) {
             $query->where(INS_INVESTIGATION . '.status', '1');
-        }
-        else {
+        } else {
+
+            // 🔥 Normal user OR Lead Investigator
             $query->where(INS_INVESTIGATION . '.status', '1')
-                  ->where(INS_INVESTIGATION . '.created_by', $userid);
+                ->where(function ($q) use ($userid) {
+
+                    $q->where(INS_INVESTIGATION . '.created_by', $userid)
+                        ->orWhere(MAIN_INS_NOTIF . '.lead_investigator_id', $userid);
+                });
         }
         // Filters
         if ($request->has('cont_company') && $request->cont_company) {
@@ -293,11 +300,11 @@ class Incident_Investigation extends Model
             $query->where(MAIN_INS_NOTIF . '.ins_app_status', decryptId($request->inc_app_status));
         }
         if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse( $request->start_date)->startOfDay()->format('Y-m-d H:i:s');
+            $startDate = Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s');
             $query->where(MAIN_INS_NOTIF . '.created_at', '>=', $startDate);
         }
         if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse( $request->end_date)->endOfDay()->format('Y-m-d H:i:s');
+            $endDate = Carbon::parse($request->end_date)->endOfDay()->format('Y-m-d H:i:s');
             $query->where(MAIN_INS_NOTIF . '.created_at', '<=', $endDate);
         }
         $query->orderBy(INS_INVESTIGATION . '.incident_investigation_id', 'DESC');
@@ -326,7 +333,7 @@ class Incident_Investigation extends Model
         return $query->first();
     }
 
- public function invstore(Request $request)
+    public function invstore(Request $request)
     {
         $data = [
             'incident_notify_id' => $request->acc_prim_id,
@@ -334,5 +341,4 @@ class Incident_Investigation extends Model
         ];
         return $created = $this->create($data);
     }
-
 }

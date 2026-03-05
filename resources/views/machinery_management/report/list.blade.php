@@ -71,114 +71,12 @@
                                     <div class="position-relative">
                                         <h5 class="card-title">Maintanence Report List</h5>
                                     </div>
-                                    <div class="ms-auto">
-                                        @if (CheckUserPermission('add'))
-                                            <x-button-filter dataId="" class="search me-1"
-                                                href=""></x-button-filter>
 
-                                        @endif
-                                    </div>
                                 </div>
                             </div>
                             <hr />
                             <div class="card">
                                 <div class="card-body">
-                                    {{-- <div id="search" class="collapse">
-                                        <form action="" id="formsearch">
-                                            <div class="card-body">
-                                                <div class="col-md-12">
-                                                    <div class="row">
-                                                        <div class="col-md-3">
-                                                            <div class="form-group form-input ">
-                                                                <label class="form-label">Machine Name</label>
-                                                                <select name="machine_name" id="machine_name"
-                                                                    class=" form-control select2" style="width: 100%">
-                                                                    <option value="">
-                                                                        Select Machine Name</option>
-                                                                    @foreach ($MachineList as $machine)
-                                                                        <option value="{{ encryptId($machine->id) }}">
-                                                                            {{ $machine->machine_name }}</option>
-                                                                    @endforeach
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <div class="form-group form-input ">
-                                                                <label class="form-label">Engineer Name </label>
-                                                                <select name="engineer_name" id="engineer_name"
-                                                                    class=" form-control select2" style="width: 100%">
-                                                                    <option value="">
-                                                                        Select Maintenance Type</option>
-                                                                    @foreach ($EmployeeList as $emp)
-                                                                        <option value="{{ encryptId($emp->user_id) }}">
-                                                                            {{ $emp->emp_name }}</option>
-                                                                    @endforeach
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <div class="form-group form-input ">
-                                                                <label class="form-label">Maintenance Type</label>
-                                                                <select name="maintenance_type" id="maintenance_type"
-                                                                    class=" form-control select2" style="width: 100%">
-                                                                    <option value="">
-                                                                        Select Maintenance Type</option>
-                                                                    @foreach ($MantenacetypeList as $type)
-                                                                        <option value="{{ encryptId($type->id) }}">
-                                                                            {{ $type->maintenance_type }}</option>
-                                                                    @endforeach
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                         <div class="col-md-3 form-input">
-                                                                <label
-                                                                    class="form-label">Maintenance Date</label>
-                                                                <input type="text" name="maintanace_date" id="maintanace_date"
-                                                                    class="form-control maintanace_date dates">
-                                                            </div>
-
-                                                            <div class="col-md-3 mt-3 form-input">
-                                                                <label
-                                                                    class="form-label">{{ __('common.start_date') }}</label>
-                                                                <input type="text" name="start_date" id="start_date"
-                                                                    class="form-control start_date dates">
-                                                            </div>
-
-
-                                                            <div class="col-md-3 mt-3 form-input">
-                                                                <label
-                                                                    class="form-label">{{ __('common.end_date') }}</label>
-                                                                <input type="text" name="end_date" id="end_date"
-                                                                    class="form-control end_date dates">
-                                                            </div>
-
-                                                            <div class="col-md-3 mt-3 form-input">
-                                                                <label class="form-label">{{ __('common.status') }}</label>
-                                                                <select name="status" id="status"
-                                                                    class="form-control select2" style="width: 100%">
-                                                                    <option value="">Select Status</option>
-                                                                    @foreach ($schedule_status as $stus)
-                                                                        <option value="{{ encryptId($stus->status_id) }}">
-                                                                            {{ $stus->status_text }}
-                                                                        </option>
-                                                                    @endforeach
-                                                                </select>
-                                                            </div>
-
-
-                                                            <div class="col-md-3 mt-3 mb-3 d-flex align-items-end gap-2">
-                                                                <x-button-search class="me-2"></x-button-search>
-                                                                <x-button-reset class=""></x-button-reset>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                        </form>
-                                        <hr>
-                                    </div> --}}
-
                                     <div class="table-responsive">
                                         <table id="datatable-list"
                                             class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">

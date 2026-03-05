@@ -245,4 +245,24 @@ class Waste_SubCategory extends Controller
         }
     }
 
+    public function SubCategoryUniqueCheck(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $name = trim($request->name);
+            $mainCategoryId = decryptId($request->main_category_id);
+            $id = $request->id ?? null;
+
+            $query = $this->waste_subcategory
+                ->whereRaw('LOWER(was_sub_cat_name) = ?', [strtolower($name)])
+                ->where('was_cat_id', $mainCategoryId);
+
+            if ($id) {
+                $query->where('was_sub_cat_id', '!=', $id);
+            }
+
+            return response()->json(!$query->exists());
+        }
+    }
+
 }

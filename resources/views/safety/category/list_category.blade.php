@@ -2,19 +2,19 @@
 @section('title', 'Category')
 @section('pageurl', admin_url('safety/ppe/cat'))
 @section('content')
-<style>
-    .custom-add-btn {
-        background-color: #4b65fb;
-        color: #ffffff;
-    }
+    <style>
+        .custom-add-btn {
+            background-color: #4b65fb;
+            color: #ffffff;
+        }
 
-    .custom-add-btn:hover {
-        background-color: #9ea3ea !important;
-        color: #ffffff;
-    }
-</style>
- <div class="main-content app-content">
-                <div class="container-fluid">
+        .custom-add-btn:hover {
+            background-color: #9ea3ea !important;
+            color: #ffffff;
+        }
+    </style>
+    <div class="main-content app-content">
+        <div class="container-fluid">
 
             <!--breadcrumb-->
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
@@ -50,7 +50,7 @@
                                         <div class="ms-auto">
 
                                             <button class=" add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
-                                                  data-bs-target="#add">{{ __('common.add') }}</button>
+                                                data-bs-target="#add">{{ __('common.add') }}</button>
 
                                         </div>
                                     </div>
@@ -79,7 +79,7 @@
         </div>
     </div>
 
-     <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
+    <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
@@ -268,12 +268,35 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                                url: "{{ admin_url('safety/ppe/unique') }}",
+                                type: 'post',
+                                data: {
+                                    category: function() {
+                                        return $('#category').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
                         },
                         edit_category: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                                url: "{{ admin_url('safety/ppe/unique') }}",
+                                type: 'post',
+                                data: {
+                                    category: function() {
+                                        return $('#edit_category').val();
+                                    },
+                                    id: function() {
+                                        return $('#edit_id').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
                         },
 
                     },
@@ -283,12 +306,14 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Category already exists"
                         },
                         edit_category: {
                             required: " Category is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Category already exists"
                         },
 
 

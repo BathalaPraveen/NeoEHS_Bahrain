@@ -97,7 +97,7 @@
                                             </div>
 
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label require">Project </label>
                                                 <select name="obs_project_id" id="obs_project_id"
                                                     class=" form-control select2" style="width: 100%">
@@ -113,7 +113,7 @@
 
 
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label ">Responsible Person</label>
                                                 <select name="obs_assigner_id" id="obs_assigner_id"
                                                     class="form-control select2" style="width: 100%">
@@ -127,7 +127,7 @@
                                                 </select>
                                             </div>
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label ">HSE Category</label>
                                                 <select name="obs_cat_id" id="obs_cat_id" class=" form-control select2"
                                                     style="width: 100%">
@@ -139,7 +139,7 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label ">Observation Type</label>
                                                 <select name="obs_type_id" id="obs_type_id"
                                                     class=" form-control select2" style="width: 100%">
@@ -151,7 +151,7 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">Risk Rating</label>
                                                 <select name="obs_risk_id" id="obs_risk_id"
                                                     class="form-control select2" style="width: 100%">
@@ -164,20 +164,20 @@
                                                 </select>
                                             </div>
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
                                                 <input type="text" name="start_date" id="start_date"
                                                     class="form-control start_date">
                                             </div>
 
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.end_date') }}</label>
                                                 <input type="text" name="end_date" id="end_date"
                                                     class="form-control end_date">
                                             </div>
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.status') }}</label>
                                                 <select name="obs_app_status" id="obs_app_status"
                                                     class="form-control select2" style="width: 100%">
@@ -191,7 +191,7 @@
                                             </div>
 
 
-                                            <div class="col-md-3 form-input">
+                                            <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">Main Status</label>
                                                 <select name="main_status" id="main_status"
                                                     class="form-control select2" style="width: 100%">
@@ -206,7 +206,7 @@
                                             </div>
 
 
-                                            <div class="col-md-3 mt-3 mb-3 d-flex align-items-end gap-2">
+                                            <div class="col-md-3 mt-4 d-flex align-items-end gap-2">
                                                 <x-button-search class="me-2"></x-button-search>
                                                 <x-button-reset class=""></x-button-reset>
                                             </div>
@@ -610,6 +610,8 @@
         });
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val('');
+            $('#start_date').val('');
+            $('#end_date').val('');
             $('#formsearch .select2').trigger('change');
             setTimeout(function() {
                 table.draw();
@@ -617,5 +619,26 @@
         });
 
     });
+
+    $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
+        });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
+    })
 </script>
 @endpush

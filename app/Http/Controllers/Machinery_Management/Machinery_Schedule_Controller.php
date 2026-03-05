@@ -655,7 +655,7 @@ class Machinery_Schedule_Controller extends Controller
                  $assigned_user = $request->scheduled_by;  // schedule for submited person
           } else {
               $message = 'Schedule rejected. Details are as follows:';
-                  $assigned_user = $request->reported_by;   // spare parts tast done by
+                  $assigned_user = $request->engineer;   // spare parts tast done by
           }
 
             $details = [

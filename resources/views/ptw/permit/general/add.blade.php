@@ -60,7 +60,7 @@
             color: #fff;
         } */
 
-            
+
     /* Custom close button */
     .btn-close-custom {
         border: 1px solid #ced4da;
@@ -269,7 +269,7 @@
                                                 <label class="form-label require">Project</label>
                                                 <select name="project_id" id="project_id" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">{{ __('common.select_comp') }}</option>
+                                                    <option value="">Select Project</option>
                                                     @foreach ($projectList as $project)
                                                         <option value="{{ encryptId($project->id) }}">
                                                             {{ $project->project_name }}</option>
@@ -752,11 +752,11 @@
                 // Validate everything
                 validator.settings.ignore = [];
 
-             
+
 
                 // $('#General_Add').valid();
                  if ($('#General_Add').valid()) {
-                   
+
                     $('#General_Add')[0].submit();
                 }
             });
@@ -782,10 +782,10 @@
                     ':input:not([name="cont_company"]):not([name="cont_location"]):not([name="cont_unit"]):not([name="cont_dept"]):not([name="project_id"]):not([name="approved_by[]"]):not([name="specific_area"])';
 
                  // Validate only those fields
-                 
+
 
                 if ($('#General_Add').valid()) {
-               
+
                     $('#General_Add')[0].submit();
                 }
             });

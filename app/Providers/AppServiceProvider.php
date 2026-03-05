@@ -93,6 +93,7 @@ class AppServiceProvider extends ServiceProvider
         defined('ROLE_TRAINER') or define('ROLE_TRAINER', 13);
         defined('ROLE_DEPT_HEAD') or define('ROLE_DEPT_HEAD', 14);
         defined('ROLE_REVIEWER') or define('ROLE_REVIEWER', 15);
+        defined('ROLE_CONTRACTOR') or define('ROLE_CONTRACTOR', 16);
 
         defined('COMP') or define('COMP', 'company_management');
         defined('LOC') or define('LOC', 'masters_location');
@@ -114,6 +115,7 @@ class AppServiceProvider extends ServiceProvider
         defined('USR_TYP') or define('USR_TYP', 'user_type');
         defined('MODULES') or define('MODULES', 'modules');
         defined('MAS_ZONE') or define('MAS_ZONE', 'master_zone');
+        defined('TABL_CANST') or define('TABL_CANST', 'template_constants');
 
 
           $Permission = [
@@ -124,6 +126,7 @@ class AppServiceProvider extends ServiceProvider
             'plant_head' => [2], // plant_head
             'listadd' => [2, 5, 6, 8, 9, 11],
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
+            'approve_final' => [8],
 
             'fix' => [3], // Normal User
             'verifier' => [6], // Verifier
@@ -490,7 +493,6 @@ class AppServiceProvider extends ServiceProvider
             'plant_head' => [2],
             'listadd' => [2, 5, 6, 8, 9, 11],
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
-
             'fix' => [3],
             'approve' => [6], //verifier
             'approve_final' => [8], //EPC E&S Manager

@@ -26,8 +26,8 @@ use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Document_management\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\Document_management\ManageDocumentEmail;
-use App\Mail\Document_management\ManagedocApprovemail;
+use App\Mail\Document_Management\ManageDocumentEmail;
+use App\Mail\Document_Management\ManagedocApprovemail;
 use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
@@ -168,7 +168,7 @@ class Document_Manage_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
-            $Designation = getUserdesignation($user_id);
+            $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $data = array(
                 'companyList' => $companyList,
@@ -190,6 +190,7 @@ class Document_Manage_Controller extends Controller
     public function Store(Request $request)
     {
         $Permission = DOCPERM;
+
         try {
             $rules = [
                 'cont_company' => 'required',
@@ -223,7 +224,7 @@ class Document_Manage_Controller extends Controller
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
                             $file->move($destinationPath, $fileName);
-                            $filePath = 'storage/app/public/manage_document/' . $fileName;
+                            $filePath = 'storage/manage_document/' . $fileName;
                             $this->Doc_images->store_image((int) $id->document_auto_id, $fileName, $fileExt, $fileSize, $filePath, $fileType);
                         }
                     }
@@ -252,7 +253,7 @@ class Document_Manage_Controller extends Controller
                     Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
                     // Notification
                     $notfid = $id['document_auto_id'];
-                    $message = 'New Document has been created by Superadmin';
+                    $message = 'New Document has been created';
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -271,6 +272,7 @@ class Document_Manage_Controller extends Controller
                         'assigned_user' => $assignedUser,
                         'created_by' => Auth::id(),
                     );
+                    // dd($notificationData);
                     notificationSave($notificationData);
                 }
                 Session::flash('success', 'Your data has been created successfully!');
@@ -298,7 +300,8 @@ class Document_Manage_Controller extends Controller
                 ->get(['document_att_id', 'document_file_path']);
             $user_id = Auth::id();
             $user = Auth::user();
-            $Designation = getUserdesignation($user_id);
+            $Designation = getUserdesignation($user->designation_id);
+            // dd( $Designation);
             $data = array(
                 'documentData' => $documentData,
                 'companyList' => $companyList,
@@ -348,7 +351,7 @@ class Document_Manage_Controller extends Controller
                     $fileSize = $file->getSize();
                     $fileType = $file->getMimeType();
                     $file->move($destinationPath, $fileName);
-                    $filePath = 'storage/app/public/manage_document/' . $fileName;
+                    $filePath = 'storage/manage_document/' . $fileName;
                     if (!empty($doc_file_paths[$index])) {
                         $doc_att_ids = $doc_file_paths[$index];
                         $this->Doc_images->updates($id, $doc_att_ids,  $fileName, $fileExt, $fileSize, $filePath, $fileType);
@@ -377,7 +380,7 @@ class Document_Manage_Controller extends Controller
                 // dd($officer_email);
                 Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
                 $notfid = $id;
-                $message = 'Document has been updated by Superadmin';
+                $message = 'Document has been updated';
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -562,10 +565,11 @@ class Document_Manage_Controller extends Controller
                 // Notification
                 $notfid = $id;
                 if ($details['document_appr_status'] == 2) {
-                    $assignedUsers = array($details['document_reporter_id']);
+                    $assignedUsers = $assignedPlanthead;
                     $message = 'Document Management has been "Approved" and "Closed" the Document';
                 } else {
-                    $assignedUsers = $assignedPlanthead;
+
+                    $assignedUsers = array($details['document_reporter_id']);
                     $message = 'Document Management has been "Rejected"';
                 }
                 $officer_email = getUseremail($assignedUsers);
@@ -587,6 +591,7 @@ class Document_Manage_Controller extends Controller
                     'assigned_user' =>implode(',',$assignedUsers),
                     'updated_by' => Auth::id(),
                 ];
+                // dd($notificationData );
                 notificationSave($notificationData);
                 Session::flash('success', 'Your data has been Updated successfully!');
             } catch (Exception $ex) {

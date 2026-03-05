@@ -22,6 +22,7 @@
             color: white;
             background-color: rgb(10, 108, 255);
         }
+   
     </style>
     <div class="main-content app-content">
         <div class="container-fluid main-content">
@@ -86,6 +87,8 @@
                                                             <input type="text" readonly name="DES_NAME" id='DES_NAME'
                                                                 class="form-control" value="{{ $Designation }}">
                                                         </div>
+                                                         <input type="hidden" name="user_desgination_id" id="user_desgination_id"
+                                                            value={{ $user->designation_id }}>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
@@ -219,16 +222,16 @@
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
                                                         style="color:white; font-size:18px;" id="card-header-box">
-                                                        PHOTO DETAILS
+                                                        UPLOAD DETAILS
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
-                                                            <i class="fa fa-plus-square"> Add More</i>
+                                                            <i class="fa fa-plus-square"></i> Add More
                                                         </span>
                                                     </label>
                                                     <div class="competency-details">
                                                         <div class="row">
                                                             <div class="col-md-4 mt-2">
-                                                                <label class="mb-2 require">Image Upload</label>
+                                                                <label class="mb-2 require">Upload</label>
                                                                 <div class="form-group form-input">
                                                                     <div class="fileinput fileinput-new"
                                                                         data-provides="fileinput">
@@ -249,12 +252,22 @@
                                                                                 <input type="file"
                                                                                     name="useeafterfix[]"
                                                                                     class="form-control useeafterfix"
-                                                                                    accept="image/*,application/pdf"><br>
+                                                                                    accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                                                                                 <span
                                                                                     class="text-danger useeafterfix_error"
                                                                                     style="font-size: 12px;"></span>
                                                                         </div>
                                                                     </div>
+                                                                     <p class="mini-txt">Accepts only PDF, DOC,
+                                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                                </p>
                                                                     <span class="error fileuploaderror"></span>
                                                                 </div><br>
                                                             </div>
@@ -284,6 +297,10 @@
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
+      
+         $(document).on('click', '.submit-buttons', function(e) {
+           e.stopImmediatePropagation();
+       });
         CKEDITOR.replace('atar_desc', {
             toolbar: [{
                     name: 'basicstyles',
@@ -399,6 +416,24 @@
                 });
                 return isValid;
             }
+            function validateFileTypes(selector) {
+                let allowedExtensions = [
+                    'pdf','doc','docx','xls','xlsx','jpg','jpeg','png'
+                ];
+                let isValid = true;
+                $(selector).each(function () {
+                    if (this.files.length > 0) {
+                        let fileName = this.files[0].name;
+                        let extension = fileName.split('.').pop().toLowerCase();
+                        if (!allowedExtensions.includes(extension)) {
+                            // alert("Invalid file type. Allowed: PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG");
+                            $(this).val('');
+                            isValid = false;
+                        }
+                    }
+                });
+                return isValid;
+            }
             function initializeValidation(isDraft) {
                 $('#observationadd').validate({
                     ignore: [],
@@ -438,19 +473,25 @@
                     },
                     messages: {
                         legal_comp_title: {
-                            required: "Select Title"
+                            required: "Legal Compliance Title is required"
+                        },
+                        legal_comp_type: {
+                            required: "Type of Legal Compliance is required"
+                        },
+                        legal_comp_freq: {
+                            required: "Frequency is required"
                         },
                         cont_location: {
-                            required: "Select Location"
+                            required: "Location Name is required"
                         },
                         cont_company: {
-                            required: "Select Company"
+                            required: "Company Name is required"
                         },
                         cont_unit: {
-                            required: "Select Unit"
+                            required: "Unit Name is required"
                         },
                         cont_dept: {
-                            required: "Select Department"
+                            required: "Department Name is required"
                         },
                         atar_desc: {
                             required: "Compliance Description is Required",
@@ -474,18 +515,35 @@
                     },
                     invalidHandler: function() {
                         if (!isDraft) {
-                            validateFieldGroup('.useeafterfix', 'Image is required');
+                            validateFieldGroup('.useeafterfix', 'Upload is required');
                         }
                     },
                     submitHandler: function(form) {
-                        if (!isDraft) { // Only validate images for submit
-                            let fileValid = validateFieldGroup('.useeafterfix', 'Image is required');
+                        if (!isDraft) { 
+                            let fileValid = validateFieldGroup('.useeafterfix', 'Upload is required');
                             if (!fileValid) return false;
+
+                            let fileTypeValid = validateFileTypes('input[name="useeafterfix[]"]');
+                            if (!fileTypeValid) return false;
                         }
                         for (instance in CKEDITOR.instances) {
                             CKEDITOR.instances[instance].updateElement();
                         }
-                        form.submit();
+                        Swal.fire({
+                            title: 'Are you sure?',
+                            text: "Do you want to submit?",
+                            icon: 'question',
+                            showCancelButton: true,
+                            confirmButtonColor: '#0cac1a',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Yes',
+                            cancelButtonText: 'No'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                form.submit(); 
+                            }
+                        });
+                        return false; 
                     },
                 });
                 CKEDITOR.instances['atar_desc'].on('change', function() {
@@ -533,7 +591,14 @@
                                     <span class="btn-file" style="display: inline-block;">
                                         <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                                         <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*,application/pdf"><br>
+                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                                         <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                                     </span>
                                 </div>

@@ -872,7 +872,7 @@ class TrainingController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('HSE Induction.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('HSE Training.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

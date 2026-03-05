@@ -94,11 +94,11 @@ class Atar_Incident extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-                            if (CheckUserPermission('pdf')) {
+                            // if (CheckUserPermission('pdf')) {
                                 $btn .= ' <a href="' . admin_url('incident/atar/pdf/' . encryptId($row->atar_auto_id)) . '" class="" title="PDF">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
-                            }
+                            // }
 
                             return $btn;
                         })
@@ -175,9 +175,7 @@ class Atar_Incident extends Controller
                 'image' => $image,
                 'details' => $details,
                 'employee' => $employee,
-
             );
-
             return view('admin.incident.atar.view', $data);
         } catch (Exception $error) {
             dd($error);
@@ -212,7 +210,6 @@ class Atar_Incident extends Controller
                 'actiontaken_log_data' => $actiontaken_log_data,
                 'image' => $image,
                 'pagetitle' => "Incident [ATAR REPORT]",
-
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',

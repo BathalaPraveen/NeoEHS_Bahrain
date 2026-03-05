@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'View Returned Equipment')
-@section('pageurl', admin_url('safety/issue/list'))
+@section('pageurl', admin_url('safety/return/list'))
 @push('style')
     <style>
         .table td {
@@ -168,8 +168,7 @@
                                                                         Image</th>
                                                                     <th
                                                                         style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Quantity
-                                                                        Issued</th>
+                                                                        Return Quantity</th>
                                                                     <th
                                                                         style="width: 25%; text-align: center;border: 1px solid #ccc;">
                                                                         Issued Date
@@ -194,7 +193,7 @@
                                                                         <td>
                                                                             @php
                                                                                 $issued_quantity =
-                                                                                    $data->quantity_issued;
+                                                                                    $data->return_quantity;
                                                                             @endphp
                                                                             {{ $issued_quantity > 0 ? $issued_quantity : '-' }}
                                                                         </td>

@@ -468,7 +468,8 @@ class Employee extends Model
                 'e.emp_id',
                 'e.mobile_no',
                 'd.id as designation_id',
-                'd.designation_name'
+                'd.designation_name',
+                'e.user_role'
             )
             ->where('e.status', 2)
             ->get();
@@ -503,6 +504,7 @@ class Employee extends Model
             ->join(DEPT . ' as dept', 'e.department', '=', 'dept.id')
             ->select(
                 'e.id',
+                'e.user_id',
                 'e.emp_name',
                 'e.emp_id',
                 'dept.id as department_id',
@@ -513,6 +515,7 @@ class Employee extends Model
             ->where('e.user_role', $dept_head_role)
             ->groupBy([
                 'e.id',
+                'e.user_id',
                 'e.emp_name',
                 'e.emp_id',
                 'dept.id',

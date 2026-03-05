@@ -212,11 +212,10 @@
                                                 class="form-control"
                                                 placeholder="Enter Faculty Name">
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Start Date</label>
-                                                <input type="text" name="start_date"
-                                                    id="start_date"
+                                                <input type="date" name="start_date"
                                                     class="form-control start_date">
                                             </div>
                                         </div>
@@ -224,8 +223,7 @@
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">End Date</label>
-                                                <input type="text" name="end_date"
-                                                    id="end_date"
+                                                <input type="date" name="end_date"
                                                     class="form-control end_date">
                                             </div>
                                         </div>
@@ -234,7 +232,7 @@
                                                 data-autoclose="true">
                                                 <label class="form-label require">Start Time</label>
                                                 <input type="text" name="start_time"
-                                                    id="starttime"
+                                                    id="start_time"
                                                     class="form-control">
                                             </div>
                                         </div>
@@ -243,7 +241,7 @@
                                                 data-autoclose="true">
                                                 <label class="form-label require">End Time</label>
                                                 <input type="text" name="end_time"
-                                                    id="endtime"
+                                                    id="end_time"
                                                     class="form-control">
                                             </div>
                                         </div>
@@ -444,117 +442,59 @@
     });
     $(document).ready(function() {
 
-
-        let updatingStart = false;
-        let updatingEnd = false;
-
-        $("#start_date").datepicker({
-            todayBtn: 1,
-            format: 'dd-mm-yyyy',
+        $('.clockpicker').clockpicker({
             autoclose: true,
-        }).on('changeDate', function(selected) {
-
-            var minDate = new Date(selected.date.valueOf());
-
-            $('#end_date').prop('disabled', false);
-            $('#end_date').datepicker('setStartDate', minDate);
-            $('#end_date').datepicker('setDate', minDate);
-
-            $('#starttime').val('');
-            $('#endtime').val('');
-
-            if ($('#start_date').val() && $('#end_date').val()) {
-                $('#starttime, #endtime').prop('disabled', false);
+            donetext: 'Done',
+            afterDone: function() {
+                $('#meetingAdd').validate().element('#start_time');
+                $('#meetingAdd').validate().element('#end_time');
             }
         });
 
-        /* END DATE */
-        $('#end_date').datepicker({
-            autoclose: true,
-            format: 'dd-mm-yyyy',
-        }).on('show', function(e) {
-            if (!$('#start_date').val()) {
-                e.preventDefault();
-            }
-        }).on('changeDate', function(selected) {
+        var today = new Date().toISOString().split('T')[0];
 
-            var maxDate = new Date(selected.date.valueOf());
-            $("#start_date").datepicker('setEndDate', maxDate);
+        $('.start_date, .end_date').attr('min', today);
 
-            $('#starttime').val('');
-            $('#endtime').val('');
+        $(document).on('change', '.start_date', function() {
+            var startDate = $(this).val();
 
-            if ($('#start_date').val() && $('#end_date').val()) {
-                $('#starttime, #endtime').prop('disabled', false);
-            }
-
-            updatingStart = true;
-            $('#starttime').timepicker('option', 'maxTime', '10:00pm');
-            updatingStart = false;
-
-            updatingStart = true;
-            $('#endtime').timepicker('option', 'minTime', '8:00am');
-            updatingStart = false;
+            var endDateInput = $(this).closest('.row').find('.end_date');
+            endDateInput.attr('min', startDate);
+            endDateInput.val(startDate);
         });
 
-        /* DEFAULT DISABLED */
-        $('#end_date').prop('disabled', true);
-        $('#starttime').prop('disabled', true);
-        $('#endtime').prop('disabled', true);
+        $.validator.addMethod("greaterThanStartTime", function(value, element) {
+            var startDate = $('.start_date').val();
+            var endDate = $('.end_date').val();
+            var startTime = $('#start_time').val();
+            var endTime = $('#end_time').val();
 
-        /* START TIME */
-        $('#starttime').timepicker({
-            timeFormat: 'H:mm',
-            interval: 30,
-            maxTime: '10:00pm',
-            minTime: '08:00am',
-            dropdown: true,
-            scrollbar: true,
-            change: function(time) {
-
-                if (updatingStart) return;
-
-                if (time) {
-                    const startDateVal = $('#start_date').val();
-                    const endDateVal = $('#end_date').val();
-
-                    if (startDateVal && endDateVal && startDateVal === endDateVal) {
-                        const newMinTime = new Date(time.getTime() + 30 * 60000);
-                        updatingEnd = true;
-                        $('#endtime').timepicker('option', 'minTime', newMinTime);
-                        updatingEnd = false;
-                    }
-                }
+            if (!startDate || !endDate || !startTime || !endTime) {
+                return true;
             }
-        });
 
-        /* END TIME */
-        $('#endtime').timepicker({
-            timeFormat: 'H:mm',
-            interval: 30,
-            maxTime: '10:00pm',
-            minTime: '08:00am',
-            dropdown: true,
-            scrollbar: true,
-            change: function(time) {
-
-                if (updatingEnd) return;
-
-                if (time) {
-                    const startDateVal = $('#start_date').val();
-                    const endDateVal = $('#end_date').val();
-
-                    if (startDateVal && endDateVal && startDateVal === endDateVal) {
-                        const newMaxTime = new Date(time.getTime() - 30 * 60000);
-                        updatingStart = true;
-                        $('#starttime').timepicker('option', 'maxTime', newMaxTime);
-                        updatingStart = false;
-                    }
-                }
+            function convertTo24Hour(timeStr) {
+                var match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
+                if (!match) return timeStr;
+                var hours = parseInt(match[1], 10);
+                var minutes = parseInt(match[2], 10);
+                var meridian = match[3].toUpperCase();
+                if (meridian === "PM" && hours < 12) hours += 12;
+                if (meridian === "AM" && hours === 12) hours = 0;
+                return (hours < 10 ? "0" +
+                    hours : hours) + ":" + (minutes < 10 ? "0" + minutes : minutes);
             }
-        });
+            var startTime24 = convertTo24Hour(startTime);
+            var
+                endTime24 = convertTo24Hour(endTime);
+            var start = new Date(startDate + "T" + startTime24 + ":00");
+            var end = new
+            Date(endDate + "T" + endTime24 + ":00");
+            return end.getTime() > start.getTime();
+        }, "End Date/Time must be greater than Start Date/Time");
 
     });
+
 
     $(document).on('change', '.employee_name', function() {
 
@@ -777,159 +717,192 @@
 
 
 
-$.validator.setDefaults({
-    ignore: [],
-    onkeyup: false,
-    onclick: false,
-    onfocusout: false
-});
+    $.validator.setDefaults({
+        ignore: [],
+        onkeyup: false,
+        onclick: false,
+        onfocusout: false
+    });
 
-$(document).ready(function () {
+    $(document).ready(function() {
 
-    let validator;
+        let validator;
 
- 
-    function initializeValidation(isDraft) {
 
-        if ($('#trainingadd').data('validator')) {
-            $('#trainingadd').validate().destroy();
+        function initializeValidation(isDraft) {
+
+            if ($('#trainingadd').data('validator')) {
+                $('#trainingadd').validate().destroy();
+            }
+
+            validator = $('#trainingadd').validate({
+                ignore: [],
+                errorElement: 'span',
+                errorClass: 'invalid-feedback',
+
+                errorPlacement: function(error, element) {
+                    error.addClass('invalid-feedback d-block');
+
+                    if (element.hasClass('select2-hidden-accessible')) {
+                        element.next('.select2-container').after(error);
+                    } else if (element.attr('type') === 'file') {
+                        element.closest('.form-group').append(error);
+                    } else {
+                        element.after(error);
+                    }
+                },
+
+                highlight: function(el) {
+                    $(el).addClass('is-invalid');
+                },
+                unhighlight: function(el) {
+                    $(el).removeClass('is-invalid');
+                }
+            });
+
+            let rules = {
+                cont_company: {
+                    required: true
+                },
+                cont_location: {
+                    required: true
+                },
+                cont_unit: {
+                    required: true
+                },
+                cont_dept: {
+                    required: true
+                }
+            };
+
+            let messages = {
+                cont_company: "Select Company",
+                cont_location: "Select Location",
+                cont_unit: "Select Unit",
+                cont_dept: "Select Department"
+            };
+
+            if (!isDraft) {
+                Object.assign(rules, {
+                    tr_title: {
+                        required: true,
+                    },
+                    tr_conducted_by: {
+                        required: true,
+                    },
+                    start_date: {
+                        required: true
+                    },
+                    end_date: {
+                        required: true
+                    },
+                    start_time: {
+                        required: true
+                    },
+                    end_time: {
+                        required: true,
+                        greaterThanStartTime: true
+
+                    },
+                    tr_venue_desc: {
+                        required: true,
+                        minlength: 5
+                    }
+                });
+
+                Object.assign(messages, {
+                    tr_title: "Enter Meeting Title",
+                    tr_conducted_by: "Enter Faculty Name",
+                    start_date: "Select Start Date",
+                    end_date: "Select End Date",
+                    start_time: "Select Start Time",
+                    end_time: {
+                        required: "Select End Time",
+                        greaterThanStartTime: "End Date/Time must be greater than Start Date/Time"
+                    },
+                    tr_venue_desc: "Enter Venue"
+                });
+            }
+
+            validator.settings.rules = rules;
+            validator.settings.messages = messages;
         }
 
-        validator = $('#trainingadd').validate({
-            ignore: [],
-            errorElement: 'span',
-            errorClass: 'invalid-feedback',
 
-            errorPlacement: function (error, element) {
-                error.addClass('invalid-feedback d-block');
+        function addEmployeeValidation() {
+            $('.employee-wrapper tr').each(function() {
+                let $row = $(this);
 
-                if (element.hasClass('select2-hidden-accessible')) {
-                    element.next('.select2-container').after(error);
-                }
-                else if (element.attr('type') === 'file') {
-                    element.closest('.form-group').append(error);
-                }
-                else {
-                    element.after(error);
-                }
-            },
+                $row.find('.employee_name').rules('add', {
+                    required: true,
+                    messages: {
+                        required: "Select Employee"
+                    }
+                });
 
-            highlight: function (el) {
-                $(el).addClass('is-invalid');
-            },
-            unhighlight: function (el) {
-                $(el).removeClass('is-invalid');
+                $row.find('.employee_id').rules('add', {
+                    required: true,
+                    messages: {
+                        required: "Employee ID required"
+                    }
+                });
+
+                $row.find('.designation').rules('add', {
+                    required: true,
+                    messages: {
+                        required: "Designation required"
+                    }
+                });
+
+                $row.find('input[type="file"]').rules('add', {
+                    required: true,
+                    messages: {
+                        required: "Upload Signature"
+                    }
+                });
+            });
+        }
+
+
+        function addVisitorValidation() {
+            $('.visitor-wrapper tr.visitor-row').each(function() {
+                $(this).find('input[name^="vst_name"]').rules('add', {
+                    required: true,
+                    minlength: 3,
+                    messages: {
+                        required: "Enter Employee Name",
+                        minlength: "Minimum 3 characters"
+                    }
+                });
+            });
+        }
+
+
+        $('.submit-buttons').on('click', function(e) {
+            e.preventDefault();
+
+            initializeValidation(false);
+            addEmployeeValidation();
+            addVisitorValidation();
+
+            if ($('#trainingadd').valid()) {
+                $('#action_type').val(1);
+                $('#trainingadd').submit();
             }
         });
 
-        let rules = {
-            cont_company: { required: true },
-            cont_location: { required: true },
-            cont_unit: { required: true },
-            cont_dept: { required: true }
-        };
 
-        let messages = {
-            cont_company: "Select Company",
-            cont_location: "Select Location",
-            cont_unit: "Select Unit",
-            cont_dept: "Select Department"
-        };
+        $('#drafted').on('click', function(e) {
+            e.preventDefault();
 
-        if (!isDraft) {
-            Object.assign(rules, {
-                tr_title: { required: true, },
-                tr_conducted_by: { required: true,  },
-                start_date: { required: true },
-                end_date: { required: true },
-                start_time: { required: true },
-                end_time: { required: true },
-                tr_venue_desc: { required: true, minlength: 5 }
-            });
+            initializeValidation(true);
 
-            Object.assign(messages, {
-                tr_title: "Enter Meeting Title",
-                tr_conducted_by: "Enter Faculty Name",
-                start_date: "Select Start Date",
-                end_date: "Select End Date",
-                start_time: "Select Start Time",
-                end_time: "Select End Time",
-                tr_venue_desc: "Enter Venue"
-            });
-        }
-
-        validator.settings.rules = rules;
-        validator.settings.messages = messages;
-    }
-
-    
-    function addEmployeeValidation() {
-        $('.employee-wrapper tr').each(function () {
-            let $row = $(this);
-
-            $row.find('.employee_name').rules('add', {
-                required: true,
-                messages: { required: "Select Employee" }
-            });
-
-            $row.find('.employee_id').rules('add', {
-                required: true,
-                messages: { required: "Employee ID required" }
-            });
-
-            $row.find('.designation').rules('add', {
-                required: true,
-                messages: { required: "Designation required" }
-            });
-
-            $row.find('input[type="file"]').rules('add', {
-                required: true,
-                messages: { required: "Upload Signature" }
-            });
+            if ($('#trainingadd').valid()) {
+                $('#action_type').val(0);
+                $('#trainingadd').submit();
+            }
         });
-    }
 
-   
-    function addVisitorValidation() {
-        $('.visitor-wrapper tr.visitor-row').each(function () {
-            $(this).find('input[name^="vst_name"]').rules('add', {
-                required: true,
-                minlength: 3,
-                messages: {
-                    required: "Enter Employee Name",
-                    minlength: "Minimum 3 characters"
-                }
-            });
-        });
-    }
-
-   
-    $('.submit-buttons').on('click', function (e) {
-        e.preventDefault();
-
-        initializeValidation(false);
-        addEmployeeValidation();
-        addVisitorValidation();
-
-        if ($('#trainingadd').valid()) {
-            $('#action_type').val(1);
-            $('#trainingadd').submit();
-        }
     });
-
-   
-    $('#drafted').on('click', function (e) {
-        e.preventDefault();
-
-        initializeValidation(true);
-
-        if ($('#trainingadd').valid()) {
-            $('#action_type').val(0);
-            $('#trainingadd').submit();
-        }
-    });
-
-});
-
 </script>
 @endpush

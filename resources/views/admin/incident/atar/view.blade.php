@@ -631,6 +631,7 @@
                                                                     <span class="text-danger">{{ $message }}</span>
                                                                 @enderror
                                                             </div>
+                                                            
                                                             <div class="col-md-4 mb-3 status_post">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label require">Department
@@ -649,9 +650,10 @@
                                                                     </select>
                                                                     <span class="text-danger"></span>
                                                                 </div>
-                                                                <input type="hidden" id="atar_hsse_type_id"
+                                                                {{-- @dd( $employee); --}}
+                                                                {{-- <input type="hidden" id="atar_hsse_type_id"
                                                                     name="atar_hsse_type_id"
-                                                                    value="{{ $employee->user_role }}">
+                                                                    value="{{ $employee->user_role }}"> --}}
                                                             </div>
                                                             <div class="col-md-4 mb-3 status_post">
                                                                 <label class="form-label require">Target Date</label>

@@ -303,7 +303,7 @@
                                 @if ($obslogstatus->isNotEmpty())
 
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                <div class="container-bg" style="background:#203669;padding:10px;">
+                                    <div class="container-bg" style="background:#203669;padding:10px;">
                                         <h5 style="color:#fff;">Assign / Re-Assign Log Details</h5>
                                     </div>
                                     <div class="log-section">
@@ -378,7 +378,7 @@
                                                 <div class="view-data">{{ $status->fk_obs_ca_desc }}</div>
                                             </div>
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Uploaded Images</label>
+                                                <label class="form-label require">Uploaded Images</label>
                                                 @php
                                                 $filteredImages = $actionimage->where('fk_ca_log_id', $status->ca_log_id);
                                                 @endphp
@@ -509,7 +509,7 @@
                                 <!-- EPC E&S Manager Approval Log Details -->
                                 @if ($getObsApproval->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                 <div class="container-bg" style="background:#203669;padding:10px;">
+                                    <div class="container-bg" style="background:#203669;padding:10px;">
                                         <h5 style="color:#fff;">EPC E&S Manager Approval Log Details</h5>
                                     </div>
                                     @foreach ($getObsApproval as $approval)
@@ -561,7 +561,7 @@
                                 in_array((int) $user_type, $obsPermission['view_supadmin']) || ($observationData->obs_assigner_id == $user_id)) &&
                                 ($observationData->obs_app_status == 4 || $observationData->obs_app_status == 7))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                   <div class="container-bg" style="background:#203669;padding:10px;">
+                                    <div class="container-bg" style="background:#203669;padding:10px;">
                                         <h5 style="color:#fff;">Action Taken</h5>
                                     </div>
                                     <div class="row g-3">
@@ -576,7 +576,7 @@
                                         <div class="col-md-12 competency-details">
                                             <div class="row">
                                                 <div class="col-md-4 mt-2">
-                                                    <label class="mb-2">Image Upload</label>
+                                                    <label class="mb-2 require">Image Upload</label>
                                                     <div class="form-group form-input">
                                                         <div class="fileinput fileinput-new" data-provides="fileinput">
                                                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -602,7 +602,7 @@
                                 <!-- PC/OE - HSSE Manager Approval Log Details -->
                                 @if ($observationData->obs_app_status == 3 || $observationData->obs_app_status == 10)
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                   <div class="container-bg" style="background:#203669;padding:10px;">
+                                    <div class="container-bg" style="background:#203669;padding:10px;">
                                         <h5 style="color:#fff;">PC/OE - HSSE Manager Approval Log Details</h5>
                                     </div>
                                     @foreach ($getObsfinalApproval as $finalapproval)
@@ -651,7 +651,7 @@
                                 <!-- PC/OE - HSSE Manager Approve Details -->
                                 @if ( (in_array((int) $user_type, $obsPermission['view_supadmin']) || in_array((int) $user_type, $obsPermission['approve_final'])) && ($observationData->obs_app_status == 9))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                 <div class="container-bg" style="background:#203669;padding:10px;">
+                                    <div class="container-bg" style="background:#203669;padding:10px;">
                                         <h5 style="color:#fff;">PC/OE - HSSE Manager Approve Details</h5>
                                     </div>
 
@@ -698,7 +698,7 @@
                                 in_array((int) $user_type, $obsPermission['view_supadmin'])) &&
                                 ($observationData->obs_app_status == 5 || $observationData->obs_app_status == 10))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                  <div class="container-bg" style="background:#203669;padding:10px;">
+                                    <div class="container-bg" style="background:#203669;padding:10px;">
                                         <h5 style="color:#fff;">EPC E&S Manager Approve Details</h5>
                                     </div>
                                     <div class="row g-3">
@@ -739,8 +739,8 @@
                                 @endif
 
                                 <!-- Submit Button Section -->
-                                @if ((in_array((int) $user_type, $obsPermission['view_assigner']) ||
-                                in_array((int) $user_type, $obsPermission['view_supadmin']) || $observationData->obs_assigner_id == Auth::user()->id) &&
+                                 @if ((
+                                 $observationData->obs_assigner_id == Auth::user()->id) &&
                                 ($observationData->obs_app_status == 1 ||
                                 $observationData->obs_app_status == 7 ||
                                 $observationData->obs_app_status == 4 ||

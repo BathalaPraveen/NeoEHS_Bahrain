@@ -70,9 +70,17 @@ class Mach_Schedule_Model extends Model
             $query->where(MACH_SCHE . '.status', '1');
         } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
             $query->where(MACH_SCHE . '.status', '1');
+        }elseif (in_array($user_type, $MachinePermission['approve'])) {
+            $query->where(MACH_SCHE . '.status', '1');
         } else {
+
             $query->where(MACH_SCHE . '.status', '1')
-                ->where(MACH_SCHE . '.reported_by', $userid);
+                ->where(function ($q) use ($userid) {
+
+                    $q->where(MACH_SCHE . '.reported_by', $userid)
+                        ->orWhere(MACH_SCHE . '.engineer_name', $userid);
+
+                });
         }
 
         // Search
@@ -261,15 +269,23 @@ class Mach_Schedule_Model extends Model
             $query->where(MACH_SCHE . '.status', '1');
         } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
             $query->where(MACH_SCHE . '.status', '1');
-        } else {
+        } elseif (in_array($user_type, $MachinePermission['approve'])) {
+            $query->where(MACH_SCHE . '.status', '1');
+        }  else {
+
             $query->where(MACH_SCHE . '.status', '1')
-                ->where(MACH_SCHE . '.reported_by', $userid);
+                ->where(function ($q) use ($userid) {
+
+                    $q->where(MACH_SCHE . '.reported_by', $userid)
+                        ->orWhere(MACH_SCHE . '.engineer_name', $userid);
+
+                });
         }
 
         // Search
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
+        if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
                 $query->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%$search%")
                     ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%$search%")
@@ -432,12 +448,7 @@ class Mach_Schedule_Model extends Model
         $userid = $user->id;
         $MachinePermission = PERMIS;
 
-        /*
-        |--------------------------------------------------------------------------
-        | Spare Parts Subquery (IMPORTANT FIX)
-        |--------------------------------------------------------------------------
-        | This avoids GROUP BY issue in main query
-        */
+
 
         $sparePartsSub = DB::table(MACH_SCHE_REP)
             ->select(
@@ -452,11 +463,7 @@ class Mach_Schedule_Model extends Model
             )
             ->groupBy(MACH_SCHE_REP . '.fk_main_id');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Main Query
-        |--------------------------------------------------------------------------
-        */
+
 
         $query = $this->select(
 
@@ -502,11 +509,7 @@ class Mach_Schedule_Model extends Model
             $join->on('sp.fk_main_id', '=', MACH_SCHE . '.id');
         });
 
-        /*
-        |--------------------------------------------------------------------------
-        | Permission Filters
-        |--------------------------------------------------------------------------
-        */
+
 
         if (in_array($user_type, $MachinePermission['view_supadmin'])) {
 
@@ -533,11 +536,6 @@ class Mach_Schedule_Model extends Model
 
         $query->where(MACH_SCHE . '.opertional_status', 4);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Search
-        |--------------------------------------------------------------------------
-        */
 
         if (!empty($request->search['value'])) {
 
@@ -549,25 +547,17 @@ class Mach_Schedule_Model extends Model
                 ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%{$search}%")
+               ->orWhere('sp.spare_parts', 'LIKE', "%{$search}%")
                 ->orWhereDate(MACH_SCHE . '.maintenance_date', DBdateformat($search))
                 ->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
             });
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Count (IMPORTANT: Clone before limit)
-        |--------------------------------------------------------------------------
-        */
 
         $countQuery = clone $query;
         $org_total_counts = $countQuery->count();
 
-        /*
-        |--------------------------------------------------------------------------
-        | Pagination
-        |--------------------------------------------------------------------------
-        */
+
 
         if ($request->length != -1) {
             $query->offset($request->start)
@@ -691,16 +681,15 @@ class Mach_Schedule_Model extends Model
         |--------------------------------------------------------------------------
         */
 
-        if (!empty($request->search['value'])) {
+        if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
 
-            $search = trim($request->search['value']);
-
-            $query->where(function ($q) use ($search) {
-
-                $q->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', "%{$search}%")
+                $query->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', "%{$search}%")
                 ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%{$search}%")
                 ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%{$search}%")
+                 ->orWhere('sp.spare_parts', 'LIKE', "%{$search}%")
                 ->orWhereDate(MACH_SCHE . '.maintenance_date', DBdateformat($search))
                 ->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
             });

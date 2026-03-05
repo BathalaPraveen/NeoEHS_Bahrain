@@ -128,12 +128,12 @@ class Meeting_Controller extends Controller
                                 $btn .= '<a href="' . admin_url('meeting/pdf/' . encryptId($row->meeting_id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
                             }
 
-                            if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)){
+                            if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->meeting_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
 
                             if (
-                               ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN) &&
+                               ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 $attendanceStatus != "1" &&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
@@ -141,7 +141,7 @@ class Meeting_Controller extends Controller
                             }
 
                             if (
-                               ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN) &&
+                               ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
                                 $btn .= ' <a href="' . admin_url('meeting/assigntask/' . encryptId($row->meeting_id)) . '" title="Assign Task"><i class="fas fa-tasks"></i></a>';

@@ -175,7 +175,7 @@ class Safety_Ppe_Eq_Details_Model extends Model
             $query->where(function ($query) use ($search) {
                 $query->orWhere(EQ_DETAILS . '.id', 'LIKE', "%$search%")
                     ->orWhere(PPE_CAT . '.category', 'LIKE', "%$search%")
-                    ->orWhere(PPE_SUBCAT . 'subcategory', 'LIKE', "%$search%")
+                    ->orWhere(PPE_SUBCAT . '.subcategory', 'LIKE', "%$search%")
                     ->orWhere(PPE_SUP . '.company_name', 'LIKE', "%$search%")
                     ->orWhere(PPE_EQUIP . '.equipment', 'LIKE', "%$search%");
             });
@@ -339,14 +339,14 @@ class Safety_Ppe_Eq_Details_Model extends Model
             $query->leftJoin(PPE_SUP, EQ_DETAILS . '.fk_supplier_id', '=', PPE_SUP . '.id');
             $query->leftJoin(STOCK_DETAILS, EQ_DETAILS . '.fk_stock_id', '=', STOCK_DETAILS . '.id');
             // Search filter
-            if (!empty($request->search['value'])) {
-                $search = $request->search['value'];
+            if (!empty($request->search)) {
+                $search = $request->search;
                 $query->where(function ($query) use ($search) {
-                    $query->orWhere(STOCK_DETAILS . '.id', 'LIKE', "%$search%")
-                        ->orWhere(PPE_CAT . '.category', 'LIKE', "%$search%")
-                        ->orWhere(PPE_SUBCAT . 'subcategory', 'LIKE', "%$search%")
-                        ->orWhere(PPE_SUP . '.company_name', 'LIKE', "%$search%")
-                        ->orWhere(PPE_EQUIP . '.equipment', 'LIKE', "%$search%");
+                    $query->orWhere(EQ_DETAILS . '.id', 'LIKE', "%$search%")
+                    ->orWhere(PPE_CAT . '.category', 'LIKE', "%$search%")
+                    ->orWhere(PPE_SUBCAT . '.subcategory', 'LIKE', "%$search%")
+                    ->orWhere(PPE_SUP . '.company_name', 'LIKE', "%$search%")
+                    ->orWhere(PPE_EQUIP . '.equipment', 'LIKE', "%$search%");
                 });
             }
             if (!empty($request->cont_company)) {

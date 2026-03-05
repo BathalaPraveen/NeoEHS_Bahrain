@@ -25,9 +25,9 @@ use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Document_management\AssignStatus;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\Document_management\AssignDocumentEmail;
+use App\Mail\Document_Management\AssignDocumentEmail;
 use App\Models\Document_management\Document_Assign_Model;
-use App\Mail\Document_management\AssignDocUpdateEmail;
+use App\Mail\Document_Management\AssignDocUpdateEmail;
 
 
 class Document_Assign_Controller extends Controller

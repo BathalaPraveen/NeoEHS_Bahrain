@@ -524,12 +524,35 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-            $(document).on('click', '#resetform', function() {
+            $(document).on('click', '#resetform', function () {
                 $('#formsearch .select2').val('');
+                $('#start_date').val('');
+                $('#end_date').val('');
                 $('#formsearch .select2').trigger('change');
                 setTimeout(function() {
                     table.draw();
                 }, 150);
+            });
+
+            $(document).ready(function () {
+                $('.start_date').datepicker({
+                    format: 'dd-mm-yyyy',
+                    autoclose: true,
+                    todayHighlight: true
+                }).on('changeDate', function (e) {
+
+                    $('.end_date').datepicker('setStartDate', e.date);
+                });
+
+                $('.end_date').datepicker({
+                    format: 'dd-mm-yyyy',
+                    autoclose: true,
+                    todayHighlight: true
+                }).on('changeDate', function (e) {
+
+                    $('.start_date').datepicker('setEndDate', e.date);
+                });
+
             });
         });
     </script>

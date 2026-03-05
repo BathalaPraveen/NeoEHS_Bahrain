@@ -972,38 +972,47 @@ class Observation_Model extends Model
 
             return [
                 [
+                    'status_id' => 0,
                     'status' => 'Drafted',
                     'count'  => $results[0] ?? 0
                 ],
                 [
+                    'status_id' => 1,
                     'status' => 'Waiting for Supervisor Action',
                     'count'  => $results[1] ?? 0
                 ],
                 [
+                    'status_id' => 3,
                     'status' => 'Observation Closed',
                     'count'  => $results[3] ?? 0
                 ],
                 [
+                    'status_id' => 4,
                     'status' => 'Pending',
                     'count'  => $results[4] ?? 0
                 ],
                 [
+                    'status_id' => 5,
                     'status' => 'EPC E&S Manager Approval',
                     'count'  => $results[5] ?? 0
                 ],
                 [
+                    'status_id' => 7,
                     'status' => 'EPC E&S Manager Rejected',
                     'count'  => $results[7] ?? 0
                 ],
                 [
+                    'status_id' => 8,
                     'status' => 'Overdue',
                     'count'  => $results[8] ?? 0
                 ],
                 [
+                    'status_id' => 9,
                     'status' => 'PC/OE - HSSE Manager Approval',
                     'count'  => $results[9] ?? 0
                 ],
                 [
+                    'status_id' => 10,
                     'status' => 'PC/OE - HSSE Manager Rejected',
                     'count'  => $results[10] ?? 0
                 ],

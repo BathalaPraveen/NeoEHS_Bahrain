@@ -219,4 +219,27 @@ class RiskmatrixController extends Controller
         }
     }
 
+    public function uniqueCheck(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $severity   = $request->severity;
+            $likelihood = $request->likelihood;
+            $id         = $request->id;
+
+            $query =$this->risk_master->where('severity', $severity)->where('likelihood', $likelihood);
+
+            if (!empty($id)) {
+                $id = decryptId($id);
+                $query->where('risk_rate_auto_id', '!=', $id);
+            }
+
+            if ($query->exists()) {
+                return response()->json(false);
+            }
+
+            return response()->json(true);
+        }
+    }
+
 }

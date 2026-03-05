@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Project PDF')
+@section('title', 'Project')
 <style>
     @page {
         margin-bottom: 80px;

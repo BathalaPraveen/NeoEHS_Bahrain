@@ -20,7 +20,7 @@ use App\Http\Controllers\Inspection\Dashboard\Inspection_Dashboard;
 
 use App\Http\Controllers\Admin\Incident\{Event_Relate, Event_Type, FishboneAnalysis};
 use App\Http\Controllers\Admin\Hira_management\{RiskmatrixController, Hira_Controller, Hira_Atar_Controller, Hira_Dashboard_Controller};
-use App\Http\Controllers\Waste_Management\{Waste_category, Waste_Management_Controller, Waste_SubCategory, Waste_Uom, Waste_Vendor, Waste_Wastetype, Waste_Dashboard_Controller};
+use App\Http\Controllers\Waste_Management\{Waste_Category, Waste_Management_Controller, Waste_SubCategory, Waste_Uom, Waste_Vendor, Waste_Wastetype, Waste_Dashboard_Controller};
 use App\Http\Controllers\Document_management\{Document_Type, Document_Manage_Controller, Document_Assign_Controller, Document_Dashboard_Controller};
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\Incident\Incident_Reporting;
@@ -146,6 +146,7 @@ Route::middleware(['securityheader'])->group(function () {
         Route::middleware(['islogin', 'language'])->group(function () {
             Route::get('home', [HomePageImageController::class, 'index'])->name('home');
             Route::get('profile', [ProfileController::class, 'index']);
+            Route::post('profile/update-twofa', [ProfileController::class,'updateTwoFactor']);
             Route::post('profile/image/update', [AdminController::class, 'profileUpdate']);
             Route::post('update', [AdminController::class, 'Update']);
             Route::post('profile/password/update', [AdminController::class, 'changeProfilePassword']);
@@ -154,7 +155,7 @@ Route::middleware(['securityheader'])->group(function () {
             Route::get('dashboard', [DashboardController::class, 'indexDashboard']);
             Route::get('dashboard/AdminDisplayCardDashboard', [DashboardController::class, 'AdminDisplayCardDashboard']);
 
-          
+
             Route::group(['prefix' => 'admin/login_slider/'], function () {
                 Route::get('add', [LoginPageImagesController::class, 'add']);
                 Route::post('add/submit', [LoginPageImagesController::class, 'store']);
@@ -229,6 +230,7 @@ Route::middleware(['securityheader'])->group(function () {
 
             Route::group(['prefix' => 'admin/'], function () {
                 Route::get('setting', [SettingsController::class, 'index']);
+                Route::post('settings/update-twofa', [SettingsController::class, 'updateTwoFactor'])->name('settings.updateTwoFactor');
             });
             Route::get('log_device/list', [UserLoginDetailsController::class, 'index']);
             Route::post('log_device/list', [UserLoginDetailsController::class, 'index']);
@@ -253,6 +255,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/unique', [DesignationController::class, 'Uniquecheck']);
                 Route::get('/sampledownload', [DesignationController::class, 'DownloadSample']);
                 Route::post('import/submit', [DesignationController::class, 'importSubmit']);
+                Route::get('/ajax-list/{roleId}/{id}', [DesignationController::class, 'list']);
             });
 
             // employee master
@@ -400,6 +403,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [Observation_Category::class, 'delete'])->middleware('role:observation_category,delete');
                 Route::get('/export/excel', [Observation_Category::class, 'exportExcel']);
                 Route::get('/export/pdf', [Observation_Category::class, 'exportPdf']);
+                Route::post('/unique', [Observation_Category::class, 'Uniquecheck']);
             });
 
 
@@ -417,6 +421,10 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/export/excel', [ContractorController::class, 'exportExcel']);
                 Route::get('/export/pdf', [ContractorController::class, 'ExportPdf']);
                 Route::get('view', [ContractorController::class, 'view']);
+                Route::post('/getContractor', [ContractorController::class, 'getContractor']);
+                Route::post('/activate', [ContractorController::class, 'contractorActivate']);
+                Route::post('/Deactivate', [ContractorController::class, 'contractorDeActivate']);
+                Route::post('/password', [ContractorController::class, 'passwordstore']);
             });
 
 
@@ -659,7 +667,7 @@ Route::middleware(['securityheader'])->group(function () {
                 // Project
                 Route::get('project/list', [Project_Controller::class, 'index']);
                 Route::post('project/list', [Project_Controller::class, 'index']);
-                Route::get('/add', [Project_Controller::class, 'Add_Meetig']);
+                Route::get('/add', [Project_Controller::class, 'Add_Project']);
                 Route::post('/add/submit', [Project_Controller::class, 'Store']);
                 Route::post('/acknowldge/submit', [Project_Controller::class, 'ack_store']);
                 Route::post('/actionTaken/submit', [Project_Controller::class, 'action_taken']);
@@ -1020,6 +1028,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete_sub', [Waste_SubCategory::class, 'delete_sub']);
                 Route::get('/export/excel', [Waste_SubCategory::class, 'exportExcel']);
                 Route::get('/export/pdf', [Waste_SubCategory::class, 'exportPdf']);
+                Route::post('/SubCategoryUniqueCheck', [Waste_SubCategory::class, 'SubCategoryUniqueCheck']);
             });
 
             Route::group(['prefix' => 'waste_was_type'], function () {
@@ -1135,6 +1144,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [RiskmatrixController::class, 'delete']);
                 Route::get('/export/excel', [RiskmatrixController::class, 'exportExcel']);
                 Route::get('/export/pdf', [RiskmatrixController::class, 'exportPdf']);
+                Route::post('/unique', [RiskmatrixController::class, 'uniqueCheck']);
             });
 
 
@@ -1318,6 +1328,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/cat/delete',  [Chem_Master_Controller::class, 'delete']);
                 Route::get('/cat/export/pdf', [Chem_Master_Controller::class, 'exportPdf']);
                 Route::get('/cat/export/excel', [Chem_Master_Controller::class, 'ExportExcel']);
+                Route::post('/cat/unique', [Chem_Master_Controller::class, 'CatUniquecheck']);
 
                 Route::get('/subcat', [Chem_Master_Controller::class, 'subcat_list']);
                 Route::post('/subcat', [Chem_Master_Controller::class, 'subcat_list']);
@@ -1354,6 +1365,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/supplier/view/{id}', [Chem_Master_Controller::class, 'supplier_view']);
                 Route::get('/supplier/export/pdf', [Chem_Master_Controller::class, 'supplier_exportPdf']);
                 Route::get('/supplier/export/excel', [Chem_Master_Controller::class, 'supplier_ExportExcel']);
+                Route::post('/supplier/unique', [Chem_Master_Controller::class, 'Uniquecheck']);
 
                 // stock
                 Route::get('/stock', [Chem_Main_Controller::class, 'stock_list']);
@@ -1417,6 +1429,7 @@ Route::middleware(['securityheader'])->group(function () {
 
                 Route::get('/ppe/cat', [Safety_Ppe_Master_Controller::class, 'index']);
                 Route::post('/ppe/cat', [Safety_Ppe_Master_Controller::class, 'index']);
+                Route::post('/ppe/unique', [Safety_Ppe_Master_Controller::class, 'CatUniquecheck']);
                 Route::post('/ppe/add/submit', [Safety_Ppe_Master_Controller::class, 'Store']);
                 Route::get('/ppe/cat/edit/{id}', [Safety_Ppe_Master_Controller::class, 'edit']);
                 Route::post('/ppe/cat/update', [Safety_Ppe_Master_Controller::class, 'update']);
@@ -1434,6 +1447,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/subcat/delete',  [Safety_Ppe_Master_Controller::class, 'subcat_delete']);
                 Route::get('ppe/subcat/export/pdf', [Safety_Ppe_Master_Controller::class, 'sub_exportPdf']);
                 Route::get('ppe/subcat/export/excel', [Safety_Ppe_Master_Controller::class, 'sub_ExportExcel']);
+                Route::post('ppe/subcat/unique', [Safety_Ppe_Master_Controller::class, 'SubuniqueCheck']);
 
                 //PPE Equipment master
                 Route::get('/ppe/equipment', [Safety_Ppe_Master_Controller::class, 'equipment_list']);
@@ -1447,6 +1461,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/equipment/delete',  [Safety_Ppe_Master_Controller::class, 'update_delete']);
                 Route::get('ppe/equipment/export/pdf', [Safety_Ppe_Master_Controller::class, 'equipment_exportPdf']);
                 Route::get('ppe/equipment/export/excel', [Safety_Ppe_Master_Controller::class, 'equipment_ExportExcel']);
+                Route::post('ppe/equipment/unique',  [Safety_Ppe_Master_Controller::class, 'EquipuniqueCheck']);
+
 
                 //PPE Supplier master
                 Route::get('/ppe/supplier', [Safety_Ppe_Master_Controller::class, 'supplier_list']);
@@ -1460,6 +1476,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/ppe/supplier/view/{id}', [Safety_Ppe_Master_Controller::class, 'supplier_view']);
                 Route::get('ppe/supplier/export/pdf', [Safety_Ppe_Master_Controller::class, 'supplier_exportPdf']);
                 Route::get('/ppe/supplier/export/excel', [Safety_Ppe_Master_Controller::class, 'supplier_ExportExcel']);
+                Route::post('/ppe/supplier/unique', [Safety_Ppe_Master_Controller::class, 'Uniquecheck']);
 
                 // stock
                 Route::get('/ppe/stock', [Safety_Ppe_Main_Controller::class, 'stock_list']);
@@ -1592,6 +1609,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/category/delete',  [Policy_Category_Controller::class, 'delete']);
                 Route::get('/category/export/pdf', [Policy_Category_Controller::class, 'exportPdf']);
                 Route::get('/category/export/excel', [Policy_Category_Controller::class, 'ExportExcel']);
+                Route::post('/unique', [Policy_Category_Controller::class, 'Uniquecheck']);
 
                 Route::get('/policy_type', [Policy_Type_Controller::class, 'index']);
                 Route::post('/policy_type', [Policy_Type_Controller::class, 'index']);
@@ -1613,6 +1631,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/version/delete',  [Policy_Version_Controller::class, 'delete']);
                 Route::get('/version/export/pdf', [Policy_Version_Controller::class, 'exportPdf']);
                 Route::get('/version/export/excel', [Policy_Version_Controller::class, 'ExportExcel']);
+                Route::post('/version/unique', [Policy_Version_Controller::class, 'uniqueCheck']);
 
                 Route::get('/policylist', [Policy_Controller::class, 'index']);
                 Route::post('/policylist', [Policy_Controller::class, 'index']);

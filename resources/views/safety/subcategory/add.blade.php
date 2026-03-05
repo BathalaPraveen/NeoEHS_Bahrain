@@ -133,111 +133,126 @@
                 location.reload();
             });
         });
-        $(document).ready(function() {
-            $(document).on('submit', '#subcatdata', function(e) {
-                e.preventDefault();
-            });
+        $(document).ready(function () {
 
-
-            $('#subcatdata').validate({
-                rules: {
-                    cat_id: {
-                        required: true,
-                    },
-                    'sub_cat[1]': {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 20,
-                        normalizer: function(value) {
-                            return $.trim(value);
+    $('#subcatdata').validate({
+        rules: {
+            cat_id: {
+                required: true,
+            },
+            'sub_cat[1]': {
+                required: true,
+                minlength: 3,
+                maxlength: 20,
+                normalizer: function (value) {
+                    return $.trim(value);
+                },
+                remote: {
+                    url: "{{ admin_url('safety/ppe/subcat/unique') }}",
+                    type: "post",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        sub_cat: function () {
+                            return $('input[name="sub_cat[1]"]').val();
+                        },
+                        cat_id: function () {
+                            return $('#cat_id').val();
                         }
                     }
-                },
-                messages: {
-                    cat_id: {
-                        required: "Category is required",
-                    },
-                    'sub_cat[1]': {
-                        required: "SubCategory is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters"
-                    }
-                },
-                errorElement: 'span',
-                errorPlacement: function(error, element) {
-                    error.addClass('invalid-feedback');
-                    if (element.closest('.form-input').length) {
-                        element.closest('.form-input').append(error);
-                    } else {
-                        error.insertAfter(element);
-                    }
-                },
-
-                highlight: function(element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function(element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                },
-                submitHandler: function(form) {
-                    if ($(form).valid()) {
-                        form
-                            .submit();
-                    }
-                    return false;
                 }
-            });
+            }
+        },
+        messages: {
+            cat_id: {
+                required: "Category is required",
+            },
+            'sub_cat[1]': {
+                required: "SubCategory is required",
+                minlength: "Minimum 3 characters",
+                maxlength: "Maximum 20 characters",
+                remote: "SubCategory already exists for selected category"
+            }
+        },
+        errorElement: 'span',
+        errorPlacement: function (error, element) {
+            error.addClass('invalid-feedback');
+            error.insertAfter(element);
+        },
+        highlight: function (element) {
+            $(element).addClass('is-invalid');
+        },
+        unhighlight: function (element) {
+            $(element).removeClass('is-invalid');
+        }
+    });
 
-            // Add More Subcategories
-            var id = 1;
-            $('.addMorcerti').click(function() {
-                id++;
-                let inputGroup = `
-        <div class="col-md-12 mt-3 subcat-box">
-            <div class="d-flex position-relative gap-2">
-                <div class="flex-grow-1">
-                    <input type="text" name="sub_cat[${id}]" class="form-control subcat-field" placeholder="Enter Subcategory">
-                    <input type="hidden" name="sub_cat_id[${id}]">
+    // Add More Subcategories
+    let id = 1;
+
+    $('.addMorcerti').click(function () {
+        id++;
+
+        let inputName = `sub_cat[${id}]`;
+
+        let inputGroup = `
+            <div class="col-md-12 mt-3 subcat-box">
+                <div class="d-flex gap-2">
+                    <div class="flex-grow-1">
+                        <input type="text" name="${inputName}"
+                            class="form-control subcat-field"
+                            placeholder="Enter Subcategory">
+                    </div>
+                    <button type="button" class="btn btn-danger delete-subcat">
+                        <i class="fa fa-trash"></i>
+                    </button>
                 </div>
-                <button type="button" class="btn btn-danger delete-subcat" style="height: 100%;">
-                    <i class="fa fa-trash"></i>
-                </button>
             </div>
-        </div>
-    `;
-                $('#subcat-section').append(inputGroup);
+        `;
 
+        $('#subcat-section').append(inputGroup);
 
-                $(`input[name="sub_cat[${id}]"]`).rules("add", {
-                    required: true,
-                    minlength: 3,
-                    maxlength: 20,
-                    normalizer: function(value) {
-                        return $.trim(value);
+        $(`input[name="${inputName}"]`).rules("add", {
+            required: true,
+            minlength: 3,
+            maxlength: 20,
+            normalizer: function (value) {
+                return $.trim(value);
+            },
+            remote: {
+                url: "{{ admin_url('safety/ppe/subcat/unique') }}",
+                type: "post",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    sub_cat: function () {
+                        return $(`input[name="${inputName}"]`).val();
                     },
-                    messages: {
-                        required: "Subcategory is required",
-                        minlength: "Please enter at least 3 characters",
-
-                        maxlength: "Maximum 20 characters"
+                    cat_id: function () {
+                        return $('#cat_id').val();
                     }
-                });
-            });
-
-
-            $(document).on('click', '.delete-subcat', function() {
-                if ($('.subcat-box').length > 1) {
-                    $(this).closest('.subcat-box').remove();
-                } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'At least one subcategory is required!',
-                        confirmButtonText: 'OK'
-                    });
                 }
-            });
-
-
+            },
+            messages: {
+                required: "SubCategory is required",
+                minlength: "Minimum 3 characters",
+                maxlength: "Maximum 20 characters",
+                remote: "SubCategory already exists for selected category"
+            }
         });
+    });
+
+    // Delete Subcategory
+    $(document).on('click', '.delete-subcat', function () {
+        if ($('.subcat-box').length > 1) {
+            $(this).closest('.subcat-box').remove();
+        } else {
+            Swal.fire({
+                icon: 'warning',
+                title: 'At least one subcategory is required!',
+                confirmButtonText: 'OK'
+            });
+        }
+    });
+
+});
     </script>
 @endpush

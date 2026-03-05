@@ -142,7 +142,7 @@
                     <!-- IMAGE PREVIEW -->
                     <div class="mb-3 text-center">
                         <img id="edit_image_preview"
-                             src="{{ asset('public/assets/images/photo.png') }}"
+                             src="{{ asset('assets/images/photo.png') }}"
                              class="img-thumbnail"
                              style="max-width:200px; height:auto;">
                     </div>
@@ -288,7 +288,7 @@
             });
 
             table.on('length.dt', function(e, settings, len) {
-                var text = '{{ __('common.show ') }} ' + len + ' {{ __('common.records ') }}';
+                var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
             });
             $(document).on('click', '#searchform', function() {
@@ -354,7 +354,7 @@
                     errorElement: 'span',
                     errorPlacement: function(error, element) {
                         error.addClass('invalid-feedback');
-                        element.closest('.mb-2').append(error);
+                        element.closest('.mb-3').append(error);
                     },
                     highlight: function(element) {
                         $(element).addClass('is-invalid');
@@ -388,7 +388,7 @@
                             $("#edit_image_preview").attr("src", fullImagePath);
                         } else {
                             $("#edit_image_preview").attr("src",
-                                "{{ asset('public/assets/images/photo.png') }}");
+                                "{{ asset('assets/images/photo.png') }}");
                         }
 
                         $("#editModal").modal("show");

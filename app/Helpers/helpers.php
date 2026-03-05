@@ -352,7 +352,7 @@ if (!function_exists('getConstant')) {
     function getConstant($value)
     {
 
-        $user = DB::table('template_constants')->select('value')->where('name', $value)->first();
+        $user = DB::table(TABL_CANST)->select('value')->where('name', $value)->first();
 
         if ($user == null) {
             return '';
@@ -802,52 +802,6 @@ if (!function_exists('getDivisionname')) {
             return '';
         } else {
             return $division->division_name;
-        }
-    }
-}
-
-if (!function_exists('getEmployeegroup')) {
-
-    function getEmployeegroup($userid)
-    {
-
-        $group = DB::table('master_employee_field_value')->select('field_value')->where('id', $userid)->where('trash', 'NO')->first();
-
-        if ($group == null) {
-            return '';
-        } else {
-            return $group->field_value;
-        }
-    }
-}
-
-if (!function_exists('getEmployeeGroups')) {
-
-    function getEmployeeGroups()
-    {
-        $groups = DB::table('master_employee_field_value')
-            ->select('id', 'field_value')
-            ->where('field_name_id', 1)
-            ->where('trash', 'NO')
-            ->get();
-
-        return $groups;
-    }
-}
-
-if (!function_exists('getEmployeeGroupName')) {
-
-    function getEmployeeGroupName($groupId)
-    {
-        $group = DB::table('master_employee_field_value')
-            ->select('field_value')
-            ->where('id', $groupId)
-            ->where('trash', 'NO')
-            ->first();
-        if ($group == null) {
-            return '';
-        } else {
-            return $group->field_value;
         }
     }
 }
@@ -1415,7 +1369,7 @@ if (!function_exists('getEmployeeprojectid')) {
         $projectid = DB::table(MAS_EMP)->select('project')->where('user_id', $userid)->where('trash', 'NO')->first();
 
         if ($projectid == null) {
-            return '';
+            return null;
         } else {
             return $projectid->project;
         }
@@ -1919,7 +1873,7 @@ if (!function_exists('getMonth')) {
 
         function getConstants($value = "")
         {
-            $data = DB::table('template_constants')->get();
+            $data = DB::table(TABL_CANST)->get();
 
             if ($data) {
                 return $data;
@@ -1954,7 +1908,7 @@ if (!function_exists('getMonth')) {
 
         function getTwofactorAuthentication($value = "")
         {
-            $data = DB::table('template_constants')->where('name', TWO_FACTOR_AUTHENTICATION)->first();
+            $data = DB::table(TABL_CANST)->where('name', TWO_FACTOR_AUTHENTICATION)->first();
 
             if ($data) {
                 return $data->value;
@@ -3700,12 +3654,12 @@ function DisplayInspectionListStatus($status)
 }
 
 if (!function_exists('getInspStatus')) {
- 
+
     function getInspStatus($userid)
     {
- 
+
         $Obs_status = DB::table(INS_MON_STATUS)->select('status_text')->where('status_id', $userid)->where('trash', 'NO')->first();
- 
+
         if ($Obs_status == null) {
             return '';
         } else {
@@ -3732,12 +3686,12 @@ if (!function_exists('getInsRiskLevel')) {
     }
 }
 if (!function_exists('getProject')) {
- 
+
     function getProject($userid)
     {
- 
-        $project_name = DB::table(MAS_PROJ)->select('project_name')->where('project_id', $userid)->where('project_status', '1')->first();
- 
+
+        $project_name = DB::table(PRO)->select('project_name')->where('id', $userid)->where('status', '1')->first();
+
         if ($project_name == null) {
             return '';
         } else {
@@ -4729,19 +4683,7 @@ function getApproveOrReject($status)
     return $status_name;
 }
 
-if (!function_exists('legalactfiles')) {
-    function legalactfiles($id)
-    {
-        $legalactfiles = legalRegisterUploads::where('legal_register_act_form_id', $id)->get();
-        return $legalactfiles;
 
-        if ($legalactfiles == null) {
-            return '';
-        } else {
-            return $legalactfiles;
-        }
-    }
-}
 
 if (!function_exists('getOhersFacilitiesTempDownloadUrl')) {
     function getOhersFacilitiesTempDownloadUrl($filePath)
@@ -4766,45 +4708,9 @@ if (!function_exists('getOhersFacilitiesTempDownloadUrl')) {
         );
     }
 
-    if (!function_exists('GetLegalEditStatus')) {
 
-        function GetLegalEditStatus($id)
-        {
-            $data = LegalRegisterAct::where('id', $id)->first();
-            if ($data) {
-                $status = $data->act_status;
-                if ($status == LEGAL_EVALUATED_REJECTED || $status == LEGAL_RECOMMENDED_REJECTED || $status == LEGAL_APPROVER_REJECTED) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
-        }
-    }
 
-    if (!function_exists('GetLegalApprovalDetails')) {
 
-        function GetLegalApprovalDetails($id, $status)
-        {
-            $data = LegalregisterStatusLog::where('legal_register_act_id', $id)->where('legal_status', $status)->orderBy('id', 'DESC')->first();
-            if ($data) {
-                return $data;
-            }
-            return false;
-        }
-    }
-    if (!function_exists('GetLegalRegisterActUploads')) {
-
-        function GetLegalRegisterActUploads($id)
-        {
-            $data = legalRegisterUploads::where('legal_register_act_form_id', $id)->where('status', 1)->where('trash', 'NO')->get();
-            if ($data) {
-                return $data;
-            }
-            return false;
-        }
-    }
     if (!function_exists('checkAuditor')) {
 
         function checkAuditor($issuer_id)
@@ -4852,7 +4758,6 @@ if (!function_exists('getOhersFacilitiesTempDownloadUrl')) {
                 $status_name = "";
                 break;
         }
-
         return $status_name;
     }
 }
@@ -4964,104 +4869,18 @@ if (!function_exists('getAllPICName')) {
     function getAllPICName($ids)
     {
         $user_names = [];
-
         $groupIdArray = string_to_array($ids);
-
         foreach ($groupIdArray as $groupId) {
             $user = DB::table('users')->select('name')->where('id', $ids)->where('trash', 'NO')->first();
-
             if ($user != null) {
                 $user_names[] = $user->name;
             }
         }
-
         return array_to_string($user_names);
     }
 }
 
-if (!function_exists('auditStatusUpdate')) {
-    function auditStatusUpdate($id)
-    {
-        $audit_form_data = AuditeeForm::where('id', $id)->first();
 
-        $update_ncr_ofi_details = [
-            'updated_by' => Auth::id(),
-            'report_status' => 4,
-        ];
-        $audit_ncr_ofi_details = AuditNCROFIType::where('id', $audit_form_data->audit_ncr_ofi_id)->update($update_ncr_ofi_details);
-        $audit_ncr_datas = AuditeeForm::where('audit_ncr_id', $audit_form_data->audit_ncr_id)->get();
-        $isauditReportPassed = $audit_ncr_datas->every(function ($item) {
-            return $item->auditee_form_status == NCR_OFI_APPROVED;
-        });
-
-        if ($isauditReportPassed) {
-            $update_array  = [
-                'updated_by' => Auth::id(),
-                'audit_ncr_status' => AUDIT_REPORT_CLOSED,
-            ];
-            $audit_report = AuditNCR::where('id', $audit_form_data->audit_ncr_id)->update($update_array);
-            $audit_report = AuditNCR::where('id', $audit_form_data->audit_ncr_id)->first();
-
-            $audit_reports = AuditNCR::where('audit_plan_id', $audit_report->audit_plan_id)->get();
-            $isauditplanPassed = $audit_reports->every(function ($item) {
-                return $item->audit_ncr_status == AUDIT_REPORT_CLOSED;
-            });
-
-            if ($isauditplanPassed) {
-                $audit_planupdate_array = [
-                    'updated_by' => Auth::id(),
-                    'audit_plan_status' => 6,
-                    'audit_plan_close' => AUDITEE_FORM_CLOSED,
-                ];
-                $audit_plan  = AuditPlan::where('id', $audit_report->audit_plan_id)->update($audit_planupdate_array);
-            }
-        }
-    }
-}
-if (!function_exists('getAuditReport')) {
-
-    function getAuditReport($standard)
-    {
-
-        $records = AuditNCROFIType::where('standard', $standard)
-            ->where('status', 1)
-            ->get();
-
-        $form_type_1_count_open = $records->where('audit_form_type', AUDIT_NCR_TYPE)->where('report_status', '!=', 4)->count();
-        $form_type_1_count_close = $records->where('audit_form_type', AUDIT_NCR_TYPE)->where('report_status', '=', 4)->count();
-        $form_type_2_count_open = $records->where('audit_form_type', AUDIT_OFI_TYPE)->where('report_status', '!=', 4)->count();
-        $form_type_2_count_close = $records->where('audit_form_type', AUDIT_OFI_TYPE)->where('report_status', '=', 4)->count();
-
-        $rapid_rail_ncr_open = $records->where('audit_form_type', AUDIT_NCR_TYPE)->where('bu_id', RAPID_RAIL)->where('report_status', '!=', 4)->count();
-        $rapid_rail_ncr_close = $records->where('audit_form_type', AUDIT_NCR_TYPE)->where('bu_id', RAPID_RAIL)->where('report_status', '=', 4)->count();
-        $rapid_rail_ofi_close = $records->where('audit_form_type', AUDIT_OFI_TYPE)->where('bu_id', RAPID_RAIL)->where('report_status', '!=', 4)->count();
-        $rapid_rail_ofi_open = $records->where('audit_form_type', AUDIT_OFI_TYPE)->where('bu_id', RAPID_RAIL)->where('report_status', '!=', 4)->count();
-
-        $rapid_bus_ncr_open = $records->where('audit_form_type', AUDIT_NCR_TYPE)->where('bu_id', RAPID_BUS)->where('report_status', '!=', 4)->count();
-        $rapid_bus_ncr_close = $records->where('audit_form_type', AUDIT_NCR_TYPE)->where('bu_id', RAPID_BUS)->where('report_status', '=', 4)->count();
-        $rapid_bus_ofi_close = $records->where('audit_form_type', AUDIT_OFI_TYPE)->where('bu_id', RAPID_BUS)->where('report_status', '!=', 4)->count();
-        $rapid_bus_ofi_open = $records->where('audit_form_type', AUDIT_OFI_TYPE)->where('bu_id', RAPID_BUS)->where('report_status', '!=', 4)->count();
-
-        return [
-            'standard_id' => $standard,
-            'form_type_1_count_open' => $form_type_1_count_open,
-            'form_type_1_count_close' => $form_type_1_count_close,
-            'form_type_2_count_open' => $form_type_2_count_open,
-            'form_type_2_count_close' => $form_type_2_count_close,
-
-            'rapid_rail_ncr_open' => $rapid_rail_ncr_open,
-            'rapid_rail_ncr_close' => $rapid_rail_ncr_close,
-            'rapid_rail_ofi_close' => $rapid_rail_ofi_close,
-            'rapid_rail_ofi_open' => $rapid_rail_ofi_open,
-
-            'rapid_bus_ncr_open' => $rapid_bus_ncr_open,
-            'rapid_bus_ncr_close' => $rapid_bus_ncr_close,
-            'rapid_bus_ofi_close' => $rapid_bus_ofi_close,
-            'rapid_bus_ofi_open' => $rapid_bus_ofi_open,
-
-        ];
-    }
-}
 
 
 function getAuditClause($id)
@@ -5082,17 +4901,20 @@ function getAuditClause($id)
 if (!function_exists('getRoleName')) {
     function getRoleName($roleId)
     {
-        $userRole = string_to_array($roleId); // assuming it converts "3,4,5" to [3,4,5]
-        $roles = [];
-
-        foreach ($userRole as $role) {
-            $roleData = DB::table('template_user_role')->select('role_name')->where('id', $role)->first();
-            if ($roleData) {
-                $roles[] = $roleData->role_name;
-            }
+        if (empty($roleId)) {
+            return '-';
         }
+        if (is_array($roleId)) {
+            $userRole = $roleId;
+        } else {
+            $userRole = explode(',', $roleId);
+        }
+        $roles = DB::table('template_user_role')
+            ->whereIn('id', $userRole)
+            ->pluck('role_name')
+            ->toArray();
 
-        return implode(', ', $roles);
+        return !empty($roles) ? implode(', ', $roles) : '-';
     }
 }
 
@@ -5114,23 +4936,6 @@ if (!function_exists('getAllClauseName')) {
         }
 
         return array_to_string($clause_names);
-    }
-}
-
-if (!function_exists('getBusinessUnit_comma_sep')) {
-    function getBusinessUnit_comma_sep($buString)
-    {
-        if (empty($buString)) {
-            return '-';
-        }
-
-        $buIds = string_to_array($buString);
-
-        $names = BusinessUnitManagement::whereIn('id', $buIds)
-            ->pluck('businees_unit_name')
-            ->toArray();
-
-        return implode(', ', $names);
     }
 }
 
@@ -5243,7 +5048,7 @@ if (!function_exists('getMulEmpIds')) {
             ->get();
 
         if (!$Empautid->isEmpty()) {
-            return $Empautid->pluck('id')->toArray();
+            return $Empautid->pluck('user_id')->toArray();
         }
 
         return [];
@@ -5347,8 +5152,6 @@ if (!function_exists('getIncRepStatus')) {
     }
 }
 
-
-
 if (!function_exists('getUserdesignation')) {
 
     function getUserdesignation($userid)
@@ -5399,12 +5202,9 @@ if (!function_exists('getemailbyrole')) {
             ->where('trash', 'NO')
             ->pluck('email','id')
             ->toArray();
-
-        // dd($users);
         return $users;
     }
 }
-
 
 if (!function_exists('last_query')) {
     function last_query()
@@ -5420,7 +5220,6 @@ if (!function_exists('last_query')) {
         );
     }
 }
-
 
 if (!function_exists('getcontractoremail')) {
 
@@ -5817,7 +5616,7 @@ if (!function_exists('getemployeesuserid')) {
     {
         $query = DB::table(MAS_EMP)
             ->select('*')
-            ->whereIn('id', $id)
+            ->whereIn('user_id', $id)
             ->where('trash', 'NO');
         return $query->get();
     }
@@ -5844,7 +5643,7 @@ if (!function_exists('getEmployeedata')) {
                     'emp.*',
                     'des.designation_name as designation_name'
                 )
-                ->first(); 
+                ->first();
         }
     }
 }

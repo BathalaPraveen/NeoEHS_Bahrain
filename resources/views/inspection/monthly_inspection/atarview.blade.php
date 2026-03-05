@@ -197,15 +197,10 @@
                                                                     Inspection</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
-                                                            <td style="width: 25%; text-align: left;">
+                                                            <td style="width: 25%; text-align: left;" colspan="4">
                                                                 {{ Displaydateformat($insAtarData->insp_date) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Risk Rating</b>
-                                                            </td>
-                                                            <td style="width: 5%; text-align: center;">:</td>
-                                                            <td style="width: 25%; text-align: left;">
-                                                                {{ $risk_rating }}
-                                                            </td>
+        
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -343,8 +338,13 @@
                                                                 <td style="width: 20%; text-align: left;"><b>Reason for
                                                                         Assign</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;" colspan="4">
+                                                                <td style="width: 25%; text-align: left;">
                                                                     {{ strip_tags($esclog->fk_insp_supervisor_desc) }}
+                                                                </td>
+                                                                 <td style="width: 20%; text-align: left;"><b>Risk Rating</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                   {{ $risk_ratingdropdown[$esclog->insp_supervisor_risk_id] ?? '' }}
                                                                 </td>
                                                             </tr>
                                                         </tbody>
@@ -729,7 +729,7 @@
                                                         <label class="form-label">Designation</label>
                                                         <input type="text" readonly name="so_desg_name"
                                                             id='insp_by_des' class="form-control"
-                                                            value="{{ getDesignationname($insAtarData->user_desgination_id) }}">
+                                                            value="{{ getDesignationname($insAtarData->insp_reporter_desg_id) }}">
                                                     </div>
                                                 </div>
                                                 <input type="hidden" id="fk_insp_so_role_id" name="fk_insp_so_role_id"

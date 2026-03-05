@@ -99,7 +99,17 @@ class Chem_Master_Model extends Model
             return collect([]);
         }
     }
+public function UniqueCheck($data)
+    {
+        return $this->where('category',  $data)->get();
+    }
 
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('category',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
  public function getcatdata($cat_id)
     {
         $issuedate = $this->where([

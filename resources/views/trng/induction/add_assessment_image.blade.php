@@ -18,9 +18,11 @@
             <div class="col-md-12 text-center">
 
                 <label class="mb-2 require">Assessment Image</label>
+                @if(!empty($employeeData?->as_file_path))
                 <a href="{{ asset('storage/' . $employeeData->as_file_path) }}" target="_blank">
                     View Assessment Image
                 </a>
+                @endif
 
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">

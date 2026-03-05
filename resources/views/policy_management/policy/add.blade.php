@@ -263,7 +263,7 @@
                                                         <div class="competency-details">
                                                             <div class="row">
                                                                 <div class="col-md-4 mt-2">
-                                                                    <label class="mb-2">Image Upload</label>
+                                                                    <label class="mb-2">Upload</label>
                                                                     <div class="form-group form-input">
                                                                         <div class="fileinput fileinput-new"
                                                                             data-provides="fileinput">
@@ -284,13 +284,23 @@
                                                                                     <input type="file"
                                                                                         name="useeafterfix[]"
                                                                                         class="form-control useeafterfix"
-                                                                                        accept="image/*"><br>
+                                                                                        accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                                                                                     <span
                                                                                         class="text-danger useeafterfix_error"
                                                                                         style="font-size: 12px;"></span>
                                                                             </div>
                                                                         </div>
                                                                         <span class="error fileuploaderror"></span>
+                                                                         <p class="mini-txt">Accepts only PDF, DOC,
+                                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                                </p>
                                                                     </div><br>
                                                                 </div>
                                                             </div>
@@ -360,7 +370,14 @@
                                     <span class="btn-file" style="display: inline-block;">
                                         <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                                         <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*"><br>
+                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="application/pdf,
+                                                                                        application/msword,
+                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                                                                        application/vnd.ms-excel,
+                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                                                                        image/jpeg,
+                                                                                        image/jpg,
+                                                                                        image/png"><br>
                                         <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                                     </span>
                                 </div>

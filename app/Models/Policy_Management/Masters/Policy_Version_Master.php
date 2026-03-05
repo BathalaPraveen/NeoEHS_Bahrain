@@ -91,6 +91,17 @@ class Policy_Version_Master extends Model
             return collect([]);
         }
     }
+     public function UniqueCheck($data)
+    {
+        return $this->where('version',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('version',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(POLI_VERS));

@@ -926,6 +926,9 @@
                         cont_location: {
                             required: true
                         },
+                        cont_company: {
+                            required: true
+                        },
                         cont_dept: {
                             required: true
                         },
@@ -957,6 +960,9 @@
                         },
                         cont_location: {
                             required: "Location is Required"
+                        },
+                        cont_company: {
+                            required: "Company is Required"
                         },
                         cont_dept: {
                             required: "Department is Required"

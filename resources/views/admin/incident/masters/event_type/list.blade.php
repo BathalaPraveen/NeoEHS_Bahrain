@@ -92,9 +92,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Incident Event Related Name</label>
+                                <label class="form-label require">Incident Event Type</label>
                                 <input type="text" name="event_type" id="event_type" class="form-control"
-                                    placeholder="Enter Event Type">
+                                    placeholder="Enter Incident Event Type">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -258,7 +258,7 @@
                     table.draw();
                 }, 150);
             });
-           
+
         });
 
 

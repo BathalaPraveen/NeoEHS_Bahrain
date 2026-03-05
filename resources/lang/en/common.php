@@ -137,6 +137,9 @@ return [
   'contract_name' => 'Contractor Name',
   'contract_id' => 'Contractor ID',
   'created_at'=>' Created Date',
+  'assign_to'=>'Assigned To',
+  'assign_by'=>'Assigned By',
+
 
   // 'Department Name already exists'=>'Department Name already exists',
 

@@ -197,7 +197,7 @@
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">Reporter's Designation</label>
-                                            <div class="view-data">{{ getUserdesignation($hiraData->reporter_designation) }}</div>
+                                            <div class="view-data">{{ getUserdesignation($hiraData->reporter_designation_id) }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">Reported Date and Time</label>
@@ -306,7 +306,6 @@
                                                         <td>
                                                             <div class="d-flex align-items-center gap-2">
                                                                 <div style="width:35px;height:18px;border:1px solid #ddd;background:{{ $risk->fk_risk_level_col_code ?? '#fff' }}"></div>
-                                                                <span>{{ $risk->fk_risk_level_col_code ?? '' }}</span>
                                                             </div>
                                                         </td>
                                                         <td>

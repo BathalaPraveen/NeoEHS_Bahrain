@@ -85,7 +85,7 @@
                                             <label class="form-label">{{ __('common.des_name') }}</label>
                                             <input type="text" readonly name="DES_NAME" id='DES_NAME'
                                                 class="form-control"
-                                                value="{{ getUserdesignation($observationData->user_desgination_id) }}">
+                                                value="{{ $Designation }}">
                                         </div>
 
                                         <div class="col-md-4 form-input">

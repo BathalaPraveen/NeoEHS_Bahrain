@@ -177,11 +177,7 @@
                                                     <select name="designation" id="designation"
                                                         class=" form-control select2" style="width: 100%">
                                                         <option value="">{{ __('common.select_des') }}</option>
-                                                        @foreach ($designationList as $Designation)
-                                                        <option value="{{ encryptId($Designation->id) }}">
-                                                            {{ $Designation->designation_name }}
-                                                        </option>
-                                                        @endforeach
+
                                                     </select>
                                                 </div>
                                             </div>
@@ -302,6 +298,30 @@
         });
     });
 
+    $(document).on('change', '#role', function() {
+        var roleId = $(this).val();
+        if (roleId) {
+            $.ajax({
+                url: "{{ admin_url('designation/ajax-list') }}/" + roleId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#designation').empty().append('<option value="">Select Designation Name</option>');
+                    $.each(data, function(key, value) {
+                        $('#designation').append('<option value="' + value.id + '">' + value
+                            .name + '</option>');
+                    });
+                    $('#designation').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching designations. Please try again.');
+                }
+            });
+        } else {
+            $('#designation').empty().append('<option value="">Select Designation Name</option>');
+            $('#designation').trigger('change.');
+        }
+    });
 
     $(document).on('change', '#company_id', function() {
         var companyId = $(this).val();
@@ -381,7 +401,7 @@
 
     $(function() {
         var today = new Date().toISOString().split('T')[0];
-        $('#joining_date').attr('min', today);
+        $('#joining_date').attr('min');
         var today = new Date();
         var minAgeDate = new Date(today.setFullYear(today.getFullYear() - 18)).toISOString().split('T')[0];
         $('#dob').attr('max', minAgeDate);

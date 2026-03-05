@@ -195,14 +195,14 @@
                                                 <label class="form-label">From Date
                                                 </label>
                                                 <input type="text" name ="start_date" id="start_date"
-                                                    class="form-control">
+                                                    class="form-control start_date dates">
                                             </div>
                                         </div>
                                         <div class="col-md-3 ">
                                             <div class="form-group form-input">
                                                 <label class="form-label">To Date</label>
                                                 <input type="text" id='end_date' name="end_date"
-                                                    class="form-control">
+                                                    class="form-control end_date dates">
                                             </div>
                                         </div>
                                         <div class="col-md-3 mt-3">
@@ -262,6 +262,26 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
+        $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
+        });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
+    });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -701,6 +721,9 @@
             $(document).on('click', '#resetform', function() {
                 $('#formsearch .single-select').val('');
                 $('#formsearch .single-select').trigger('change');
+                $('#formsearch .dates').val('');
+                $('#formsearch .dates').trigger('change');
+
                 setTimeout(function() {
                     table.draw();
                 }, 150);

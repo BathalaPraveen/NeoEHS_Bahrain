@@ -880,6 +880,7 @@ class Ptw_Excavation_Permit extends Controller
                 $user_des = $user->designation_id;
                 $approve = $request->input('approve');
                 $reject  = $request->input('reject');
+       
                 $ptw_excavation_permit = $this->ptw_excavation_permit->find($ptw_id);
                 $details = [
                     'ptw_id' => $ptw_excavation_permit->id,
@@ -896,9 +897,9 @@ class Ptw_Excavation_Permit extends Controller
                     'ptw_approved_by' => $ptw_excavation_permit->ptw_approved_by,
                     'ptw_valid_to' => $ptw_excavation_permit->ptw_valid_to,
                     'ptw_valid_from' => $ptw_excavation_permit->ptw_valid_from,
-                    'ptw_valid_from' => $ptw_excavation_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_excavation_permit->ptw_app_status,
                 ];
+
                 if ($approve === "Approve") {
                     $useeApprove = [
                         'ptw_app_status'              => 6,

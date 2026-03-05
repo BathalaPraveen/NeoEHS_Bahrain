@@ -212,11 +212,10 @@
                                                 class="form-control"
                                                 placeholder="Enter Faculty Name">
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Start Date</label>
-                                                <input type="text" name="start_date"
-                                                    id="start_date"
+                                                <input type="date" name="start_date"
                                                     class="form-control start_date">
                                             </div>
                                         </div>
@@ -224,8 +223,7 @@
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">End Date</label>
-                                                <input type="text" name="end_date"
-                                                    id="end_date"
+                                                <input type="date" name="end_date"
                                                     class="form-control end_date">
                                             </div>
                                         </div>
@@ -234,7 +232,7 @@
                                                 data-autoclose="true">
                                                 <label class="form-label require">Start Time</label>
                                                 <input type="text" name="start_time"
-                                                    id="starttime"
+                                                    id="start_time"
                                                     class="form-control">
                                             </div>
                                         </div>
@@ -243,7 +241,7 @@
                                                 data-autoclose="true">
                                                 <label class="form-label require">End Time</label>
                                                 <input type="text" name="end_time"
-                                                    id="endtime"
+                                                    id="end_time"
                                                     class="form-control">
                                             </div>
                                         </div>
@@ -393,120 +391,64 @@
             e.preventDefault();
             location.reload();
         });
+
+
     });
     $(document).ready(function() {
 
-
-        let updatingStart = false;
-        let updatingEnd = false;
-
-        $("#start_date").datepicker({
-            todayBtn: 1,
-            format: 'dd-mm-yyyy',
+        $('.clockpicker').clockpicker({
             autoclose: true,
-        }).on('changeDate', function(selected) {
-
-            var minDate = new Date(selected.date.valueOf());
-
-            $('#end_date').prop('disabled', false);
-            $('#end_date').datepicker('setStartDate', minDate);
-            $('#end_date').datepicker('setDate', minDate);
-
-            $('#starttime').val('');
-            $('#endtime').val('');
-
-            if ($('#start_date').val() && $('#end_date').val()) {
-                $('#starttime, #endtime').prop('disabled', false);
+            donetext: 'Done',
+            afterDone: function() {
+                $('#meetingAdd').validate().element('#start_time');
+                $('#meetingAdd').validate().element('#end_time');
             }
         });
 
-        /* END DATE */
-        $('#end_date').datepicker({
-            autoclose: true,
-            format: 'dd-mm-yyyy',
-        }).on('show', function(e) {
-            if (!$('#start_date').val()) {
-                e.preventDefault();
-            }
-        }).on('changeDate', function(selected) {
+        var today = new Date().toISOString().split('T')[0];
 
-            var maxDate = new Date(selected.date.valueOf());
-            $("#start_date").datepicker('setEndDate', maxDate);
+        $('.start_date, .end_date').attr('min', today);
 
-            $('#starttime').val('');
-            $('#endtime').val('');
+        $(document).on('change', '.start_date', function() {
+            var startDate = $(this).val();
 
-            if ($('#start_date').val() && $('#end_date').val()) {
-                $('#starttime, #endtime').prop('disabled', false);
-            }
-
-            updatingStart = true;
-            $('#starttime').timepicker('option', 'maxTime', '10:00pm');
-            updatingStart = false;
-
-            updatingStart = true;
-            $('#endtime').timepicker('option', 'minTime', '8:00am');
-            updatingStart = false;
+            var endDateInput = $(this).closest('.row').find('.end_date');
+            endDateInput.attr('min', startDate);
+            endDateInput.val(startDate);
         });
 
-        /* DEFAULT DISABLED */
-        $('#end_date').prop('disabled', true);
-        $('#starttime').prop('disabled', true);
-        $('#endtime').prop('disabled', true);
+        $.validator.addMethod("greaterThanStartTime", function(value, element) {
+            var startDate = $('.start_date').val();
+            var endDate = $('.end_date').val();
+            var startTime = $('#start_time').val();
+            var endTime = $('#end_time').val();
 
-        /* START TIME */
-        $('#starttime').timepicker({
-            timeFormat: 'H:mm',
-            interval: 30,
-            maxTime: '10:00pm',
-            minTime: '08:00am',
-            dropdown: true,
-            scrollbar: true,
-            change: function(time) {
-
-                if (updatingStart) return;
-
-                if (time) {
-                    const startDateVal = $('#start_date').val();
-                    const endDateVal = $('#end_date').val();
-
-                    if (startDateVal && endDateVal && startDateVal === endDateVal) {
-                        const newMinTime = new Date(time.getTime() + 30 * 60000);
-                        updatingEnd = true;
-                        $('#endtime').timepicker('option', 'minTime', newMinTime);
-                        updatingEnd = false;
-                    }
-                }
+            if (!startDate || !endDate || !startTime || !endTime) {
+                return true;
             }
-        });
 
-        /* END TIME */
-        $('#endtime').timepicker({
-            timeFormat: 'H:mm',
-            interval: 30,
-            maxTime: '10:00pm',
-            minTime: '08:00am',
-            dropdown: true,
-            scrollbar: true,
-            change: function(time) {
-
-                if (updatingEnd) return;
-
-                if (time) {
-                    const startDateVal = $('#start_date').val();
-                    const endDateVal = $('#end_date').val();
-
-                    if (startDateVal && endDateVal && startDateVal === endDateVal) {
-                        const newMaxTime = new Date(time.getTime() - 30 * 60000);
-                        updatingStart = true;
-                        $('#starttime').timepicker('option', 'maxTime', newMaxTime);
-                        updatingStart = false;
-                    }
-                }
+            function convertTo24Hour(timeStr) {
+                var match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
+                if (!match) return timeStr;
+                var hours = parseInt(match[1], 10);
+                var minutes = parseInt(match[2], 10);
+                var meridian = match[3].toUpperCase();
+                if (meridian === "PM" && hours < 12) hours += 12;
+                if (meridian === "AM" && hours === 12) hours = 0;
+                return (hours < 10 ? "0" +
+                    hours : hours) + ":" + (minutes < 10 ? "0" + minutes : minutes);
             }
-        });
+            var startTime24 = convertTo24Hour(startTime);
+            var
+                endTime24 = convertTo24Hour(endTime);
+            var start = new Date(startDate + "T" + startTime24 + ":00");
+            var end = new
+            Date(endDate + "T" + endTime24 + ":00");
+            return end.getTime() > start.getTime();
+        }, "End Date/Time must be greater than Start Date/Time");
 
     });
+
 
     $(document).on('change', '#tr_emp_design_id', function() {
 
@@ -765,7 +707,9 @@
                         required: true
                     },
                     end_time: {
-                        required: true
+                        required: true,
+                        greaterThanStartTime: true
+
                     },
                     tr_venue_desc: {
                         required: true,

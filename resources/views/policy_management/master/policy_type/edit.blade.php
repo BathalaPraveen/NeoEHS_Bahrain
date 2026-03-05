@@ -48,7 +48,7 @@
                                                     <label class="form-label require">Category</label>
                                                         <select name="edit_category" id="edit_category"
                                                             class=" form-control select2" style="width: 100%">
-                                                            <option value="">{{ __('common.select_comp') }}</option>
+                                                            <option value="">Select Category</option>
                                                             @foreach ($CategoryList as $cat)
                                                             <option @if ($poli_type->category == $cat->id) selected @endif value="{{ encryptId($cat->id) }}">
                                                                 {{ $cat->category }}</option>
@@ -118,10 +118,10 @@
                             data: {
                                 _token: "{{ csrf_token() }}",
                                 policy_type: function() {
-                                    return $('#policy_type').val();
+                                    return $('#edit_policy_type').val();
                                 },
                                 category: function() {
-                                    return $('#category').val();
+                                    return $('#edit_category').val();
                                 },
                                 id: function() {
                                     return $('#id').val();

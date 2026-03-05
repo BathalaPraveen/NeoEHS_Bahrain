@@ -296,7 +296,7 @@
                                             <label class="form-label require">Project</label>
                                             <select name="project_id" id="project_id" class=" form-control select2"
                                                 style="width: 100%">
-                                                <option value="">{{ __('common.select_comp') }}</option>
+                                                <option value="">Select Project</option>
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}"
                                                     @if ($ptw_general_main->ptw_project_id == $project->id) selected @endif>

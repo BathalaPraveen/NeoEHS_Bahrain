@@ -369,7 +369,11 @@
                                 <hr>
                                 <input type="hidden" name="action_type" id="action_type" value="1">
                                 <x-button-submit></x-button-submit>
-                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">{{__('common.draft')}}</button>
+                                @if(isset($visitorData) && $visitorData->vst_app_status == 0)
+                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">
+                                    {{ __('common.draft') }}
+                                </button>
+                                @endif
                             </div>
                         </div>
 
@@ -773,7 +777,11 @@
                 $("#visitoredit").submit();
             }
         });
-        let rowCount = {{count($visitorDetails)}};
+        let rowCount = {
+            {
+                count($visitorDetails)
+            }
+        };
         $(document).on('click', '.addPersonInter', function() {
             rowCount++;
 

@@ -39,6 +39,11 @@
         white-space: pre-wrap;
     }
 
+    .evidence-img {
+        width: 100px;
+        height: 80px;
+    }
+
     .label-cell {
         width: 25%;
         background-color: #f2f2f2;
@@ -269,13 +274,27 @@
                 <?php echo $sno; ?>
             </td>
 
-            <td class="center">
-                <?php foreach ($images as $image): ?>
-                    <img
-                        src="<?php echo $image->insp_file_path; ?>"
-                        class="evidence-img"
-                        alt="Evidence Image">
-                <?php endforeach; ?>
+            <td style="padding:10px;">
+                <table width="100%" style="border-collapse: collapse;">
+                    <tr>
+                        <?php
+                            $imgCount = 0;
+                            foreach ($images as $image):
+                                $imgCount++;
+                        ?>
+                            <td style="width:33%; padding:5px; text-align:center;">
+                                <img
+                                    src="<?php echo public_path($image->insp_file_path); ?>"
+                                    style="width:100px; height:80px; object-fit:cover; border:1px solid #ccc;">
+                            </td>
+
+                            <?php if ($imgCount % 3 == 0): ?>
+                                </tr><tr>
+                            <?php endif; ?>
+
+                        <?php endforeach; ?>
+                    </tr>
+                </table>
             </td>
 
             <td>

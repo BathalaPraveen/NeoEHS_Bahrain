@@ -204,7 +204,7 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Standards</label>
+                                                                <label class="form-label require">Standards</label>
                                                                 <input type="text" name="standards" id='standards'
                                                                     class="form-control" placeholder="Enter Standards">
                                                                 <span class="text-danger standards_error"

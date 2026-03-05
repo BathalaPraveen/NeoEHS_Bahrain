@@ -262,7 +262,9 @@ class Document_Assign_Model extends Model
         //     $request->doc_assign_emp_id);
         // }
         $employeeList = $request->employee;
-        $employeeString = implode(',', $employeeList);
+        $employeeString = !empty($employeeList)
+        ? (is_array($employeeList) ? implode(',', $employeeList) : $employeeList)
+        : '';
         $insert_array = array(
             'doc_assign_id' => $uniqueObsNumber,
             // 'doc_assign_reporter_id' => $request->doc_assign_reporter_id,

@@ -761,9 +761,9 @@
                                                                         <td style="width:20%; text-align: left;">
                                                                             <b>
                                                                                 @if ($approval->approval_type_id == 3)
-                                                                                    Rejected Reason
-                                                                                @elseif ($approval->approval_type_id == 4)
                                                                                     Approved Reason
+                                                                                @elseif ($approval->approval_type_id == 4)
+                                                                                    Rejected Reason
                                                                                 @elseif ($approval->approval_type_id == 7)
                                                                                     Reopen Reason
                                                                                 @endif
@@ -878,9 +878,9 @@
                                                                         <td style="width:20%; text-align: left;">
                                                                             <b>
                                                                                 @if ($approval->approval_type_id == 5)
-                                                                                    Rejected Reason
-                                                                                @elseif ($approval->approval_type_id == 6)
                                                                                     Approved Reason
+                                                                                @elseif ($approval->approval_type_id == 6)
+                                                                                    Rejected Reason
                                                                                 @elseif ($approval->approval_type_id == 7)
                                                                                     Reopen Reason
                                                                                 @endif
@@ -1175,7 +1175,7 @@
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Reason</label>
-                                                            <textarea id="closer_reason" class="form-control" placeholder="Enter Reason" name='closer_reason' rows="4"
+                                                            <textarea id="closer_reason" class="form-control" placeholder="Enter Reason" name='approver_reason' rows="4"
                                                                 cols="4"></textarea>
                                                             <span class="text-danger assigner_desc_error"
                                                                 style="font-size: 12px;"></span>

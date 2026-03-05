@@ -353,6 +353,7 @@
             "") {
             var url = "{{ admin_url('hira/dashboard/hiraMonthwise') }}";
             $('#hiraMonthwise').html('');
+
             if (hiraMonthwisechart) {
                 hiraMonthwisechart.destroy();
                 hiraMonthwisechart = null;
@@ -371,6 +372,7 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
+                    let maxValue = Math.max(...formattedData.series[0].data);
                     if (
                         !formattedData ||
                         !formattedData.series ||
@@ -440,11 +442,10 @@
                             },
                             yaxis: {
                                 min: 0,
-                                max: Math.max(...formattedData.series[0].data),
-                                tickAmount: Math.max(...formattedData.series[0].data),
-                                forceNiceScale: false,
+                                tickAmount: maxValue <= 5 ? maxValue : 6,
+                                forceNiceScale: true,
                                 labels: {
-                                    formatter: function(val) {
+                                    formatter: function (val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -1139,6 +1140,7 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
+                            let maxValue = Math.max(...formattedData.series[0].data);
                     if (
                         !formattedData ||
                         !formattedData.series ||
@@ -1206,13 +1208,12 @@
                                     hideOverlappingLabels: false
                                 }
                             },
-                            yaxis: {
+                           yaxis: {
                                 min: 0,
-                                max: Math.max(...formattedData.series[0].data),
-                                tickAmount: Math.max(...formattedData.series[0].data),
-                                forceNiceScale: false,
+                                tickAmount: maxValue <= 5 ? maxValue : 6,
+                                forceNiceScale: true,
                                 labels: {
-                                    formatter: function(val) {
+                                    formatter: function (val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -1596,6 +1597,27 @@
         });
         $('.atarcard').on('click', function() {
             cardRedirectUrl("{{ admin_url('hira_atar/list') }}");
+        });
+
+        $(document).ready(function () {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
         });
     </script>
 @endpush

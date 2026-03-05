@@ -169,6 +169,20 @@ class DashboardController extends Controller
                     'icon_color' => 'text-primary',
                 ],
                  [
+                        'link' => 'observation/list',
+                        'name' => 'Observation Management',
+                        'count' => gettotalCount('observation'),
+                        'icon' => 'bx bx-message-square-detail',
+                        'icon_color' => 'text-primary',
+                    ],
+                      [
+                        'link' => 'meeting/list',
+                        'name' => 'Safety Meeting',
+                        'count' => gettotalCount('meeting'),
+                        'icon' => 'bx bx-message-square-detail',
+                        'icon_color' => 'text-primary',
+                    ],
+                 [
                     'link' => 'audit/audit_plan/list',
                     'name' => 'audit plan',
                     'count' => gettotalCount('audit_plan'),
@@ -217,13 +231,7 @@ class DashboardController extends Controller
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
-                [
-                        'link' => 'meeting/list',
-                        'name' => 'Safety Meeting',
-                        'count' => gettotalCount('meeting'),
-                        'icon' => 'bx bx-message-square-detail',
-                        'icon_color' => 'text-primary',
-                    ],
+
                   [
                         'link' => 'machinary/machine',
                         'name' => 'machine',
@@ -246,13 +254,7 @@ class DashboardController extends Controller
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
-                    [
-                        'link' => 'observation/list',
-                        'name' => 'Observation Management',
-                        'count' => gettotalCount('observation'),
-                        'icon' => 'bx bx-message-square-detail',
-                        'icon_color' => 'text-primary',
-                    ],
+
                     [
                         'link' => 'incident/reporting/list',
                         'name' => 'Monthly Incident',

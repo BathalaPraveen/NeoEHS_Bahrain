@@ -466,7 +466,9 @@
                         legal_comp_type: {
                             required: !isDraft
                         },
-
+                        cont_company: {
+                            required: true
+                        },
 
                         cont_location: {
                             required: true
@@ -506,14 +508,17 @@
                         legal_comp_title: {
                             required: "Select Title"
                         },
+                        cont_company: {
+                            required: "Company Name is required"
+                        },
                         cont_location: {
-                            required: "Select Location"
+                            required: "Location Name is required"
                         },
                         cont_unit: {
-                            required: "Select Unit"
+                            required: "Unit Name is required"
                         },
                         cont_dept: {
-                            required: "Select Department"
+                            required: "Department Name is required"
                         },
                         main_category_id: {
                             required: "Select Main Category"

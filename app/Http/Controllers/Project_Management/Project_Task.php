@@ -248,7 +248,7 @@ class Project_Task extends Controller
             $notid = $request['task_id'];
             $message = 'Waiting for Project Plant Head Approval, details are as follows :';
             $assigned_user = implode(',', $ids);
-            $img = url('public/assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $assignedUsers = array_unique(array_merge($ids));
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
@@ -320,7 +320,7 @@ class Project_Task extends Controller
                     $getCaData['assigned_to']
                 ];
             }
-            $img = url('public/assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $notificationMessage = getUsername($request['user_id']) . ' Was ' ;
 
             if ($request->approve == "Approve") {
@@ -548,7 +548,7 @@ class Project_Task extends Controller
             $task_data = $this->pro_task->Reassignupdate();
                 $notfid = $task_data['task_id'];
                 $message = 'Activity of the CA has been assigned';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 7,
@@ -604,7 +604,7 @@ class Project_Task extends Controller
                     Mail::to($officer_email)->queue(new CronProjectTaskEmail($taskDetails));
                     // Send notification
                     $message = 'The Project task is overdue. Please update the target date.';
-                    $img = url('public/assets/images/notifcation.png');
+                    $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
                         'module_type' => 7,

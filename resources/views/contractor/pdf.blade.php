@@ -17,9 +17,6 @@
                     @endforeach
                 </tr>
             </thead>
-
-
-        
             <tbody>
 
                 @php
@@ -49,10 +46,18 @@
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{getDepartment($value->cont_dept) }}
                 </td>
+                <td style="padding:7px; border:0.5px solid;">
+                    @php
+                        $status = $value->status == 1 ? 'Pending' :
+                                ($value->status == 2 ? 'Active' :
+                                ($value->status == 3 ? 'De-Active' : 'Unknown'));
+                    @endphp
+                    {{ $status }}
+                </td>
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ Displaydateformat($value->created_at) }}
                 </td>
-            </tr>
+                </tr>
                     @php
                         $i++;
                     @endphp

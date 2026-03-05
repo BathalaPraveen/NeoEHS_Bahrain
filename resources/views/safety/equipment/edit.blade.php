@@ -65,7 +65,7 @@
                                 </div>
                                 <hr />
                                 <form method="POST" id="equipment_data" enctype="multipart/form-data"
-                                        action="{{ admin_url('safety/ppe/equipment/update') }}">
+                                    action="{{ admin_url('safety/ppe/equipment/update') }}">
                                     @csrf
                                     <div class="row m-2">
                                         <div class="col-md-4 m-1">
@@ -75,9 +75,9 @@
                                                     style="width: 100%">
                                                     <option value="">Select Category</option>
                                                     @foreach ($category as $cat)
-                                                    <option value="{{ encryptId($cat->id) }}" {{ encryptId($cat->id) ==
-                                                        encryptId($selecetedcat) ? 'selected' : '' }}>
-                                                        {{ $cat->category }}</option>
+                                                        <option value="{{ encryptId($cat->id) }}"
+                                                            {{ encryptId($cat->id) == encryptId($selecetedcat) ? 'selected' : '' }}>
+                                                            {{ $cat->category }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -85,8 +85,8 @@
                                         <div class="col-md-4 m-1">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Sub Category</label>
-                                                <select name="subcat_id" id="subcat_id"
-                                                    class=" form-control select2" style="width: 100%">
+                                                <select name="subcat_id" id="subcat_id" class=" form-control select2"
+                                                    style="width: 100%">
                                                     <option value="">Select SubCategory</option>
                                                 </select>
                                             </div>
@@ -101,50 +101,52 @@
                                                 </span>
                                             </div>
                                             @foreach ($equipments as $index => $equipment)
-                                            <div class="col-md-12 mt-3 border rounded p-3 equip-box"
-                                                data-id="{{ $equipment->id }}">
-                                                <div class="d-flex position-relative gap-2">
-                                                    <div class="flex-grow-1">
-                                                        <input type="text" name="equipment[{{ $index }}]"
-                                                            class="form-control equipment-filed"
-                                                            value="{{ $equipment->equipment }}"
-                                                            placeholder="Enter Equipment">
-                                                    </div>
-                                                    <button type="button" class="btn btn-danger delete-equipment"
-                                                        style="height: 100%;">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                    <input type="hidden" name="equip_id[{{ $index }}]"
-                                                        value="{{ $equipment->id }}">
-                                                </div>
-                                                <div class="col-md-4 mt-2">
-                                                    <label class="mb-2">Equipment Image</label>
-                                                    <div class="form-group form-input">
-                                                        <div class="fileinput fileinput-new" data-provides="fileinput">
-                                                            <div class="fileinput-preview img-thumbnail"
-                                                                data-trigger="fileinput"
-                                                                style="width: 200px; height: 150px;">
-                                                                <img src="{{ $equipment->equipment_filepath ? asset('/' . $equipment->equipment_filepath) : asset('assets/images/photo.png') }}"
-                                                                    alt="Equipment Image" />
-                                                            </div>
-                                                            <div style="margin-right: 5px;">
-                                                                <span class="btn-file d-block">
-                                                                    <span
-                                                                        class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                                                    <span
-                                                                        class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                                                    <input type="file" name="useeafterfix[{{ $index }}]"
-                                                                        class="form-control useeafterfix"
-                                                                        accept="image/jpeg, image/png, image/jpg, image/gif">
-                                                                    <span class="text-danger useeafterfix_error"
-                                                                        style="font-size: 12px;"></span>
-                                                                </span>
-                                                            </div>
+                                                <div class="col-md-12 mt-3 border rounded p-3 equip-box"
+                                                    data-id="{{ $equipment->id }}">
+                                                    <div class="d-flex position-relative gap-2">
+                                                        <div class="flex-grow-1">
+                                                            <input type="text" name="equipment[{{ $index }}]"
+                                                                class="form-control equipment-filed"
+                                                                value="{{ $equipment->equipment }}"
+                                                                placeholder="Enter Equipment">
                                                         </div>
-                                                        <span class="error fileuploaderror"></span>
+                                                        <button type="button" class="btn btn-danger delete-equipment"
+                                                            style="height: 100%;">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                        <input type="hidden" name="equip_id[{{ $index }}]"
+                                                            value="{{ $equipment->id }}">
+                                                    </div>
+                                                    <div class="col-md-4 mt-2">
+                                                        <label class="mb-2">Equipment Image</label>
+                                                        <div class="form-group form-input">
+                                                            <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                                <div class="fileinput-preview img-thumbnail"
+                                                                    data-trigger="fileinput"
+                                                                    style="width: 200px; height: 150px;">
+                                                                    <img src="{{ $equipment->equipment_filepath ? asset('/' . $equipment->equipment_filepath) : asset('assets/images/photo.png') }}"
+                                                                        alt="Equipment Image" />
+                                                                </div>
+                                                                <div style="margin-right: 5px;">
+                                                                    <span class="btn-file d-block">
+                                                                        <span
+                                                                            class="btn btn-sm btn-primary fileinput-new">Upload
+                                                                            attachment</span>
+                                                                        <span
+                                                                            class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                        <input type="file"
+                                                                            name="useeafterfix[{{ $index }}]"
+                                                                            class="form-control useeafterfix"
+                                                                            accept="image/jpeg, image/png, image/jpg, image/gif">
+                                                                        <span class="text-danger useeafterfix_error"
+                                                                            style="font-size: 12px;"></span>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                            <span class="error fileuploaderror"></span>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
                                             @endforeach
                                         </div>
                                     </div>
@@ -166,13 +168,28 @@
     </div>
 @stop
 @push('script')
-<script type="text/javascript" nonce="projectcab">
-    $(document).ready(function() {
+    <script type="text/javascript" nonce="projectcab">
+        $(document).ready(function() {
             $('#resetform').on('click', function(e) {
                 e.preventDefault();
                 location.reload();
             });
         });
+        // ===== SAME FORM DUPLICATE CHECK =====
+        $.validator.addMethod("uniqueEquipmentInForm", function(value, element) {
+
+            let count = 0;
+            let currentVal = value.trim().toLowerCase();
+
+            $('input[name^="equipment["]').each(function() {
+                if ($(this).val().trim().toLowerCase() === currentVal) {
+                    count++;
+                }
+            });
+
+            return count <= 1;
+
+        }, "Duplicate equipment in the form");
         $(document).ready(function() {
             $(document).on('submit', '#equipment_data', function(e) {
                 e.preventDefault();
@@ -180,36 +197,24 @@
             $('#equipment_data').validate({
                 rules: {
                     cat_id: {
-                        required: true,
+                        required: true
                     },
                     subcat_id: {
-                        required: true,
-                    },
-                    'equipment[0]': {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 20,
-                        normalizer: function(value) {
-                            return $.trim(value);
-                        },
+                        required: true
                     }
                 },
                 messages: {
                     cat_id: {
-                        required: "Category is required",
+                        required: "Category is required"
                     },
                     subcat_id: {
-                        required: "SubCategory is required",
-                    },
-                    'equipment[0]': {
-                        required: "Equipment is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters"
+                        required: "SubCategory is required"
                     }
                 },
                 errorElement: 'span',
                 errorPlacement: function(error, element) {
                     error.addClass('invalid-feedback');
+
                     if (element.closest('.form-input').length) {
                         element.closest('.form-input').append(error);
                     } else if (element.parent('.flex-grow-1').length) {
@@ -218,35 +223,62 @@
                         element.after(error);
                     }
                 },
-                highlight: function(element, errorClass, validClass) {
+                highlight: function(element) {
                     $(element).addClass('is-invalid');
                 },
-                unhighlight: function(element, errorClass, validClass) {
+                unhighlight: function(element) {
                     $(element).removeClass('is-invalid');
                 },
                 submitHandler: function(form) {
-                    if ($(form).valid()) {
-                        form.submit();
-                    }
-                    return false;
+                    form.submit();
                 }
             });
-            $(document).ready(function() {
-                $('input[name^="equipment["]').each(function() {
-                    $(this).rules("add", {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 20,
-                        normalizer: function(value) {
-                            return $.trim(value);
-                        },
-                        messages: {
-                            required: "Equipment is required",
-                            minlength: "Please enter at least 3 characters",
-                            maxlength: "Maximum 20 characters"
+
+
+            // ===== APPLY RULES TO ALL EXISTING EQUIPMENTS =====
+            $('input[name^="equipment["]').each(function() {
+
+                let input = $(this);
+                let index = input.attr('name').match(/\d+/)[0];
+                let hiddenId = $(`input[name="equip_id[${index}]"]`).val();
+
+                input.rules("add", {
+                    required: true,
+                    minlength: 3,
+                    maxlength: 20,
+                    uniqueEquipmentInForm: true,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('safety/ppe/equipment/unique') }}",
+                        type: "post",
+                        cache: false,
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            equipment: function() {
+                                return input.val();
+                            },
+                            cat_id: function() {
+                                return $('#cat_id').val();
+                            },
+                            subcat_id: function() {
+                                return $('#subcat_id').val();
+                            },
+                            id: function() {
+                                return hiddenId ? hiddenId : '';
+                            }
                         }
-                    });
+                    },
+                    messages: {
+                        required: "Equipment is required",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        uniqueEquipmentInForm: "Duplicate equipment in the form",
+                        remote: "Equipment already exists for this subcategory"
+                    }
                 });
+
             });
             $(document).ready(function() {
                 $('.useeafterfix').each(function() {
@@ -261,6 +293,7 @@
                     validateFileInput(this);
                 });
             });
+
             function validateFileInput(input) {
                 const file = input.files[0];
                 const container = $(input).closest('.form-group');
@@ -287,7 +320,14 @@
                 }
             }
 
-            let id = parseInt($('#lastEquipIndex').val()) || 0;
+            let id = 0;
+
+            $('input[name^="equipment["]').each(function() {
+                let match = $(this).attr('name').match(/\d+/);
+                if (match) {
+                    id = Math.max(id, parseInt(match[0]));
+                }
+            });
             $('.addMorcerti').click(function() {
                 id++;
                 let inputGroup = `
@@ -324,14 +364,42 @@
                 </div>
                 `;
                 $('#equip_section').append(inputGroup);
-                $(`input[name="equipment[${id}]"]`).rules("add", {
+                let newInput = $(`input[name="equipment[${id}]"]`);
+
+                newInput.rules("add", {
                     required: true,
                     minlength: 3,
                     maxlength: 20,
+                    uniqueEquipmentInForm: true,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('safety/ppe/equipment/unique') }}",
+                        type: "post",
+                        cache: false,
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            equipment: function() {
+                                return newInput.val();
+                            },
+                            cat_id: function() {
+                                return $('#cat_id').val();
+                            },
+                            subcat_id: function() {
+                                return $('#subcat_id').val();
+                            },
+                            id: function() {
+                                return '';
+                            }
+                        }
+                    },
                     messages: {
                         required: "Equipment is required",
-                        minlength: "Please enter at least 3 characters",
-                        maxlength: "Maximum 20 characters"
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        uniqueEquipmentInForm: "Duplicate equipment in the form",
+                        remote: "Equipment already exists for this subcategory"
                     }
                 });
                 $('#equip_section').find('.useeafterfix').last().on('change', function() {
@@ -404,6 +472,7 @@
                 getsubdata(catId);
             }
         });
+
         function getsubdata(catId) {
             $.ajax({
                 type: 'GET',
@@ -426,5 +495,5 @@
                 }
             });
         }
-</script>
+    </script>
 @endpush
