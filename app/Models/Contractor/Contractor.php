@@ -366,7 +366,7 @@ class Contractor extends Model
 
 
     $baseQuery = (clone $query)
-        ->where(CONTOR . '.status', 1);
+        ->where(CONTOR . '.trash', 'NO');
 
     $ContractorTotal = (clone $baseQuery)->count();
 

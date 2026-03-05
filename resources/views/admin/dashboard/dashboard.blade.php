@@ -333,10 +333,10 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[16]['name']) ? $masterLink[16]['name'] : '' }}
+                                                        {{ isset($masterLink[6]['name']) ? $masterLink[6]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="observation_total">
-                                                        {{ isset($masterLink[16]['count']) ? $masterLink[16]['count'] : 0 }}
+                                                        {{ isset($masterLink[6]['count']) ? $masterLink[6]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
@@ -351,6 +351,7 @@
                                     </div>
                                 </div>
                             </div>
+
                             <div class="col col-md-4 incident_status" style="cursor: pointer;">
                                 <div class="card card-dashbaord " style="border-radius: 10px;">
                                     <div class="card-body">
@@ -372,6 +373,31 @@
                                             <div class="maindash-widgets-icons text-white"
                                                 style="background-color:#FFEDBF;"><i
                                                     class="dashboardmetriciconfas fas fa-exclamation-triangle mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="col col-md-4 safetymeetingcard" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        {{ isset($masterLink[7]['name']) ? $masterLink[7]['name'] : '' }}
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="meeting_total">
+                                                        {{ isset($masterLink[7]['count']) ? $masterLink[7]['count'] : 0 }}
+                                                    </h4>
+                                                </div>
+                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                        class="text-success font-14" id="meeting_closer">0.00</span>%
+                                                </p>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-users mr-1"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -480,11 +506,11 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[6]['name']) ? $masterLink[6]['name'] : '' }}
+                                                        {{ isset($masterLink[8]['name']) ? $masterLink[8]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
                                                         id="auditplan_total">
-                                                        {{ isset($masterLink[6]['count']) ? $masterLink[6]['count'] : 0 }}
+                                                        {{ isset($masterLink[8]['count']) ? $masterLink[8]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13" id="auditplancard">Closure
@@ -507,10 +533,10 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[7]['name']) ? $masterLink[7]['name'] : '' }}
+                                                        {{ isset($masterLink[9]['name']) ? $masterLink[9]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="inspection_total">
-                                                        {{ isset($masterLink[7]['count']) ? $masterLink[7]['count'] : 0 }}
+                                                        {{ isset($masterLink[9]['count']) ? $masterLink[9]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
@@ -532,10 +558,10 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[8]['name']) ? $masterLink[8]['name'] : '' }}
+                                                        {{ isset($masterLink[10]['name']) ? $masterLink[10]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="general_total">
-                                                        {{ isset($masterLink[8]['count']) ? $masterLink[8]['count'] : 0 }}
+                                                        {{ isset($masterLink[10]['count']) ? $masterLink[10]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
@@ -557,11 +583,11 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[9]['name']) ? $masterLink[9]['name'] : '' }}
+                                                        {{ isset($masterLink[11]['name']) ? $masterLink[11]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
                                                         id="policy_total">
-                                                        {{ isset($masterLink[9]['count']) ? $masterLink[9]['count'] : 0 }}
+                                                        {{ isset($masterLink[11]['count']) ? $masterLink[11]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
@@ -584,10 +610,10 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[10]['name']) ? $masterLink[10]['name'] : '' }}
+                                                        {{ isset($masterLink[12]['name']) ? $masterLink[12]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="stock_total">
-                                                        {{ isset($masterLink[10]['count']) ? $masterLink[10]['count'] : 0 }}
+                                                        {{ isset($masterLink[12]['count']) ? $masterLink[12]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                             </div>
@@ -607,10 +633,10 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[11]['name']) ? $masterLink[11]['name'] : '' }}
+                                                        {{ isset($masterLink[13]['name']) ? $masterLink[13]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="chem_stock_total">
-                                                        {{ isset($masterLink[11]['count']) ? $masterLink[11]['count'] : 0 }}
+                                                        {{ isset($masterLink[13]['count']) ? $masterLink[13]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                             </div>
@@ -630,11 +656,11 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[12]['name']) ? $masterLink[12]['name'] : '' }}
+                                                        {{ isset($masterLink[14]['name']) ? $masterLink[14]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
                                                         id="waste_total">
-                                                        {{ isset($masterLink[12]['count']) ? $masterLink[12]['count'] : 0 }}
+                                                        {{ isset($masterLink[14]['count']) ? $masterLink[14]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
@@ -650,31 +676,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col col-md-4 safetymeetingcard" style="cursor: pointer;">
-                                <div class="card card-dashbaord " style="border-radius: 10px;">
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div class="flex-grow-1">
-                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[13]['name']) ? $masterLink[13]['name'] : '' }}
-                                                    </p>
-                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="meeting_total">
-                                                        {{ isset($masterLink[13]['count']) ? $masterLink[13]['count'] : 0 }}
-                                                    </h4>
-                                                </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
-                                                        class="text-success font-14" id="meeting_closer">0.00</span>%
-                                                </p>
-                                            </div>
-                                            <div class="maindash-widgets-icons text-white"
-                                                style="background-color:#FFEDBF;"><i
-                                                    class="dashboardmetriciconfas fas fa-users mr-1"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+
                             <div class="col col-md-4 machinerycard" style="cursor: pointer;">
                                 <div class="card card-dashbaord " style="border-radius: 10px;">
                                     <div class="card-body">
@@ -682,11 +684,11 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[14]['name']) ? $masterLink[14]['name'] : '' }}
+                                                        {{ isset($masterLink[15]['name']) ? $masterLink[15]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
                                                         id="machsche_total">
-                                                        {{ isset($masterLink[14]['count']) ? $masterLink[14]['count'] : 0 }}
+                                                        {{ isset($masterLink[15]['count']) ? $masterLink[15]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
@@ -709,11 +711,11 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[15]['name']) ? $masterLink[15]['name'] : '' }}
+                                                        {{ isset($masterLink[16]['name']) ? $masterLink[16]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
                                                         id="legal_total">
-                                                        {{ isset($masterLink[15]['count']) ? $masterLink[15]['count'] : 0 }}
+                                                        {{ isset($masterLink[16]['count']) ? $masterLink[16]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13">Closure
@@ -736,11 +738,11 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[16]['name']) ? $masterLink[16]['name'] : '' }}
+                                                        {{ isset($masterLink[17]['name']) ? $masterLink[17]['name'] : '' }}
                                                     </p>
                                                     <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
                                                         id="managedoc_total">
-                                                        {{ isset($masterLink[16]['count']) ? $masterLink[16]['count'] : 0 }}
+                                                        {{ isset($masterLink[17]['count']) ? $masterLink[17]['count'] : 0 }}
                                                     </h4>
                                                 </div>
                                                 <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
@@ -3438,6 +3440,7 @@
         let department_id = $('#department_id').val();
         let start_date = $('#start_date').val();
         let end_date = $('#end_date').val();
+        let draft = 1;
         let form = $('<form>', {
             method: 'POST',
             action: url
@@ -3480,6 +3483,13 @@
                 type: 'hidden',
                 name: 'start_date',
                 value: start_date
+            }));
+        }
+        if (draft) {
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'draft',
+                value: draft
             }));
         }
         if (end_date) {
@@ -3574,6 +3584,10 @@
 
     $('.tool_total').on('click', function() {
         var url = "{{ admin_url('trng/tool/list') }}";
+        cardRedirectUrl(url);
+    });
+    $('.managedoc').on('click', function() {
+        var url = "{{ admin_url('manage_document/list') }}";
         cardRedirectUrl(url);
     });
 </script>
