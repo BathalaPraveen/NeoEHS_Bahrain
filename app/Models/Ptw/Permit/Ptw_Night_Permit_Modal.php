@@ -98,6 +98,7 @@ class Ptw_Night_Permit_Modal extends Model
         $user = Auth::user();
         $userid     = $user->id;
         $user_type  = $user->role;
+        $user_unit = $user->unit_id;
         $user_proj  = $user->project_id;
         $permission = INCPERM;
         $PTW_STATUS = PTW_STATUS;
@@ -107,6 +108,7 @@ class Ptw_Night_Permit_Modal extends Model
                 'h.id',
                 'h.ptw_unique_id',
                 'h.ptw_app_status',
+                'h.ptw_reporter_id',
                 'h.ptw_report_datetime',
                 'h.ptw_review_datetime',
                 'h.ptw_approve_datetime',
@@ -140,12 +142,13 @@ class Ptw_Night_Permit_Modal extends Model
                 ->orWhere('h.ptw_reporter_id', $userid);
             });
 
-        }  elseif (in_array($user_type, $permission['reviewer'])) {
-           $query->where( 'h.ptw_app_status', 1);
-        } elseif (in_array($user_type, $permission['approve'])) {
-            $query->where('h.ptw_app_status', 4);
-        } else {
+        }
+        elseif (in_array($user_type, $permission['reviewer'])) {
+        $query->where( 'h.ptw_unit_id' , $user_unit);
 
+        } elseif (in_array($user_type, $permission['approve'])) {
+            $query->where('h.ptw_unit_id' , $user_unit);
+        } else {
             $query->where('h.ptw_reporter_id', $userid);
         }
 
@@ -447,6 +450,7 @@ class Ptw_Night_Permit_Modal extends Model
         $user = Auth::user();
         $userid     = $user->id;
         $user_type  = $user->role;
+        $user_unit = $user->unit_id;
         $user_proj  = $user->project_id;
         $permission = INCPERM;
         $PTW_STATUS = PTW_STATUS;
@@ -456,6 +460,7 @@ class Ptw_Night_Permit_Modal extends Model
                 'h.id',
                 'h.ptw_unique_id',
                 'h.ptw_app_status',
+                'h.ptw_reporter_id',
                 'h.ptw_report_datetime',
                 'h.ptw_review_datetime',
                 'h.ptw_approve_datetime',
@@ -489,12 +494,13 @@ class Ptw_Night_Permit_Modal extends Model
                 ->orWhere('h.ptw_reporter_id', $userid);
             });
 
-        } elseif (in_array($user_type, $permission['reviewer'])) {
-           $query->where( 'h.ptw_app_status', 1);
-        } elseif (in_array($user_type, $permission['approve'])) {
-            $query->where('h.ptw_app_status', 4);
-        } else {
+        }
+        elseif (in_array($user_type, $permission['reviewer'])) {
+           $query->where( 'h.ptw_unit_id' , $user_unit);
 
+        } elseif (in_array($user_type, $permission['approve'])) {
+            $query->where('h.ptw_unit_id' , $user_unit);
+        } else {
             $query->where('h.ptw_reporter_id', $userid);
         }
 

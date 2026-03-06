@@ -2,92 +2,95 @@
 @section('title', 'Add Subcategory')
 @section('pageurl', admin_url('chemical/subcat'))
 @section('content')
-    <div class="main-content app-content">
-        <div class="container-fluid main-content">
-            <!--breadcrumb-->
-            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-                <div class="">
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb mb-0 p-0">
-                            <li class="breadcrumb-item">
-                                <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                            </li>
-                            <li class="breadcrumb-item" aria-current="page">Chemical Management</li>
-                            <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('chemical/subcat') }}" class="">SubCategory</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">SubCategory Add</li>
-                        </ol>
-                    </nav>
-                </div>
+<div class="main-content app-content">
+    <div class="container-fluid main-content">
+        <!--breadcrumb-->
+        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+            <div class="">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">Chemical Management</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('chemical/subcat') }}"
+                                class="">SubCategory</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">SubCategory Add</li>
+                    </ol>
+                </nav>
             </div>
-            <!--end breadcrumb-->
-             <div class="row">
-                <div class="col">
-                    <div class="card mainCard">
-                        <div class="card border-top border-0 border-4 border-primary">
-                            <div class="card-body">
-                                <div class="card-header">
-                                    <div class="d-lg-flex align-items-center gap-3">
-                                        <div class="position-relative">
-                                            <h5 class="card-title">Add SubCategory</h5>
-                                        </div>
-                                        <div class="ms-auto">
-                                            <x-button-back href="{{ admin_url('chemical/subcat') }}"></x-button-back>
-                                        </div>
+        </div>
+        <!--end breadcrumb-->
+        <div class="row">
+            <div class="col">
+                <div class="card mainCard">
+                    <div class="card border-top border-0 border-4 border-primary">
+                        <div class="card-body">
+                            <div class="card-header">
+                                <div class="d-lg-flex align-items-center gap-3">
+                                    <div class="position-relative">
+                                        <h5 class="card-title">Add SubCategory</h5>
+                                    </div>
+                                    <div class="ms-auto">
+                                        <x-button-back href="{{ admin_url('chemical/subcat') }}"></x-button-back>
                                     </div>
                                 </div>
-                                <hr />
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="basic-form">
-                                    <form method="POST" id="subcatdata"
-                                        action="{{ admin_url('chemical/add_subcat/submit') }}">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-md-4 m-1">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label require">Category</label>
-                                                    <select name="cat_id" id="cat_id"
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">Select Category</option>
-                                                        @foreach ($category as $cat)
-                                                            <option value="{{ encryptId($cat->id) }}">
-                                                                {{ $cat->category }}</option>
-                                                        @endforeach
-                                                    </select>
+                            </div>
+                            <hr />
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="basic-form">
+                                        <form method="POST" id="subcatdata"
+                                            action="{{ admin_url('chemical/add_subcat/submit') }}">
+                                            @csrf
+                                            <div class="row">
+                                                <div class="col-md-4 m-1">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label require">Category</label>
+                                                        <select name="cat_id" id="cat_id" class=" form-control select2"
+                                                            style="width: 100%">
+                                                            <option value="">Select Category</option>
+                                                            @foreach ($category as $cat)
+                                                                <option value="{{ encryptId($cat->id) }}">
+                                                                    {{ $cat->category }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="row g-3 border rounded m-1 mt-4 my-1 p-2 pb-4" id="subcat-section">
-                                                <label for="" class="fw-bold p-2"
-                                                    style="background-color:#262b66; color:white; font-size:18px;"
-                                                    id="card-header-box">
-                                                    Sub Category
-                                                    <span class="btn btn-xs btn-success float-end addMorcerti"
-                                                        id="">
-                                                        <i class="fa fa-plus-square"> Add More</i>
-                                                    </span>
-                                                </label>
-                                                <div class="col-md-12 subcat-box">
-                                                    <div class="d-flex position-relative gap-2">
-                                                        <div class="flex-grow-1">
-                                                            <input type="text" name="sub_cat[1]"
-                                                                class="form-control subcat-field"
-                                                                placeholder="Enter SubCategory">
+                                                <div class="row g-3 border rounded m-1 mt-4 my-1 p-2 pb-4"
+                                                    id="subcat-section">
+                                                    <label for="" class="fw-bold p-2"
+                                                        style="background-color:#262b66; color:white; font-size:18px;"
+                                                        id="card-header-box">
+                                                        Sub Category
+                                                        <span class="btn btn-xs btn-success float-end addMorcerti"
+                                                            id="">
+                                                            <i class="fa fa-plus-square"></i> Add More
+                                                        </span>
+                                                    </label>
+                                                    <div class="col-md-12 subcat-box">
+                                                        <div class="d-flex position-relative gap-2">
+                                                            <div class="flex-grow-1">
+                                                                <input type="text" name="sub_cat[1]"
+                                                                    class="form-control subcat-field"
+                                                                    placeholder="Enter SubCategory">
+                                                            </div>
+                                                            <button type="button" class="btn btn-danger delete-subcat"
+                                                                style="height: 100%;">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
                                                         </div>
-                                                        <button type="button" class="btn btn-danger delete-subcat"
-                                                            style="height: 100%;">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <hr>
-                                        <div class="submit-button" style="text-align: right;">
-                                            <x-button-submit class="submit"></x-button-submit>
-                                            <x-button-reset class=""></x-button-reset>
-                                        </div>
-                                    </form>
+                                            <hr>
+                                            <div class="submit-button" style="text-align: right;">
+                                                <x-button-submit class="submit"></x-button-submit>
+                                                <x-button-reset class=""></x-button-reset>
+                                            </div>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -96,113 +99,155 @@
             </div>
         </div>
     </div>
-    </div>
-    </div>
-    </div>
+</div>
+</div>
 @stop
 @push('script')
-    <script type="text/javascript" nonce="projectcab">
-        $(document).ready(function() {
-            $('#resetform').on('click', function(e) {
-                e.preventDefault();
-                location.reload();
-            });
-        });
-        $(document).ready(function() {
-            $(document).on('submit', '#subcatdata', function(e) {
-                e.preventDefault();
-            });
-            $('#subcatdata').validate({
-                rules: {
-                    cat_id: {
-                        required: true,
-                    },
-                    'sub_cat[1]': {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 20,
-                        normalizer: function(value) {
-                            return $.trim(value);
+<script type="text/javascript" nonce="projectcab">
+
+$(document).ready(function () {
+
+    var id = 1;
+
+    // ===========================
+    // FORM VALIDATION
+    // ===========================
+    $('#subcatdata').validate({
+
+        ignore: [],
+
+        rules: {
+            cat_id: {
+                required: true
+            },
+            'sub_cat[1]': {
+                required: true,
+                minlength: 3,
+                maxlength: 20,
+                normalizer: function (value) {
+                    return $.trim(value);
+                },
+                remote: {
+                    url: "{{ admin_url('chemical/subcat/unique') }}",
+                    type: "post",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        sub_cat: function () {
+                            return $('input[name="sub_cat[1]"]').val();
+                        },
+                        cat_id: function () {
+                            return $('#cat_id').val();
                         }
                     }
-                },
-                messages: {
-                    cat_id: {
-                        required: "Category is required",
-                    },
-                    'sub_cat[1]': {
-                        required: "SubCategory is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
+                }
+            }
+        },
 
-                    }
-                },
-                errorElement: 'span',
-                errorPlacement: function(error, element) {
-                    error.addClass('invalid-feedback');
-                    if (element.closest('.form-input').length) {
-                        element.closest('.form-input').append(error);
-                    } else {
-                        error.insertAfter(element);
-                    }
-                },
-                highlight: function(element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function(element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                },
-                submitHandler: function(form) {
-                    if ($(form).valid()) {
-                        form
-                            .submit();
-                    }
-                    return false;
-                }
-            });
-            // Add More Subcategories
-            var id = 1;
-            $('.addMorcerti').click(function() {
-                id++;
-                let inputGroup = `
-                  <div class="col-md-12 mt-3 subcat-box">
-                    <div class="d-flex position-relative gap-2">
-                        <div class="flex-grow-1">
-                            <input type="text" name="sub_cat[${id}]" class="form-control subcat-field" placeholder="Enter Subcategory">
-                            <input type="hidden" name="sub_cat_id[${id}]">
-                        </div>
-                        <button type="button" class="btn btn-danger delete-subcat" style="height: 100%;">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </div>
+        messages: {
+            cat_id: {
+                required: "Category is required"
+            },
+            'sub_cat[1]': {
+                required: "SubCategory is required",
+                minlength: "Minimum 3 characters",
+                maxlength: "Maximum 20 characters",
+                remote: "SubCategory already exists for selected category"
+            }
+        },
+
+        errorElement: 'span',
+
+        errorPlacement: function (error, element) {
+            error.addClass('invalid-feedback');
+            element.after(error);
+        },
+
+        highlight: function (element) {
+            $(element).addClass('is-invalid');
+        },
+
+        unhighlight: function (element) {
+            $(element).removeClass('is-invalid');
+        },
+
+        submitHandler: function (form) {
+            form.submit();
+        }
+
+    });
+
+    // ===========================
+    // ADD MORE SUBCATEGORY
+    // ===========================
+    $('.addMorcerti').click(function () {
+
+        id++;
+
+        let inputName = `sub_cat[${id}]`;
+
+        let html = `
+        <div class="col-md-12 mt-3 subcat-box">
+            <div class="d-flex gap-2">
+                <div class="flex-grow-1">
+                    <input type="text" name="${inputName}" class="form-control subcat-field" placeholder="Enter Subcategory">
                 </div>
-    `;
-                $('#subcat-section').append(inputGroup);
-                $(`input[name="sub_cat[${id}]"]`).rules("add", {
-                    required: true,
-                    minlength: 3,
-                    maxlength: 20,
-                    normalizer: function(value) {
-                        return $.trim(value);
+                <button type="button" class="btn btn-danger delete-subcat">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </div>
+        </div>
+        `;
+
+        $('#subcat-section').append(html);
+
+        // ADD VALIDATION TO NEW FIELD
+        $(`input[name="${inputName}"]`).rules("add", {
+            required: true,
+            minlength: 3,
+            maxlength: 20,
+            normalizer: function (value) {
+                return $.trim(value);
+            },
+            remote: {
+                url: "{{ admin_url('chemical/subcat/unique') }}",
+                type: "post",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    sub_cat: function () {
+                        return $(`input[name="${inputName}"]`).val();
                     },
-                    messages: {
-                        required: "Subcategory is required",
-                        minlength: "Please enter at least 3 characters",
-                        maxlength: "Maximum 20 characters"
+                    cat_id: function () {
+                        return $('#cat_id').val();
                     }
-                });
-            });
-            $(document).on('click', '.delete-subcat', function() {
-                if ($('.subcat-box').length > 1) {
-                    $(this).closest('.subcat-box').remove();
-                } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'At least one SubCategory is required!',
-                        confirmButtonText: 'OK'
-                    });
                 }
-            });
+            },
+            messages: {
+                required: "SubCategory is required",
+                minlength: "Minimum 3 characters",
+                maxlength: "Maximum 20 characters",
+                remote: "SubCategory already exists for selected category"
+            }
         });
-    </script>
+
+    });
+
+    // ===========================
+    // DELETE SUBCATEGORY
+    // ===========================
+    $(document).on('click', '.delete-subcat', function () {
+
+        if ($('.subcat-box').length > 1) {
+            $(this).closest('.subcat-box').remove();
+        } else {
+            Swal.fire({
+                icon: 'warning',
+                title: 'At least one SubCategory is required!',
+                confirmButtonText: 'OK'
+            });
+        }
+
+    });
+
+});
+</script>
 @endpush

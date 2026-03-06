@@ -1,7 +1,7 @@
 @extends('admin.layouts.layout')
 
 @section('title', 'Add HIWP – Risk Control Measures')
-@section('pageurl', admin_url('ptw/hiwt/list'))
+@section('pageurl', admin_url('ptw/hiwt_list'))
 
 @section('content')
 

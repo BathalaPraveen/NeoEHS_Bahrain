@@ -15,8 +15,10 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item active">Edit HIRA</li>
+                     <li class="breadcrumb-item">PTW</li>
+                    <li class="breadcrumb-item">Master</li>
+                    <li class="breadcrumb-item"><a href="{{ admin_url('ptw/hira_list') }}">Hira</a></li>
+                    <li class="breadcrumb-item active">Edit Hira</li>
                 </ol>
             </nav>
         </div>
@@ -38,9 +40,7 @@
                 <hr>
 
                 <!-- Form -->
-                <form method="POST"
-                    action="{{ admin_url('ptw/edit/hira_submit') }}"
-                    id="HIRAEditForm"
+                <form method="POST" action="{{ admin_url('ptw/edit/hira_submit') }}" id="HIRAEditForm"
                     enctype="multipart/form-data">
                     @csrf
 
@@ -56,8 +56,7 @@
                             <select name="permit" class="form-control select2">
                                 <option value="">Select Permit Type</option>
                                 @foreach (ALL_PERMIT_DROP as $key => $value)
-                                <option value="{{ $key }}"
-                                    {{ old('permit', $data->permit) == $key ? 'selected' : '' }}>
+                                <option value="{{ $key }}" {{ old('permit', $data->permit) == $key ? 'selected' : '' }}>
                                     {{ $value }}
                                 </option>
                                 @endforeach
@@ -72,10 +71,7 @@
                             <label class="form-label fw-bold">
                                 HIRA Number <span class="text-danger">*</span>
                             </label>
-                            <input type="text"
-                                name="hira"
-                                class="form-control"
-                                value="{{ old('hira', $data->hira) }}">
+                            <input type="text" name="hira" class="form-control" value="{{ old('hira', $data->hira) }}">
                             @error('hira')
                             <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -86,8 +82,7 @@
                             <label class="form-label fw-bold">
                                 Description <span class="text-danger">*</span>
                             </label>
-                            <textarea name="desc"
-                                id="desc"
+                            <textarea name="desc" id="desc"
                                 class="form-control">{{ old('desc', $data->desc) }}</textarea>
                             @error('desc')
                             <span class="text-danger">{{ $message }}</span>
@@ -106,25 +101,52 @@
                                 <div class="fileinput fileinput-new" data-provides="fileinput">
 
                                     {{-- Preview --}}
-                                    <div class="fileinput-preview img-thumbnail"
-                                        data-trigger="fileinput"
+                                    <div class="fileinput-preview img-thumbnail" data-trigger="fileinput"
                                         style="width:200px;height:150px;">
 
                                         @php
-                                        $file = $data->hira_image;
-                                        $ext = pathinfo($file, PATHINFO_EXTENSION);
-                                        $isImage = in_array(strtolower($ext), ['png','jpg','jpeg']);
+                                        $file = $data->hira_image ?? '';
+                                        $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+
+                                        $imageExt = ['png','jpg','jpeg'];
+                                        $pdfExt = ['pdf'];
+                                        $excelExt = ['xls','xlsx'];
+                                        $wordExt = ['doc','docx'];
                                         @endphp
 
-                                        @if($file && $isImage)
+                                        @if($file && in_array($ext,$imageExt))
+
                                         <img src="{{ asset($file) }}"
                                             style="width:100%;height:100%;object-fit:contain;">
-                                        @else
-                                        <div class="d-flex align-items-center justify-content-center h-100">
-                                            <a href="{{ asset($file) }}" target="_blank">
-                                                {{ basename($file) }}
-                                            </a>
+
+                                        @elseif($file && in_array($ext,$pdfExt))
+
+                                        <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                                            <i class="fa fa-file-pdf-o text-danger" style="font-size:40px;"></i>
+                                            <a href="{{ asset($file) }}" target="_blank">View PDF</a>
                                         </div>
+
+                                        @elseif($file && in_array($ext,$excelExt))
+
+                                        <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                                            <i class="fa fa-file-excel-o text-success" style="font-size:40px;"></i>
+                                            <a href="{{ asset($file) }}" target="_blank">View Excel</a>
+                                        </div>
+
+                                        @elseif($file && in_array($ext,$wordExt))
+
+                                        <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                                            <i class="fa fa-file-word-o text-primary" style="font-size:40px;"></i>
+                                            <a href="{{ asset($file) }}" target="_blank">View Document</a>
+                                        </div>
+
+                                        @else
+
+                                        <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                                            <i class="fa fa-file-o" style="font-size:40px;"></i>
+                                            <a href="{{ asset($file) }}" target="_blank">Download</a>
+                                        </div>
+
                                         @endif
 
                                     </div>
@@ -138,11 +160,11 @@
                                             <span class="btn btn-sm btn-warning fileinput-exists">
                                                 Change
                                             </span>
-
-                                            <input type="file"
-                                                name="hira_image"
-                                                class="form-control hira-image"
-                                                accept="image/*,application/pdf,.xlsx,.doc">
+                                            <input type="file" name="hira_image" id="hira_image"
+                                                class="form-control hira-image" accept="image/png,image/jpeg,application/pdf,
+                                            application/msword,
+                                            application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
                                         </span>
                                     </div>
 
@@ -181,13 +203,13 @@
 <script nonce="projectcab">
     CKEDITOR.replace('desc', {
         toolbar: [{
-                name: 'basicstyles',
-                items: ['Bold', 'Italic', 'Underline']
-            },
-            {
-                name: 'paragraph',
-                items: ['NumberedList', 'BulletedList']
-            }
+            name: 'basicstyles',
+            items: ['Bold', 'Italic', 'Underline']
+        },
+        {
+            name: 'paragraph',
+            items: ['NumberedList', 'BulletedList']
+        }
         ],
         height: 180
     });
@@ -196,7 +218,7 @@
         ignore: []
     });
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
         $('#HIRAEditForm').validate({
             ignore: [],
@@ -209,7 +231,7 @@
                     minlength: 2
                 },
                 desc: {
-                    required: function() {
+                    required: function () {
                         return CKEDITOR.instances['desc'].getData().trim() === '';
                     }
                 },
@@ -224,7 +246,7 @@
                 hira_image: "Invalid file type"
             },
             errorElement: 'span',
-            errorPlacement: function(error, element) {
+            errorPlacement: function (error, element) {
                 error.addClass('invalid-feedback');
 
                 if (element.hasClass('hira-image')) {
@@ -233,19 +255,19 @@
                     element.closest('.col-md-6, .col-md-12').append(error);
                 }
             },
-            highlight: function(element) {
+            highlight: function (element) {
                 $(element).addClass('is-invalid');
             },
-            unhighlight: function(element) {
+            unhighlight: function (element) {
                 $(element).removeClass('is-invalid');
             },
-            submitHandler: function(form) {
+            submitHandler: function (form) {
                 CKEDITOR.instances['desc'].updateElement();
                 form.submit();
             }
         });
 
-        CKEDITOR.instances['desc'].on('change', function() {
+        CKEDITOR.instances['desc'].on('change', function () {
             $('#desc').valid();
         });
 

@@ -167,7 +167,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">PTW</li>
-                            <li class="breadcrumb-item active">Night Permit List</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/night_work_permit_list') }}">Night Permit List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Edit Night Work Permit</li>
                         </ol>
                     </nav>
@@ -335,7 +335,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Valid Form</label>
+                                                <label class="form-label require">Valid From</label>
                                                 <input type="text" name ="fromtime" id="fromtime"
                                                     class="form-control" value="{{ $ptw_night_main->ptw_valid_from }}">
                                                 <span class="text-danger fromtime_error" style="font-size: 12px;"></span>
@@ -360,7 +360,7 @@
                                                 <label class="form-label require">Name of Safety Supervisor</label>
                                                 <select name="safety_sup_id" id="safety_sup_id" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">{{ __('common.select_comp') }}</option>
+                                                    <option value="">Select Safety Supervisor</option>
                                                     @foreach ($employeelist as $employee)
                                                         <option value="{{ encryptId($employee->user_id) }}"
                                                             @if ($ptw_night_main->ptw_safety_sup_id == $employee->user_id) selected @endif>
@@ -621,7 +621,7 @@
                                                 <label class="form-label require">HIRA Number</label>
                                                 <select name="ptw_hira[]" id="ptw_hira" class="form-control select2"
                                                     multiple style="width: 100%">
-                                                    <option value="">Select Hira Number</option>
+                                                    <option value="" disabled>Select Hira Number</option>
                                                     @php
                                                         $selectedHira = explode(',', $ptw_night_main->ptw_hira);
                                                     @endphp
@@ -868,6 +868,47 @@
                 autoclose: true,
                 donetext: 'Done',
             });
+          $('#fromtime').on('change', function () {
+                var from = $('#fromtime').val();
+                var to = $('#totime').val();
+ 
+                if (to != '') {
+ 
+                    var fromTime = convertToMinutes(from);
+                    var toTime = convertToMinutes(to);
+ 
+                    if (toTime < fromTime) {
+                        $('.totime_error').text('Valid To time must be greater than Valid From time');
+                        $('#totime').val('');
+                    } else {
+                        $('.totime_error').text('');
+                    }
+                }
+            });
+ 
+            $('#totime').on('change', function () {
+ 
+                var from = $('#fromtime').val();
+                var to = $('#totime').val();
+ 
+                if (from != '') {
+ 
+                    var fromTime = convertToMinutes(from);
+                    var toTime = convertToMinutes(to);
+ 
+                    if (toTime < fromTime) {
+                        $('.totime_error').text('Valid To time must be greater than Valid From time');
+                        $('#totime').val('');
+                    } else {
+                        $('.totime_error').text('');
+                    }
+                }
+            });
+ 
+            function convertToMinutes(time) {
+                var parts = time.split(':');
+                return parseInt(parts[0]) * 60 + parseInt(parts[1]);
+            }
 
             $(document).on('change', '.start_date', function() {
                 var startDate = $(this).val();

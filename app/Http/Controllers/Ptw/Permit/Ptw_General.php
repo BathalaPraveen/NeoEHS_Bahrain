@@ -94,8 +94,8 @@ class Ptw_General extends Controller
                             $user_id = Auth::id();
                             $empId = $user->id;
                             $user_type = $user->role;
-                            if (
-                                CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) && ($row->ptw_app_status == 0 || $row->ptw_app_status == 2 || $row->ptw_app_status == 5 || $row->ptw_app_status == 7 || $row->ptw_app_status == 8 || $row->ptw_app_status == 9)) {
+                           if (
+                                CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN || $user_id == $row->ptw_reporter_id) && ($row->ptw_app_status == 0 || $row->ptw_app_status == 2 || $row->ptw_app_status == 5 || $row->ptw_app_status == 7 || $row->ptw_app_status == 8 || $row->ptw_app_status == 9)) {
                                 $btn .= '<a href="' . admin_url('ptw/general/edit/' . encryptId($row->id)) . '?action=edit" title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
 
@@ -107,7 +107,7 @@ class Ptw_General extends Controller
 
                                 $btn .= '<a href="' . admin_url('ptw/general/pdf/' . encryptId($row->id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
 
-                            if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)){
+                            if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
@@ -713,7 +713,6 @@ class Ptw_General extends Controller
                     'ptw_approved_by' => $ptw_general_main->ptw_approved_by,
                     'ptw_valid_to' => $ptw_general_main->ptw_valid_to,
                     'ptw_valid_from' => $ptw_general_main->ptw_valid_from,
-                    'ptw_valid_from' => $ptw_general_main->ptw_valid_from,
                     'ptw_app_status' => $ptw_general_main->ptw_app_status,
                 ];
 
@@ -1031,7 +1030,6 @@ class Ptw_General extends Controller
                     'ptw_project_id' => $ptw_general_main->ptw_project_id,
                     'ptw_approved_by' => $ptw_general_main->ptw_approved_by,
                     'ptw_valid_to' => $ptw_general_main->ptw_valid_to,
-                    'ptw_valid_from' => $ptw_general_main->ptw_valid_from,
                     'ptw_valid_from' => $ptw_general_main->ptw_valid_from,
                     'ptw_app_status' => $ptw_general_main->ptw_app_status,
                 ];

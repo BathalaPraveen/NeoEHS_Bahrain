@@ -92,6 +92,8 @@ class Ptw_Lifting_Item_Modal extends Model
         $precautionStatus  = $request->item['precaution_status'] ?? [];
         $remarks           = $request->item['remarks'] ?? [];
 
+        $itemIdsByPrecaution = [];
+        
         foreach ($precautionIds as $key => $precautionId) {
 
             $status = $precautionStatus[$key] ?? null;
