@@ -732,7 +732,7 @@
                     }
 
                     let labels = data.map(item => item.status);
-                    
+
                     let values = data.map(item => Number(item.count));
 
                     let container = document.querySelector("#general_permit_status");

@@ -814,7 +814,7 @@ if (!function_exists('gettotalCount')) {
                 $count = Waste_Management_Model::count();
                 break;
             case 'contractor':
-                $count = Contractor::count();
+                $count = Contractor::where('trash', 'NO')->count();
                 break;
             default:
                 $count = 0;

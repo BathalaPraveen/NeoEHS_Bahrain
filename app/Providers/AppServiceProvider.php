@@ -115,6 +115,7 @@ class AppServiceProvider extends ServiceProvider
         defined('USR_TYP') or define('USR_TYP', 'user_type');
         defined('MODULES') or define('MODULES', 'modules');
         defined('MAS_ZONE') or define('MAS_ZONE', 'master_zone');
+        defined('TABL_CANST') or define('TABL_CANST', 'template_constants');
 
 
           $Permission = [
@@ -170,7 +171,6 @@ class AppServiceProvider extends ServiceProvider
             'plant_head' => [2],
             'listadd' => [2, 5, 6, 8, 9, 11],
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
-
             'fix' => [3],
             'approve' => [8], //verifier
             'approve_final' => [8], //EPC E&S Manager
@@ -492,7 +492,6 @@ class AppServiceProvider extends ServiceProvider
             'plant_head' => [2],
             'listadd' => [2, 5, 6, 8, 9, 11],
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
-
             'fix' => [3],
             'approve' => [6], //verifier
             'approve_final' => [8], //EPC E&S Manager

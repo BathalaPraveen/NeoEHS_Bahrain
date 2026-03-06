@@ -352,7 +352,7 @@ if (!function_exists('getConstant')) {
     function getConstant($value)
     {
 
-        $user = DB::table('template_constants')->select('value')->where('name', $value)->first();
+        $user = DB::table(TABL_CANST)->select('value')->where('name', $value)->first();
 
         if ($user == null) {
             return '';
@@ -1873,7 +1873,7 @@ if (!function_exists('getMonth')) {
 
         function getConstants($value = "")
         {
-            $data = DB::table('template_constants')->get();
+            $data = DB::table(TABL_CANST)->get();
 
             if ($data) {
                 return $data;
@@ -1908,7 +1908,7 @@ if (!function_exists('getMonth')) {
 
         function getTwofactorAuthentication($value = "")
         {
-            $data = DB::table('template_constants')->where('name', TWO_FACTOR_AUTHENTICATION)->first();
+            $data = DB::table(TABL_CANST)->where('name', TWO_FACTOR_AUTHENTICATION)->first();
 
             if ($data) {
                 return $data->value;

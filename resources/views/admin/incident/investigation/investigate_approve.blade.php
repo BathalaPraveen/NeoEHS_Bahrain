@@ -1796,21 +1796,34 @@
                                             </div>
                                         </div>
                                     </div>
-                                    @if ($inc_nodif_data->ins_app_status == 7 || $inc_nodif_data->ins_app_status == 5)
-                                    <hr>
-                                    <div class="submit-button" style="text-align: right;">
-                                        <input type="hidden" name="SUMBIT_PROCESS" id="SUMBIT_PROCESS"
-                                            value="1">
-                                        <input class="form-control STATUS_PROCESS" type="hidden"
-                                            value="" name="STATUS_PROCESS" id="STATUS_PROCESS" />
-                                        <x-button-submit class="submit" attr_sub="1"></x-button-submit>
+                                    @if (
+                                    $inc_nodif_data->ins_app_status == 7 || 
+                                    $inc_nodif_data->ins_app_status == 5 || 
+                                    $inc_nodif_data->ins_app_status == 0 || 
+                                    $inc_nodif_data->ins_app_status == null
+                                )
+                                <hr>
+                                <div class="submit-button" style="text-align: right;">
 
-                                        @if ($inc_nodif_data->ins_app_status == 0 || $inc_nodif_data->ins_app_status == null)
-                                        <button type="button" id="drafted" attr_drft="0"
-                                            class="btn btn-info">{{ __('common.draft') }}</button>
-                                        @endif
-                                    </div>
-                                    @endif
+                                    <input type="hidden" name="SUMBIT_PROCESS" id="SUMBIT_PROCESS" value="1">
+
+                                    <input class="form-control STATUS_PROCESS" 
+                                        type="hidden"
+                                        value=""
+                                        name="STATUS_PROCESS" 
+                                        id="STATUS_PROCESS" />
+
+                                    {{-- Submit Button --}}
+                                    <x-button-submit class="submit" attr_sub="1"></x-button-submit>
+
+                                    {{-- Draft Button --}}
+                                    <button type="button" id="drafted" attr_drft="0"
+                                        class="btn btn-info">
+                                        {{ __('common.draft') }}
+                                    </button>
+
+                                </div>
+                                @endif
                                 </div>
                             </form>
 

@@ -125,6 +125,12 @@ class Incident_Notification extends Model
                 ->where(function ($q) use ($userid) {
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
                 });
+        } elseif (!empty(array_intersect($userRoles, $IncidentPermission['fix']))) {
+
+            $query->where(MAIN_INS_NOTIF . '.status', '1')
+                ->where(function ($q) use ($userid) {
+                    $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
+                });
         } else {
 
             $query->where(MAIN_INS_NOTIF . '.status', '1')
@@ -249,7 +255,8 @@ class Incident_Notification extends Model
         $location = null,
         $unit = null,
         $department = null,
-        $start_date = null, $end_date = null
+        $start_date = null,
+        $end_date = null
     ) {
         $currentYear = Carbon::now()->year;
 
@@ -298,7 +305,7 @@ class Incident_Notification extends Model
             ->get();
     }
 
-      public static function getIncidentCardStatus($company_id = null, $location_id = null, $unit_id = null, $department_id = null,$start_date = null, $end_date = null)
+    public static function getIncidentCardStatus($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
 
         $request = request();
@@ -360,7 +367,7 @@ class Incident_Notification extends Model
         ];
     }
 
-    public function getIncidentByMonthAndStatus($company = null, $location = null, $unit = null, $department = null,$start_date = null, $end_date = null)
+    public function getIncidentByMonthAndStatus($company = null, $location = null, $unit = null, $department = null, $start_date = null, $end_date = null)
     {
         $query = $this->newQuery()
             ->select(
@@ -407,67 +414,67 @@ class Incident_Notification extends Model
     }
 
 
-   public function getIncidentByMonthAndEvent($company = null, $location = null, $unit = null, $department = null,$start_date = null, $end_date = null)
-{
-    $query = DB::table(MAIN_INS_NOTIF . ' as notif')
-        ->select(
-            DB::raw('MONTH(notif.created_at) as month'),
-            DB::raw('mas.event_type_name as label'),
-            DB::raw('mas.event_type_id as event_type_id'),
-            DB::raw('COUNT(*) as count')
-        )
-        ->leftJoin(MAS_EVN_TYP . ' as mas', function ($join) {
-            $join->on(DB::raw("FIND_IN_SET(mas.event_type_id, notif.event_type_ids)"), '!=', DB::raw('0'));
-        })
-        ->where('notif.ins_app_status', '!=', 0);
+    public function getIncidentByMonthAndEvent($company = null, $location = null, $unit = null, $department = null, $start_date = null, $end_date = null)
+    {
+        $query = DB::table(MAIN_INS_NOTIF . ' as notif')
+            ->select(
+                DB::raw('MONTH(notif.created_at) as month'),
+                DB::raw('mas.event_type_name as label'),
+                DB::raw('mas.event_type_id as event_type_id'),
+                DB::raw('COUNT(*) as count')
+            )
+            ->leftJoin(MAS_EVN_TYP . ' as mas', function ($join) {
+                $join->on(DB::raw("FIND_IN_SET(mas.event_type_id, notif.event_type_ids)"), '!=', DB::raw('0'));
+            })
+            ->where('notif.ins_app_status', '!=', 0);
 
-    // 🔹 Filters
-    if ($company) {
-        $query->where('notif.company_id', decryptId($company));
+        // 🔹 Filters
+        if ($company) {
+            $query->where('notif.company_id', decryptId($company));
+        }
+
+        if ($location) {
+            $query->where('notif.specific_location_id', decryptId($location));
+        }
+
+        if ($unit) {
+            $query->where('notif.location_id', decryptId($unit));
+        }
+
+        if ($department) {
+            $query->where('notif.dept_id', decryptId($department));
+        }
+
+        if (!empty($start_date)) {
+            $startDate = Carbon::parse($start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where('notif.created_at', '>=', $startDate);
+        }
+
+        if (!empty($end_date)) {
+            $endDate = Carbon::parse($end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where('notif.created_at', '<=', $endDate);
+        }
+
+        // 🔹 Group & Order & Fetch
+        return $query
+            ->groupBy(
+                DB::raw('MONTH(notif.created_at)'),
+                'mas.event_type_name',
+                'mas.event_type_id'
+            )
+            ->orderBy(DB::raw('MONTH(notif.created_at)'))
+            ->get()
+            ->map(function ($item) {
+                $item->month_name = Carbon::create()->month($item->month)->format('F');
+                return $item;
+            });
     }
-
-    if ($location) {
-        $query->where('notif.specific_location_id', decryptId($location));
-    }
-
-    if ($unit) {
-        $query->where('notif.location_id', decryptId($unit));
-    }
-
-    if ($department) {
-        $query->where('notif.dept_id', decryptId($department));
-    }
-
-    if (!empty($start_date)) {
-        $startDate = Carbon::parse($start_date)
-            ->startOfDay()
-            ->format('Y-m-d H:i:s');
-
-        $query->where('notif.created_at', '>=', $startDate);
-    }
-
-    if (!empty($end_date)) {
-        $endDate = Carbon::parse($end_date)
-            ->endOfDay()
-            ->format('Y-m-d H:i:s');
-
-        $query->where('notif.created_at', '<=', $endDate);
-    }
-
-    // 🔹 Group & Order & Fetch
-    return $query
-        ->groupBy(
-            DB::raw('MONTH(notif.created_at)'),
-            'mas.event_type_name',
-            'mas.event_type_id'
-        )
-        ->orderBy(DB::raw('MONTH(notif.created_at)'))
-        ->get()
-        ->map(function ($item) {
-            $item->month_name = Carbon::create()->month($item->month)->format('F');
-            return $item;
-        });
-}
 
 
 

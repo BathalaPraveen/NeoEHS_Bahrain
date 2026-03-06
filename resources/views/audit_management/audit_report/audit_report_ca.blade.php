@@ -916,7 +916,7 @@
         const employeeData = @json(
             $employee->map(function ($emp) {
                 return [
-                    'id' => encryptId($emp->user_id),
+                    'user_id' => encryptId($emp->user_id),
                     'emp_name' => $emp->emp_name,
                 ];
             }));

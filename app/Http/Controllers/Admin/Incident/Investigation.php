@@ -135,16 +135,37 @@ class Investigation extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-                            if ($row->ins_app_status == 4) {
-                                $btn .= ' <a href="' . admin_url('incident/investigation/investigate/' . encryptId($row->incident_investigation_id)) . '" class="" title="Investigate">
+                            $user_id = Auth::id();
+                            $user = Auth::user();
+                            $user_type = $user->role;
+                            $status = $row->ins_app_status;
+                            $url = '';
+                            $canAct = false;
+
+                            if ($status == 4 && ($user_type == ROLE_SUPERADMIN || $row->lead_investigator_id == $user_id)) {
+                                $canAct = true;
+                            }
+                            elseif (in_array($status, [13, 9]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_REVIEWER])) {
+                                $canAct = true;
+                            }
+                            elseif (in_array($status, [6, 11]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_VERIFIER])) {
+                                $canAct = true;
+                            }
+                            elseif (in_array($status, [8, 7]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_APPROVAL])) {
+                                $canAct = true;
+                            }
+                            if ($canAct) {
+                                if ($status == 4) {
+                                    $url = admin_url('incident/investigation/investigate/' . encryptId($row->incident_investigation_id));
+                                } else {
+                                    $url = admin_url('incident/investigation/investigate_approve/' . encryptId($row->incident_investigation_id));
+                                }
+
+                                $btn .= '<a href="' . $url . '" title="Take Action">
                                             <i class="fa fa-search" style="color:blue !important;"></i>
                                         </a>';
                             }
-                            if ($row->ins_app_status !== 4 && $row->ins_app_status !== 12) {
-                                $btn .= ' <a href="' . admin_url('incident/investigation/investigate_approve/' . encryptId($row->incident_investigation_id)) . '" class="" title="Investigate">
-                                            <i class="fa fa-search" style="color:blue !important;"></i>
-                                        </a>';
-                            }
+
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('incident/investigation/view/' . encryptId($row->incident_investigation_id)) . '" class="" title="View">
                                 <i class="fa-solid fa-eye"></i>
@@ -175,13 +196,13 @@ class Investigation extends Controller
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $incidenttype  = $this->event_type->select('event_type_id', 'event_type_name')->where('event_type_status', '1')->get();
         $incidentStatus  = $this->inc_status
-        ->select('inc_notify_status_id', 'inc_form_status_name')
-        ->where('status', '1')
-        ->get()
-        ->map(function ($item) {
-            $item->inc_form_status_name = strip_tags($item->inc_form_status_name);
-            return $item;
-        });
+            ->select('inc_notify_status_id', 'inc_form_status_name')
+            ->where('status', '1')
+            ->get()
+            ->map(function ($item) {
+                $item->inc_form_status_name = strip_tags($item->inc_form_status_name);
+                return $item;
+            });
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -503,7 +524,7 @@ class Investigation extends Controller
             $Empdepthead  = $this->employee->emp_depthead();
             $details['injempDetails'] = $this->invest_emp_det->getempdetails($incident_investigation_id);
             $details['injcontDetails'] = $this->invest_con_det->getempdetails($incident_investigation_id);
-// dd($details['injempDetails']);
+            // dd($details['injempDetails']);
             $IncidentPermission = INCPERM;
             $user_type = $user->role;
 

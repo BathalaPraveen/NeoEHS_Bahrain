@@ -1,33 +1,26 @@
 @extends('admin.layouts.layout')
 @section('title', 'Dashboard')
 @section('header', 'Dashboard')
-
 @section('pageurl', admin_url('dashboard'))
-
 @push('style')
     <style>
         body {
             background-color: #f4f6f9;
         }
-
         .dashboard-header {
             background-color: #ffffff;
             box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
             padding: 20px;
             border-radius: 8px;
         }
-
         .dashboard-header h4 {
             font-size: 24px;
             color: #333;
             margin: 0;
         }
-
     </style>
 @endpush
-
 @section('content')
-
      <div class="main-content app-content">
         <div class="container-fluid" style="padding: 30px 20px;">
             <!-- Welcome Header -->
@@ -40,12 +33,9 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
-
 @endsection
-
 @push('scripts')
     <script>
         function redirectopermanage(link) {
@@ -54,4 +44,3 @@
         }
     </script>
 @endpush
-

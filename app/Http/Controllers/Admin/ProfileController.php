@@ -14,6 +14,15 @@ class ProfileController extends Controller
 
         return view('admin.profile_settings.profile');
     }
+public function updateTwoFactor(Request $request)
+{
+    $user = Auth::user();
 
+    $user->is_twoFactor = $request->is_twoFactor;
+
+    $user->save();
+
+    return back()->with('success','Two Factor Authentication updated');
+}
 
 }
