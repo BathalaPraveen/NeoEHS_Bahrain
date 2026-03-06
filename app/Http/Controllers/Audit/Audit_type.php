@@ -199,4 +199,22 @@ class Audit_type extends Controller
             report($ex);
         }
     }
+
+        public function CatUniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $audit_type = $request->audit_type;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->audit_type->uniqueCheck($audit_type);
+            } else {
+                $id = decryptId($id);
+                $record = $this->audit_type->ExistuniqueCheck($audit_type, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 }

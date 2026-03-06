@@ -57,7 +57,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">Inspection Management</li>
-                            <li class="breadcrumb-item active">Inspection List</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">Inspection List</a></li>
                             <li class="breadcrumb-item" aria-current="page">View Inspection</li>
                         </ol>
                     </nav>

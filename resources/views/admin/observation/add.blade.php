@@ -379,7 +379,7 @@
             $('#obs_risk_id').val('').trigger('change');
         }
     }
-    
+
     $(document).ready(function() {
         toggleFields();
         $('#obs_type_id').on('change', function() {
@@ -643,11 +643,14 @@
         });
         $(".submit-buttons").on("click", function(e) {
             e.preventDefault();
+
             initializeValidation(false);
-            if ($("#observationadd").valid() && validateFieldGroup('.useeafterfix',
-                    'Image is required')) {
+
+            if ($("#observationadd").valid() && validateFieldGroup('.useeafterfix', 'Image is required')) {
+
                 $("#action_type").val(1);
-                $("#observationadd").submit();
+
+                showSwal(this, document.getElementById('observationadd'));
             }
         });
         $(document).on('change', '.useeafterfix', function() {

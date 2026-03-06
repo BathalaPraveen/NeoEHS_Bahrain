@@ -57,7 +57,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                            <li class="breadcrumb-item active">Safety Equipment Return List</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('safety/return/list') }}">Safety Equipment Return List</a></li>
                             <li class="breadcrumb-item" aria-current="page">View Return Equipment</li>
                         </ol>
                     </nav>

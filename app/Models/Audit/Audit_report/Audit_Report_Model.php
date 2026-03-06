@@ -588,7 +588,7 @@ public function getTaskByMonth($company = null, $location = null, $unit = null, 
     }
 
     if (!empty($department)) {
-        $query->where(AUD_MAIN_FLOW . '.audit_dept_id', decryptId($department));
+        $query->where(AUD_PLAN . '.audit_dept_id', decryptId($department));
     }
     if (!empty($start_date)) {
         $startDate = Carbon::parse($start_date)
@@ -639,7 +639,7 @@ public function getTaskByMonth($company = null, $location = null, $unit = null, 
     }
 
     if (!empty($department_id)) {
-        $query->where(AUD_MAIN_FLOW . '.audit_dept_id', decryptId($department_id));
+        $query->where(AUD_PLAN . '.audit_dept_id', decryptId($department_id));
     }
     if (!empty($start_date)) {
         $startDate = Carbon::parse($start_date)

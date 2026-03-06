@@ -106,7 +106,7 @@
             <td class="label-cell">Assignee Name</td>
             <td class="value-cell">{{ getUsername($status->fk_atar_assigner_login_id) }}</td>
             <td class="label-cell">Assignee Role</td>
-            <td class="value-cell">{{ getUsername($status->fk_atar_assigner_role_id) }}</td>
+            <td class="value-cell">{{ getUserRoleName($status->fk_atar_assigner_role_id) }}</td>
         </tr>
         <tr>
             <td class="label-cell">Submitted Date</td>
