@@ -146,7 +146,7 @@ Route::middleware(['securityheader'])->group(function () {
         Route::middleware(['islogin', 'language'])->group(function () {
             Route::get('home', [HomePageImageController::class, 'index'])->name('home');
             Route::get('profile', [ProfileController::class, 'index']);
-            Route::post('profile/update-twofa', [ProfileController::class,'updateTwoFactor']);
+            Route::post('profile/update-twofa', [ProfileController::class, 'updateTwoFactor']);
             Route::post('profile/image/update', [AdminController::class, 'profileUpdate']);
             Route::post('update', [AdminController::class, 'Update']);
             Route::post('profile/password/update', [AdminController::class, 'changeProfilePassword']);
@@ -441,6 +441,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [Observation_Activities_Controller::class, 'delete'])->middleware('role:type_of_activities,delete');
                 Route::get('/export/excel', [Observation_Activities_Controller::class, 'exportExcel']);
                 Route::get('/export/pdf', [Observation_Activities_Controller::class, 'exportPdf']);
+                Route::post('/unique', [Observation_Activities_Controller::class, 'Uniquecheck']);
             });
             /**
              * Observation
