@@ -58,7 +58,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Project Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Project List</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('project_management/project/list') }}">Project List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Project Acknowldgement</li>
                         </ol>
                     </nav>
