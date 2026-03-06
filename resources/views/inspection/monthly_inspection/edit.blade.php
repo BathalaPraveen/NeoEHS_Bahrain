@@ -166,8 +166,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">Inspection Management</li>
-                            <li class="breadcrumb-item active">Monthly Inspection List</li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Monthly Inspection</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">Inspection List</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Edit Inspection</li>
                         </ol>
                     </nav>
                 </div>
@@ -183,7 +183,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Monthly Inspection</h5>
+                                            <h5 class="card-title">Edit Inspection</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -1020,7 +1020,7 @@
 
             <!-- FOOTER -->
             <div class="modal-footer text-center">
-              
+
             </div>
 
         </div>

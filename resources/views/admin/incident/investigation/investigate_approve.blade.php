@@ -129,7 +129,7 @@
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Incident</li>
-                        <li class="breadcrumb-item" aria-current="page">Investigation</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/investigation/list') }}">Investigation</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Edit Incident Investigation</li>
                     </ol>
                 </nav>
@@ -1797,9 +1797,9 @@
                                         </div>
                                     </div>
                                     @if (
-                                    $inc_nodif_data->ins_app_status == 7 || 
-                                    $inc_nodif_data->ins_app_status == 5 || 
-                                    $inc_nodif_data->ins_app_status == 0 || 
+                                    $inc_nodif_data->ins_app_status == 7 ||
+                                    $inc_nodif_data->ins_app_status == 5 ||
+                                    $inc_nodif_data->ins_app_status == 0 ||
                                     $inc_nodif_data->ins_app_status == null
                                 )
                                 <hr>
@@ -1807,10 +1807,10 @@
 
                                     <input type="hidden" name="SUMBIT_PROCESS" id="SUMBIT_PROCESS" value="1">
 
-                                    <input class="form-control STATUS_PROCESS" 
+                                    <input class="form-control STATUS_PROCESS"
                                         type="hidden"
                                         value=""
-                                        name="STATUS_PROCESS" 
+                                        name="STATUS_PROCESS"
                                         id="STATUS_PROCESS" />
 
                                     {{-- Submit Button --}}
