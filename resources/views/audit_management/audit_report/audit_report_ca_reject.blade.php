@@ -698,9 +698,9 @@
                                                                                                     </option>
                                                                                                     @foreach ($employee as $emp_name)
                                                                                                         <option
-                                                                                                            value="{{ encryptId($emp_name->id) }}"
+                                                                                                            value="{{ encryptId($emp_name->user_id) }}"
                                                                                                             data-name="{{ $emp_name->emp_name }}"
-                                                                                                            {{ $emp_name->id == $capa->action_by ? 'selected' : '' }}>
+                                                                                                            {{ $emp_name->user_id == $capa->action_by ? 'selected' : '' }}>
                                                                                                             {{ $emp_name->emp_name }}
                                                                                                         </option>
                                                                                                     @endforeach
@@ -902,9 +902,9 @@
                                                                                                     Select</option>
                                                                                                 @foreach ($employee as $emp_name)
                                                                                                     <option
-                                                                                                        value="{{ encryptId($emp_name->id) }}"
+                                                                                                        value="{{ encryptId($emp_name->user_id) }}"
                                                                                                         data-name="{{ $emp_name->emp_name }}"
-                                                                                                        {{ $emp_name->id == $item->action_by ? 'selected' : '' }}>
+                                                                                                        {{ $emp_name->user_id == $item->action_by ? 'selected' : '' }}>
                                                                                                         {{ $emp_name->emp_name }}
                                                                                                     </option>
                                                                                                 @endforeach
@@ -940,7 +940,7 @@
                                                                                             </option>
                                                                                             @foreach ($employee as $emp_name)
                                                                                                 <option
-                                                                                                    value="{{ encryptId($emp_name->id) }}"
+                                                                                                    value="{{ encryptId($emp_name->user_id) }}"
                                                                                                     data-name="{{ $emp_name->emp_name }}">
                                                                                                     {{ $emp_name->emp_name }}
                                                                                                 </option>
@@ -1011,9 +1011,9 @@
                                                                                                     Select</option>
                                                                                                 @foreach ($employee as $emp_name)
                                                                                                     <option
-                                                                                                        value="{{ encryptId($emp_name->id) }}"
+                                                                                                        value="{{ encryptId($emp_name->user_id) }}"
                                                                                                         data-name="{{ $emp_name->emp_name }}"
-                                                                                                        {{ $emp_name->id == $item->action_by ? 'selected' : '' }}>
+                                                                                                        {{ $emp_name->user_id == $item->action_by ? 'selected' : '' }}>
                                                                                                         {{ $emp_name->emp_name }}
                                                                                                     </option>
                                                                                                 @endforeach
@@ -1049,7 +1049,7 @@
                                                                                             </option>
                                                                                             @foreach ($employee as $emp_name)
                                                                                                 <option
-                                                                                                    value="{{ encryptId($emp_name->id) }}"
+                                                                                                    value="{{ encryptId($emp_name->user_id) }}"
                                                                                                     data-name="{{ $emp_name->emp_name }}">
                                                                                                     {{ $emp_name->emp_name }}
                                                                                                 </option>

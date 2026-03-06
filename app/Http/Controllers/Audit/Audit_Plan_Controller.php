@@ -142,7 +142,7 @@ class Audit_Plan_Controller extends Controller
             $audit_types = $this->audit_type->select('audit_id', 'audit_type')->where('audit_type_status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('d-m-Y H:i:s');
             $data = array(
@@ -366,7 +366,7 @@ class Audit_Plan_Controller extends Controller
             $audit_types = $this->audit_type->select('audit_id', 'audit_type')->where('audit_type_status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('d-m-Y H:i:s');
 
@@ -410,7 +410,7 @@ class Audit_Plan_Controller extends Controller
             $audit_types = $this->audit_type->select('audit_id', 'audit_type')->where('audit_type_status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('d-m-Y H:i:s');
             $audit_plan_data = $this->audit_plan->find($id);

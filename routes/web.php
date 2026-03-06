@@ -1245,6 +1245,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [Audit_type::class, 'delete']);
                 Route::get('/export/excel', [Audit_type::class, 'exportExcel']);
                 Route::get('/export/pdf', [Audit_type::class, 'exportPdf']);
+                Route::post('/unique', [Audit_type::class, 'CatUniquecheck']);
             });
             /**
              * Audit Management
