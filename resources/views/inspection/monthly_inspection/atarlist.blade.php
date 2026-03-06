@@ -130,11 +130,14 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <label class="form-label">Project </label>
-                                            <select name="insp_project_id" id="insp_project_id"
+                                           <select name="insp_project_id" id="insp_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Project </option>
-                                                <option value="{{ encryptId(1) }}">1100MWac AHK Solar PV Independent Power
-                                                    Plant</option>
+                                                <option value="">Select Project</option> 
+                                                @foreach ($projectList as $project)
+                                                <option value="{{ encryptId($project->id) }}">
+                                                    {{ $project->project_name }}
+                                                </option>
+                                                @endforeach
                                             </select>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input d-none">

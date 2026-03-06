@@ -1910,7 +1910,6 @@
             });
         }
 
-<<<<<<< Updated upstream
         var excavationMonthchart = null;
         function DisplayExcavationPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
             var url = "{{ admin_url('ptw/dashboard/ExcavationPermitMonth') }}";
@@ -2187,8 +2186,6 @@
             });
         }
 
-=======
->>>>>>> Stashed changes
 
 
         $(document).on('change', '#company_id', function() {

@@ -288,6 +288,32 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
+    public function SubuniqueCheck(Request $request)
+    {
+        if ($request->ajax()) {
+
+            if (!$request->cat_id) {
+                return response()->json(true);
+            }
+
+            $sub_cat = trim($request->sub_cat);
+            $category = decryptId($request->cat_id);
+
+            $id = $request->id ?? null;
+
+            $query = $this->subcat
+                ->whereRaw('LOWER(subcategory) = ?', [strtolower($sub_cat)])
+                ->where('fk_cat_id', $category);
+
+            if ($id) {
+                $query->where('id', '!=', decryptId($id));
+            }
+
+            $exists = $query->exists();
+
+            return response()->json(!$exists);
+        }
+    }
     public function sub_store(Request $request)
     {
         try {
@@ -664,6 +690,29 @@ class Chem_Master_Controller extends Controller
             return view('chemical.chemical.edit', $data);
         } catch (Exception $error) {
             report($error->getMessage());
+        }
+    }
+    public function chemicalUnique(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $chemical = trim($request->chemical);
+            $cat = decryptId($request->cat_id);
+            $subcat = $request->subcat_id;
+            $chemId = $request->chem_id;
+
+            $query = $this->chemical
+                ->whereRaw('LOWER(chemical) = ?', [strtolower($chemical)])
+                ->where('fk_cat_id', $cat)
+                ->where('fk_subcat_id', $subcat);
+
+            if (!empty($chemId)) {
+                $query->where('id', '!=', $chemId);
+            }
+
+            $exists = $query->exists();
+
+            return response()->json(!$exists);
         }
     }
     public function chemical_update(Request $request)

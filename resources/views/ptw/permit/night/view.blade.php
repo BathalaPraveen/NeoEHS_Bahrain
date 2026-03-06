@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Lifting Permit')
+@section('title', 'View Night Permit')
 @section('pageurl', admin_url('ptw/night_work_permit_list'))
 @push('style')
     <style>
@@ -71,8 +71,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">PTW</li>
-                            <li class="breadcrumb-item">Lifting Permit List</li>
-                            <li class="breadcrumb-item" aria-current="page">View Lifting Permit</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/night_work_permit_list') }}">Night Permit List</a></li>
+                            <li class="breadcrumb-item" aria-current="page">View Night Permit</li>
                         </ol>
                     </nav>
                 </div>
@@ -87,7 +87,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Lifting Permit</h5>
+                                            <h5 class="card-title">View Night Permit</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -413,7 +413,7 @@
 
                                                                 {{-- DESCRIPTION --}}
                                                                 <td>
-                                                                    {{ $hira->desc ?? '-' }}
+                                                                    {{ strip_tags($hira->desc) ?? '-' }}
                                                                 </td>
 
                                                                 {{-- IMAGE / DOCUMENT --}}
@@ -971,8 +971,11 @@
                                                 // dd($approvedBy);
                                                 $userRoleId = getUserRoleId($user_id);
                                             @endphp
-                                            @if (array_intersect($userRoleId, $Permit_Permission['reviewer']) ||
-                                                    (array_intersect($userRoleId, $Permit_Permission['view_supadmin']) && $ptw_night_main->ptw_app_status == 1))
+                                              @if (
+                                                    (array_intersect($userRoleId, $Permit_Permission['reviewer']) ||
+                                                    array_intersect($userRoleId, $Permit_Permission['view_supadmin']))
+                                                    && $ptw_night_main->ptw_app_status == 1
+                                                )
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                     <div class="container-bg p-9">
                                                         <h5>Permit Reviewer Approval</h5>
