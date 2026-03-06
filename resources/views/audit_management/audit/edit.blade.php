@@ -860,13 +860,16 @@
                     $("#auditadd").submit();
                 }
             });
+           
             $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();
+                e.stopImmediatePropagation();
                 clearValidationErrors();
                 initializeValidation(false);
                 if ($("#auditadd").valid()) {
                     $("#action_type").val(1);
-                    $("#auditadd").submit();
+                    $(this).off("click");   
+                    this.click();          
                 }
             });
 

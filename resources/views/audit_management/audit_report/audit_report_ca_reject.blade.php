@@ -1758,11 +1758,13 @@
                 if (!isValid) scrollToFirstError();
                 return isValid;
             }
-            $(".submit-buttons").on("click", function(e) {
+           $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();
+                e.stopImmediatePropagation();
                 if (validateForm(false)) {
                     $("#action_type").val(2);
-                    $("#observationadd").submit();
+                    $(this).off("click");   
+                    this.click();         
                 }
             });
             $("#drafted").on("click", function(e) {
