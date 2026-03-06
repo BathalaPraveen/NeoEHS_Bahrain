@@ -80,7 +80,7 @@
                                                             Chemicals
                                                             <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                 id="">
-                                                                <i class="fa fa-plus-square"> Add More</i>
+                                                                <i class="fa fa-plus-square"> </i> Add More
                                                             </span>
                                                         </label>
                                                         <div class="col-md-12 mt-3 equip_box">
@@ -161,11 +161,7 @@
         });
 
         $(document).ready(function() {
-            $(document).on('submit', '#chemical_data', function(e) {
-                e.preventDefault();
-            });
-
-
+      
             $('#chemical_data').validate({
                 rules: {
                     cat_id: {
@@ -174,14 +170,30 @@
                     subcat_id: {
                         required: true,
                     },
-                    'chemical[0]': {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 20,
-                        normalizer: function(value) {
-                            return $.trim(value);
-                        },
+                   'chemical[0]': {
+                    required: true,
+                    minlength: 3,
+                    maxlength: 20,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('chemical/chem/unique') }}",
+                        type: "POST",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            chemical: function () {
+                                return $('input[name="chemical[0]"]').val();
+                            },
+                            cat_id: function () {
+                                return $('#cat_id').val();
+                            },
+                            subcat_id: function () {
+                                return $('#subcat_id').val();
+                            }
+                        }
                     }
+                }
                 },
                 messages: {
                     cat_id: {
@@ -193,7 +205,9 @@
                     'chemical[0]': {
                         required: "Chemical is required",
                         minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters"
+                        maxlength: "Maximum 20 characters",
+                        uniqueChemical: "Duplicate chemical not allowed",
+                        remote: "Chemical already exists"
                     }
                 },
                 errorElement: 'span',
@@ -268,16 +282,35 @@
 
 
                 $(`input[name="chemical[${id}]"]`).rules("add", {
+                   
                     required: true,
                     minlength: 3,
                     maxlength: 20,
                     normalizer: function(value) {
                         return $.trim(value);
                     },
+                    remote: {
+                        url: "{{ admin_url('chemical/chem/unique') }}",
+                        type: "POST",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            chemical: function () {
+                                return $(`input[name="chemical[${id}]"]`).val();
+                            },
+                            cat_id: function () {
+                                return $('#cat_id').val();
+                            },
+                            subcat_id: function () {
+                                return $('#subcat_id').val();
+                            }
+                        }
+                    },
                     messages: {
                         required: "Chemical is required",
-                        minlength: "Please enter at least 3 characters",
-                        maxlength: "Maximum 20 characters"
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        uniqueChemical: "Duplicate chemical not allowed",
+                        remote: "Chemical already exists"
                     }
                 });
                 $(`input[name="useeafterfix[]"]`).last().on('change', function() {

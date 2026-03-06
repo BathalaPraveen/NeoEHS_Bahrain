@@ -84,7 +84,7 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    AUDIT ATAR DETAILS - {{ $AuditMainData->nc_id }}
+                    AUDIT ATAR DETAILS - {{ $AuditMainData->audit_id }}
                 </td>
             </tr>
         </table>
@@ -128,10 +128,55 @@
                     {{ getUnitname(isset($AuditMainData->audit_loc_id) ? $AuditMainData->audit_loc_id : '-') }}</td>
             </tr>
         </table>
+
+         <table class="info-table">
+            <tr>
+                <td colspan="4" class="section-header">
+                   Audit Operational Details
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Department</td>
+                <td class="value-cell">  {{ getDepartment($AuditReportData->audit_dept_id) ?? '-' }}</td>
+                <td class="label-cell">Start Date</td>
+                <td class="value-cell">
+                   {{ Displaydateformat($AuditReportData->start_date) ?? '-' }}
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">End Date</td>
+                <td class="value-cell"> {{ Displaydateformat($AuditReportData->end_date) ?? '-' }}</td>
+                <td class="label-cell">Time</td>
+                <td class="value-cell">
+                   {{ Displaytimeformat($AuditReportData->time) ?? '-' }}
+                </td>
+            </tr>
+            <tr>
+                <td class="label-cell">Auditor</td>
+                <td class="full-value-cell" colspan="4">  {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditor))) }}</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Lead Auditor</td>
+                <td class="full-value-cell" colspan="4"> {{ $AuditReportData->lead_auditor ? getUsername($AuditReportData->lead_auditor) : '-' }}</td>
+            </tr>
+             <tr>
+                <td class="label-cell">Auditee</td>
+                <td class="full-value-cell" colspan="4"> {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditee))) }}</td>
+            </tr>
+             <tr>
+                <td class="label-cell">Lead Auditee</td>
+                <td class="full-value-cell" colspan="4"> {{ $AuditReportData->lead_auditee ? getUsername($AuditReportData->lead_auditee) : '-' }}</td>
+            </tr>
+             <tr>
+                <td class="label-cell">Comment</td>
+                <td class="full-value-cell" colspan="4">   {{ $AuditReportData->comments ? $AuditReportData->comments : '-' }}</td>
+            </tr>
+        </table>
+
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Audit Details
+                 Audit Details
                 </td>
             </tr>
             <tr>
@@ -159,7 +204,13 @@
             </tr>
         </table>
         @if ($AatarCaData->audit_app_status > 1)
+
             <table class="info-table">
+                <tr>
+                    <td colspan="4" class="section-header">
+                        Action Details
+                    </td>
+                </tr>
                 <thead>
                     <tr>
                         <th class="label-cell">S.No</th>

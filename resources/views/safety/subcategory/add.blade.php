@@ -39,7 +39,7 @@
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page">Sub Category List</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/subcat') }}">Sub Category List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Add Subcategory</li>
                         </ol>
                     </nav>

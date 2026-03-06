@@ -156,6 +156,8 @@ class Monthly_Controller extends Controller
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
+        $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
+        
         $risk_rating = [
             '1' => 'Low',
             '2' => 'Medium',
@@ -176,6 +178,7 @@ class Monthly_Controller extends Controller
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
+            'projectList' => $projectList,
             'inspection_category' => $inspection_category,
             'risk_rating' => $risk_rating,
             'insp_status_drop' => $insp_status_drop,
@@ -1128,6 +1131,7 @@ class Monthly_Controller extends Controller
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
+        $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
         $status_drop = [
             '' => 'Select Status',
             '1' => 'Waiting for CA Assign',
@@ -1148,6 +1152,7 @@ class Monthly_Controller extends Controller
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
+            'projectList' => $projectList,
             'inspection_category' => $inspection_category,
             'risk_rating' => $risk_rating,
             'employeeList' => $employeeList,

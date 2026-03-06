@@ -1246,6 +1246,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [Audit_type::class, 'delete']);
                 Route::get('/export/excel', [Audit_type::class, 'exportExcel']);
                 Route::get('/export/pdf', [Audit_type::class, 'exportPdf']);
+                Route::post('/unique', [Audit_type::class, 'CatUniquecheck']);
             });
             /**
              * Audit Management
@@ -1341,6 +1342,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/subcat/deletee',  [Chem_Master_Controller::class, 'subcat_delete']);
                 Route::get('/subcat/export/pdf', [Chem_Master_Controller::class, 'sub_exportPdf']);
                 Route::get('/subcat/export/excel', [Chem_Master_Controller::class, 'sub_ExportExcel']);
+                Route::post('/subcat/unique', [Chem_Master_Controller::class, 'SubuniqueCheck']);
 
                 //  chemical master
                 Route::get('/chemical', [Chem_Master_Controller::class, 'chemical_list']);
@@ -1354,6 +1356,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/update_delete',  [Chem_Master_Controller::class, 'update_delete']);
                 Route::get('/export/pdf', [Chem_Master_Controller::class, 'chemical_exportPdf']);
                 Route::get('/export/excel', [Chem_Master_Controller::class, 'chemical_ExportExcel']);
+                Route::post('/chem/unique', [Chem_Master_Controller::class, 'chemicalUnique']);
+                   
                 // sipplier equipment master
                 Route::get('/supplier', [Chem_Master_Controller::class, 'supplier_list']);
                 Route::post('/supplier', [Chem_Master_Controller::class, 'supplier_list']);

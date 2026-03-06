@@ -71,7 +71,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item active" aria-current="page">Atar List</li>
+                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('incident/atar/list') }}">Atar List</a></li>
                             <li class="breadcrumb-item" aria-current="page">Atar View</li>
                         </ol>
                     </nav>
@@ -631,7 +631,7 @@
                                                                     <span class="text-danger">{{ $message }}</span>
                                                                 @enderror
                                                             </div>
-                                                            
+
                                                             <div class="col-md-4 mb-3 status_post">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label require">Department

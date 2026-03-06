@@ -1,7 +1,7 @@
 @extends('admin.layouts.layout')
 
 @section('title', 'Add GWP – Risk Control Measures')
-@section('pageurl', admin_url('ptw/gtw/list'))
+@section('pageurl', admin_url('ptw/gwt_list'))
 
 @section('content')
 

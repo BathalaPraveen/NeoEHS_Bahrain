@@ -5062,7 +5062,6 @@ if (!function_exists('getHiraEmpIds')) {
         $Empautid = DB::table(MAS_EMP)
             ->where('status', 2)
             ->where('trash', 'NO')
-            ->where('project', $project)
             ->whereIn('user_role', $roleid)
             ->get();
 
