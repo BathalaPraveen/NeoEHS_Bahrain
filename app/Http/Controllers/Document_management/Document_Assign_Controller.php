@@ -184,7 +184,7 @@ class Document_Assign_Controller extends Controller
     {
         $deptId = $request->empId;
         $employeeList = $this->employee
-            ->select('id', 'emp_name')
+            ->select('user_id', 'emp_name')
             ->where('department', decryptId($deptId))
             ->where('trash', 'NO')
             ->get();

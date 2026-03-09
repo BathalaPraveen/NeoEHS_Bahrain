@@ -451,18 +451,18 @@ class Investigation extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
-            $Designation = getUserdesignation($user_id);
-            $Desig_id = getdesignationid($user_id);
+            $Designation = getUserdesignation($user->designation_id);
+            $Desig_id =$user->designation_id;
             $incident_investigation_id = decryptId($request->incident_investigation_id);
             $investigation_data = $this->investigation->find($incident_investigation_id);
             $incident_id = $investigation_data->incident_notify_id;
             $inc_nodif_data = $this->inc_notif->find($incident_id);
             $investigation_emp = $this->inv_tem->getempdetails($incident_id);
             $inc_class = $this->inc_class->select('classfication_mst_id', 'classfication_name')->get()->toArray();
-            $employee  = $this->employee->emp_with_des();
+            $employee  = $this->employee->emp_with_des($inc_nodif_data->company_id);
 
-            $Empdetailswithdept = $this->employee->emp_with_dept();
-            $Empdepthead  = $this->employee->emp_depthead();
+            $Empdetailswithdept = $this->employee->emp_with_dept($inc_nodif_data->company_id);
+            $Empdepthead  = $this->employee->emp_depthead($inc_nodif_data->company_id);
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -481,6 +481,7 @@ class Investigation extends Controller
                 'Empdetailswithdept' => $Empdetailswithdept,
                 'Empdepthead' => $Empdepthead,
             );
+
             return view('admin.incident.investigation.investigate', $data);
         } catch (Exception $ex) {
             dd($ex);
@@ -506,7 +507,8 @@ class Investigation extends Controller
             $inc_nodif_data = $this->inc_notif->find($incident_id);
             $investigation_emp = $this->inv_tem->getempdetails($incident_investigation_id);
             $inc_class = $this->inc_class->select('classfication_mst_id', 'classfication_name')->get()->toArray();
-            $employee  = $this->employee->emp_with_des();
+            $employee  = $this->employee->emp_with_des($inc_nodif_data->company_id);
+
 
             $details['IncidentInvestigationData'] = $this->investigation->find($incident_investigation_id);
             $details['superiorAllDetails'] = $this->ins_sup->getempdetails($incident_investigation_id);
@@ -520,8 +522,8 @@ class Investigation extends Controller
             $details['rootUpload'] = $this->ins_att->getrootdetails($incident_investigation_id)->first();
             $incClassification = $details['IncidentInvestigationData']['inc_classification'] ?? null;
             $checkClassify = $incClassification ? explode(',', $incClassification) : [];
-            $Empdetailswithdept = $this->employee->emp_with_dept();
-            $Empdepthead  = $this->employee->emp_depthead();
+            $Empdetailswithdept = $this->employee->emp_with_dept($inc_nodif_data->company_id);
+            $Empdepthead  = $this->employee->emp_depthead($inc_nodif_data->company_id);
             $details['injempDetails'] = $this->invest_emp_det->getempdetails($incident_investigation_id);
             $details['injcontDetails'] = $this->invest_con_det->getempdetails($incident_investigation_id);
             // dd($details['injempDetails']);
