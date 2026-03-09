@@ -35,9 +35,9 @@
         }
 
         /*.card-header{
-                                            color: #fff;
-                                            background-color: ##203669;
-                                        }*/
+                                                color: #fff;
+                                                background-color: ##203669;
+                                            }*/
         .card-header {
             background-color: #203669 !important;
         }
@@ -83,7 +83,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</li></a>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</li></a>
                             <li class="breadcrumb-item active" aria-current="page">Incident Reporting Edit</li>
                         </ol>
                     </nav>
@@ -274,7 +275,7 @@
                                                                     data-trigger="fileinput"
                                                                     style="width: 200px; height: 150px;">
                                                                     @if (Str::endsWith($photo->file_ext, ['jpg', 'jpeg', 'png']))
-                                                                        <img src="{{ asset('/' .$photo->file_path) }}"
+                                                                        <img src="{{ asset('/' . $photo->file_path) }}"
                                                                             alt="Attachment">
                                                                     @else
                                                                         <img src="{{ asset('public/assets/images/file_icon.png') }}"
@@ -339,22 +340,15 @@
                                                     @foreach ($Incidentemployee as $index => $emp)
                                                         <tr id="RowInterView{{ $i }}">
                                                             <td>
+
                                                                 <select class="form-control invesPersonName select2"
                                                                     name="personDatas[{{ $i }}][perEmployeeName]"
                                                                     id="empSelect{{ $i }}"
-                                                                    data-index="{{ $i }}">
-                                                                    <option value="">Select - Emp
-                                                                    </option>
-                                                                    @foreach ($employee as $em)
-                                                                        <option value="{{ $em->user_id }}"
-                                                                            data-empid="{{ $em->emp_id }}"
-                                                                            data-role="{{ $em->designation_name }}"
-                                                                            data-roleid="{{ $em->designation_id }}"
-                                                                            data-phone="{{ $em->mobile_no }}"
-                                                                            {{ $em->user_id == $emp->emp_name ? 'selected' : '' }}>
-                                                                            {{ $em->emp_name }}
-                                                                        </option>
-                                                                    @endforeach
+                                                                    data-index="{{ $i }}"
+                                                                    data-selected="{{ $emp->emp_name }}">
+
+                                                                    <option value="">Select - Emp</option>
+
                                                                 </select>
                                                             </td>
                                                             <td>
@@ -719,120 +713,172 @@
             </div>
             <!--end row-->
         </div>
-    @stop
-    @push('script')
-        <script type="text/javascript" nonce="projectcab">
-            $('.clockpicker').clockpicker({
-                autoclose: true
-            });
-            $(".select2").select2();
-            $(document).ready(function() {
-                var initialCompanyId = $('#cont_company').val();
-                var preselectedLocationId = "{{ encryptId($inc_nodif_data->specific_location_id) ?? '0' }}";
-                var preselectedUnitId = "{{ encryptId($inc_nodif_data->location_id) ?? '0' }}";
-                var preselectedDepartmentId = "{{ encryptId($inc_nodif_data->dept_id) ?? '0' }}";
-                if (initialCompanyId) {
-                    fetchLocations(initialCompanyId, preselectedLocationId, function() {
-                        var cont_location = preselectedLocationId;
-                        fetchUnits(cont_location, preselectedUnitId, function() {
-                            var cont_unit = preselectedUnitId;
-                            fetchDepartments(cont_unit, preselectedDepartmentId);
-                        });
-                    });
-                }
-                $('#cont_company').on('change', function() {
-                    var cont_company = $(this).val();
-                    fetchLocations(cont_company, preselectedLocationId, function() {
-                        $('#cont_location').trigger('change');
-                    });
-                });
-                $('#cont_location').on('change', function() {
-                    var cont_location = $(this).val();
+    </div>
+    </div>
+    </div>
+@stop
+@push('script')
+    <script type="text/javascript" nonce="projectcab">
+        $('.clockpicker').clockpicker({
+            autoclose: true
+        });
+        $(".select2").select2();
+        $(document).ready(function() {
+            loadEmployees();
+        });
+        $(document).ready(function() {
+            var initialCompanyId = $('#cont_company').val();
+            var preselectedLocationId = "{{ encryptId($inc_nodif_data->specific_location_id) ?? '0' }}";
+            var preselectedUnitId = "{{ encryptId($inc_nodif_data->location_id) ?? '0' }}";
+            var preselectedDepartmentId = "{{ encryptId($inc_nodif_data->dept_id) ?? '0' }}";
+            if (initialCompanyId) {
+                fetchLocations(initialCompanyId, preselectedLocationId, function() {
+                    var cont_location = preselectedLocationId;
                     fetchUnits(cont_location, preselectedUnitId, function() {
-                        $('#cont_unit').trigger('change');
+                        var cont_unit = preselectedUnitId;
+                        fetchDepartments(cont_unit, preselectedDepartmentId);
                     });
                 });
-                $('#cont_unit').on('change', function() {
-                    var cont_unit = $(this).val();
-                    fetchDepartments(cont_unit, preselectedDepartmentId, function() {
-                        $('#cont_dept').trigger('change');
-                    });
+            }
+            $('#cont_company').on('change', function() {
+                var cont_company = $(this).val();
+                fetchLocations(cont_company, preselectedLocationId, function() {
+                    $('#cont_location').trigger('change');
                 });
-
-                function fetchLocations(cont_company, preselectedLocationId, callback) {
-                    if (cont_company) {
-                        $.ajax({
-                            url: "{{ admin_url('location/ajax-list/') }}" + cont_company + '/' +
-                                preselectedLocationId,
-                            type: 'GET',
-                            dataType: 'json',
-                            success: function(data) {
-                                $('#cont_location').empty().append(
-                                    '<option value="">Select Location</option>');
-                                $.each(data, function(key, value) {
-                                    var selected = (value.id == preselectedLocationId) ?
-                                        'selected' : '';
-                                    $('#cont_location').append('<option value="' + value.id + '" ' +
-                                        selected + '>' + value.name + '</option>');
-                                });
-                                if (callback) callback();
-                            }
-                        });
-                    } else {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
-                    }
-                }
-
-                function fetchUnits(cont_location, preselectedUnitId, callback) {
-                    if (cont_location) {
-                        $.ajax({
-                            url: "{{ admin_url('unit/ajax-list/') }}" + cont_location + '/' +
-                                preselectedUnitId,
-                            type: 'GET',
-                            dataType: 'json',
-                            success: function(data) {
-                                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-                                $.each(data, function(key, value) {
-                                    var selected = (value.id == preselectedUnitId) ? 'selected' :
-                                        '';
-                                    $('#cont_unit').append('<option value="' + value.id + '" ' +
-                                        selected + '>' + value.name + '</option>');
-                                });
-                                if (callback) callback();
-                            }
-                        });
-                    } else {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-                    }
-                }
-
-                function fetchDepartments(cont_unit, preselectedDepartmentId, callback) {
-                    if (cont_unit) {
-                        $.ajax({
-                            url: "{{ admin_url('department/ajax-list/') }}" + cont_unit + '/' +
-                                preselectedDepartmentId,
-                            type: 'GET',
-                            dataType: 'json',
-                            success: function(data) {
-                                $('#cont_dept').empty().append(
-                                    '<option value="">Select Department</option>');
-                                $.each(data, function(key, value) {
-                                    var selected = (value.id == preselectedDepartmentId) ?
-                                        'selected' : '';
-                                    $('#cont_dept').append('<option value="' + value.id + '" ' +
-                                        selected + '>' + value.name + '</option>');
-                                });
-                                if (callback) callback();
-                            }
-                        });
-                    } else {
-                        $('#cont_dept').empty().append('<option value="">Select Department</option>');
-                    }
-                }
             });
-            $(document).on('click', '.addMorcerti', function(e) {
-                e.preventDefault();
-                let newFields = `
+            $('#cont_location').on('change', function() {
+                var cont_location = $(this).val();
+                fetchUnits(cont_location, preselectedUnitId, function() {
+                    $('#cont_unit').trigger('change');
+                });
+            });
+            $('#cont_unit').on('change', function() {
+                var cont_unit = $(this).val();
+                fetchDepartments(cont_unit, preselectedDepartmentId, function() {
+                    $('#cont_dept').trigger('change');
+                });
+            });
+
+            function fetchLocations(cont_company, preselectedLocationId, callback) {
+                if (cont_company) {
+                    $.ajax({
+                        url: "{{ admin_url('location/ajax-list/') }}" + cont_company + '/' +
+                            preselectedLocationId,
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function(data) {
+                            $('#cont_location').empty().append(
+                                '<option value="">Select Location</option>');
+                            $.each(data, function(key, value) {
+                                var selected = (value.id == preselectedLocationId) ?
+                                    'selected' : '';
+                                $('#cont_location').append('<option value="' + value.id + '" ' +
+                                    selected + '>' + value.name + '</option>');
+                            });
+                            if (callback) callback();
+                        }
+                    });
+                } else {
+                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                }
+            }
+
+            function fetchUnits(cont_location, preselectedUnitId, callback) {
+                if (cont_location) {
+                    $.ajax({
+                        url: "{{ admin_url('unit/ajax-list/') }}" + cont_location + '/' +
+                            preselectedUnitId,
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function(data) {
+                            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                            $.each(data, function(key, value) {
+                                var selected = (value.id == preselectedUnitId) ? 'selected' :
+                                    '';
+                                $('#cont_unit').append('<option value="' + value.id + '" ' +
+                                    selected + '>' + value.name + '</option>');
+                            });
+                            if (callback) callback();
+                        }
+                    });
+                } else {
+                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                }
+            }
+
+            function fetchDepartments(cont_unit, preselectedDepartmentId, callback) {
+                if (cont_unit) {
+                    $.ajax({
+                        url: "{{ admin_url('department/ajax-list/') }}" + cont_unit + '/' +
+                            preselectedDepartmentId,
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function(data) {
+                            $('#cont_dept').empty().append(
+                                '<option value="">Select Department</option>');
+                            $.each(data, function(key, value) {
+                                var selected = (value.id == preselectedDepartmentId) ?
+                                    'selected' : '';
+                                $('#cont_dept').append('<option value="' + value.id + '" ' +
+                                    selected + '>' + value.name + '</option>');
+                            });
+                            if (callback) callback();
+                        }
+                    });
+                } else {
+                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                }
+            }
+        });
+
+      function loadEmployees() {
+
+    $.ajax({
+        url: "{{ admin_url('incident/reporting/employee/ajax-list') }}",
+        type: "GET",
+        dataType: "json",
+        success: function(data) {
+
+            $('.invesPersonName').each(function() {
+
+                let selectBox = $(this);
+
+                // if employees already loaded, skip
+                if (selectBox.children('option').length > 1) {
+                    return;
+                }
+
+                let selectedVal = selectBox.data('selected');
+
+                // selectBox.append('<option value="">Select - Emp</option>');
+
+                $.each(data, function(key, value) {
+
+                    let selected = (selectedVal == value.user_id) ? 'selected' : '';
+
+                    selectBox.append(
+                        '<option value="' + value.user_id + '" ' + selected +
+                        ' data-empid="' + value.emp_id + '" ' +
+                        ' data-role="' + value.designation_name + '" ' +
+                        ' data-roleid="' + value.designation_id + '" ' +
+                        ' data-phone="' + value.mobile_no + '">' +
+                        value.emp_name +
+                        '</option>'
+                    );
+
+                });
+
+                selectBox.trigger('change');
+
+            });
+
+        }
+    });
+
+}
+        $(document).on('click', '.addMorcerti', function(e) {
+            e.preventDefault();
+            let newFields = `
             <div class="col-sm-4 mt-0">
                 <span class="float-right removeCertinew"><i class="fa-solid fa-trash"></i></span>
                 <div class="form-group form-input">
@@ -853,103 +899,115 @@
                 </div>
             </div>
         `;
-                $('.competency-details .row').append(newFields);
+            $('.competency-details .row').append(newFields);
+        });
+        $(document).on('click', '.removeCertinew', function() {
+            $(this).closest('.col-sm-4').remove();
+        });
+        $(document).on('change', '.invesPersonName', function() {
+            let index = $(this).data('index');
+            let selected = $(this).find('option:selected');
+
+            let empId = selected.data('empid') || '';
+            let role = selected.data('role') || '';
+            let roleId = selected.data('roleid') || '';
+            let phone = selected.data('phone') || '';
+
+            $('#personEmpIds' + index).val(empId);
+            $('#perJobTitle' + index).val(role);
+            $('#personJobTitleId' + index).val(role);
+            $('#perMobile' + index).val(phone);
+        });
+
+
+        $(function() {
+            var scntDiv = $('.personInterTable tbody');
+            var i = {{ count($Incidentemployee) }}; // Start counter from existing rows count
+
+            // Add row
+            $(document).on('click', '.editPersonInter', function() {
+                if (i < 10) {
+                    let html = `
+<tr id="RowInterView${i}">
+<td>
+    <div>
+        <select class="form-control invesPersonName select2"
+        name="personDatas[${i}][perEmployeeName]"
+        id="empSelect${i}" data-index="${i}">
+        <option value="">Select - Emp</option>
+        </select>
+    </div>
+</td>
+
+<td>
+<input type="text"
+name="personDatas[${i}][perEmployeeId]"
+class="form-control personEmpIds"
+id="personEmpIds${i}" readonly>
+</td>
+
+<td>
+<input type="text"
+name="personDatas[${i}][personJobTitle]"
+class="form-control perJobTitle"
+id="perJobTitle${i}" readonly>
+
+<input type="hidden"
+name="personDatas[${i}][personJobTitleId]"
+id="personJobTitleId${i}">
+</td>
+
+<td>
+<input type="text"
+name="personDatas[${i}][personMobile]"
+class="form-control perMobile"
+id="perMobile${i}" readonly>
+</td>
+
+<td>
+<button type="button"
+class="btn btn-danger btn-sm delete"
+data-row="${i}" title="Remove Row">
+<i class="fa fa-trash"></i>
+</button>
+</td>
+</tr>`;
+
+                    scntDiv.append(html);
+                    $('#empSelect' + i).select2(); // init Select2
+
+                    loadEmployees();
+                    i++;
+                } else {
+                    alert('Maximum 10 rows allowed');
+                }
             });
-            $(document).on('click', '.removeCertinew', function() {
-                $(this).closest('.col-sm-4').remove();
+
+            // Delete row
+            $(document).on('click', '.delete', function() {
+                let rowId = $(this).data('row');
+                $('#RowInterView' + rowId).remove();
             });
+
+            // Auto-fill details
             $(document).on('change', '.invesPersonName', function() {
                 let index = $(this).data('index');
                 let selected = $(this).find('option:selected');
-
-                let empId = selected.data('empid') || '';
-                let role = selected.data('role') || '';
-                let roleId = selected.data('roleid') || '';
-                let phone = selected.data('phone') || '';
-
-                $('#personEmpIds' + index).val(empId);
-                $('#perJobTitle' + index).val(role);
-                $('#personJobTitleId' + index).val(role);
-                $('#perMobile' + index).val(phone);
+                $('#personEmpIds' + index).val(selected.data('empid') || '');
+                $('#perJobTitle' + index).val(selected.data('role') || '');
+                $('#personJobTitleId' + index).val(selected.data('roleid') || '');
+                $('#perMobile' + index).val(selected.data('phone') || '');
             });
+        });
 
+        $(document).ready(function() {
+            let i = {{ count($Incidentcontractor) }}; // Start from existing count
+            const maxRows = 10;
+            const tbody = $('#contractorTable tbody');
 
-            $(function() {
-                var scntDiv = $('.personInterTable tbody');
-                var i = {{ count($Incidentemployee) }}; // Start counter from existing rows count
-
-                // Add row
-                $(document).on('click', '.editPersonInter', function() {
-                    if (i < 10) {
-                        let html = `
-                    <tr id="RowInterView${i}">
-                        <td>
-                            <div>
-                                <select class="form-control invesPersonName select2" name="personDatas[${i}][perEmployeeName]" id="empSelect${i}" data-index="${i}">
-                                    <option value="">Select - Emp</option>
-                                    @foreach ($employee as $em)
-                                        <option value="{{ $em->user_id }}"
-                                            data-empid="{{ $em->emp_id }}"
-                                            data-role="{{ $em->designation_name }}"
-                                            data-roleid="{{ $em->designation_id }}"
-                                            data-phone="{{ $em->mobile_no }}">
-                                            {{ $em->emp_name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </td>
-                        <td>
-                            <input type="text" name="personDatas[${i}][perEmployeeId]" class="form-control personEmpIds" id="personEmpIds${i}" readonly>
-                        </td>
-                        <td>
-                            <input type="text" name="personDatas[${i}][personJobTitle]" class="form-control perJobTitle" id="perJobTitle${i}" readonly>
-                            <input type="hidden" name="personDatas[${i}][personJobTitleId]" id="personJobTitleId${i}">
-                        </td>
-                        <td>
-                            <input type="text" name="personDatas[${i}][personMobile]" class="form-control perMobile" id="perMobile${i}" readonly>
-                        </td>
-                        <td>
-                            <button type="button" class="btn btn-danger btn-sm delete" data-row="${i}" title="Remove Row">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                            <input type="hidden" name="personDatas[${i}][INCIDENT_NOTIFY_ID]" id="INCIDENT_NOTIFY_ID${i}" value="">
-                        </td>
-                    </tr>`;
-
-                        scntDiv.append(html);
-                        $('#empSelect' + i).select2(); // init Select2
-                        i++;
-                    } else {
-                        alert('Maximum 10 rows allowed');
-                    }
-                });
-
-                // Delete row
-                $(document).on('click', '.delete', function() {
-                    let rowId = $(this).data('row');
-                    $('#RowInterView' + rowId).remove();
-                });
-
-                // Auto-fill details
-                $(document).on('change', '.invesPersonName', function() {
-                    let index = $(this).data('index');
-                    let selected = $(this).find('option:selected');
-                    $('#personEmpIds' + index).val(selected.data('empid') || '');
-                    $('#perJobTitle' + index).val(selected.data('role') || '');
-                    $('#personJobTitleId' + index).val(selected.data('roleid') || '');
-                    $('#perMobile' + index).val(selected.data('phone') || '');
-                });
-            });
-
-            $(document).ready(function() {
-                let i = {{ count($Incidentcontractor) }}; // Start from existing count
-                const maxRows = 10;
-                const tbody = $('#contractorTable tbody');
-
-                $('.addPersonconInter').on('click', function() {
-                    if (i < maxRows) {
-                        const newRow = `
+            $('.addPersonconInter').on('click', function() {
+                if (i < maxRows) {
+                    const newRow = `
                 <tr id="RowInterView${i}">
                     <td>
                         <input type="text" name="personconDatas[${i}][con_name]"
@@ -982,165 +1040,165 @@
                     </td>
                 </tr>`;
 
-                        tbody.append(newRow);
-                        i++;
+                    tbody.append(newRow);
+                    i++;
+                } else {
+                    alert(`Maximum ${maxRows} contractors allowed`);
+                }
+            });
+
+            // Delete row
+            $(document).on('click', '.deleteContractor', function() {
+                const rowIndex = $(this).data('index');
+                $(`#RowInterView${rowIndex}`).remove();
+            });
+        });
+
+        $(document).ready(function() {
+            $('[name="police_check"]:checked').trigger('change');
+            $('[name="hospital_check"]:checked').trigger('change');
+            $('[name="other_check"]:checked').trigger('change');
+        });
+
+
+        $('[name="police_check"]').change(function() {
+            var vals = $(this).val();
+            if (vals === 'Y') {
+                $('.policedivs').removeClass('d-none');
+            } else {
+                $('.policedivs').addClass('d-none');
+            }
+        });
+        $('[name="hospital_check"]').change(function() {
+            var vals = $(this).val();
+            if (vals === 'Y') {
+                $('.hospitaldivs').removeClass('d-none');
+            } else {
+                $('.hospitaldivs').addClass('d-none');
+            }
+        });
+        $('[name="other_check"]').change(function() {
+            var vals = $(this).val();
+            if (vals === 'Y') {
+                $('.otherdivs').removeClass('d-none');
+            } else {
+                $('.otherdivs').addClass('d-none');
+            }
+        });
+
+        $(function() {
+            $('#incident_report_edit').validate({
+                rules: {
+                    eventDate: {
+                        required: true
+                    },
+                    eventTime: {
+                        required: true
+                    },
+                    cont_unit: {
+                        required: true
+                    },
+                    cont_location: {
+                        required: true
+                    },
+                    cont_dept: {
+                        required: true
+                    },
+                    'eventType[]': {
+                        required: true
+                    },
+                    'eventRelatedTo[]': {
+                        required: true
+                    },
+                    description: {
+                        required: true
+                    },
+                    'other_photo_img[]': {
+                        required: true
+                    },
+                    'personDatas[0][perEmployeeName]': {
+                        required: true
+                    }
+                },
+                messages: {
+                    eventDate: {
+                        required: "Event Date is Required"
+                    },
+                    eventTime: {
+                        required: "Event Time is Required"
+                    },
+                    cont_unit: {
+                        required: "Unit is Required"
+                    },
+                    cont_location: {
+                        required: "Location is Required"
+                    },
+                    cont_dept: {
+                        required: "Department is Required"
+                    },
+                    'eventType[]': {
+                        required: "Please select at least one Event Type"
+                    },
+                    'eventRelatedTo[]': {
+                        required: "Please select at least one Event Related To option"
+                    },
+                    description: {
+                        required: "Description is Required"
+                    },
+                    'other_photo_img[]': {
+                        required: "Please upload at least one file"
+                    },
+                    'personDatas[0][perEmployeeName]': {
+                        required: 'Employee is Required'
+                    }
+                },
+                errorElement: 'span',
+                errorPlacement: function(error, element) {
+                    error.addClass('invalid-feedback text-danger');
+
+                    if (element.attr('name') === 'eventTime') {
+                        error.insertAfter(element.closest('.form-group'));
+                        return;
+                    }
+
+                    if (element.attr('name') === 'eventType[]') {
+                        error.insertAfter(element.closest('.form-group'));
+                        return;
+                    }
+
+                    if (element.attr('name') === 'eventRelatedTo[]') {
+                        error.insertAfter(element.closest('.form-group'));
+                        return;
+                    }
+
+                    if (element.attr('name') === 'other_photo_img[]') {
+                        error.appendTo(element.closest('.btn-file'));
+                        return;
+                    }
+                    if (element.closest('.form-input').length) {
+                        element.closest('.form-input').append(error);
                     } else {
-                        alert(`Maximum ${maxRows} contractors allowed`);
+                        error.insertAfter(element);
                     }
-                });
-
-                // Delete row
-                $(document).on('click', '.deleteContractor', function() {
-                    const rowIndex = $(this).data('index');
-                    $(`#RowInterView${rowIndex}`).remove();
-                });
-            });
-
-            $(document).ready(function() {
-                $('[name="police_check"]:checked').trigger('change');
-                $('[name="hospital_check"]:checked').trigger('change');
-                $('[name="other_check"]:checked').trigger('change');
-            });
-
-
-            $('[name="police_check"]').change(function() {
-                var vals = $(this).val();
-                if (vals === 'Y') {
-                    $('.policedivs').removeClass('d-none');
-                } else {
-                    $('.policedivs').addClass('d-none');
-                }
-            });
-            $('[name="hospital_check"]').change(function() {
-                var vals = $(this).val();
-                if (vals === 'Y') {
-                    $('.hospitaldivs').removeClass('d-none');
-                } else {
-                    $('.hospitaldivs').addClass('d-none');
-                }
-            });
-            $('[name="other_check"]').change(function() {
-                var vals = $(this).val();
-                if (vals === 'Y') {
-                    $('.otherdivs').removeClass('d-none');
-                } else {
-                    $('.otherdivs').addClass('d-none');
+                },
+                highlight: function(element, errorClass, validClass) {
+                    $(element).addClass('is-invalid');
+                },
+                unhighlight: function(element, errorClass, validClass) {
+                    $(element).removeClass('is-invalid');
+                },
+                submitHandler: function(form) {
+                    form.submit();
                 }
             });
 
-            $(function() {
-                $('#incident_report_edit').validate({
-                    rules: {
-                        eventDate: {
-                            required: true
-                        },
-                        eventTime: {
-                            required: true
-                        },
-                        cont_unit: {
-                            required: true
-                        },
-                        cont_location: {
-                            required: true
-                        },
-                        cont_dept: {
-                            required: true
-                        },
-                        'eventType[]': {
-                            required: true
-                        },
-                        'eventRelatedTo[]': {
-                            required: true
-                        },
-                        description: {
-                            required: true
-                        },
-                        'other_photo_img[]': {
-                            required: true
-                        },
-                        'personDatas[0][perEmployeeName]': {
-                            required: true
-                        }
-                    },
-                    messages: {
-                        eventDate: {
-                            required: "Event Date is Required"
-                        },
-                        eventTime: {
-                            required: "Event Time is Required"
-                        },
-                        cont_unit: {
-                            required: "Unit is Required"
-                        },
-                        cont_location: {
-                            required: "Location is Required"
-                        },
-                        cont_dept: {
-                            required: "Department is Required"
-                        },
-                        'eventType[]': {
-                            required: "Please select at least one Event Type"
-                        },
-                        'eventRelatedTo[]': {
-                            required: "Please select at least one Event Related To option"
-                        },
-                        description: {
-                            required: "Description is Required"
-                        },
-                        'other_photo_img[]': {
-                            required: "Please upload at least one file"
-                        },
-                        'personDatas[0][perEmployeeName]': {
-                            required: 'Employee is Required'
-                        }
-                    },
-                    errorElement: 'span',
-                    errorPlacement: function(error, element) {
-                        error.addClass('invalid-feedback text-danger');
-
-                        if (element.attr('name') === 'eventTime') {
-                            error.insertAfter(element.closest('.form-group'));
-                            return;
-                        }
-
-                        if (element.attr('name') === 'eventType[]') {
-                            error.insertAfter(element.closest('.form-group'));
-                            return;
-                        }
-
-                        if (element.attr('name') === 'eventRelatedTo[]') {
-                            error.insertAfter(element.closest('.form-group'));
-                            return;
-                        }
-
-                        if (element.attr('name') === 'other_photo_img[]') {
-                            error.appendTo(element.closest('.btn-file'));
-                            return;
-                        }
-                        if (element.closest('.form-input').length) {
-                            element.closest('.form-input').append(error);
-                        } else {
-                            error.insertAfter(element);
-                        }
-                    },
-                    highlight: function(element, errorClass, validClass) {
-                        $(element).addClass('is-invalid');
-                    },
-                    unhighlight: function(element, errorClass, validClass) {
-                        $(element).removeClass('is-invalid');
-                    },
-                    submitHandler: function(form) {
-                        form.submit();
-                    }
-                });
-
-                $('input, select, textarea').on('change blur', function() {
-                    $('#incident_report_edit').validate().element(this);
-                });
-
-                $('[name="other_photo_img[]"]').on('change', function() {
-                    $('#incident_report_edit').validate().element(this);
-                });
+            $('input, select, textarea').on('change blur', function() {
+                $('#incident_report_edit').validate().element(this);
             });
-        </script>
-    @endpush
+
+            $('[name="other_photo_img[]"]').on('change', function() {
+                $('#incident_report_edit').validate().element(this);
+            });
+        });
+    </script>
+@endpush

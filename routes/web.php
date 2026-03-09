@@ -531,7 +531,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('reporting/addInjury', [Incident_Reporting::class, 'addInjury']);
                 Route::post('reporting/empwithtoe/submit', [Incident_Reporting::class, 'empwithtoe']);
                 Route::get('reporting/pdf/{incident_id}', [Incident_Reporting::class, 'Pdf']);
-
+                Route::get('reporting/employee/ajax-list', [Incident_Reporting::class, 'getEmployees']);
 
                 Route::get('fishbone', [FishboneAnalysis::class, 'fishbonepage']);
                 Route::post('fishbone', [FishboneAnalysis::class, 'fishbonepage']);

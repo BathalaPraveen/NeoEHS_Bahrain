@@ -195,7 +195,7 @@ class Atar_Incident_Model extends Model
 
         $currenttime = currenttime();
         $currentdate = todayDbdate();
-        $dept_head_role = ROLE_INCIDENT_INVESTIGATOR;
+        $dept_head_role = ROLE_DEPT_HEAD;
         $timestamp1 = strtotime($givenDate);
         $timestamp2 = strtotime($currentdate);
         if ($timestamp1 === $timestamp2) {
@@ -355,17 +355,28 @@ class Atar_Incident_Model extends Model
         return $this->where('atar_auto_id', $id)->update($approval_log);
     }
 
-    public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
-    {
-        $count = DB::table(ATAR_MAIN)
-            ->where('atar_type_id', 4)
-            ->where('atar_loc_id', $locationId)
-            ->count();
-        $nextNumber = $count + 1;
-        $paddedNumber = Str::padLeft((string) $nextNumber, 4, '0');
-        $year = now()->format('y');
-        return "{$module}-{$locationCode}-{$year}-{$paddedNumber}";
+   public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
+{
+    $year = now()->format('y');
+
+    $lastId = DB::table(ATAR_MAIN)
+        ->where('atar_type_id', 4)
+        ->where('atar_loc_id', $locationId)
+        ->where('atar_id', 'like', "{$module}-{$locationCode}-{$year}-%")
+        ->orderBy('atar_id', 'desc')
+        ->value('atar_id');
+
+    if ($lastId) {
+        $lastNumber = (int) substr($lastId, -4);
+        $nextNumber = $lastNumber + 1;
+    } else {
+        $nextNumber = 1;
     }
+
+    $paddedNumber = Str::padLeft($nextNumber, 4, '0');
+
+    return "{$module}-{$locationCode}-{$year}-{$paddedNumber}";
+}
 
     public function updatePrimaryId($oldCapa, $capa)
     {
@@ -396,7 +407,7 @@ class Atar_Incident_Model extends Model
     }
 
 
- 
+
 
 
     public function getInsAppStatusCounts($company = null, $location = null, $unit = null, $department = null,$start_date = null, $end_date = null)
@@ -424,7 +435,7 @@ class Atar_Incident_Model extends Model
         if ($department) {
             $query->where(ATAR_MAIN . '.atar_dept_id', decryptId($department));
         }
-    
+
         if (!empty($start_date)) {
             $startDate = Carbon::parse($start_date)
                 ->startOfDay()

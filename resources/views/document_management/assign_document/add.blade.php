@@ -387,7 +387,7 @@
                     $.each(response, function(index, employee) {
                         employeeSelect.append(
                             $('<option>', {
-                                value: employee.id,
+                                value: employee.user_id,
                                 text: employee.emp_name
                             })
                         );
@@ -402,95 +402,7 @@
                 }
             });
         }
-        //    $(document).on('change', '#cont_company', function() {
-        //         var companyId = $(this).val();
-        //         if (companyId) {
-        //             $.ajax({
-        //                 url: "{{ admin_url('location/ajax-list') }}/" + companyId + "/0",
-        //                 type: 'GET',
-        //                 dataType: 'json',
-        //                 success: function(data) {
-        //                     $('#cont_location').empty().append('<option value="">Select Location</option>');
-        //                     $.each(data, function(key, value) {
-        //                         $('#cont_location').append('<option value="' + value.id + '">' +
-        //                             value
-        //                             .name + '</option>');
-        //                     });
-        //                     $('#cont_location').trigger('change.');
-        //                 },
-        //                 error: function(xhr) {
-        //                     alert('Error fetching locations. Please try again.');
-        //                 }
-        //             });
-        //         } else {
-        //             $('#cont_location').empty().append('<option value="">Select Location</option>');
-        //             $('#cont_location').trigger('change.');
-        //         }
-        //     });
-        //     $(document).on('change', '#cont_location', function() {
-        //         var locationId = $(this).val();
-        //         if (locationId) {
-        //             $.ajax({
-        //                 url: "{{ admin_url('unit/ajax-list') }}/" + locationId + "/0",
-        //                 type: 'GET',
-        //                 dataType: 'json',
-        //                 success: function(data) {
-        //                     $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-        //                     $.each(data, function(key, value) {
-        //                         $('#cont_unit').append('<option value="' + value.id + '">' + value
-        //                             .name + '</option>');
-        //                     });
-        //                     $('#cont_unit').trigger('change.');
-        //                 },
-        //                 error: function(xhr) {
-        //                     alert('Error fetching unit. Please try again.');
-        //                 }
-        //             });
-        //         } else {
-        //             $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-        //             $('#cont_unit').trigger('change.');
-        //         }
-        //     });
-        //     $(document).on('change', '#cont_unit', function() {
-        //         var departmentId = $(this).val();
-        //         if (departmentId) {
-        //             $.ajax({
-        //                 url: "{{ admin_url('department/ajax-list') }}/" + departmentId + "/0",
-        //                 type: 'GET',
-        //                 dataType: 'json',
-        //                 success: function(data) {
-        //                     $('#cont_dept').empty().append(
-        //                         '<option value="">Select Department</option>');
-        //                     $.each(data, function(key, value) {
-        //                         $('#cont_dept').append('<option value="' + value.id + '">' +
-        //                             value
-        //                             .name + '</option>');
-        //                     });
-        //                     $('#cont_dept').trigger('change.');
-        //                 },
-        //                 error: function(xhr) {
-        //                     alert('Error fetching Department. Please try again.');
-        //                 }
-        //             });
-        //         } else {
-        //             $('#cont_dept').empty().append('<option value="">Select Department</option>');
-        //             $('#cont_dept').trigger('change.');
-        //         }
-        //     });
-        // $("#doc_assign_start_date").datepicker({
-        //     autoclose: true,
-        //     format: 'dd-mm-yyyy',
-        //     startDate: new Date()
-        // }).on('changeDate', function (e) {
-        //     var startDate = e.date;
-        //     $('#doc_assign_end_date').val('');
-        //     $('#doc_assign_end_date').datepicker('setStartDate', startDate);
-        // });
-        // $("#doc_assign_end_date").datepicker({
-        //     autoclose: true,
-        //     format: 'dd-mm-yyyy',
-        //     startDate: new Date()
-        // });
+
         // Add Form: Always start from today
         $("#doc_assign_start_date").datepicker({
             autoclose: true,
@@ -545,16 +457,16 @@
                 };
                 const messages = {
                     cont_company: {
-                        required: "Select Company"
+                        required: "Company Name is required"
                     },
                     cont_location: {
-                        required: "Select Location"
+                        required: "Location Name is required"
                     },
                     cont_unit: {
-                        required: "Select Unit"
+                        required: "Unit Name is required"
                     },
                     cont_dept: {
-                        required: "Select Department"
+                        required: "Department Name is required"
                     },
                 };
                 if (!isDraft) {
@@ -565,7 +477,7 @@
                         doc_assign_docname_id: {
                             required: true
                         },
-                        "doc_assign_emp_id[]": {
+                        "employee[]": {
                             required: true
                         },
                         doc_assign_start_date: {
@@ -582,8 +494,8 @@
                         doc_assign_docname_id: {
                             required: "Document Name is Required"
                         },
-                        "doc_assign_emp_id[]": {
-                            required: "Employee is Required"
+                        "employee[]": {
+                            required: "Employee Name is Required"
                         },
                         doc_assign_start_date: {
                             required: "Document Effective start Date is required"
@@ -625,10 +537,10 @@
                             CKEDITOR.instances[instance].updateElement();
                         }
                         if ($("#action_type").val() == "0") {
-                            form.submit(); 
+                            form.submit();
                             return;
                         }
-                        return false; 
+                        return false;
                     },
                 });
             }
