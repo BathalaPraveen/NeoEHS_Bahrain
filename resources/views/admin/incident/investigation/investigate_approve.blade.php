@@ -1832,7 +1832,7 @@
                             $inc_nodif_data->ins_app_status != 5 &&
                             $inc_nodif_data->ins_app_status != 12 &&
                             in_array((int) $user_type, $IncidentPermission['reviewer'])) ||
-                            in_array((int) $user_type, $IncidentPermission['approve']) ||
+                            in_array((int) $user_type, $IncidentPermission['verifier']) ||
                             in_array((int) $user_type, $IncidentPermission['approve_final']) ||
                             in_array((int) $user_type, $IncidentPermission['view_supadmin']))
                             <form method="POST" id="atarview"
@@ -1920,7 +1920,7 @@
                                     </div>
                                 </div>
                                 @endif
-                                @if (in_array((int) $user_type, $IncidentPermission['approve']) ||
+                                @if (in_array((int) $user_type, $IncidentPermission['verifier']) ||
                                 in_array((int) $user_type, $IncidentPermission['view_supadmin']))
                                 <div>
                                     <div class="card verified row g-3 border rounded m-2 p-2 pb-4 d-none">

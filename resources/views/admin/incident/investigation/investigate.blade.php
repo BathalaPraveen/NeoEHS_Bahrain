@@ -2842,6 +2842,9 @@
                             format: 'dd-mm-yyyy',
                             autoclose: true
                         });
+                        $('.select2').select2({
+                            width: '100%'
+                        });
                         $('#RowActionPlan' + rowCount + ' .select6').select2();
 
                         rowCount++;

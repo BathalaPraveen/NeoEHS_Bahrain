@@ -597,20 +597,6 @@ class Investigation extends Controller
             } else {
                 $atar_main_id = $this->atar_main->updateAttrMainDetails($data, $attr_r);
             }
-            $imgDetail = $this->inc_notf_attach->getIncidentPhotos($incident_id);
-            if (!empty($imgDetail)) {
-                foreach ($imgDetail as $im) {
-                    $result = [
-                        'fk_atar_main_id'    => $atar_main_id,
-                        'atar_filename'      => $im['file_name'],
-                        'atar_filetype'      => $im['file_type'],
-                        'atar_file_ext'      => $im['file_ext'],
-                        'atar_file_size'     => $im['file_size'],
-                        'atar_file_path'     => $im['file_path'],
-                    ];
-                    $atar_main_id = $this->atar_img->updateAtarUploadDetail($result);
-                }
-            }
         } catch (Exception $ex) {
             dd(vars: $ex);
             report($ex);
