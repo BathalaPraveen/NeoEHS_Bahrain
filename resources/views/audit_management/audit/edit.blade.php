@@ -1023,10 +1023,10 @@
                     success: function(response) {
                         $.each(response.result, function(i, emp) {
                             $auditor.append(
-                                `<option value="${emp.id}">${emp.emp_name}</option>`
+                                `<option value="${emp.user_id}">${emp.emp_name}</option>`
                             );
                             $auditee.append(
-                                `<option value="${emp.id}">${emp.emp_name}</option>`
+                                `<option value="${emp.user_id}">${emp.emp_name}</option>`
                             );
                         });
                     }

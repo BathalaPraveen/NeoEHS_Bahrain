@@ -526,6 +526,7 @@ class Audit_Report_Model extends Model
     public function plan_update($id,$audit_data)
     {
         $request = request();
+        // dd( $request);
         $data = null;
 
         if ($request->has('auditplans')) {
