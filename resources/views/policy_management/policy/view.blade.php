@@ -336,7 +336,9 @@
                                                                                             alt="Reference Image">
                                                                                     </a>
                                                                                 @else
-                                                                                        <div class="mt-1 text-primary">Click to open file</div>
+
+                                                                                    <a href="{{ $fileFullpath }}" target="_blank">
+                                                                                        <div class="mt-1 text-primary">Click to Open File</div>
                                                                                     </a>
 
                                                                                 @endif
