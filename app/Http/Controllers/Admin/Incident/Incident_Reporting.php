@@ -450,9 +450,8 @@ class Incident_Reporting extends Controller
     }
     public function empwithtoe(Request $request)
     {
-
         try {
-            if (!empty($request->lead_personDatas)) {
+            if ($request->detail_investigation == 'required') {
                 $incdata = $this->inc_inv_team->store($request);
                 $mainstatus=$this->inc_notif->reqstatus_update($request);
                 $investigation=$this->inc_investigation->invstore($request);
@@ -467,7 +466,6 @@ class Incident_Reporting extends Controller
                     'event_reported_by' => $getinvestigation->event_reported_by,
                     'lead_investigator_id' => $getinvestigation->lead_investigator_id,
                 ];
-                // dd($details);
                 $officer_email = getsingleUseremail($details['lead_investigator_id']);
                 Mail::to($officer_email)->queue(new InvrequireEmail($details));
                 // Notification
@@ -491,7 +489,7 @@ class Incident_Reporting extends Controller
                 );
                 notificationSave($notificationData);
             }
-            if (!empty($request->noninvestigation_des)) {
+            if ($request->detail_investigation == 'not_required') {
                 $employee = $this->inc_emp_details->store();
                 $contractor = $this->inc_cont_details->store();
                 $notreqstatus=$this->inc_notif->notreqstatus_update( $request);
