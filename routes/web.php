@@ -1357,7 +1357,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/export/pdf', [Chem_Master_Controller::class, 'chemical_exportPdf']);
                 Route::get('/export/excel', [Chem_Master_Controller::class, 'chemical_ExportExcel']);
                 Route::post('/chem/unique', [Chem_Master_Controller::class, 'chemicalUnique']);
-                   
+
                 // sipplier equipment master
                 Route::get('/supplier', [Chem_Master_Controller::class, 'supplier_list']);
                 Route::post('/supplier', [Chem_Master_Controller::class, 'supplier_list']);

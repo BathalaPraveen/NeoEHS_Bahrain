@@ -980,7 +980,7 @@ class Investigation extends Controller
                 Mail::to($officer_email)->queue(new InvestigationStoreEmail($details));
                 $investigation_id = $notifyDetail->incident_investigation_id;
                 $message = 'Investigation has been done and waiting for reviewer approval';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 8,
@@ -1466,7 +1466,7 @@ class Investigation extends Controller
                 Mail::to($officer_email)->queue(new InvestigationUpdateEmail($details));
                 $investigation_id = $notifyDetail->incident_investigation_id;
                 $message = 'Investigation has been Updated and waiting for reviewer approval';
-                $img = url('public/assets/images/notifcation.png');
+                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 8,
@@ -1628,7 +1628,7 @@ class Investigation extends Controller
             $officer_email = getUseremail($allUserIds);
             Mail::to($officer_email)->queue(new InvestigationApprovalsEmail($details));
             $investigation_id = $investigation_id;
-            $img = url('public/assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
                 'module_type' => 8,
