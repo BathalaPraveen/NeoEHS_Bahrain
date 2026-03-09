@@ -82,7 +82,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item" aria-current="page">Incident Reporting</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</li></a>
                             <li class="breadcrumb-item active" aria-current="page">Incident Reporting Add</li>
                         </ol>
                     </nav>

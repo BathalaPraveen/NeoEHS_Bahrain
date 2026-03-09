@@ -315,6 +315,18 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                             remote: {
+                            url: "{{ admin_url('type_of_activities/unique')}}",
+                            type: 'post',
+                            data: {
+                                hse_cat: function() {
+                                    return $('#hse_cat').val();
+                                },
+                                _token: '{{ csrf_token() }}'
+
+                            }
+                        }
+                            
                         },
                     },
                     messages: {
@@ -323,6 +335,8 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Observation Type already exists"
+
                         },
                     },
                     errorElement: 'span',

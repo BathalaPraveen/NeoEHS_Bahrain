@@ -39,7 +39,7 @@
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page">Equipment List</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/equipment') }}">Equipment List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Add Equipment</li>
                         </ol>
                     </nav>
@@ -56,7 +56,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Subcategory</h5>
+                                            <h5 class="card-title">Add Equipment</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('saftey/ppe/equipment') }}"></x-button-back>

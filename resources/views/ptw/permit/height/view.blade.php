@@ -71,7 +71,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">PTW</li>
-                            <li class="breadcrumb-item">Height Permit List</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/height_work_permit_list') }}">Height Permit List</a></li>
                             <li class="breadcrumb-item" aria-current="page">View Height Permit</li>
                         </ol>
                     </nav>
@@ -369,7 +369,7 @@
 
                                                                 {{-- DESCRIPTION --}}
                                                                 <td>
-                                                                    {{ $hira->desc ?? '-' }}
+                                                                    {{ strip_tags($hira->desc) ?? '-' }}
                                                                 </td>
 
                                                                 {{-- IMAGE / DOCUMENT --}}
@@ -717,9 +717,9 @@
                                                                         <td style="width:20%; text-align: left;">
                                                                             <b>
                                                                                 @if ($approval->approval_type_id == 3)
-                                                                                    Approved Reason
-                                                                                @elseif ($approval->approval_type_id == 4)
                                                                                     Rejected Reason
+                                                                                @elseif ($approval->approval_type_id == 4)
+                                                                                    Approved Reason
                                                                                 @elseif ($approval->approval_type_id == 7)
                                                                                     Reopen Reason
                                                                                 @endif
@@ -834,9 +834,9 @@
                                                                         <td style="width:20%; text-align: left;">
                                                                             <b>
                                                                                 @if ($approval->approval_type_id == 5)
-                                                                                    Approved Reason
-                                                                                @elseif ($approval->approval_type_id == 6)
                                                                                     Rejected Reason
+                                                                                @elseif ($approval->approval_type_id == 6)
+                                                                                    Approved Reason
                                                                                 @elseif ($approval->approval_type_id == 7)
                                                                                     Reopen Reason
                                                                                 @endif
@@ -927,8 +927,11 @@
                                                 // dd($approvedBy);
                                                 $userRoleId = getUserRoleId($user_id);
                                             @endphp
-                                            @if (array_intersect($userRoleId, $Permit_Permission['reviewer']) ||
-                                                    (array_intersect($userRoleId, $Permit_Permission['view_supadmin']) && $ptw_height_main->ptw_app_status == 1))
+                                               @if (
+                                                    (array_intersect($userRoleId, $Permit_Permission['reviewer']) ||
+                                                    array_intersect($userRoleId, $Permit_Permission['view_supadmin']))
+                                                    && $ptw_height_main->ptw_app_status == 1
+                                                )
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                     <div class="container-bg p-9">
                                                         <h5>Permit Reviewer Approval</h5>
@@ -1131,7 +1134,7 @@
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Reason</label>
-                                                            <textarea id="closer_reason" class="form-control" placeholder="Enter Reason" name='approver_reason' rows="4"
+                                                            <textarea id="closer_reason" class="form-control" placeholder="Enter Reason" name='closer_reason' rows="4"
                                                                 cols="4"></textarea>
                                                             <span class="text-danger assigner_desc_error"
                                                                 style="font-size: 12px;"></span>

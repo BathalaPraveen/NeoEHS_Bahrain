@@ -74,8 +74,10 @@
                                                     </select>
                                                 </div>
                                             </div>
+                                         
                                             @php
                                                 // dd($chemical);
+                                                
                                             @endphp
                                             <div class="row g-3 border rounded m-1 mt-4 my-1 p-2 pb-4" id="chem_section">
                                                 <label class="fw-bold p-2"
@@ -83,7 +85,7 @@
                                                     id="card-header-box">
                                                     Chemicals
                                                     <span class="btn btn-xs btn-success float-end addMorcerti">
-                                                        <i class="fa fa-plus-square"> Add More</i>
+                                                        <i class="fa fa-plus-square"> </i>Add More
                                                     </span>
                                                 </label>
 
@@ -191,14 +193,33 @@
                     subcat_id: {
                         required: true,
                     },
-                    'chemical[0]': {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 20,
-                        normalizer: function(value) {
-                            return $.trim(value);
+                'chemical[0]': {
+                    required: true,
+                    minlength: 3,
+                    maxlength: 20,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('chemical/chem/unique') }}",
+                        type: "POST",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            chemical: function () {
+                                return $('input[name="chemical[0]"]').val();
+                            },
+                            cat_id: function () {
+                                return $('#cat_id').val();
+                            },
+                            subcat_id: function () {
+                                return $('#subcat_id').val();
+                            },
+                            chem_id: function () {
+                                return $('input[name="chem_id[0]"]').val();
+                            }
                         }
                     }
+                }
                 },
                 messages: {
                     cat_id: {
@@ -211,7 +232,8 @@
                         required: "Chemical is required",
                         minlength: "Minimum 3 characters",
                         maxlength: "Maximum 20 characters",
-
+                        uniqueChemical: "Duplicate chemical not allowed",
+                        remote: "Chemical already exists"
                     }
                 },
                 errorElement: 'span',
@@ -309,6 +331,7 @@
             $('.addMorcerti').click(function() {
                 id++;
                 let inputGroup = `
+             
                 <div class="col-md-12 mt-3 chem-box">
                    <div class="d-flex position-relative gap-2">
                      <div class="flex-grow-1">
@@ -347,19 +370,43 @@
                 $('#chem_section').append(inputGroup);
 
 
-                $(`input[name="chemical[${id}]"]`).rules("add", {
-                    required: true,
-                    minlength: 3,
-                    maxlength: 20,
-                    normalizer: function(value) {
-                        return $.trim(value);
-                    },
+              $(`input[name="chemical[${id}]"]`).rules("add", {
+                required: true,
+                minlength: 3,
+                maxlength: 20,
+                normalizer: function(value) {
+                    return $.trim(value);
+                },
+                remote: {
+                    url: "{{ admin_url('chemical/chem/unique') }}",
+                    type: "POST",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+
+                        chemical: function () {
+                            return $(`input[name="chemical[${id}]"]`).val();
+                        },
+
+                        cat_id: function () {
+                            return $('#cat_id').val();
+                        },
+
+                        subcat_id: function () {
+                            return $('#subcat_id').val();
+                        },
+
+                        chem_id: function () {
+                            return $(`input[name="chem_id[${id}]"]`).val();
+                        }
+                    }
+                },
                     messages: {
                         required: "Chemical is required",
                         minlength: "Please enter at least 3 characters",
-                        maxlength: "Maximum 20 characters"
+                        maxlength: "Maximum 20 characters",
+                        remote: "Chemical already exists"
                     }
-                });
+              });
                 $('#chem_section').find('.useeafterfix').last().on('change', function() {
                     validateFileInput(this);
                 });

@@ -38,7 +38,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">Safety /PPE Equipments</li>
-                            <li class="breadcrumb-item active">Safety Equipment Return List</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('safety/return/list') }}">Safety Equipment Return List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Add Return Equipment</li>
                         </ol>
                     </nav>
@@ -58,7 +58,7 @@
                                             <h5 class="card-title">Add Return Equipment</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back href="{{ admin_url('safety/retrun/list') }}"></x-button-back>
+                                            <x-button-back href="{{ admin_url('safety/return/list') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>

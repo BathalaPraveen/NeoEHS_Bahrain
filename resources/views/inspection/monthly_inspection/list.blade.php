@@ -131,11 +131,14 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <label class="form-label">Project </label>
-                                            <select name="insp_project_id" id="insp_project_id"
+                                            <select name="ins_project_id" id="ins_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Project </option>
-                                                <option value="{{ encryptId(1) }}">1100MWac AHK Solar PV Independent
-                                                    Power Plant</option>
+                                                <option value="">Select Project</option> 
+                                                @foreach ($projectList as $project)
+                                                <option value="{{ encryptId($project->id) }}">
+                                                    {{ $project->project_name }}
+                                                </option>
+                                                @endforeach
                                             </select>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
@@ -380,7 +383,7 @@
                         d.cont_location = $('#cont_location').val();
                         d.cont_unit = $('#cont_unit').val();
                         d.cont_dept = $('#cont_dept').val();
-                        d.insp_project_id = $('#insp_project_id').val();
+                        d.insp_project_id = $('#ins_project_id').val();
                         d.insp_cat_id = $('#insp_cat_id').val();
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
@@ -478,9 +481,11 @@
                                     var cont_company = nullcheck($('#cont_company').val());
                                     var cont_location = nullcheck($('#cont_location').val());
                                     var cont_unit = nullcheck($('#cont_unit').val());
+                                    
                                     var cont_dept = nullcheck($('#cont_dept').val());
-                                    var project_id = nullcheck($('#insp_project_id').val());
+                                    var project_id = nullcheck($('#ins_project_id').val());
                                     var cat_id = nullcheck($('#insp_cat_id').val());
+
                                     var start_date = nullcheck($('#start_date').val());
                                     var end_date = nullcheck($('#end_date').val());
                                     var main_status = nullcheck($('#main_status').val());
@@ -542,7 +547,7 @@
                                     var cont_location = nullcheck($('#cont_location').val());
                                     var cont_unit = nullcheck($('#cont_unit').val());
                                     var cont_dept = nullcheck($('#cont_dept').val());
-                                    var project_id = nullcheck($('#insp_project_id').val());
+                                    var project_id = nullcheck($('#ins_project_id').val());
                                     var cat_id = nullcheck($('#insp_cat_id').val());
                                     var start_date = nullcheck($('#start_date').val());
                                     var end_date = nullcheck($('#end_date').val());

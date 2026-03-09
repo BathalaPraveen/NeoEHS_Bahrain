@@ -365,7 +365,7 @@
                                                                                         :</td>
                                                                                     <td
                                                                                         style="width: 25%; text-align: left;">
-                                                                                        {{ getUsername($status->fk_atar_assigner_role_id) }}
+                                                                                        {{ getUserRoleName($status->fk_atar_assigner_role_id) }}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>

@@ -738,13 +738,42 @@
                                 </div>
                                 @endif
 
-                                <!-- Submit Button Section -->
-                                 @if ((
-                                 $observationData->obs_assigner_id == Auth::user()->id) &&
-                                ($observationData->obs_app_status == 1 ||
-                                $observationData->obs_app_status == 7 ||
-                                $observationData->obs_app_status == 4 ||
-                                $observationData->obs_app_status == 8))
+                                
+
+                                @if(
+
+                                in_array((int)$user_type,$obsPermission['view_supadmin'])
+
+                                ||
+
+                                (
+                                in_array((int)$user_type,$obsPermission['view_assigner']) &&
+                                in_array($observationData->obs_app_status,[1,8])
+                                )
+
+                                ||
+
+                                (
+                                ($observationData->obs_assigner_id == Auth::user()->id ||
+                                in_array((int)$user_type,$obsPermission['view_ad']))
+                                && in_array($observationData->obs_app_status,[4,7])
+                                )
+
+                                ||
+
+                                (
+                                in_array((int)$user_type,$obsPermission['approve']) &&
+                                $observationData->obs_app_status == 5
+                                )
+
+                                ||
+
+                                (
+                                 in_array((int)$user_type,$obsPermission['view_ad']) &&
+                                $observationData->obs_app_status == 9
+                                )
+
+                                )
                                 <div class="btn-submit-section">
                                     <x-button-submit class="submit"></x-button-submit>
                                 </div>

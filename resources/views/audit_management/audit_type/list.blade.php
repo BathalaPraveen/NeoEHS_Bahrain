@@ -3,10 +3,11 @@
 @section('pageurl', admin_url('audit_type/list'))
 @section('content')
     <style>
-       .custom-add-btn {
+        .custom-add-btn {
             background-color: #4b65fb;
             color: #ffffff;
         }
+
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
@@ -33,41 +34,41 @@
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
-                            <div class="card-body">
-                                <div class="card-header">
-                                    <div class="d-lg-flex align-items-center gap-3">
-                                        <div class="position-relative">
-                                            <h5 class="card-title">Audit Type List</h5>
-                                        </div>
-                                        <div class="ms-auto">
-                                            @if (CheckUserPermission('add'))
-                                                <button class=" add popupwindow btn custom-add-btn" data-bs-toggle="modal"
-                                                    data-bs-target="#add">{{ __('common.add') }}</button>
-                                            @endif
-                                        </div>
+                        <div class="card-body">
+                            <div class="card-header">
+                                <div class="d-lg-flex align-items-center gap-3">
+                                    <div class="position-relative">
+                                        <h5 class="card-title">Audit Type List</h5>
+                                    </div>
+                                    <div class="ms-auto">
+                                        @if (CheckUserPermission('add'))
+                                            <button class=" add popupwindow btn custom-add-btn" data-bs-toggle="modal"
+                                                data-bs-target="#add">{{ __('common.add') }}</button>
+                                        @endif
                                     </div>
                                 </div>
-                                <hr />
-                                <div class="table-responsive">
-                                    <table id="datatable-list"
-                                        class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                        <thead class="thead-primary">
-                                            <tr>
-                                                <th>{{ __('common.sno') }}</th>
-                                                <th>Audit Type</th>
-                                                <th>{{ __('common.created_date') }}</th>
-                                                <th>{{ __('common.action') }}</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody></tbody>
-                                    </table>
-                                </div>
+                            </div>
+                            <hr />
+                            <div class="table-responsive">
+                                <table id="datatable-list"
+                                    class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                    <thead class="thead-primary">
+                                        <tr>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>Audit Type</th>
+                                            <th>{{ __('common.created_date') }}</th>
+                                            <th>{{ __('common.action') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     </div>
     <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
         <div class="modal-dialog bg-transparent">
@@ -82,7 +83,7 @@
                         <div class="mb-2">
                             <div class="form-group form-input">
                                 <label class="form-label require">Audit Type</label>
-                                <input type="text" name="audit_type" id="audit_type" class="form-control"
+                                <input type="text" name="audit_type" id="add_audit_type" class="form-control"
                                     placeholder="Enter Audit Type">
                             </div>
                         </div>
@@ -249,17 +250,29 @@
                     table.draw();
                 }, 150);
             });
-            
+
         });
         $(document).ready(function() {
-            function validateForms(formId) {
+            function validateForms(formId, inputId, idField = null) {
                 $(formId).validate({
                     rules: {
                         audit_type: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                                url: "{{ admin_url('audit_type/unique') }}",
+                                type: 'post',
+                                data: {
+                                    audit_type: function() {
+                                        return $(inputId).val();
+                                    },
+                                    id: function() {
+                                        return idField ? $(idField).val() : '';
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
                         },
                     },
                     messages: {
@@ -267,7 +280,7 @@
                             required: "Audit Type is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
+                            remote: "Audit Type already exists"
                         },
                     },
                     errorElement: 'span',
@@ -286,8 +299,8 @@
                     }
                 });
             }
-            validateForms("#audit_type");
-            validateForms("#edit_audit");
+            validateForms("#audit_type", "#add_audit_type");
+            validateForms("#edit_audit", "#edit_audit_type", "#edit_id");
         });
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");

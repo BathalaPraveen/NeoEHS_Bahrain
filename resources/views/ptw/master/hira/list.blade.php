@@ -30,6 +30,7 @@
                         </a>
                     </li>
                     <li class="breadcrumb-item">PTW</li>
+                    <li class="breadcrumb-item">Master</li>
                     <li class="breadcrumb-item active">HIRA</li>
                 </ol>
             </nav>
@@ -42,7 +43,7 @@
                 <div class="card-header d-flex align-items-center">
                     <h5 class="card-title">HIRA List</h5>
                     @php
-                    $userType = Auth::user()->user_type ?? null;
+                    $userType = Auth::user()->role ?? null;
                     @endphp
                     @if (isAdmin() || in_array($userType, PTWMASTPERMIS['reviewer']))
                     <div class="ms-auto">
@@ -59,9 +60,9 @@
 
                 <!-- Table -->
                 <div class="table-responsive">
-                    <table id="datatable-list"
-                        class="table table-bordered table-striped datatable-list w-100">
-                        <thead>
+                     <table id="datatable-list"
+                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                <thead class="thead-primary">
                             <tr>
                                 <th>{{ __('common.sno') }}</th>
                                 <th>Permit Type</th>
@@ -71,7 +72,7 @@
                                 <th>{{ __('common.action') }}</th>
                             </tr>
                         </thead>
-                        <tbody></tbody>
+                        
                     </table>
                 </div>
 

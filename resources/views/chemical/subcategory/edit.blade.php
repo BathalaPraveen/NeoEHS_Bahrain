@@ -115,154 +115,279 @@
     </div>
 @stop
 @push('script')
-    <script type="text/javascript" nonce="projectcab">
-        $(document).ready(function() {
-            $('#resetform').on('click', function(e) {
-                e.preventDefault();
-                location.reload();
-            });
-        });
-        $(document).ready(function() {
-            $(document).on('submit', '#subcatdata', function(e) {
-                e.preventDefault();
-            });
-            $('#subcatdata').validate({
-                rules: {
-                    cat_id: {
-                        required: true,
+<script type="text/javascript" nonce="projectcab">
+
+$(function () {
+
+    var form = $('#subcatdata');
+
+    /*
+    ============================
+    FORM VALIDATION
+    ============================
+    */
+
+    var validator = form.validate({
+
+        ignore: [],
+
+        rules: {
+            cat_id: {
+                required: true
+            }
+        },
+
+        messages: {
+            cat_id: {
+                required: "Category is required"
+            }
+        },
+
+        errorElement: 'span',
+
+        errorPlacement: function (error, element) {
+
+            error.addClass('invalid-feedback');
+
+            if (element.hasClass("select2-hidden-accessible")) {
+                element.next('.select2-container').after(error);
+            } else {
+                element.after(error);
+            }
+
+        },
+
+        highlight: function (element) {
+            $(element).addClass('is-invalid');
+        },
+
+        unhighlight: function (element) {
+            $(element).removeClass('is-invalid');
+        },
+
+        submitHandler: function (form) {
+            form.submit();
+        }
+
+    });
+
+
+    /*
+    ============================
+    SUBCATEGORY VALIDATION
+    ============================
+    */
+
+    function addValidation(input) {
+
+        input.rules("add", {
+
+            required: true,
+            minlength: 3,
+            maxlength: 20,
+
+            normalizer: function (value) {
+                return $.trim(value);
+            },
+
+            remote: {
+                url: "{{ admin_url('chemical/subcat/unique') }}",
+                type: "POST",
+                data: {
+
+                    _token: "{{ csrf_token() }}",
+
+                    sub_cat: function () {
+                        return $.trim(input.val());
                     },
 
-                },
-                messages: {
-                    cat_id: {
-                        required: "Category is required",
+                    cat_id: function () {
+                        return $('#cat_id').val();
                     },
 
-                },
-                errorElement: 'span',
-                errorPlacement: function(error, element) {
-                    error.addClass('invalid-feedback');
-                    if (element.closest('.form-input').length) {
-                        element.closest('.form-input').append(error);
-                    } else {
-                        error.insertAfter(element);
+                    id: function () {
+                        return input.closest('.subcat-box')
+                                    .find('input[type="hidden"]').val();
                     }
-                },
-                highlight: function(element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function(element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                },
-                submitHandler: function(form) {
-                    form.submit();
+
                 }
+            },
 
-            });
-            $(document).ready(function() {
-                $('input[name^="sub_cat["]').each(function() {
-                    $(this).rules("add", {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 20,
-                        messages: {
-                            required: "Subcategory is required",
-                            minlength: "Please enter at least 3 characters",
-                            maxlength: "Maximum 20 characters"
-                        }
-                    });
-                });
-            });
-            // Add More Subcategories
-            var id = $('.subcat-box').length;
-            $('.addMorcerti').click(function() {
-                id++;
-                let inputGroup = `
-                        <div class="col-md-12 mt-3 subcat-box">
-                        <div class="d-flex position-relative gap-2">
-                            <div class="flex-grow-1">
-                                <input type="text" name="sub_cat[${id}]" class="form-control subcat-field" placeholder="Enter Subcategory">
-                                <input type="hidden" name="sub_cat_id[${id}]">
-                            </div>
-                            <button type="button" class="btn btn-danger delete-subcat" style="height: 100%;">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </div>
-                        </div>
-                        `;
+            messages: {
+                required: "SubCategory is required",
+                minlength: "Minimum 3 characters",
+                maxlength: "Maximum 20 characters",
+                remote: "SubCategory already exists for selected category"
+            }
 
-                $('#subcat-section').append(inputGroup);
-                $(`input[name="sub_cat[${id}]"]`).rules("add", {
-                    required: true,
-                    minlength: 3,
-                    maxlength: 20,
-                    normalizer: function(value) {
-                        return $.trim(value);
-                    },
-                    messages: {
-                        required: "Subcategory is required",
-                        minlength: "Please enter at least 3 characters",
-                        maxlength: "Maximum 20 characters"
-                    }
-                });
+        });
+
+    }
+
+
+    /*
+    ============================
+    APPLY VALIDATION TO EXISTING
+    ============================
+    */
+
+    $('input[name^="sub_cat["]').each(function () {
+        addValidation($(this));
+    });
+
+
+    /*
+    ============================
+    CATEGORY CHANGE VALIDATION
+    ============================
+    */
+
+    $('#cat_id').change(function () {
+        $('input[name^="sub_cat"]').valid();
+    });
+
+
+    /*
+    ============================
+    ADD MORE SUBCATEGORY
+    ============================
+    */
+
+    var id = $('.subcat-box').length;
+
+    $('.addMorcerti').on('click', function () {
+
+        id++;
+
+        var html = `
+        <div class="col-md-12 mt-3 subcat-box">
+            <div class="d-flex gap-2">
+                <div class="flex-grow-1">
+
+                    <input type="text"
+                           name="sub_cat[${id}]"
+                           class="form-control subcat-field"
+                           placeholder="Enter SubCategory">
+
+                    <input type="hidden" name="sub_cat_id[${id}]">
+
+                </div>
+
+                <button type="button" class="btn btn-danger delete-subcat">
+                    <i class="fa fa-trash"></i>
+                </button>
+
+            </div>
+        </div>
+        `;
+
+        $('#subcat-section').append(html);
+
+        addValidation($(`input[name="sub_cat[${id}]"]`));
+
+    });
+
+
+    /*
+    ============================
+    DELETE SUBCATEGORY
+    ============================
+    */
+
+    $(document).on('click', '.delete-subcat', function () {
+
+        if ($('.subcat-box').length <= 1) {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'At least one SubCategory is required'
             });
-            $(document).on('click', '.delete-subcat', function() {
-                let chemicalBoxes = $('.subcat-box');
-                if (chemicalBoxes.length > 1) {
-                    let box = $(this).closest('.subcat-box');
-                    let chemicalId = box.data('id');
-                    Swal.fire({
-                        title: 'Are you sure',
-                        text: "Do you really want to delete this SubCategory",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            if (chemicalId) {
-                                $.ajax({
-                                    url: "{{ admin_url('chemical/subcat/deletee') }}",
-                                    type: 'POST',
-                                    headers: {
-                                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
-                                            'content')
-                                    },
-                                    data: {
-                                        id: chemicalId
-                                    },
-                                    success: function(response) {
-                                        if (response.status === 'success') {
-                                            box.remove();
-                                            renumberInputs
-                                                ();
-                                        } else {
-                                            Swal.fire('Error',
-                                                'Unable to delete SubCategory.',
-                                                'error');
-                                        }
-                                    },
-                                    error: function() {
-                                        Swal.fire('Error', 'Server error occurred.',
-                                            'error');
-                                    }
-                                });
-                            } else {
+
+            return;
+
+        }
+
+        var box = $(this).closest('.subcat-box');
+        var chemicalId = box.data('id');
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you really want to delete this SubCategory?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                if (chemicalId) {
+
+                    $.ajax({
+
+                        url: "{{ admin_url('chemical/subcat/deletee') }}",
+                        type: "POST",
+
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+
+                        data: { id: chemicalId },
+
+                        success: function (response) {
+
+                            if (response.status === 'success') {
+
                                 box.remove();
-                                renumberInputs();
+                                renumber();
+
+                            } else {
+
+                                Swal.fire('Error', 'Delete failed', 'error');
+
                             }
+
                         }
+
                     });
+
                 } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'Warning',
-                        text: 'At least one SubCategory is required.',
-                        confirmButtonColor: '#d33'
-                    });
+
+                    box.remove();
+                    renumber();
+
                 }
-            });
+
+            }
+
         });
-    </script>
+
+    });
+
+
+    /*
+    ============================
+    RENUMBER INPUTS
+    ============================
+    */
+
+    function renumber() {
+
+        $('.subcat-box').each(function (index) {
+
+            var newIndex = index + 1;
+
+            $(this).find('input[type="text"]')
+                   .attr('name', `sub_cat[${newIndex}]`);
+
+            $(this).find('input[type="hidden"]')
+                   .attr('name', `sub_cat_id[${newIndex}]`);
+
+        });
+
+        id = $('.subcat-box').length;
+
+    }
+
+});
+</script>
 @endpush

@@ -39,6 +39,7 @@ class Ptw_Hira extends Controller
        LIST
     ========================= 
     */
+
     public function index(Request $request)
     {
 
@@ -95,7 +96,7 @@ class Ptw_Hira extends Controller
                     }
 
                     // Delete
-                    if (CheckUserPermission('delete') && $userid == $row->ptw_reporter_id) {
+                    if (CheckUserPermission('delete') || $userid == $row->ptw_reporter_id) {
                         $btn .= '<a href="javascript:void(0);" 
                                     class="recordDelete1" 
                                     data-id="' . encryptId($row->id) . '" 
@@ -210,7 +211,7 @@ class Ptw_Hira extends Controller
 
             $project_id = getEmployeeprojectid($userid);
 
-            $approver_project = getHiraEmpIds($Permission['approve_final'], $project_id);
+            $approver_project = getHiraEmpIds($Permission['approve'], $project_id);
             // dd($approver_project);
             $assignedUser = is_array($approver_project) ? implode(',', $approver_project) : $approver_project;
             $approver_project_email = getUseremail($approver_project);
@@ -244,7 +245,7 @@ class Ptw_Hira extends Controller
                 'created_at'             => $ptw_hira->created_at,
                 'updated_at'             => $ptw_hira->updated_at,
             ];
-          //  dd($approver_project_email);
+//  dd($approver_project_email);
             Mail::to($approver_project_email)->queue(new HiraEmail($details));
             $notfid = $details['id'];
             $message = 'New Hira has been created, details are as follows';
@@ -471,7 +472,7 @@ class Ptw_Hira extends Controller
 
               $project_id = getEmployeeprojectid($userid);
 
-            $approver_project = getHiraEmpIds($Permission['approve_final'], $project_id);
+            $approver_project = getHiraEmpIds($Permission['approve'], $project_id);
             // dd($approver_project);
             $assignedUser = is_array($approver_project) ? implode(',', $approver_project) : $approver_project;
             $approver_project_email = getUseremail($approver_project);

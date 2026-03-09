@@ -48,27 +48,25 @@ class PTW_HIRA_Model extends Model
     {
         $request = request();
         $user = Auth::user();
-        // dd($user);
-
+       
         $user_type = $user->role;
-        $userid =   $user->id;
+        $userid = $user->id;
         $Permission = PTWMASTPERMIS;
-
-        $user_proj = getEmployeeprojectid($userid);
-
 
         $query = $this->select('*');
 
-        if (in_array($user_type, $Permission['view_supadmin'])) {
-        } elseif (in_array($user_type, $Permission['view_ad'])) {
-        } elseif (in_array($user_type, $Permission['Management'])) {
-        } elseif (in_array($user_type, $Permission['reviewer'])) {
-            $query->where(PTW_HIRA . '.ptw_reporter_proj_id', $user_proj);
+        if (
+            in_array($user_type, $Permission['view_supadmin']) ||
+            in_array($user_type, $Permission['view_ad'])
+        ) {
+            $query->where(function ($q) use ($userid) {
+                $q->where('hira_status', '=', 1)
+                    ->orWhere('ptw_reporter_id', $userid);
+            });
         } elseif (in_array($user_type, $Permission['approve'])) {
-
-            $query->where(PTW_HIRA . '.ptw_reporter_proj_id', $user_proj);
+            $query->where('approve_status', 0);
         } else {
-            $query->where(PTW_HIRA . '.ptw_reporter_proj_id', $user_proj)->where(PTW_HIRA . '.ptw_reporter_id', $userid);
+            $query->where('ptw_reporter_id', $userid);
         }
 
 
@@ -104,26 +102,26 @@ class PTW_HIRA_Model extends Model
     {
         $user = Auth::user();
 
-        $userid         = $user->id;
-        $project_id     = getEmployeeprojectid($userid);
-        $user_type      = $user->role;
+        $userid = $user->id;
+        $project_id = getEmployeeprojectid($userid);
+        $user_type = $user->role;
         $designation_id = $user->designation_id;
 
         $request = request();
 
         $data = [
-            'permit'                => $request->permit,
-            'hira'                  => $request->hira,
-            'desc'                  => $request->desc,
-            'approve_status'        => 0,
-            'ptw_reporter_id'       => $userid,
-            'ptw_reporter_type_id'  => $user_type,
-            'ptw_reporter_desg_id'  => $designation_id,
-            'ptw_reporter_proj_id'  => $project_id,
-            'ptw_report_datetime'   => now(),  
-            'created_by'            => $userid,
-            'updated_by'            => $userid,
-            'trash'                 => 'NO',
+            'permit' => $request->permit,
+            'hira' => $request->hira,
+            'desc' => $request->desc,
+            'approve_status' => 0,
+            'ptw_reporter_id' => $userid,
+            'ptw_reporter_type_id' => $user_type,
+            'ptw_reporter_desg_id' => $designation_id,
+            'ptw_reporter_proj_id' => $project_id,
+            'ptw_report_datetime' => now(),
+            'created_by' => $userid,
+            'updated_by' => $userid,
+            'trash' => 'NO',
         ];
 
         return $this->create($data);
@@ -144,16 +142,16 @@ class PTW_HIRA_Model extends Model
         if ($request->approve === 'Approve') {
 
             $useeApprove = [
-                'approve_status'   => 1,
-                'approver_id'      => $request->approver_login_id,
+                'approve_status' => 1,
+                'approver_id' => $request->approver_login_id,
                 'approver_role_id' => $request->approver_role_id,
-                'approve_desc'     => $request->approver_des_id,
-                'approve_date'     => date(
+                'approve_desc' => $request->approver_des_id,
+                'approve_date' => date(
                     'Y-m-d H:i:s',
                     strtotime($request->aisi_report_dt)
                 ),
-                'updated_by'       => Auth::id(),
-                'updated_at'       => now(),
+                'updated_by' => Auth::id(),
+                'updated_at' => now(),
             ];
         }
 
@@ -161,16 +159,16 @@ class PTW_HIRA_Model extends Model
         elseif ($request->reject === 'Reject') {
 
             $useeApprove = [
-                'approve_status'   => 2,
-                'approver_id'      => $request->approver_login_id,
+                'approve_status' => 2,
+                'approver_id' => $request->approver_login_id,
                 'approver_role_id' => $request->approver_role_id,
-                'approve_desc'     => $request->approver_des_id,
-                'approve_date'     => date(
+                'approve_desc' => $request->approver_des_id,
+                'approve_date' => date(
                     'Y-m-d H:i:s',
                     strtotime($request->aisi_report_dt)
                 ),
-                'updated_by'       => Auth::id(),
-                'updated_at'       => now(),
+                'updated_by' => Auth::id(),
+                'updated_at' => now(),
             ];
         } else {
             return false;
@@ -184,7 +182,27 @@ class PTW_HIRA_Model extends Model
     {
         try {
             $request = request();
+            $user = Auth::user();
+            // dd($user);
+
+            $user_type = $user->role;
+            $userid = $user->id;
+            $Permission = PTWMASTPERMIS;
+
             $query = $this->select('*');
+            if (
+                in_array($user_type, $Permission['view_supadmin']) ||
+                in_array($user_type, $Permission['view_ad'])
+            ) {
+                $query->where(function ($q) use ($userid) {
+                    $q->where('hira_status', '=', 1)
+                        ->orWhere('ptw_reporter_id', $userid);
+                });
+            } elseif (in_array($user_type, $Permission['approve'])) {
+                $query->where('approve_status', 0);
+            } else {
+                $query->where('ptw_reporter_id', $userid);
+            }
 
             if (!empty($request->search)) {
                 $search = $request->search;
@@ -208,7 +226,7 @@ class PTW_HIRA_Model extends Model
     public function deleterecord($id)
     {
         return $this->where('id', $id)->update([
-            'hira_status' =>0,
+            'hira_status' => 0,
             'trash' => 'YES',
             'updated_at' => now()
         ]);

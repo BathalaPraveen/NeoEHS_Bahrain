@@ -887,7 +887,7 @@
 
             if ($('#trainingadd').valid()) {
                 $('#action_type').val(1);
-                $('#trainingadd').submit();
+                showSwal(this, document.getElementById('trainingadd'));
             }
         });
 

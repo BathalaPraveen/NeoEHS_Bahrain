@@ -93,6 +93,17 @@ class Audit_type_model extends Model
             return collect([]);
         }
     }
+    public function UniqueCheck($data)
+    {
+        return $this->where('audit_type',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('audit_type',  $data)
+            ->where('audit_id', '!=', $id)
+            ->get();
+    }
    protected static function booted()
     {
         static::addGlobalScope(new TrashScope(MAS_AUD_TYP));

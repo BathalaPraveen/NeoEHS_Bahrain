@@ -19,7 +19,7 @@
                             </li>
                             <li class="breadcrumb-item">Inspection Management</li>
                             <li class="breadcrumb-item">Master</li>
-                            <li class="breadcrumb-item active">Sub Category List</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('inspection_subcategorydata/list') }}">Sub Category List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Edit Sub Category Data</li>
                         </ol>
                     </nav>

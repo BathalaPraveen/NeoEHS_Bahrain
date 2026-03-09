@@ -17,7 +17,9 @@
                         </a>
                     </li>
                     <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item active">Add HIRA</li>
+                    <li class="breadcrumb-item">Master</li>
+                    <li class="breadcrumb-item"><a href="{{ admin_url('ptw/hira_list') }}">Hira</a></li>
+                    <li class="breadcrumb-item active">Add Hira</li>
                 </ol>
             </nav>
         </div>
@@ -109,10 +111,14 @@
                                                 Change
                                             </span>
 
-                                            <input type="file"
-                                                name="hira_image"
-                                                class="form-control hira-image"
-                                                accept="image/*,application/pdf,.xlsx,.doc">
+                                           <input type="file"
+                                            name="hira_image"
+                                            id="hira_image"
+                                            class="form-control hira-image"
+                                            accept="image/png,image/jpeg,application/pdf,
+                                            application/msword,
+                                            application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
                                         </span>
                                     </div>
 

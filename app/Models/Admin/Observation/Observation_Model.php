@@ -185,7 +185,6 @@ class Observation_Model extends Model
 
             $query->where(OBS_MAIN . '.created_at', '<=', $endDate);
         }
-
         // Status filters
         if ($request->has('obs_app_status') && ($request->obs_app_status || $request->obs_app_status == '0')) {
             $query->where(OBS_MAIN . '.obs_app_status', decryptId($request->obs_app_status));
@@ -216,7 +215,7 @@ class Observation_Model extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth(OBS_MAIN . '.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where(OBS_MAIN . '.obs_app_status', $request->dashboard_app_status);
         }
         if ($request->filled('dashboard_start_date')) {
@@ -561,7 +560,7 @@ class Observation_Model extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth(OBS_MAIN . '.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where(OBS_MAIN . '.obs_app_status', $request->dashboard_app_status);
         }
         if ($request->filled('dashboard_start_date')) {

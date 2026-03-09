@@ -101,7 +101,7 @@
                                     placeholder="Enter HSE Category">
                             </div>
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">HSE Category Description</label>
+                                <label class="form-label">HSE Category Description</label>
                                 <input type="text" name="hse_cat_desc" id="hse_cat_desc" class="form-control"
                                     placeholder="Enter HSE Category Description">
                             </div>

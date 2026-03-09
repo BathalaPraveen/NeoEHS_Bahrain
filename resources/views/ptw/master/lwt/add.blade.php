@@ -1,7 +1,7 @@
 @extends('admin.layouts.layout')
 
 @section('title', 'Add LWP – Risk Control Measures')
-@section('pageurl', admin_url('ptw/lwt/list'))
+@section('pageurl', admin_url('ptw/lwt_list'))
 
 @section('content')
 

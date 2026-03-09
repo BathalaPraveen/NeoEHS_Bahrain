@@ -333,14 +333,13 @@ class Audit_CA_Model extends Model
                         'nc_description'      => $cval['desc'],
                         'action_by'           => decryptId($cval['action_by']),
                         'send_atar'           => $cval['send_atar'] ?? '',
-                        'target_date'         => DBdateformat($cval['target_date']),
+                        'target_date'         => DBdateformat($cval['target_date'])??'',
                         'nc_draft_status'     => $audReport,
                         'nc_created_by'       => Auth::id(),
                         'nc_created_role_by'  => Auth::user()->role,
                         'nc_status'           => $req_ca == '2' ? "0" : "1",
                         'created_by'       => Auth::id(),
                     ];
-
                     $ca_id = $this->create($data)->nc_id;
                 }
             }

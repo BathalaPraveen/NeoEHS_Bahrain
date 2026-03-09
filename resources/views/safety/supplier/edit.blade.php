@@ -39,7 +39,7 @@
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page">Supplier List</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/supplier') }}">Supplier List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Edit Supplier</li>
                         </ol>
                     </nav>
@@ -194,7 +194,7 @@ $(document).ready(function () {
                             return $('#company_name').val();
                         },
                         id: function () {
-                            return $('#id').val(); 
+                            return $('#id').val();
                         }
                     }
                 }

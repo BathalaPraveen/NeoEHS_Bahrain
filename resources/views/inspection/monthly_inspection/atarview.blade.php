@@ -58,7 +58,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">Inspection Management</li>
-                            <li class="breadcrumb-item active">ATAR - Inspection</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/atar') }}">ATAR - Inspection</a></li>
                             <li class="breadcrumb-item active" aria-current="page">ATAR - Inspection View</li>
                         </ol>
                     </nav>
@@ -82,7 +82,7 @@
                             }
                         }
                     @endphp
-                  
+
                         <div class="card mainCard">
                             <div class="card border-top border-0 border-4 border-primary">
 
@@ -200,7 +200,7 @@
                                                             <td style="width: 25%; text-align: left;" colspan="4">
                                                                 {{ Displaydateformat($insAtarData->insp_date) }}
                                                             </td>
-        
+
                                                         </tr>
                                                     </tbody>
                                                 </table>

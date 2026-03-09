@@ -163,8 +163,8 @@
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
                         <li class="breadcrumb-item">Inspection Management</li>
-                        <li class="breadcrumb-item active">Monthly Inspection List</li>
-                        <li class="breadcrumb-item active" aria-current="page">Add Monthly Inspection</li>
+                        <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">Inspection List</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Add Inspection</li>
                     </ol>
                 </nav>
             </div>
@@ -180,7 +180,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Add Monthly Inspection</h5>
+                                        <h5 class="card-title">Add Inspection</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back
@@ -298,7 +298,7 @@
                                             <label class="form-label require">Project </label>
                                             <select name="ins_project_id" id="ins_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Project</option> 
+                                                <option value="">Select Project</option>
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
@@ -869,7 +869,7 @@
             </div>
 
             <div class="modal-footer text-center">
-                
+
             </div>
 
         </div>

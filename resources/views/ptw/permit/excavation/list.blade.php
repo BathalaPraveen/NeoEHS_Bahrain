@@ -134,7 +134,7 @@
                                         <th>Applied By</th>
                                         <th>Applied Date & Time</th>
                                         <th>Reviewed By</th>
-                                        <th>Reviwed Date & Time</th>
+                                        <th>Reviewed Date & Time</th>
                                         <th>Approved By</th>
                                         <th>Approved Date & Time</th>
                                         <th>{{ __('common.status') }}</th>

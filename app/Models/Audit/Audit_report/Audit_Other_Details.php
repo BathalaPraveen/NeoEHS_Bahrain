@@ -31,8 +31,6 @@ class Audit_Other_Details extends Model
         'status' => '1',
         'trash' => 'NO',
     ];
-
-
     public function store($request)
     {
         $recom = $request->input("imp", []);
@@ -99,13 +97,20 @@ class Audit_Other_Details extends Model
             'recom' => $recom,
             'follow_action' => $follow
         ];
-        // dd($report);
+        // dd($recom );
 
         foreach ($report as $type => $items) {
             foreach ($items as $item) {
-                $id = ($type === 'recom')
-                    ? ($item['nc_oth_details_id'] ?? null)
-                    : ($item['nc_folow_details_id'] ?? null);
+
+                $id = null;
+
+                if ($type === 'recom' && !empty($item['nc_oth_details_id'])) {
+                    $id = decryptId($item['nc_oth_details_id']);
+                }
+
+                if ($type === 'follow_action' && !empty($item['nc_folow_details_id'])) {
+                    $id = decryptId($item['nc_folow_details_id']);
+                }
 
                 $description = $item['desc'] ?? '';
                 $imp_action_by = isset($item['imp_action_by']) && !empty($item['imp_action_by'])
@@ -115,7 +120,7 @@ class Audit_Other_Details extends Model
                 $follow_action_by = isset($item['follow_action_by']) && !empty($item['follow_action_by'])
                     ? decryptId($item['follow_action_by'])
                     : null;
-
+                $action_by = ($type === 'recom') ? $imp_action_by : $follow_action_by;
 
                 if ($description !== '') {
                     $data = [
@@ -123,7 +128,7 @@ class Audit_Other_Details extends Model
                         'audit_plan_loc_id' => $audit_plan_loc_id,
                         'nc_details_type' => ($type === 'recom') ? 1 : 2,
                         'nc_details_desc' => $description,
-                        'action_by' => ($type === 'recom') ? $imp_action_by : $follow_action_by,
+                        'action_by' => $action_by ? (int)$action_by : null,
                         'nc_details_created_by' => $user_id,
                         'nc_details_created_by_role' => $user_role,
                         'updated_by' => $user_id,

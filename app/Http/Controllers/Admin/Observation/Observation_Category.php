@@ -204,7 +204,7 @@ class Observation_Category extends Controller
         }
     }
 
-     public function Uniquecheck(Request $request)
+    public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $hse_cat = $request->hse_cat;

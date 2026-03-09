@@ -146,6 +146,23 @@
                                                             {{ isset($employee->nationality) ? $employee->nationality : '-' }}
                                                         </td>
                                                     </tr>
+                                                    <tr>
+                                                        <td style="width: 20%; text-align: left;">
+                                                            <b>User Role</b>
+                                                        </td>
+                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                        <td style="width: 25%; text-align: left;">
+                                                            {{ getRoleName($employee->user_role) ?? '-' }}
+                                                        </td>
+
+                                                        <td style="width: 20%; text-align: left;">
+                                                            <b>Designation</b>
+                                                        </td>
+                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                        <td style="width: 25%; text-align: left;">
+                                                            {{ getDesignationname($employee->designation) ?? '-' }}
+                                                        </td>
+                                                    </tr>
                                                 </tbody>
                                             </table>
                                         </div>

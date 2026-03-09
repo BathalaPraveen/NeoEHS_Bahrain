@@ -1,348 +1,213 @@
-@extends('admin.layouts.pdf')
-@section('title', 'Audit PDF')
-@section('content')
-    @push('style')
-    @endpush
-@section('content')
-    <div class="clearfix"></div>
-    <div class="content-body  default-height">
-        <div class="container-fluid main-content">
-            <!-- row -->
-            <div class="row">
-                <div class="col-12">
-                    <div class="col-12">
-                        <div class="card mb-2 p-2">
-                        </div>
-                        <div class="card">
-                            <div class="card-body ">
-                                <div class="row">
-                                    <!-- Personal Details Card -->
-                                    <table style="width: 100%;">
-                                        <tr>
-                                            <td style="text-align: right;">
-                                                <h4 class="text-black" style="margin-bottom: 0;">
-                                                    {{ $AuditReportData->audit_plan_id }}
-                                                </h4>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                    <div class="col-12">
-                                        <div class="card-header m-0"
-                                            style="background: #203669  !important;padding:10px;color:#ffffff;margin-top:10px;">
-                                            <b>Reporter Details</b>
-                                        </div>
-                                        <div class="row" style="margin: 0;">
-                                            <div class="col-12 table-responsive" style="margin-top: 0;">
-                                                <table class="table"
-                                                    style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 0;">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>ReporterName</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td
-                                                                style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                {{ getUsername($AuditPlanData->audit_reporter_id) }}
-                                                            </td>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>Reporter's Designation</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td
-                                                                style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                {{ getDesignationname($AuditPlanData->audit_reporter_desg_id) }}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>Reported Date andTime</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td style="width: 75%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                colspan="4">
-                                                                {{ Displaydatetimeformat($AuditPlanData->audit_report_datetime) }}
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
+@extends('admin.layouts.pdf-layout')
+@section('title', 'Audit Report PDF')
+<style>
+    @page {
+        margin-bottom: 80px;
+        /* Reserve space for footer */
+    }
+    .section-header {
+        background-color: #203669;
+        color: white;
+        text-align: center;
+        padding: 8px 0;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    .sub-header {
+        background-color: orange;
+        color: white;
+        text-align: center;
+        padding: 6px 0;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    .info-table td {
+        border: 1px solid black;
+        padding: 8px;
+        vertical-align: top;
+        word-wrap: break-word;
+        word-break: break-word;
+        white-space: pre-wrap;
+    }
+    .label-cell {
+        width: 25%;
+        background-color: #f2f2f2;
+        font-weight: bold;
+        text-align: left;
+    }
+    .value-cell {
+        width: 25%;
+        text-align: left;
+    }
+    .full-value-cell {
+        width: 75%;
+        text-align: left;
+    }
+    .image-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 5px;
+    }
+    .image-container {
+        width: 150px;
+        height: 120px;
+        border: 1px solid #ddd;
+        overflow: hidden;
+        display: flex;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    .status-badge {
+        padding: 3px 8px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+    .status-approved {
+        color: green;
+        font-weight: bold;
+    }
+    .status-rejected {
+        color: red;
+        font-weight: bold;
+    }
+</style>
 
-                                    <div class="col-12">
-                                        <div class="card-header m-0"
-                                            style="background: #203669  !important;padding:10px;color:#ffffff;margin-top:10px;">
-                                            <b>Operating Management Details</b>
-                                        </div>
-                                        <div class="row" style="margin: 0;">
-                                            <div class="col-12 table-responsive" style="margin-top: 0;">
-                                                <table class="table"
-                                                    style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 0;">
-                                                    <tbody>
-                                                      <tr>
-                                                            <td style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>{{ __('common.company_name') }}</b>
-                                                            </td>
-                                                            <td style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                {{ getCompanyname(isset($AuditPlanData->audit_com_id) ?
-                                                                $AuditPlanData->audit_com_id : '-') }}
-                                                            </td>
-                                                            <td style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>{{ __('common.loc_name') }}</b>
-                                                            </td>
-                                                            <td style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                {{ getLocationname(isset($AuditPlanData->audit_spec_loc_id)
-                                                                ? $AuditPlanData->audit_spec_loc_id : '-') }}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>{{ __('common.unit_name') }}</b>
-                                                            </td>
-                                                            <td style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                {{ getUnitname(isset($AuditPlanData->audit_loc_id)
-                                                                ? $AuditPlanData->audit_loc_id : '-') }}
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card p-3 mb-3">
-                                        <div class="card-header m-0"
-                                            style="background: #203669  !important;padding:10px;color:#ffffff;margin-top:10px;">
-                                            <b>Audit Details</b>
-                                        </div>
+@section('pdf')
+    <div style="width:100%;">
+        {{-- Main Header --}}
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <tr>
+                <td class="section-header">
+                    AUDIT REPORT DETAILS -   {{ $AuditReportData->audit_plan_id }}
+                </td>
+            </tr>
+        </table>
+    </div>
+    <table class="info-table">
+        <tr>
+            <td colspan="4" class="section-header">
+                Reporter Details
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Reporter Name</td>
+            <td class="value-cell">    {{ getUsername($AuditPlanData->audit_reporter_id) }}</td>
+            <td class="label-cell">Reporter's Designation</td>
+            <td class="value-cell"> {{ getDesignationname($AuditPlanData->audit_reporter_desg_id) }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Reported Date and Time</td>
+            <td class="full-value-cell" colspan="4" >  {{ Displaydatetimeformat($AuditPlanData->audit_report_datetime) }}</td>
 
-                                        <div class="row" style="margin: 0;">
-                                            <div class="col-12 table-responsive" style="margin-top: 0;">
-                                                <table class="table table-bordered" style="width: 100%; margin-bottom: 0;">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>Audit ID</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td
-                                                                style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                {{ $AuditPlanData->audit_id ? $AuditPlanData->audit_id : '-' }}
-                                                            </td>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>Audit Type</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td
-                                                                style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                {{ getAuditTypename(isset($AuditPlanData->audit_type) ? $AuditPlanData->audit_type : '-') }}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>Standards</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td style="width: 75%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                colspan="4">
-                                                                {{ $AuditPlanData->standards ? $AuditPlanData->standards : '-' }}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>Scope</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td style="width: 75%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                colspan="4">
-                                                                {!! $AuditPlanData->scope !!}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>Criteria</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td style="width: 75%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                colspan="4">
-                                                                {!!$AuditPlanData->criteria !!}
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td
-                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                <b>Objective</b>
-                                                            </td>
-                                                            <td
-                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                :</td>
-                                                            <td style="width: 75%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                colspan="4">
-                                                                {!! $AuditPlanData->objective !!}
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                        <div class="col-12">
-                                            <div class="card-header m-0"
-                                                style="background: #203669  !important;padding:10px;color:#ffffff;margin-top:10px;">
-                                                <b>Audit Operational Details</b>
-                                            </div>
-                                            <div class="row" style="margin: 0;">
-                                                <div class="col-12 table-responsive" style="margin-top: 0;">
-                                                    <table class="table"
-                                                        style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 0;">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>Department</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td
-                                                                    style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    {{ getDepartment($AuditReportData->audit_dept_id) ?? '-' }}
-                                                                </td>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>Start Date</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td
-                                                                    style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    {{ Displaydateformat($AuditReportData->start_date) ?? '-' }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>End Date</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td
-                                                                    style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    {{ Displaydateformat($AuditReportData->end_date) ?? '-' }}
-                                                                </td>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>Time</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td
-                                                                    style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    {{ Displaytimeformat($AuditReportData->time) ?? '-' }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>Auditor</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td
-                                                                    style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditor))) }}
-                                                                </td>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>Lead Auditor</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td
-                                                                    style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    {{ $AuditReportData->lead_auditor ? getUsername($AuditReportData->lead_auditor) : '-' }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>Auditee</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td
-                                                                    style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditee))) }}
-                                                                </td>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>Lead Auditee</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td
-                                                                    style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    {{ $AuditReportData->lead_auditee ? getUsername($AuditReportData->lead_auditee) : '-' }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td
-                                                                    style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                    <b>Comment</b>
-                                                                </td>
-                                                                <td
-                                                                    style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                    :</td>
-                                                                <td style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                    colspan="4">
-                                                                    {{ $AuditReportData->comments ? $AuditReportData->comments : '-' }}
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
+        </tr>
+    </table>
+    <table class="info-table">
+        <tr>
+            <td colspan="4" class="section-header">
+               Operating Management Details
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">{{ __('common.company_name') }}</td>
+            <td class="value-cell">  {{ getCompanyname(isset($AuditPlanData->audit_com_id) ?
+                                                                $AuditPlanData->audit_com_id : '-') }}</td>
+            <td class="label-cell">{{ __('common.loc_name') }}</td>
+            <td class="value-cell"> {{ getLocationname(isset($AuditPlanData->audit_spec_loc_id)
+                                                                ? $AuditPlanData->audit_spec_loc_id : '-') }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">{{ __('common.unit_name') }}</td>
+            <td class="value-cell" colspan="4" > {{ getUnitname(isset($AuditPlanData->audit_loc_id)
+                                                                ? $AuditPlanData->audit_loc_id : '-') }}</td>
+
+        </tr>
+    </table>
+
+       <table class="info-table">
+        <tr>
+            <td colspan="4" class="section-header">
+              Audit Details
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Audit ID</td>
+            <td class="value-cell">{{ $AuditPlanData->audit_id ? $AuditPlanData->audit_id : '-' }}</td>
+            <td class="label-cell">Audit Type</td>
+            <td class="value-cell">{{ getAuditTypename(isset($AuditPlanData->audit_type) ? $AuditPlanData->audit_type : '-') }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Standards</td>
+            <td class="value-full"colspan="4" >{{ $AuditPlanData->standards ? $AuditPlanData->standards : '-' }}</td>
+
+        </tr>
+        <tr>
+            <td class="label-cell">Scope</td>
+            <td class="value-full" colspan="4"> {!! $AuditPlanData->scope !!}</td>
+        </tr>
+
+         <tr>
+            <td class="label-cell">Criteria</td>
+            <td class="value-full" colspan="4"> {!!$AuditPlanData->criteria !!}</td>
+        </tr>
+          <tr>
+            <td class="label-cell">Objective</td>
+            <td class="value-full" colspan="4"> {!! $AuditPlanData->objective !!}</td>
+        </tr>
+    </table>
+
+     <table class="info-table">
+        <tr>
+            <td colspan="4" class="section-header">
+                Audit Operational Details
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Department</td>
+            <td class="value-cell">{{ getDepartment($AuditReportData->audit_dept_id) ?? '-' }}</td>
+            <td class="label-cell">Start Date</td>
+            <td class="value-cell">{{ Displaydateformat($AuditReportData->start_date) ?? '-' }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">End Date</td>
+            <td class="value-cell"> {{ Displaydateformat($AuditReportData->end_date) ?? '-' }}</td>
+            <td class="label-cell">Time</td>
+            <td class="value-full" colspan="4">  {{ Displaytimeformat($AuditReportData->time) ?? '-' }}</td>
+        </tr>
+         <tr>
+            <td class="label-cell">Auditor</td>
+            <td class="value-full" colspan="4">  {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditor))) }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Lead Auditor</td>
+            <td class="value-full" colspan="4"> {{ $AuditReportData->lead_auditor ? getUsername($AuditReportData->lead_auditor) : '-' }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Auditee</td>
+            <td class="value-full" colspan="4"> {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditee))) }}</td>
+        </tr>
+         <tr>
+            <td class="label-cell">Lead Auditee</td>
+            <td class="value-full" colspan="4">  {{ $AuditReportData->lead_auditee ? getUsername($AuditReportData->lead_auditee) : '-' }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Comment</td>
+            <td class="value-full" colspan="4"> {{ $AuditReportData->comments ? $AuditReportData->comments : '-' }}</td>
+        </tr>
+    </table>
+
+
+
+
                                         @if ($AuditReportData->audit_plan_app_status >= 7)
                                             <div class="col-12">
-                                                <div class="card-header m-0 "
-                                                    style="background: #17a2b8  !important;padding:10px;color:#ffffff;margin-top:10px;">
+                                                <div class="section-header ">
                                                     <b>Audit Report Form</b>
                                                 </div>
                                                 @if ($audit_ca->count() > 0 && $AuditReportData->req_ca == 1)
@@ -420,8 +285,7 @@
                                                 @endif
                                                 @if ($audit_other_recom_rep->count() > 0)
                                                     <div class="col-12" style="margin-top: 10px;">
-                                                        <div class="card-header m-0"
-                                                            style="background: #203669 !important; padding:10px; color:#ffffff;">
+                                                        <div class="section-header">
                                                             <b>Recommendation For Continual Improvement</b>
                                                         </div>
                                                         <table
@@ -462,8 +326,7 @@
                                                 @endif
                                                 @if ($audit_other_folow_rep->count() > 0)
                                                     <div class="col-12" style="margin-top: 10px;">
-                                                        <div class="card-header m-0"
-                                                            style="background: #203669 !important; padding:10px; color:#ffffff;">
+                                                        <div class="section-header">
                                                             <b>Follow Up Action</b>
                                                         </div>
                                                         <table
@@ -499,8 +362,7 @@
                                                 @endif
                                                 @if (!empty($AuditReportData->nc_overall_cmd))
                                                     <div class="col-12" style="margin-top: 10px;">
-                                                        <div class="card-header m-0"
-                                                            style="background: #203669 !important; padding:10px; color:#ffffff;">
+                                                        <div class="section-header">
                                                             <b>Overall Remark</b>
                                                         </div>
                                                         <table
@@ -559,8 +421,7 @@
                                         @endif
                                         @if (!empty($DeptapprovalDetails) && count($DeptapprovalDetails) > 0)
                                             <div class="col-12">
-                                                <div class="card-header m-0"
-                                                    style="background: #203669  !important;padding:10px;color:#ffffff;margin-top:10px;">
+                                                <div class="section-header">
                                                     <b>HOD Approve Details</b>
                                                 </div>
                                                 <div class="row" style="margin: 0;">
@@ -663,8 +524,7 @@
                                         @endif
                                         @if (!empty($PlantapprovalDetails) && count($PlantapprovalDetails) > 0)
                                             <div class="col-12">
-                                                <div class="card-header m-0"
-                                                    style="background: #203669  !important;padding:10px;color:#ffffff;margin-top:10px;">
+                                                <div class="section-header">
                                                     <b>Plant Head Approve Details</b>
                                                 </div>
                                                 <div class="row" style="margin: 0;">

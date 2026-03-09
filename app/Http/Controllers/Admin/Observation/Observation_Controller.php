@@ -364,7 +364,7 @@ class Observation_Controller extends Controller
                         array_merge(
                             [(string)$details['obs_reporter_id']],
                             $employeeIds,
-                            $sup_admin
+                        
                         )
                     );
                     $officer_email = getUseremail($assignedUsers);

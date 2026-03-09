@@ -102,10 +102,8 @@
             </tr>
             <tr>
                 <td class="label-cell">Reported Date and Time</td>
-                <td class="value-cell"> {{ Displaydatetimeformat($AuditPlanData->audit_report_datetime) }}</td>
-                <td class="label-cell">Reporter's Designation</td>
-                <td class="full-value-cell" colspan="4"> {{ getDesignationname($AuditPlanData->audit_reporter_desg_id) }}
-                </td>
+                <td class="value-full" colspan="4"> {{ Displaydatetimeformat($AuditPlanData->audit_report_datetime) }}</td>
+
             </tr>
         </table>
         <table class="info-table">

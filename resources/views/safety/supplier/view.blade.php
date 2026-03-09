@@ -58,7 +58,7 @@
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page">Supplier List</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/supplier') }}">Supplier List</a></li>
                             <li class="breadcrumb-item" aria-current="page">View Supplier Details</li>
                         </ol>
                     </nav>
