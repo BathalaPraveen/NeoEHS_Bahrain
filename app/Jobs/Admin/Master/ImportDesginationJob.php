@@ -64,7 +64,7 @@ class ImportDesginationJob
                     if (
                         trim($row[0]) != 'S.No' ||
                         trim($row[1]) != 'Designation Name' ||
-                        trim($row[2]) != 'User Role'
+                        trim($row[2]) != 'User Role ID'
 
                     ) {
                         $error_data = array(
@@ -123,7 +123,7 @@ class ImportDesginationJob
                     continue;
                 }
 
-             
+
                 $data = array(
                     'designation_id' => getsequence('designation'),
                     'designation_name' => $designation_name,
@@ -131,7 +131,7 @@ class ImportDesginationJob
                     'created_by' => $this->details['user_id']
                 );
 
-                
+
 
                 Designation::create($data);
 

@@ -175,7 +175,10 @@ class Atar_Incident extends Controller
                 'image' => $image,
                 'details' => $details,
                 'employee' => $employee,
+
             );
+
+
             return view('admin.incident.atar.view', $data);
         } catch (Exception $error) {
             dd($error);
@@ -210,6 +213,7 @@ class Atar_Incident extends Controller
                 'actiontaken_log_data' => $actiontaken_log_data,
                 'image' => $image,
                 'pagetitle' => "Incident [ATAR REPORT]",
+
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -268,16 +272,16 @@ class Atar_Incident extends Controller
                 $officer_email = getUseremail([$details['atar_reporter_id'],  $assign_unit_id]);
                 Mail::to($officer_email)->queue(new ATARAssignEmail($details));
                 $message = 'Department Head has been assigned To Complete CA';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = [
-                    'notification_type' => INCIDENT_NOTIFICATION_TYPE,
-                    'module_type' => INCIDENT_NOTIFICATION_TYPE,
+                    'notification_type' => 1,
+                    'module_type' => 8,
                     'notification_message' => $message,
                     'mobile_notification' => json_encode([
                         'title' => $message,
                         'message' => getUsername($details['atar_reporter_id']) . ' has assigned Dept Head to ' . getUsername($assign_unit_id) . ' and Target Date: ' . Displaydatetimeformat($details['atar_final_tar_date_time']),
                         'icon' => $img,
-                        'module' => INCIDENT_NOTIFICATION_TYPE,
+                        'module' => 1,
                         'style' => 'font-size: 1rem;',
                     ]),
                     'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
@@ -357,17 +361,17 @@ class Atar_Incident extends Controller
             Mail::to($officer_email)->queue(new ATARCaEmail($details));
               $message = 'Waiting for Plant Head Approval, details are as follows :';
               $assigned_user = implode(',', $ids);
-              $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
               $notificationMessage = 'Waiting for Plant Head Approval';
               $notificationData = [
-                  'notification_type' => INCIDENT_NOTIFICATION_TYPE,
-                  'module_type' => INCIDENT_NOTIFICATION_TYPE,
+                  'notification_type' => 1,
+                  'module_type' => 8,
                   'notification_message' => $message,
                   'mobile_notification' => json_encode([
                       'title' => $message,
                       'message' => $notificationMessage,
                       'icon' => $img,
-                      'module' => INCIDENT_NOTIFICATION_TYPE,
+                      'module' => 1,
                       'style' => 'font-size: 1rem;',
                   ]),
                   'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
@@ -422,16 +426,16 @@ class Atar_Incident extends Controller
                 $assignedUsers = array($atar_data['atar_reporter_id']);
                 $notificationMessage = getUsername($request['user_id']) . ' Rejected CA. Details are as follows:' ;
             }
-            $img = url('public/assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $notificationData = [
-                'notification_type' => INCIDENT_NOTIFICATION_TYPE,
-                'module_type' => INCIDENT_NOTIFICATION_TYPE,
+                'notification_type' => 1,
+                'module_type' => 8,
                 'notification_message' => $message,
                 'mobile_notification' => json_encode([
                     'title' => $message,
                     'message' => $notificationMessage,
                     'icon' => $img,
-                    'module' => INCIDENT_NOTIFICATION_TYPE,
+                    'module' => 1,
                     'style' => 'font-size: 1rem;',
                 ]),
                 'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
@@ -584,16 +588,16 @@ public function task_overdue_status_update()
                 Mail::to($officer_email)->queue(new CronIncidentTaskEmail($taskDetails));
                 // Send notification
                 $message = 'The Incident Atar is overdue. Please update the target date.';
-                $img = url('public/assets/images/notifcation.png');
+               $img = asset('assets/images/notifcation.png');
                 $notificationData = [
-                    'notification_type' => INCIDENT_NOTIFICATION_TYPE,
-                    'module_type' => INCIDENT_NOTIFICATION_TYPE,
+                    'notification_type' => 1,
+                    'module_type' => 8,
                     'notification_message' => $message,
                     'mobile_notification' => json_encode([
                         'title' => $message,
                         'message' => 'An overdue Incident Atar reported by ' . getUsername($task['atar_reporter_id']) . ' was assigned to ' . getUsername($task['atar_assign_hod_id']) . '. The previous target date was ' . Displaydatetimeformat($task['atar_hsse_date']) . '. Please update the target date and reassign the employee.',
                         'icon' => $img,
-                        'module' => INCIDENT_NOTIFICATION_TYPE,
+                        'module' => 1,
                         'style' => 'font-size: 1rem;'
                     ]),
                     'web_link' => admin_url('incident/atar/view/' . encryptId($task->atar_auto_id)),

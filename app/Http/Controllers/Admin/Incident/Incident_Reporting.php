@@ -229,7 +229,7 @@ class Incident_Reporting extends Controller
                 // Notification
                 $notfid = $details['incident_id'];
                 $message = 'New Incident Reporting has been created';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 8,
@@ -343,7 +343,7 @@ class Incident_Reporting extends Controller
                 Mail::to($head_emails)->queue(new IncReportUpdateEmail($details));
                 $notfid = $details['incident_id'];
                 $message = 'Incident Reporting has been updated';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 8,
@@ -446,7 +446,7 @@ class Incident_Reporting extends Controller
                 // Notification
                 $notfid = $investigation['incident_investigation_id'];
                 $message = 'An Incident Report Requested for Investigation';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 8,

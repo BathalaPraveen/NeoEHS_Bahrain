@@ -96,6 +96,17 @@ class Observation_Activities_Model extends Model
             return collect([]);
         }
     }
+     public function UniqueCheck($data)
+    {
+        return $this->where('hse_type',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('hse_type',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(MAS_HSE));
