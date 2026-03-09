@@ -710,7 +710,8 @@
 
             if ($("#hseadd").valid()) {
                 $("#action_type").val(1);
-                $("#hseadd").submit();
+                showSwal(this, document.getElementById('hseadd'));
+
             }
         });
 

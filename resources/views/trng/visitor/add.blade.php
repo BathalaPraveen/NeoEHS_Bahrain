@@ -725,11 +725,14 @@
 
         $(".submit-buttons").on("click", function(e) {
             e.preventDefault();
+
             initializeValidation(false);
 
             if ($("#visitoradd").valid()) {
+
                 $("#action_type").val(1);
-                $("#visitoradd").submit();
+
+                showSwal(this, document.getElementById('visitoradd'));
             }
         });
         let rowCount = 1;
