@@ -84,6 +84,7 @@ class Safety_Ppe_Supplier_Model extends Model
      public function updates($id)
     {
         $request = request();
+        $id = decryptId($id);
         $update_array = [
             'company_name' => $request->company_name,
             'contact_person' => $request->contact_person,

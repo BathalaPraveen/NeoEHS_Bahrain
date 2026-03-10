@@ -86,7 +86,7 @@
                                                 id="card-header-box">
 
                                                 <h5>
-                                                    Sub Category</h5>
+                                                    Sub Category Data</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
                                                     <i class="fa fa-plus-square"></i> Add More
                                                 </span>

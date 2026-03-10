@@ -178,8 +178,6 @@ class Atar_Incident extends Controller
                 'employee' => $employee,
 
             );
-
-
             return view('admin.incident.atar.view', $data);
         } catch (Exception $error) {
             dd($error);

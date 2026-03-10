@@ -5106,10 +5106,45 @@ if (!function_exists('getEmployeetype')) {
     }
 }
 
+// if (!function_exists('getEmployees')) {
+
+//     function getEmployees($departmentIds)
+//     {
+//         if (!is_array($departmentIds)) {
+//             if (str_contains($departmentIds, ',')) {
+//                 $departmentIds = explode(',', $departmentIds);
+//             } else {
+//                 $departmentIds = [$departmentIds];
+//             }
+//         }
+//         $decryptedIds = [];
+//         foreach ($departmentIds as $id) {
+//             $decrypted = decryptId($id);
+//             if ($decrypted !== false && $decrypted !== null) {
+//                 $decryptedIds[] = $decrypted;
+//             }
+//         }
+//         if (empty($decryptedIds)) {
+//             return collect();
+//         }
+//         return DB::table(MAS_EMP)
+//             ->select('user_id', 'emp_name')
+//             ->whereIn('department', $decryptedIds)
+//             ->where('trash', 'NO')
+//             ->where('status', '2')
+//             ->get();
+//     }
+// }
 if (!function_exists('getEmployees')) {
 
     function getEmployees($departmentIds)
     {
+        $ROLE_SUPERADMIN = ROLE_SUPERADMIN;
+        $ROLE_ADMIN = ROLE_ADMIN;
+
+        $userRole = auth()->user()->role;
+        $company_id = auth()->user()->company_id;
+
         if (!is_array($departmentIds)) {
             if (str_contains($departmentIds, ',')) {
                 $departmentIds = explode(',', $departmentIds);
@@ -5117,6 +5152,7 @@ if (!function_exists('getEmployees')) {
                 $departmentIds = [$departmentIds];
             }
         }
+
         $decryptedIds = [];
         foreach ($departmentIds as $id) {
             $decrypted = decryptId($id);
@@ -5124,18 +5160,25 @@ if (!function_exists('getEmployees')) {
                 $decryptedIds[] = $decrypted;
             }
         }
+
         if (empty($decryptedIds)) {
             return collect();
         }
-        return DB::table(MAS_EMP)
+
+        $query = DB::table(MAS_EMP)
             ->select('user_id', 'emp_name')
             ->whereIn('department', $decryptedIds)
             ->where('trash', 'NO')
-            ->where('status', '2')
-            ->get();
+            ->where('status', '2');
+
+        // If NOT super admin or admin, filter by company
+        if (!in_array($userRole, [$ROLE_SUPERADMIN, $ROLE_ADMIN])) {
+            $query->where('company', $company_id);
+        }
+
+        return $query->get();
     }
 }
-
 if (!function_exists('getIncRepStatus')) {
 
     function getIncRepStatus($userid)
