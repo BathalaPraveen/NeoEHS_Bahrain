@@ -84,7 +84,6 @@
                                             </div>
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
-
                                                 <h5>
                                                     Sub Category Data</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">

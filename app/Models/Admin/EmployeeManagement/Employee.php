@@ -614,6 +614,30 @@ class Employee extends Model
 
     return $employee;
 }
+
+
+
+
+public static function getEmployeesByRole()
+{
+    $ROLE_SUPERADMIN = ROLE_SUPERADMIN;
+    $ROLE_ADMIN = ROLE_ADMIN;
+
+    $userRole = Auth::user()->role;
+    $user = Auth::user();
+    $company_id = $user->company_id;
+
+    $query = DB::table(MAS_EMP)
+    ->select('user_id', 'emp_name')
+        ->where('status', '2');
+
+    // If NOT admin or superadmin → restrict by company
+    if (!in_array($userRole, [$ROLE_SUPERADMIN, $ROLE_ADMIN])) {
+        $query->where('company', $company_id);
+    }
+
+    return $query->orderBy('emp_name','DESC')->get();
+}
     public function getEmployeefulldata()
     {
         return Employee::all();

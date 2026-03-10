@@ -95,7 +95,7 @@ class Audit_Report_Controller extends Controller
                                     $user_type == ROLE_SUPERADMIN ||
                                     $user_type == ROLE_ADMIN ||
                                     $empId == $row->lead_auditor ||
-                                    $empId == $row->lead_auditor
+                                    $empId == $row->lead_auditee
                                 )
                             ) {
                                 $btn .= ' <a href="' . admin_url('audit/ca_report/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
@@ -307,14 +307,16 @@ class Audit_Report_Controller extends Controller
             dd($error);
             report($error->getMessage());
         }
-    }    public function CaReport(Request $request)
+    }
+      public function CaReport(Request $request)
     {
         try {
             $audit_plan_auto_id = decryptId($request->audit_plan_auto_id);
             $AuditReportData = $this->audit_report->find($audit_plan_auto_id);
             $Auditfkid = $AuditReportData->audit_fk_id;
             $AuditPlanData= $this->audit_plan->find($Auditfkid);
-            $employee  = $this->employee->select('user_id', 'emp_name')->where('status', '2')->get();
+            // $employee  = $this->employee->select('user_id', 'emp_name')->where('status', '2')->get();
+            $employee  = $this->employee->getEmployeesByRole();
             $user_id = Auth::id();
             $Designation = getUserdesignation($user_id);
             $data = array(
@@ -325,7 +327,8 @@ class Audit_Report_Controller extends Controller
                 'employee' => $employee,
                 'AuditReportData' => $AuditReportData,
             );
-            return view('audit_management.audit_report.audit_report_ca', $data);        } catch (Exception $error) {
+            return view('audit_management.audit_report.audit_report_ca', $data);
+              } catch (Exception $error) {
             dd($error);
             report($error->getMessage());
         }
@@ -337,7 +340,7 @@ class Audit_Report_Controller extends Controller
             $AuditReportData = $this->audit_report->find($audit_plan_auto_id);
             $Auditfkid = $AuditReportData->audit_fk_id;
             $AuditPlanData= $this->audit_plan->find($Auditfkid);
-            $employee  = $this->employee->select('user_id', 'emp_name')->where('status', '2')->get();
+             $employee  = $this->employee->getEmployeesByRole();
             $audit_ca= $this->atar->getdata($audit_plan_auto_id);
             $audit_other_recom_rep= $this->atar_other->recom_rep_getdata($audit_plan_auto_id);
             $audit_other_folow_rep= $this->atar_other->folow_rep_getdata($audit_plan_auto_id);
