@@ -153,7 +153,7 @@ class Document_Assign_Controller extends Controller
             $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $employeetype  = $this->EmployeeType->select('id', 'employee_type')->where('status', '1')->get();
-            $employee  = $this->employee->select('id', 'emp_name')->where('status', '2')->get();
+            $employee  =  $this->employee->getEmployeesByRole();
             $document_type  = $this->document_type->select('doc_document_id', 'doc_document_type')->where('doc_document_status', '1')->get();
             $manage_document  = $this->manage_document->select('document_auto_id', 'document_doc_name')->where('document_appr_status', '2')->get();
             $user_id = Auth::id();
@@ -283,7 +283,7 @@ class Document_Assign_Controller extends Controller
             $unitName = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $document_type  = $this->document_type->select('doc_document_id', 'doc_document_type')->where('doc_document_status', '1')->get();
             $manage_document  = $this->manage_document->select('document_auto_id', 'document_doc_name')->where('document_appr_status', '2')->get();
-            $employee  = $this->employee->select('id', 'emp_name')->where('status', '2')->get();
+            $employee  =  $this->employee->getEmployeesByRole();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $user_id = Auth::id();
             $user = Auth::user();
