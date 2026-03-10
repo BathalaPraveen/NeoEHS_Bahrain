@@ -356,7 +356,7 @@
                                 dashboard_dept = "{{ request('department_id') }}";
                                 dashboard_start_date = "{{ request('dashboard_start_date') }}";
                                 dashboard_end_date = "{{ request('dashboard_end_date') }}";
-                                                                draft = "{{ request('draft') }}";
+                                draft = "{{ request('draft') }}";
 
 
 

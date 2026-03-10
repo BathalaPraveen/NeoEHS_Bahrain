@@ -4076,98 +4076,91 @@
 
 
 
-        $(document).ready(function() {
-            $.validator.addMethod("noLeadingSpaces", function(value, element) {
-                return this.optional(element) || !/^\s{1,3}/.test(value);
-            }, "");
+      $(document).ready(function() {
+    $.validator.addMethod("noLeadingSpaces", function(value, element) {
+        return this.optional(element) || !/^\s{1,3}/.test(value);
+    }, "Verification remark cannot start with spaces");
 
-            $("#atarview").validate({
-                ignore: [],
-                rules: {
-                    reviewdBy: {
-                        required: function() {
-                            return $(".reviewed").is(":visible");
-                        },
-                        noLeadingSpaces: true
-                    },
-                    ReviewAcpRej: {
-                        required: function() {
-                            return $(".reviewed").is(":visible");
-                        }
-                    },
-                    verifiedBy: {
-                        required: function() {
-                            return $(".verified").is(":visible");
-                        },
-                        noLeadingSpaces: true
-                    },
-                    VerifiedAcpRej: {
-                        required: function() {
-                            return $(".verified").is(":visible");
-                        }
-                    },
-                    approvedBy: {
-                    required: function() {
-                        return $(".approved").is(":visible");
-                    },
-                    noLeadingSpaces: true
+    $("#atarview").validate({
+        ignore: [],
+        rules: {
+            reviewdBy: {
+                required: function() {
+                    return $(".reviewed").is(":visible");
                 },
-                    ApprovedAcpRej: {
-                        required: function() {
-                            return $(".approved").is(":visible");
-                        }
-                    }
-                },
-                messages: {
-                    reviewdBy: {
-                        required: "Review remark is required",
-                        noLeadingSpaces: "Review remark cannot start with spaces"
-                    },
-                    ReviewAcpRej: "Please select Accept or Reject",
-                    verifiedBy: {
-                        required: "Verification remark is required",
-                        noLeadingSpaces: "Verification remark cannot start with spaces"
-                    },
-                    VerifiedAcpRej: "Please select Verify or Revert",
-                  approvedBy: {
-    required: "Approval remark is required",
-    noLeadingSpaces: "Approval remark cannot start with spaces"
-},
-                    ApprovedAcpRej: "Please select Approve or Revert"
-                },
-                errorPlacement: function(error, element) {
-                    if (element.attr("name") == "ReviewAcpRej") {
-                        $(".eventReviewAcceptError").html("");
-                        error.appendTo(".eventReviewAcceptError");
-                    } else if (element.attr("name") == "VerifiedAcpRej") {
-                        $(".eventVerifiedAcceptError").html("");
-                        error.appendTo(".eventVerifiedAcceptError");
-                    } else if (element.attr("name") == "ApprovedAcpRej") {
-                        $(".evenApprovedAcceptError").html("");
-                        error.appendTo(".evenApprovedAcceptError");
-                    } else {
-                        error.insertAfter(element);
-                    }
-                },
-                errorClass: "text-danger",
-                highlight: function(element) {
-                    if ($(element).attr("type") !== "radio") {
-                        $(element).addClass("is-invalid");
-                    }
-                },
-                unhighlight: function(element) {
-                    if ($(element).attr("type") !== "radio") {
-                        $(element).removeClass("is-invalid");
-                    }
+            },
+            ReviewAcpRej: {
+                required: function() {
+                    return $(".reviewed").is(":visible");
                 }
-            });
+            },
+            verifiedBy: {
+                required: function() {
+                    return $(".verified").is(":visible");
+                }
+            },
+            VerifiedAcpRej: {
+                required: function() {
+                    return $(".verified").is(":visible");
+                }
+            },
+            approvedBy: {
+                required: function() {
+                    return $(".approved").is(":visible");
+                },
+            },
+            ApprovedAcpRej: {
+                required: function() {
+                    return $(".approved").is(":visible");
+                }
+            }
+        },
+        messages: {
+            reviewdBy: {
+                required: "Review remark is required"
+            },
+            ReviewAcpRej: "Please select Accept or Reject",
+            verifiedBy: {
+                required: "Verification remark is required"
+            },
+            VerifiedAcpRej: "Please select Verify or Revert",
+            approvedBy: {
+                required: "Approval remark is required"
+            },
+            ApprovedAcpRej: "Please select Approve or Revert"
+        },
+        errorPlacement: function(error, element) {
+            $('.text-danger').remove();
+            
+            if (element.attr("name") == "ReviewAcpRej") {
+                error.appendTo(".eventReviewAcceptError");
+            } else if (element.attr("name") == "VerifiedAcpRej") {
+                error.appendTo(".eventVerifiedAcceptError");
+            } else if (element.attr("name") == "ApprovedAcpRej") {
+                error.appendTo(".evenApprovedAcceptError");
+            } else {
+                error.insertAfter(element);
+            }
+        },
+        errorClass: "text-danger",
+        highlight: function(element) {
+            if ($(element).attr("type") !== "radio") {
+                $(element).addClass("is-invalid");
+            }
+        },
+        unhighlight: function(element) {
+            if ($(element).attr("type") !== "radio") {
+                $(element).removeClass("is-invalid");
+            }
+        }
+    });
 
-            $("#review_save").on("click", function(e) {
-                if (!$("#atarview").valid()) {
-                    e.preventDefault();
-                }
-            });
-        });
+    $("#review_save").on("click", function(e) {
+        if (!$("#atarview").valid()) {
+            e.preventDefault();
+        }
+    });
+});
 
         $("#drafted").on("click", function(e) {
             e.preventDefault();
