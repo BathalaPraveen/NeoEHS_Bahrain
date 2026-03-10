@@ -95,7 +95,7 @@ class Chem_Return_Controller extends Controller
             }
         }
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
-        $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
+        $employeeList  =  $this->employee->getEmployeesByRole();
         $category = $this->category->select('id', 'category')->where('category_status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $data = array(
@@ -127,7 +127,7 @@ class Chem_Return_Controller extends Controller
             $category = $this->category->select('id', 'category')->where('category_status', '1')->get();
             $chemical = $this->chemical->select('id', 'chemical')->where('chemical_status', '1')->get();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-            $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
+            $employeeList  =  $this->employee->getEmployeesByRole();
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
@@ -466,7 +466,7 @@ class Chem_Return_Controller extends Controller
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
-            $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
+            $employeeList  =  $this->employee->getEmployeesByRole();
             $category = $this->category->select('id', 'category')->where('category_status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();

@@ -120,7 +120,7 @@ class Machinery_Schedule_Controller extends Controller
             }
         }
         $MachineList  = $this->machine->select('id', 'machine_name')->where('status', '1')->get();
-        $EmployeeList  = $this->employee->select('id', 'emp_name', 'user_id')->where('status', '2')->get();
+        $EmployeeList  = $this->employee->getEmployeesByRole();
         $MantenacetypeList  = $this->maintenance_type->select('id', 'maintenance_type')->where('maintenance_status', '1')->get();
         $schedule_status  = $this->schedulestatus
             ->select('status_id', 'status_text')
@@ -152,7 +152,7 @@ class Machinery_Schedule_Controller extends Controller
         try {
             $MachineList  = $this->machine->select('id', 'machine_name')->where('status', '1')->get();
             $MantenacetypeList  = $this->maintenance_type->select('id', 'maintenance_type')->where('maintenance_status', '1')->get();
-            $EmployeeList  = $this->employee->select('id', 'emp_name', 'user_id')->where('status', '2')->get();
+            $EmployeeList  =  $this->employee->getEmployeesByRole();
             $scheduleuniq = getsequence('schedule');
             $user_id = Auth::id();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
@@ -249,7 +249,7 @@ class Machinery_Schedule_Controller extends Controller
             $scheduledata = $this->schedule->where('id', '=', $type_id)->first();
              $MachineList  = $this->machine->select('id', 'machine_name')->where('status', '1')->get();
             $MantenacetypeList  = $this->maintenance_type->select('id', 'maintenance_type')->where('maintenance_status', '1')->get();
-            $EmployeeList  = $this->employee->select('id', 'emp_name', 'user_id')->where('status', '2')->get();
+            $EmployeeList  =  $this->employee->getEmployeesByRole();
             $scheduleuniq = getsequence('schedule');
             $user_id = Auth::id();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
@@ -257,7 +257,7 @@ class Machinery_Schedule_Controller extends Controller
             //  dd( $scheduledata );
                 $data = array(
                 'scheduledata' => $scheduledata,
-                 'scheduleuniq' => $scheduleuniq,
+                'scheduleuniq' => $scheduleuniq,
                 'user_id' => $user_id,
                 'currentDateTime' => $currentDateTime,
                 'username' => $username,
