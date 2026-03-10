@@ -109,12 +109,9 @@ class Observation_Model extends Model
                         ->orWhere(OBS_MAIN . '.obs_reporter_id', $userid);
                 });
         } elseif (in_array($user_type, $obsPermission['approve'])) {
-            $query->where(OBS_MAIN . '.obs_status', '1');
-            $query->where(OBS_MAIN . '.obs_app_status', '5');
-        } elseif (in_array($user_type, $obsPermission['approve_final'])) {
-            $query->where(OBS_MAIN . '.obs_status', '1');
-            $query->where(OBS_MAIN . '.obs_app_status', '9');
-        } else {
+            $query->where(OBS_MAIN . '.obs_status', 1)
+                ->whereIn(OBS_MAIN . '.obs_app_status', [5, 9, 10,7]);
+        }  else {
             $query->where(OBS_MAIN . '.obs_status', '1')
                 ->where(OBS_MAIN . '.obs_reporter_id', $userid);
         }
@@ -440,7 +437,7 @@ class Observation_Model extends Model
             DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
-              DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name"),
+            DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name"),
             DB::raw("CASE WHEN " . MAS_HSE_CAT . ".hse_status = '0' THEN NULL ELSE " . MAS_HSE_CAT . ".hse_cat END AS hse_cat"),
             DB::raw("CASE WHEN " . MAS_HSE . ".hse_type_status = '0' THEN NULL ELSE " . MAS_HSE . ".hse_type END AS hse_type")
         );
@@ -538,7 +535,7 @@ class Observation_Model extends Model
             $query->where(OBS_MAIN . '.obs_risk_id', decryptId($request->obs_risk_id));
         }
 
-         // Dashboard filters
+        // Dashboard filters
         if ($request->has('dashboard_comp') && $request->dashboard_comp) {
             $query = $query->where(OBS_MAIN . '.obs_comp_id', decryptId($request->dashboard_comp));
         }
@@ -828,7 +825,7 @@ class Observation_Model extends Model
     }
 
 
-    public static function getObservationcount($company_id = null, $location_id = null, $unit_id = null, $department_id = null,$start_date=null,$end_date=null)
+    public static function getObservationcount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query();
         if (!empty($company_id)) {
@@ -884,7 +881,7 @@ class Observation_Model extends Model
         ];
     }
 
-    public function Observationmonthwise( $company_id = null, $location_id = null,$unit_id = null,$department_id = null,$start_date= null,$end_date= null)
+    public function Observationmonthwise($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
             ->where(OBS_MAIN . '.obs_status', '!=', 0);
@@ -918,104 +915,104 @@ class Observation_Model extends Model
             $query->where(OBS_MAIN . '.created_at', '<=', $endDate);
         }
         return $query->select(
-        DB::raw('MONTH(' . OBS_MAIN . '.created_at) as month'),
-        DB::raw('COUNT(*) as count')
+            DB::raw('MONTH(' . OBS_MAIN . '.created_at) as month'),
+            DB::raw('COUNT(*) as count')
         )
-        ->groupBy(DB::raw('MONTH(' . OBS_MAIN . '.created_at)'))
-        ->orderBy(DB::raw('MONTH(' . OBS_MAIN . '.created_at)'))
-        ->get();
+            ->groupBy(DB::raw('MONTH(' . OBS_MAIN . '.created_at)'))
+            ->orderBy(DB::raw('MONTH(' . OBS_MAIN . '.created_at)'))
+            ->get();
     }
 
 
-    public function ObservationStatusCount($company_id = null, $location_id = null,$unit_id = null,$department_id = null,$start_date= null,$end_date= null)
+    public function ObservationStatusCount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
             ->where(OBS_MAIN . '.obs_status', 1);
-            // Filters
-            if (!empty($company_id)) {
-                $query->where(OBS_MAIN . '.obs_comp_id', decryptId($company_id));
-            }
+        // Filters
+        if (!empty($company_id)) {
+            $query->where(OBS_MAIN . '.obs_comp_id', decryptId($company_id));
+        }
 
-            if (!empty($location_id)) {
-                $query->where(OBS_MAIN . '.obs_area_id', decryptId($location_id));
-            }
-            if (!empty($unit_id)) {
-                $query->where(OBS_MAIN . '.obs_building_id', decryptId($unit_id));
-            }
-            if (!empty($department_id)) {
-                $query->where(OBS_MAIN . '.obs_dept_id', decryptId($department_id));
-            }
-            if (!empty($start_date)) {
-                $startDate = Carbon::parse($start_date)
-                    ->startOfDay()
-                    ->format('Y-m-d H:i:s');
+        if (!empty($location_id)) {
+            $query->where(OBS_MAIN . '.obs_area_id', decryptId($location_id));
+        }
+        if (!empty($unit_id)) {
+            $query->where(OBS_MAIN . '.obs_building_id', decryptId($unit_id));
+        }
+        if (!empty($department_id)) {
+            $query->where(OBS_MAIN . '.obs_dept_id', decryptId($department_id));
+        }
+        if (!empty($start_date)) {
+            $startDate = Carbon::parse($start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
 
-                $query->where(OBS_MAIN . '.created_at', '>=', $startDate);
-            }
+            $query->where(OBS_MAIN . '.created_at', '>=', $startDate);
+        }
 
-            if (!empty($end_date)) {
-                $endDate = Carbon::parse($end_date)
-                    ->endOfDay()
-                    ->format('Y-m-d H:i:s');
+        if (!empty($end_date)) {
+            $endDate = Carbon::parse($end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
 
-                $query->where(OBS_MAIN . '.created_at', '<=', $endDate);
-                 }
-            $results = $query
-                ->select(
-                    OBS_MAIN . '.obs_app_status',
-                    DB::raw('COUNT(*) as total')
-                )
-                ->groupBy(OBS_MAIN . '.obs_app_status')
-                ->pluck('total', 'obs_app_status')
-                ->toArray();
+            $query->where(OBS_MAIN . '.created_at', '<=', $endDate);
+        }
+        $results = $query
+            ->select(
+                OBS_MAIN . '.obs_app_status',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy(OBS_MAIN . '.obs_app_status')
+            ->pluck('total', 'obs_app_status')
+            ->toArray();
 
-            return [
-                [
-                    'status_id' => 0,
-                    'status' => 'Drafted',
-                    'count'  => $results[0] ?? 0
-                ],
-                [
-                    'status_id' => 1,
-                    'status' => 'Waiting for Supervisor Action',
-                    'count'  => $results[1] ?? 0
-                ],
-                [
-                    'status_id' => 3,
-                    'status' => 'Observation Closed',
-                    'count'  => $results[3] ?? 0
-                ],
-                [
-                    'status_id' => 4,
-                    'status' => 'Pending',
-                    'count'  => $results[4] ?? 0
-                ],
-                [
-                    'status_id' => 5,
-                    'status' => 'EPC E&S Manager Approval',
-                    'count'  => $results[5] ?? 0
-                ],
-                [
-                    'status_id' => 7,
-                    'status' => 'EPC E&S Manager Rejected',
-                    'count'  => $results[7] ?? 0
-                ],
-                [
-                    'status_id' => 8,
-                    'status' => 'Overdue',
-                    'count'  => $results[8] ?? 0
-                ],
-                [
-                    'status_id' => 9,
-                    'status' => 'PC/OE - HSSE Manager Approval',
-                    'count'  => $results[9] ?? 0
-                ],
-                [
-                    'status_id' => 10,
-                    'status' => 'PC/OE - HSSE Manager Rejected',
-                    'count'  => $results[10] ?? 0
-                ],
-            ];
+        return [
+            [
+                'status_id' => 0,
+                'status' => 'Drafted',
+                'count'  => $results[0] ?? 0
+            ],
+            [
+                'status_id' => 1,
+                'status' => 'Waiting for Supervisor Action',
+                'count'  => $results[1] ?? 0
+            ],
+            [
+                'status_id' => 3,
+                'status' => 'Observation Closed',
+                'count'  => $results[3] ?? 0
+            ],
+            [
+                'status_id' => 4,
+                'status' => 'Pending',
+                'count'  => $results[4] ?? 0
+            ],
+            [
+                'status_id' => 5,
+                'status' => 'EPC E&S Manager Approval',
+                'count'  => $results[5] ?? 0
+            ],
+            [
+                'status_id' => 7,
+                'status' => 'EPC E&S Manager Rejected',
+                'count'  => $results[7] ?? 0
+            ],
+            [
+                'status_id' => 8,
+                'status' => 'Overdue',
+                'count'  => $results[8] ?? 0
+            ],
+            [
+                'status_id' => 9,
+                'status' => 'PC/OE - HSSE Manager Approval',
+                'count'  => $results[9] ?? 0
+            ],
+            [
+                'status_id' => 10,
+                'status' => 'PC/OE - HSSE Manager Rejected',
+                'count'  => $results[10] ?? 0
+            ],
+        ];
     }
 
 
@@ -1075,10 +1072,18 @@ class Observation_Model extends Model
             ->pluck('hse_cat', 'hse_id');
 
         $months = [
-            1 => "January", 2 => "February", 3 => "March",
-            4 => "April", 5 => "May", 6 => "June",
-            7 => "July", 8 => "August", 9 => "September",
-            10 => "October", 11 => "November", 12 => "December"
+            1 => "January",
+            2 => "February",
+            3 => "March",
+            4 => "April",
+            5 => "May",
+            6 => "June",
+            7 => "July",
+            8 => "August",
+            9 => "September",
+            10 => "October",
+            11 => "November",
+            12 => "December"
         ];
 
         $seriesData = [];
@@ -1107,7 +1112,6 @@ class Observation_Model extends Model
             'categories' => array_values($months),
             'series' => $seriesData
         ];
-
     }
 
     protected static function booted()

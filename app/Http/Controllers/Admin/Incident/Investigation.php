@@ -567,9 +567,11 @@ class Investigation extends Controller
             $user = Auth::user();
             $data = [];
             $data['atar_type_id'] = '4';
+            $data['inc_fk_id'] = $get_locat_details['incident_id'];
+            $data['inc_uni_id'] = $get_locat_details['incident_notify_id'];
             $data['atar_reporter_type_id'] = $user->role;
             $data['atar_reporter_id'] = Auth::id();
-            $data['atar_reporter_desg_id'] = $user->designation_id;
+            $data['atar_reporter_desig_id'] = $user->designation_id;
             $data['atar_com_id'] = $get_locat_details['company_id'];
             $data['atar_loc_id'] = $get_locat_details['location_id'];
             $data['atar_spec_loc_id'] = $get_locat_details['specific_location_id'];
@@ -591,7 +593,6 @@ class Investigation extends Controller
             $data['atar_id'] = $atarID;
             $incident_id = $get_locat_details['incident_id'];
             $prim_update_id = $this->atar_main->updatePrimaryId($attr_oldcapa, $attr_r);
-
             if (!$prim_update_id) {
                 $atar_main_id = $this->atar_main->insertAttrMainDetails($data);
             } else {

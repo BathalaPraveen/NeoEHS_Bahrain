@@ -20,6 +20,8 @@ class Atar_Incident_Model extends Model
     protected $fillable = [
         'atar_id',
         'atar_type_id',
+        'inc_fk_id',
+        'inc_uni_id',
         'atar_lang',
         'atar_reporter_type_id',
         'atar_reporter_id',

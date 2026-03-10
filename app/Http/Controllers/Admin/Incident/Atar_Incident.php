@@ -467,6 +467,7 @@ class Atar_Incident extends Controller
             $header = [
                 __("common.sno"),
                 'ATAR ID [Incident]',
+                'Incident ID',
                 __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
@@ -481,6 +482,7 @@ class Atar_Incident extends Controller
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->atar_id;
+                $export[] =  $data->in_uni_id;
                 $export[] =  $data->company_name;
                 $export[] =  $data->location_name;
                 $export[] =  $data->unit_name;
@@ -512,6 +514,7 @@ class Atar_Incident extends Controller
             $header = [
                 __("common.sno"),
                 'ATAR ID [Incident]',
+                'Incident ID',
                 __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
