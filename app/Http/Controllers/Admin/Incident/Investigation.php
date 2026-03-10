@@ -589,7 +589,8 @@ class Investigation extends Controller
 
             $location = getLocationname($get_locat_details['specific_location_id']);
             $loc_short = Str::substr($location, 0, 4);
-            $atarID = $this->atar_main->generateAtarNumber('INC', $loc_short, $get_locat_details['specific_location_id']);
+            // $atarID = $this->atar_main->generateAtarNumber('INC', $loc_short, $get_locat_details['specific_location_id']);
+            $atarID = getsequence('incidentatar');
             $data['atar_id'] = $atarID;
             $incident_id = $get_locat_details['incident_id'];
             $prim_update_id = $this->atar_main->updatePrimaryId($attr_oldcapa, $attr_r);

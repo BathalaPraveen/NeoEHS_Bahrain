@@ -79,6 +79,7 @@ class Atar_Incident_Model extends Model
             DB::raw("CASE WHEN " . UNT . " .status = '0' THEN NULL ELSE " . UNT . " .unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . " .status = '0' THEN NULL ELSE " . DEPT . " .department_name END AS department_name"),
             DB::raw("CASE WHEN " . MAS_EMP . " .status = '0' THEN NULL ELSE " . MAS_EMP . " .emp_name END AS emp_name"),
+            DB::raw("CASE WHEN " . MAS_EMP . " .status = '0' THEN NULL ELSE " . MAS_EMP . " .emp_name END AS emp_name"),
         );
         $query = $query->leftJoin(MAS_EMP, ATAR_MAIN . '.atar_assign_unit_id', '=', MAS_EMP . '.user_id');
         $query = $query->leftJoin(COMP, ATAR_MAIN . '.atar_com_id', '=', COMP . '.id');
@@ -355,27 +356,24 @@ class Atar_Incident_Model extends Model
         return $this->where('atar_auto_id', $id)->update($approval_log);
     }
 
-   public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
+ public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
 {
     $year = now()->format('y');
 
-    $lastId = DB::table(ATAR_MAIN)
+    $prefix = "{$module}-{$locationCode}-{$year}-";
+
+    $lastNumber = DB::table(ATAR_MAIN)
         ->where('atar_type_id', 4)
         ->where('atar_loc_id', $locationId)
-        ->where('atar_id', 'like', "{$module}-{$locationCode}-{$year}-%")
-        ->orderBy('atar_id', 'desc')
-        ->value('atar_id');
+        ->where('atar_id', 'like', "{$prefix}%")
+        ->selectRaw("MAX(CAST(SUBSTRING_INDEX(atar_id, '-', -1) AS UNSIGNED)) as last_no")
+        ->value('last_no');
 
-    if ($lastId) {
-        $lastNumber = (int) substr($lastId, -4);
-        $nextNumber = $lastNumber + 1;
-    } else {
-        $nextNumber = 1;
-    }
+    $nextNumber = $lastNumber ? $lastNumber + 1 : 1;
 
-    $paddedNumber = Str::padLeft($nextNumber, 4, '0');
+    $paddedNumber = str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
 
-    return "{$module}-{$locationCode}-{$year}-{$paddedNumber}";
+    return $prefix . $paddedNumber;
 }
 
     public function updatePrimaryId($oldCapa, $capa)

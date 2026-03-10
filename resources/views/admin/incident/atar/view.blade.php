@@ -567,13 +567,15 @@
                                                     </div>
                                                 </div>
                                             @endif
-
-                                            @if (
+{{-- @dd($AtarIncdata); --}}
+                                                                                    @if (
                                                 ($AtarIncdata->atar_app_status == 1 || $AtarIncdata->atar_app_status == 8) &&
-                                                    (in_array((int) $user_type, $atarPermission['view_ad']) ||
-                                                        in_array((int) $user_type, $atarPermission['view_supadmin']) ||
-                                                        in_array($user_id, explode(',', $details['activePlanAllDetails']->first()->resposibility_id))))
-
+                                                (
+                                                    in_array((int) $user_type, $atarPermission['view_ad']) ||
+                                                    in_array((int) $user_type, $atarPermission['view_supadmin']) ||
+                                                    $user_id == $AtarIncdata->atar_reporter_id
+                                                )
+                                            )
                                                 @php
                                                     $disabled = '';
                                                     $atar_app_status_data = $AtarIncdata->atar_app_status;
@@ -651,9 +653,9 @@
                                                                     <span class="text-danger"></span>
                                                                 </div>
                                                                 {{-- @dd( $employee); --}}
-                                                                {{-- <input type="hidden" id="atar_hsse_type_id"
+                                                                <input type="hidden" id="atar_hsse_type_id"
                                                                     name="atar_hsse_type_id"
-                                                                    value="{{ $employee->user_role }}"> --}}
+                                                                    value="{{ $user_type }}">
                                                             </div>
                                                             <div class="col-md-4 mb-3 status_post">
                                                                 <label class="form-label require">Target Date</label>

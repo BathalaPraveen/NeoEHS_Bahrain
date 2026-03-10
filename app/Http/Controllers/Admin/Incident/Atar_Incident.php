@@ -158,6 +158,7 @@ class Atar_Incident extends Controller
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
             $Empdepthead  = $this->employee->emp_depthead();
+        
             $details['activePlanAllDetails'] = $this->ins_act_pla->getiactdetails($atar_auto_id);
 
             $employee  = $this->employee->emp_with_des();
