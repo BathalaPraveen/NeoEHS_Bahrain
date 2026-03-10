@@ -161,7 +161,7 @@ class Ptw_Night_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             // dd($ptw_hira);
             $data = array(
@@ -436,7 +436,7 @@ class Ptw_Night_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
 
             $employeelist = $this->employee->select('user_id', 'emp_name')->where('status', 2)->get();
@@ -518,7 +518,7 @@ class Ptw_Night_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '5')->where('approve_status', '1')->get();
             $ptw_night_main = $this->ptw_night_permit->find($id);
@@ -575,7 +575,7 @@ class Ptw_Night_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '5')->where('approve_status', '1')->get();
             $ptw_night_main = $this->ptw_night_permit->find($id);

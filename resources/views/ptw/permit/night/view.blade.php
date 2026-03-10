@@ -264,7 +264,7 @@
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    {{ getUsername( $ptw_night_main->ptw_project_eng_id) }}
+                                                                    {{ getUsername( $ptw_night_main->project_eng_id) }}
                                                                 </td>
                                                                 <td style="width: 20%; text-align: left;">
                                                                     <b>Sufficient lighting provided</b>

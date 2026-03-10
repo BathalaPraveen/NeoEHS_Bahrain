@@ -175,7 +175,7 @@ class Ptw_Excavation_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             // dd($ptw_ewp_check_mas);
             $data = array(
@@ -461,7 +461,7 @@ class Ptw_Excavation_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
 
             $ptw_excavation_main = $this->ptw_excavation_permit->find($id);
@@ -573,7 +573,7 @@ class Ptw_Excavation_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             // $getprecautiondatas  = $this->ptw_lwt_mas->select('*')->where('required_status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '6')->where('approve_status', '1')->get();
@@ -641,7 +641,7 @@ class Ptw_Excavation_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $ptw_ewp_cat_mas  = $this->ptw_ewp_cat_mas->select('*')->where('category_status', '1')->get();
             $ptw_ewp_check_mas  = $this->ptw_ewp_check_mas->select('*')->where('required_status', '1')->get();

@@ -164,7 +164,7 @@ class Ptw_General extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             // dd($ptw_hira);
             $data = array(
@@ -453,7 +453,7 @@ class Ptw_General extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
 
             $ptw_general_main = $this->ptw_general_permit->find($id);
@@ -561,7 +561,7 @@ class Ptw_General extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $getprecautiondatas  = $this->ptw_gwp_mas->select('*')->where('required_status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '1')->where('approve_status', '1')->get();
@@ -623,7 +623,7 @@ class Ptw_General extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $getprecautiondatas  = $this->ptw_gwp_mas->select('*')->where('required_status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '1')->where('approve_status', '1')->get();
