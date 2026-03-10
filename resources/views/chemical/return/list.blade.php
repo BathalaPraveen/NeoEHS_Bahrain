@@ -203,7 +203,7 @@
                                                                 class="form-control select2" style="width: 100%">
                                                                 <option value="">Select Employee Name</option>
                                                                 @foreach ($employeeList as $key => $value)
-                                                                    <option value="{{ $value->id }}">
+                                                                    <option value="{{ $value->user_id }}">
                                                                         {{ $value->emp_name }}</option>
                                                                 @endforeach
                                                             </select>

@@ -123,7 +123,7 @@ class   LegalCompliance_Controller extends Controller
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-        $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
+        $employeeList  =  $this->employee->getEmployeesByRole();
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -137,7 +137,7 @@ class   LegalCompliance_Controller extends Controller
             'end_date' => $request->get('end_date'),
             'month' => $request->get('month'),
             'opertional_status' => $request->get('opertional_status'),
-            'delete_url' => admin_url('legal_compliance/delete') 
+            'delete_url' => admin_url('legal_compliance/delete')
         );
         return view('legal_compliance.list', $data);
     }
@@ -400,7 +400,7 @@ class   LegalCompliance_Controller extends Controller
             $LegalComplianceData = $this->legal_compliance->find($atar_auto_id);
 
             $image = $this->Legal_compliance_images->view($atar_auto_id);
-            $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
+            $employeeList  =  $this->employee->getEmployeesByRole();
             $atarlogstatus = $this->LegalEscalation_log->selectOne($atar_auto_id);
             $Legalcastatus = $this->LegalAction_log->selectOne($atar_auto_id);
             $actionimage = $this->Legal_compliance_images->actionimg($atar_auto_id);
