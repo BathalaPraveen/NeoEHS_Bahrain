@@ -204,15 +204,10 @@ class TrainingController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
-
-
-        $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
-            'employeeList' => $employeeList,
             'delete_url' => admin_url('trng/training/delete'),
 
 
@@ -1409,149 +1404,7 @@ class TrainingController extends Controller
     }
 
 
-    public function Report(Request $request)
-    {
-        if (Auth::check()) {
-            if ($request->ajax()) {
-                try {
-                    $data =  $this->hse_induction->list($request);
-                    $datatables = Datatables::of($data['data'])
-                        ->addIndexColumn()
-                        ->addColumn('tr_start_datetime', function ($row) {
-                            $startDate = $row->tr_start_date ? Displaydateformat($row->tr_start_date) : '';
-                            $startTime = $row->tr_start_time ?? '';
-                            return $startDate . ' & ' . $startTime;
-                        })
-                        ->addColumn('tr_end_datetime', function ($row) {
-                            $endDate = $row->tr_end_date ? Displaydateformat($row->tr_end_date) : '';
-                            $endTime = $row->tr_end_time ?? '';
-                            return $endDate . ' & ' . $endTime;
-                        })
-                        ->addColumn('total_hours', function ($row) {
-                            try {
-
-                                if (
-                                    empty($row->tr_start_date) || empty($row->tr_start_time) ||
-                                    empty($row->tr_end_date)   || empty($row->tr_end_time)
-                                ) {
-                                    return '-';
-                                }
-
-                                // combine date + time
-                                $startRaw = $row->tr_start_date . ' ' . $row->tr_start_time;
-                                $endRaw   = $row->tr_end_date . ' ' . $row->tr_end_time;
-
-                                // use Carbon for calculation
-                                $start = \Carbon\Carbon::parse($startRaw);
-                                $end   = \Carbon\Carbon::parse($endRaw);
-
-                                if ($end->lt($start)) return '-';
-
-                                // total minutes difference
-                                $minutes = $start->diffInMinutes($end);
-
-                                $hours = intdiv($minutes, 60);
-                                $mins  = $minutes % 60;
-
-                                return $hours . ' hour(s) ' . $mins . ' minute(s)';
-                            } catch (\Exception $e) {
-                                return '-';
-                            }
-                        })
-
-
-
-                        ->addColumn('status', function ($row) {
-
-                            $trng_status_label = config('trng_status_label');
-
-                            $current_date = now()->toDateString();
-                            $start_date   = $row->tr_start_date;
-                            $end_date     = $row->tr_end_date;
-
-                            $stat = $row->tr_app_status;
-
-                            if ($stat == 0) {
-                                $status = $trng_status_label[0]; // Drafted
-                            } elseif ($start_date && $start_date > $current_date) {
-                                $status = $trng_status_label[1]; // Scheduled
-                            } elseif ($start_date && $end_date && $current_date >= $start_date && $current_date <= $end_date) {
-                                $status = $trng_status_label[4]; // In Progress
-                            } elseif ($end_date && $current_date > $end_date) {
-                                $status = $trng_status_label[3]; // Completed
-                            } else {
-                                $status = $trng_status_label[2]; // Irrelevant
-                            }
-
-                            return $status;
-                        })
-
-                        ->addColumn('action', function ($row) {
-                            $btn = '';
-                            $stat = $row->tr_app_status;
-                            $current_date = now()->toDateString();
-                            $start_date   = $row->tr_start_date;
-                            $end_date     = $row->tr_end_date;
-                            if (CheckUserPermission('view') && $stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/hse/view/' . encryptId($row->tr_auto_id)) . '" class="" title="View">
-                                    <i class="fa-solid fa-eye"></i>
-                                    </a>';
-                            }
-                            if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('trng/hse/edit/' . encryptId($row->tr_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
-                            }
-                            if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete" data-id="' . encryptId($row->tr_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
-                                            <i class="fa-solid fa-trash text-danger"></i>
-                                        </a>';
-                            }
-
-                            $btn .= ' <a href="' . admin_url('trng/hse/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="PDF">
-                                    <i class="fas fa-file-pdf text-info"></i>
-                                    </a>';
-                            if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/hse/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="assignview">
-                                    <i class="fas fa-user text-info"></i>
-                                    </a>';
-                            }
-                            if ($stat != 0 && $current_date >= $start_date) {
-                                $btn .= ' <a href="' . admin_url('trng/hse/attendenceview/' . encryptId($row->tr_auto_id)) . '" class="" title="Mark Attendance">
-                                    <i class="fas fa-id-card text-info"></i>
-                                    </a>';
-                            }
-
-                            return $btn;
-                        })
-                        ->rawColumns(['action', 'tr_report_datetime', 'status', 'tr_start_datetime', 'tr_end_datetime', 'total_hours'])
-                        ->setFilteredRecords($data['total_records'])
-                        ->setTotalRecords($data['total_records'])
-                        ->skipPaging()
-                        ->make(true);
-                    return $datatables;
-                } catch (Exception $ex) {
-                    dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
-                }
-            }
-        }
-        $companyList  = $this->company->CompanyList();
-        $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
-        $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
-
-
-        $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
-        $data = array(
-            'companyList' => $companyList,
-            'locationList' => $locationList,
-            'unitList' => $unitList,
-            'employeeList' => $employeeList,
-
-
-        );
-        return view('trng.induction.report', $data);
-    }
-
+   
     public function visitor_list(Request $request)
     {
         if ($request->ajax()) {
