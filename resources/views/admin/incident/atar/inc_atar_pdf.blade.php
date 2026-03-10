@@ -119,7 +119,7 @@
             <tr>
                 <td class="label-cell">Reporter’s Designation</td>
                 <td class="value-cell">
-                    {{ getDesignationname($AtarIncdata->atar_reporter_desg_id ?? '-') }}
+                    {{ getDesignationname($AtarIncdata->atar_reporter_desig_id ?? '-') }}
                 </td>
                 <td class="label-cell">Reported Date & Time</td>
                 <td class="value-cell">
