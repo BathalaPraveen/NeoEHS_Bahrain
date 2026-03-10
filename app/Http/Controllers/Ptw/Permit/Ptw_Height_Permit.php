@@ -164,7 +164,7 @@ class Ptw_Height_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             // dd($ptw_hira);
             $data = array(
@@ -446,7 +446,7 @@ class Ptw_Height_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
 
             $ptw_height_main = $this->ptw_height_permit->find($id);
@@ -554,7 +554,7 @@ class Ptw_Height_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $getprecautiondatas  = $this->ptw_hiwp_mas->select('*')->where('required_status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '3')->where('approve_status', '1')->get();
@@ -615,7 +615,7 @@ class Ptw_Height_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $getprecautiondatas  = $this->ptw_hiwp_mas->select('*')->where('required_status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '3')->where('approve_status', '1')->get();
