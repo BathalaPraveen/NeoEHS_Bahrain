@@ -169,8 +169,8 @@ class Incident_Reporting extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUsername($user_id);
-            $Designation = getUserdesignation($user_id);
-            $Desig_id = getdesignationid($user_id);
+            $Designation = getUserdesignation($user->designation_id);
+            $Desig_id = $user->designation_id;
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $event_related = $this->event_related->select('incident_event_id', 'incident_event_name')->where('incident_event_status', '1')->get();
             $event_type = $this->event_type->select('event_type_id', 'event_type_name')->where('event_type_status', '1')->get();
@@ -189,12 +189,37 @@ class Incident_Reporting extends Controller
                 'event_type' => $event_type,
                 'employee' => $employee,
             );
+            // dd( $data);
             return view('admin.incident.reporting.add', $data);
         } catch (Exception $ex) {
             report($ex);
         }
 
     }
+
+ public function getEmployees()
+{
+    // get logged-in user's company
+    $company_id = Auth::user()->company_id;
+
+    // fetch employees of that company
+    $employees = $this->employee->emp_with_des($company_id);
+
+    $data = [];
+
+    foreach ($employees as $emp) {
+        $data[] = [
+            'user_id' => $emp->user_id,
+            'emp_name' => $emp->emp_name,
+            'emp_id' => $emp->emp_id,
+            'designation_id' => $emp->designation_id,
+            'designation_name' => $emp->designation_name,
+            'mobile_no' => $emp->mobile_no
+        ];
+    }
+
+    return response()->json($data);
+}
     public function store(Request $request)
     {
         try {
@@ -275,8 +300,8 @@ class Incident_Reporting extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUsername($user_id);
-            $Designation = getUserdesignation($user_id);
-            $Desig_id = getdesignationid($user_id);
+            $Designation = getUserdesignation($user->designation_id);
+            $Desig_id = $user->designation_id;
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $event_related = $this->event_related->select('incident_event_id', 'incident_event_name')->where('incident_event_status', '1')->get();
             $event_type = $this->event_type->select('event_type_id', 'event_type_name')->where('event_type_status', '1')->get();
@@ -381,7 +406,7 @@ class Incident_Reporting extends Controller
             $EmployeeDetails = $this->inc_notf_person->getpersondetails($notif_main_id);
             $ContractorDetails = $this->inc_notf_contr->getcontdetails($notif_main_id);
             $Attachments=$this->inc_notf_attach->getattachments($notif_main_id);
-            $employee  = $this->employee->emp_with_des();
+            $employee  = $this->employee->emp_with_des($NotificationDetails->company_id);
             $Empdepthead  = $this->employee->emp_depthead();
             $Empdetailswithdept = $this->employee->emp_with_dept();
             $NotReqEmpDetails = $this->inc_emp_details->getempdetails($notif_main_id);
@@ -425,9 +450,8 @@ class Incident_Reporting extends Controller
     }
     public function empwithtoe(Request $request)
     {
-
         try {
-            if (!empty($request->lead_personDatas)) {
+            if ($request->detail_investigation == 'required') {
                 $incdata = $this->inc_inv_team->store($request);
                 $mainstatus=$this->inc_notif->reqstatus_update($request);
                 $investigation=$this->inc_investigation->invstore($request);
@@ -442,7 +466,6 @@ class Incident_Reporting extends Controller
                     'event_reported_by' => $getinvestigation->event_reported_by,
                     'lead_investigator_id' => $getinvestigation->lead_investigator_id,
                 ];
-                // dd($details);
                 $officer_email = getsingleUseremail($details['lead_investigator_id']);
                 Mail::to($officer_email)->queue(new InvrequireEmail($details));
                 // Notification
@@ -466,7 +489,7 @@ class Incident_Reporting extends Controller
                 );
                 notificationSave($notificationData);
             }
-            if (!empty($request->noninvestigation_des)) {
+            if ($request->detail_investigation == 'not_required') {
                 $employee = $this->inc_emp_details->store();
                 $contractor = $this->inc_cont_details->store();
                 $notreqstatus=$this->inc_notif->notreqstatus_update( $request);

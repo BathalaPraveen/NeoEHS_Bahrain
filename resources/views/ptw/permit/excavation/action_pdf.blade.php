@@ -471,7 +471,7 @@
             <tr>
                 <td class="center">{{ $hira->hira }}</td>
 
-                <td>{{ $hira->desc ?? '-' }}</td>
+                <td>{{ strip_tags($hira->desc) ?? '-' }}</td>
 
                 <td class="center">
                     @if ($filePath)

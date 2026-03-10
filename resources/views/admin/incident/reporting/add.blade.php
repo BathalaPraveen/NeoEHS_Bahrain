@@ -318,7 +318,7 @@
                                                                     data-index="0">
                                                                     <option value="">Select - Emp
                                                                     </option>
-                                                                    @foreach ($employee as $em)
+                                                                    {{-- @foreach ($employee as $em)
                                                                         <option value="{{ $em->user_id }}"
                                                                             data-empid="{{ $em->emp_id }}"
                                                                             data-role="{{ $em->designation_name }}"
@@ -326,7 +326,8 @@
                                                                             data-phone="{{ $em->mobile_no }}">
                                                                             {{ $em->emp_name }}
                                                                         </option>
-                                                                    @endforeach
+                                                                    @endforeach --}}
+
                                                                 </select>
                                                             </div>
                                                         </td>
@@ -607,6 +608,8 @@
             </div>
             <!--end row-->
         </div>
+        </div>
+        </div>
     @stop
     @push('script')
         <script type="text/javascript" nonce="projectcab">
@@ -618,6 +621,9 @@
                 }
             });
             $(".select2").select2();
+            $(document).ready(function () {
+                loadEmployees();
+            });
             $(document).on('change', '#cont_company', function() {
                 var companyId = $(this).val();
 
@@ -710,7 +716,45 @@
                         .trigger('change'); // ✅ FIXED
                 }
             });
+function loadEmployees() {
 
+    $.ajax({
+        url: "{{ admin_url('incident/reporting/employee/ajax-list') }}",
+        type: "GET",
+        dataType: "json",
+        success: function (data) {
+
+            $('.invesPersonName').each(function(){
+
+                let selectBox = $(this);
+
+                // if dropdown already has employees, skip it
+                if(selectBox.children('option').length > 1){
+                    return;
+                }
+
+    
+
+                $.each(data, function (key, value) {
+
+                    selectBox.append(
+                        '<option value="'+value.user_id+'" '+
+                        'data-empid="'+value.emp_id+'" '+
+                        'data-role="'+value.designation_name+'" '+
+                        'data-roleid="'+value.designation_id+'" '+
+                        'data-phone="'+value.mobile_no+'">'+
+                        value.emp_name+
+                        '</option>'
+                    );
+
+                });
+
+            });
+
+        }
+    });
+
+}
             $(document).on('click', '.addMorcerti', function(e) {
                 e.preventDefault();
                 let newFields = `
@@ -766,17 +810,10 @@
                     <td>
                         <label>Employee Name <span class="text-danger">*</span></label>
                         <div>
-                            <select class="form-control invesPersonName select2" name="personDatas[${i}][perEmployeeName]" id="empSelect${i}" data-index="${i}">
-                                <option value="">Select - Emp</option>
-                                @foreach ($employee as $em)
-                                    <option value="{{ $em->user_id }}"
-                                        data-empid="{{ $em->emp_id }}"
-                                        data-role="{{ $em->designation_name }}"
-                                        data-roleid="{{ $em->designation_id }}"
-                                        data-phone="{{ $em->mobile_no }}">
-                                        {{ $em->emp_name }}
-                                    </option>
-                                @endforeach
+                           <select class="form-control invesPersonName select2"
+                            name="personDatas[${i}][perEmployeeName]"
+                            id="empSelect${i}" data-index="${i}">
+                            <option value="">Select - Emp</option>
                             </select>
                         </div>
                     </td>
@@ -802,7 +839,7 @@
                 </tr>`;
 
                         scntDiv.append(html);
-
+                        loadEmployees();
                         // Initialize select2 for the new dropdown
                         $('#empSelect' + i).select2();
 

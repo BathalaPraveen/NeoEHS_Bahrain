@@ -2053,6 +2053,8 @@
                 </div>
             </div>
         </div>
+        </div>
+        </div>
         @stop
         @push('script')
         <script type="text/javascript" nonce="projectcab">
@@ -2841,6 +2843,9 @@
                         $('#RowActionPlan' + rowCount + ' .datepick').datepicker({
                             format: 'dd-mm-yyyy',
                             autoclose: true
+                        });
+                        $('.select2').select2({
+                            width: '100%'
                         });
                         $('#RowActionPlan' + rowCount + ' .select6').select2();
 

@@ -141,8 +141,7 @@ class Investigation extends Controller
                             $status = $row->ins_app_status;
                             $url = '';
                             $canAct = false;
-
-                            if ($status == 4 && ($user_type == ROLE_SUPERADMIN || $row->lead_investigator_id == $user_id)) {
+                            if (in_array($status, [4, 5, 7]) && ($user_type == ROLE_SUPERADMIN || $row->lead_investigator_id == $user_id)) {
                                 $canAct = true;
                             }
                             elseif (in_array($status, [13, 9]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_REVIEWER])) {
@@ -151,7 +150,7 @@ class Investigation extends Controller
                             elseif (in_array($status, [6, 11]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_VERIFIER])) {
                                 $canAct = true;
                             }
-                            elseif (in_array($status, [8, 7]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_APPROVAL])) {
+                            elseif (in_array($status, [8]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_APPROVAL])) {
                                 $canAct = true;
                             }
                             if ($canAct) {
@@ -160,12 +159,10 @@ class Investigation extends Controller
                                 } else {
                                     $url = admin_url('incident/investigation/investigate_approve/' . encryptId($row->incident_investigation_id));
                                 }
-
                                 $btn .= '<a href="' . $url . '" title="Take Action">
                                             <i class="fa fa-search" style="color:blue !important;"></i>
                                         </a>';
                             }
-
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('incident/investigation/view/' . encryptId($row->incident_investigation_id)) . '" class="" title="View">
                                 <i class="fa-solid fa-eye"></i>
@@ -451,18 +448,18 @@ class Investigation extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
-            $Designation = getUserdesignation($user_id);
-            $Desig_id = getdesignationid($user_id);
+            $Designation = getUserdesignation($user->designation_id);
+            $Desig_id =$user->designation_id;
             $incident_investigation_id = decryptId($request->incident_investigation_id);
             $investigation_data = $this->investigation->find($incident_investigation_id);
             $incident_id = $investigation_data->incident_notify_id;
             $inc_nodif_data = $this->inc_notif->find($incident_id);
             $investigation_emp = $this->inv_tem->getempdetails($incident_id);
             $inc_class = $this->inc_class->select('classfication_mst_id', 'classfication_name')->get()->toArray();
-            $employee  = $this->employee->emp_with_des();
+            $employee  = $this->employee->emp_with_des($inc_nodif_data->company_id);
 
-            $Empdetailswithdept = $this->employee->emp_with_dept();
-            $Empdepthead  = $this->employee->emp_depthead();
+            $Empdetailswithdept = $this->employee->emp_with_dept($inc_nodif_data->company_id);
+            $Empdepthead  = $this->employee->emp_depthead($inc_nodif_data->company_id);
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -481,6 +478,7 @@ class Investigation extends Controller
                 'Empdetailswithdept' => $Empdetailswithdept,
                 'Empdepthead' => $Empdepthead,
             );
+
             return view('admin.incident.investigation.investigate', $data);
         } catch (Exception $ex) {
             dd($ex);
@@ -506,7 +504,8 @@ class Investigation extends Controller
             $inc_nodif_data = $this->inc_notif->find($incident_id);
             $investigation_emp = $this->inv_tem->getempdetails($incident_investigation_id);
             $inc_class = $this->inc_class->select('classfication_mst_id', 'classfication_name')->get()->toArray();
-            $employee  = $this->employee->emp_with_des();
+            $employee  = $this->employee->emp_with_des($inc_nodif_data->company_id);
+
 
             $details['IncidentInvestigationData'] = $this->investigation->find($incident_investigation_id);
             $details['superiorAllDetails'] = $this->ins_sup->getempdetails($incident_investigation_id);
@@ -520,8 +519,8 @@ class Investigation extends Controller
             $details['rootUpload'] = $this->ins_att->getrootdetails($incident_investigation_id)->first();
             $incClassification = $details['IncidentInvestigationData']['inc_classification'] ?? null;
             $checkClassify = $incClassification ? explode(',', $incClassification) : [];
-            $Empdetailswithdept = $this->employee->emp_with_dept();
-            $Empdepthead  = $this->employee->emp_depthead();
+            $Empdetailswithdept = $this->employee->emp_with_dept($inc_nodif_data->company_id);
+            $Empdepthead  = $this->employee->emp_depthead($inc_nodif_data->company_id);
             $details['injempDetails'] = $this->invest_emp_det->getempdetails($incident_investigation_id);
             $details['injcontDetails'] = $this->invest_con_det->getempdetails($incident_investigation_id);
             // dd($details['injempDetails']);
@@ -568,9 +567,11 @@ class Investigation extends Controller
             $user = Auth::user();
             $data = [];
             $data['atar_type_id'] = '4';
+            $data['inc_fk_id'] = $get_locat_details['incident_id'];
+            $data['inc_uni_id'] = $get_locat_details['incident_notify_id'];
             $data['atar_reporter_type_id'] = $user->role;
             $data['atar_reporter_id'] = Auth::id();
-            $data['atar_reporter_desg_id'] = $user->designation_id;
+            $data['atar_reporter_desig_id'] = $user->designation_id;
             $data['atar_com_id'] = $get_locat_details['company_id'];
             $data['atar_loc_id'] = $get_locat_details['location_id'];
             $data['atar_spec_loc_id'] = $get_locat_details['specific_location_id'];
@@ -587,29 +588,15 @@ class Investigation extends Controller
 
             $location = getLocationname($get_locat_details['specific_location_id']);
             $loc_short = Str::substr($location, 0, 4);
-            $atarID = $this->atar_main->generateAtarNumber('INC', $loc_short, $get_locat_details['specific_location_id']);
+            // $atarID = $this->atar_main->generateAtarNumber('INC', $loc_short, $get_locat_details['specific_location_id']);
+            $atarID = getsequence('incidentatar');
             $data['atar_id'] = $atarID;
             $incident_id = $get_locat_details['incident_id'];
             $prim_update_id = $this->atar_main->updatePrimaryId($attr_oldcapa, $attr_r);
-
             if (!$prim_update_id) {
                 $atar_main_id = $this->atar_main->insertAttrMainDetails($data);
             } else {
                 $atar_main_id = $this->atar_main->updateAttrMainDetails($data, $attr_r);
-            }
-            $imgDetail = $this->inc_notf_attach->getIncidentPhotos($incident_id);
-            if (!empty($imgDetail)) {
-                foreach ($imgDetail as $im) {
-                    $result = [
-                        'fk_atar_main_id'    => $atar_main_id,
-                        'atar_filename'      => $im['file_name'],
-                        'atar_filetype'      => $im['file_type'],
-                        'atar_file_ext'      => $im['file_ext'],
-                        'atar_file_size'     => $im['file_size'],
-                        'atar_file_path'     => $im['file_path'],
-                    ];
-                    $atar_main_id = $this->atar_img->updateAtarUploadDetail($result);
-                }
             }
         } catch (Exception $ex) {
             dd(vars: $ex);
@@ -1542,7 +1529,7 @@ class Investigation extends Controller
             ];
             if ($request->has('ReviewAcpRej')) {
                 if ($request->input('ReviewAcpRej') === 'R') {
-                    $Investigation_creater_id = $investigation_Data->created_by;
+                    $Investigation_creater_id = $incident_Data->lead_investigator_id;
                     $sending_ids = [$Investigation_creater_id];
                     $details['approval_stage'] = 'reviewer_reject';
                     $details['approval_content'] = 'Reviewer Rejected';

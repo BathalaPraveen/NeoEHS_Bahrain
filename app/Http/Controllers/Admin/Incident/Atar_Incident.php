@@ -158,6 +158,7 @@ class Atar_Incident extends Controller
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
             $Empdepthead  = $this->employee->emp_depthead();
+
             $details['activePlanAllDetails'] = $this->ins_act_pla->getiactdetails($atar_auto_id);
 
             $employee  = $this->employee->emp_with_des();
@@ -468,6 +469,7 @@ class Atar_Incident extends Controller
             $header = [
                 __("common.sno"),
                 'ATAR ID [Incident]',
+                'Incident ID',
                 __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
@@ -482,6 +484,7 @@ class Atar_Incident extends Controller
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->atar_id;
+                $export[] =  $data->in_uni_id;
                 $export[] =  $data->company_name;
                 $export[] =  $data->location_name;
                 $export[] =  $data->unit_name;
@@ -513,6 +516,7 @@ class Atar_Incident extends Controller
             $header = [
                 __("common.sno"),
                 'ATAR ID [Incident]',
+                'Incident ID',
                 __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),

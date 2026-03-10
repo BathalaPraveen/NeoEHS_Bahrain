@@ -172,7 +172,8 @@ class AppServiceProvider extends ServiceProvider
             'listadd' => [2, 5, 6, 8, 9, 11],
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
             'fix' => [3],
-            'approve' => [8], //verifier
+            'approve' => [8], //approver
+            'verifier' => [6], //verifier
             'approve_final' => [8], //EPC E&S Manager
 
             //Log
@@ -482,27 +483,6 @@ class AppServiceProvider extends ServiceProvider
             '6' => 'Excavation Work Permit',
         ];
         defined('ALL_PERMIT_DROP') or define('ALL_PERMIT_DROP', $allpermit);
-
-
-        $IncidentPermission = [
-            'view_supadmin' => [1],
-            'view_ad' => [7],
-            'view_assigner' => [5, 4, 1],
-            'dept_head' => [14],
-            'plant_head' => [2],
-            'listadd' => [2, 5, 6, 8, 9, 11],
-            'view_filter' => [2, 6, 7, 8, 9, 10, 11],
-            'fix' => [3],
-            'approve' => [6], //verifier
-            'approve_final' => [8], //EPC E&S Manager
-
-            //Log
-            'view_approval_log' => [2, 6, 7, 8],
-            'view_approve_final_log' =>  [2, 6, 7, 8],
-            'view_action_log' =>  [2, 6, 7, 8],
-            'reviewer' =>  [15],
-
-        ];
 
         $AuditPermission = [
             'view_supadmin' => [1],
