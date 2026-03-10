@@ -87,33 +87,40 @@ class Audit_Report_Model extends Model
         $query = $query->leftJoin(DEPT, AUD_PLAN . '.audit_dept_id', '=', DEPT . '.id');
 
         // Permission-based filters
-
         if (in_array($user_type, $AuditPermission['view_supadmin'])) {
             $query->where(AUD_PLAN . '.status', '1');
+
         } elseif (in_array($user_type, $AuditPermission['view_ad'])) {
             $query->where(AUD_PLAN . '.status', '1');
-        }elseif (in_array($user_type, $AuditPermission['dept_head'])) {
+
+        } elseif (in_array($user_type, $AuditPermission['dept_head'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_dept_id', $user_clid);
+
         } elseif (in_array($user_type, $AuditPermission['listadd'])) {
             $query->where(AUD_PLAN . '.status', '1');
-        }
-         elseif (in_array($user_type, $AuditPermission['view_assigner'])) {
+
+        } elseif (in_array($user_type, $AuditPermission['view_assigner'])) {
             $query->where(AUD_PLAN . '.status', '1')
-                  ->where(function($query) use ($userid) {
-                      $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
+                ->where(function($query) use ($userid) {
+                    $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
                             ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
-                  });
-        }
-        elseif (in_array($user_type, $AuditPermission['approve'])) {
+                });
+
+        } elseif (in_array($user_type, $AuditPermission['approve'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_plan_app_status', '8');
+
         } elseif (in_array($user_type, $AuditPermission['approve_final'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_plan_app_status', '10');
+
         } else {
             $query->where(AUD_PLAN . '.status', '1')
-                  ->where(AUD_PLAN . '.lead_auditee', $userid);
+                ->where(function($query) use ($userid) {
+                    $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
+                            ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
+                });
         }
 
         // Search
@@ -248,32 +255,40 @@ class Audit_Report_Model extends Model
         $query = $query->leftJoin(DEPT, AUD_PLAN . '.audit_dept_id', '=', DEPT . '.id');
 
        // Permission-based filters
-        if (in_array($user_type, $AuditPermission['view_supadmin'])) {
+       if (in_array($user_type, $AuditPermission['view_supadmin'])) {
             $query->where(AUD_PLAN . '.status', '1');
+
         } elseif (in_array($user_type, $AuditPermission['view_ad'])) {
             $query->where(AUD_PLAN . '.status', '1');
-        }elseif (in_array($user_type, $AuditPermission['dept_head'])) {
+
+        } elseif (in_array($user_type, $AuditPermission['dept_head'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_dept_id', $user_clid);
+
         } elseif (in_array($user_type, $AuditPermission['listadd'])) {
             $query->where(AUD_PLAN . '.status', '1');
-        }
-         elseif (in_array($user_type, $AuditPermission['view_assigner'])) {
+
+        } elseif (in_array($user_type, $AuditPermission['view_assigner'])) {
             $query->where(AUD_PLAN . '.status', '1')
-                  ->where(function($query) use ($userid) {
-                      $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
+                ->where(function($query) use ($userid) {
+                    $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
                             ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
-                  });
-        }
-        elseif (in_array($user_type, $AuditPermission['approve'])) {
+                });
+
+        } elseif (in_array($user_type, $AuditPermission['approve'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_plan_app_status', '8');
+
         } elseif (in_array($user_type, $AuditPermission['approve_final'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_plan_app_status', '10');
+
         } else {
             $query->where(AUD_PLAN . '.status', '1')
-                  ->where(AUD_PLAN . '.lead_auditee', $userid);
+                ->where(function($query) use ($userid) {
+                    $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
+                            ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
+                });
         }
 
         if (!empty($request->search)) {
