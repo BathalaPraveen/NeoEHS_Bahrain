@@ -141,8 +141,7 @@ class Investigation extends Controller
                             $status = $row->ins_app_status;
                             $url = '';
                             $canAct = false;
-
-                            if ($status == 4 && ($user_type == ROLE_SUPERADMIN || $row->lead_investigator_id == $user_id)) {
+                            if (in_array($status, [4, 5, 7]) && ($user_type == ROLE_SUPERADMIN || $row->lead_investigator_id == $user_id)) {
                                 $canAct = true;
                             }
                             elseif (in_array($status, [13, 9]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_REVIEWER])) {
@@ -151,7 +150,7 @@ class Investigation extends Controller
                             elseif (in_array($status, [6, 11]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_VERIFIER])) {
                                 $canAct = true;
                             }
-                            elseif (in_array($status, [8, 7]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_APPROVAL])) {
+                            elseif (in_array($status, [8]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_APPROVAL])) {
                                 $canAct = true;
                             }
                             if ($canAct) {
@@ -160,12 +159,10 @@ class Investigation extends Controller
                                 } else {
                                     $url = admin_url('incident/investigation/investigate_approve/' . encryptId($row->incident_investigation_id));
                                 }
-
                                 $btn .= '<a href="' . $url . '" title="Take Action">
                                             <i class="fa fa-search" style="color:blue !important;"></i>
                                         </a>';
                             }
-
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('incident/investigation/view/' . encryptId($row->incident_investigation_id)) . '" class="" title="View">
                                 <i class="fa-solid fa-eye"></i>
@@ -1531,7 +1528,7 @@ class Investigation extends Controller
             ];
             if ($request->has('ReviewAcpRej')) {
                 if ($request->input('ReviewAcpRej') === 'R') {
-                    $Investigation_creater_id = $investigation_Data->created_by;
+                    $Investigation_creater_id = $incident_Data->lead_investigator_id;
                     $sending_ids = [$Investigation_creater_id];
                     $details['approval_stage'] = 'reviewer_reject';
                     $details['approval_content'] = 'Reviewer Rejected';
