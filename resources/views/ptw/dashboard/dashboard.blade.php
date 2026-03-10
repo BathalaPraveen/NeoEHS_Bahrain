@@ -264,6 +264,31 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col col-md-4 excavation_total" style="cursor: pointer;">
+                                    <div class="card card-dashbaord " style="border-radius: 10px;">
+                                        <div class="card-body">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-grow-1">
+                                                    <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                        <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                            {{ isset($masterLink[5]['name']) ? $masterLink[5]['name'] : '' }}
+                                                        </p>
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="excavation_total">
+                                                            {{ isset($masterLink[5]['count']) ? $masterLink[5]['count'] : 0 }}
+                                                        </h4>
+                                                    </div>
+                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                            class="text-success font-14" id="excavation_total">0.00</span>%
+                                                    </p>
+                                                </div>
+                                                <div class="maindash-widgets-icons text-white"
+                                                    style="background-color:#FFEDBF;"><i
+                                                        class="dashboardmetriciconfas fas fa-moon mr-1"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -359,6 +384,24 @@
                     </div>
                 </div>
             </div>
+            <div class="row align-items-stretch">
+                <div class="col-md-8 mb-3">
+                    <div class="card radius-10 card-8-gradient">
+                        <div class="card-header">
+                            <h5 class="card-title">Excavation Permit - Based on Months</h5>
+                        </div>
+                        <div class="card-body" id="excavation_permit_month"></div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card radius-10 card-8-gradient">
+                        <div class="card-header">
+                            <h5 class="card-title">Excavation Permit - Based on Status</h5>
+                        </div>
+                        <div class="card-body" id="excavation_permit_status"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 @stop
@@ -380,6 +423,7 @@
             HeightDisplayDashboardCount();
             LiftingDisplayDashboardCount();
             NightDisplayDashboardCount();
+            ExcavationDisplayDashboardCount();
             DisplayGeneralPermitMonthCount();
             GeneralStatusCount();
             DisplayHotPermitMonthCount();
@@ -389,6 +433,8 @@
             DisplayLiftingPermitMonthCount();
             LiftingStatusCount();
             DisplayNightPermitMonthCount();
+            DisplayExcavationPermitMonthCount();
+            ExcavationStatusCount();
             NightStatusCount();
         });
 
@@ -557,6 +603,40 @@
 
                         $('#night_total').html(night_total);
                         $('#night_closer').html(closingPercentage.toFixed(2));
+                    }
+                },
+
+                error: function(xhr, status, error) {
+                    console.error("Error fetching data: ", error);
+                }
+            });
+        }
+        function ExcavationDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+            start_date = "", end_date = "") {
+            var url = "{{ admin_url('ptw/dashboard/ExcavationDisplayCardDashboard') }}";
+            $.ajax({
+                type: 'get',
+                url: url,
+                data: {
+                    company_id: company_id,
+                    location_id: location_id,
+                    unit_id: unit_id,
+                    department_id: department_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                },
+                cache: false,
+                success: function(response) {
+
+                    if (response.ExcavationStatus) {
+
+                        let ps = response.ExcavationStatus;
+
+                        let excavation_total = parseInt(ps.excavation_total) || 0;
+                        let closingPercentage = parseFloat(ps.excavation_closing_percentage) || 0;
+
+                        $('#excavation_total').html(excavation_total);
+                        $('#excavation_closer').html(closingPercentage.toFixed(2));
                     }
                 },
 
@@ -1985,7 +2065,7 @@
                                             end_date: end_date,
                                         });
                                         window.location.href =
-                                            "{{ admin_url('ptw/Excavation_work_permit_list') }}?" +
+                                            "{{ admin_url('ptw/excavation_work_permit_list') }}?" +
                                             params.toString();
                                     }
                                 }
