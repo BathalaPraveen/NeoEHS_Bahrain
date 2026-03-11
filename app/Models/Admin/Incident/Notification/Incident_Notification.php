@@ -619,6 +619,7 @@ class Incident_Notification extends Model
     {
         $prefix = 'NOI-' . date('Y');
         $notifyId = $this->generateUniqueNotifyId($prefix);
+        $user = Auth::user();
         $data = array(
             'incident_notify_id' => $notifyId,
             'event_date' => $request->filled('eventDate') ? date('Y-m-d', strtotime($request->eventDate)) : '0000-00-00',
@@ -643,7 +644,7 @@ class Incident_Notification extends Model
             'other_other_info' => $request->other_otherinifo,
             'event_reported_by' => $request->obs_reporter_id,
             'event_report_name' => $request->obs_reporter,
-            'event_report_designation' => $request->obs_reporter_role_id,
+            'event_report_designation' => $user->designation_id,
             'ic_passport_no' => $request->reported_icpassno,
             'phone_no' => $request->reported_phoneno,
             'notify_status' => 'Y',
@@ -658,7 +659,7 @@ class Incident_Notification extends Model
     public function ins_rep_update(Request $request)
     {
         $incident_id = $request->incident_id;
-
+        $user = Auth::user();
         $data = array(
             'event_date' => $request->filled('eventDate') ? date('Y-m-d', strtotime($request->eventDate)) : '0000-00-00',
             'event_time' => $request->eventTime,
@@ -682,7 +683,7 @@ class Incident_Notification extends Model
             'other_other_info' => $request->other_otherinifo,
             'event_reported_by' => $request->obs_reporter_id,
             'event_report_name' => $request->obs_reporter,
-            'event_report_designation' => $request->obs_reporter_role_id,
+            'event_report_designation' => $user->designation_id,
             'ic_passport_no' => $request->reported_icpassno,
             'phone_no' => $request->reported_phoneno,
             'notify_status' => 'Y',

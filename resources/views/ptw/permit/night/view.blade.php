@@ -878,9 +878,9 @@
                                                                         <td style="width:20%; text-align: left;">
                                                                             <b>
                                                                                 @if ($approval->approval_type_id == 5)
-                                                                                    Approved Reason
+                                                                                    Closed Reason
                                                                                 @elseif ($approval->approval_type_id == 6)
-                                                                                    Rejected Reason
+                                                                                    Stoped Reason
                                                                                 @elseif ($approval->approval_type_id == 7)
                                                                                     Reopen Reason
                                                                                 @endif

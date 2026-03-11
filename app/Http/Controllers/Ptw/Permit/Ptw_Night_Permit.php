@@ -986,7 +986,7 @@ class Ptw_Night_Permit extends Controller
                         'ptw_app_status'              => 3,
                         'ptw_hsse_fin_id'              => $user_id,
                         'ptw_hsse_fin_type_id'         => $user->user_type,
-                        'ptw_hsse_fin_appr_rej_desc'   => $request->approver_reason,
+                        'ptw_hsse_fin_appr_rej_desc'   => $request->closer_reason,
                         'updated_by'                  => Auth::id()
                     ];
                     $useeApproveNew = [
@@ -999,7 +999,7 @@ class Ptw_Night_Permit extends Controller
                         'approver_login_id'           => $user_id,
                         'approver_role_id'            => $user->user_type,
                         'approver_des_id'             => $user_des,
-                        'fk_approver_app_desc'        => $request->approver_reason,
+                        'fk_approver_app_desc'        => $request->closer_reason,
                         'approver_report_dt'          => date('Y-m-d H:i:s'),
                         'created_by'                  => Auth::id()
                     ];
@@ -1045,7 +1045,7 @@ class Ptw_Night_Permit extends Controller
                         'ptw_app_status'              => 2,
                         'ptw_hsse_id'              => $user_id,
                         'ptw_hsse_type_id'         => $user->user_type,
-                        'ptw_hsse_appr_rej_desc'   => $request->approver_reason,
+                        'ptw_hsse_appr_rej_desc'   => $request->closer_reason,
                         'ptw_approve_datetime'         => date('Y-m-d H:i:s'),
                         'updated_by'                  => Auth::id(),
                     ];
@@ -1059,7 +1059,7 @@ class Ptw_Night_Permit extends Controller
                         'approver_login_id'           => $user_id,
                         'approver_role_id'            => $user->user_type,
                         'approver_des_id'             => $user_des,
-                        'fk_approver_app_desc'        => $request->approver_reason,
+                        'fk_approver_app_desc'        => $request->closer_reason,
                         'approver_report_dt'          => date('Y-m-d H:i:s'),
                         'created_by'                  => Auth::id()
                     ];
