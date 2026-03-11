@@ -5144,7 +5144,6 @@ if (!function_exists('getEmployees')) {
 
         $userRole = auth()->user()->role;
         $company_id = auth()->user()->company_id;
-
         if (!is_array($departmentIds)) {
             if (str_contains($departmentIds, ',')) {
                 $departmentIds = explode(',', $departmentIds);
@@ -5164,7 +5163,6 @@ if (!function_exists('getEmployees')) {
         if (empty($decryptedIds)) {
             return collect();
         }
-
         $query = DB::table(MAS_EMP)
             ->select('user_id', 'emp_name')
             ->whereIn('department', $decryptedIds)

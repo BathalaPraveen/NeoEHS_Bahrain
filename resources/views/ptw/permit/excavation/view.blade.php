@@ -1,5 +1,4 @@
-@extends('adm
-in.layouts.layout')
+@extends('admin.layouts.layout')
 @section('title', 'View Excavation Permit')
 @section('pageurl', admin_url('ptw/excavation_work_permit_list'))
 @push('style')
@@ -906,7 +905,7 @@ in.layouts.layout')
                                                                     @if ($approval->approval_type_id == 5)
                                                                     Closed Reason
                                                                     @elseif ($approval->approval_type_id == 6)
-                                                                    Stoped Reason
+                                                                    Stopped Reason
                                                                     @elseif ($approval->approval_type_id == 7)
                                                                     Reopen Reason
                                                                     @endif
