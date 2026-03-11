@@ -136,7 +136,7 @@ class Observation_Controller extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-                            if (CheckUserPermission('pdf')) {
+                            if (CheckUserPermission('Export')) {
                                 $btn .= ' <a href="' . admin_url('observation/pdf/' . encryptId($row->obs_auto_id)) . '" class="" title="PDF">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
@@ -179,7 +179,7 @@ class Observation_Controller extends Controller
             '0' => 'Open',
             '1' => 'Closed',
         ];
-        $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
+        $employeeList  = $this->employee->getEmployeesByRole();
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
