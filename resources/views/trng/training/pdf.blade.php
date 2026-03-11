@@ -51,7 +51,7 @@
     <table style="width:100%;margin-bottom:20px;">
         <tr>
             <td class="section-header">
-                HSE INDUCTION DETAILS - {{ $trData->tr_uni_id ?? '-' }}
+                HSE TRAINING DETAILS - {{ $trData->tr_uni_id ?? '-' }}
             </td>
         </tr>
     </table>
@@ -102,7 +102,7 @@
     {{-- ================= INDUCTION DETAILS ================= --}}
     <table class="info-table">
         <tr>
-            <td colspan="4" class="section-header">Induction Details</td>
+            <td colspan="4" class="section-header">Training Details</td>
         </tr>
 
         <tr>
