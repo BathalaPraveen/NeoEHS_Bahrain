@@ -770,9 +770,9 @@
 
                             <td class="label">
                                 @if ($approval->approval_type_id == 6)
-                                    Approved Reason
+                                    Stoped Reason
                                 @elseif ($approval->approval_type_id == 5)
-                                    Rejected Reason
+                                    Closed Reason
                                 @elseif ($approval->approval_type_id == 7)
                                     Reopen Reason
                                 @endif

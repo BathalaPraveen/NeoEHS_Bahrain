@@ -74,8 +74,8 @@
                                             class="form-control select2" style="width: 100%">
                                             <option value="">Select Responsible Person</option>
                                             @foreach ($employeeList as $employee)
-                                                <option value="{{ encryptId($employee->id) }}"
-                                                    @if ($employee->emp_name == $employee->id) selected @endif>
+                                                <option value="{{ encryptId($employee->user_id) }}"
+                                                    @if ($employee->emp_name == $employee->user_id) selected @endif>
                                                     {{ $employee->emp_name }}
                                                 </option>
                                             @endforeach

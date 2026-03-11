@@ -157,7 +157,7 @@ class Monthly_Controller extends Controller
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
         $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
-        
+
         $risk_rating = [
             '1' => 'Low',
             '2' => 'Medium',
@@ -215,7 +215,7 @@ class Monthly_Controller extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
-           
+
             $owner_list = [
                 '' => 'Select Owner',
                 '1' => 'Owner Sana Taibah',
@@ -518,7 +518,7 @@ class Monthly_Controller extends Controller
             $inspection_category  = $this->inspection_category->select('id', 'category')->where('trash', 'NO')->get();
             $editOwner_id = array_key_exists('', $owner_list) ? '1' : key($owner_list);
             $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
-           
+
             $data = array(
                 'inspectionData' => $inspectionData,
                 'companyList' => $companyList,

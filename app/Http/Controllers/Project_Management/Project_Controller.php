@@ -509,11 +509,7 @@ class Project_Controller extends Controller
     public function getEmployee(Request $request)
     {
         $plantId = $request->companyId;
-        $employeeList = $this->employee
-            ->select('emp_id', 'emp_name')
-            ->where('unit', decryptId($plantId))
-            ->where('trash', 'NO')
-            ->get();
+        $employeeList = $this->employee->getEmployeesByRole();
         return response()->json($employeeList);
     }
 
@@ -647,7 +643,7 @@ class Project_Controller extends Controller
             $id = decryptId($request->project_id);
             $ProjectData = $this->project->find($id);
             $taskData = $this->task_project->select('*')->where('status', '1')->where('fk_project_id', $id)->get();
-            $allemployee = $this->employee->select('user_id', 'emp_name')->whereIn('user_id', explode(',', $ProjectData->team_members))->where('status', 2)->get();
+            $allemployee = $this->employee->getEmployeesByRole();
             $data = [
                 'ProjectData' => $ProjectData,
                 'allemployee' => $allemployee,

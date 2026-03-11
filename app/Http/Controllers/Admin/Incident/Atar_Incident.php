@@ -117,7 +117,7 @@ class Atar_Incident extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-        $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
+        $employeeList  = $this->employee->getEmployeesByRole();
         $AtarStatus  = $this->Atar_Inc_Status
             ->select('status_id', 'status_text')
             ->where('status', '1')
@@ -198,7 +198,6 @@ class Atar_Incident extends Controller
             $user_type = $user->role;
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
-            $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
             $data = array(
                 'AtarIncdata' => $AtarIncdata,
                 'esc_log_data' => $esc_log_data,
@@ -208,7 +207,6 @@ class Atar_Incident extends Controller
                 'username' => $username,
                 'Designation' => $Designation,
                 'user_type' => $user_type,
-                'employeeList' => $employeeList,
                 'actiontaken_log_data' => $actiontaken_log_data,
                 'image' => $image,
                 'pagetitle' => "Incident [ATAR REPORT]",

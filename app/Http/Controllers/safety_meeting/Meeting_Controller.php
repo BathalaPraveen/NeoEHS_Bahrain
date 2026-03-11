@@ -883,7 +883,7 @@ class Meeting_Controller extends Controller
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $ListSatus  = $this->task_status->select('status_id', 'status_text')->get();
-            $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
+            $employeeList  = $this->employee->getEmployeesByRole();
             $data = array(
                 'companyList' => $companyList,
                 'unitList' => $unitList,
@@ -921,7 +921,7 @@ class Meeting_Controller extends Controller
         $Designation = getUserdesignation($user_type);
         $Designation = getUserdesignation($user_id);
         $taskEditData = $this->task_meeting->select('*')->where('status', '1')->where('task_id', $id)->get();
-        $allemployee = $this->employee->select('user_id', 'emp_name')->where('status', 2)->get();
+        $allemployee = $this->employee->getEmployeesByRole();
         $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
         $data = [
             'taskData' => $taskData,

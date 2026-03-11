@@ -104,13 +104,10 @@ class Incident_Notification extends Model
         // Permission-based filters
 
         if (!empty(array_intersect($userRoles, $IncidentPermission['view_supadmin']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_ad']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['dept_head']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(MAIN_INS_NOTIF . '.dept_id', $user_clid);
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_assigner']))) {
@@ -120,21 +117,21 @@ class Incident_Notification extends Model
 
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_filter']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(function ($q) use ($userid) {
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
                 });
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['fix']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(function ($q) use ($userid) {
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
                 });
         } else {
-
-            $query->where(MAIN_INS_NOTIF . '.status', '1')
-                ->where(MAIN_INS_NOTIF . '.lead_investigator_id', $userid);
+            $query->where(MAIN_INS_NOTIF . '.status', 1)
+            ->where(function ($q) use ($userid) {
+                $q->where(MAIN_INS_NOTIF . '.lead_investigator_id', $userid)
+                    ->orWhere(MAIN_INS_NOTIF . '.created_by', $userid);
+            });
         }
 
         // Search
@@ -619,6 +616,7 @@ class Incident_Notification extends Model
     {
         $prefix = 'NOI-' . date('Y');
         $notifyId = $this->generateUniqueNotifyId($prefix);
+        $user = Auth::user();
         $data = array(
             'incident_notify_id' => $notifyId,
             'event_date' => $request->filled('eventDate') ? date('Y-m-d', strtotime($request->eventDate)) : '0000-00-00',
@@ -643,7 +641,7 @@ class Incident_Notification extends Model
             'other_other_info' => $request->other_otherinifo,
             'event_reported_by' => $request->obs_reporter_id,
             'event_report_name' => $request->obs_reporter,
-            'event_report_designation' => $request->obs_reporter_role_id,
+            'event_report_designation' => $user->designation_id,
             'ic_passport_no' => $request->reported_icpassno,
             'phone_no' => $request->reported_phoneno,
             'notify_status' => 'Y',
@@ -658,7 +656,7 @@ class Incident_Notification extends Model
     public function ins_rep_update(Request $request)
     {
         $incident_id = $request->incident_id;
-
+        $user = Auth::user();
         $data = array(
             'event_date' => $request->filled('eventDate') ? date('Y-m-d', strtotime($request->eventDate)) : '0000-00-00',
             'event_time' => $request->eventTime,
@@ -682,7 +680,7 @@ class Incident_Notification extends Model
             'other_other_info' => $request->other_otherinifo,
             'event_reported_by' => $request->obs_reporter_id,
             'event_report_name' => $request->obs_reporter,
-            'event_report_designation' => $request->obs_reporter_role_id,
+            'event_report_designation' => $user->designation_id,
             'ic_passport_no' => $request->reported_icpassno,
             'phone_no' => $request->reported_phoneno,
             'notify_status' => 'Y',

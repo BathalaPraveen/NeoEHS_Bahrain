@@ -717,9 +717,9 @@
                                                                         <td style="width:20%; text-align: left;">
                                                                             <b>
                                                                                 @if ($approval->approval_type_id == 3)
-                                                                                    Rejected Reason
-                                                                                @elseif ($approval->approval_type_id == 4)
                                                                                     Approved Reason
+                                                                                @elseif ($approval->approval_type_id == 4)
+                                                                                    Rejected Reason
                                                                                 @elseif ($approval->approval_type_id == 7)
                                                                                     Reopen Reason
                                                                                 @endif
@@ -834,9 +834,9 @@
                                                                         <td style="width:20%; text-align: left;">
                                                                             <b>
                                                                                 @if ($approval->approval_type_id == 5)
-                                                                                    Rejected Reason
+                                                                                    Closed Reason
                                                                                 @elseif ($approval->approval_type_id == 6)
-                                                                                    Approved Reason
+                                                                                    Stoped Reason
                                                                                 @elseif ($approval->approval_type_id == 7)
                                                                                     Reopen Reason
                                                                                 @endif
