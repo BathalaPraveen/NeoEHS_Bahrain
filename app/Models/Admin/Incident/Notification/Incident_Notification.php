@@ -104,13 +104,10 @@ class Incident_Notification extends Model
         // Permission-based filters
 
         if (!empty(array_intersect($userRoles, $IncidentPermission['view_supadmin']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_ad']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['dept_head']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(MAIN_INS_NOTIF . '.dept_id', $user_clid);
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_assigner']))) {
@@ -120,21 +117,21 @@ class Incident_Notification extends Model
 
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_filter']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(function ($q) use ($userid) {
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
                 });
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['fix']))) {
-
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(function ($q) use ($userid) {
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
                 });
         } else {
-
-            $query->where(MAIN_INS_NOTIF . '.status', '1')
-                ->where(MAIN_INS_NOTIF . '.lead_investigator_id', $userid);
+            $query->where(MAIN_INS_NOTIF . '.status', 1)
+            ->where(function ($q) use ($userid) {
+                $q->where(MAIN_INS_NOTIF . '.lead_investigator_id', $userid)
+                    ->orWhere(MAIN_INS_NOTIF . '.created_by', $userid);
+            });
         }
 
         // Search
