@@ -197,29 +197,29 @@ class Incident_Reporting extends Controller
 
     }
 
- public function getEmployees()
-{
-    // get logged-in user's company
-    $company_id = Auth::user()->company_id;
+    public function getEmployees()
+    {
+        // get logged-in user's company
+        $company_id = Auth::user()->company_id;
 
-    // fetch employees of that company
-    $employees = $this->employee->emp_with_des($company_id);
+        // fetch employees of that company
+        $employees = $this->employee->emp_with_des($company_id);
 
-    $data = [];
+        $data = [];
 
-    foreach ($employees as $emp) {
-        $data[] = [
-            'user_id' => $emp->user_id,
-            'emp_name' => $emp->emp_name,
-            'emp_id' => $emp->emp_id,
-            'designation_id' => $emp->designation_id,
-            'designation_name' => $emp->designation_name,
-            'mobile_no' => $emp->mobile_no
-        ];
+        foreach ($employees as $emp) {
+            $data[] = [
+                'user_id' => $emp->user_id,
+                'emp_name' => $emp->emp_name,
+                'emp_id' => $emp->emp_id,
+                'designation_id' => $emp->designation_id,
+                'designation_name' => $emp->designation_name,
+                'mobile_no' => $emp->mobile_no
+            ];
+        }
+
+        return response()->json($data);
     }
-
-    return response()->json($data);
-}
     public function store(Request $request)
     {
         try {

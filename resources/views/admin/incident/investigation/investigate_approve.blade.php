@@ -124,7 +124,7 @@
         display: inline;
         margin-left: 2px;
     }
-    
+
     #verifiedBy + .text-danger,
     #reviewdBy + .text-danger,
     #approvedBy + .text-danger {
@@ -133,14 +133,14 @@
         font-size: 13px;
         color: #dc3545;
     }
-    
+
     .eventVerifiedAcceptError,
     .eventReviewAcceptError,
     .evenApprovedAcceptError {
         margin-top: 5px;
         min-height: 20px;
     }
-    
+
     .eventVerifiedAcceptError .text-danger,
     .eventReviewAcceptError .text-danger,
     .evenApprovedAcceptError .text-danger {
@@ -148,11 +148,11 @@
         font-size: 13px;
         color: #dc3545;
     }
-    
+
     .is-invalid {
         border-color: #dc3545 !important;
     }
-    
+
     .eventVerifiedAcceptError {
         width: 100%;
     }
@@ -620,25 +620,16 @@
                                             <div class="col-md-12">
                                                 <div class="form-group form-input">
                                                     <label class="form-label">Investigation summary</label>
-                                                    @if ($details['incidentTeamSummary']->isNotEmpty())
                                                     @php
-                                                    $summary = $details['incidentTeamSummary']->first();
+                                                        $summary = $details['incidentTeamSummary']->first();
                                                     @endphp
 
                                                     @if ($summary->investigation_team_summary)
-                                                    @if ($summary->file_name && $summary->file_path)
-                                                    <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum">
-                                                                            <img style="width: 200px; height: 150px;" id="docfileuploadincidentTeam" class="docfileupload"
-                                                                                src="{{ asset($summary->file_path . '/' . $summary->file_name) }}">
-                                                                        </textarea>
-                                                    @else
-                                                    <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor">
+                                                        <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor">
                                                                             {!! $summary->investigation_team_summary !!}
                                                                         </textarea>
-                                                    @endif
-                                                    @endif
                                                     @else
-                                                    <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor"></textarea>
+                                                        <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor"></textarea>
                                                     @endif
                                                 </div>
                                             </div>
@@ -1571,7 +1562,7 @@
                                                                 <label>Corrective / Preventive <span
                                                                         class="text-danger">*</span></label>
                                                                   <textarea cols="5" rows="2" class="form-control activePreventive"
-                                                                name="activePlanDatas[{{ $i }}][activePreventive]" 
+                                                                name="activePlanDatas[{{ $i }}][activePreventive]"
                                                                 id="activePreventive{{ $i }}">{{ trim($details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '') }}</textarea>
                                                             </td>
 
@@ -3483,10 +3474,10 @@
 
             // Add new row
               $(document).on('click', '.addActionPlanDet', function() {
-        if (rowCount < 10) { 
+        if (rowCount < 10) {
             const isFirstRow = $('.ActivePlanTable tbody tr').length === 0;
             const asterisk = isFirstRow ? '<span class="text-danger">*</span>' : '';
-            
+
             const newRow = `
             <tr id="RowActionPlan${rowCount}">
                 <td>
@@ -4119,102 +4110,102 @@
             if ($("#atarview").data('validator')) {
                 $("#atarview").validate().destroy();
             }
-            
+
             $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
             $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
-            
+
             function validateAtarviewForm() {
                 let isValid = true;
-                
+
                 $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
                 $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
                 $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
-                
+
                 if ($(".reviewed").is(":visible")) {
                     const reviewRemark = $('#reviewdBy').val().trim();
                     const reviewRadio = $('input[name="ReviewAcpRej"]:checked').val();
-                    
+
                     if (reviewRemark === '') {
                         $('#reviewdBy').after('<span class="text-danger">Review remark is required</span>');
                         $('#reviewdBy').addClass('is-invalid');
                         isValid = false;
                     }
-                    
+
                     if (!reviewRadio) {
                         $('.eventReviewAcceptError').html('<span class="text-danger">Please select Accept or Reject</span>');
                         isValid = false;
                     }
                 }
-                
+
                 if ($(".verified").is(":visible")) {
                     const verificationRemark = $('#verifiedBy').val().trim();
                     const verificationRadio = $('input[name="VerifiedAcpRej"]:checked').val();
-                    
+
                     if (verificationRemark === '') {
                         $('#verifiedBy').after('<span class="text-danger">Verification remark is required</span>');
                         $('#verifiedBy').addClass('is-invalid');
                         isValid = false;
                     }
-                    
+
                     if (!verificationRadio) {
                         $('.eventVerifiedAcceptError').html('<span class="text-danger">Please select Verify or Revert</span>');
                         isValid = false;
                     }
                 }
-                
+
                 if ($(".approved").is(":visible")) {
                     const approvalRemark = $('#approvedBy').val().trim();
                     const approvalRadio = $('input[name="ApprovedAcpRej"]:checked').val();
-                    
+
                     if (approvalRemark === '') {
                         $('#approvedBy').after('<span class="text-danger">Approval remark is required</span>');
                         $('#approvedBy').addClass('is-invalid');
                         isValid = false;
                     }
-                    
+
                     if (!approvalRadio) {
                         $('.evenApprovedAcceptError').html('<span class="text-danger">Please select Approve or Revert</span>');
                         isValid = false;
                     }
                 }
-                
+
                 return isValid;
             }
-            
+
             $('#verifiedBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('#reviewdBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('#approvedBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('input[name="VerifiedAcpRej"]').on('change', function() {
                 $('.eventVerifiedAcceptError').empty();
             });
-            
+
             $('input[name="ReviewAcpRej"]').on('change', function() {
                 $('.eventReviewAcceptError').empty();
             });
-            
+
             $('input[name="ApprovedAcpRej"]').on('change', function() {
                 $('.evenApprovedAcceptError').empty();
             });
-            
+
             $("#review_save").off('click').on("click", function(e) {
                 e.preventDefault();
-                
+
                 $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
                 $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
                 $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
-                
+
                 if (validateAtarviewForm()) {
                     $(this).prop('disabled', true);
                     $("#atarview").submit();
