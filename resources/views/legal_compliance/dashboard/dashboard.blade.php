@@ -7,27 +7,22 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
         }
-
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
-
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
-
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -39,7 +34,6 @@
             border-radius: 10px;
             font-size: 40px;
         }
-
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -185,7 +179,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 @stop
@@ -207,26 +200,21 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.end_date').datepicker('setStartDate', e.date);
         });
-
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.start_date').datepicker('setEndDate', e.date);
         });
-
     });
         $(document).ready(function() {
             LegalDisplayDashboardCards();
             DisplayLegalMonthCount();
             DisplayLegalStatusCount();
         });
-
         function LegalDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('legal/dashboard/LegalDisplayCardDashboard') }}";
@@ -243,17 +231,13 @@
                 },
                 cache: false,
                 success: function(response) {
-
                     if (response.LegalCard) {
                         let rs = response.LegalCard;
-
                         let legal_total = parseInt(rs.legal_total) || 0;
                         let legal_closure = parseFloat(rs.legal_closing_percentage) || 0;
-
                         $('#legal_total').html(legal_total);
                         $('#legal_closure').html(legal_closure.toFixed(2));
                     }
-
                 },
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
@@ -262,7 +246,6 @@
         }
         //Legal  barchat
         var LegalMonthChart = null;
-
         function DisplayLegalMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
             "", end_date = "") {
             var url = "{{ admin_url('legal/dashboard/LegalMonthBarchat') }}";
@@ -393,7 +376,6 @@
         }
         //legal pie chart
         var legalpiechart = null;
-
         function DisplayLegalStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             let url = "{{ admin_url('legal/dashboard/legalpiechart') }}";
@@ -415,29 +397,23 @@
                 },
                 dataType: 'json',
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#legalpiechart').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(v => v.status);
                     let values = data.map(v => Number(v.count));
-
                     // ✅ Check if all values are 0
                     let total = values.reduce((a, b) => a + b, 0);
-
                     if (total === 0) {
                         $('#legalpiechart').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let statusMap = {
                         'Drafted': 0,
                         'Pending': 1,
@@ -450,7 +426,6 @@
                         'Overdue': 8,
                         'Closed': 9
                     };
-
                     legalpiechart = new ApexCharts(
                         document.querySelector("#legalpiechart"), {
                             chart: {
@@ -475,15 +450,12 @@
                                         }
                                     }
                                 },
-
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
-
                                          let opertional_status = statusMap[selectedStatus] ?? null;
                                          if (opertional_status === null) return;
-
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,
                                             company: company_id,
@@ -493,7 +465,6 @@
                                             start_date: start_date,
                                             end_date: end_date
                                         });
-
                                         window.location.href =
                                             "{{ admin_url('legal_compliance/list') }}?" +
                                             params.toString();
@@ -518,7 +489,6 @@
                                 '#6c757d', // Overdue
                                 '#198754'  // Closed
                             ],
-
                             tooltip: {
                                 y: {
                                     formatter: val => val + " Legal"
@@ -526,10 +496,8 @@
                             }
                         }
                     );
-
                     legalpiechart.render();
                 },
-
                 error: function(xhr) {
                     console.error("Legal status error:", xhr.responseText);
                     $('#legalpiechart').html(
@@ -538,8 +506,6 @@
                 }
             });
         }
-
-
         $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -643,21 +609,17 @@
             searchApplied = false;
             filterDashboard();
         });
-
          let searchApplied = false;
         function cardRedirectUrl(url) {
-
             let form = $('<form>', {
                 method: 'POST',
                 action: url
             });
-
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
-
             if (searchApplied) {
                 let company_id = $('#company_id').val();
                 let location_id = $('#location_id').val();
@@ -684,7 +646,6 @@
                     form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
                 }
             }
-
             $('body').append(form);
             form.submit();
         }
@@ -693,4 +654,3 @@
         });
     </script>
 @endpush
-
