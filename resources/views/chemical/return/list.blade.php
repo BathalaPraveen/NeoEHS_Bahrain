@@ -92,7 +92,6 @@
             <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date" value="{{ $start_date }}">
             <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date" value="{{ $end_date }}">
 
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">

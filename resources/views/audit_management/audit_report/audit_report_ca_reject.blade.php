@@ -514,6 +514,7 @@
                                                         </table>
                                                     </div>
                                                 </div>
+                                                {{-- @dd( $AuditReportData); --}}
                                                 <div class="card p-2">
                                                     <div class="card-header m-0 "
                                                         style="background: #17a2b8 !important;padding:10px;color:#ffffff;">
@@ -526,7 +527,7 @@
                                                         <input type='hidden' name='auditfkid' value="<?php echo $auditfkid; ?>">
                                                         <input type='hidden' name='audit_plan_auto_id'
                                                             value="<?php echo $audit_plan_auto_id; ?>">
-
+                                                            <input type="hidden" name="audit_dept_id" value="{{ $AuditReportData->audit_dept_id }}">
                                                         <div class="card p-2">
                                                             <div class="card-header"
                                                                 style="background: #203669 !important;">
@@ -821,7 +822,7 @@
                                                                                                     Select</option>
                                                                                                 @foreach ($employee as $emp_name)
                                                                                                     <option
-                                                                                                        value="{{ encryptId($emp_name->id) }}"
+                                                                                                        value="{{ encryptId($emp_name->user_id) }}"
                                                                                                         data-name="{{ $emp_name->emp_name }}">
                                                                                                         {{ $emp_name->emp_name }}
                                                                                                     </option>
@@ -1251,7 +1252,7 @@
         const employeeData = @json(
             $employee->map(function ($emp) {
                 return [
-                    'id' => encryptId($emp->id),
+                    'user_id' => encryptId($emp->user_id),
                     'emp_name' => $emp->emp_name,
                 ];
             }));
@@ -1264,7 +1265,7 @@
                 $.each(employeeData, function(index, emp) {
                     if (emp.emp_name) {
                         options +=
-                            `<option value="${emp.id}" data-name="${emp.emp_name}">${emp.emp_name}</option>`;
+                            `<option value="${emp.user_id}" data-name="${emp.emp_name}">${emp.emp_name}</option>`;
                     }
                 });
                 return options;
@@ -1397,7 +1398,7 @@
                 $.each(employeeData, function(index, emp) {
                     if (emp.emp_name) {
                         options +=
-                            `<option value="${emp.id}" data-name="${emp.emp_name}">${emp.emp_name}</option>`;
+                            `<option value="${emp.user_id}" data-name="${emp.emp_name}">${emp.emp_name}</option>`;
                     }
                 });
                 return options;
@@ -1489,7 +1490,7 @@
                 $.each(employeeData, function(index, emp) {
                     if (emp.emp_name) {
                         options +=
-                            `<option value="${emp.id}" data-name="${emp.emp_name}">${emp.emp_name}</option>`;
+                            `<option value="${emp.user_id}" data-name="${emp.emp_name}">${emp.emp_name}</option>`;
                     }
                 });
                 return options;
@@ -1763,8 +1764,8 @@
                 e.stopImmediatePropagation();
                 if (validateForm(false)) {
                     $("#action_type").val(2);
-                    $(this).off("click");   
-                    this.click();         
+                    $(this).off("click");
+                    this.click();
                 }
             });
             $("#drafted").on("click", function(e) {
