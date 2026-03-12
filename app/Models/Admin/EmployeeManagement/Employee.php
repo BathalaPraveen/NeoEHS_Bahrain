@@ -618,6 +618,7 @@ class Employee extends Model
 
 
 
+
 public static function getEmployeesByRole()
 {
     $ROLE_SUPERADMIN = ROLE_SUPERADMIN;

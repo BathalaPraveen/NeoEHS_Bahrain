@@ -602,7 +602,7 @@
                                                             <div class="form-check-inline">
                                                                 <input class="form-check-input" type="radio"
                                                                     id="idauthorityzN" value="N"
-                                                                    name="authorityInvol">
+                                                                    name="authorityInvol" checked>
                                                                 <label class="form-check-label" for="idauthorityzN">
                                                                     No
                                                                 </label>
@@ -643,7 +643,7 @@
                                                     <div class="form-check form-check-inline">
                                                         <input class="form-check-input injuredPersonRadio"
                                                             type="radio" name="hasInjuredPersons" id="injuredNo"
-                                                            value="N">
+                                                            value="N" checked>
                                                         <label class="form-check-label" for="injuredNo">No</label>
                                                     </div>
                                                 </div>
@@ -778,7 +778,7 @@
                                                     <div class="form-check form-check-inline">
                                                         <input class="form-check-input injuredContractorRadio"
                                                             type="radio" name="hasInjuredContractors"
-                                                            id="injuredContractorNo" value="N">
+                                                            id="injuredContractorNo" value="N" checked>
                                                         <label class="form-check-label"
                                                             for="injuredContractorNo">No</label>
                                                     </div>

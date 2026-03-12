@@ -3056,7 +3056,6 @@
                     let html = `
                 <tr id="RowInterView${i}">
                     <td>
-                        <label>Employee Name <span class="text-danger">*</span></label>
                         <div>
                             <select class="form-control invesPersonName select2" name="superiorDatas[${i}][supEmployeeName]" id="empSelect${i}" data-index="${i}">
                                 <option value="">Select - Emp</option>
@@ -3073,11 +3072,9 @@
                         </div>
                     </td>
                     <td>
-                        <label>Employee ID</label>
                         <input type="text" name="superiorDatas[${i}][supEmployeeId]" class="form-control personEmpIds" id="suppersonEmpIds${i}" readonly>
                     </td>
                     <td>
-                        <label>Phone Number</label>
                         <input type="text" name="superiorDatas[${i}][mobile]" class="form-control perMobile" id="supperMobile${i}" readonly>
                     </td>
                     <td>
@@ -3355,34 +3352,35 @@
 
             $(document).on('click', '.addAssetDet', function() {
                 if (assetIndex >= maxAssetRows) return;
-
+                    const isFirstAsset = $('.AssetTable tbody').length === 0;
+                    const asterisk = isFirstAsset ? '<span class="text-danger">*</span>' : '';
                 const row = `
                     <tbody id="uniqAsstId${assetIndex}">
                         <tr id="RowAsset${assetIndex}">
                             <td>
-                                <label>Estimated Cost of Damage</label>
+                                <label>Estimated Cost of Damage ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetEstimate]" class="form-control" maxlength="50">
                             </td>
                             <td>
-                                <label>Name of Operator/Driver/Vessel Master</label>
+                                <label>Name of Operator/Driver/Vessel Master ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetNameOfOperator]" class="form-control">
                             </td>
                             <td>
-                                <label>Phone No</label>
+                                <label>Phone No ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetPhone]" class="form-control" maxlength="16" minlength="10">
                             </td>
                             <td>
-                                <label>Owner/Company Name</label>
+                                <label>Owner/Company Name ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetOwner]" class="form-control" maxlength="100">
                             </td>
                             <td>
-                                <label>Plate No</label>
+                                <label>Plate No ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetPlate]" class="form-control" maxlength="20">
                             </td>
                         </tr>
                         <tr id="RowAsset${assetIndex}">
                             <td colspan="4">
-                                <label>Description</label>
+                                <label>Description ${asterisk}</label>
                                 <textarea name="assetDatas[${assetIndex}][assetDescription]" class="form-control"></textarea>
                             </td>
                             <td>
@@ -3484,70 +3482,72 @@
             });
 
             // Add new row
-            $(document).on('click', '.addActionPlanDet', function() {
-                if (rowCount < 10) { // Limit to 10 rows
-                    const newRow = `
-                    <tr id="RowActionPlan${rowCount}">
-                        <td>
-                            <label>Corrective / Preventive</label>
-                            <textarea cols="5" rows="2" class="form-control activePreventive"
-                                name="activePlanDatas[${rowCount}][activePreventive]"
-                                id="activePreventive${rowCount}"></textarea>
-                        </td>
-                        <td>
-                            <label>Responsibility (by whom?)</label>
-                            <select class="form-control activeResponName select2"
-                                name="activePlanDatas[${rowCount}][activeResponName]">
-                                <option value="">Select - Emp</option>
-                                @foreach ($employee as $emp_name)
-                                    <option value="{{ encryptId($emp_name->user_id) }}" data-name="{{ $emp_name->emp_name }}">
-                                        {{ $emp_name->emp_name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </td>
-                        <td>
-                            <label>Date by when</label>
-                            <input type="text" name="activePlanDatas[${rowCount}][activeDate]"
-                                class="form-control datepick" autocomplete="off"/>
-                        </td>
-                        <td>
-                            <button type="button" class="btn btn-danger btn-sm delete-row"
-                                title="Delete row">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </td>
-                        <td>
-                            <div class="btn btn-warning btn-sm AtarPageInsert"
-                                id="AtarPageInsert${rowCount}"
-                                style="pointer-events: none;"
-                                title="Please enter corrective/preventive action">
-                                Report to ATAR
-                            </div>
-                            <input type="hidden" name="AtarPageInsertId${rowCount}" value="0">
-                        </td>
-                        <input type="hidden" name="activePlanDatas[${rowCount}][ACTION_PLAN_ID]" value="">
-                    </tr>
-                    `;
+              $(document).on('click', '.addActionPlanDet', function() {
+        if (rowCount < 10) { 
+            const isFirstRow = $('.ActivePlanTable tbody tr').length === 0;
+            const asterisk = isFirstRow ? '<span class="text-danger">*</span>' : '';
+            
+            const newRow = `
+            <tr id="RowActionPlan${rowCount}">
+                <td>
+                    <label>Corrective / Preventive ${asterisk}</label>
+                    <textarea cols="5" rows="2" class="form-control activePreventive"
+                        name="activePlanDatas[${rowCount}][activePreventive]"
+                        id="activePreventive${rowCount}"></textarea>
+                </td>
+                <td>
+                    <label>Responsibility (by whom?) ${asterisk}</label>
+                    <select class="form-control activeResponName select2"
+                        name="activePlanDatas[${rowCount}][activeResponName]">
+                        <option value="">Select - Emp</option>
+                        @foreach ($employee as $emp_name)
+                            <option value="{{ encryptId($emp_name->user_id) }}" data-name="{{ $emp_name->emp_name }}">
+                                {{ $emp_name->emp_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </td>
+                <td>
+                    <label>Date by when ${asterisk}</label>
+                    <input type="text" name="activePlanDatas[${rowCount}][activeDate]"
+                        class="form-control datepick" autocomplete="off"/>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-danger btn-sm delete-row"
+                        title="Delete row">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+                <td>
+                    <div class="btn btn-warning btn-sm AtarPageInsert"
+                        id="AtarPageInsert${rowCount}"
+                        style="pointer-events: none;"
+                        title="Please enter corrective/preventive action">
+                        Report to ATAR
+                    </div>
+                    <input type="hidden" name="AtarPageInsertId${rowCount}" value="0">
+                </td>
+                <input type="hidden" name="activePlanDatas[${rowCount}][ACTION_PLAN_ID]" value="">
+            </tr>
+            `;
 
-                    // Append to tbody instead of directly to table
-                    $('.ActivePlanTable tbody').append(newRow);
+            $('.ActivePlanTable tbody').append(newRow);
 
-                    // Initialize plugins for new row
-                    $('#RowActionPlan' + rowCount + ' .datepick').datepicker({
-                        format: 'dd-mm-yyyy',
-                        autoclose: true
-                    });
-                    $('.select2').select2({
-                        width: '100%'
-                    });
-                    $('#RowActionPlan' + rowCount + ' .select2');
-
-                    rowCount++;
-                } else {
-                    alert('Maximum 10 action plans allowed');
-                }
+            // Initialize plugins for new row
+            $('#RowActionPlan' + rowCount + ' .datepick').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
             });
+            $('.select2').select2({
+                width: '100%'
+            });
+
+            rowCount++;
+        } else {
+            alert('Maximum 10 action plans allowed');
+        }
+    });
+
 
             // Delete row
             $(document).on('click', '.delete-row', function() {
@@ -3649,7 +3649,7 @@
                     const newRow = `
                     <tr id="RowAttach${attachmentCount}">
                         <td width="40%">
-                            <label>File <span class="text-danger">*</span></label>
+                            <label>File </label>
                             <div class="form-group form-input">
                                 <div class="fileinput fileinput-new mb-0" data-provides="fileinput">
                                     <div class="fileinput-preview img-thumbnail" data-trigger="fileinput"
@@ -3674,7 +3674,7 @@
                             </div>
                         </td>
                         <td width="50%">
-                            <label>Description <span class="text-danger">*</span></label>
+                            <label>Description</label>
                             <textarea class="form-control" name="attachments[${attachmentCount}][description]" rows="4"
                                     placeholder="Enter file description..." required></textarea>
                         </td>

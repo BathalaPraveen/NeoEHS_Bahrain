@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use App\Models\Admin\Employee;
+use App\Models\Admin\EmployeeManagement\Employee;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\TrainingEmail;
@@ -344,7 +344,7 @@ class TrainingController extends Controller
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type'   => 1,
-                        'module_type'         => 18,
+                        'module_type'         => 16,
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title'   => $message,
@@ -526,7 +526,7 @@ class TrainingController extends Controller
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type'   => 1,
-                        'module_type'         => 18,
+                        'module_type'         => 16,
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title'   => $message,
