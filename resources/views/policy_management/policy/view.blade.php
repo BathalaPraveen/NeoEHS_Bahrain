@@ -311,37 +311,41 @@
                                                                 <div class="container-bg p-9">
                                                                     <b>Reference Images</b>
                                                                 </div>
+
                                                                 <div class="row g-3">
                                                                     @foreach ($referenceimage as $images)
+
                                                                         @php
-                                                                            $fileFullpath = !empty(
-                                                                                $images->policy_ref_file_path
-                                                                            )
+                                                                            $fileFullpath = !empty($images->policy_ref_file_path)
                                                                                 ? asset($images->policy_ref_file_path)
                                                                                 : null;
-                                                                            $extension = strtolower(
-                                                                                $images->policy_ref_file_ext ?? '',
-                                                                            );
+
+                                                                            $extension = strtolower($images->policy_ref_file_ext ?? '');
                                                                         @endphp
+
                                                                         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                                                                            <div
-                                                                                class="border rounded p-2 text-center h-100 bg-light d-flex align-items-center justify-content-center">
-                                                                                @if ($fileFullpath && in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'jfif']))
-                                                                                    <a data-fancybox="gallery"
-                                                                                        href="{{ $fileFullpath }}">
+                                                                            <div class="border rounded p-2 text-center h-100 bg-light d-flex align-items-center justify-content-center">
+
+                                                                                {{-- IMAGE FILE --}}
+                                                                                @if ($fileFullpath && in_array($extension, ['jpg','jpeg','png','gif','webp','jfif']))
+
+                                                                                    <a data-fancybox="gallery" href="{{ $fileFullpath }}">
                                                                                         <img src="{{ $fileFullpath }}"
                                                                                             class="img-fluid"
                                                                                             style="max-height:150px; object-fit:contain;"
-                                                                                            alt="Machine Image">
+                                                                                            alt="Reference Image">
                                                                                     </a>
                                                                                 @else
-                                                                                    <img src="{{ asset('assets/images/photo.png') }}"
-                                                                                        class="img-fluid"
-                                                                                        style="max-height:150px;"
-                                                                                        alt="No Image">
+
+                                                                                    <a href="{{ $fileFullpath }}" target="_blank">
+                                                                                        <div class="mt-1 text-primary">Click to Open File</div>
+                                                                                    </a>
+
                                                                                 @endif
+
                                                                             </div>
                                                                         </div>
+
                                                                     @endforeach
                                                                 </div>
                                                             </div>

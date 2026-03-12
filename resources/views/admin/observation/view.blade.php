@@ -254,7 +254,7 @@
 
                                     @if ($image->isNotEmpty())
                                     <div class="mt-4">
-                                        <label class="form-label">Uploaded Images</label>
+                                        <label class="form-label">Upload</label>
                                         <div class="image-gallery">
                                             @foreach ($image as $images)
                                             <div class="image-thumbnail">
@@ -270,22 +270,18 @@
                                                 {{-- PDF --}}
                                                 @elseif ($extension === 'pdf')
                                                 <a href="{{ $fileFullpath }}" target="_blank">
-                                                    <img src="{{ asset('assets/images/pdf-icon.png') }}"
-                                                        width="80">
                                                     <p class="mt-2 mb-0">View PDF</p>
                                                 </a>
 
                                                 {{-- WORD / EXCEL --}}
                                                 @elseif (in_array($extension, ['doc','docx','xls','xlsx','csv']))
                                                 <a href="{{ $fileFullpath }}" target="_blank">
-                                                    <img src="{{ asset('assets/images/doc-icon.png') }}"
-                                                        width="80">
                                                     <p class="mt-2 mb-0">Download File</p>
                                                 </a>
 
                                                 {{-- FALLBACK --}}
                                                 @else
-                                                <img src="{{ asset('assets/images/file-icon.png') }}"
+                                                <img src="{{ asset('assets/images/file-icon.jpg') }}"
                                                     width="80">
                                                 <p class="mt-2 mb-0">Unknown File</p>
                                                 @endif
@@ -378,7 +374,7 @@
                                                 <div class="view-data">{{ $status->fk_obs_ca_desc }}</div>
                                             </div>
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label require">Uploaded Images</label>
+                                                <label class="form-label">Uploads</label>
                                                 @php
                                                 $filteredImages = $actionimage->where('fk_ca_log_id', $status->ca_log_id);
                                                 @endphp
@@ -399,8 +395,7 @@
                                                         {{-- PDF --}}
                                                         @elseif ($extension === 'pdf')
                                                         <a href="{{ $fileFullpath }}" target="_blank">
-                                                            <img src="{{ asset('assets/images/pdf-icon.png') }}"
-                                                                width="80">
+                                                           
                                                             <p class="mt-2 mb-0">View PDF</p>
                                                         </a>
 
@@ -590,6 +585,9 @@
                                                                 </span>
                                                             </div>
                                                         </div>
+                                                        <p class="mini-txt">
+                                                            Accepts only PDF, JPG, JPEG, PNG files
+                                                        </p>
                                                         <span class="error fileuploaderror"></span>
                                                     </div>
                                                 </div>
@@ -600,7 +598,7 @@
                                 @endif
 
                                 <!-- PC/OE - HSSE Manager Approval Log Details -->
-                                @if ($observationData->obs_app_status == 3 || $observationData->obs_app_status == 10)
+                                @if ($observationData->obs_app_status == 3 ||$observationData->obs_app_status == 3 || $observationData->obs_app_status == 10|| $observationData->obs_app_status == 9)
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg" style="background:#203669;padding:10px;">
                                         <h5 style="color:#fff;">PC/OE - HSSE Manager Approval Log Details</h5>
@@ -649,8 +647,9 @@
                                 @endif
 
                                 <!-- PC/OE - HSSE Manager Approve Details -->
-                                @if ( (in_array((int) $user_type, $obsPermission['view_supadmin']) || in_array((int) $user_type, $obsPermission['approve_final'])) && ($observationData->obs_app_status == 9))
-                                <div class="p-4 border rounded" style="margin-bottom:20px;">
+                                @if ( (in_array((int) $user_type, $obsPermission['view_supadmin']) ||
+                                in_array((int) $user_type, $obsPermission['view_ad']))
+                                && ($observationData->obs_app_status == 9)) <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg" style="background:#203669;padding:10px;">
                                         <h5 style="color:#fff;">PC/OE - HSSE Manager Approve Details</h5>
                                     </div>
@@ -663,7 +662,7 @@
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">Designation</label>
-                                            <input type="text" readonly name="so_desg_name" id='obs_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->desgination_id) }}">
+                                            <input type="text" readonly name="so_desg_name" id='obs_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">Date and Time</label>
@@ -709,7 +708,7 @@
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">Designation</label>
-                                            <input type="text" readonly name="so_desg_name" id='obs_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->desgination_id) }}">
+                                            <input type="text" readonly name="so_desg_name" id='obs_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">Date and Time</label>
@@ -738,9 +737,11 @@
                                 </div>
                                 @endif
 
-                                
-
                                 @if(
+
+                                !in_array($observationData->obs_app_status,[5,9,10,3]) &&
+
+                                (
 
                                 in_array((int)$user_type,$obsPermission['view_supadmin'])
 
@@ -769,8 +770,10 @@
                                 ||
 
                                 (
-                                 in_array((int)$user_type,$obsPermission['view_ad']) &&
+                                in_array((int)$user_type,$obsPermission['view_ad']) &&
                                 $observationData->obs_app_status == 9
+                                )
+
                                 )
 
                                 )
@@ -799,35 +802,99 @@
             var minDate = new Date(selected.date.valueOf());
         });
     }
+
+    function validateFileInputs() {
+        let isValid = true;
+        
+        $('input[name="useeafterfix[]"]').each(function() {
+            let field = $(this);
+            let errorSpan = field.closest('.form-input').find('.fileuploaderror');
+            
+            errorSpan.text('');
+            field.removeClass('is-invalid');
+            
+            if (!field.val()) {
+                errorSpan.text('Image upload is required').addClass('text-danger');
+                field.addClass('is-invalid');
+                isValid = false;
+            }
+        });
+        
+        return isValid;
+    }
+
+    function initializeFileInputHandlers() {
+        $("input[name='useeafterfix[]']").off('change').on('change', function(event) {
+            let file = event.target.files[0];
+            let field = $(this);
+            let previewImg = field.closest('.fileinput').find('.fileinput-preview img');
+            let errorSpan = field.closest('.form-input').find('.fileuploaderror');
+            
+            errorSpan.text('');
+            field.removeClass('is-invalid');
+
+            if (file) {
+                if (file.type.match('image.*')) {
+                    
+                    let reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImg.attr("src", e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                } else if (file.type === 'application/pdf') {
+                    previewImg.attr("src", "{{ asset('assets/images/pdf-icon.jpg') }}");
+                } else {
+                    $(this).val('');
+                    previewImg.attr("src", "{{ asset('assets/images/photo.png') }}");
+                    
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Please upload PNG / JPG / JPEG image or PDF file',
+                        confirmButtonColor: '#3085d6'
+                    });
+                }
+            }
+        });
+    }
+
     $(document).on('click', '.addMorcerti', function(e) {
         e.preventDefault();
         let newFields = `
-            <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew"><i class="fa fa-trash" style="color:red!important;"></i></span>
-                <div class="form-group form-input">
-                    <div class="fileinput fileinput-new" data-provides="fileinput">
-                        <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                            <img src="{{ asset('assets/images/photo.png') }}" />
-                        </div>
-                        <div style="margin-right: 5px;">
-                            <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
-                                <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
-                            </span>
-                        </div>
+        <div class="col-sm-4 mt-3">
+            <span class="float-right removeCertinew" style="cursor: pointer;">
+                <i class="fa fa-trash" style="color:red!important;"></i>
+            </span>
+            <div class="form-group form-input">
+                <div class="fileinput fileinput-new" data-provides="fileinput">
+                    <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
+                        <img src="{{ asset('assets/images/photo.png') }}" />
                     </div>
-                    <span class="error fileuploaderror"></span>
+                    <div style="margin-right: 5px;">
+                        <span class="btn-file" style="display: inline-block;">
+                            <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
+                            <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                            <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*,application/pdf">
+                        </span>
+                    </div>
+                 
                 </div>
+                <span class="error fileuploaderror text-danger" style="font-size: 12px;"></span>
             </div>
-        `;
+        </div>
+    `;
         $('.competency-details .row').append(newFields);
+        
+        initializeFileInputHandlers();
     });
+
     $(document).on('click', '.removeCertinew', function() {
         $(this).closest('.col-sm-4').remove();
     });
+
     $(document).ready(function() {
+        initializeFileInputHandlers();
+        
         dateData();
         setTargetDate();
 
@@ -857,89 +924,47 @@
             $('#obs_assigner_target_date').datepicker('update', formattedDate);
             $('#obs_assigner_target_date_hidden').val(formattedDate)
         }
+        
         $('#obs_risk_id').on('change', function() {
             setTargetDate();
         });
-    });
 
-
-    $(document).ready(function() {
         $('#observationView').validate({
             ignore: [],
             rules: {
-                obs_assigner_id: {
-                    required: true
-                },
-                assigner_desc: {
-                    required: true
-                },
-                obs_risk_id: {
-                    required: true
-                },
-                obs_assigner_desc: {
-                    required: true
-                },
-                assigner_description: {
-                    required: true
-                },
-                obs_hsse_type_id: {
-                    required: true
-                },
-                'useeafterfix[]': {
-                    required: function() {
-                        return $('input[name="useeafterfix[]"]').filter(function() {
-                            return this.value !== "";
-                        }).length === 0;
-                    },
-                    extension: "jpg|jpeg|png|gif|bmp",
-                },
-                obs_hsse_es_type_id: {
-                    required: true
-                },
+                obs_assigner_id: { required: true },
+                assigner_desc: { required: true },
+                obs_risk_id: { required: true },
+                obs_assigner_desc: { required: true },
+                assigner_description: { required: true },
+                obs_hsse_type_id: { required: true },
+                obs_hsse_es_type_id: { required: true },
+                'useeafterfix[]': { required: true },
             },
             messages: {
-                obs_assigner_id: {
-                    required: "{{ __('Select Assignee') }}"
-                },
-                assigner_desc: {
-                    required: "{{ __('Remarks required') }}"
-                },
-                obs_risk_id: {
-                    required: "{{ __('Select Risk Rating') }}"
-                },
-                obs_assigner_desc: {
-                    required: "{{ __('Description required') }}"
-                },
-                assigner_description: {
-                    required: "{{ __('Description required') }}"
-                },
-                obs_hsse_type_id: {
-                    required: "{{ __('Reason required') }}"
-                },
-                'useeafterfix[]': {
-                    required: "{{ __('Image upload is required') }}",
-                    extension: "Please upload a valid image (jpg, jpeg, png, gif, bmp).",
-                },
-                obs_hsse_es_type_id: {
-                    required: "{{ __('Reason required') }}"
-                },
+                obs_assigner_id: { required: "{{ __('Select Assignee') }}" },
+                assigner_desc: { required: "{{ __('Remarks required') }}" },
+                obs_risk_id: { required: "{{ __('Select Risk Rating') }}" },
+                obs_assigner_desc: { required: "{{ __('Description required') }}" },
+                assigner_description: { required: "{{ __('Description required') }}" },
+                obs_hsse_type_id: { required: "{{ __('Reason required') }}" },
+                obs_hsse_es_type_id: { required: "{{ __('Reason required') }}" },
+                'useeafterfix[]':{
+                    required:"{{'image is required'}}"
+                }
             },
             errorElement: 'span',
             errorPlacement: function(error, element) {
                 error.addClass('invalid-feedback');
                 element.closest('.form-input').append(error);
             },
-            highlight: function(element, errorClass, validClass) {
-                if (element.id !== "obs_date") {
-                    $(element).addClass('is-invalid');
-                }
+            highlight: function(element) {
+                $(element).addClass('is-invalid');
             },
-            unhighlight: function(element, errorClass, validClass) {
-                if (element.id !== "obs_date") {
-                    $(element).removeClass('is-invalid');
-                }
+            unhighlight: function(element) {
+                $(element).removeClass('is-invalid');
             },
-            submitHandler: function(form) {
+             submitHandler: function(form) {
                 for (instance in CKEDITOR.instances) {
                     CKEDITOR.instances[instance].updateElement();
                 }

@@ -114,7 +114,7 @@
 
     <tr>
         <td class="label-cell">Reporter's Designation</td>
-        <td class="value-cell">{{ getDesignationname($Project_data->position_id) }}</td>
+        <td class="value-cell">{{ getDesignationname($Project_data->designation) }}</td>
 
         <td class="label-cell">Created Date and Time</td>
         <td class="value-cell">

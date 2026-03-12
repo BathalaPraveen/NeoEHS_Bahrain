@@ -202,15 +202,10 @@ class ToolController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
-
-
-        $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
-            'employeeList' => $employeeList,
             'delete_url' => admin_url('trng/tool/delete'),
 
 
@@ -223,7 +218,7 @@ class ToolController extends Controller
         try {
             $companyList  = $this->company->CompanyList();
             $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
-            $empList  = $this->employee->select('user_id', 'emp_name')->where('status', '2')->get();
+            $empList  = $this->employee->getEmployeesByRole();
             $empdesList  = $this->Designation->select('id', 'designation_name')->where('status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
@@ -388,7 +383,7 @@ class ToolController extends Controller
             $id = decryptId($request->tr_auto_id);
             $hseData = $this->tool->find($id);
             $companyList  = $this->company->CompanyList();
-            $empList  = $this->employee->select('user_id', 'emp_name')->where('status', '2')->get();
+            $empList  = $this->employee->getEmployeesByRole();
             $internalEmployees = $this->tool_employee
                 ->where([
                     'fk_tool_auto_id' => $id,
@@ -502,7 +497,7 @@ class ToolController extends Controller
             $id = decryptId($request->tr_auto_id);
             $hseData = $this->tool->find($id);
             $companyList  = $this->company->CompanyList();
-            $empList  = $this->employee->select('user_id', 'emp_name')->where('status', '2')->get();
+            $empList  = $this->employee->getEmployeesByRole();
             $internalEmployees = $this->tool_employee
                 ->where([
                     'fk_tool_auto_id' => $id,
@@ -556,7 +551,7 @@ class ToolController extends Controller
             $id = decryptId($request->tr_auto_id);
             $hseData = $this->tool->find($id);
             $companyList  = $this->company->CompanyList();
-            $empList  = $this->employee->select('user_id', 'emp_name')->where('status', '2')->get();
+            $empList  = $this->employee->getEmployeesByRole();
             $internalEmployees = $this->tool_employee
                 ->where([
                     'fk_tool_auto_id' => $id,

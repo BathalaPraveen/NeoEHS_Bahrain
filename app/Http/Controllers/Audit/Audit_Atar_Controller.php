@@ -317,7 +317,7 @@ class Audit_Atar_Controller extends Controller
             $log_data = $this->atar_act_log->CaActionget($ca_id);
             $image = $this->atar_img->imageget($ca_id);
             $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
-            $employee  = $this->employee->select('id', 'emp_name')->where('status', '2')->get();
+            $employee  =  $this->employee->getEmployeesByRole();
 
             $user_id = Auth::id();
             $user = Auth::user();

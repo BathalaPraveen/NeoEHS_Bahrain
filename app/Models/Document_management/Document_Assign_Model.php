@@ -254,13 +254,7 @@ class Document_Assign_Model extends Model
         $formattedId = str_pad($newId, 4, 0, STR_PAD_LEFT);
         $uniqueObsNumber = $projNameThreeLetters . $areaShortTwoLetters . $build_block_dirFirstLetter . $formattedId;
 
-        // $decryptedRoleIds = [];
-        // if ($request->has('doc_assign_emp_id')) {
-        //     $decryptedRoleIds = array_map(function ($encryptedId) {
-        //         return decryptId($encryptedId);
-        //     },
-        //     $request->doc_assign_emp_id);
-        // }
+
         $employeeList = $request->employee;
         $employeeString = !empty($employeeList)
         ? (is_array($employeeList) ? implode(',', $employeeList) : $employeeList)
@@ -279,11 +273,8 @@ class Document_Assign_Model extends Model
             'doc_assign_doctype_id' => $request->doc_assign_doctype_id ? decryptId($request->doc_assign_doctype_id) : null,
             'doc_assign_docname_id' => decryptId($request->doc_assign_docname_id),
             'doc_assign_emp_id' => $employeeString,
-            // 'doc_assign_start_date' => $request->doc_assign_start_date ? DBdateformat($request->doc_assign_start_date) : null,
-            'doc_assign_start_date' => DBdateformat($request->doc_assign_start_date),
-            // 'doc_assign_end_date' => $request->doc_assign_end_date ? DBdateformat($request->doc_assign_end_date) : null,
-            'doc_assign_end_date' => DBdateformat($request->doc_assign_end_date),
-            'doc_assign_app_status' => $request->action_type,
+           'doc_assign_start_date' => $request->doc_assign_start_date? DBdateformat($request->doc_assign_start_date): null,
+            'doc_assign_end_date' =>$request->doc_assign_end_date ? DBdateformat($request->doc_assign_end_date): null,
             'created_by' => Auth::id()
         );
         // dd($insert_array);
@@ -305,8 +296,8 @@ class Document_Assign_Model extends Model
             'doc_assign_spec_loc_id'   => decryptId($request->cont_location),
             'doc_assign_dept_id'       => decryptId($request->cont_dept),
             'doc_assign_doctype_id'    => decryptId($request->doc_assign_doctype_id),
-            'doc_assign_start_date'    => DBdateformat($request->doc_assign_start_date),
-            'doc_assign_end_date'      => DBdateformat($request->doc_assign_end_date),
+            'doc_assign_start_date'    => DBdateformat($request->doc_assign_start_date)??'',
+            'doc_assign_end_date'      => DBdateformat($request->doc_assign_end_date)??'',
             'doc_assign_docname_id'    => decryptId($request->doc_assign_docname_id),
             'doc_assign_emp_id'        => $employeeString,
             'doc_assign_app_status'    => $request->action_type,

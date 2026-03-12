@@ -117,7 +117,7 @@ class Project_Task extends Controller
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-        $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
+        $employeeList  = $this->employee->getEmployeesByRole();
         $AtarStatus  = $this->Task_Status_Model
             ->select('status_id', 'status_text')
             ->where('trash', 'NO')
@@ -161,7 +161,7 @@ class Project_Task extends Controller
             $user_type = $user->role;
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
-            $allemployee = $this->employee->select('id', 'emp_name')->where('status', 2)->get();
+            $allemployee = $this->employee->getEmployeesByRole();
 
             $data = array(
                 'Task_data' => $Task_data,

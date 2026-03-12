@@ -1438,7 +1438,7 @@
                                     let count = formattedData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
-                                        month: months[index],
+                                        dashboard_month: months[index],
                                         company: company_id,
                                         location: location_id,
                                         unit: unit_id,

@@ -164,7 +164,7 @@ class Ptw_Lifting_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             // dd($ptw_hira);
             $data = array(
@@ -298,7 +298,7 @@ class Ptw_Lifting_Permit extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit created successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
@@ -417,7 +417,7 @@ class Ptw_Lifting_Permit extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
@@ -446,7 +446,7 @@ class Ptw_Lifting_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
 
             $ptw_lifting_main = $this->ptw_lifting_permit->find($id);
@@ -554,7 +554,7 @@ class Ptw_Lifting_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $getprecautiondatas  = $this->ptw_lwt_mas->select('*')->where('required_status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '4')->where('approve_status', '1')->get();
@@ -615,7 +615,7 @@ class Ptw_Lifting_Permit extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $getprecautiondatas  = $this->ptw_lwt_mas->select('*')->where('required_status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '4')->where('approve_status', '1')->get();
@@ -824,7 +824,7 @@ class Ptw_Lifting_Permit extends Controller
                 $this->ptw_lifting_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_lifting_app->create($useeApproveNew);
                 $this->ptw_lifting_img_app->storeRevAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_lifting_permit->ptw_reporter_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
@@ -983,7 +983,7 @@ class Ptw_Lifting_Permit extends Controller
                 $this->ptw_lifting_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_lifting_app->create($useeApproveNew);
                 $this->ptw_lifting_img_app->storeAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_lifting_permit->ptw_reporter_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
@@ -1030,7 +1030,7 @@ class Ptw_Lifting_Permit extends Controller
                         'ptw_app_status'              => 3,
                         'ptw_hsse_fin_id'              => $user_id,
                         'ptw_hsse_fin_type_id'         => $user->user_type,
-                        'ptw_hsse_fin_appr_rej_desc'   => $request->approver_reason,
+                        'ptw_hsse_fin_appr_rej_desc'   => $request->closer_reason,
                         'updated_by'                  => Auth::id()
                     ];
                     $useeApproveNew = [
@@ -1043,7 +1043,7 @@ class Ptw_Lifting_Permit extends Controller
                         'approver_login_id'           => $user_id,
                         'approver_role_id'            => $user->user_type,
                         'approver_des_id'             => $user_des,
-                        'fk_approver_app_desc'        => $request->approver_reason,
+                        'fk_approver_app_desc'        => $request->closer_reason,
                         'approver_report_dt'          => date('Y-m-d H:i:s'),
                         'created_by'                  => Auth::id()
                     ];
@@ -1089,7 +1089,7 @@ class Ptw_Lifting_Permit extends Controller
                         'ptw_app_status'              => 2,
                         'ptw_hsse_id'              => $user_id,
                         'ptw_hsse_type_id'         => $user->user_type,
-                        'ptw_hsse_appr_rej_desc'   => $request->approver_reason,
+                        'ptw_hsse_appr_rej_desc'   => $request->closer_reason,
                         'ptw_approve_datetime'         => date('Y-m-d H:i:s'),
                         'updated_by'                  => Auth::id(),
                     ];
@@ -1103,7 +1103,7 @@ class Ptw_Lifting_Permit extends Controller
                         'approver_login_id'           => $user_id,
                         'approver_role_id'            => $user->user_type,
                         'approver_des_id'             => $user_des,
-                        'fk_approver_app_desc'        => $request->approver_reason,
+                        'fk_approver_app_desc'        => $request->closer_reason,
                         'approver_report_dt'          => date('Y-m-d H:i:s'),
                         'created_by'                  => Auth::id()
                     ];
@@ -1125,7 +1125,7 @@ class Ptw_Lifting_Permit extends Controller
                         new LiftingFinalApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Lifting Permit Final Approver has been Stoped Permit';
+                    $message = 'Lifting Permit Final Approver has been Stopped Permit';
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -1133,7 +1133,7 @@ class Ptw_Lifting_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Stoped a Lifting Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Stoped Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => (getUsername($details['approver_id'])) . ' has Stopped a Lifting Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Stopped Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1148,7 +1148,7 @@ class Ptw_Lifting_Permit extends Controller
                 $this->ptw_lifting_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_lifting_app->create($useeApproveNew);
                 $this->ptw_lifting_img_app->storeFinalDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_lifting_permit->ptw_reporter_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);

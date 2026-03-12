@@ -531,7 +531,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('reporting/addInjury', [Incident_Reporting::class, 'addInjury']);
                 Route::post('reporting/empwithtoe/submit', [Incident_Reporting::class, 'empwithtoe']);
                 Route::get('reporting/pdf/{incident_id}', [Incident_Reporting::class, 'Pdf']);
-
+                Route::get('reporting/employee/ajax-list', [Incident_Reporting::class, 'getEmployees']);
 
                 Route::get('fishbone', [FishboneAnalysis::class, 'fishbonepage']);
                 Route::post('fishbone', [FishboneAnalysis::class, 'fishbonepage']);
@@ -1357,7 +1357,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/export/pdf', [Chem_Master_Controller::class, 'chemical_exportPdf']);
                 Route::get('/export/excel', [Chem_Master_Controller::class, 'chemical_ExportExcel']);
                 Route::post('/chem/unique', [Chem_Master_Controller::class, 'chemicalUnique']);
-                   
+
                 // sipplier equipment master
                 Route::get('/supplier', [Chem_Master_Controller::class, 'supplier_list']);
                 Route::post('/supplier', [Chem_Master_Controller::class, 'supplier_list']);

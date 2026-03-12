@@ -7,27 +7,22 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
         }
-
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
-
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
-
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -39,7 +34,6 @@
             border-radius: 10px;
             font-size: 40px;
         }
-
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -244,19 +238,15 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.end_date').datepicker('setStartDate', e.date);
         });
-
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.start_date').datepicker('setEndDate', e.date);
         });
-
     });
         $(document).ready(function() {
             MachScheDisplayDashboardCards();
@@ -264,7 +254,6 @@
             DisplayScheMonthCount();
             DisplayScheStatusCount();
         });
-
         function MachScheDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('machinary/dashboard/ScheDisplayCardDashboard') }}";
@@ -302,7 +291,6 @@
         }
         //Machine  barchat
         var MachineMonthchart = null;
-
         function DisplayMachineMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
             "", end_date =
             "") {
@@ -434,7 +422,6 @@
         }
         //Schedule  barchat
         var scheMonthChart = null;
-
         function DisplayScheMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('machinary/dashboard/ScheduleMonthCount') }}";
@@ -568,7 +555,6 @@
         }
         // Sche pie chart
         var schepiechart = null;
-
         function DisplayScheStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             let url = "{{ admin_url('machinary/dashboard/schepiechart') }}";
@@ -590,29 +576,23 @@
                 },
                 dataType: 'json',
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#schepiechart').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(v => v.status);
                     let values = data.map(v => Number(v.count));
-
                     // ✅ IMPORTANT: Check total count
                     let total = values.reduce((a, b) => a + b, 0);
-
                     if (total === 0) {
                         $('#schepiechart').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let statusMap = {
                         'Scheduled': 1,
                         'In Progress': 2,
@@ -621,7 +601,6 @@
                         'Over Due': 5,
                         'Rejected': 6
                     };
-
                     schepiechart = new ApexCharts(
                         document.querySelector("#schepiechart"), {
                             chart: {
@@ -648,13 +627,10 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
-
                                         let opertional_status = statusMap[selectedStatus] ?? '';
                                         if (!opertional_status) return;
-
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,
                                             company_id: company_id,
@@ -664,7 +640,6 @@
                                             start_date: start_date,
                                             end_date: end_date
                                         });
-
                                         window.location.href =
                                             "{{ admin_url('machinary/schedule') }}?" +
                                             params.toString();
@@ -692,10 +667,8 @@
                             }
                         }
                     );
-
                     schepiechart.render();
                 },
-
                 error: function(xhr) {
                     console.error("Schedule status error:", xhr.responseText);
                     $('#schepiechart').html(
@@ -797,6 +770,7 @@
         $('#formsearch').submit(function(e) {
             e.preventDefault();
             filterDashboard();
+               searchApplied = true;
         });
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val(null).trigger('change');
@@ -804,16 +778,11 @@
             $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
             $('#formsearch .dates').val('');
             $('#formsearch .dates').trigger('change');
+               searchApplied = false;
             filterDashboard();
         });
-
+  let searchApplied = false;
         function cardRedirectUrl(url) {
-            let company_id = $('#company_id').val();
-            let location_id = $('#location_id').val();
-            let unit_id = $('#unit_id').val();
-            let department_id = $('#department_id').val();
-            let start_date = $('#start_date').val();
-            let end_date = $('#end_date').val();
             let form = $('<form>', {
                 method: 'POST',
                 action: url
@@ -823,47 +792,31 @@
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
-            if (company_id) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'company',
-                    value: company_id
-                }));
-            }
-            if (location_id) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'location',
-                    value: location_id
-                }));
-            }
-            if (unit_id) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'unit',
-                    value: unit_id
-                }));
-            }
-            if (department_id) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'department',
-                    value: department_id
-                }));
-            }
-            if (start_date) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'start_date',
-                    value: start_date
-                }));
-            }
-            if (end_date) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'end_date',
-                    value: end_date
-                }));
+            if (searchApplied) {
+                let company_id = $('#company_id').val();
+                let location_id = $('#location_id').val();
+                let unit_id = $('#unit_id').val();
+                let department_id = $('#department_id').val();
+                let start_date = $('#start_date').val();
+                let end_date = $('#end_date').val();
+                if (company_id) {
+                    form.append('<input type="hidden" name="company" value="' + company_id + '">');
+                }
+                if (location_id) {
+                    form.append('<input type="hidden" name="location" value="' + location_id + '">');
+                }
+                if (unit_id) {
+                    form.append('<input type="hidden" name="unit" value="' + unit_id + '">');
+                }
+                if (department_id) {
+                    form.append('<input type="hidden" name="department" value="' + department_id + '">');
+                }
+                if (start_date) {
+                    form.append('<input type="hidden" name="start_date" value="' + start_date + '">');
+                }
+                if (end_date) {
+                    form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
+                }
             }
             $('body').append(form);
             form.submit();

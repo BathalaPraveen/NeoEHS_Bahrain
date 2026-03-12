@@ -609,7 +609,7 @@ class Safety_Ppe_Master_Controller extends Controller
 
                 $exists = $this->supplier
                     ->where('company_name', $company_name)
-                    ->where('supplier_un_id', '!=', $id)
+                    ->where('id', '!=', $id)
                     ->exists();
             }
 
@@ -853,6 +853,7 @@ class Safety_Ppe_Master_Controller extends Controller
             return redirect(admin_url('safety/ppe/supplier'));
         } catch (Exception $ex) {
             report($ex);
+            dd($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
             return redirect(admin_url('safety/ppe/supplier'));
         }

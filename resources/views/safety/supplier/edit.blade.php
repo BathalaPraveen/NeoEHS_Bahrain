@@ -65,6 +65,7 @@
                                     </div>
                                 </div>
                                 <hr />
+
                                 <form id="supplier_form" novalidate method="POST"
                                     action="{{ admin_url('safety/ppe/supplier/update') }}" autocomplete="off"
                                     enctype="multipart/form-data" novalidate>
@@ -78,7 +79,7 @@
                                                     value="{{ $supplier->company_name }}">
                                             </div>
                                         </div>
-                                        <input type="hidden" name="id" id="id" value="{{ encryptId($supplier->supplier_un_id) }}">
+                                        <input type="hidden" name="id" id="id" value="{{ encryptId($supplier->id) }}">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
                                                 <label class="form-label">Contact Person</label>

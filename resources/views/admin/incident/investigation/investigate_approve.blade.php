@@ -118,6 +118,45 @@
     cursor: not-allowed !important;
     }
 </style>
+
+<style>
+    label .text-danger {
+        display: inline;
+        margin-left: 2px;
+    }
+    
+    #verifiedBy + .text-danger,
+    #reviewdBy + .text-danger,
+    #approvedBy + .text-danger {
+        display: block;
+        margin-top: 5px;
+        font-size: 13px;
+        color: #dc3545;
+    }
+    
+    .eventVerifiedAcceptError,
+    .eventReviewAcceptError,
+    .evenApprovedAcceptError {
+        margin-top: 5px;
+        min-height: 20px;
+    }
+    
+    .eventVerifiedAcceptError .text-danger,
+    .eventReviewAcceptError .text-danger,
+    .evenApprovedAcceptError .text-danger {
+        display: block;
+        font-size: 13px;
+        color: #dc3545;
+    }
+    
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+    
+    .eventVerifiedAcceptError {
+        width: 100%;
+    }
+</style>
 <div class="main-content app-content">
     <div class="container-fluid">
         <!--breadcrumb-->
@@ -1531,9 +1570,9 @@
                                                             <td>
                                                                 <label>Corrective / Preventive <span
                                                                         class="text-danger">*</span></label>
-                                                                <textarea cols="5" rows="2" class="form-control activePreventive"
-                                                                    name="activePlanDatas[{{ $i }}][activePreventive]" id="activePreventive{{ $i }}">{{ $details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '' }}
-                                                                </textarea>
+                                                                  <textarea cols="5" rows="2" class="form-control activePreventive"
+                                                                name="activePlanDatas[{{ $i }}][activePreventive]" 
+                                                                id="activePreventive{{ $i }}">{{ trim($details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '') }}</textarea>
                                                             </td>
 
                                                             <td>
@@ -1832,7 +1871,7 @@
                             $inc_nodif_data->ins_app_status != 5 &&
                             $inc_nodif_data->ins_app_status != 12 &&
                             in_array((int) $user_type, $IncidentPermission['reviewer'])) ||
-                            in_array((int) $user_type, $IncidentPermission['approve']) ||
+                            in_array((int) $user_type, $IncidentPermission['verifier']) ||
                             in_array((int) $user_type, $IncidentPermission['approve_final']) ||
                             in_array((int) $user_type, $IncidentPermission['view_supadmin']))
                             <form method="POST" id="atarview"
@@ -1920,7 +1959,7 @@
                                     </div>
                                 </div>
                                 @endif
-                                @if (in_array((int) $user_type, $IncidentPermission['approve']) ||
+                                @if (in_array((int) $user_type, $IncidentPermission['verifier']) ||
                                 in_array((int) $user_type, $IncidentPermission['view_supadmin']))
                                 <div>
                                     <div class="card verified row g-3 border rounded m-2 p-2 pb-4 d-none">
@@ -4076,95 +4115,109 @@
 
 
 
-        $(document).ready(function() {
-            $.validator.addMethod("noLeadingSpaces", function(value, element) {
-                return this.optional(element) || !/^\s{1,3}/.test(value);
-            }, "");
-
-            $("#atarview").validate({
-                ignore: [],
-                rules: {
-                    reviewdBy: {
-                        required: function() {
-                            return $(".reviewed").is(":visible");
-                        },
-                        noLeadingSpaces: true
-                    },
-                    ReviewAcpRej: {
-                        required: function() {
-                            return $(".reviewed").is(":visible");
-                        }
-                    },
-                    verifiedBy: {
-                        required: function() {
-                            return $(".verified").is(":visible");
-                        },
-                        noLeadingSpaces: true
-                    },
-                    VerifiedAcpRej: {
-                        required: function() {
-                            return $(".verified").is(":visible");
-                        }
-                    },
-                    approvedBy: {
-                    required: function() {
-                        return $(".approved").is(":visible");
-                    },
-                    noLeadingSpaces: true
-                },
-                    ApprovedAcpRej: {
-                        required: function() {
-                            return $(".approved").is(":visible");
-                        }
+       $(document).ready(function() {
+            if ($("#atarview").data('validator')) {
+                $("#atarview").validate().destroy();
+            }
+            
+            $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
+            $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
+            
+            function validateAtarviewForm() {
+                let isValid = true;
+                
+                $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
+                $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
+                $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
+                
+                if ($(".reviewed").is(":visible")) {
+                    const reviewRemark = $('#reviewdBy').val().trim();
+                    const reviewRadio = $('input[name="ReviewAcpRej"]:checked').val();
+                    
+                    if (reviewRemark === '') {
+                        $('#reviewdBy').after('<span class="text-danger">Review remark is required</span>');
+                        $('#reviewdBy').addClass('is-invalid');
+                        isValid = false;
                     }
-                },
-                messages: {
-                    reviewdBy: {
-                        required: "Review remark is required",
-                        noLeadingSpaces: "Review remark cannot start with spaces"
-                    },
-                    ReviewAcpRej: "Please select Accept or Reject",
-                    verifiedBy: {
-                        required: "Verification remark is required",
-                        noLeadingSpaces: "Verification remark cannot start with spaces"
-                    },
-                    VerifiedAcpRej: "Please select Verify or Revert",
-                  approvedBy: {
-    required: "Approval remark is required",
-    noLeadingSpaces: "Approval remark cannot start with spaces"
-},
-                    ApprovedAcpRej: "Please select Approve or Revert"
-                },
-                errorPlacement: function(error, element) {
-                    if (element.attr("name") == "ReviewAcpRej") {
-                        $(".eventReviewAcceptError").html("");
-                        error.appendTo(".eventReviewAcceptError");
-                    } else if (element.attr("name") == "VerifiedAcpRej") {
-                        $(".eventVerifiedAcceptError").html("");
-                        error.appendTo(".eventVerifiedAcceptError");
-                    } else if (element.attr("name") == "ApprovedAcpRej") {
-                        $(".evenApprovedAcceptError").html("");
-                        error.appendTo(".evenApprovedAcceptError");
-                    } else {
-                        error.insertAfter(element);
-                    }
-                },
-                errorClass: "text-danger",
-                highlight: function(element) {
-                    if ($(element).attr("type") !== "radio") {
-                        $(element).addClass("is-invalid");
-                    }
-                },
-                unhighlight: function(element) {
-                    if ($(element).attr("type") !== "radio") {
-                        $(element).removeClass("is-invalid");
+                    
+                    if (!reviewRadio) {
+                        $('.eventReviewAcceptError').html('<span class="text-danger">Please select Accept or Reject</span>');
+                        isValid = false;
                     }
                 }
+                
+                if ($(".verified").is(":visible")) {
+                    const verificationRemark = $('#verifiedBy').val().trim();
+                    const verificationRadio = $('input[name="VerifiedAcpRej"]:checked').val();
+                    
+                    if (verificationRemark === '') {
+                        $('#verifiedBy').after('<span class="text-danger">Verification remark is required</span>');
+                        $('#verifiedBy').addClass('is-invalid');
+                        isValid = false;
+                    }
+                    
+                    if (!verificationRadio) {
+                        $('.eventVerifiedAcceptError').html('<span class="text-danger">Please select Verify or Revert</span>');
+                        isValid = false;
+                    }
+                }
+                
+                if ($(".approved").is(":visible")) {
+                    const approvalRemark = $('#approvedBy').val().trim();
+                    const approvalRadio = $('input[name="ApprovedAcpRej"]:checked').val();
+                    
+                    if (approvalRemark === '') {
+                        $('#approvedBy').after('<span class="text-danger">Approval remark is required</span>');
+                        $('#approvedBy').addClass('is-invalid');
+                        isValid = false;
+                    }
+                    
+                    if (!approvalRadio) {
+                        $('.evenApprovedAcceptError').html('<span class="text-danger">Please select Approve or Revert</span>');
+                        isValid = false;
+                    }
+                }
+                
+                return isValid;
+            }
+            
+            $('#verifiedBy').on('input', function() {
+                $(this).nextAll('.text-danger').remove();
+                $(this).removeClass('is-invalid');
             });
-
-            $("#review_save").on("click", function(e) {
-                if (!$("#atarview").valid()) {
-                    e.preventDefault();
+            
+            $('#reviewdBy').on('input', function() {
+                $(this).nextAll('.text-danger').remove();
+                $(this).removeClass('is-invalid');
+            });
+            
+            $('#approvedBy').on('input', function() {
+                $(this).nextAll('.text-danger').remove();
+                $(this).removeClass('is-invalid');
+            });
+            
+            $('input[name="VerifiedAcpRej"]').on('change', function() {
+                $('.eventVerifiedAcceptError').empty();
+            });
+            
+            $('input[name="ReviewAcpRej"]').on('change', function() {
+                $('.eventReviewAcceptError').empty();
+            });
+            
+            $('input[name="ApprovedAcpRej"]').on('change', function() {
+                $('.evenApprovedAcceptError').empty();
+            });
+            
+            $("#review_save").off('click').on("click", function(e) {
+                e.preventDefault();
+                
+                $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
+                $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
+                $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
+                
+                if (validateAtarviewForm()) {
+                    $(this).prop('disabled', true);
+                    $("#atarview").submit();
                 }
             });
         });

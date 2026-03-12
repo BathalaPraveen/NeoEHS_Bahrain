@@ -25,6 +25,9 @@
                             {{ $value->atar_id }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->inc_uni_id }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->company_name }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>

@@ -208,25 +208,7 @@
                                                                 style="font-size: 12px;"></span>
                                                         </div>
                                                     </div>
-                                                    {{-- <div class="col-md-4">
-                                                        <div class="form-group form-input">
-                                                            <label class="form-label require">Assign Employee</label>
-                                                            <select name="doc_assign_emp_id[]" id="doc_assign_emp_id"
-                                                                class=" form-control select2" multiple
-                                                                style="width: 100%">
-                                                                <option value="">Select Employee Name</option>
-                                                                @foreach ($employee as $emp_name)
-                                                                    <option value="{{ $emp_name->id }}"
-                                                                        @if (in_array($emp_name->id, explode(',', $docassignData->doc_assign_emp_id ?? ''))) selected @endif>
-                                                                        {{ $emp_name->emp_name }}
-                                                                    </option>
-                                                                @endforeach
-                                                            </select>
-                                                            <span class="text-danger cont_company_error"
-                                                                style="font-size: 12px;"></span>
-                                                        </div>
-                                                    </div> --}}
-                                                    {{-- @dd($docassignData); --}}
+
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Employee</label>
@@ -282,6 +264,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    </div>
     </div>
 @stop
 @push('script')
@@ -410,7 +394,7 @@
                     $.each(response, function(index, employee) {
                         employeeSelect.append(
                             $('<option>', {
-                                value: employee.id,
+                                value: employee.user_id,
                                 text: employee.emp_name
                             })
                         );
@@ -427,60 +411,7 @@
                 }
             });
         }
-        // function getEmployee(empId) {
-        //     var url = "{{ admin_url('assign_document/getEmployee') }}";
-        //     $.ajax({
-        //         type: 'GET',
-        //         url: url,
-        //         data: {
-        //             empId: empId,
-        //             _token: '{{ csrf_token() }}'
-        //         },
-        //         cache: false,
-        //         success: function(response) {
-        //             var employeeSelect = $('#employee');
-        //             employeeSelect.empty().append('<option value="">Select Employee Name</option>');
-        //             $.each(response, function(index, employee) {
-        //                 employeeSelect.append(
-        //                     $('<option>', {
-        //                         value: employee.id,
-        //                         text: employee.emp_name
-        //                     })
-        //                 );
-        //             });
-        //             // Preselect saved employee(s)
-        //             var preselectedEmpId = "{{ encryptId($docassignData->doc_assign_emp_id) ?? '' }}";
-        //             if (preselectedEmpId !== '') {
-        //                 // if multiple employees are allowed (since you have multiple select)
-        //                 var selectedIds = preselectedEmpId.split(',');
-        //                 employeeSelect.val(selectedIds).trigger('change');
-        //             }
-        //         },
-        //         error: function(xhr) {
-        //             console.log("Error fetching employee list", xhr);
-        //         }
-        //     });
-        // }
-        // $(document).ready(function() {
-        //     let today = new Date();
-        //     let pastTwoDays = new Date();
-        //     pastTwoDays.setDate(today.getDate() - 2);
-        //     $("#doc_assign_start_date").datepicker({
-        //         autoclose: true,
-        //         format: 'dd-mm-yyyy',
-        //         todayHighlight: true,
-        //         startDate: pastTwoDays,
-        //         endDate: today
-        //     });
-        //     let obsDate =
-        //         "{{ $docassignData->doc_assign_start_date ? Displaydateformat($docassignData->doc_assign_start_date) : '' }}";
-        //     if (obsDate) {
-        //         $("#doc_assign_start_date").val(obsDate);
-        //     }
-        //     $("#doc_assign_start_date").on('focus', function() {
-        //         $(this).val('');
-        //     });
-        // });
+
         $.validator.addMethod("notPastDate", function(value, element) {
             if (!value) return true;
             var parts = value.split("-");
@@ -512,6 +443,9 @@
                     $('#assigndocedit').validate().destroy();
                 }
                 const rules = {
+                    cont_company: {
+                        required: true
+                    },
                     cont_location: {
                         required: true
                     },
@@ -523,14 +457,17 @@
                     },
                 };
                 const messages = {
+                     cont_company: {
+                        required: "Company Name is required"
+                    },
                     cont_location: {
-                        required: "Select Location"
+                        required: "Location Name is required"
                     },
                     cont_unit: {
-                        required: "Select Unit"
+                        required: "Unit Name is required"
                     },
                     cont_dept: {
-                        required: "Select Department"
+                        required: "Department Name is required"
                     },
                 };
                 if (!isDraft) {
@@ -541,7 +478,7 @@
                         doc_assign_docname_id: {
                             required: true
                         },
-                        "doc_assign_emp_id[]": {
+                        "employee[]": {
                             required: true
                         },
                         doc_assign_start_date: {
@@ -559,8 +496,8 @@
                         doc_assign_docname_id: {
                             required: "Document Name is Required"
                         },
-                        "doc_assign_emp_id[]": {
-                            required: "Employee is Required"
+                        "employee[]": {
+                            required: "Employee Name is Required"
                         },
                         doc_assign_start_date: {
                             required: "Document Effective start Date is required"

@@ -101,6 +101,7 @@ use App\Models\Policy_Management\Policy\Policy_Assign_Model;
 use App\Models\Audit\Audit_Plan_Model;
 use App\Models\Audit\Audit_report\Audit_Report_Model;
 use App\Models\Audit\Audit_CA_Model;
+use App\Models\Admin\Incident\Atar\Atar_Incident_Model;
 
 use App\Models\Admin\Hira_management\Hira_Model;
 use App\Models\Admin\Hira_management\Hira_atar_flow;
@@ -669,6 +670,11 @@ if (!function_exists('getsequence')) {
                 $count = Policy_Main_Model::withoutGlobalScopes()->count();
                 $count = $count + 1;
                 $sequence = 'POLI-' . getautogen($count);
+                break;
+            case 'incidentatar':
+                $count = Atar_Incident_Model::withoutGlobalScopes()->count();
+                $count = $count + 1;
+                $sequence = 'INC-ATAR-' . getautogen($count);
                 break;
 
             default:

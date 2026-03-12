@@ -20,6 +20,8 @@ class Atar_Incident_Model extends Model
     protected $fillable = [
         'atar_id',
         'atar_type_id',
+        'inc_fk_id',
+        'inc_uni_id',
         'atar_lang',
         'atar_reporter_type_id',
         'atar_reporter_id',
@@ -78,6 +80,7 @@ class Atar_Incident_Model extends Model
             DB::raw("CASE WHEN " . LOC . " .status = '0' THEN NULL ELSE " . LOC . " .location_name END AS location_name"),
             DB::raw("CASE WHEN " . UNT . " .status = '0' THEN NULL ELSE " . UNT . " .unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . " .status = '0' THEN NULL ELSE " . DEPT . " .department_name END AS department_name"),
+            DB::raw("CASE WHEN " . MAS_EMP . " .status = '0' THEN NULL ELSE " . MAS_EMP . " .emp_name END AS emp_name"),
             DB::raw("CASE WHEN " . MAS_EMP . " .status = '0' THEN NULL ELSE " . MAS_EMP . " .emp_name END AS emp_name"),
         );
         $query = $query->leftJoin(MAS_EMP, ATAR_MAIN . '.atar_assign_unit_id', '=', MAS_EMP . '.user_id');
@@ -195,7 +198,7 @@ class Atar_Incident_Model extends Model
 
         $currenttime = currenttime();
         $currentdate = todayDbdate();
-        $dept_head_role = ROLE_INCIDENT_INVESTIGATOR;
+        $dept_head_role = ROLE_DEPT_HEAD;
         $timestamp1 = strtotime($givenDate);
         $timestamp2 = strtotime($currentdate);
         if ($timestamp1 === $timestamp2) {
@@ -355,17 +358,25 @@ class Atar_Incident_Model extends Model
         return $this->where('atar_auto_id', $id)->update($approval_log);
     }
 
-    public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
-    {
-        $count = DB::table(ATAR_MAIN)
-            ->where('atar_type_id', 4)
-            ->where('atar_loc_id', $locationId)
-            ->count();
-        $nextNumber = $count + 1;
-        $paddedNumber = Str::padLeft((string) $nextNumber, 4, '0');
-        $year = now()->format('y');
-        return "{$module}-{$locationCode}-{$year}-{$paddedNumber}";
-    }
+ public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
+{
+    $year = now()->format('y');
+
+    $prefix = "{$module}-{$locationCode}-{$year}-";
+
+    $lastNumber = DB::table(ATAR_MAIN)
+        ->where('atar_type_id', 4)
+        ->where('atar_loc_id', $locationId)
+        ->where('atar_id', 'like', "{$prefix}%")
+        ->selectRaw("MAX(CAST(SUBSTRING_INDEX(atar_id, '-', -1) AS UNSIGNED)) as last_no")
+        ->value('last_no');
+
+    $nextNumber = $lastNumber ? $lastNumber + 1 : 1;
+
+    $paddedNumber = str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+
+    return $prefix . $paddedNumber;
+}
 
     public function updatePrimaryId($oldCapa, $capa)
     {
@@ -396,7 +407,7 @@ class Atar_Incident_Model extends Model
     }
 
 
- 
+
 
 
     public function getInsAppStatusCounts($company = null, $location = null, $unit = null, $department = null,$start_date = null, $end_date = null)
@@ -424,7 +435,7 @@ class Atar_Incident_Model extends Model
         if ($department) {
             $query->where(ATAR_MAIN . '.atar_dept_id', decryptId($department));
         }
-    
+
         if (!empty($start_date)) {
             $startDate = Carbon::parse($start_date)
                 ->startOfDay()

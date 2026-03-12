@@ -1455,6 +1455,7 @@
         $('#formsearch').submit(function(e) {
             e.preventDefault();
             filterDashboard();
+            searchApplied = true;
         });
 
         $(document).on('click', '#resetform', function() {
@@ -1464,48 +1465,15 @@
             $('#start_date').val('');
             $('#end_date').val('');
             filterDashboard();
+            searchApplied = false;
         });
 
-
-
+        let searchApplied = false;
         function cardRedirectUrl(url) {
-
-            let company_id = $('#company_id').val();
-            let unit_id = $('#unit_id').val();
-            let department_id = $('#department_id').val();
-            let location_id = $('#location_id').val();
-            let start_date = $('#start_date').val();
-            let end_date = $('#end_date').val();
-            let token = $('meta[name="csrf-token"]').attr('content');
 
             let form = $('<form>', {
                 method: 'POST',
                 action: url
-            });
-
-            form.append('<input type="hidden" name="_token" value="' + token + '">');
-            form.append('<input type="hidden" name="company_id" value="' + company_id + '">');
-            form.append('<input type="hidden" name="location_id" value="' + location_id + '">');
-            form.append('<input type="hidden" name="department_id" value="' + department_id + '">');
-            form.append('<input type="hidden" name="unit_id" value="' + unit_id + '">');
-            form.append('<input type="hidden" name="start_date" value="' + start_date + '">');
-            form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
-
-            $('body').append(form);
-            form.submit();
-        }
-
-
-        function redirectchartUrl(chart_type, id, url, inspection_type = null) {
-            let company_id = $('#company_id').val();
-            let unit_id = $('#unit_id').val();
-            let department_id = $('#department_id').val();
-            let location_id = $('#location_id').val();
-            let start_date = $('#start_date').val();
-            let end_date = $('#end_date').val();
-            let form = $('<form>', {
-                method: 'POST',
-                action: url,
             });
 
             form.append($('<input>', {
@@ -1514,53 +1482,36 @@
                 value: "{{ csrf_token() }}"
             }));
 
-            form.append($('<input>', {
-                type: 'hidden',
-                name: chart_type,
-                value: id
-            }));
-
-            form.append($('<input>', {
-                type: 'hidden',
-                name: 'company',
-                value: company_id
-            }));
-            form.append($('<input>', {
-                type: 'hidden',
-                name: 'location',
-                value: location_id
-            }));
-            form.append($('<input>', {
-                type: 'hidden',
-                name: 'department',
-                value: department_id
-            }));
-            form.append($('<input>', {
-                type: 'hidden',
-                name: 'unit',
-                value: unit_id
-            }));
-            form.append($('<input>', {
-                type: 'hidden',
-                name: 'start_date',
-                value: start_date
-            }));
-            form.append($('<input>', {
-                type: 'hidden',
-                name: 'type_id',
-                value: type_id
-            }));
-            form.append($('<input>', {
-                type: 'hidden',
-                name: 'end_date',
-                value: end_date
-            }));
-
+            if (searchApplied) {
+                let company_id = $('#company_id').val();
+                let location_id = $('#location_id').val();
+                let unit_id = $('#unit_id').val();
+                let department_id = $('#department_id').val();
+                let start_date = $('#start_date').val();
+                let end_date = $('#end_date').val();
+                if (company_id) {
+                    form.append('<input type="hidden" name="company_id" value="' + company_id + '">');
+                }
+                if (location_id) {
+                    form.append('<input type="hidden" name="location_id" value="' + location_id + '">');
+                }
+                if (unit_id) {
+                    form.append('<input type="hidden" name="unit_id" value="' + unit_id + '">');
+                }
+                if (department_id) {
+                    form.append('<input type="hidden" name="department_id" value="' + department_id + '">');
+                }
+                if (start_date) {
+                    form.append('<input type="hidden" name="start_date" value="' + start_date + '">');
+                }
+                if (end_date) {
+                    form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
+                }
+            }
 
             $('body').append(form);
             form.submit();
         }
-
 
         $('.incident_status').on('click', function() {
             var url = "{{ admin_url('incident/reporting/list') }}";

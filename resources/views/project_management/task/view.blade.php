@@ -693,8 +693,8 @@
                                                                         <option value="">Select Employee
                                                                         </option>
                                                                         @foreach ($allemployee as $key => $value)
-                                                                        <option value="{{ $value->id }}"
-                                                                            {{ $Task_data->assigned_to == $value->id ? 'selected' : '' }}>
+                                                                        <option value="{{ $value->user_id }}"
+                                                                            {{ $Task_data->assigned_to == $value->user_id ? 'selected' : '' }}>
                                                                             {{ $value->emp_name }}
                                                                         </option>
                                                                         @endforeach

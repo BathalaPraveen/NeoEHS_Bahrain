@@ -99,6 +99,7 @@ class Incident_Investigation extends Model
             MAIN_INS_NOTIF . '.event_report_name',
             MAIN_INS_NOTIF . '.ins_app_status',
             MAIN_INS_NOTIF . '.lead_investigator_id',
+            INS_INVESTIGATION . '.created_by',
         ]);
         $query->where(INS_INVESTIGATION . '.status', '!=', 0);
         $query = $query->leftJoin(MAIN_INS_NOTIF, INS_INVESTIGATION . '.incident_notify_id', '=', MAIN_INS_NOTIF . '.incident_id');

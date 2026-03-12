@@ -217,11 +217,11 @@ class Monthly_items_model extends Model
         if ($request->has('dashboard_risktype') && $request->dashboard_risktype) {
             $query->where(INS_MON_ITEMS . '.insp_type_id', $request->dashboard_risktype);
         }
-       
+
         if ($request->has('dashboardriskrating') && ($request->dashboardriskrating != '')) {
             $query->where(INS_MON_ITEMS . '.insp_supervisor_risk_id', $request->dashboardriskrating);
         }
-     
+
         if ($request->has('ins_app_status') && $request->ins_app_status) {
             $query->where(INS_MON_ITEMS . '.insp_app_status', $request->ins_app_status);
         }
@@ -297,7 +297,7 @@ class Monthly_items_model extends Model
             'insp_area_id' => decryptId($request->cont_location) ?? null,
             'insp_building_id' => decryptId($request->cont_unit) ?? null,
             'insp_dept_id' => decryptId($request->cont_dept) ?? null,
-            'insp_project_id' => $request->ins_project_id ?? null,
+            'insp_project_id' => decryptId($request->ins_project_id) ?? null,
             'fk_item_cat_id' => $request->ins_cat_id ?? null,
             'insp_date' => $request->ins_date ? DBdateformat($request->ins_date) : null,
             'insp_desc' => $data['notes'],
@@ -522,11 +522,11 @@ class Monthly_items_model extends Model
         if ($request->has('dashboard_risktype') && $request->dashboard_risktype) {
             $query->where(INS_MON_ITEMS . '.insp_type_id', $request->dashboard_risktype);
         }
-       
+
         if ($request->has('dashboardriskrating') && ($request->dashboardriskrating != '')) {
             $query->where(INS_MON_ITEMS . '.insp_supervisor_risk_id', $request->dashboardriskrating);
         }
-     
+
         if ($request->has('dashboard_status') && $request->dashboard_status) {
             $query->where(INS_MON_ITEMS . '.insp_app_status', $request->dashboard_status);
         }

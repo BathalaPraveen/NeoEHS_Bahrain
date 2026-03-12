@@ -7,28 +7,22 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
-
         }
-
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
-
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
-
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -40,7 +34,6 @@
             border-radius: 10px;
             font-size: 40px;
         }
-
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -120,14 +113,12 @@
                                                 class="form-control end_date dates">
                                         </div>
                                     </div>
-
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
                                             Search
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -224,7 +215,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="row align-items-stretch">
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
@@ -280,7 +270,6 @@
             </div>
         </div>
     </div>
-
 @stop
 @push('script')
     <script type="text/javascript">
@@ -303,13 +292,9 @@
             DisplayAtarMonthCount();
             AtarStatusCount();
         });
-
         function AuditDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('audit/dashboard/AuditDisplayCardDashboard') }}";
-
-
             $.ajax({
                 type: 'get',
                 url: url,
@@ -329,7 +314,6 @@
                         let closingPercentage = parseFloat(ps.audit_closing_percentage) || 0;
                         $('#auditplan_total').html(audit_total);
                         $('#auditplan_closure').html(closingPercentage.toFixed(2));
-
                     }
                     if (response.AuditReportCard) {
                         let rs = response.AuditReportCard;
@@ -346,17 +330,13 @@
                         $('#auditatar_closure').html(atar_closure.toFixed(2));
                     }
                 },
-
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
                 }
             });
         }
-
-
         //plan  barchat
         var auditPlanMonthchart = null;
-
         function DisplayAuditPlanMonthCount(company_id = "", location_id = "", unit_id = "", start_date = "", end_date =
             "") {
             var url = "{{ admin_url('audit/dashboard/AuditPlanMonth') }}";
@@ -473,7 +453,6 @@
                             }
                         }
                     );
-
                     auditPlanMonthchart.render();
                 },
                 error: function(xhr) {
@@ -484,25 +463,18 @@
                 }
             });
         }
-
         //plan  piechat
         var auditplanstatuschart = null;
-
         function AuditPlanStatusCount(company_id = "", location_id = "", unit_id = "", start_date = "", end_date = "") {
-
             var url = "{{ admin_url('audit/dashboard/AuditPlanStatusCount') }}";
-
             $('#auditplanStatus').html("");
-
             if (auditplanstatuschart) {
                 auditplanstatuschart.destroy();
                 auditplanstatuschart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
-
                 data: {
                     company_id: company_id,
                     location_id: location_id,
@@ -511,36 +483,28 @@
                     end_date: end_date
                 },
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#auditplanStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
-
                     // ✅ IMPORTANT: Check total count
                     let total = values.reduce((a, b) => a + b, 0);
-
                     if (total === 0) {
                         $('#auditplanStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let container = document.querySelector("#auditplanStatus");
-
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
-
                     auditplanstatuschart = new ApexCharts(container, {
                         chart: {
                             type: 'pie',
@@ -566,21 +530,16 @@
                                 },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     let selectedStatus =
                                         chartContext.w.globals.labels[config.dataPointIndex];
-
                                     let statusMap = {
                                         'Drafted': 0,
                                         'Waiting for Approval': 1,
                                         'Approved': 2,
                                         'Rejected': 3
                                     };
-
                                     let audit_status = statusMap[selectedStatus];
-
                                     if (audit_status === undefined) return;
-
                                     let params = new URLSearchParams({
                                         audit_plan_app_status: audit_status,
                                         company: company_id,
@@ -589,7 +548,6 @@
                                         start_date: start_date,
                                         end_date: end_date
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('audit/audit_plan/list') }}?" +
                                         params.toString();
@@ -608,11 +566,8 @@
                             '#e74c3c'
                         ]
                     });
-
                     auditplanstatuschart.render();
                 },
-
-
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#auditplanStatus').html(
@@ -621,24 +576,18 @@
                 }
             });
         }
-
         //report  barchat
         var auditReportMonthChart = null;
-
         function DisplayAuditReportMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('audit/dashboard/AuditReportMonthCount') }}";
-
             // Clear container
             $('#auditReportMonthChart').html('');
-
             // Destroy old chart if exists
             if (auditReportMonthChart) {
                 auditReportMonthChart.destroy();
                 auditReportMonthChart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -666,7 +615,6 @@
                 `);
                         return;
                     }
-
                     auditReportMonthChart = new ApexCharts(
                         document.querySelector("#auditReportMonthChart"), {
                             chart: {
@@ -693,15 +641,11 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-
                                         let months = formattedData.months || [];
                                         let count = formattedData.series[0].data[index];
-
                                         if (!months[index] || count === 0) return;
-
                                         let params = new URLSearchParams({
                                             month: months[index],
                                             company: company_id,
@@ -711,7 +655,6 @@
                                             start_date: start_date,
                                             end_date: end_date
                                         });
-
                                         window.location.href =
                                             "{{ admin_url('audit/audit_report/list') }}?" +
                                             params.toString();
@@ -756,7 +699,6 @@
                             }
                         }
                     );
-
                     auditReportMonthChart.render();
                 },
                 error: function(xhr) {
@@ -769,19 +711,14 @@
         }
         //report  piechat
         var auditreportstatuschart = null;
-
         function DisplayAuditReportStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
-
             let url = "{{ admin_url('audit/dashboard/AuditReportStatus') }}";
-
             $('#auditreportstatus').html("");
-
             if (auditreportstatuschart) {
                 auditreportstatuschart.destroy();
                 auditreportstatuschart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -795,29 +732,23 @@
                 },
                 dataType: 'json',
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#auditreportstatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(v => v.status);
                     let values = data.map(v => Number(v.count));
-
                     // ✅ IMPORTANT: Check total count
                     let total = values.reduce((a, b) => a + b, 0);
-
                     if (total === 0) {
                         $('#auditreportstatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let statusMap = {
                         'Waiting For Audit Plan Approval': 1,
                         'Audit Plan Rejected': 2,
@@ -832,7 +763,6 @@
                         'Audit Report Completed': 11,
                         'Plant Head Approval Rejected': 12
                     };
-
                     auditreportstatuschart = new ApexCharts(
                         document.querySelector("#auditreportstatus"), {
                             chart: {
@@ -859,13 +789,10 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
-
                                         let audit_status = statusMap[selectedStatus] ?? '';
                                         if (!audit_status) return;
-
                                         let params = new URLSearchParams({
                                             audit_plan_app_status: audit_status,
                                             company: company_id,
@@ -875,7 +802,6 @@
                                             start_date: start_date,
                                             end_date: end_date
                                         });
-
                                         window.location.href =
                                             "{{ admin_url('audit/audit_report/list') }}?" +
                                             params.toString();
@@ -909,10 +835,8 @@
                             }
                         }
                     );
-
                     auditreportstatuschart.render();
                 },
-
                 error: function(xhr) {
                     console.error("Audit report status error:", xhr.responseText);
                     $('#auditreportstatus').html(
@@ -921,10 +845,8 @@
                 }
             });
         }
-
         //atar barchart
         var atarMonthChart = null;
-
         function DisplayAtarMonthCount(company_id = "", location_id = "", unit_id = "", start_date = "", end_date = "") {
             var url = "{{ admin_url('audit/dashboard/AtarMonthchart') }}";
             $('#atarmonthbar').html('');
@@ -1040,7 +962,6 @@
                             }
                         }
                     );
-
                     atarMonthChart.render();
                 },
                 error: function(xhr) {
@@ -1051,22 +972,15 @@
                 }
             });
         }
-
-
         // ATAR Pie Chart
         var atarstatuschart = null;
-
         function AtarStatusCount(company_id = "", location_id = "", unit_id = "", start_date = "", end_date = "") {
-
             var url = "{{ admin_url('audit/dashboard/AtarStatusCount') }}";
-
             $('#atarStatus').html("");
-
             if (atarstatuschart) {
                 atarstatuschart.destroy();
                 atarstatuschart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -1078,36 +992,28 @@
                     end_date: end_date
                 },
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#atarStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
-
                     // ✅ IMPORTANT: Check total count
                     let total = values.reduce((a, b) => a + b, 0);
-
                     if (total === 0) {
                         $('#atarStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
-
                     let container = document.querySelector("#atarStatus");
-
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
-
                     atarstatuschart = new ApexCharts(container, {
                         chart: {
                             type: 'pie',
@@ -1133,10 +1039,8 @@
                                 },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     let selectedStatus =
                                         chartContext.w.globals.labels[config.dataPointIndex];
-
                                     let statusMap = {
                                         'CA Pending': 1,
                                         'Waiting For Approval': 2,
@@ -1144,12 +1048,9 @@
                                         'CA Rejected': 4,
                                         'Overdue': 5
                                     };
-
                                     let atar_status = statusMap[selectedStatus];
-
                                     // ✅ Important: allow 0 if ever used
                                     if (atar_status === undefined) return;
-
                                     let params = new URLSearchParams({
                                         audit_app_status: atar_status,
                                         company: company_id,
@@ -1158,7 +1059,6 @@
                                         start_date: start_date,
                                         end_date: end_date
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('audit/atar/list') }}?" +
                                         params.toString();
@@ -1178,11 +1078,8 @@
                             '#c0392b' // Overdue
                         ]
                     });
-
                     atarstatuschart.render();
                 },
-
-
                 error: function(xhr) {
                     console.error("Error fetching ATAR status chart:", xhr.responseText);
                     $('#atarStatus').html(
@@ -1191,8 +1088,6 @@
                 }
             });
         }
-
-
         $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -1269,41 +1164,28 @@
                 $('#department_id').trigger('change');
             }
         });
-
         // filter dashboard
-
         function filterDashboard() {
-
             let company_id = $("#company_id").val();
             let location_id = $("#location_id").val();
             let unit_id = $('#unit_id').val();
             let department_id = $('#department_id').val();
             let start_date = $('#start_date').val();
             let end_date = $('#end_date').val();
-
             // Audit cards
             AuditDisplayDashboardCards(company_id, location_id, unit_id, department_id, start_date, end_date);
-
             // Audit month chart
             DisplayAuditPlanMonthCount(company_id, location_id, unit_id, start_date, end_date);
             DisplayAtarMonthCount(company_id, location_id, unit_id, start_date, end_date);
             AtarStatusCount(company_id, location_id, unit_id, start_date, end_date);
-
             AuditPlanStatusCount(company_id, location_id, unit_id, start_date, end_date);
-
-
             DisplayAuditReportMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
             DisplayAuditReportStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
         }
-
-
         $('#formsearch').submit(function(e) {
             e.preventDefault();
             filterDashboard();
         });
-
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val(null).trigger('change');
             $('#formsearch .date-reset').val('').trigger('change');
@@ -1312,28 +1194,22 @@
             $('#formsearch .dates').trigger('change');
             filterDashboard();
         });
-
-
         function cardRedirectUrl(url) {
-
             let company_id = $('#company_id').val();
             let location_id = $('#location_id').val();
             let unit_id = $('#unit_id').val();
             let department_id = $('#department_id').val();
             let start_date = $('#start_date').val();
             let end_date = $('#end_date').val();
-
             let form = $('<form>', {
                 method: 'POST',
                 action: url
             });
-
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
-
             if (company_id) {
                 form.append($('<input>', {
                     type: 'hidden',
@@ -1341,7 +1217,6 @@
                     value: company_id
                 }));
             }
-
             if (location_id) {
                 form.append($('<input>', {
                     type: 'hidden',
@@ -1349,7 +1224,6 @@
                     value: location_id
                 }));
             }
-
             if (unit_id) {
                 form.append($('<input>', {
                     type: 'hidden',
@@ -1357,7 +1231,6 @@
                     value: unit_id
                 }));
             }
-
             if (start_date) {
                 form.append($('<input>', {
                     type: 'hidden',
@@ -1365,7 +1238,6 @@
                     value: start_date
                 }));
             }
-
             if (end_date) {
                 form.append($('<input>', {
                     type: 'hidden',
@@ -1373,12 +1245,9 @@
                     value: end_date
                 }));
             }
-
             $('body').append(form);
             form.submit();
         }
-
-
         $('.auditplancard1').on('click', function() {
             cardRedirectUrl("{{ admin_url('audit/audit_plan/list') }}");
         });

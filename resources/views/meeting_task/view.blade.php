@@ -212,14 +212,14 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>{{ __('common.start_time') }}</b>
+                                                                        <b>Start time</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                                                                     </td>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>{{ __('common.end_time') }}</b>
+                                                                        <b>End time</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">

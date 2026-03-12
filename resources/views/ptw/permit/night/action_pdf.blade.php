@@ -438,7 +438,7 @@
                         <tr>
                             <td class="center">{{ $hira->hira }}</td>
 
-                            <td>{{ $hira->desc ?? '-' }}</td>
+                            <td>{{ strip_tags($hira->desc) ?? '-' }}</td>
 
                             <td class="center">
                                 @if ($filePath)
@@ -818,9 +818,9 @@
 
                             <td class="label">
                                 @if ($approval->approval_type_id == 6)
-                                    Approved Reason
+                                    Stopped Reason
                                 @elseif ($approval->approval_type_id == 5)
-                                    Rejected Reason
+                                    Closed Reason
                                 @elseif ($approval->approval_type_id == 7)
                                     Reopen Reason
                                 @endif

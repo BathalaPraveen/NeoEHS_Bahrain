@@ -264,6 +264,31 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col col-md-4 excavation_total" style="cursor: pointer;">
+                                    <div class="card card-dashbaord " style="border-radius: 10px;">
+                                        <div class="card-body">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-grow-1">
+                                                    <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                        <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                            {{ isset($masterLink[5]['name']) ? $masterLink[5]['name'] : '' }}
+                                                        </p>
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="excavation_total">
+                                                            {{ isset($masterLink[5]['count']) ? $masterLink[5]['count'] : 0 }}
+                                                        </h4>
+                                                    </div>
+                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                            class="text-success font-14" id="excavation_total">0.00</span>%
+                                                    </p>
+                                                </div>
+                                                <div class="maindash-widgets-icons text-white"
+                                                    style="background-color:#FFEDBF;"><i
+                                                        class="dashboardmetriciconfas fas fa-moon mr-1"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -359,6 +384,24 @@
                     </div>
                 </div>
             </div>
+            <div class="row align-items-stretch">
+                <div class="col-md-8 mb-3">
+                    <div class="card radius-10 card-8-gradient">
+                        <div class="card-header">
+                            <h5 class="card-title">Excavation Permit - Based on Months</h5>
+                        </div>
+                        <div class="card-body" id="excavation_permit_month"></div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card radius-10 card-8-gradient">
+                        <div class="card-header">
+                            <h5 class="card-title">Excavation Permit - Based on Status</h5>
+                        </div>
+                        <div class="card-body" id="excavation_permit_status"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 @stop
@@ -380,6 +423,7 @@
             HeightDisplayDashboardCount();
             LiftingDisplayDashboardCount();
             NightDisplayDashboardCount();
+            ExcavationDisplayDashboardCount();
             DisplayGeneralPermitMonthCount();
             GeneralStatusCount();
             DisplayHotPermitMonthCount();
@@ -389,6 +433,8 @@
             DisplayLiftingPermitMonthCount();
             LiftingStatusCount();
             DisplayNightPermitMonthCount();
+            DisplayExcavationPermitMonthCount();
+            ExcavationStatusCount();
             NightStatusCount();
         });
 
@@ -565,6 +611,40 @@
                 }
             });
         }
+        function ExcavationDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+            start_date = "", end_date = "") {
+            var url = "{{ admin_url('ptw/dashboard/ExcavationDisplayCardDashboard') }}";
+            $.ajax({
+                type: 'get',
+                url: url,
+                data: {
+                    company_id: company_id,
+                    location_id: location_id,
+                    unit_id: unit_id,
+                    department_id: department_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                },
+                cache: false,
+                success: function(response) {
+
+                    if (response.ExcavationStatus) {
+
+                        let ps = response.ExcavationStatus;
+
+                        let excavation_total = parseInt(ps.excavation_total) || 0;
+                        let closingPercentage = parseFloat(ps.excavation_closing_percentage) || 0;
+
+                        $('#excavation_total').html(excavation_total);
+                        $('#excavation_closer').html(closingPercentage.toFixed(2));
+                    }
+                },
+
+                error: function(xhr, status, error) {
+                    console.error("Error fetching data: ", error);
+                }
+            });
+        }
 
         var generalMonthchart = null;
         function DisplayGeneralPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
@@ -722,9 +802,9 @@
                 },
                 success: function(response) {
 
-                    let data = response.status_data || [];
+                    var data = response.status_data;
 
-                    if (!Array.isArray(data) || data.length === 0) {
+                    if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#general_permit_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
@@ -994,9 +1074,9 @@
                 },
                 success: function(response) {
 
-                    let data = response.status_data || [];
+                    var data = response.status_data;
 
-                    if (!Array.isArray(data) || data.length === 0) {
+                    if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#hot_permit_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
@@ -1262,9 +1342,9 @@
                 },
                 success: function(response) {
 
-                    let data = response.status_data || [];
+                    var data = response.status_data;
 
-                    if (!Array.isArray(data) || data.length === 0) {
+                    if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#height_permit_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
@@ -1530,9 +1610,9 @@
                 },
                 success: function(response) {
 
-                    let data = response.status_data || [];
+                    var data = response.status_data;
 
-                    if (!Array.isArray(data) || data.length === 0) {
+                    if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#lifting_permit_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
@@ -1798,9 +1878,9 @@
                 },
                 success: function(response) {
 
-                    let data = response.status_data || [];
+                    var data = response.status_data;
 
-                    if (!Array.isArray(data) || data.length === 0) {
+                    if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#night_permit_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
@@ -1985,7 +2065,7 @@
                                             end_date: end_date,
                                         });
                                         window.location.href =
-                                            "{{ admin_url('ptw/Excavation_work_permit_list') }}?" +
+                                            "{{ admin_url('ptw/excavation_work_permit_list') }}?" +
                                             params.toString();
                                     }
                                 }
@@ -2066,9 +2146,9 @@
                 },
                 success: function(response) {
 
-                    let data = response.status_data || [];
+                    var data = response.status_data;
 
-                    if (!Array.isArray(data) || data.length === 0) {
+                    if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#excavation_permit_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
@@ -2274,26 +2354,31 @@
             let department_id = $('#department_id').val();
             let start_date = $('#start_date').val();
             let end_date = $('#end_date').val();
-            // General cards
+
             GeneralDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             HotDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             HeightDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             LiftingDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             NightDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+            ExcavationDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             DisplayGeneralPermitMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             GeneralStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             DisplayHotPermitMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             HotStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             DisplayHeightPermitMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             HeightStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+            DisplayLiftingPermitMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             LiftingStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-            NightStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+            DisplayNightPermitMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+            DisplayExcavationPermitMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+            ExcavationStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             NightStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         }
 
         $('#formsearch').submit(function(e) {
             e.preventDefault();
             filterDashboard();
+            searchApplied = true;
         });
 
         $(document).on('click', '#resetform', function() {
@@ -2303,16 +2388,10 @@
             $('#start_date').val('');
             $('#end_date').val('');
             filterDashboard();
+            searchApplied = false;
         });
-
+        let searchApplied = false;
         function cardRedirectUrl(url) {
-
-            let company_id = $('#company_id').val();
-            let location_id = $('#location_id').val();
-            let unit_id = $('#unit_id').val();
-            let department_id = $('#department_id').val();
-            let start_date = $('#start_date').val();
-            let end_date = $('#end_date').val();
 
             let form = $('<form>', {
                 method: 'POST',
@@ -2325,50 +2404,31 @@
                 value: "{{ csrf_token() }}"
             }));
 
-            if (company_id) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'company',
-                    value: company_id
-                }));
-            }
-
-            if (location_id) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'location',
-                    value: location_id
-                }));
-            }
-
-            if (unit_id) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'unit',
-                    value: unit_id
-                }));
-            }
-
-            if (department_id) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'department',
-                    value: department_id
-                }));
-            }
-            if (start_date) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'start_date',
-                    value: start_date
-                }));
-            }
-            if (end_date) {
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: 'end_date',
-                    value: end_date
-                }));
+            if (searchApplied) {
+                let company_id = $('#company_id').val();
+                let location_id = $('#location_id').val();
+                let unit_id = $('#unit_id').val();
+                let department_id = $('#department_id').val();
+                let start_date = $('#start_date').val();
+                let end_date = $('#end_date').val();
+                if (company_id) {
+                    form.append('<input type="hidden" name="company" value="' + company_id + '">');
+                }
+                if (location_id) {
+                    form.append('<input type="hidden" name="location" value="' + location_id + '">');
+                }
+                if (unit_id) {
+                    form.append('<input type="hidden" name="unit" value="' + unit_id + '">');
+                }
+                if (department_id) {
+                    form.append('<input type="hidden" name="department" value="' + department_id + '">');
+                }
+                if (start_date) {
+                    form.append('<input type="hidden" name="start_date" value="' + start_date + '">');
+                }
+                if (end_date) {
+                    form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
+                }
             }
 
             $('body').append(form);
@@ -2384,8 +2444,14 @@
         $('.height_total').on('click', function() {
             cardRedirectUrl("{{ admin_url('ptw/height_work_permit_list') }}");
         });
+        $('.lifting_total').on('click', function() {
+            cardRedirectUrl("{{ admin_url('ptw/lifting_work_permit_list') }}");
+        });
         $('.night_total').on('click', function() {
             cardRedirectUrl("{{ admin_url('ptw/night_work_permit_list') }}");
+        });
+        $('.excavation_total').on('click', function() {
+            cardRedirectUrl("{{ admin_url('ptw/excavation_work_permit_list') }}");
         });
     </script>
 @endpush

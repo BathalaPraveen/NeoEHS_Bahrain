@@ -91,25 +91,33 @@
     </tr>
 </table>
 @if ($LegalComplianceData->atar_app_status > 2 && $LegalComplianceData->atar_app_status != 9)
+   @foreach ($atarlogstatus as $lgesc)
 <table class="info-table">
     <tr><td colspan="4" class="section-header">Assign Details</td></tr>
     <tr>
         <td class="label-cell">Assigned By</td>
-        <td class="value-cell">{{ getUsername($LegalComplianceData->atar_hsse_id) }}</td>
+        <td class="value-cell"> {{ getUsername($lgesc->fk_atar_hsse_assigner_login_id) }}</td>
         <td class="label-cell">Assigned Person's Role</td>
-        <td class="value-cell">{{ getUserrole($LegalComplianceData->atar_assign_hod_type_id) }}</td>
+        <td class="value-cell">  {{ getUserrole($lgesc->fk_atar_hsse_assigner_role_id) }}</td>
+    </tr>
+       <tr>
+        <td class="label-cell">Assigned Person's Designation</td>
+        <td class="value-cell"> {{ getDesignationname($lgesc->fk_atar_hsse_assigner_des_id) }}</td>
+        <td class="label-cell">Assigned Date & Time</td>
+        <td class="value-cell"> {{ Displaydatetimeformat($lgesc->created_at) }}</td>
     </tr>
     <tr>
         <td class="label-cell">Assigned To</td>
-        <td class="value-cell">{{ getEmployeename($LegalComplianceData->atar_assign_hod_id) }}</td>
+        <td class="value-cell"> {{ getUsername($lgesc->fk_new_assign_hod_id) }}</td>
         <td class="label-cell">Target Date & Time</td>
-        <td class="value-cell">{{ $LegalComplianceData->atar_hsse_date }}</td>
+        <td class="value-cell"> {{ Displaydateformat($lgesc->fk_atar_new_target_date) }}</td>
     </tr>
     <tr>
         <td class="label-cell">Reason for Assign</td>
-        <td class="full-value-cell" colspan="3">{{ strip_tags($LegalComplianceData->atar_hsse_descr) }}</td>
+        <td class="full-value-cell" colspan="3"> {{ strip_tags($lgesc->fk_atar_hsse_assigner_desc) }}</td>
     </tr>
 </table>
+ @endforeach
 @endif
 @if (($LegalComplianceData->atar_app_status >= 5 || $LegalComplianceData->atar_app_status == 3)
     && $LegalComplianceData->atar_app_status != 9
