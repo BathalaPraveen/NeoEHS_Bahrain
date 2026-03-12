@@ -30,7 +30,7 @@ use App\Models\Admin\Observation\Obs_images;
 use App\Models\Admin\Observation\Observation_Activities_Model;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use App\Models\Admin\Employee;
+use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Observation\ObsRisk_log;
 use App\Models\Admin\Observation\ObsEscalation_log;
 use App\Models\Admin\Observation\ObsAction_log;
@@ -364,7 +364,7 @@ class Observation_Controller extends Controller
                         array_merge(
                             [(string)$details['obs_reporter_id']],
                             $employeeIds,
-                        
+
                         )
                     );
                     $officer_email = getUseremail($assignedUsers);
@@ -424,7 +424,7 @@ class Observation_Controller extends Controller
             $ProjectList  = $this->project->select('id', 'project_name')->where('status', '1')->get();
             $observationimage  = $this->Obs_images->where('fk_obs_main_id', $id)->get(['obs_att_id', 'obs_file_path']);
             $Designation = getUserdesignation($user->designation_id);
-            
+
             $data = array(
                 'observationData' => $observationData,
                 'companyList' => $companyList,
@@ -534,7 +534,7 @@ class Observation_Controller extends Controller
                     array_merge(
                         [(string)$details['obs_reporter_id']],
                         $employeeIds,
-                        
+
                     )
                 );
                 $officer_email = getUseremail($assignedUsers);
@@ -595,7 +595,7 @@ class Observation_Controller extends Controller
             ];
             $risk_ratingdropdown = $risk_rating;
             $risk_name = $risk_rating[$observationData->obs_risk_id] ?? 'Unknown';
-            $employeeList  = $this->employee->select('id', 'user_id', 'emp_name', 'user_role')->where('status', '2')->get();
+            $employeeList  = $this->employee->getEmployeesByRole();
             $obslogstatus = $this->ObsEscalation_log->selectData($obs_auto_id);
             $obscastatus = $this->ObsAction_log->selectOne($obs_auto_id);
             $actionimage = $this->Obs_images->actionimg($obs_auto_id);
@@ -1161,7 +1161,7 @@ class Observation_Controller extends Controller
             ];
             $risk_ratingdropdown = $risk_rating;
             $risk_name = $risk_rating[$observationData->obs_risk_id] ?? 'Unknown';
-            $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
+            $employeeList  = $this->employee->getEmployeesByRole();
             $obslogstatus = $this->ObsEscalation_log->selectData($obs_auto_id);
             $obscastatus = $this->ObsAction_log->selectOne($obs_auto_id);
             $actionimage = $this->Obs_images->actionimg($obs_auto_id);
