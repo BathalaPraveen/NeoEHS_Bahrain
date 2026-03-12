@@ -836,7 +836,7 @@
                                                                                 @if ($approval->approval_type_id == 5)
                                                                                     closed Reason
                                                                                 @elseif ($approval->approval_type_id == 6)
-                                                                                    Stoped Reason
+                                                                                    Stopped Reason
                                                                                 @elseif ($approval->approval_type_id == 7)
                                                                                     Reopen Reason
                                                                                 @endif

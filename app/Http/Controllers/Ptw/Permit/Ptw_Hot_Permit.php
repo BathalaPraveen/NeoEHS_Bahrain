@@ -297,7 +297,7 @@ class Ptw_Hot_Permit extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit created successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
@@ -416,7 +416,7 @@ class Ptw_Hot_Permit extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
@@ -823,7 +823,7 @@ class Ptw_Hot_Permit extends Controller
                 $this->ptw_hot_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_hot_app->create($useeApproveNew);
                 $this->ptw_hot_img_app->storeRevAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_hot_permit->ptw_reporter_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
@@ -982,7 +982,7 @@ class Ptw_Hot_Permit extends Controller
                 $this->ptw_hot_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_hot_app->create($useeApproveNew);
                 $this->ptw_hot_img_app->storeAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_hot_permit->ptw_reporter_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
@@ -1124,7 +1124,7 @@ class Ptw_Hot_Permit extends Controller
                         new HotFinalApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Hot Permit Final Approver has been Stoped Permit';
+                    $message = 'Hot Permit Final Approver has been Stopped Permit';
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -1132,7 +1132,7 @@ class Ptw_Hot_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Stoped a Hot Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Stoped Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => (getUsername($details['approver_id'])) . ' has Stopped a Hot Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Stopped Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1147,7 +1147,7 @@ class Ptw_Hot_Permit extends Controller
                 $this->ptw_hot_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_hot_app->create($useeApproveNew);
                 $this->ptw_hot_img_app->storeFinalDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_hot_permit->ptw_reporter_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', 'Permit Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);

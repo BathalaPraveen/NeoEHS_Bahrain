@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Audit;
+
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -30,6 +32,7 @@ use App\Mail\Audit\AuditAtarEmail;
 use App\Mail\Audit\AuditHodApproval;
 use App\Mail\Audit\AuditPlantHeadApproval;
 use App\Models\Admin\Master\Company;
+
 class Audit_Report_Controller extends Controller
 {
     private $audit_plan;
@@ -47,14 +50,14 @@ class Audit_Report_Controller extends Controller
     public function __construct()
     {
         $this->audit_plan = new Audit_Plan_Model();
-        $this->audit_report= new Audit_Report_Model();
-        $this->audit_type= new Audit_type_model();
-        $this->auditreport_status= new Audit_Plan_Status();
-        $this->auditapproval_log= new Audit_Approval_Log();
-        $this->auditreschedule_log= new Audit_Reschedule_Log();
-        $this->auditescalation_log= new Audit_Report_Escalation_log();
-        $this->atar= new Audit_CA_Model();
-        $this->atar_other= new Audit_Other_Details();
+        $this->audit_report = new Audit_Report_Model();
+        $this->audit_type = new Audit_type_model();
+        $this->auditreport_status = new Audit_Plan_Status();
+        $this->auditapproval_log = new Audit_Approval_Log();
+        $this->auditreschedule_log = new Audit_Reschedule_Log();
+        $this->auditescalation_log = new Audit_Report_Escalation_log();
+        $this->atar = new Audit_CA_Model();
+        $this->atar_other = new Audit_Other_Details();
         $this->unit = new Unit();
         $this->employee = new Employee();
         $this->company = new Company();
@@ -65,7 +68,7 @@ class Audit_Report_Controller extends Controller
             if ($request->ajax()) {
                 try {
                     $data =  $this->audit_report->list();
-// dd(  $data);
+                    // dd(  $data);
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('start_date', function ($row) {
@@ -111,15 +114,15 @@ class Audit_Report_Controller extends Controller
                                 $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->audit_plan_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
-                                }
+                            }
                             // if (CheckUserPermission('pdf') ) {
-                                $btn .= ' <a href="' . admin_url('audit/report/pdf/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="PDF">
+                            $btn .= ' <a href="' . admin_url('audit/report/pdf/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="PDF">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
                             return $btn;
                         })
-                        ->rawColumns(['action','start_date','status_text','audit_reference'])
+                        ->rawColumns(['action', 'start_date', 'status_text', 'audit_reference'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -134,13 +137,13 @@ class Audit_Report_Controller extends Controller
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $AuditStatus  = $this->auditreport_status
-        ->select('status_id', 'status_text')
-        ->where('status', '1')
-        ->get()
-        ->map(function($item) {
-            $item->status_text = strip_tags($item->status_text);
-            return $item;
-        });
+            ->select('status_id', 'status_text')
+            ->where('status', '1')
+            ->get()
+            ->map(function ($item) {
+                $item->status_text = strip_tags($item->status_text);
+                return $item;
+            });
         $audit_type  = $this->audit_type->select('audit_id', 'audit_type')->where('audit_type_status', '1')->get();
         $data = array(
             'companyList' => $companyList,
@@ -156,7 +159,7 @@ class Audit_Report_Controller extends Controller
             'end_date' => $request->get('end_date'),
             'delete_url' => admin_url('audit/audit_report/delete'),
         );
-        return view('audit_management.audit_report.list',$data);
+        return view('audit_management.audit_report.list', $data);
     }
     public function Delete(Request $request)
     {
@@ -199,7 +202,7 @@ class Audit_Report_Controller extends Controller
                 $export[] =  $data->department_name;
                 $export[] =  Displaydateformat($data->start_date);
                 $export[] =  Displaydateformat($data->end_date);
-                $export[] = strip_tags( $data->status_text);
+                $export[] = strip_tags($data->status_text);
                 $exportData[] = $export;
                 $i++;
             }
@@ -258,7 +261,7 @@ class Audit_Report_Controller extends Controller
             dd($ex);
         }
     }
-     public function ReportApprovals(Request $request)
+    public function ReportApprovals(Request $request)
     {
         try {
             $user = Auth::user();
@@ -266,23 +269,23 @@ class Audit_Report_Controller extends Controller
             $audit_plan_auto_id = decryptId($request->audit_plan_auto_id);
             $AuditReportData = $this->audit_report->find($audit_plan_auto_id);
             $Auditfkid = $AuditReportData->audit_fk_id;
-            $AuditPlanData= $this->audit_plan->find($Auditfkid);
+            $AuditPlanData = $this->audit_plan->find($Auditfkid);
             $Aupprovar_type_id = $AuditPlanData->audit_reporter_type_id ?? '';
             $AuditorApprovalDetails = $this->auditapproval_log->getapprovaldata($audit_plan_auto_id);
-            $CaDetails= $this->atar->getplanautodata($audit_plan_auto_id);
-            $DeptapprovalDetails=$this->auditescalation_log->getdeptapprovdata($audit_plan_auto_id);
-            $PlantapprovalDetails=$this->auditescalation_log->getplantapprovdata($audit_plan_auto_id);
-            $audit_ca= $this->atar->getdata($audit_plan_auto_id);
-            $audit_other_recom_rep= $this->atar_other->recom_rep_getdata($audit_plan_auto_id);
-            $audit_other_folow_rep= $this->atar_other->folow_rep_getdata($audit_plan_auto_id);
+            $CaDetails = $this->atar->getplanautodata($audit_plan_auto_id);
+            $DeptapprovalDetails = $this->auditescalation_log->getdeptapprovdata($audit_plan_auto_id);
+            $PlantapprovalDetails = $this->auditescalation_log->getplantapprovdata($audit_plan_auto_id);
+            $audit_ca = $this->atar->getdata($audit_plan_auto_id);
+            $audit_other_recom_rep = $this->atar_other->recom_rep_getdata($audit_plan_auto_id);
+            $audit_other_folow_rep = $this->atar_other->folow_rep_getdata($audit_plan_auto_id);
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
-            $auditor=$AuditReportData->auditor;
-            $getauditorRole=getMulUserRoleIds(string_to_array($auditor));
-            $auditee=$AuditReportData->auditee;
-            $getauditeeRole=getMulUserRoleIds(string_to_array($auditee));
+            $auditor = $AuditReportData->auditor;
+            $getauditorRole = getMulUserRoleIds(string_to_array($auditor));
+            $auditee = $AuditReportData->auditee;
+            $getauditeeRole = getMulUserRoleIds(string_to_array($auditee));
             $data = array(
                 'AuditPlanData' => $AuditPlanData,
                 'AuditReportData' => $AuditReportData,
@@ -308,13 +311,13 @@ class Audit_Report_Controller extends Controller
             report($error->getMessage());
         }
     }
-      public function CaReport(Request $request)
+    public function CaReport(Request $request)
     {
         try {
             $audit_plan_auto_id = decryptId($request->audit_plan_auto_id);
             $AuditReportData = $this->audit_report->find($audit_plan_auto_id);
             $Auditfkid = $AuditReportData->audit_fk_id;
-            $AuditPlanData= $this->audit_plan->find($Auditfkid);
+            $AuditPlanData = $this->audit_plan->find($Auditfkid);
             // $employee  = $this->employee->select('user_id', 'emp_name')->where('status', '2')->get();
             $employee  = $this->employee->getEmployeesByRole();
             $user_id = Auth::id();
@@ -328,7 +331,7 @@ class Audit_Report_Controller extends Controller
                 'AuditReportData' => $AuditReportData,
             );
             return view('audit_management.audit_report.audit_report_ca', $data);
-              } catch (Exception $error) {
+        } catch (Exception $error) {
             dd($error);
             report($error->getMessage());
         }
@@ -339,11 +342,11 @@ class Audit_Report_Controller extends Controller
             $audit_plan_auto_id = decryptId($request->audit_plan_auto_id);
             $AuditReportData = $this->audit_report->find($audit_plan_auto_id);
             $Auditfkid = $AuditReportData->audit_fk_id;
-            $AuditPlanData= $this->audit_plan->find($Auditfkid);
-             $employee  = $this->employee->getEmployeesByRole();
-            $audit_ca= $this->atar->getdata($audit_plan_auto_id);
-            $audit_other_recom_rep= $this->atar_other->recom_rep_getdata($audit_plan_auto_id);
-            $audit_other_folow_rep= $this->atar_other->folow_rep_getdata($audit_plan_auto_id);
+            $AuditPlanData = $this->audit_plan->find($Auditfkid);
+            $employee  = $this->employee->getEmployeesByRole();
+            $audit_ca = $this->atar->getdata($audit_plan_auto_id);
+            $audit_other_recom_rep = $this->atar_other->recom_rep_getdata($audit_plan_auto_id);
+            $audit_other_folow_rep = $this->atar_other->folow_rep_getdata($audit_plan_auto_id);
             $user_id = Auth::id();
             $Designation = getUserdesignation($user_id);
             $data = array(
@@ -403,8 +406,8 @@ class Audit_Report_Controller extends Controller
             $AuditPlanData = $this->audit_report->find($planId)->update([
                 'req_ca' => $req_ca
             ]);
-            if($req_ca == 1){
-            $caid= $this->atar->corrective_preventive($request);
+            if ($req_ca == 1) {
+                $caid = $this->atar->corrective_preventive($request);
             }
             $this->atar_other->store($request);
             $destinationPath = storage_path('app/public/audit/capa');
@@ -430,7 +433,7 @@ class Audit_Report_Controller extends Controller
             ];
             $this->audit_report->find($planId)->update($auditOverl);
             //Notification And Mail
-           $actionItems = $request->input('corrective_preventive', []);
+            $actionItems = $request->input('corrective_preventive', []);
             foreach ($actionItems as $key => $item) {
                 if (!empty($item['action_by'])) {
                     $actionItems[$key]['action_by'] = decryptId($item['action_by']);
@@ -447,7 +450,7 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_role' => $user_role,
                     'updated_by' => Auth::id(),
                 ];
-            foreach ($actionItems as $item) {
+                foreach ($actionItems as $item) {
                     $actionby_id = $item['action_by'] ?? null;
                     $actiontakenby = decryptId($actionby_id);
                     $target_date = $item['target_date'] ?? null;
@@ -495,7 +498,7 @@ class Audit_Report_Controller extends Controller
                 $this->audit_report->find($planId)->update($auditNcFormUpdateData);
                 Session::flash('success', 'Success! Audit Plan CA Drafted Successfully.');
                 return redirect(admin_url('audit/audit_report/list'));
-            } else{
+            } else {
                 Session::flash('success', 'Warning! Audit Report CA Not Created.');
                 return redirect(admin_url('audit/audit_report/list'));
             }
@@ -507,6 +510,7 @@ class Audit_Report_Controller extends Controller
     }
     public function getAuditreport_edit(Request $request)
     {
+        // dd( $request);
         try {
             $req_ca = $request->input('checkaccOptin', '2');
             $planId = $request->input('audit_plan_auto_id');
@@ -540,12 +544,71 @@ class Audit_Report_Controller extends Controller
             $this->audit_report->find($planId)->update($auditOverl);
             $user_id = Auth::id();
             $user_role = Auth::user()->role_id;
+            if ($req_ca == 1) {
+                $caid = $this->atar->corrective_preventive($request);
+            }
+            $actionItems = $request->input('corrective_preventive', []);
+            foreach ($actionItems as $key => $item) {
+                if (!empty($item['action_by'])) {
+                    $actionItems[$key]['action_by'] = decryptId($item['action_by']);
+                }
+            }
+            // overwrite request data
+            $request->merge([
+                'corrective_preventive' => $actionItems
+            ]);
             if ($request->action_type == '2') {
                 $auditNcFormUpdateData = [
                     'audit_plan_app_status' => 8,
                     'report_form_submited_by' => $user_id,
                     'report_form_submited_role' => $user_role,
                 ];
+                foreach ($actionItems as $item) {
+
+                    $actionby_id = $item['action_by'] ?? null;
+                    $actiontakenby = decryptId($actionby_id);
+                    $target_date = $item['target_date'] ?? null;
+
+                    if (!$actionby_id || !$target_date) {
+                        continue;
+                    }
+
+                    $dept_head_role = ROLE_DEPT_HEAD;
+                    $dept_id = $request['audit_dept_id'];
+
+                    $heads = getDeptHead($dept_id, $dept_head_role);
+
+                    $head_ids = array_map(function ($head) {
+                        return is_object($head) ? $head->id : $head;
+                    }, $heads);
+
+                    $assignedUsers = getUseremail(array_merge((array)$head_ids, (array)$actiontakenby));
+
+                    $officer_email = array_unique((array)$assignedUsers);
+
+                    Mail::to($officer_email)->queue(new AuditAtarEmail($item));
+
+                    $message = 'CA has been Updated And Waiting for Department Head Approval, Details Are Follows:';
+                    $img = asset('assets/images/notifcation.png');
+
+                    $notificationData = [
+                        'notification_type' => 1,
+                        'module_type' => 6,
+                        'notification_message' => $message,
+                        'mobile_notification' => json_encode([
+                            'title' => $message,
+                            'message' => 'CA has been Updated. ' . Displaydateformat($target_date) . ' is the Target Date.',
+                            'icon' => $img,
+                            'module' => 1,
+                            'style' => 'font-size: 1rem;',
+                        ]),
+                        'web_link' => admin_url('audit/atar/list/' . encryptId($caid)),
+                        'assigned_user' => implode(',', array_merge((array)$head_ids, (array)$actiontakenby)),
+                        'created_by' => Auth::id(),
+                    ];
+
+                    notificationSave($notificationData);
+                }
                 $data = $this->audit_report->find($planId)->update($auditNcFormUpdateData);
                 Session::flash('success', 'Success! Audit Plan CA Created Successfully.');
                 return redirect(admin_url('audit/audit_report/list'));
@@ -559,7 +622,7 @@ class Audit_Report_Controller extends Controller
                 $this->audit_report->find($planId)->update($auditNcFormUpdateData);
                 Session::flash('success', 'Success! Audit Plan CA Drafted Successfully.');
                 return redirect(admin_url('audit/audit_report/list'));
-            } else{
+            } else {
                 Session::flash('success', 'Warning! Audit Report CA Not Created.');
                 return redirect(admin_url('audit/audit_report/list'));
             }
@@ -587,8 +650,8 @@ class Audit_Report_Controller extends Controller
             try {
                 $data = $this->auditapproval_log->reportapproval($id);
                 $dataReport = $this->audit_report->reportappstatus($id);
-                $autormaindata = $this->audit_report->auditopedata( $audit_fk_id);
-                $dataPlanstatus = $this->audit_plan->planappstatus(  $audit_fk_id,$autormaindata);
+                $autormaindata = $this->audit_report->auditopedata($audit_fk_id);
+                $dataPlanstatus = $this->audit_plan->planappstatus($audit_fk_id, $autormaindata);
                 $details = [
                     'fk_audit_id' => $data->fk_audit_id,
                     'fk_audit_plan_id' => $data->fk_audit_plan_id,
@@ -611,16 +674,16 @@ class Audit_Report_Controller extends Controller
                 if ($details['approval_type_id'] == 1) {
                     $message = 'Audit Plan "Approved"  and is Waiting for "Auditor Approval / Reschedule Request"';
                     // $Assigner = array([$getnextapprover['auditor'], $getnextapprover['auditee']]);
-                $Assigner = [$getnextapprover['auditor'], $getnextapprover['auditee']];
-                $assignedUsers = array_unique(
-                array_merge($Assigner)
-                );
+                    $Assigner = [$getnextapprover['auditor'], $getnextapprover['auditee']];
+                    $assignedUsers = array_unique(
+                        array_merge($Assigner)
+                    );
                 } else {
                     $message = 'Audit Plan has "Rejected"';
                     $Assigner = array($request->reporter_id);
-                $assignedUsers = array_unique(
-                array_merge($Assigner)
-                );
+                    $assignedUsers = array_unique(
+                        array_merge($Assigner)
+                    );
                 }
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new AuditDeptHeadApproval($details));
@@ -643,7 +706,7 @@ class Audit_Report_Controller extends Controller
                         'style' => 'font-size: 1rem;',
                     ]),
                     'web_link' => admin_url('audit/report/' . encryptId(value: $notfid)),
-                    'assigned_user' =>implode(',', $assignedUsers),
+                    'assigned_user' => implode(',', $assignedUsers),
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
@@ -677,7 +740,7 @@ class Audit_Report_Controller extends Controller
             try {
                 $data = $this->auditreschedule_log->reschedulestatus($id);
                 $dataReport = $this->audit_report->reschedulestatus($id);
-                $notifyto=$this->audit_report->find($data->fk_audit_plan_id);
+                $notifyto = $this->audit_report->find($data->fk_audit_plan_id);
                 $details = [
                     'fk_audit_plan_id' => $data->fk_audit_plan_id,
                     'audit_type_id' => $data->audit_type_id,
@@ -699,7 +762,7 @@ class Audit_Report_Controller extends Controller
                 $officer_email = getsingleUseremail($details['created_by']);
                 Mail::to($officer_email)->queue(new Auditshedulerequest($details));
                 $img = asset('assets/images/notifcation.png');
-                $notificationMessage = getUsername($details['fk_uh_login_id']) ;
+                $notificationMessage = getUsername($details['fk_uh_login_id']);
                 if ($details['audit_type_id'] == 2) {
                     $notificationMessage .= 'Audit Plan has been "Approved by the Lead Auditor/Auditee"';
                 } else {
@@ -717,7 +780,7 @@ class Audit_Report_Controller extends Controller
                         'style' => 'font-size: 1rem;',
                     ]),
                     'web_link' => admin_url('audit/report/' . encryptId($notfid)),
-                    'assigned_user' =>$notifyto->created_by,
+                    'assigned_user' => $notifyto->created_by,
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
@@ -749,58 +812,58 @@ class Audit_Report_Controller extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-            $data = $this->auditreschedule_log->rescheduleupdate($id);
-            $dataReport = $this->audit_report->rescheduleupdatestatus($id);
-            $approveAction = $request->input('audit.reject');
-            $rescheduleAction = $request->input('audit.reschedule');
-            $details = [
-                'fk_audit_plan_id' => $request->audit_plan_auto_id,
-                'fk_uh_login_id' => $request->user_id,
-                'fk_uh_role_id' => $request->role_id,
-                'fk_uh_datetime' => $request->datetime,
-                'user_id' => $request->role_id,
-                'designation_id' => $request->designation_id,
-                'start_date' => $request->start_date,
-                'end_date' => $request->end_date,
-                'pre_start_date' => $request->pre_start_date,
-                'pre_end_date' => $request->pre_end_date,
-            ];
+                $data = $this->auditreschedule_log->rescheduleupdate($id);
+                $dataReport = $this->audit_report->rescheduleupdatestatus($id);
+                $approveAction = $request->input('audit.reject');
+                $rescheduleAction = $request->input('audit.reschedule');
+                $details = [
+                    'fk_audit_plan_id' => $request->audit_plan_auto_id,
+                    'fk_uh_login_id' => $request->user_id,
+                    'fk_uh_role_id' => $request->role_id,
+                    'fk_uh_datetime' => $request->datetime,
+                    'user_id' => $request->role_id,
+                    'designation_id' => $request->designation_id,
+                    'start_date' => $request->start_date,
+                    'end_date' => $request->end_date,
+                    'pre_start_date' => $request->pre_start_date,
+                    'pre_end_date' => $request->pre_end_date,
+                ];
                 // dd($details);
-            $notifyto=$this->audit_report->find( $id);
-            // Notification
-            $notfid = $details['fk_audit_plan_id'];
-            if ($rescheduleAction === "Reschedule") {
-                $message = 'Audit Plan has been "Rescheduled" Details are as follows:';
-                $officer_email = getUseremail([$notifyto['auditor'], $notifyto['auditee']]);
-                Mail::to($officer_email)->queue(new AuditReshedule($details));
-            } else {
-                $message = 'Rejected for Rescheduling';
-                $officer_email = getUseremail([$notifyto['auditor'], $notifyto['auditee']]);
-                Mail::to($officer_email)->queue(new AuditResheduleReject($details));
-            }
-            $img = asset('assets/images/notifcation.png');
-            $notificationMessage = getUsername($details['fk_uh_login_id']) ;
-            if ($rescheduleAction === "Reschedule") {
-                $notificationMessage .= 'Audit Plan has been "Rescheduled" from start date ' . $request->pre_start_date . ' to ' . $request->start_date . ' and end date ' .  $request->pre_end_date  .  ' to ' .  $request->end_date;
-            } else {
-                $notificationMessage .= 'Rejected for Rescheduling';
-            }
-            $notificationData = [
-                'notification_type' => 1,
-                'module_type' => 5,
-                'notification_message' => $message,
-                'mobile_notification' => json_encode([
-                    'title' => $message,
-                    'message' => $notificationMessage,
-                    'icon' => $img,
-                    'module' => 1,
-                    'style' => 'font-size: 1rem;',
-                ]),
-                'web_link' => admin_url('audit/report/' . encryptId($notfid)),
-                'assigned_user' => implode(',', [$notifyto['auditor'], $notifyto['auditee']]),
-                'updated_by' => Auth::id(),
-            ];
-            notificationSave($notificationData);
+                $notifyto = $this->audit_report->find($id);
+                // Notification
+                $notfid = $details['fk_audit_plan_id'];
+                if ($rescheduleAction === "Reschedule") {
+                    $message = 'Audit Plan has been "Rescheduled" Details are as follows:';
+                    $officer_email = getUseremail([$notifyto['auditor'], $notifyto['auditee']]);
+                    Mail::to($officer_email)->queue(new AuditReshedule($details));
+                } else {
+                    $message = 'Rejected for Rescheduling';
+                    $officer_email = getUseremail([$notifyto['auditor'], $notifyto['auditee']]);
+                    Mail::to($officer_email)->queue(new AuditResheduleReject($details));
+                }
+                $img = asset('assets/images/notifcation.png');
+                $notificationMessage = getUsername($details['fk_uh_login_id']);
+                if ($rescheduleAction === "Reschedule") {
+                    $notificationMessage .= 'Audit Plan has been "Rescheduled" from start date ' . $request->pre_start_date . ' to ' . $request->start_date . ' and end date ' .  $request->pre_end_date  .  ' to ' .  $request->end_date;
+                } else {
+                    $notificationMessage .= 'Rejected for Rescheduling';
+                }
+                $notificationData = [
+                    'notification_type' => 1,
+                    'module_type' => 5,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode([
+                        'title' => $message,
+                        'message' => $notificationMessage,
+                        'icon' => $img,
+                        'module' => 1,
+                        'style' => 'font-size: 1rem;',
+                    ]),
+                    'web_link' => admin_url('audit/report/' . encryptId($notfid)),
+                    'assigned_user' => implode(',', [$notifyto['auditor'], $notifyto['auditee']]),
+                    'updated_by' => Auth::id(),
+                ];
+                notificationSave($notificationData);
                 Session::flash('success', 'Your data has been Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
@@ -829,59 +892,59 @@ class Audit_Report_Controller extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-            $data = $this->auditescalation_log->hodapproval($id);
-            $dataReport = $this->audit_report->hodappr_rejstatus($id);
-        // Notification
-            $details = [
-                'fk_audit_plan_id' => $request->audit_plan_auto_id,
-                'fk_uh_login_id' => $request->user_id,
-                'fk_uh_role_id' => $request->role_id,
-                'fk_uh_datetime' => $request->datetime,
-                'approval_type_id' => $data->approval_type_id,
-                'approver_des_id' => $data->approver_des_id,
-                'fk_assigner_datetime' => $data->fk_assigner_datetime,
-            ];
-            $notifyto=$this->audit_report->find( $id);
-            $auditplandata = $this->audit_plan->getplandata( $audit_fk_id);
-            $plant_head_role=ROLE_PLANTHEAD;
-            $plant_id = $auditplandata->audit_loc_id;
-            $plantheads = getPlantHead($plant_id, $plant_head_role);
-            $ids = array_map(function ($item) {
-                return $item->id;
-            }, $plantheads);
-            $notid = $details['fk_audit_plan_id'];
-            if ($request->approve == "Approve") {
-                $message = 'Audit plan has been Approved by the Department Head, Waiting For Plant Head Approval. Details are as follows:';
-                $assigned_user = implode(',', $ids);
-            } else {
-                $message = 'Audit Plan has been Rejected by the Department Head, Details are as follows:';
-                $assigned_user = implode(',', [$notifyto['auditor'], $notifyto['auditee']]);
-            }
-            $officer_email = getUseremail([$assigned_user]);
-            Mail::to($officer_email)->queue(new AuditHodApproval($details));
-            $img = asset('assets/images/notifcation.png');
-            $notificationMessage = getUsername($details['fk_uh_login_id']);
-            if ($request->approve == "Approve") {
-                $notificationMessage .= ' Audit plan has been Approved by the Department Head';
-            } else {
-                $notificationMessage .= ' Audit Plan has been Rejected by the Department Head';
-            }
-            $notificationData = [
-                'notification_type' => 1,
-                'module_type' => 5,
-                'notification_message' => $message,
-                'mobile_notification' => json_encode([
-                    'title' => $message,
-                    'message' => $notificationMessage,
-                    'icon' => $img,
-                    'module' => 1,
-                    'style' => 'font-size: 1rem;',
-                ]),
-                'web_link' => admin_url('audit/report/' . encryptId($notid)),
-                'assigned_user' => $assigned_user,
-                'updated_by' => Auth::id(),
-            ];
-            notificationSave($notificationData);
+                $data = $this->auditescalation_log->hodapproval($id);
+                $dataReport = $this->audit_report->hodappr_rejstatus($id);
+                // Notification
+                $details = [
+                    'fk_audit_plan_id' => $request->audit_plan_auto_id,
+                    'fk_uh_login_id' => $request->user_id,
+                    'fk_uh_role_id' => $request->role_id,
+                    'fk_uh_datetime' => $request->datetime,
+                    'approval_type_id' => $data->approval_type_id,
+                    'approver_des_id' => $data->approver_des_id,
+                    'fk_assigner_datetime' => $data->fk_assigner_datetime,
+                ];
+                $notifyto = $this->audit_report->find($id);
+                $auditplandata = $this->audit_plan->getplandata($audit_fk_id);
+                $plant_head_role = ROLE_PLANTHEAD;
+                $plant_id = $auditplandata->audit_loc_id;
+                $plantheads = getPlantHead($plant_id, $plant_head_role);
+                $ids = array_map(function ($item) {
+                    return $item->id;
+                }, $plantheads);
+                $notid = $details['fk_audit_plan_id'];
+                if ($request->approve == "Approve") {
+                    $message = 'Audit plan has been Approved by the Department Head, Waiting For Plant Head Approval. Details are as follows:';
+                    $assigned_user = implode(',', $ids);
+                } else {
+                    $message = 'Audit Plan has been Rejected by the Department Head, Details are as follows:';
+                    $assigned_user = implode(',', [$notifyto['auditor'], $notifyto['auditee']]);
+                }
+                $officer_email = getUseremail([$assigned_user]);
+                Mail::to($officer_email)->queue(new AuditHodApproval($details));
+                $img = asset('assets/images/notifcation.png');
+                $notificationMessage = getUsername($details['fk_uh_login_id']);
+                if ($request->approve == "Approve") {
+                    $notificationMessage .= ' Audit plan has been Approved by the Department Head';
+                } else {
+                    $notificationMessage .= ' Audit Plan has been Rejected by the Department Head';
+                }
+                $notificationData = [
+                    'notification_type' => 1,
+                    'module_type' => 5,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode([
+                        'title' => $message,
+                        'message' => $notificationMessage,
+                        'icon' => $img,
+                        'module' => 1,
+                        'style' => 'font-size: 1rem;',
+                    ]),
+                    'web_link' => admin_url('audit/report/' . encryptId($notid)),
+                    'assigned_user' => $assigned_user,
+                    'updated_by' => Auth::id(),
+                ];
+                notificationSave($notificationData);
                 Session::flash('success', 'Your data has been Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
@@ -910,59 +973,59 @@ class Audit_Report_Controller extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-            $data = $this->auditescalation_log->plantheadapproval($id);
-            $dataReport = $this->audit_report->plantheadappr_rejstatus($id);
-            // Notification
-            $details = [
-                'fk_audit_plan_id' => $request->audit_plan_auto_id,
-                'fk_uh_login_id' => $request->user_id,
-                'fk_uh_role_id' => $request->role_id,
-                'fk_uh_datetime' => $request->datetime,
-                'approval_type_id' => $data->approval_type_id,
-                'approver_des_id' => $data->approver_des_id,
-                'fk_approver_app_desc' => $data->fk_approver_app_desc,
-                'fk_assigner_datetime' => $data->fk_assigner_datetime,
-            ];
-            $notifyto=$this->audit_report->find( $id);
-            $dept_head_role=ROLE_DEPT_HEAD;
-            $dept_id = $notifyto->audit_dept_id;
-            $deptheads = getDeptHead($dept_id, $dept_head_role);
-            $ids = array_map(function ($item) {
-                return $item->id;
-            }, $deptheads);
-            $notid = $details['fk_audit_plan_id'];
-            if ($request->approve == "Approve") {
-                $message = 'Audit plan has been Approved by the Plant Head. Details are as follows:';
-                $assigned_user = implode(',', [$notifyto['auditor'], $notifyto['auditee']]);
-            } else {
-                $message = 'Audit Plan has been Rejected by the Plant Head, Details are as follows:';
-                $assigned_user = implode(',', $ids);
-            }
-            $officer_email = getUseremail([$assigned_user]);
-            Mail::to($officer_email)->queue(new AuditPlantHeadApproval($details));
-            $img = asset('assets/images/notifcation.png');
-            $notificationMessage = getUsername($details['fk_uh_login_id']);
-            if ($request->approve == "Approve") {
-                $notificationMessage .= 'Audit plan has been Approved by the Plant Head';
-            } else {
-                $notificationMessage .= 'Audit Plan has been Rejected by the Plant Head';
-            }
-            $notificationData = [
-                'notification_type' => 1,
-                'module_type' => 5,
-                'notification_message' => $message,
-                'mobile_notification' => json_encode([
-                    'title' => $message,
-                    'message' => $notificationMessage,
-                    'icon' => $img,
-                    'module' => 1,
-                    'style' => 'font-size: 1rem;',
-                ]),
-                'web_link' => admin_url('audit/report/' . encryptId($notid)),
-                'assigned_user' => $assigned_user,
-                'updated_by' => Auth::id(),
-            ];
-            notificationSave($notificationData);
+                $data = $this->auditescalation_log->plantheadapproval($id);
+                $dataReport = $this->audit_report->plantheadappr_rejstatus($id);
+                // Notification
+                $details = [
+                    'fk_audit_plan_id' => $request->audit_plan_auto_id,
+                    'fk_uh_login_id' => $request->user_id,
+                    'fk_uh_role_id' => $request->role_id,
+                    'fk_uh_datetime' => $request->datetime,
+                    'approval_type_id' => $data->approval_type_id,
+                    'approver_des_id' => $data->approver_des_id,
+                    'fk_approver_app_desc' => $data->fk_approver_app_desc,
+                    'fk_assigner_datetime' => $data->fk_assigner_datetime,
+                ];
+                $notifyto = $this->audit_report->find($id);
+                $dept_head_role = ROLE_DEPT_HEAD;
+                $dept_id = $notifyto->audit_dept_id;
+                $deptheads = getDeptHead($dept_id, $dept_head_role);
+                $ids = array_map(function ($item) {
+                    return $item->id;
+                }, $deptheads);
+                $notid = $details['fk_audit_plan_id'];
+                if ($request->approve == "Approve") {
+                    $message = 'Audit plan has been Approved by the Plant Head. Details are as follows:';
+                    $assigned_user = implode(',', [$notifyto['auditor'], $notifyto['auditee']]);
+                } else {
+                    $message = 'Audit Plan has been Rejected by the Plant Head, Details are as follows:';
+                    $assigned_user = implode(',', $ids);
+                }
+                $officer_email = getUseremail([$assigned_user]);
+                Mail::to($officer_email)->queue(new AuditPlantHeadApproval($details));
+                $img = asset('assets/images/notifcation.png');
+                $notificationMessage = getUsername($details['fk_uh_login_id']);
+                if ($request->approve == "Approve") {
+                    $notificationMessage .= 'Audit plan has been Approved by the Plant Head';
+                } else {
+                    $notificationMessage .= 'Audit Plan has been Rejected by the Plant Head';
+                }
+                $notificationData = [
+                    'notification_type' => 1,
+                    'module_type' => 5,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode([
+                        'title' => $message,
+                        'message' => $notificationMessage,
+                        'icon' => $img,
+                        'module' => 1,
+                        'style' => 'font-size: 1rem;',
+                    ]),
+                    'web_link' => admin_url('audit/report/' . encryptId($notid)),
+                    'assigned_user' => $assigned_user,
+                    'updated_by' => Auth::id(),
+                ];
+                notificationSave($notificationData);
                 Session::flash('success', 'Your data has been Updated successfully!');
             } catch (Exception $ex) {
                 dd($ex);
@@ -981,14 +1044,14 @@ class Audit_Report_Controller extends Controller
             $audit_plan_auto_id = decryptId($request->audit_plan_auto_id);
             $AuditReportData = $this->audit_report->find($audit_plan_auto_id);
             $Auditfkid = $AuditReportData->audit_fk_id;
-            $AuditPlanData= $this->audit_plan->find($Auditfkid);
+            $AuditPlanData = $this->audit_plan->find($Auditfkid);
             $AuditorApprovalDetails = $this->auditapproval_log->getapprovaldata($audit_plan_auto_id);
-            $CaDetails= $this->atar->find($audit_plan_auto_id);
-            $DeptapprovalDetails=$this->auditescalation_log->getdeptapprovdata($audit_plan_auto_id);
-            $PlantapprovalDetails=$this->auditescalation_log->getplantapprovdata($audit_plan_auto_id);
-            $audit_ca= $this->atar->getdata($audit_plan_auto_id);
-            $audit_other_recom_rep= $this->atar_other->recom_rep_getdata($audit_plan_auto_id);
-            $audit_other_folow_rep= $this->atar_other->folow_rep_getdata($audit_plan_auto_id);
+            $CaDetails = $this->atar->find($audit_plan_auto_id);
+            $DeptapprovalDetails = $this->auditescalation_log->getdeptapprovdata($audit_plan_auto_id);
+            $PlantapprovalDetails = $this->auditescalation_log->getplantapprovdata($audit_plan_auto_id);
+            $audit_ca = $this->atar->getdata($audit_plan_auto_id);
+            $audit_other_recom_rep = $this->atar_other->recom_rep_getdata($audit_plan_auto_id);
+            $audit_other_folow_rep = $this->atar_other->folow_rep_getdata($audit_plan_auto_id);
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);

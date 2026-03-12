@@ -818,7 +818,7 @@
 
                             <td class="label">
                                 @if ($approval->approval_type_id == 6)
-                                    Stoped Reason
+                                    Stopped Reason
                                 @elseif ($approval->approval_type_id == 5)
                                     Closed Reason
                                 @elseif ($approval->approval_type_id == 7)
