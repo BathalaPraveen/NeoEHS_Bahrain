@@ -1065,11 +1065,14 @@
                                                                 @dd($details['IncidentInvestigationData']['AssetAllDetails']);
                                                                 --}}
                                                             @for ($i = 0; $i < $assetCount; $i++)
+                                                            @php
+                                                                $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
+                                                            @endphp
                                                                 <tbody id="uniqAsstId{{ $i }}">
                                                                 <tr id="RowAsset{{ $i }}">
                                                                     <td>
-                                                                        <label>Estimated Cost of Damage <span
-                                                                                class="text-danger">*</span></label>
+                                                                    <label>Estimated Cost of Damage {!! $showAsterisk !!}</label>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetEstimate]"
                                                                             class="form-control assetEstimate"
@@ -1078,9 +1081,8 @@
                                                                             value="{{ $details['AssetAllDetails'][$i]['est_cost_of_damage'] ?? '' }}">
                                                                     </td>
                                                                     <td>
-                                                                        <label>Name of Operator/Driver/Vessel
-                                                                            Master <span
-                                                                                class="text-danger">*</span></label><br>
+                                                                     <label>Name of Operator/Driver/Vessel Master {!! $showAsterisk !!}</label><br>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetNameOfOperator]"
                                                                             class="form-control assetNameOfOperator"
@@ -1088,8 +1090,8 @@
                                                                             value="{{ $details['AssetAllDetails'][$i]['name_of_operator_driver_master'] ?? '' }}">
                                                                     </td>
                                                                     <td>
-                                                                        <label>Phone No <span
-                                                                                class="text-danger">*</span></label><br>
+                                                                    <label>Phone No {!! $showAsterisk !!}</label><br>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetPhone]"
                                                                             class="form-control assetPhone"
@@ -1098,9 +1100,8 @@
                                                                             value="{{ $details['AssetAllDetails'][$i]['phone_no'] ?? '' }}">
                                                                     </td>
                                                                     <td>
-                                                                        <label class="OwnerClass">Owner/Company
-                                                                            Name <span
-                                                                                class="text-danger">*</span></label><br><br>
+                                                                     <label class="OwnerClass">Owner/Company Name {!! $showAsterisk !!}</label><br>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetOwner]"
                                                                             class="form-control assetOwner"
@@ -1109,8 +1110,8 @@
                                                                             value="{{ $details['AssetAllDetails'][$i]['owner_comp_name'] ?? '' }}">
                                                                     </td>
                                                                     <td>
-                                                                        <label>Plate No <span
-                                                                                class="text-danger">*</span></label><br>
+                                                                     <label>Plate No {!! $showAsterisk !!}</label><br>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetPlate]"
                                                                             class="form-control assetPlate"
@@ -1121,8 +1122,8 @@
                                                                 </tr>
                                                                 <tr id="RowAsset{{ $i }}">
                                                                     <td colspan="4">
-                                                                        <label>Description <span
-                                                                                class="text-danger">*</span></label>
+                                                                        <label>Description {!! $showAsterisk !!}</label>
+
                                                                         <textarea class="form-control assetDescription" name="assetDatas[{{ $i }}][assetDescription]"
                                                                             id="assetDescription{{ $i }}">{{ $details['AssetAllDetails'][$i]['description'] ?? '' }}</textarea>
                                                                     </td>
@@ -1566,18 +1567,20 @@
                                                         @endphp
 
                                                         @for ($i = 0; $i < $n; $i++)
+                                                        @php
+                                                            $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
+                                                        @endphp
                                                             <tr id="RowActionPlan{{ $i }}">
                                                             <td>
-                                                                <label>Corrective / Preventive <span
-                                                                        class="text-danger">*</span></label>
+                                                                            <label>Corrective / Preventive {!! $showAsterisk !!}</label>
+
                                                                   <textarea cols="5" rows="2" class="form-control activePreventive"
                                                                 name="activePlanDatas[{{ $i }}][activePreventive]" 
                                                                 id="activePreventive{{ $i }}">{{ trim($details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '') }}</textarea>
                                                             </td>
 
                                                             <td>
-                                                                <label>Responsibility (by whom?) <span
-                                                                        class="text-danger">*</span></label>
+                                                                 <label>Responsibility (by whom?) {!! $showAsterisk !!}</label>
                                                                 <select
                                                                     class="form-control activeResponName select2"
                                                                     name="activePlanDatas[{{ $i }}][activeResponName]">
@@ -1596,8 +1599,7 @@
                                                             </td>
 
                                                             <td>
-                                                                <label>Date by when <span
-                                                                        class="text-danger">*</span></label>
+                                                                 <label>Responsibility (by whom?) {!! $showAsterisk !!}</label>
                                                                 <input type="text"
                                                                     name="activePlanDatas[{{ $i }}][activeDate]"
                                                                     class="form-control datepick"
@@ -1661,10 +1663,12 @@
                                                         : 1;
                                                         @endphp
                                                         @for ($i = 0; $i < $n; $i++)
+                                                            @php
+                                                                $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
+                                                            @endphp
                                                             <tr id="RowAttach{{ $i }}">
                                                             <td width="40%">
-                                                                <label>File <span
-                                                                        class="text-danger">*</span></label>
+                                                                <label>File {!! $showAsterisk !!}</label>
                                                                 <div class="form-group form-input">
                                                                     <div class="fileinput fileinput-new mb-0"
                                                                         data-provides="fileinput">
@@ -1757,8 +1761,7 @@
                                                             </td>
 
                                                             <td width="50%">
-                                                                <label>Description <span
-                                                                        class="text-danger">*</span></label>
+                                                                 <label>Description {!! $showAsterisk !!}</label>
                                                                 <textarea class="form-control" name="attachments[{{ $i }}][description]" rows="4"
                                                                     placeholder="Enter file description...">{{ $details['attachAllDetail'][$i]['description'] ?? '' }}</textarea>
                                                                 {{-- @dd($details['attachAllDetail']); --}}
