@@ -239,8 +239,8 @@
         </div>
     </div>
 @stop
-    @push('script')
-        <script type="text/javascript">
+@push('script')
+    <script type="text/javascript">
         $('#start_date').datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
@@ -251,817 +251,817 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-            $(document).ready(function() {
-                ProjectDisplayDashboardCount();
-                DisplayProjectCalendar();
-                DisplayProjectMonthCount();
-                ProjectDisplayStatusCount();
-                DisplayTaskMonthCount();
-                DisplayTaskStatusCount();
+        $(document).ready(function() {
+            ProjectDisplayDashboardCount();
+            DisplayProjectCalendar();
+            DisplayProjectMonthCount();
+            ProjectDisplayStatusCount();
+            DisplayTaskMonthCount();
+            DisplayTaskStatusCount();
+        });
+
+        function ProjectDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",start_date = "", end_date = "") {
+
+            var url = "{{ admin_url('project_management/dashboard/ProjectDisplayCardDashboard') }}";
+
+            // Reset UI
+
+            $('#project_pending_count').html(
+                'Closure Percentage <span class="text-success font-14">0.00</span>%'
+            );
+            $('#task_pending_count').html(
+                'Closure Percentage <span class="text-success font-14">0.00</span>%'
+            );
+
+            $.ajax({
+                type: 'get',
+                url: url,
+                data: {
+                    company_id: company_id,
+                    location_id: location_id,
+                    unit_id: unit_id,
+                    department_id: department_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                },
+                cache: false,
+                success: function(response) {
+                    console.log(response);
+
+                    /* ---------------- PROJECT CARD ---------------- */
+                    if (response.ProjectStatus) {
+                        let ps = response.ProjectStatus;
+
+                        let projectTotal = parseInt(ps.project_total) || 0;
+                        let projectCompleted = parseInt(ps.project_pending_count) || 0;
+
+                        let projectClosure = projectTotal > 0 ?
+                            ((projectCompleted / projectTotal) * 100).toFixed(2) :
+                            '0.00';
+
+                        $('#project_total').html(projectTotal);
+                        $('#project_pending_count').html(
+                            'Closure Percentage <span class="text-success font-14">' +
+                            projectClosure +
+                            '</span>%'
+                        );
+                    }
+
+                    /* ---------------- TASK CARD ---------------- */
+                    if (response.TaskStatus) {
+                        let ts = response.TaskStatus;
+
+                        let taskTotal = parseInt(ts.task_total) || 0;
+                        let taskCompleted = parseInt(ts.task_pending_count) || 0;
+
+                        let taskClosure = taskTotal > 0 ?
+                            ((taskCompleted / taskTotal) * 100).toFixed(2) :
+                            '0.00';
+
+                        $('#task_total').html(taskTotal);
+                        $('#task_pending_count').html(
+                            'Closure Percentage <span class="text-success font-14">' +
+                            taskClosure +
+                            '</span>%'
+                        );
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error fetching data: ", error);
+                }
             });
+        }
 
-            function ProjectDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",start_date = "", end_date = "") {
+        var projectCalendar = null;
 
-                var url = "{{ admin_url('project_management/dashboard/ProjectDisplayCardDashboard') }}";
+        function DisplayProjectCalendar(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
 
-                // Reset UI
+            var url = "{{ admin_url('project_management/dashboard/ProjectCalendar') }}";
 
-                $('#project_pending_count').html(
-                    'Closure Percentage <span class="text-success font-14">0.00</span>%'
-                );
-                $('#task_pending_count').html(
-                    'Closure Percentage <span class="text-success font-14">0.00</span>%'
-                );
+            $('#projectCalendar').html('');
 
-                $.ajax({
-                    type: 'get',
-                    url: url,
-                    data: {
-                        company_id: company_id,
-                        location_id: location_id,
-                        unit_id: unit_id,
-                        department_id: department_id,
-                        start_date: start_date,
-                        end_date: end_date,
-                    },
-                    cache: false,
-                    success: function(response) {
-                        console.log(response);
-
-                        /* ---------------- PROJECT CARD ---------------- */
-                        if (response.ProjectStatus) {
-                            let ps = response.ProjectStatus;
-
-                            let projectTotal = parseInt(ps.project_total) || 0;
-                            let projectCompleted = parseInt(ps.project_pending_count) || 0;
-
-                            let projectClosure = projectTotal > 0 ?
-                                ((projectCompleted / projectTotal) * 100).toFixed(2) :
-                                '0.00';
-
-                            $('#project_total').html(projectTotal);
-                            $('#project_pending_count').html(
-                                'Closure Percentage <span class="text-success font-14">' +
-                                projectClosure +
-                                '</span>%'
-                            );
-                        }
-
-                        /* ---------------- TASK CARD ---------------- */
-                        if (response.TaskStatus) {
-                            let ts = response.TaskStatus;
-
-                            let taskTotal = parseInt(ts.task_total) || 0;
-                            let taskCompleted = parseInt(ts.task_pending_count) || 0;
-
-                            let taskClosure = taskTotal > 0 ?
-                                ((taskCompleted / taskTotal) * 100).toFixed(2) :
-                                '0.00';
-
-                            $('#task_total').html(taskTotal);
-                            $('#task_pending_count').html(
-                                'Closure Percentage <span class="text-success font-14">' +
-                                taskClosure +
-                                '</span>%'
-                            );
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("Error fetching data: ", error);
-                    }
-                });
+            if (projectCalendar) {
+                projectCalendar.destroy();
+                projectCalendar = null;
             }
 
-            var projectCalendar = null;
+            $.ajax({
+                type: 'GET',
+                url: url,
+                data: {
+                    company_id: company_id,
+                    location_id: location_id,
+                    unit_id: unit_id,
+                    department_id: department_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                },
+                dataType: 'json',
+                success: function(events) {
 
-            function DisplayProjectCalendar(company_id = "", location_id = "", unit_id = "", department_id = "",
-            start_date = "", end_date = "") {
-
-                var url = "{{ admin_url('project_management/dashboard/ProjectCalendar') }}";
-
-                $('#projectCalendar').html('');
-
-                if (projectCalendar) {
-                    projectCalendar.destroy();
-                    projectCalendar = null;
-                }
-
-                $.ajax({
-                    type: 'GET',
-                    url: url,
-                    data: {
-                        company_id: company_id,
-                        location_id: location_id,
-                        unit_id: unit_id,
-                        department_id: department_id,
-                        start_date: start_date,
-                        end_date: end_date,
-                    },
-                    dataType: 'json',
-                    success: function(events) {
-
-                        if (!events || events.length === 0) {
-                            $('#projectCalendar').html(`
-                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
-                    </div>
-                `);
-                            return;
-                        }
-
-                        projectCalendar = new FullCalendar.Calendar(
-                            document.getElementById('projectCalendar'), {
-                                initialView: 'dayGridMonth',
-                                height: 'auto',          // 👈 KEY
-                                expandRows: true,        // fill available space
-                                contentHeight: 'auto',   // no internal scroll
-                                aspectRatio: 1.8,        // optional: controls height/width ratio
-                                headerToolbar: {
-                                    left: 'prev,next today',
-                                    center: 'title',
-                                    right: ''
-                                },
-                                events: events,
-                                eventClick: function(info) {
-                                    info.jsEvent.preventDefault();
-                                    let clickedDate = info.event.startStr;
-
-                                    let params = new URLSearchParams({
-                                        calendar_date: clickedDate,
-                                        company: company_id,
-                                        location: location_id,
-                                        unit: unit_id,
-                                        department: department_id,
-                                        start_date: start_date,
-                                        end_date: end_date,
-                                    });
-
-                                    window.location.href =
-                                        "{{ admin_url('project_management/project/list') }}" +
-                                        info.event.id + '?' + params.toString();
-                                }
-                            }
-                        );
-
-                        projectCalendar.render();
-                    },
-                    error: function(xhr) {
-                        console.error("Calendar error:", xhr.responseText);
-                        $('#projectCalendar').html(
-                            "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
-                        );
+                    if (!events || events.length === 0) {
+                        $('#projectCalendar').html(`
+                <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                    No Data Found
+                </div>
+            `);
+                        return;
                     }
-                });
+
+                    projectCalendar = new FullCalendar.Calendar(
+                        document.getElementById('projectCalendar'), {
+                            initialView: 'dayGridMonth',
+                            height: 'auto',          // 👈 KEY
+                            expandRows: true,        // fill available space
+                            contentHeight: 'auto',   // no internal scroll
+                            aspectRatio: 1.8,        // optional: controls height/width ratio
+                            headerToolbar: {
+                                left: 'prev,next today',
+                                center: 'title',
+                                right: ''
+                            },
+                            events: events,
+                            eventClick: function(info) {
+                                info.jsEvent.preventDefault();
+                                let clickedDate = info.event.startStr;
+
+                                let params = new URLSearchParams({
+                                    calendar_date: clickedDate,
+                                    company: company_id,
+                                    location: location_id,
+                                    unit: unit_id,
+                                    department: department_id,
+                                    start_date: start_date,
+                                    end_date: end_date,
+                                });
+
+                                window.location.href =
+                                    "{{ admin_url('project_management/project/list') }}" +
+                                    info.event.id + '?' + params.toString();
+                            }
+                        }
+                    );
+
+                    projectCalendar.render();
+                },
+                error: function(xhr) {
+                    console.error("Calendar error:", xhr.responseText);
+                    $('#projectCalendar').html(
+                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    );
+                }
+            });
+        }
+
+        var projectMonthChart = null;
+
+        function DisplayProjectMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
+
+            var url = "{{ admin_url('project_management/dashboard/ProjectMonthCount') }}";
+
+            // Clear container
+            $('#projectMonth').html('');
+
+            // Destroy old chart if exists
+            if (projectMonthChart) {
+                projectMonthChart.destroy();
+                projectMonthChart = null;
             }
 
-            var projectMonthChart = null;
+            $.ajax({
+                type: 'GET',
+                url: url,
+                data: {
+                    company_id: company_id,
+                    location_id: location_id,
+                    unit_id: unit_id,
+                    department_id: department_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                },
+                dataType: 'json',
+                success: function(formattedData) {
 
-            function DisplayProjectMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
-            start_date = "", end_date = "") {
+                    // No data case
+                    if (
+                        !formattedData ||
+                        !formattedData.series ||
+                        formattedData.series[0].data.every(v => v === 0)
+                    ) {
+                        $('#projectMonth').html(`
+                        <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                            No Data Found
+                        </div>
+                    `);
+                        return;
+                    }
 
-                var url = "{{ admin_url('project_management/dashboard/ProjectMonthCount') }}";
-
-                // Clear container
-                $('#projectMonth').html('');
-
-                // Destroy old chart if exists
-                if (projectMonthChart) {
-                    projectMonthChart.destroy();
-                    projectMonthChart = null;
-                }
-
-                $.ajax({
-                    type: 'GET',
-                    url: url,
-                    data: {
-                        company_id: company_id,
-                        location_id: location_id,
-                        unit_id: unit_id,
-                        department_id: department_id,
-                        start_date: start_date,
-                        end_date: end_date,
-                    },
-                    dataType: 'json',
-                    success: function(formattedData) {
-
-                        // No data case
-                        if (
-                            !formattedData ||
-                            !formattedData.series ||
-                            formattedData.series[0].data.every(v => v === 0)
-                        ) {
-                            $('#projectMonth').html(`
-                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
-                            </div>
-                        `);
-                            return;
-                        }
-
-                        projectMonthChart = new ApexCharts(
-                            document.querySelector("#projectMonth"), {
-                                chart: {
-                                    type: 'bar',
-                                    height: 320,
-                                    toolbar: {
-                                        show: true
-                                    },
-                                    events: {
-                                        dataPointSelection: function(event, chartContext, config) {
-                                            let index = config.dataPointIndex;
-                                            if (index < 0) return;
-
-                                            let months = formattedData.months || [];
-                                            let count = formattedData.series[0].data[index];
-
-                                            if (!months[index] || count === 0) return;
-
-                                            let params = new URLSearchParams({
-                                                month: months[index],
-                                                company: company_id,
-                                                location: location_id,
-                                                unit: unit_id,
-                                                department: department_id,
-                                                start_date: start_date,
-                                                end_date: end_date,
-                                            });
-
-                                            window.location.href =
-                                                "{{ admin_url('project_management/project/list') }}?" +
-                                                params.toString();
-                                        }
-                                    }
+                    projectMonthChart = new ApexCharts(
+                        document.querySelector("#projectMonth"), {
+                            chart: {
+                                type: 'bar',
+                                height: 320,
+                                toolbar: {
+                                    show: true
                                 },
-                                series: formattedData.series,
-                                xaxis: {
-                                    categories: formattedData.categories
-                                },
-                                plotOptions: {
-                                    bar: {
-                                        borderRadius: 4,
-                                        horizontal: false
-                                    }
-                                },
-                                legend: {
-                                    position: 'bottom'
-                                },
-                                colors: ['#536bf5'],
-                                dataLabels: {
-                                    enabled: false
-                                },
-                                tooltip: {
-                                    y: {
-                                        formatter: val => val + " Projects"
+                                events: {
+                                    dataPointSelection: function(event, chartContext, config) {
+                                        let index = config.dataPointIndex;
+                                        if (index < 0) return;
+
+                                        let months = formattedData.months || [];
+                                        let count = formattedData.series[0].data[index];
+
+                                        if (!months[index] || count === 0) return;
+
+                                        let params = new URLSearchParams({
+                                            month: months[index],
+                                            company: company_id,
+                                            location: location_id,
+                                            unit: unit_id,
+                                            department: department_id,
+                                            start_date: start_date,
+                                            end_date: end_date,
+                                        });
+
+                                        window.location.href =
+                                            "{{ admin_url('project_management/project/list') }}?" +
+                                            params.toString();
                                     }
                                 }
+                            },
+                            series: formattedData.series,
+                            xaxis: {
+                                categories: formattedData.categories
+                            },
+                            plotOptions: {
+                                bar: {
+                                    borderRadius: 4,
+                                    horizontal: false
+                                }
+                            },
+                            legend: {
+                                position: 'bottom'
+                            },
+                            colors: ['#536bf5'],
+                            dataLabels: {
+                                enabled: false
+                            },
+                            tooltip: {
+                                y: {
+                                    formatter: val => val + " Projects"
+                                }
                             }
-                        );
+                        }
+                    );
 
-                        projectMonthChart.render();
-                    },
-                    error: function(xhr) {
-                        console.error("AJAX error:", xhr.responseText);
-                        $('#projectMonth').html(
-                            "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
-                        );
-                    }
-                });
+                    projectMonthChart.render();
+                },
+                error: function(xhr) {
+                    console.error("AJAX error:", xhr.responseText);
+                    $('#projectMonth').html(
+                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    );
+                }
+            });
+        }
+
+        var projectStatusChart = null;
+
+        function ProjectDisplayStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
+
+            var url = "{{ admin_url('project_management/dashboard/ProjectStatusCount') }}";
+
+            // Reset UI
+            $('#projectStatus').html(
+                ""
+            );
+
+            // Destroy old chart
+            if (projectStatusChart) {
+                projectStatusChart.destroy();
+                projectStatusChart = null;
             }
 
-            var projectStatusChart = null;
+            $.ajax({
+                type: 'get',
+                url: url,
+                data: {
+                    company_id: company_id,
+                    location_id: location_id,
+                    unit_id: unit_id,
+                    department_id: department_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                },
+                cache: false,
+                success: function(response) {
+                    console.log(response);
 
-            function ProjectDisplayStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
-            start_date = "", end_date = "") {
-
-                var url = "{{ admin_url('project_management/dashboard/ProjectStatusCount') }}";
-
-                // Reset UI
-                $('#projectStatus').html(
-                    ""
-                );
-
-                // Destroy old chart
-                if (projectStatusChart) {
-                    projectStatusChart.destroy();
-                    projectStatusChart = null;
-                }
-
-                $.ajax({
-                    type: 'get',
-                    url: url,
-                    data: {
-                        company_id: company_id,
-                        location_id: location_id,
-                        unit_id: unit_id,
-                        department_id: department_id,
-                        start_date: start_date,
-                        end_date: end_date,
-                    },
-                    cache: false,
-                    success: function(response) {
-                        console.log(response);
-
-                        if (!response || !response.status_data || response.status_data.length === 0) {
-                            $('#projectStatus').html(
-                                "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
-                            );
-                            return;
-                        }
-
-                        let labels = response.status_data.map(item => item.status);
-                        let values = response.status_data.map(item => Number(item.count));
-
-                        let statusMap = {
-                            'Scheduled': 1,
-                            'In Progress': 2,
-                            'Completed': 3,
-                            'Overdue': 4
-                        };
-
-                        projectStatusChart = new ApexCharts(
-                            document.querySelector("#projectStatus"), {
-                                chart: {
-                                    type: 'pie',
-                                    height: 300,
-                                    events: {
-                                        dataPointSelection: function(event, chartContext, config) {
-
-                                            let selectedStatus =
-                                                chartContext.w.globals.labels[config.dataPointIndex];
-
-                                            let project_status = statusMap[selectedStatus] ?? '';
-
-                                            let params = new URLSearchParams({
-                                                project_status: project_status,
-                                                company: company_id,
-                                                location: location_id,
-                                                unit: unit_id,
-                                                department: department_id,
-                                                start_date: start_date,
-                                                end_date: end_date,
-                                            });
-
-                                            window.location.href =
-                                                "{{ admin_url('project_management/project/list') }}?" +
-                                                params.toString();
-                                        }
-                                    }
-                                },
-                                labels: labels,
-                                series: values,
-                                legend: {
-                                    position: 'bottom'
-                                },
-                                colors: ['#3498db', '#f1c40f', '#2ecc71', '#e74c3c'],
-                                tooltip: {
-                                    y: {
-                                        formatter: val => val + " Projects"
-                                    }
-                                }
-                            }
-                        );
-
-                        projectStatusChart.render();
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("Error fetching status chart:", error);
+                    if (!response || !response.status_data || response.status_data.length === 0) {
                         $('#projectStatus').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
+                        return;
                     }
-                });
-            }
 
-            var taskMonthChart = null;
+                    let labels = response.status_data.map(item => item.status);
+                    let values = response.status_data.map(item => Number(item.count));
 
-            function DisplayTaskMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
-            start_date = "", end_date = "") {
+                    let statusMap = {
+                        'Scheduled': 1,
+                        'In Progress': 2,
+                        'Completed': 3,
+                        'Overdue': 4
+                    };
 
-                var url = "{{ admin_url('project_management/dashboard/TaskMonthCount') }}";
+                    projectStatusChart = new ApexCharts(
+                        document.querySelector("#projectStatus"), {
+                            chart: {
+                                type: 'pie',
+                                height: 300,
+                                events: {
+                                    dataPointSelection: function(event, chartContext, config) {
 
-                // Clear container
-                $('#taskMonthChart').html('');
+                                        let selectedStatus =
+                                            chartContext.w.globals.labels[config.dataPointIndex];
 
-                // Destroy old chart if exists
-                if (taskMonthChart) {
-                    taskMonthChart.destroy();
-                    taskMonthChart = null;
-                }
+                                        let project_status = statusMap[selectedStatus] ?? '';
 
-                $.ajax({
-                    type: 'GET',
-                    url: url,
-                    data: {
-                        company_id: company_id,
-                        location_id: location_id,
-                        unit_id: unit_id,
-                        department_id: department_id,
-                        start_date: start_date,
-                        end_date: end_date,
-                    },
-                    dataType: 'json',
-                    success: function(formattedData) {
+                                        let params = new URLSearchParams({
+                                            project_status: project_status,
+                                            company: company_id,
+                                            location: location_id,
+                                            unit: unit_id,
+                                            department: department_id,
+                                            start_date: start_date,
+                                            end_date: end_date,
+                                        });
 
-                        // No data case (SAME AS PROJECT)
-                        if (
-                            !formattedData ||
-                            !formattedData.series ||
-                            formattedData.series[0].data.every(v => v === 0)
-                        ) {
-                            $('#taskMonthChart').html(`
-                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
-                    </div>
-                `);
-                            return;
-                        }
-
-                        taskMonthChart = new ApexCharts(
-                            document.querySelector("#taskMonthChart"), {
-                                chart: {
-                                    type: 'bar',
-                                    height: 320,
-                                    toolbar: {
-                                        show: true
-                                    },
-                                    events: {
-                                        dataPointSelection: function(event, chartContext, config) {
-
-                                            let index = config.dataPointIndex;
-                                            if (index < 0) return;
-
-                                            let months = formattedData.months || [];
-                                            let count = formattedData.series[0].data[index];
-
-                                            if (!months[index] || count === 0) return;
-
-                                            let params = new URLSearchParams({
-                                                month: months[index],
-                                                company: company_id,
-                                                location: location_id,
-                                                unit: unit_id,
-                                                department: department_id,
-                                                start_date: start_date,
-                                                end_date: end_date,
-                                            });
-
-                                            window.location.href =
-                                                "{{ admin_url('project_management/task/list') }}?" +
-                                                params.toString();
-                                        }
-                                    }
-                                },
-                                series: formattedData.series,
-                                xaxis: {
-                                    categories: formattedData.categories
-                                },
-                                plotOptions: {
-                                    bar: {
-                                        borderRadius: 4,
-                                        horizontal: false
-                                    }
-                                },
-                                legend: {
-                                    position: 'bottom'
-                                },
-                                colors: ['#536bf5'],
-                                dataLabels: {
-                                    enabled: false
-                                },
-                                tooltip: {
-                                    y: {
-                                        formatter: val => val + " Tasks"
+                                        window.location.href =
+                                            "{{ admin_url('project_management/project/list') }}?" +
+                                            params.toString();
                                     }
                                 }
-                            }
-                        );
-
-                        taskMonthChart.render();
-                    },
-                    error: function(xhr) {
-                        console.error("AJAX error:", xhr.responseText);
-                        $('#taskMonthChart').html(
-                            "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
-                        );
-                    }
-                });
-            }
-
-            var taskStatusChart = null;
-
-            function DisplayTaskStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
-            start_date = "", end_date = "") {
-
-                let url = "{{ admin_url('project_management/dashboard/TaskStatusCount') }}";
-
-                // Loading UI
-                $('#taskStatus').html(
-                    ""
-                );
-
-                // Destroy old chart
-                if (taskStatusChart) {
-                    taskStatusChart.destroy();
-                    taskStatusChart = null;
-                }
-
-                $.ajax({
-                    type: 'GET',
-                    url: url,
-                    data: {
-                        company_id: company_id,
-                        location_id: location_id,
-                        unit_id: unit_id,
-                        department_id: department_id,
-                        start_date: start_date,
-                        end_date: end_date,
-                    },
-                    dataType: 'json',
-                    success: function(response) {
-
-                        if (!response || !response.status_data || response.status_data.length === 0) {
-                            $('#taskStatus').html(
-                                "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
-                            );
-                            return;
-                        }
-
-                        let labels = response.status_data.map(v => v.status);
-                        let values = response.status_data.map(v => Number(v.count));
-
-                        // Task status mapping (based on your system)
-                        let statusMap = {
-                            'Pending': 1,
-                            'Irrelevant': 2,
-                            'Approved & Closed': 3,
-                            'CA Pending': 4,
-                            'Waiting for Approval': 5,
-                            'Rejected': 7,
-                            'Overdue': 8,
-                            'Closed': 9
-                        };
-
-                        taskStatusChart = new ApexCharts(
-                            document.querySelector("#taskStatus"), {
-                                chart: {
-                                    type: 'pie',
-                                    height: '300',
-                                    events: {
-                                        dataPointSelection: function(event, chartContext, config) {
-
-                                            let selectedStatus =
-                                                chartContext.w.globals.labels[config.dataPointIndex];
-
-                                            let task_status = statusMap[selectedStatus] ?? '';
-
-                                            let params = new URLSearchParams({
-                                                task_status: task_status,
-                                                company: company_id,
-                                                location: location_id,
-                                                unit: unit_id,
-                                                department: department_id,
-                                                start_date: start_date,
-                                                end_date: end_date,
-                                            });
-
-                                            window.location.href =
-                                                "{{ admin_url('project_management/task/list') }}?" +
-                                                params.toString();
-                                        }
-                                    }
-                                },
-                                labels: labels,
-                                series: values,
-                                legend: {
-                                    position: 'bottom',
-                                    fontSize: '13px'
-                                },
-                                colors: [
-                                    '#f39c12', // Pending
-                                    '#9b59b6', // Irrelevant
-                                    '#2ecc71', // Approved & Closed
-                                    '#e67e22', // CA Pending
-                                    '#3498db', // Waiting
-                                    '#e74c3c', // Rejected
-                                    '#c0392b', // Overdue
-                                    '#27ae60' // Closed
-                                ],
-                                tooltip: {
-                                    y: {
-                                        formatter: val => val + " Tasks"
-                                    }
+                            },
+                            labels: labels,
+                            series: values,
+                            legend: {
+                                position: 'bottom'
+                            },
+                            colors: ['#3498db', '#f1c40f', '#2ecc71', '#e74c3c'],
+                            tooltip: {
+                                y: {
+                                    formatter: val => val + " Projects"
                                 }
                             }
-                        );
+                        }
+                    );
 
-                        taskStatusChart.render();
-                    },
-                    error: function(xhr) {
-                        console.error("Task status error:", xhr.responseText);
+                    projectStatusChart.render();
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error fetching status chart:", error);
+                    $('#projectStatus').html(
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                    );
+                }
+            });
+        }
+
+        var taskMonthChart = null;
+
+        function DisplayTaskMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
+
+            var url = "{{ admin_url('project_management/dashboard/TaskMonthCount') }}";
+
+            // Clear container
+            $('#taskMonthChart').html('');
+
+            // Destroy old chart if exists
+            if (taskMonthChart) {
+                taskMonthChart.destroy();
+                taskMonthChart = null;
+            }
+
+            $.ajax({
+                type: 'GET',
+                url: url,
+                data: {
+                    company_id: company_id,
+                    location_id: location_id,
+                    unit_id: unit_id,
+                    department_id: department_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                },
+                dataType: 'json',
+                success: function(formattedData) {
+
+                    // No data case (SAME AS PROJECT)
+                    if (
+                        !formattedData ||
+                        !formattedData.series ||
+                        formattedData.series[0].data.every(v => v === 0)
+                    ) {
+                        $('#taskMonthChart').html(`
+                <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                    No Data Found
+                </div>
+            `);
+                        return;
+                    }
+
+                    taskMonthChart = new ApexCharts(
+                        document.querySelector("#taskMonthChart"), {
+                            chart: {
+                                type: 'bar',
+                                height: 320,
+                                toolbar: {
+                                    show: true
+                                },
+                                events: {
+                                    dataPointSelection: function(event, chartContext, config) {
+
+                                        let index = config.dataPointIndex;
+                                        if (index < 0) return;
+
+                                        let months = formattedData.months || [];
+                                        let count = formattedData.series[0].data[index];
+
+                                        if (!months[index] || count === 0) return;
+
+                                        let params = new URLSearchParams({
+                                            month: months[index],
+                                            company: company_id,
+                                            location: location_id,
+                                            unit: unit_id,
+                                            department: department_id,
+                                            start_date: start_date,
+                                            end_date: end_date,
+                                        });
+
+                                        window.location.href =
+                                            "{{ admin_url('project_management/task/list') }}?" +
+                                            params.toString();
+                                    }
+                                }
+                            },
+                            series: formattedData.series,
+                            xaxis: {
+                                categories: formattedData.categories
+                            },
+                            plotOptions: {
+                                bar: {
+                                    borderRadius: 4,
+                                    horizontal: false
+                                }
+                            },
+                            legend: {
+                                position: 'bottom'
+                            },
+                            colors: ['#536bf5'],
+                            dataLabels: {
+                                enabled: false
+                            },
+                            tooltip: {
+                                y: {
+                                    formatter: val => val + " Tasks"
+                                }
+                            }
+                        }
+                    );
+
+                    taskMonthChart.render();
+                },
+                error: function(xhr) {
+                    console.error("AJAX error:", xhr.responseText);
+                    $('#taskMonthChart').html(
+                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    );
+                }
+            });
+        }
+
+        var taskStatusChart = null;
+
+        function DisplayTaskStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
+
+            let url = "{{ admin_url('project_management/dashboard/TaskStatusCount') }}";
+
+            // Loading UI
+            $('#taskStatus').html(
+                ""
+            );
+
+            // Destroy old chart
+            if (taskStatusChart) {
+                taskStatusChart.destroy();
+                taskStatusChart = null;
+            }
+
+            $.ajax({
+                type: 'GET',
+                url: url,
+                data: {
+                    company_id: company_id,
+                    location_id: location_id,
+                    unit_id: unit_id,
+                    department_id: department_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                },
+                dataType: 'json',
+                success: function(response) {
+
+                    if (!response || !response.status_data || response.status_data.length === 0) {
                         $('#taskStatus').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
+                        return;
+                    }
+
+                    let labels = response.status_data.map(v => v.status);
+                    let values = response.status_data.map(v => Number(v.count));
+
+                    // Task status mapping (based on your system)
+                    let statusMap = {
+                        'Pending': 1,
+                        'Irrelevant': 2,
+                        'Approved & Closed': 3,
+                        'CA Pending': 4,
+                        'Waiting for Approval': 5,
+                        'Rejected': 7,
+                        'Overdue': 8,
+                        'Closed': 9
+                    };
+
+                    taskStatusChart = new ApexCharts(
+                        document.querySelector("#taskStatus"), {
+                            chart: {
+                                type: 'pie',
+                                height: '300',
+                                events: {
+                                    dataPointSelection: function(event, chartContext, config) {
+
+                                        let selectedStatus =
+                                            chartContext.w.globals.labels[config.dataPointIndex];
+
+                                        let task_status = statusMap[selectedStatus] ?? '';
+
+                                        let params = new URLSearchParams({
+                                            task_status: task_status,
+                                            company: company_id,
+                                            location: location_id,
+                                            unit: unit_id,
+                                            department: department_id,
+                                            start_date: start_date,
+                                            end_date: end_date,
+                                        });
+
+                                        window.location.href =
+                                            "{{ admin_url('project_management/task/list') }}?" +
+                                            params.toString();
+                                    }
+                                }
+                            },
+                            labels: labels,
+                            series: values,
+                            legend: {
+                                position: 'bottom',
+                                fontSize: '13px'
+                            },
+                            colors: [
+                                '#f39c12', // Pending
+                                '#9b59b6', // Irrelevant
+                                '#2ecc71', // Approved & Closed
+                                '#e67e22', // CA Pending
+                                '#3498db', // Waiting
+                                '#e74c3c', // Rejected
+                                '#c0392b', // Overdue
+                                '#27ae60' // Closed
+                            ],
+                            tooltip: {
+                                y: {
+                                    formatter: val => val + " Tasks"
+                                }
+                            }
+                        }
+                    );
+
+                    taskStatusChart.render();
+                },
+                error: function(xhr) {
+                    console.error("Task status error:", xhr.responseText);
+                    $('#taskStatus').html(
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                    );
+                }
+            });
+        }
+
+
+
+
+        $(document).on('change', '#company_id', function() {
+            var companyId = $(this).val();
+            if (companyId) {
+                $.ajax({
+                    url: "{{ admin_url('location/ajax-list') }}/" + companyId + "/0",
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $.each(data, function(key, value) {
+                            $('#location_id').append('<option value="' + value.id + '">' + value
+                                .name + '</option>');
+                        });
+                        $('#location_id').trigger('change.');
+                    },
+                    error: function(xhr) {
+                        alert('Error fetching locations. Please try again.');
                     }
                 });
+            } else {
+                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').trigger('change.');
             }
+        });
+        $(document).on('change', '#location_id', function() {
+            var locationId = $(this).val();
+            if (locationId) {
+                $.ajax({
+                    url: "{{ admin_url('unit/ajax-list') }}/" + locationId + "/0",
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $.each(data, function(key, value) {
+                            $('#unit_id').append('<option value="' + value.id + '">' + value
+                                .name + '</option>');
+                        });
+                        $('#unit_id').trigger('change.');
+                    },
+                    error: function(xhr) {
+                        alert('Error fetching unit. Please try again.');
+                    }
+                });
+            } else {
+                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').trigger('change.');
+            }
+        });
+        $(document).on('change', '#unit_id', function() {
+            var unitId = $(this).val();
+            if (unitId) {
+                $.ajax({
+                    url: "{{ admin_url('department/ajax-list') }}/" + unitId + "/0",
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#department_id').empty().append(
+                            '<option value="">Select Department</option>');
+                        $.each(data, function(index, department) {
+                            $('#department_id').append(
+                                '<option value="' + department.id + '">' + department.name +
+                                '</option>'
+                            );
+                        });
+                        $('#department_id').trigger('change');
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error fetching departments:", status, error);
+                        alert('Error fetching Department. Please try again.');
+                    },
+                });
+            } else {
+                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').trigger('change');
+            }
+        });
+
+        // filter dashboard
+
+        function filterDashboard() {
+
+            let company_id = $("#company_id").val();
+            let location_id = $("#location_id").val();
+            let unit_id = $('#unit_id').val();
+            let department_id = $('#department_id').val();
+            let start_date = $('#start_date').val();
+            let end_date = $('#end_date').val();
+
+            // Project cards
+            ProjectDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+            DisplayProjectCalendar(company_id, location_id, unit_id, department_id, start_date, end_date);
+
+            // Project month chart
+            DisplayProjectMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+
+            ProjectDisplayStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
 
 
+            DisplayTaskMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+
+            DisplayTaskStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+
+        }
 
 
-            $(document).on('change', '#company_id', function() {
-                var companyId = $(this).val();
-                if (companyId) {
-                    $.ajax({
-                        url: "{{ admin_url('location/ajax-list') }}/" + companyId + "/0",
-                        type: 'GET',
-                        dataType: 'json',
-                        success: function(data) {
-                            $('#location_id').empty().append('<option value="">Select Location</option>');
-                            $.each(data, function(key, value) {
-                                $('#location_id').append('<option value="' + value.id + '">' + value
-                                    .name + '</option>');
-                            });
-                            $('#location_id').trigger('change.');
-                        },
-                        error: function(xhr) {
-                            alert('Error fetching locations. Please try again.');
-                        }
-                    });
-                } else {
-                    $('#location_id').empty().append('<option value="">Select Location</option>');
-                    $('#location_id').trigger('change.');
-                }
+        $('#formsearch').submit(function(e) {
+            e.preventDefault();
+            filterDashboard();
+            searchApplied = true;
+        });
+
+        $(document).on('click', '#resetform', function() {
+
+            $('#formsearch .select2').val(null).trigger('change');
+
+            $('#formsearch .date-reset').val('').trigger('change');
+
+            $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
+            $('#start_date').val('');
+            $('#end_date').val('');
+
+
+            filterDashboard();
+            searchApplied = false;
+        });
+
+        let searchApplied = false;
+        function cardRedirectUrl(url) {
+            let form = $('<form>', {
+                method: 'POST',
+                action: url
             });
-            $(document).on('change', '#location_id', function() {
-                var locationId = $(this).val();
-                if (locationId) {
-                    $.ajax({
-                        url: "{{ admin_url('unit/ajax-list') }}/" + locationId + "/0",
-                        type: 'GET',
-                        dataType: 'json',
-                        success: function(data) {
-                            $('#unit_id').empty().append('<option value="">Select Unit</option>');
-                            $.each(data, function(key, value) {
-                                $('#unit_id').append('<option value="' + value.id + '">' + value
-                                    .name + '</option>');
-                            });
-                            $('#unit_id').trigger('change.');
-                        },
-                        error: function(xhr) {
-                            alert('Error fetching unit. Please try again.');
-                        }
-                    });
-                } else {
-                    $('#unit_id').empty().append('<option value="">Select Unit</option>');
-                    $('#unit_id').trigger('change.');
-                }
-            });
-            $(document).on('change', '#unit_id', function() {
-                var unitId = $(this).val();
-                if (unitId) {
-                    $.ajax({
-                        url: "{{ admin_url('department/ajax-list') }}/" + unitId + "/0",
-                        type: 'GET',
-                        dataType: 'json',
-                        success: function(data) {
-                            $('#department_id').empty().append(
-                                '<option value="">Select Department</option>');
-                            $.each(data, function(index, department) {
-                                $('#department_id').append(
-                                    '<option value="' + department.id + '">' + department.name +
-                                    '</option>'
-                                );
-                            });
-                            $('#department_id').trigger('change');
-                        },
-                        error: function(xhr, status, error) {
-                            console.error("Error fetching departments:", status, error);
-                            alert('Error fetching Department. Please try again.');
-                        },
-                    });
-                } else {
-                    $('#department_id').empty().append('<option value="">Select Department</option>');
-                    $('#department_id').trigger('change');
-                }
-            });
-
-            // filter dashboard
-
-            function filterDashboard() {
-
-                let company_id = $("#company_id").val();
-                let location_id = $("#location_id").val();
+            form.append($('<input>', {
+                type: 'hidden',
+                name: '_token',
+                value: "{{ csrf_token() }}"
+            }));
+            if (searchApplied) {
+                let company_id = $('#company_id').val();
+                let location_id = $('#location_id').val();
                 let unit_id = $('#unit_id').val();
                 let department_id = $('#department_id').val();
                 let start_date = $('#start_date').val();
                 let end_date = $('#end_date').val();
-
-                // Project cards
-                ProjectDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-                DisplayProjectCalendar(company_id, location_id, unit_id, department_id, start_date, end_date);
-
-                // Project month chart
-                DisplayProjectMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
-                ProjectDisplayStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
-
-                DisplayTaskMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
-                DisplayTaskStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
-            }
-
-
-            $('#formsearch').submit(function(e) {
-                e.preventDefault();
-                filterDashboard();
-                searchApplied = true;
-            });
-
-            $(document).on('click', '#resetform', function() {
-
-                $('#formsearch .select2').val(null).trigger('change');
-
-                $('#formsearch .date-reset').val('').trigger('change');
-
-                $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
-                $('#start_date').val('');
-                $('#end_date').val('');
-
-
-                filterDashboard();
-                searchApplied = false;
-            });
-
-            let searchApplied = false;
-            function cardRedirectUrl(url) {
-                let form = $('<form>', {
-                    method: 'POST',
-                    action: url
-                });
-                form.append($('<input>', {
-                    type: 'hidden',
-                    name: '_token',
-                    value: "{{ csrf_token() }}"
-                }));
-                if (searchApplied) {
-                    let company_id = $('#company_id').val();
-                    let location_id = $('#location_id').val();
-                    let unit_id = $('#unit_id').val();
-                    let department_id = $('#department_id').val();
-                    let start_date = $('#start_date').val();
-                    let end_date = $('#end_date').val();
-                    if (company_id) {
-                        form.append('<input type="hidden" name="company" value="' + company_id + '">');
-                    }
-                    if (location_id) {
-                        form.append('<input type="hidden" name="location" value="' + location_id + '">');
-                    }
-                    if (unit_id) {
-                        form.append('<input type="hidden" name="unit" value="' + unit_id + '">');
-                    }
-                    if (department_id) {
-                        form.append('<input type="hidden" name="department" value="' + department_id + '">');
-                    }
-                    if (start_date) {
-                        form.append('<input type="hidden" name="start_date" value="' + start_date + '">');
-                    }
-                    if (end_date) {
-                        form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
-                    }
+                if (company_id) {
+                    form.append('<input type="hidden" name="company" value="' + company_id + '">');
                 }
-                $('body').append(form);
-                form.submit();
+                if (location_id) {
+                    form.append('<input type="hidden" name="location" value="' + location_id + '">');
+                }
+                if (unit_id) {
+                    form.append('<input type="hidden" name="unit" value="' + unit_id + '">');
+                }
+                if (department_id) {
+                    form.append('<input type="hidden" name="department" value="' + department_id + '">');
+                }
+                if (start_date) {
+                    form.append('<input type="hidden" name="start_date" value="' + start_date + '">');
+                }
+                if (end_date) {
+                    form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
+                }
             }
+            $('body').append(form);
+            form.submit();
+        }
 
-            $('.project_total').on('click', function() {
-                cardRedirectUrl("{{ admin_url('project_management/project/list') }}");
-            });
-
-            $('.task_total').on('click', function() {
-                cardRedirectUrl("{{ admin_url('project_management/task/list') }}");
-            });
-
-    $(document).ready(function () {
-        $('.start_date').datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
-
-            $('.end_date').datepicker('setStartDate', e.date);
+        $('.project_total').on('click', function() {
+            cardRedirectUrl("{{ admin_url('project_management/project/list') }}");
         });
 
-        $('.end_date').datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
-
-            $('.start_date').datepicker('setEndDate', e.date);
+        $('.task_total').on('click', function() {
+            cardRedirectUrl("{{ admin_url('project_management/task/list') }}");
         });
 
-    });
-        </script>
-    @endpush
+        $(document).ready(function () {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
+        });
+    </script>
+@endpush
