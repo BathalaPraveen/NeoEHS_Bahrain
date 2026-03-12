@@ -2388,6 +2388,7 @@
             $('#start_date').val('');
             $('#end_date').val('');
             filterDashboard();
+            searchApplied = false;
         });
         let searchApplied = false;
         function cardRedirectUrl(url) {
