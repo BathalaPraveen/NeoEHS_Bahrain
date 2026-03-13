@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use App\Models\Admin\Employee;
+use App\Models\Admin\EmployeeManagement\Employee;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Admin\Observation\ObservationUpdateEmail;
@@ -345,7 +345,7 @@ class ToolController extends Controller
 
                     $notificationData = [
                         'notification_type'   => 1,
-                        'module_type'         => 13,
+                        'module_type'         => 16,
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title'   => $message,
@@ -478,8 +478,74 @@ class ToolController extends Controller
             }
             $this->tool->updatetraining($id);
 
-            $training = $this->tool->where('tr_auto_id', $id)->first();
-            $this->tool_employee->updateTrainingEmployees($training);
+            $data = $this->tool->where('tr_auto_id', $id)->first();
+            $this->tool_employee->updateTrainingEmployees($data);
+                $notfid = $data['tr_auto_id'];
+
+            if ($request->action_type != 0) {
+
+                $details = [
+                    'tr_uni_id'            => $data->tr_uni_id,
+                    'tr_reporter_id'       => $data->tr_reporter_id,
+                    'tr_reporter_desg_id'  => $data->tr_reporter_desg_id,
+                    'tr_report_datetime'   => $data->tr_report_datetime,
+                    'tr_comp_id'           => $data->tr_comp_id,
+                    'tr_area_id'           => $data->tr_area_id,
+                    'tr_unit_id'           => $data->tr_unit_id,
+                    'tr_dept_id'           => $data->tr_dept_id,
+                    'created_at'           => $data->created_at,
+                    'web_link'             => admin_url('trng/tool/view/' . encryptId($notfid)),
+                ];
+
+                $assignedUsers = [];
+
+                $assignedUsers = [];
+
+                if (!empty($request->employee) && is_array($request->employee)) {
+
+                    foreach ($request->employee as $emp) {
+                        if (!empty($emp)) {
+                            $assignedUsers[] = decryptId($emp);
+                        }
+                    }
+
+                    $assignedUsers = array_unique($assignedUsers);
+                }
+
+                if (!empty($assignedUsers)) {
+                    $officer_email = getUseremail($assignedUsers);
+                    Mail::to($officer_email)->queue(new ToolEmail($details));
+                }
+
+                if (!empty($assignedUsers)) {
+
+                    $message = 'New ToolBox Talk Meeting has been Updated';
+
+                    $img = asset('assets/images/notifcation.png');
+
+                    $notificationData = [
+                        'notification_type'   => 1,
+                        'module_type'         => 16,
+                        'notification_message' => $message,
+                        'mobile_notification' => json_encode([
+                            'title'   => $message,
+                            'message' => getUsername($details['tr_reporter_id']) .
+                                ' has created Training ' . $data->tr_uni_id .
+                                ' on ' . displaydateformat($details['created_at']) .
+                                ' and Reported Date & Time ' .
+                                Displaydatetimeformat($details['tr_report_datetime']),
+                            'icon'    => $img,
+                            'module'  => 10,
+                            'style'   => 'font-size: 1rem;'
+                        ]),
+                        'web_link'      => 'trng/tool/view/' . encryptId($notfid),
+                        'assigned_user' => implode(',', $assignedUsers),
+                        'created_by'    => Auth::id(),
+                    ];
+
+                    notificationSave($notificationData);
+                }
+            }
 
 
             Session::flash('success', 'Your data has been updated successfully!');

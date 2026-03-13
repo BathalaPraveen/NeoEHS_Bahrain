@@ -602,7 +602,7 @@
                                                             <div class="form-check-inline">
                                                                 <input class="form-check-input" type="radio"
                                                                     id="idauthorityzN" value="N"
-                                                                    name="authorityInvol">
+                                                                    name="authorityInvol" checked>
                                                                 <label class="form-check-label" for="idauthorityzN">
                                                                     No
                                                                 </label>
@@ -643,7 +643,7 @@
                                                     <div class="form-check form-check-inline">
                                                         <input class="form-check-input injuredPersonRadio"
                                                             type="radio" name="hasInjuredPersons" id="injuredNo"
-                                                            value="N">
+                                                            value="N" checked>
                                                         <label class="form-check-label" for="injuredNo">No</label>
                                                     </div>
                                                 </div>
@@ -655,7 +655,7 @@
                                                             details of all IPs involved) -
                                                             Employee</span>
                                                         <button type="button"
-                                                            class="btn btn-warning btn-sm addPersonInter">Add</button>
+                                                            class="btn btn-warning btn-sm addInjuPersonInter">Add</button>
                                                     </div>
                                                     <table class="table table-bordered border">
                                                         <tbody>
@@ -778,7 +778,7 @@
                                                     <div class="form-check form-check-inline">
                                                         <input class="form-check-input injuredContractorRadio"
                                                             type="radio" name="hasInjuredContractors"
-                                                            id="injuredContractorNo" value="N">
+                                                            id="injuredContractorNo" value="N" checked>
                                                         <label class="form-check-label"
                                                             for="injuredContractorNo">No</label>
                                                     </div>
@@ -2366,7 +2366,6 @@
                         let html = `
                 <tr id="RowInterView${i}">
                     <td>
-                        <label>Employee Name <span class="text-danger">*</span></label>
                         <div>
                             <select class="form-control invesPersonName select2" name="superiorDatas[${i}][supEmployeeName]" id="empSelect${i}" data-index="${i}">
                                 <option value="">Select - Emp</option>
@@ -2383,11 +2382,9 @@
                         </div>
                     </td>
                     <td>
-                        <label>Employee ID</label>
                         <input type="text" name="superiorDatas[${i}][supEmployeeId]" class="form-control personEmpIds" id="suppersonEmpIds${i}" readonly>
                     </td>
                     <td>
-                        <label>Phone Number</label>
                         <input type="text" name="superiorDatas[${i}][mobile]" class="form-control perMobile" id="supperMobile${i}" readonly>
                     </td>
                     <td>
@@ -2519,7 +2516,6 @@
                         let html = `
                 <tr id="RowInterView${i}">
                     <td>
-                        <label>Employee Name <span class="text-danger">*</span></label>
                         <div>
                             <select class="form-control InterPersonName select2" name="personDatas[${i}][perEmployeeName]" id="empSelectp${i}" data-index="${i}">
                                 <option value="">Select - Emp</option>
@@ -2536,16 +2532,13 @@
                         </div>
                     </td>
                     <td>
-                        <label>Employee ID</label>
                         <input type="text" name="personDatas[${i}][perEmployeeId]" class="form-control personEmpIds" id="personEmpIds${i}" readonly>
                     </td>
                     <td>
-                        <label>Designation</label>
                         <input type="text" name="personDatas[${i}][personJobTitle]" class="form-control perJobTitle" id="perJobTitle${i}" readonly>
                         <input type="hidden" name="personDatas[${i}][personJobTitleId]" id="personJobTitleId${i}">
                     </td>
                     <td>
-                        <label>Phone Number</label>
                         <input type="text" name="personDatas[${i}][personMobile]" class="form-control perMobile" id="perMobile${i}" readonly>
                     </td>
                     <td>
@@ -2955,7 +2948,7 @@
                         const newRow = `
             <tr id="RowAttach${attachmentCount}">
                 <td width="40%">
-                    <label>File <span class="text-danger">*</span></label>
+                    <label>File </label>
                     <div class="form-group form-input">
                         <div class="fileinput fileinput-new mb-0" data-provides="fileinput">
                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput"
@@ -2980,7 +2973,7 @@
                     </div>
                 </td>
                 <td width="50%">
-                    <label>Description <span class="text-danger">*</span></label>
+                    <label>Description</label>
                     <textarea class="form-control" name="attachments[${attachmentCount}][description]" rows="4"
                               placeholder="Enter file description..." required></textarea>
                 </td>
@@ -3025,7 +3018,7 @@
                     let personCounter = 1;
                     let selectedEmployees = []; // Track selected employee IDs
 
-                    $('.addPersonInter').click(function() {
+                    $('.addInjuPersonInter').click(function() {
                         addPersonRow();
                     });
 

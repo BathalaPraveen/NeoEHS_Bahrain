@@ -124,7 +124,7 @@
         display: inline;
         margin-left: 2px;
     }
-    
+
     #verifiedBy + .text-danger,
     #reviewdBy + .text-danger,
     #approvedBy + .text-danger {
@@ -133,14 +133,14 @@
         font-size: 13px;
         color: #dc3545;
     }
-    
+
     .eventVerifiedAcceptError,
     .eventReviewAcceptError,
     .evenApprovedAcceptError {
         margin-top: 5px;
         min-height: 20px;
     }
-    
+
     .eventVerifiedAcceptError .text-danger,
     .eventReviewAcceptError .text-danger,
     .evenApprovedAcceptError .text-danger {
@@ -148,11 +148,11 @@
         font-size: 13px;
         color: #dc3545;
     }
-    
+
     .is-invalid {
         border-color: #dc3545 !important;
     }
-    
+
     .eventVerifiedAcceptError {
         width: 100%;
     }
@@ -620,25 +620,16 @@
                                             <div class="col-md-12">
                                                 <div class="form-group form-input">
                                                     <label class="form-label">Investigation summary</label>
-                                                    @if ($details['incidentTeamSummary']->isNotEmpty())
                                                     @php
-                                                    $summary = $details['incidentTeamSummary']->first();
+                                                        $summary = $details['incidentTeamSummary']->first();
                                                     @endphp
 
                                                     @if ($summary->investigation_team_summary)
-                                                    @if ($summary->file_name && $summary->file_path)
-                                                    <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum">
-                                                                            <img style="width: 200px; height: 150px;" id="docfileuploadincidentTeam" class="docfileupload"
-                                                                                src="{{ asset($summary->file_path . '/' . $summary->file_name) }}">
-                                                                        </textarea>
-                                                    @else
-                                                    <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor">
+                                                        <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor">
                                                                             {!! $summary->investigation_team_summary !!}
                                                                         </textarea>
-                                                    @endif
-                                                    @endif
                                                     @else
-                                                    <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor"></textarea>
+                                                        <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor"></textarea>
                                                     @endif
                                                 </div>
                                             </div>
@@ -1065,11 +1056,14 @@
                                                                 @dd($details['IncidentInvestigationData']['AssetAllDetails']);
                                                                 --}}
                                                             @for ($i = 0; $i < $assetCount; $i++)
+                                                            @php
+                                                                $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
+                                                            @endphp
                                                                 <tbody id="uniqAsstId{{ $i }}">
                                                                 <tr id="RowAsset{{ $i }}">
                                                                     <td>
-                                                                        <label>Estimated Cost of Damage <span
-                                                                                class="text-danger">*</span></label>
+                                                                    <label>Estimated Cost of Damage {!! $showAsterisk !!}</label>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetEstimate]"
                                                                             class="form-control assetEstimate"
@@ -1078,9 +1072,8 @@
                                                                             value="{{ $details['AssetAllDetails'][$i]['est_cost_of_damage'] ?? '' }}">
                                                                     </td>
                                                                     <td>
-                                                                        <label>Name of Operator/Driver/Vessel
-                                                                            Master <span
-                                                                                class="text-danger">*</span></label><br>
+                                                                     <label>Name of Operator/Driver/Vessel Master {!! $showAsterisk !!}</label><br>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetNameOfOperator]"
                                                                             class="form-control assetNameOfOperator"
@@ -1088,8 +1081,8 @@
                                                                             value="{{ $details['AssetAllDetails'][$i]['name_of_operator_driver_master'] ?? '' }}">
                                                                     </td>
                                                                     <td>
-                                                                        <label>Phone No <span
-                                                                                class="text-danger">*</span></label><br>
+                                                                    <label>Phone No {!! $showAsterisk !!}</label><br>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetPhone]"
                                                                             class="form-control assetPhone"
@@ -1098,9 +1091,8 @@
                                                                             value="{{ $details['AssetAllDetails'][$i]['phone_no'] ?? '' }}">
                                                                     </td>
                                                                     <td>
-                                                                        <label class="OwnerClass">Owner/Company
-                                                                            Name <span
-                                                                                class="text-danger">*</span></label><br><br>
+                                                                     <label class="OwnerClass">Owner/Company Name {!! $showAsterisk !!}</label><br>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetOwner]"
                                                                             class="form-control assetOwner"
@@ -1109,8 +1101,8 @@
                                                                             value="{{ $details['AssetAllDetails'][$i]['owner_comp_name'] ?? '' }}">
                                                                     </td>
                                                                     <td>
-                                                                        <label>Plate No <span
-                                                                                class="text-danger">*</span></label><br>
+                                                                     <label>Plate No {!! $showAsterisk !!}</label><br>
+
                                                                         <input type="text"
                                                                             name="assetDatas[{{ $i }}][assetPlate]"
                                                                             class="form-control assetPlate"
@@ -1121,8 +1113,8 @@
                                                                 </tr>
                                                                 <tr id="RowAsset{{ $i }}">
                                                                     <td colspan="4">
-                                                                        <label>Description <span
-                                                                                class="text-danger">*</span></label>
+                                                                        <label>Description {!! $showAsterisk !!}</label>
+
                                                                         <textarea class="form-control assetDescription" name="assetDatas[{{ $i }}][assetDescription]"
                                                                             id="assetDescription{{ $i }}">{{ $details['AssetAllDetails'][$i]['description'] ?? '' }}</textarea>
                                                                     </td>
@@ -1566,18 +1558,20 @@
                                                         @endphp
 
                                                         @for ($i = 0; $i < $n; $i++)
+                                                        @php
+                                                            $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
+                                                        @endphp
                                                             <tr id="RowActionPlan{{ $i }}">
                                                             <td>
-                                                                <label>Corrective / Preventive <span
-                                                                        class="text-danger">*</span></label>
+                                                                            <label>Corrective / Preventive {!! $showAsterisk !!}</label>
+
                                                                   <textarea cols="5" rows="2" class="form-control activePreventive"
-                                                                name="activePlanDatas[{{ $i }}][activePreventive]" 
+                                                                name="activePlanDatas[{{ $i }}][activePreventive]"
                                                                 id="activePreventive{{ $i }}">{{ trim($details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '') }}</textarea>
                                                             </td>
 
                                                             <td>
-                                                                <label>Responsibility (by whom?) <span
-                                                                        class="text-danger">*</span></label>
+                                                                 <label>Responsibility (by whom?) {!! $showAsterisk !!}</label>
                                                                 <select
                                                                     class="form-control activeResponName select2"
                                                                     name="activePlanDatas[{{ $i }}][activeResponName]">
@@ -1596,8 +1590,7 @@
                                                             </td>
 
                                                             <td>
-                                                                <label>Date by when <span
-                                                                        class="text-danger">*</span></label>
+                                                                 <label>Responsibility (by whom?) {!! $showAsterisk !!}</label>
                                                                 <input type="text"
                                                                     name="activePlanDatas[{{ $i }}][activeDate]"
                                                                     class="form-control datepick"
@@ -1661,10 +1654,12 @@
                                                         : 1;
                                                         @endphp
                                                         @for ($i = 0; $i < $n; $i++)
+                                                            @php
+                                                                $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
+                                                            @endphp
                                                             <tr id="RowAttach{{ $i }}">
                                                             <td width="40%">
-                                                                <label>File <span
-                                                                        class="text-danger">*</span></label>
+                                                                <label>File {!! $showAsterisk !!}</label>
                                                                 <div class="form-group form-input">
                                                                     <div class="fileinput fileinput-new mb-0"
                                                                         data-provides="fileinput">
@@ -1757,8 +1752,7 @@
                                                             </td>
 
                                                             <td width="50%">
-                                                                <label>Description <span
-                                                                        class="text-danger">*</span></label>
+                                                                 <label>Description {!! $showAsterisk !!}</label>
                                                                 <textarea class="form-control" name="attachments[{{ $i }}][description]" rows="4"
                                                                     placeholder="Enter file description...">{{ $details['attachAllDetail'][$i]['description'] ?? '' }}</textarea>
                                                                 {{-- @dd($details['attachAllDetail']); --}}
@@ -3056,7 +3050,6 @@
                     let html = `
                 <tr id="RowInterView${i}">
                     <td>
-                        <label>Employee Name <span class="text-danger">*</span></label>
                         <div>
                             <select class="form-control invesPersonName select2" name="superiorDatas[${i}][supEmployeeName]" id="empSelect${i}" data-index="${i}">
                                 <option value="">Select - Emp</option>
@@ -3073,11 +3066,9 @@
                         </div>
                     </td>
                     <td>
-                        <label>Employee ID</label>
                         <input type="text" name="superiorDatas[${i}][supEmployeeId]" class="form-control personEmpIds" id="suppersonEmpIds${i}" readonly>
                     </td>
                     <td>
-                        <label>Phone Number</label>
                         <input type="text" name="superiorDatas[${i}][mobile]" class="form-control perMobile" id="supperMobile${i}" readonly>
                     </td>
                     <td>
@@ -3355,34 +3346,35 @@
 
             $(document).on('click', '.addAssetDet', function() {
                 if (assetIndex >= maxAssetRows) return;
-
+                    const isFirstAsset = $('.AssetTable tbody').length === 0;
+                    const asterisk = isFirstAsset ? '<span class="text-danger">*</span>' : '';
                 const row = `
                     <tbody id="uniqAsstId${assetIndex}">
                         <tr id="RowAsset${assetIndex}">
                             <td>
-                                <label>Estimated Cost of Damage</label>
+                                <label>Estimated Cost of Damage ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetEstimate]" class="form-control" maxlength="50">
                             </td>
                             <td>
-                                <label>Name of Operator/Driver/Vessel Master</label>
+                                <label>Name of Operator/Driver/Vessel Master ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetNameOfOperator]" class="form-control">
                             </td>
                             <td>
-                                <label>Phone No</label>
+                                <label>Phone No ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetPhone]" class="form-control" maxlength="16" minlength="10">
                             </td>
                             <td>
-                                <label>Owner/Company Name</label>
+                                <label>Owner/Company Name ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetOwner]" class="form-control" maxlength="100">
                             </td>
                             <td>
-                                <label>Plate No</label>
+                                <label>Plate No ${asterisk}</label>
                                 <input type="text" name="assetDatas[${assetIndex}][assetPlate]" class="form-control" maxlength="20">
                             </td>
                         </tr>
                         <tr id="RowAsset${assetIndex}">
                             <td colspan="4">
-                                <label>Description</label>
+                                <label>Description ${asterisk}</label>
                                 <textarea name="assetDatas[${assetIndex}][assetDescription]" class="form-control"></textarea>
                             </td>
                             <td>
@@ -3484,70 +3476,72 @@
             });
 
             // Add new row
-            $(document).on('click', '.addActionPlanDet', function() {
-                if (rowCount < 10) { // Limit to 10 rows
-                    const newRow = `
-                    <tr id="RowActionPlan${rowCount}">
-                        <td>
-                            <label>Corrective / Preventive</label>
-                            <textarea cols="5" rows="2" class="form-control activePreventive"
-                                name="activePlanDatas[${rowCount}][activePreventive]"
-                                id="activePreventive${rowCount}"></textarea>
-                        </td>
-                        <td>
-                            <label>Responsibility (by whom?)</label>
-                            <select class="form-control activeResponName select2"
-                                name="activePlanDatas[${rowCount}][activeResponName]">
-                                <option value="">Select - Emp</option>
-                                @foreach ($employee as $emp_name)
-                                    <option value="{{ encryptId($emp_name->user_id) }}" data-name="{{ $emp_name->emp_name }}">
-                                        {{ $emp_name->emp_name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </td>
-                        <td>
-                            <label>Date by when</label>
-                            <input type="text" name="activePlanDatas[${rowCount}][activeDate]"
-                                class="form-control datepick" autocomplete="off"/>
-                        </td>
-                        <td>
-                            <button type="button" class="btn btn-danger btn-sm delete-row"
-                                title="Delete row">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </td>
-                        <td>
-                            <div class="btn btn-warning btn-sm AtarPageInsert"
-                                id="AtarPageInsert${rowCount}"
-                                style="pointer-events: none;"
-                                title="Please enter corrective/preventive action">
-                                Report to ATAR
-                            </div>
-                            <input type="hidden" name="AtarPageInsertId${rowCount}" value="0">
-                        </td>
-                        <input type="hidden" name="activePlanDatas[${rowCount}][ACTION_PLAN_ID]" value="">
-                    </tr>
-                    `;
+              $(document).on('click', '.addActionPlanDet', function() {
+        if (rowCount < 10) {
+            const isFirstRow = $('.ActivePlanTable tbody tr').length === 0;
+            const asterisk = isFirstRow ? '<span class="text-danger">*</span>' : '';
 
-                    // Append to tbody instead of directly to table
-                    $('.ActivePlanTable tbody').append(newRow);
+            const newRow = `
+            <tr id="RowActionPlan${rowCount}">
+                <td>
+                    <label>Corrective / Preventive ${asterisk}</label>
+                    <textarea cols="5" rows="2" class="form-control activePreventive"
+                        name="activePlanDatas[${rowCount}][activePreventive]"
+                        id="activePreventive${rowCount}"></textarea>
+                </td>
+                <td>
+                    <label>Responsibility (by whom?) ${asterisk}</label>
+                    <select class="form-control activeResponName select2"
+                        name="activePlanDatas[${rowCount}][activeResponName]">
+                        <option value="">Select - Emp</option>
+                        @foreach ($employee as $emp_name)
+                            <option value="{{ encryptId($emp_name->user_id) }}" data-name="{{ $emp_name->emp_name }}">
+                                {{ $emp_name->emp_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </td>
+                <td>
+                    <label>Date by when ${asterisk}</label>
+                    <input type="text" name="activePlanDatas[${rowCount}][activeDate]"
+                        class="form-control datepick" autocomplete="off"/>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-danger btn-sm delete-row"
+                        title="Delete row">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+                <td>
+                    <div class="btn btn-warning btn-sm AtarPageInsert"
+                        id="AtarPageInsert${rowCount}"
+                        style="pointer-events: none;"
+                        title="Please enter corrective/preventive action">
+                        Report to ATAR
+                    </div>
+                    <input type="hidden" name="AtarPageInsertId${rowCount}" value="0">
+                </td>
+                <input type="hidden" name="activePlanDatas[${rowCount}][ACTION_PLAN_ID]" value="">
+            </tr>
+            `;
 
-                    // Initialize plugins for new row
-                    $('#RowActionPlan' + rowCount + ' .datepick').datepicker({
-                        format: 'dd-mm-yyyy',
-                        autoclose: true
-                    });
-                    $('.select2').select2({
-                        width: '100%'
-                    });
-                    $('#RowActionPlan' + rowCount + ' .select2');
+            $('.ActivePlanTable tbody').append(newRow);
 
-                    rowCount++;
-                } else {
-                    alert('Maximum 10 action plans allowed');
-                }
+            // Initialize plugins for new row
+            $('#RowActionPlan' + rowCount + ' .datepick').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
             });
+            $('.select2').select2({
+                width: '100%'
+            });
+
+            rowCount++;
+        } else {
+            alert('Maximum 10 action plans allowed');
+        }
+    });
+
 
             // Delete row
             $(document).on('click', '.delete-row', function() {
@@ -3649,7 +3643,7 @@
                     const newRow = `
                     <tr id="RowAttach${attachmentCount}">
                         <td width="40%">
-                            <label>File <span class="text-danger">*</span></label>
+                            <label>File </label>
                             <div class="form-group form-input">
                                 <div class="fileinput fileinput-new mb-0" data-provides="fileinput">
                                     <div class="fileinput-preview img-thumbnail" data-trigger="fileinput"
@@ -3674,7 +3668,7 @@
                             </div>
                         </td>
                         <td width="50%">
-                            <label>Description <span class="text-danger">*</span></label>
+                            <label>Description</label>
                             <textarea class="form-control" name="attachments[${attachmentCount}][description]" rows="4"
                                     placeholder="Enter file description..." required></textarea>
                         </td>
@@ -4119,102 +4113,102 @@
             if ($("#atarview").data('validator')) {
                 $("#atarview").validate().destroy();
             }
-            
+
             $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
             $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
-            
+
             function validateAtarviewForm() {
                 let isValid = true;
-                
+
                 $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
                 $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
                 $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
-                
+
                 if ($(".reviewed").is(":visible")) {
                     const reviewRemark = $('#reviewdBy').val().trim();
                     const reviewRadio = $('input[name="ReviewAcpRej"]:checked').val();
-                    
+
                     if (reviewRemark === '') {
                         $('#reviewdBy').after('<span class="text-danger">Review remark is required</span>');
                         $('#reviewdBy').addClass('is-invalid');
                         isValid = false;
                     }
-                    
+
                     if (!reviewRadio) {
                         $('.eventReviewAcceptError').html('<span class="text-danger">Please select Accept or Reject</span>');
                         isValid = false;
                     }
                 }
-                
+
                 if ($(".verified").is(":visible")) {
                     const verificationRemark = $('#verifiedBy').val().trim();
                     const verificationRadio = $('input[name="VerifiedAcpRej"]:checked').val();
-                    
+
                     if (verificationRemark === '') {
                         $('#verifiedBy').after('<span class="text-danger">Verification remark is required</span>');
                         $('#verifiedBy').addClass('is-invalid');
                         isValid = false;
                     }
-                    
+
                     if (!verificationRadio) {
                         $('.eventVerifiedAcceptError').html('<span class="text-danger">Please select Verify or Revert</span>');
                         isValid = false;
                     }
                 }
-                
+
                 if ($(".approved").is(":visible")) {
                     const approvalRemark = $('#approvedBy').val().trim();
                     const approvalRadio = $('input[name="ApprovedAcpRej"]:checked').val();
-                    
+
                     if (approvalRemark === '') {
                         $('#approvedBy').after('<span class="text-danger">Approval remark is required</span>');
                         $('#approvedBy').addClass('is-invalid');
                         isValid = false;
                     }
-                    
+
                     if (!approvalRadio) {
                         $('.evenApprovedAcceptError').html('<span class="text-danger">Please select Approve or Revert</span>');
                         isValid = false;
                     }
                 }
-                
+
                 return isValid;
             }
-            
+
             $('#verifiedBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('#reviewdBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('#approvedBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('input[name="VerifiedAcpRej"]').on('change', function() {
                 $('.eventVerifiedAcceptError').empty();
             });
-            
+
             $('input[name="ReviewAcpRej"]').on('change', function() {
                 $('.eventReviewAcceptError').empty();
             });
-            
+
             $('input[name="ApprovedAcpRej"]').on('change', function() {
                 $('.evenApprovedAcceptError').empty();
             });
-            
+
             $("#review_save").off('click').on("click", function(e) {
                 e.preventDefault();
-                
+
                 $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
                 $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
                 $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
-                
+
                 if (validateAtarviewForm()) {
                     $(this).prop('disabled', true);
                     $("#atarview").submit();
