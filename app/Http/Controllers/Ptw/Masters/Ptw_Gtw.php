@@ -174,7 +174,7 @@ public function edit($id)
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "GWT - Risk Control",
+                'pagetitle' => "GWP - Risk Control",
             );
 
             $property = [

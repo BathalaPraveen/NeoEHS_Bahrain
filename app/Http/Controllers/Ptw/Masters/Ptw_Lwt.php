@@ -147,7 +147,7 @@ class Ptw_Lwt extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Lwt_Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('LWP_Master.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -174,7 +174,7 @@ class Ptw_Lwt extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "lwt - Risk Control",
+                'pagetitle' => "LWP - Risk Control",
             );
 
             $property = [
@@ -191,7 +191,7 @@ class Ptw_Lwt extends Controller
             $view = view('ptw.master.lwt.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Lwt_Master.pdf";
+            $filename = "LWP_Master.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
 
