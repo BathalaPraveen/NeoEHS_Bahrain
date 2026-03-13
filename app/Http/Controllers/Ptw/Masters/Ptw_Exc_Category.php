@@ -103,11 +103,11 @@ class Ptw_Exc_Category extends Controller
             return redirect(admin_url('ptw/exc_category_list'));
         }
     }
-    
+
 
     public function checkUnique(Request $request)
     {
-        $exists = $this->ptw_Category->checkUnique($request->insp_cat, decryptId($request->category_id));
+        $exists = $this->ptw_Category->checkUnique($request->ptw_cat, decryptId($request->category_id));
 
         if ($exists) {
             return response()->json(false);

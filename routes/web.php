@@ -483,6 +483,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('event_relate/delete', [Event_Relate::class, 'delete']);
                 Route::get('event_relate/export/excel', [Event_Relate::class, 'exportExcel']);
                 Route::get('event_relate/export/pdf', [Event_Relate::class, 'exportPdf']);
+                Route::post('event_relate/check_unique', [Event_Relate::class, 'checkUnique']);
                 //Event Type
                 Route::get('event_type/list', [Event_Type::class, 'index']);
                 Route::post('event_type/list', [Event_Type::class, 'index']);
@@ -492,6 +493,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('event_type/delete', [Event_Type::class, 'delete']);
                 Route::get('event_type/export/excel', [Event_Type::class, 'exportExcel']);
                 Route::get('event_type/export/pdf', [Event_Type::class, 'exportPdf']);
+                Route::post('event_type/check_unique', [Event_Type::class, 'checkUnique']);
+
 
                 //Incident Investigation
                 Route::get('investigation/list', [Investigation::class, 'index']);
@@ -1715,6 +1718,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/check_point/delete', [Ptw_Check_Points::class, 'Delete']);
                 Route::get('/check_point/export/pdf', [Ptw_Check_Points::class, 'exportPdf']);
                 Route::get('/check_point/export/excel', [Ptw_Check_Points::class, 'ExportExcel']);
+                Route::post('/check_point/unique', [Ptw_Check_Points::class, 'uniqueCheckpoint']);
+
 
                 // GWP Master
                 Route::get('/gwt_list', [Ptw_Gtw::class, 'index']);
