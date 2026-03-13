@@ -1715,6 +1715,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/check_point/delete', [Ptw_Check_Points::class, 'Delete']);
                 Route::get('/check_point/export/pdf', [Ptw_Check_Points::class, 'exportPdf']);
                 Route::get('/check_point/export/excel', [Ptw_Check_Points::class, 'ExportExcel']);
+                Route::post('/check_point/unique', [Ptw_Check_Points::class, 'uniqueCheckpoint']);
+
 
                 // GWP Master
                 Route::get('/gwt_list', [Ptw_Gtw::class, 'index']);

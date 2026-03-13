@@ -95,7 +95,7 @@
 
                         <div class="mb-3">
                             <label class="form-label require">Category</label>
-                            <input type="text" name="ptw_cat" class="form-control" placeholder="Enter Category Name">
+                            <input type="text" name="ptw_cat" id="ptw_cat" class="form-control" placeholder="Enter Category Name">
                         </div>
 
                         <div class="text-end">
