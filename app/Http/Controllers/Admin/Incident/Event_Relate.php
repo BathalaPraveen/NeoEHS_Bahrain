@@ -201,4 +201,15 @@ class Event_Relate extends Controller
             report($ex);
         }
     }
+
+    public function checkUnique(Request $request)
+    {
+        $exists = $this->event_related->checkUnique($request->event_name, decryptId($request->edit_id));
+
+        if ($exists) {
+            return response()->json(false);
+        } else {
+            return response()->json(true);
+        }
+    }
 }

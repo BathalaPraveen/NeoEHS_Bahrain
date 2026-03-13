@@ -200,4 +200,15 @@ class Event_Type extends Controller
         }
     }
 
+    public function checkUnique(Request $request)
+    {
+        $exists = $this->event_type->checkUnique($request->event_type, decryptId($request->edit_id));
+
+        if ($exists) {
+            return response()->json(false);
+        } else {
+            return response()->json(true);
+        }
+    }
+
 }

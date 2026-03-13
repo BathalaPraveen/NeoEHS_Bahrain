@@ -483,6 +483,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('event_relate/delete', [Event_Relate::class, 'delete']);
                 Route::get('event_relate/export/excel', [Event_Relate::class, 'exportExcel']);
                 Route::get('event_relate/export/pdf', [Event_Relate::class, 'exportPdf']);
+                Route::post('event_relate/check_unique', [Event_Relate::class, 'checkUnique']);
                 //Event Type
                 Route::get('event_type/list', [Event_Type::class, 'index']);
                 Route::post('event_type/list', [Event_Type::class, 'index']);
@@ -492,6 +493,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('event_type/delete', [Event_Type::class, 'delete']);
                 Route::get('event_type/export/excel', [Event_Type::class, 'exportExcel']);
                 Route::get('event_type/export/pdf', [Event_Type::class, 'exportPdf']);
+                Route::post('event_type/check_unique', [Event_Type::class, 'checkUnique']);
+
 
                 //Incident Investigation
                 Route::get('investigation/list', [Investigation::class, 'index']);
