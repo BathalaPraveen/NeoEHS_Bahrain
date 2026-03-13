@@ -200,7 +200,7 @@ class Ptw_General_Permit extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('h.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where('h.ptw_app_status', $request->dashboard_app_status);
         }
 
@@ -335,7 +335,7 @@ class Ptw_General_Permit extends Model
         $hiraIds = $request->ptw_hira;
         $decryptedIds = [];
         foreach ($hiraIds as $id) {
-            $decryptedIds[] = decryptId($id); 
+            $decryptedIds[] = decryptId($id);
         }
         $hiraValue = implode(',', $decryptedIds);
         $approvedByValue = is_array($request->approved_by)
@@ -536,7 +536,7 @@ class Ptw_General_Permit extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('h.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where('h.ptw_app_status', $request->dashboard_app_status);
         }
 
