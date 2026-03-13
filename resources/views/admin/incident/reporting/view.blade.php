@@ -1696,7 +1696,6 @@
                 if (i < 10) {
                     let html = ` <tr id="RowInterView${i}">
                                     <td>
-                                        <label>Employee Name <span class="text-danger">*</span></label>
                                         <div>
                                             <select class="form-control invesPersonName select2" name="personDatas[${i}][perEmployeeName]"
                                                 id="empSelect${i}" data-index="${i}">
@@ -1711,18 +1710,15 @@
                                         </div>
                                     </td>
                                     <td>
-                                        <label>Employee ID</label>
                                         <input type="text" name="personDatas[${i}][perEmployeeId]" class="form-control personEmpIds"
                                             id="personEmpIds${i}" readonly>
                                     </td>
                                     <td>
-                                        <label>Designation</label>
                                         <input type="text" name="personDatas[${i}][personJobTitle]" class="form-control perJobTitle"
                                             id="perJobTitle${i}" readonly>
                                         <input type="hidden" name="personDatas[${i}][personJobTitleId]" id="personJobTitleId${i}">
                                     </td>
                                     <td>
-                                        <label>Phone Number</label>
                                         <input type="text" name="personDatas[${i}][personMobile]" class="form-control perMobile" id="perMobile${i}"
                                             readonly>
                                     </td>

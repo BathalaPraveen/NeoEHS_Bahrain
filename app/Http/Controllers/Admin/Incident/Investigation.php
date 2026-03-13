@@ -606,7 +606,7 @@ class Investigation extends Controller
     public function investSave(Request $request)
     {
         try {
-            
+
             $incident_id = $request->input('incident_id');
             $result = array();
             $result['inc_authority_involved'] = $request->input('authorityInvol') ?? null;
@@ -698,21 +698,22 @@ class Investigation extends Controller
                 $this->inc_notif->where('incident_id', $incident_id)->update($status);
             }
             $superiorDatas = $request->input('superiorDatas', []);
-            $n = count($superiorDatas) > 0 ? max(array_keys($superiorDatas)) : 0;
 
-            for ($i = 0; $i <= $n; $i++) {
-                if (isset($superiorDatas[$i]) && !empty($superiorDatas[$i])) {
+            foreach ($superiorDatas as $row) {
+
+                if (!empty($row['supEmployeeId'])) {
 
                     $data = [
-                        'emp_id'         => $superiorDatas[$i]['supEmployeeId'] ?? null,
-                        'name'           => $superiorDatas[$i]['supEmployeeName'] ?? null,
-                        'phone'          => $superiorDatas[$i]['mobile'] ?? null,
-                        'present'        => $superiorDatas[$i]['present'] ?? null,
-                        'incident_sup_id' => null, // or $superiorDatas[$i]['INCIDENT_SUP_ID'] ?? ''
-                        'user_ref_id'    => Auth::id(),
-                        'inc_invest_id'  => $notifyDetail->incident_investigation_id,
+                        'emp_id' => $row['supEmployeeId'],
+                        'name' => $row['supEmployeeName'] ?? null,
+                        'phone' => $row['mobile'] ?? null,
+                        'present' => $row['present'] ?? null,
+                        'incident_sup_id' => null,
+                        'user_ref_id' => Auth::id(),
+                        'inc_invest_id' => $notifyDetail->incident_investigation_id,
                     ];
-                    $ins_sup_data = $this->ins_sup->create($data);
+
+                    $this->ins_sup->create($data);
                 }
             }
             $invesData = $request->input('invesEmployeeInform', []);
@@ -799,40 +800,48 @@ class Investigation extends Controller
 
             $assets = $request->input('assetDatas', []);
             $n = count($assets) > 0 ? max(array_keys($assets)) : 0;
+
             for ($i = 0; $i <= $n; $i++) {
-                if (!empty($assets[$i])) {
+
+                $row = $assets[$i] ?? [];
+
+                if (!empty(array_filter($row))) {
 
                     $data = [
-                        'description'                       => $assets[$i]['assetDescription'] ?? null,
-                        'name_of_operator_driver_master'   => $assets[$i]['assetNameOfOperator'] ?? null,
-                        'phone_no'                          => $assets[$i]['assetPhone'] ?? null,
-                        'owner_comp_name'                   => $assets[$i]['assetOwner'] ?? null,
-                        'plate_no'                          => $assets[$i]['assetPlate'] ?? null,
-                        'est_cost_of_damage'                => $assets[$i]['assetEstimate'] ?? null,
-                        'incident_invest_id'                => $notifyDetail->incident_investigation_id,
-                        'created_by' => Auth::id(),
+                        'description'                     => $row['assetDescription'] ?? null,
+                        'name_of_operator_driver_master'  => $row['assetNameOfOperator'] ?? null,
+                        'phone_no'                        => $row['assetPhone'] ?? null,
+                        'owner_comp_name'                 => $row['assetOwner'] ?? null,
+                        'plate_no'                        => $row['assetPlate'] ?? null,
+                        'est_cost_of_damage'              => $row['assetEstimate'] ?? null,
+                        'incident_invest_id'              => $notifyDetail->incident_investigation_id,
+                        'created_by'                      => Auth::id(),
                     ];
+
                     $this->ins_ass->create($data);
                 }
             }
             $persons = $request->input('personDatas', []);
             foreach ($persons as $person) {
-                if (!empty($person)) {
 
-                    $personDatas  = [
-                        'emp_name' => $person['perEmployeeName'],
+                if (!empty($person['perEmployeeId'])) {
+
+                    $personDatas = [
+                        'emp_name' => $person['perEmployeeName'] ?? null,
                         'emp_id' => $person['perEmployeeId'],
-                        'job_title' => $person['personJobTitleId'],
-                        'phone' => $person['personMobile'],
+                        'job_title' => $person['personJobTitleId'] ?? null,
+                        'phone' => $person['personMobile'] ?? null,
                         'inc_invest_id' => $notifyDetail->incident_investigation_id,
-                        'created_by' =>  Auth::id(),
+                        'created_by' => Auth::id(),
                     ];
+
                     $this->ins_int->create($personDatas);
                 }
             }
             $data = $request->input('personconDatas', []);
             foreach ($data as $entry) {
-                if (!empty($entry)) {
+                if (!empty(array_filter($entry))) {
+
                     $con_data = [
                         'inc_invest_id' => $notifyDetail->incident_investigation_id,
                         'con_name' => $entry['con_name'] ?? null,
@@ -841,23 +850,27 @@ class Investigation extends Controller
                         'remark' => $entry['remarks'] ?? null,
                         'created_by' => Auth::id(),
                     ];
+
                     $this->ins_int_co->create($con_data);
                 }
             }
             $n = isset($request->activePlanDatas) ? max(array_keys($request->activePlanDatas)) : 0;
             if (isset($request->activePlanDatas)) {
+
                 for ($i = 0; $i <= $n; $i++) {
+
                     $data = $request->activePlanDatas[$i] ?? null;
 
-                    if (!empty($data)) {
+                    if (!empty($data['activeResponName'])) {
+
                         $actionPlanId = $data['ACTION_PLAN_ID'] ?? null;
 
                         $saveData = [
-                            'ca_pa_desc'        => $data['activePreventive'] ?? null,
-                            'resposibility_id'  => decryptId($data['activeResponName']) ?? null,
-                            'date_by_when'      => isset($data['activeDate']) ? date('Y-m-d', strtotime($data['activeDate'])) : null,
-                            'inc_invest_id'     => $notifyDetail->incident_investigation_id ?? null,
-                            'created_by'        => Auth::id(),
+                            'ca_pa_desc'       => $data['activePreventive'] ?? null,
+                            'resposibility_id' => decryptId($data['activeResponName']),
+                            'date_by_when'     => isset($data['activeDate']) ? date('Y-m-d', strtotime($data['activeDate'])) : null,
+                            'inc_invest_id'    => $notifyDetail->incident_investigation_id ?? null,
+                            'created_by'       => Auth::id(),
                         ];
 
                         $this->ins_act_pla->CreateandUpdate($saveData, $actionPlanId);
@@ -866,11 +879,14 @@ class Investigation extends Controller
             }
             $incidentInvestId = $request->input('incident_investigation_id');
             $circumstanceDatas = $request->input('circumstanceDatas', []);
+
             foreach ($circumstanceDatas as $data) {
-                if (!empty($data)) {
+
+                if (!empty(array_filter($data))) {
+
                     $circums_data = [
-                        'inc_invest_id'             => $incidentInvestId,
-                        'circumstance_desc'        => trim($data['circumDescrOne']),
+                        'inc_invest_id'            => $incidentInvestId,
+                        'circumstance_desc'        => trim($data['circumDescrOne'] ?? ''),
                         'circumstance_desc_two'    => $data['circumDescrTwo'] ?? null,
                         'circumstance_desc_three'  => $data['circumDescrThree'] ?? null,
                         'circumstance_desc_four'   => $data['circumDescrFour'] ?? null,
@@ -878,6 +894,7 @@ class Investigation extends Controller
                         'count_column'             => $data['COUNT_COLUMN'] ?? null,
                         'created_by'               => Auth::id(),
                     ];
+
                     $this->ins_cir->create($circums_data);
                 }
             }
@@ -1133,25 +1150,33 @@ class Investigation extends Controller
             }
             $superiorDatas = $request->input('superiorDatas', []);
             foreach ($superiorDatas as $supData) {
-                if (!empty($supData)) {
-                    $incidentSupId = $supData['incident_sup_id'] ?? null;
+                $incidentSupId = $supData['incident_sup_id'] ?? null;
+                $empId = $supData['supEmployeeId'] ?? null;
 
-                    $data = [
-                        'emp_id'        => $supData['supEmployeeId'] ?? null,
-                        'name'          => $supData['supEmployeeName'] ?? null,
-                        'phone'         => $supData['mobile'] ?? null,
-                        'present'       => $supData['present'] ?? null,
-                        'user_ref_id'   => Auth::id(),
-                        'inc_invest_id' => $notifyDetail->incident_investigation_id,
-                    ];
+                if (empty($empId)) {
+                    continue;
+                }
+                $data = [
+                    'emp_id'        => $empId,
+                    'name'          => $supData['supEmployeeName'] ?? null,
+                    'phone'         => $supData['mobile'] ?? null,
+                    'present'       => $supData['present'] ?? null,
+                    'user_ref_id'   => Auth::id(),
+                    'inc_invest_id' => $notifyDetail->incident_investigation_id,
+                ];
 
-                    if ($incidentSupId) {
-                        $data['updated_by'] = Auth::id();
-                        $this->ins_sup->where('incident_sup_id', $incidentSupId)->update($data);
-                    } else {
-                        $data['incident_sup_id'] = null;
-                        $this->ins_sup->create($data);
-                    }
+                if (!empty($incidentSupId)) {
+
+                    $data['updated_by'] = Auth::id();
+
+                    $this->ins_sup
+                        ->where('incident_sup_id', $incidentSupId)
+                        ->update($data);
+
+                } else {
+
+                    $this->ins_sup->create($data);
+
                 }
             }
             $invesData = $request->input('invesEmployeeInform', []);
@@ -1235,110 +1260,141 @@ class Investigation extends Controller
             }
             $assets = $request->input('assetDatas', []);
             foreach ($assets as $asset) {
-                if (!empty($asset)) {
+                if (!empty(array_filter($asset))) {
                     $assetId = $asset['inc_asset_detail_id'] ?? null;
                     $data = [
-                        'description'                       => $asset['assetDescription'] ?? null,
+                        'description'                      => $asset['assetDescription'] ?? null,
                         'name_of_operator_driver_master'   => $asset['assetNameOfOperator'] ?? null,
-                        'phone_no'                          => $asset['assetPhone'] ?? null,
-                        'owner_comp_name'                   => $asset['assetOwner'] ?? null,
-                        'plate_no'                          => $asset['assetPlate'] ?? null,
-                        'est_cost_of_damage'                => $asset['assetEstimate'] ?? null,
-                        'incident_invest_id'                => $notifyDetail->incident_investigation_id,
-                        'created_by'                        => Auth::id(),
+                        'phone_no'                         => $asset['assetPhone'] ?? null,
+                        'owner_comp_name'                  => $asset['assetOwner'] ?? null,
+                        'plate_no'                         => $asset['assetPlate'] ?? null,
+                        'est_cost_of_damage'               => $asset['assetEstimate'] ?? null,
+                        'incident_invest_id'               => $notifyDetail->incident_investigation_id,
                     ];
-                    if ($assetId) {
+                    if (!empty($assetId)) {
+
                         $data['updated_by'] = Auth::id();
-                        $this->ins_ass->where('inc_asset_detail_id', $assetId)->update($data);
+
+                        $this->ins_ass
+                            ->where('inc_asset_detail_id', $assetId)
+                            ->update($data);
                     } else {
+
+                        $data['created_by'] = Auth::id();
+
                         $this->ins_ass->create($data);
+
                     }
                 }
             }
             $persons = $request->input('personDatas', []);
             foreach ($persons as $person) {
-                if (!empty($person)) {
-                    $personId = $person['invest_interviewed_detail_id'] ?? null;
-                    $personDatas  = [
-                        'emp_name'       => $person['perEmployeeName'],
-                        'emp_id'         => $person['perEmployeeId'],
-                        'job_title'      => $person['personJobTitleId'],
-                        'phone'          => $person['personMobile'],
-                        'inc_invest_id'  => $notifyDetail->incident_investigation_id,
-                        'created_by'     => Auth::id(),
-                    ];
-                    if ($personId) {
-                        $personDatas['updated_by'] = Auth::id();
-                        $this->ins_int->where('invest_interviewed_detail_id', $personId)->update($personDatas);
-                    } else {
-                        $this->ins_int->create($personDatas);
-                    }
+
+                $personId = $person['invest_interviewed_detail_id'] ?? null;
+                $empId = $person['perEmployeeId'] ?? null;
+
+                if (empty($empId)) {
+                    continue;
+                }
+
+                $personDatas = [
+                    'emp_name'      => $person['perEmployeeName'] ?? null,
+                    'emp_id'        => $empId,
+                    'job_title'     => $person['personJobTitleId'] ?? null,
+                    'phone'         => $person['personMobile'] ?? null,
+                    'inc_invest_id' => $notifyDetail->incident_investigation_id,
+                ];
+
+                if (!empty($personId)) {
+
+                    $personDatas['updated_by'] = Auth::id();
+
+                    $this->ins_int
+                        ->where('invest_interviewed_detail_id', $personId)
+                        ->update($personDatas);
+
+                } else {
+
+                    $personDatas['created_by'] = Auth::id();
+
+                    $this->ins_int->create($personDatas);
                 }
             }
             $personconDatas = $request->input('personconDatas', []);
             foreach ($personconDatas as $entry) {
-                if (!empty($entry)) {
-                    $interviewedDetailId = $entry['invest_interviewed_detail_id'] ?? null;
-                    $con_data = [
-                        'inc_invest_id' => $notifyDetail->incident_investigation_id,
-                        'con_name'      => $entry['con_name'] ?? null,
-                        'job_title'     => $entry['DESIGNATION_NAME'] ?? null,
-                        'phone'         => $entry['personMobile'] ?? null,
-                        'remark'        => $entry['remarks'] ?? null,
-                        'created_by'    => Auth::id(),
-                    ];
-                    if ($interviewedDetailId) {
-                        $con_data['updated_by'] = Auth::id();
-                        $this->ins_int_co->where('invest_interviewed_detail_id', $interviewedDetailId)->update($con_data);
-                    } else {
-                        $this->ins_int_co->create($con_data);
-                    }
+                if (empty(array_filter($entry))) {
+                    continue;
+                }
+                $interviewedDetailId = $entry['invest_interviewed_detail_id'] ?? null;
+
+                $con_data = [
+                    'inc_invest_id' => $notifyDetail->incident_investigation_id,
+                    'con_name'      => $entry['con_name'] ?? null,
+                    'job_title'     => $entry['DESIGNATION_NAME'] ?? null,
+                    'phone'         => $entry['personMobile'] ?? null,
+                    'remark'        => $entry['remarks'] ?? null,
+                ];
+                if (!empty($interviewedDetailId)) {
+                    $con_data['updated_by'] = Auth::id();
+
+                    $this->ins_int_co
+                        ->where('invest_interviewed_detail_id', $interviewedDetailId)
+                        ->update($con_data);
+                } else {
+                    $con_data['created_by'] = Auth::id();
+                    $this->ins_int_co->create($con_data);
                 }
             }
             $activePlans = $request->input('activePlanDatas', []);
-            $n = count($activePlans) > 0 ? max(array_keys($activePlans)) : 0;
-            for ($i = 0; $i <= $n; $i++) {
-                $data = $activePlans[$i] ?? null;
-                if (!empty($data)) {
-                    $actionPlanId = $data['action_plan_id'] ?? $data['ACTION_PLAN_ID'] ?? null; // handle both cases
-                    $saveData = [
-                        'ca_pa_desc'       => $data['activePreventive'] ?? null,
-                        'resposibility_id' => isset($data['activeResponName']) ? decryptId($data['activeResponName']) : null,
-                        'date_by_when'     => isset($data['activeDate']) ? date('Y-m-d', strtotime($data['activeDate'])) : null,
-                        'inc_invest_id'    => $notifyDetail->incident_investigation_id ?? null,
-                        'created_by'       => Auth::id(),
-                    ];
-                    if ($actionPlanId) {
-                        $saveData['updated_by'] = Auth::id();
-                        $this->ins_act_pla
-                            ->where('action_plan_id', $actionPlanId)
-                            ->update($saveData);
-                    } else {
-                        $this->ins_act_pla->create($saveData);
-                    }
+            foreach ($activePlans as $data) {
+                if (empty($data['activeResponName'])) {
+                    continue;
+                }
+                $actionPlanId = $data['action_plan_id'] ?? $data['ACTION_PLAN_ID'] ?? null;
+                $saveData = [
+                    'ca_pa_desc'       => $data['activePreventive'] ?? null,
+                    'resposibility_id' => decryptId($data['activeResponName']),
+                    'date_by_when'     => isset($data['activeDate']) ? date('Y-m-d', strtotime($data['activeDate'])) : null,
+                    'inc_invest_id'    => $notifyDetail->incident_investigation_id ?? null,
+                ];
+                if (!empty($actionPlanId)) {
+
+                    $saveData['updated_by'] = Auth::id();
+
+                    $this->ins_act_pla
+                        ->where('action_plan_id', $actionPlanId)
+                        ->update($saveData);
+                } else {
+                    $saveData['created_by'] = Auth::id();
+                    $this->ins_act_pla->create($saveData);
                 }
             }
             $incidentInvestId = $request->input('incident_investigation_id');
             $circumstanceDatas = $request->input('circumstanceDatas', []);
             foreach ($circumstanceDatas as $data) {
-                if (!empty($data)) {
-                    $circumstanceId = $data['inc_circumstance_info'] ?? null;
-                    $circums_data = [
-                        'inc_invest_id'             => $incidentInvestId,
-                        'circumstance_desc'         => trim($data['circumDescrOne'] ?? ''),
-                        'circumstance_desc_two'     => $data['circumDescrTwo'] ?? null,
-                        'circumstance_desc_three'   => $data['circumDescrThree'] ?? null,
-                        'circumstance_desc_four'    => $data['circumDescrFour'] ?? null,
-                        'circumstance_desc_five'    => $data['circumDescrFive'] ?? null,
-                        'count_column'              => $data['count_column'] ?? $data['COUNT_COLUMN'] ?? null,
-                        'created_by'                => Auth::id(),
-                    ];
-                    if ($circumstanceId) {
-                        $circums_data['updated_by'] = Auth::id();
-                        $this->ins_cir->where('inc_circumstance_info', $circumstanceId)->update($circums_data);
-                    } else {
-                        $this->ins_cir->create($circums_data);
-                    }
+                if (empty(array_filter($data))) {
+                    continue;
+                }
+                $circumstanceId = $data['inc_circumstance_info'] ?? null;
+                $circums_data = [
+                    'inc_invest_id'            => $incidentInvestId,
+                    'circumstance_desc'        => trim($data['circumDescrOne'] ?? ''),
+                    'circumstance_desc_two'    => $data['circumDescrTwo'] ?? null,
+                    'circumstance_desc_three'  => $data['circumDescrThree'] ?? null,
+                    'circumstance_desc_four'   => $data['circumDescrFour'] ?? null,
+                    'circumstance_desc_five'   => $data['circumDescrFive'] ?? null,
+                    'count_column'             => $data['count_column'] ?? $data['COUNT_COLUMN'] ?? null,
+                ];
+                if (!empty($circumstanceId)) {
+
+                    $circums_data['updated_by'] = Auth::id();
+                    $this->ins_cir
+                        ->where('inc_circumstance_info', $circumstanceId)
+                        ->update($circums_data);
+
+                } else {
+                    $circums_data['created_by'] = Auth::id();
+                    $this->ins_cir->create($circums_data);
                 }
             }
             $attachDatas = $request->input('attachments', []);

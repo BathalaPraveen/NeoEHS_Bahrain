@@ -93,6 +93,14 @@ use  HasFactory;
             return collect([]);
         }
     }
+    public function checkUnique($event_type, $event_type_id = null)
+    {
+        $query = $this->where('event_type_name', $event_type);
+        if ($event_type_id) {
+            $query->where('event_type_id', '!=', $event_type_id);
+        }
+        return $query->exists();
+    }
    protected static function booted()
     {
         static::addGlobalScope(new TrashScope(MAS_EVN_TYP));

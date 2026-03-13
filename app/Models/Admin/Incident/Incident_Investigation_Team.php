@@ -70,18 +70,24 @@ class Incident_Investigation_Team extends Model
 
     }
 
-      public function store(Request $request)
+    public function store(Request $request)
     {
-        foreach ($request->personDatas as $personData) {
+        foreach ($request->personDatas ?? [] as $personData) {
+
+            if (empty($personData['perEmployeeId'])) {
+                continue;
+            }
+
             $data = [
-                'team_lead' => $request->lead_personDatas,
-                'inc_invest_id' => $request->acc_prim_id,
-                'emp_name' => $personData['perEmployeeName'],
-                'emp_id' => $personData['perEmployeeId'],
-                'designation_id' => $personData['personJobTitleId'],
-                'phone_no' => $personData['personMobile'],
-                'created_by' => Auth::id(),
+                'team_lead'      => $request->lead_personDatas,
+                'inc_invest_id'  => $request->acc_prim_id,
+                'emp_name'       => $personData['perEmployeeName'] ?? null,
+                'emp_id'         => $personData['perEmployeeId'],
+                'designation_id' => $personData['personJobTitleId'] ?? null,
+                'phone_no'       => $personData['personMobile'] ?? null,
+                'created_by'     => Auth::id(),
             ];
+
             $created = $this->create($data);
         }
     }

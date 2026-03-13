@@ -280,4 +280,22 @@ class Ptw_Check_Points extends Controller
             report($ex);
         }
     }
+
+    public function uniqueCheckpoint(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $checkpoint = trim($request->checkpoint);
+            $categoryId = decryptId($request->category);
+            $id = $request->id ? decryptId($request->id) : null;
+
+            $query = $this->ptw_check_points_model->where('subcategorydata', $checkpoint)->where('fk_cat_id', $categoryId);
+
+            if ($id) {
+                $query->where('id', '!=', $id);
+            }
+
+            return response()->json(!$query->exists());
+        }
+    }
 }

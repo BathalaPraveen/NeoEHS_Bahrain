@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'PTW GTW')
+@section('title', 'PTW GWP')
 @section('pageurl', admin_url('ptw/gwt_list'))
 
 @section('content')
@@ -25,7 +25,7 @@
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
                     <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item active">GWT - Risk Control Measures</li>
+                    <li class="breadcrumb-item active">GWP - Risk Control Measures</li>
                 </ol>
             </nav>
         </div>
@@ -33,9 +33,9 @@
         <div class="card mainCard">
             <div class="card-body">
                 <div class="card-header d-flex align-items-center">
-                    <h5 class="card-title">GWT - Risk Control Measures List</h5>
+                    <h5 class="card-title">GWP - Risk Control Measures List</h5>
                     <div class="ms-auto">
-                     
+
                             <!-- <button class="btn custom-add-btn" data-bs-toggle="modal" data-bs-target="#add">
                                 Add
                             </button> -->
@@ -43,7 +43,7 @@
                             <x-button-add dataId="" class="btn custom-add-btn"
                                                     href="{{ admin_url('ptw/gwt_add') }}" style="margin-left: 2px;">Add
                                                 </x-button-add>
-                      
+
                     </div>
                 </div>
 

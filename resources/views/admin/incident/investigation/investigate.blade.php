@@ -655,7 +655,7 @@
                                                             details of all IPs involved) -
                                                             Employee</span>
                                                         <button type="button"
-                                                            class="btn btn-warning btn-sm addPersonInter">Add</button>
+                                                            class="btn btn-warning btn-sm addInjuPersonInter">Add</button>
                                                     </div>
                                                     <table class="table table-bordered border">
                                                         <tbody>
@@ -3018,7 +3018,7 @@
                     let personCounter = 1;
                     let selectedEmployees = []; // Track selected employee IDs
 
-                    $('.addPersonInter').click(function() {
+                    $('.addInjuPersonInter').click(function() {
                         addPersonRow();
                     });
 

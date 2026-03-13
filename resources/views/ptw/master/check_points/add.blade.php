@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Add Check Points')
-@section('pageurl', admin_url('ptw/exc_checkpoints_list/list'))
+@section('pageurl', admin_url('ptw/exc_checkpoints_list'))
 @section('content')
     <style>
         .invalid-input {
@@ -25,7 +25,6 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
@@ -141,6 +140,29 @@
 
             $('.select2').select2();
 
+
+            $.validator.addMethod("uniqueCheckpointInForm", function(value, element) {
+
+                let currentVal = value.trim().toLowerCase();
+                let isDuplicate = false;
+
+                $('input[name^="subcategorydata"]').not(element).each(function() {
+                    if ($(this).val().trim().toLowerCase() === currentVal) {
+                        isDuplicate = true;
+                        return false;
+                    }
+                });
+
+                return !isDuplicate;
+
+            }, "Duplicate check point in the form");
+
+            $('#category').on('change', function() {
+                $('input[name^="subcategorydata"]').each(function() {
+                    $(this).valid();
+                });
+            });
+
             // VALIDATION
             $('#check_point_add').validate({
                 ignore: [],
@@ -236,8 +258,14 @@
         `;
 
                 $('#subcat-section').append(html);
+
                 $('.select2').select2();
+
                 addValidation(index);
+
+                $(`input[name="subcategorydata[${index}][text]"]`).on('keyup blur', function () {
+                    $(this).valid();
+                });
             });
 
             // DELETE ROW
@@ -257,8 +285,32 @@
 
                 $(`input[name="subcategorydata[${i}][text]"]`).rules("add", {
                     required: true,
+                    minlength: 3,
+                    maxlength: 200,
+                    uniqueCheckpointInForm: true,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
+                   remote: {
+                        url: "{{ admin_url('ptw/check_point/unique') }}",
+                        type: "post",
+                        cache: false,
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            checkpoint: function() {
+                                return $(`input[name="subcategorydata[${i}][text]"]`).val();
+                            },
+                            category: function() {
+                                return $('#category').val();
+                            }
+                        }
+                    },
                     messages: {
-                        required: "Check Point is required"
+                        required: "Check Point is required",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 200 characters",
+                        uniqueCheckpointInForm: "Duplicate check point in the form",
+                        remote: "Check Point already exists for this category"
                     }
                 });
 
