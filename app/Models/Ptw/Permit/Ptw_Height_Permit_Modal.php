@@ -212,7 +212,7 @@ class Ptw_Height_Permit_Modal extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('h.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where('h.ptw_app_status', $request->dashboard_app_status);
         }
 
@@ -548,7 +548,7 @@ class Ptw_Height_Permit_Modal extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('h.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where('h.ptw_app_status', $request->dashboard_app_status);
         }
 
