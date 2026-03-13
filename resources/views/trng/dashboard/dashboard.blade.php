@@ -1776,40 +1776,51 @@
                     return;
                 }
 
-                trainingCalender = new FullCalendar.Calendar(
-                    document.getElementById('trainingCalender'), {
-                        initialView: 'dayGridMonth',
-                        height: 'auto', // 👈 KEY
-                        expandRows: true, // fill available space
-                        contentHeight: 'auto', // no internal scroll
-                        aspectRatio: 1.8, // optional: controls height/width ratio
-                        headerToolbar: {
-                            left: 'prev,next today',
-                            center: 'title',
-                            right: ''
-                        },
-                        events: events,
-                        eventClick: function(info) {
-                            info.jsEvent.preventDefault();
-                            let clickedDate = info.event.startStr;
+              trainingCalender = new FullCalendar.Calendar(
+    document.getElementById('trainingCalender'), {
+        initialView: 'dayGridMonth',
+        height: 'auto',
+        expandRows: true,
+        contentHeight: 'auto',
+        aspectRatio: 1.8,
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: ''
+        },
+        events: events,
+        eventDidMount: function(info) {
+            // Add tooltip with full text
+            info.el.setAttribute('title', info.event.title);
+            
+            // Optional: Add Bootstrap tooltip if you're using Bootstrap
+            if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                new bootstrap.Tooltip(info.el, {
+                    title: info.event.title,
+                    placement: 'top',
+                    trigger: 'hover'
+                });
+            }
+        },
+        eventClick: function(info) {
+            info.jsEvent.preventDefault();
+            let clickedDate = info.event.startStr;
 
-                            let params = new URLSearchParams({
-                                calendar_date: clickedDate,
-                                company: company_id,
-                                location: location_id,
-                                unit: unit_id,
-                                department: department_id,
-                                start_date: start_date,
-                                end_date: end_date,
-                                draft: 1,
+            let params = new URLSearchParams({
+                calendar_date: clickedDate,
+                company: company_id,
+                location: location_id,
+                unit: unit_id,
+                department: department_id,
+                start_date: start_date,
+                end_date: end_date,
+                draft: 1,
+            });
 
-                            });
-
-                            window.location.href = info.event.url;
-
-                        }
-                    }
-                );
+            window.location.href = info.event.url;
+        }
+    }
+);
 
                 trainingCalender.render();
             },
@@ -1909,19 +1920,15 @@
         filterDashboard();
     });
 
-
-    $(document).on('click', '#resetform', function() {
-
-        $('#formsearch')[0].reset();
-
-        $('.select2').val(null).trigger('change');
-
-        $('#start_date').datepicker('update', '');
-        $('#end_date').datepicker('update', '');
-
-        table.draw();
-    });
-
+           $(document).on('click', '#resetform', function() {
+            $('#formsearch .select2').val(null).trigger('change');
+            $('#formsearch .date-reset').val('').trigger('change');
+            $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
+            $('#start_date').val('');
+            $('#end_date').val('');
+            filterDashboard();
+            searchApplied = false;
+        });
 
 
     function cardRedirectUrl(url) {

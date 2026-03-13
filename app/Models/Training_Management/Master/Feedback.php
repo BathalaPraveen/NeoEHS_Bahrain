@@ -68,6 +68,19 @@ class Feedback extends Model
     }
 
 
+    public function UniqueCheck($data)
+    {
+        return $this->where('question',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('question',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
+
+
     public function deleterecord($id)
     {
         $update_data = array(

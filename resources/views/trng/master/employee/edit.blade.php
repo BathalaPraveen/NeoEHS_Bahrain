@@ -82,6 +82,8 @@
                                                     <input type="text"
                                                         name="employee_name"
                                                         class="form-control"
+                                                            id="employee_name"
+
                                                         value="{{ $empData->employee_name}}">
                                                     <span class="invalid-feedback" id="employee_name_error"></span>
                                                 </div>
@@ -90,7 +92,7 @@
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.unit_name') }}</label>
-                                                    <select name="unit_id" class="form-control select2">
+                                                    <select name="unit_id" class="form-control select2" id="unit_id">
                                                         <option value="">Select Unit</option>
                                                         @foreach ($unitList as $unit)
                                                         <option value="{{ encryptId($unit->id) }}"
@@ -105,7 +107,7 @@
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.des_name') }}</label>
-                                                    <select name="desid_id" class="form-control select2">
+                                                    <select name="desid_id" class="form-control select2" id="desid_id">
                                                         <option value="">Select Designation</option>
                                                         @foreach ($desigList as $des)
                                                         <option value="{{ encryptId($des->id) }}"
@@ -218,7 +220,26 @@
             rules: {
                 employee_name: {
                     required: true,
-                    minlength: 3
+                    minlength: 3,
+                     remote: {
+                url: "{{ admin_url('trng/emp/unique') }}",
+                type: "post",
+                data: {
+                    employee_name: function () {
+                        return $('#employee_name').val();
+                    },
+                    unit_id: function () {
+                        return $('#unit_id').val();
+                    },
+                    desid_id: function () {
+                        return $('#desid_id').val();
+                    },
+                    id: function () {
+                        return $('#id').val();
+                    },
+                    _token: "{{ csrf_token() }}"
+                }
+            }
                 },
                 unit_id: {
                     required: true
@@ -233,7 +254,9 @@
             messages: {
                 employee_name: {
                     required: "Employee Name is Required",
-                    minlength: "Minimum 3 Characters are Required"
+                    minlength: "Minimum 3 Characters are Required",
+                    remote: "Employee already exists for this Unit and Designation"
+
                 },
                 unit_id: {
                     required: "Select Unit"
@@ -243,7 +266,7 @@
                 },
                 useeafterfix: {
                     required: "Upload Signature"
-                }
+                },
             },
             highlight: function(element) {
                 $(element).addClass('is-invalid');

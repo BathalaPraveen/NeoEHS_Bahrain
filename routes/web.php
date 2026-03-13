@@ -811,6 +811,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('ppe/delete', [MasterController::class, 'ppe_delete']);
                 Route::get('ppe/excel', [MasterController::class, 'ppe_exportExcel']);
                 Route::get('ppe/pdf', [MasterController::class, 'ppe_exportPdf']);
+                Route::post('ppe/unique', [MasterController::class, 'ppe_uniquecheck']);
+
 
                 // visitor schedule induction
                 Route::get('/visitor/list', [VisitorController::class, 'index']);
@@ -846,6 +848,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('des/delete', [MasterController::class, 'des_delete']);
                 Route::get('des/export/excel', [MasterController::class, 'des_ExportExcel']);
                 Route::get('des/export/pdf', [MasterController::class, 'des_ExportPdf']);
+                Route::post('des/unique', [MasterController::class, 'des_uniquecheck']);
+
 
 
                 // employee
@@ -857,6 +861,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/emp/edit/{id}', [MasterController::class, 'employee_edit']);
                 Route::post('/emp/edit/submit', [MasterController::class, 'employee_update']);
                 Route::post('emp/delete', [MasterController::class, 'employee_delete']);
+                 Route::post('emp/unique', [MasterController::class, 'emp_uniquecheck']);
+
                 Route::get('hse/employee/export/excel', [MasterController::class, 'employee_ExportExcel']);
                 Route::get('hse/employee/export/pdf', [MasterController::class, 'employee_ExportPdf']);
 
@@ -902,6 +908,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('fed/delete', [MasterController::class, 'fed_delete']);
                 Route::get('fed/export/excel', [MasterController::class, 'fed_exportExcel']);
                 Route::get('fed/export/pdf', [MasterController::class, 'fed_exportPdf']);
+                Route::post('fed/unique', [MasterController::class, 'fed_uniquecheck']);
+
 
                 Route::get('hse/export/excel', [HSEInductionController::class, 'ExportExcel']);
                 Route::get('hse/export/pdf', [HSEInductionController::class, 'ExportPdf']);

@@ -66,6 +66,18 @@ class PPE extends Model
         return $this->where('id', $id)->update($update_array);
     }
 
+       public function UniqueCheck($data)
+    {
+        return $this->where('ppe',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('ppe',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
+   
 
     public function deleterecord($id)
     {

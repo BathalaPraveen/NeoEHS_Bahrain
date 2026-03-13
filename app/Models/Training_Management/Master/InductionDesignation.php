@@ -75,6 +75,17 @@ class InductionDesignation extends Model
         );
         return $this->where('id', $id)->update($update_data);
     }
+       public function UniqueCheck($data)
+    {
+        return $this->where('designation',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('designation',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
     public function exportdata()
     {
         try {

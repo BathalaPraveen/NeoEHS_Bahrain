@@ -338,6 +338,17 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                             remote: {
+                            url: "{{ admin_url('trng/ppe/unique')}}",
+                            type: 'post',
+                            data: {
+                                ppe: function() {
+                                    return $('#ppe').val();
+                                },
+                                _token: '{{ csrf_token() }}'
+
+                            }
+                        }
                         },
                     },
                     messages: {
@@ -346,6 +357,8 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "PPE  already exists"
+
                         },
                     },
                     errorElement: 'span',

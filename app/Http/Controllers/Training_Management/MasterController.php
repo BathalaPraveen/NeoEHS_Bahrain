@@ -19,6 +19,8 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Training_Management\Master\Feedback;
 use Exception;
 use DataTables;
+use Response;
+
 
 
 class MasterController extends Controller
@@ -112,8 +114,9 @@ class MasterController extends Controller
 
                 $export[] = $data->question;
 
-                $export[] = $data->created_at;
-
+                $export[] = !empty($data->created_at)
+                    ? Displaydateformat($data->created_at)
+                    : '';
                 $exportData[] = $export;
 
                 $i++;
@@ -456,7 +459,7 @@ class MasterController extends Controller
         $data = array(
             'delete_url' => admin_url('trng/ppe/delete'),
         );
-        return view('trng.master.ppe.list',$data);
+        return view('trng.master.ppe.list', $data);
     }
 
     public function ppe_store(Request $request)
@@ -521,6 +524,24 @@ class MasterController extends Controller
         }
     }
 
+      public function ppe_uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $ppe = $request->ppe;
+            $id = $request->edit_id;
+            if ($id == '') {
+                $record = $this->ppe->uniqueCheck($ppe);
+            } else {
+                $id = decryptId($id);
+                $record = $this->ppe->ExistuniqueCheck($ppe, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
+
     public function ppe_delete(Request $request)
     {
         try {
@@ -569,10 +590,10 @@ class MasterController extends Controller
                 }
             }
         }
-           $data = array(
+        $data = array(
             'delete_url' => admin_url('trng/des/delete'),
         );
-        return view('trng.master.designation.list',$data);
+        return view('trng.master.designation.list', $data);
     }
 
     public function des_store(Request $request)
@@ -726,6 +747,24 @@ class MasterController extends Controller
         }
     }
 
+     public function des_uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $des = $request->des;
+            $id = $request->edit_id;
+            if ($id == '') {
+                $record = $this->designation->uniqueCheck($des);
+            } else {
+                $id = decryptId($id);
+                $record = $this->designation->ExistuniqueCheck($des, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
+
 
 
     //  employee
@@ -774,10 +813,10 @@ class MasterController extends Controller
                 }
             }
         }
-           $data = array(
+        $data = array(
             'delete_url' => admin_url('trng/emp/delete'),
         );
-        return view('trng.master.employee.list',$data);
+        return view('trng.master.employee.list', $data);
     }
     public function employee_store(Request $request)
     {
@@ -893,6 +932,25 @@ class MasterController extends Controller
         }
     }
 
+    public function emp_uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $employee_name = $request->employee_name;
+            $desid_id = decryptId($request->desid_id);
+            $unit_id = decryptId($request->unit_id);
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->employee->uniqueCheck($employee_name,$desid_id,$unit_id);
+            } else {
+                $id = decryptId($id);
+                $record = $this->employee->ExistuniqueCheck($employee_name,$desid_id,$unit_id,$id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
     public function employee_ExportPdf(Request $request)
     {
         try {
@@ -1013,10 +1071,10 @@ class MasterController extends Controller
                 }
             }
         }
-           $data = array(
+        $data = array(
             'delete_url' => admin_url('trng/fed/delete'),
         );
-        return view('trng.master.feedback.list',$data);
+        return view('trng.master.feedback.list', $data);
     }
 
     public function fed_store(Request $request)
@@ -1168,6 +1226,24 @@ class MasterController extends Controller
                 );
         } catch (Exception $ex) {
             report($ex);
+        }
+    }
+
+     public function fed_uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $fed = $request->fed;
+            $id = $request->edit_id;
+            if ($id == '') {
+                $record = $this->feedback->uniqueCheck($fed);
+            } else {
+                $id = decryptId($id);
+                $record = $this->feedback->ExistuniqueCheck($fed, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
         }
     }
 }

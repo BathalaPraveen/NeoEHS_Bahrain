@@ -128,6 +128,28 @@ class InductionEmployee extends Model
         return $this->where('id', $id)->update($update_array);
     }
 
+
+   public function uniqueCheck($employee_name, $desid_id, $unit_id)
+{
+    return $this->where('employee_name', $employee_name)
+        ->where('designation', $desid_id)
+        ->where('unit', $unit_id)
+        ->get();
+}
+
+public function ExistuniqueCheck($employee_name,$desid_id,$unit_id,$id)
+{
+
+    $data = $this->where('employee_name', $employee_name)
+        ->where('designation', $desid_id)
+        ->where('unit', $unit_id)
+        ->where('id', '!=', $id)
+        ->get();
+
+    return $data;
+}
+   
+
     public function deleterecord($id)
     {
         $update_data = array(
