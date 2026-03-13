@@ -103,6 +103,7 @@ class Ptw_Exc_Category extends Controller
             return redirect(admin_url('ptw/exc_category_list'));
         }
     }
+    
 
     public function checkUnique(Request $request)
     {

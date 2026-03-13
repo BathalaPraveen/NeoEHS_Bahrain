@@ -606,7 +606,6 @@ class Audit_Report_Controller extends Controller
                         'assigned_user' => implode(',', array_merge((array)$head_ids, (array)$actiontakenby)),
                         'created_by' => Auth::id(),
                     ];
-
                     notificationSave($notificationData);
                 }
                 $data = $this->audit_report->find($planId)->update($auditNcFormUpdateData);
@@ -750,7 +749,6 @@ class Audit_Report_Controller extends Controller
                     'fk_uh_des_id' => $data->fk_uh_des_id,
                     'created_by' => $notifyto->created_by,
                 ];
-                // dd($details);
                 // Notification
                 $getnextapprover = $this->audit_report->find($details['fk_audit_plan_id']);
                 $notfid = $details['fk_audit_plan_id'];
@@ -828,7 +826,6 @@ class Audit_Report_Controller extends Controller
                     'pre_start_date' => $request->pre_start_date,
                     'pre_end_date' => $request->pre_end_date,
                 ];
-                // dd($details);
                 $notifyto = $this->audit_report->find($id);
                 // Notification
                 $notfid = $details['fk_audit_plan_id'];
