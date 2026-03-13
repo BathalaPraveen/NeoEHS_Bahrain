@@ -259,7 +259,7 @@
             });
 
             table.on('length.dt', function(e, settings, len) {
-                var text = '{{ __('common.show ') }} ' + len + ' {{ __('common.records ') }}';
+                var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
             });
             $(document).on('click', '#searchform', function() {

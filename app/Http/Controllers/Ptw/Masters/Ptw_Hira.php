@@ -37,7 +37,7 @@ class Ptw_Hira extends Controller
     /*
      =========================
        LIST
-    ========================= 
+    =========================
     */
 
     public function index(Request $request)
@@ -97,9 +97,9 @@ class Ptw_Hira extends Controller
 
                     // Delete
                     if (CheckUserPermission('delete') || $userid == $row->ptw_reporter_id) {
-                        $btn .= '<a href="javascript:void(0);" 
-                                    class="recordDelete1" 
-                                    data-id="' . encryptId($row->id) . '" 
+                        $btn .= '<a href="javascript:void(0);"
+                                    class="recordDelete1"
+                                    data-id="' . encryptId($row->id) . '"
                                     title="Delete">
                                     <i class="fa-solid fa-trash text-danger"></i>
                                 </a>';
@@ -115,7 +115,7 @@ class Ptw_Hira extends Controller
                 ->make(true);
         }
 
-       
+
         $data = array(
             'delete_url' => admin_url('ptw/hira_delete'),
         );
@@ -351,7 +351,7 @@ class Ptw_Hira extends Controller
                 'created_at'             => $ptw_hira->created_at,
                 'updated_at'             => $ptw_hira->updated_at,
             ];
-            
+
             // dd($officer_email);
             Mail::to($officer_email)->queue(new HiraApprovalLogEmail($details));
             $notificationMessage =
@@ -540,9 +540,6 @@ class Ptw_Hira extends Controller
     }
 
 
-    /* =========================
-       DELETE (TRASH)
-    ========================= */
     public function delete(Request $request)
     {
         try {
@@ -559,37 +556,43 @@ class Ptw_Hira extends Controller
         }
     }
 
-    /* =========================
-       EXPORT EXCEL
-    ========================= */
-    public function ExportExcel()
-    {
-        $data = $this->ptw->exportdata();
+   public function ExportExcel()
+{
+    $data = $this->ptw->exportdata();
 
-        if ($data->isEmpty()) {
-            return back()->with('error', 'No data found');
-        }
-
-        $rows = [];
-        $i = 1;
-
-        foreach ($data as $row) {
-            $rows[] = [
-                $i++,
-                ALL_PERMIT_DROP[$row->permit] ?? '-',
-                $row->hira,
-                Displaydateformat($row->created_at)
-            ];
-        }
-
-        SimpleExcelWriter::streamDownload('HIRA_Master.xlsx')
-            ->addHeader(['S.No', 'Permit Type', 'HIRA Number', 'Created On'])
-            ->addRows($rows);
+    if ($data->isEmpty()) {
+        return back()->with('error', 'No data found');
     }
 
-    /* =========================
-       EXPORT PDF
-    ========================= */
+    $rows = [];
+    $i = 1;
+
+    foreach ($data as $row) {
+
+        // Approval status logic
+        if ($row->approve_status == 1) {
+            $status = 'HIRA Approved';
+        } elseif ($row->approve_status == 2) {
+            $status = 'HIRA Rejected';
+        } else {
+            $status = 'Approval Pending';
+        }
+
+        $rows[] = [
+            $i++,
+            ALL_PERMIT_DROP[$row->permit] ?? '-',
+            $row->hira,
+            $status,
+            Displaydateformat($row->created_at)
+        ];
+    }
+
+    SimpleExcelWriter::streamDownload('HIRA_Master.xlsx')
+        ->addHeader(['S.No', 'Permit Type', 'HIRA Number', 'Approval Status', 'Created Date'])
+        ->addRows($rows);
+}
+
+
     public function exportPdf(Request $request)
     {
         try {
@@ -605,8 +608,8 @@ class Ptw_Hira extends Controller
                     'S.No',
                     'Permit Type',
                     'HIRA Number',
-                    'Approve status',
-                    'Created On'
+                    'Approval  status',
+                    'Created Date'
                 ],
                 'content'   => $data,
                 'pagetitle' => 'HIRA Report',

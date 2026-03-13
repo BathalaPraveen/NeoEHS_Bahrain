@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
-@section('title', 'Dashboard')
-@section('pageurl', admin_url('dashboard'))
+@section('title', 'Incident Dashboard')
+@section('pageurl', admin_url('incident/dashboard'))
 
 @section('content')
     <style>
