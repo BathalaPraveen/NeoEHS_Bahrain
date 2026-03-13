@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Edit Check Points')
-@section('pageurl', admin_url('inspection_subcategorydata/list'))
+@section('pageurl', admin_url('ptw/exc_checkpoints_list'))
 @section('content')
     <style>
         .invalid-input {
@@ -37,7 +37,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Check Points</h5>
+                                            <h5 class="card-title">Edit Check Points</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
