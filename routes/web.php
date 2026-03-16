@@ -59,7 +59,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
 use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_Category_Controller};
-use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_SubCategory_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_SubCategory_Controller, Carbon_SubCategory_Data_Controller};
 
 
 
@@ -867,7 +867,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/emp/edit/{id}', [MasterController::class, 'employee_edit']);
                 Route::post('/emp/edit/submit', [MasterController::class, 'employee_update']);
                 Route::post('emp/delete', [MasterController::class, 'employee_delete']);
-                 Route::post('emp/unique', [MasterController::class, 'emp_uniquecheck']);
+                Route::post('emp/unique', [MasterController::class, 'emp_uniquecheck']);
 
                 Route::get('hse/employee/export/excel', [MasterController::class, 'employee_ExportExcel']);
                 Route::get('hse/employee/export/pdf', [MasterController::class, 'employee_ExportPdf']);
@@ -1903,7 +1903,7 @@ Route::middleware(['securityheader'])->group(function () {
 
 
 
-              /**
+            /**
              * Carbon Emission
              */
             Route::group(['prefix' => 'carbon'], function () {
@@ -1920,18 +1920,20 @@ Route::middleware(['securityheader'])->group(function () {
                 //Sub Category
                 Route::get('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
                 Route::post('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
-
             });
             Route::group(['prefix' => 'carbon'], function () {
-                Route::get('/subcatdata/list', [Cabon_Category_Controller::class, 'index']);
-                Route::post('/subcatdata/list', [Cabon_Category_Controller::class, 'index']);
-                Route::post('/category/add/submit', [Cabon_Category_Controller::class, 'Store']);
-                Route::get('/category/edit/{id}', [Cabon_Category_Controller::class, 'edit']);
-                Route::post('/category/update', [Cabon_Category_Controller::class, 'update']);
-                Route::post('/category/delete',  [Cabon_Category_Controller::class, 'delete']);
-                Route::get('/category/export/pdf', [Cabon_Category_Controller::class, 'exportPdf']);
-                Route::get('/category/export/excel', [Cabon_Category_Controller::class, 'ExportExcel']);
-                Route::post('/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
+                Route::get('/subcatdata/list', [Carbon_SubCategory_Data_Controller::class, 'index']);
+                Route::post('/subcatdata/list', [Carbon_SubCategory_Data_Controller::class, 'index']);
+                Route::get('subcatdata/add', [Carbon_SubCategory_Data_Controller::class, 'add']);
+                Route::post('/subcatdata/add/submit', [Carbon_SubCategory_Data_Controller::class, 'Store']);
+                Route::get('/subcatdata/edit/{id}', [Carbon_SubCategory_Data_Controller::class, 'edit']);
+                Route::post('/subcatdata/update', [Carbon_SubCategory_Data_Controller::class, 'update']);
+                Route::post('/delete_subcategorydata', [Carbon_SubCategory_Data_Controller::class, 'delete_subcategorydata']);
+                Route::post('/subcatdata/delete',  [Carbon_SubCategory_Data_Controller::class, 'delete']);
+                Route::get('/subcatdata/export/pdf', [Carbon_SubCategory_Data_Controller::class, 'exportPdf']);
+                Route::get('/subcatdata/export/excel', [Carbon_SubCategory_Data_Controller::class, 'ExportExcel']);
+                Route::post('subcatdata/unique', [Carbon_SubCategory_Data_Controller::class, 'Uniquecheck']);
+                Route::get('/ajax-list/{categoryId}', [Carbon_SubCategory_Data_Controller::class, 'getSubcategories']);
             });
         });
     });

@@ -118,7 +118,7 @@ class AppServiceProvider extends ServiceProvider
         defined('TABL_CANST') or define('TABL_CANST', 'template_constants');
 
 
-          $Permission = [
+        $Permission = [
             'view_supadmin' => [1, 7],
             'view_ad' => [7], // admin
             'view_assigner' => [5, 4, 1], //auditee,auditor
@@ -448,8 +448,9 @@ class AppServiceProvider extends ServiceProvider
 
         //Carbon  Emission
         defined('CAR_CAT_MAS') or define('CAR_CAT_MAS', 'carbon_category_master');
-        defined('CAR_SUBDATA_MAS') or define('CAR_SUBDATA_MAS', 'carbon_subcategorydata_master');
         defined('CAR_SUBCAT_MAS') or define('CAR_SUBCAT_MAS', 'carbon_subcategory_master');
+        defined('CAR_SUBDATA_MAS') or define('CAR_SUBDATA_MAS', 'carbon_subcategorydata_master');
+
 
 
         $equip_type = [
@@ -604,25 +605,25 @@ class AppServiceProvider extends ServiceProvider
         defined('HIRA_HAZA_CAU') or define('HIRA_HAZA_CAU', 'hira_cause_effect');
         defined('HIRA_EXIT_RI_CN') or define('HIRA_EXIT_RI_CN', 'hira_ex_risk_control');
 
-    //   Hira Atar
+        //   Hira Atar
         defined('HIRA_ACT_LOG') or define('HIRA_ACT_LOG', 'hira_action_taken_log');
         defined('HIRA_APP_ESC_LOG') or define('HIRA_APP_ESC_LOG', 'hira_atar_approval_escalation_log');
         defined('HIRA_ESC_LOG') or define('HIRA_ESC_LOG', 'hira_atar_escalation_log');
         defined('HIRA_ATAR_IMG_SEE') or define('HIRA_ATAR_IMG_SEE', 'hira_atar_image_upload');
 
-          $hira_flow_status_label = [
-        '0' => '<label class="btn btn-xs btn-warning">Drafted</label>',
-        '1' => '<label class="btn btn-xs btn-info">Waiting to perform HIRA </label>',
-        '2' => '<label class="btn btn-xs btn-warning">Waiting for Reviewer Approval</label>',
-        '3' => '<label class="btn btn-xs btn-success">Reviewer Approved</label>',
-        '4' => '<label class="btn btn-xs btn-success">HIRA Completed</label>',
-        '-3' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
-        '-4' => '<label class="btn btn-xs btn-danger">HIRA Rejected</label>',
-       ];
+        $hira_flow_status_label = [
+            '0' => '<label class="btn btn-xs btn-warning">Drafted</label>',
+            '1' => '<label class="btn btn-xs btn-info">Waiting to perform HIRA </label>',
+            '2' => '<label class="btn btn-xs btn-warning">Waiting for Reviewer Approval</label>',
+            '3' => '<label class="btn btn-xs btn-success">Reviewer Approved</label>',
+            '4' => '<label class="btn btn-xs btn-success">HIRA Completed</label>',
+            '-3' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
+            '-4' => '<label class="btn btn-xs btn-danger">HIRA Rejected</label>',
+        ];
 
         defined('Hira_status') or define('Hira_status', $hira_flow_status_label);
 
-            $status_label_hir = [
+        $status_label_hir = [
             ''  => '<label class="btn btn-xs btn-secondary">Select Status</label>',
             '1' => '<label class="btn btn-xs btn-warning">Pending</label>',
             '2' => '<label class="btn btn-xs btn-info">Irrelevant</label>',
