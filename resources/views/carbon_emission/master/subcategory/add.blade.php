@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Add Subcategory')
-@section('pageurl', admin_url('safety/ppe/subcat'))
+@section('pageurl', admin_url('carbon/subcat/list'))
 @section('content')
     <style>
         .invalid-input {
@@ -37,9 +37,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
+                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/subcat') }}">Sub Category List</a></li>
+                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('carbon/subcat/list') }}">Sub Category List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Add Subcategory</li>
                         </ol>
                     </nav>
@@ -59,13 +59,13 @@
                                             <h5 class="card-title">Add Subcategory</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back href="{{ admin_url('safety/ppe/subcat') }}"></x-button-back>
+                                            <x-button-back href="{{ admin_url('carbon/subcat/list') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>
                                 <hr />
                                 <form id="subcatdata" novalidate method="POST"
-                                    action="{{ admin_url('safety/ppe/add_subcat/submit') }}" autocomplete="off"
+                                    action="{{ admin_url('carbon/subcat/add_subcat/submit') }}" autocomplete="off"
                                     enctype="multipart/form-data" novalidate>
                                     @csrf
                                     <div class="row m-2">
@@ -135,56 +135,75 @@
         });
         $(document).ready(function () {
 
-    $('#subcatdata').validate({
-        rules: {
-            cat_id: {
-                required: true,
-            },
-            'sub_cat[1]': {
-                required: true,
-                minlength: 3,
-                maxlength: 20,
-                normalizer: function (value) {
-                    return $.trim(value);
+
+        $.validator.addMethod("uniqueSubcatInForm", function (value, element) {
+
+            let currentVal = value.trim().toLowerCase();
+            let isDuplicate = false;
+
+            $('input[name^="sub_cat"]').not(element).each(function () {
+
+                if ($(this).val().trim().toLowerCase() === currentVal) {
+                    isDuplicate = true;
+                    return false;
+                }
+
+            });
+
+            return !isDuplicate;
+
+        }, "Duplicate Sub Category in the form");
+        $('#subcatdata').validate({
+            rules: {
+                cat_id: {
+                    required: true,
                 },
-                remote: {
-                    url: "{{ admin_url('safety/ppe/subcat/unique') }}",
-                    type: "post",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        sub_cat: function () {
-                            return $('input[name="sub_cat[1]"]').val();
-                        },
-                        cat_id: function () {
-                            return $('#cat_id').val();
+                'sub_cat[1]': {
+                    required: true,
+                    minlength: 3,
+                    maxlength: 20,
+                    uniqueSubcatInForm: true,
+                    normalizer: function (value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('carbon/subcat/unique') }}",
+                        type: "post",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            sub_cat: function () {
+                                return $('input[name="sub_cat[1]"]').val();
+                            },
+                            cat_id: function () {
+                                return $('#cat_id').val();
+                            }
                         }
                     }
                 }
-            }
-        },
-        messages: {
-            cat_id: {
-                required: "Category is required",
             },
-            'sub_cat[1]': {
-                required: "SubCategory is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 20 characters",
-                remote: "SubCategory already exists for selected category"
+            messages: {
+                cat_id: {
+                    required: "Category is required",
+                },
+                'sub_cat[1]': {
+                    required: "Sub Category is required",
+                    minlength: "Minimum 3 characters",
+                    maxlength: "Maximum 20 characters",
+                    remote: "Sub Category already exists for selected category"
+                }
+            },
+            errorElement: 'span',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+                error.insertAfter(element);
+            },
+            highlight: function (element) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element) {
+                $(element).removeClass('is-invalid');
             }
-        },
-        errorElement: 'span',
-        errorPlacement: function (error, element) {
-            error.addClass('invalid-feedback');
-            error.insertAfter(element);
-        },
-        highlight: function (element) {
-            $(element).addClass('is-invalid');
-        },
-        unhighlight: function (element) {
-            $(element).removeClass('is-invalid');
-        }
-    });
+        });
 
     // Add More Subcategories
     let id = 1;
@@ -215,11 +234,12 @@
             required: true,
             minlength: 3,
             maxlength: 20,
+            uniqueSubcatInForm: true,
             normalizer: function (value) {
                 return $.trim(value);
             },
             remote: {
-                url: "{{ admin_url('safety/ppe/subcat/unique') }}",
+                url: "{{ admin_url('carbon/subcat/unique') }}",
                 type: "post",
                 data: {
                     _token: "{{ csrf_token() }}",
@@ -232,10 +252,10 @@
                 }
             },
             messages: {
-                required: "SubCategory is required",
+                required: "Sub Category is required",
                 minlength: "Minimum 3 characters",
                 maxlength: "Maximum 20 characters",
-                remote: "SubCategory already exists for selected category"
+                remote: "Sub Category already exists for selected category"
             }
         });
     });
@@ -247,7 +267,7 @@
         } else {
             Swal.fire({
                 icon: 'warning',
-                title: 'At least one subcategory is required!',
+                title: 'At least one Sub Category is required!',
                 confirmButtonText: 'OK'
             });
         }

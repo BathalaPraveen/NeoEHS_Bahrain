@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Edit Subcategory')
-@section('pageurl', admin_url('safety/ppe/subcat'))
+@section('pageurl', admin_url('carbon/subcat/list'))
 @section('content')
     <style>
         .invalid-input {
@@ -37,9 +37,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
+                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/subcat') }}">Sub Category List</a></li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('carbon/subcat/list') }}">Sub Category List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Edit Subcategory</li>
                         </ol>
                     </nav>
@@ -59,13 +59,13 @@
                                             <h5 class="card-title">Edit Subcategory</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back href="{{ admin_url('safety/ppe/subcat') }}"></x-button-back>
+                                            <x-button-back href="{{ admin_url('carbon/subcat/list') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>
                                 <hr />
                                 <form id="subcatdata" novalidate method="POST"
-                                    action="{{ admin_url('safety/ppe/subcat/update') }}" autocomplete="off"
+                                    action="{{ admin_url('carbon/subcat/update') }}" autocomplete="off"
                                     enctype="multipart/form-data" novalidate>
                                     @csrf
                                     <div class="row m-2">
@@ -169,6 +169,7 @@ $(document).ready(function () {
         }
     });
 
+
     /* ================================
        APPLY VALIDATION TO EXISTING ROWS
     ================================== */
@@ -230,7 +231,7 @@ $(document).ready(function () {
         if (total <= 1) {
             Swal.fire({
                 icon: 'warning',
-                title: 'At least one subcategory is required!'
+                title: 'At least one Sub Category is required!'
             });
             return;
         }
@@ -240,7 +241,7 @@ $(document).ready(function () {
 
         Swal.fire({
             title: 'Are you sure?',
-            text: "Do you want to delete this subcategory?",
+            text: "Do you want to delete this Sub Category?",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonText: 'Yes'
@@ -250,7 +251,7 @@ $(document).ready(function () {
 
             if (subcatId) {
                 $.ajax({
-                    url: "{{ admin_url('safety/subcat/delete') }}",
+                    url: "{{ admin_url('carbon/subcat/delete') }}",
                     type: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -259,6 +260,7 @@ $(document).ready(function () {
                     success: function (response) {
 
                         if (response.status === 'success') {
+                            Swal.fire({icon: "success",title: "Deleted!",confirmButtonColor: "#007bff",text: response.msg});
                             box.remove();
                         } else {
                             Swal.fire('Error', 'Unable to delete.', 'error');
@@ -275,7 +277,23 @@ $(document).ready(function () {
         });
 
     });
+    $.validator.addMethod("uniqueSubcatInForm", function (value, element) {
 
+            let currentVal = value.trim().toLowerCase();
+            let isDuplicate = false;
+
+            $('input[name^="sub_cat"]').not(element).each(function () {
+
+                if ($(this).val().trim().toLowerCase() === currentVal) {
+                    isDuplicate = true;
+                    return false;
+                }
+
+            });
+
+            return !isDuplicate;
+
+    }, "Duplicate Sub Category in the form");
 
     /* ================================
        FUNCTION: ADD VALIDATION RULE
@@ -287,11 +305,12 @@ $(document).ready(function () {
             required: true,
             minlength: 3,
             maxlength: 20,
+            uniqueSubcatInForm: true,
             normalizer: function (value) {
                 return $.trim(value);
             },
             remote: {
-                url: "{{ admin_url('safety/ppe/subcat/unique') }}",
+                url: "{{ admin_url('carbon/subcat/unique') }}",
                 type: "post",
                 data: {
                     _token: "{{ csrf_token() }}",
@@ -310,7 +329,7 @@ $(document).ready(function () {
                 required: "Subcategory is required",
                 minlength: "Minimum 3 characters",
                 maxlength: "Maximum 20 characters",
-                remote: "SubCategory already exists for selected category"
+                remote: "Sub Category already exists for selected category"
             }
         });
 
