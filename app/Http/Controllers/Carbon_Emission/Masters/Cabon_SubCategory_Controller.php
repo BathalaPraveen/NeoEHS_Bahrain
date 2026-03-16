@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers\Carbon_Emission\Masters;
 use Illuminate\Support\Carbon;
-use App\Models\Policy_Management\Masters\Policy_Category_Master;
+use App\Models\Carbon_Emission\Masters\Carbon_Subcat_Model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -13,33 +13,29 @@ use DataTables;
 use Response;
 class Cabon_SubCategory_Controller extends Controller
 {
-    private $poli_cat;
+    private $Carbon_Subcat;
     public function __construct()
     {
-        $this->poli_cat = new Policy_Category_Master;
+        $this->Carbon_Subcat = new Carbon_Subcat_Model;
     }
     public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
-                    $data = $this->poli_cat->list();
+                    $data = $this->Carbon_Subcat->list();
                     $datatables = Datatables::of($data['data'])
-                        ->addIndexColumn()
+                       ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="#" class="edit-btn" data-id="' . $row->id . '" data-bs-toggle="modal" data-bs-target="#editModal">
-                                        <i class="fa-solid fa-pen-to-square text-info"></i>
-                                    </a>';
+                                $btn .= '<a href="' . admin_url('carbon/subcat/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
-                                        <i class="fa-solid fa-trash text-danger"></i>
-                                     </a>';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -55,10 +51,10 @@ class Cabon_SubCategory_Controller extends Controller
                 }
             }
             $data = array(
-                'delete_url' =>  admin_url('policy/category/delete')
+                'delete_url' =>  admin_url('carbon/subcat/delete')
             );
         }
-        return view('carbon_emission.master.category.list', $data);
+        return view('carbon_emission.master.subcategory.list', $data);
     }
     public function Store(Request $request)
     {
