@@ -449,6 +449,7 @@ class AppServiceProvider extends ServiceProvider
         //Carbon  Emission
         defined('CAR_CAT_MAS') or define('CAR_CAT_MAS', 'carbon_category_master');
         defined('CAR_SUBDATA_MAS') or define('CAR_SUBDATA_MAS', 'carbon_subcategorydata_master');
+        defined('CAR_SUBCAT_MAS') or define('CAR_SUBCAT_MAS', 'carbon_subcategory_master');
 
 
         $equip_type = [

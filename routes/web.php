@@ -59,6 +59,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
 use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_Category_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_SubCategory_Controller};
 
 
 
@@ -1915,6 +1916,11 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/category/export/pdf', [Cabon_Category_Controller::class, 'exportPdf']);
                 Route::get('/category/export/excel', [Cabon_Category_Controller::class, 'ExportExcel']);
                 Route::post('/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
+
+                //Sub Category
+                Route::get('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
+                Route::post('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
+
             });
             Route::group(['prefix' => 'carbon'], function () {
                 Route::get('/subcatdata/list', [Cabon_Category_Controller::class, 'index']);
