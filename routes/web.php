@@ -1919,6 +1919,15 @@ Route::middleware(['securityheader'])->group(function () {
                 //Sub Category
                 Route::get('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
                 Route::post('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
+                Route::get('/subcat/add', [Cabon_SubCategory_Controller::class, 'Sub_Add']);
+                Route::post('subcat/add_subcat/submit', [Cabon_SubCategory_Controller::class, 'Sub_Store']);
+                Route::get('/subcat/edit/{id}', [Cabon_SubCategory_Controller::class, 'Sub_Edit']);
+                Route::post('subcat/update', [Cabon_SubCategory_Controller::class, 'Sub_Update']);
+                Route::post('/subcat/delete',  [Cabon_SubCategory_Controller::class, 'Sub_Delete']);
+                Route::post('/subcat/row_delete',  [Cabon_SubCategory_Controller::class, 'SubRow_Delete']);
+                Route::post('/subcat/unique', [Cabon_SubCategory_Controller::class, 'SubuniqueCheck']);
+                Route::get('/subcat/export/excel', [Cabon_SubCategory_Controller::class, 'Sub_ExportExcel']);
+                Route::get('/subcat/export/pdf', [Cabon_SubCategory_Controller::class, 'Sub_ExportPdf']);
 
                 //country
                 Route::get('/country/list', [Carbon_Country_Controller::class, 'index']);

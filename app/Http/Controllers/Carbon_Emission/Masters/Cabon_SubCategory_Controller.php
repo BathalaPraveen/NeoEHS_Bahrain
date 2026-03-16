@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Carbon_Emission\Masters;
 use Illuminate\Support\Carbon;
 use App\Models\Carbon_Emission\Masters\Carbon_Subcat_Model;
+use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -14,9 +15,11 @@ use Response;
 class Cabon_SubCategory_Controller extends Controller
 {
     private $Carbon_Subcat;
+    private $carbon_cat;
     public function __construct()
     {
         $this->Carbon_Subcat = new Carbon_Subcat_Model;
+        $this->carbon_cat = new Carbon_Category_Master;
     }
     public function index(Request $request)
     {
@@ -51,100 +54,159 @@ class Cabon_SubCategory_Controller extends Controller
                 }
             }
             $data = array(
-                'delete_url' =>  admin_url('carbon/subcat/delete')
+                'delete_url' =>  admin_url('carbon/subcat/row_delete')
             );
         }
         return view('carbon_emission.master.subcategory.list', $data);
     }
-    public function Store(Request $request)
+
+    public function Sub_Add()
+    {
+        try {
+            $category  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
+            $data = array(
+                'category' => $category,
+            );
+            return view('carbon_emission.master.subcategory.add', $data);
+        } catch (Exception $ex) {
+            report($ex);
+        }
+    }
+
+    public function Sub_Store(Request $request)
     {
         try {
             $rules = [
-                'category' => 'required',
+                'cat_id' => 'required',
             ];
             $messages = [
-                'category' => 'Please enter the Category',
+                'cat_id' => 'Please enter the Category',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                $categorydata = $this->poli_cat->store();
+                $subcategory = $this->Carbon_Subcat->store();
                 Session::flash('success', 'Your data has been created successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
                 Session::flash('error', 'Something went wrong, Please try after sometimes!');
             }
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/subcat/list'));
         } catch (Exception $ex) {
             dd($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/subcat/list'));
         }
     }
-    public function edit($id)
-    {
-        $type_id = $id;
-        $data = $this->poli_cat->where('id', '=', $type_id)->first();
-        if ($data) {
-            $encrypted_id = encryptId($data->id);
-            return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
-        } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
-        }
-    }
-    public function update(Request $request)
+
+    public function Sub_Edit(Request $request)
     {
         try {
-            $id = decryptId($request->edit_id);
+            $id = decryptId($request->id);
+            $category  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
+            $subcategory  = $this->Carbon_Subcat->select('id', 'subcategory')->where('subcategory_status', '1')
+                ->where('fk_cat_id', $id)
+                ->get();
+            $data = array(
+                'category' => $category,
+                'subcategory' => $subcategory,
+                'selected_cat_id' => $id,
+            );
+            return view('carbon_emission.master.subcategory.edit', $data);
+        } catch (Exception $error) {
+            report($error->getMessage());
+        }
+    }
+
+    public function Sub_Update(Request $request)
+    {
+        try {
             $rules = [
-                'edit_category' => 'required',
+                'cat_id' => 'required',
             ];
             $messages = [
-                'edit_category.required' => 'Please enter Category',
+                'cat_id.required' => 'Enter the Category',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-            $this->poli_cat->updates($id);
+            $this->Carbon_Subcat->updates();
             Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/subcat/list'));
         } catch (Exception $ex) {
-            dd($ex);
             report($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/subcat/list'));
         }
     }
-    public function Delete(Request $request)
+
+    public function Sub_Delete(Request $request)
     {
         try {
-            $id = decryptId($request->id);
-            $this->poli_cat->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            $id = $request->id;
+            $this->Carbon_Subcat->deletee($id);
+            return response()->json(['status' => 'success', 'msg' => 'Sub Category  deleted successfully'], 200);
         } catch (Exception $ex) {
+            dd($ex);
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-    public function exportPdf(Request $request)
+
+    public function SubRow_Delete(Request $request)
     {
         try {
-            $allData = $this->poli_cat->exportdata();
+            $id = decryptId($request->id);
+            $this->Carbon_Subcat->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => 'SubCategory deleted successfully'], 200);
+        } catch (Exception $ex) {
+            dd($ex);
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+
+    public function SubuniqueCheck(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $sub_cat = trim($request->sub_cat);
+            $category = decryptId($request->cat_id);
+            $id = $request->id ?? null;
+            if (!$id) {
+                $exists = $this->Carbon_Subcat->where('subcategory', $sub_cat)
+                    ->where('fk_cat_id', $category)
+                    ->exists();
+            } else {
+                $exists = $this->Carbon_Subcat->where('subcategory', $sub_cat)
+                    ->where('fk_cat_id', $category)
+                    ->where('id', '!=', decryptId($id))
+                    ->exists();
+            }
+            // dd($exists);
+            return response()->json(!$exists);
+        }
+    }
+
+    public function Sub_ExportPdf(Request $request)
+    {
+        try {
+            $allData = $this->Carbon_Subcat->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
-                 'Category',
+                'Category',
+                'Sub Category',
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Category Details",
+                'pagetitle' => "Sub Category Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -155,27 +217,27 @@ class Cabon_SubCategory_Controller extends Controller
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
-            $mpdf->showWatermarkText = true;
-            $view = view('policy_management.master.category.export_pdf', $data);
+            $view = view('carbon_emission.master.subcategory.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
+            $filename = " Sub Category.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
+            dd($ex);
             report($ex);
         }
     }
-    public function ExportExcel(Request $request)
+    public function Sub_ExportExcel(Request $request)
     {
         try {
-            $allData = $this->poli_cat->exportdata();
+            $allData = $this->Carbon_Subcat->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
                 'Category',
+                'Sub Category',
                 __("common.created_date")
             ];
             $i = 1;
@@ -183,34 +245,19 @@ class Cabon_SubCategory_Controller extends Controller
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->category;
+                $export[] =  $data->subcategories;
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Sub Category.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
                 );
         } catch (Exception $ex) {
+            dd($ex);
             report($ex);
-        }
-    }
-      public function Uniquecheck(Request $request)
-    {
-        if ($request->ajax()) {
-            $category = $request->category;
-            $id = $request->id;
-            if ($id == '') {
-                $record = $this->poli_cat->uniqueCheck($category);
-            } else {
-                $id = decryptId($id);
-                $record = $this->poli_cat->ExistuniqueCheck($category, $id);
-            }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return Response::json(true);
         }
     }
 }
