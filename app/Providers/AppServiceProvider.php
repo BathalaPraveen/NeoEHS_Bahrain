@@ -446,6 +446,9 @@ class AppServiceProvider extends ServiceProvider
         defined('PTW_EXCAVATION_APP') or define('PTW_EXCAVATION_APP', 'ptw_excavation_approval_esc_log');
         defined('PTW_EXCAVATION_IMG_APP') or define('PTW_EXCAVATION_IMG_APP', 'ptw_excavation_image_upload_approval');
 
+        //Carbon  Emission
+        defined('CAR_CAT_MAS') or define('CAR_CAT_MAS', 'carbon_category_master');
+
 
         $equip_type = [
             '1' => 'Excavator',
