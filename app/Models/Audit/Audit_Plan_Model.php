@@ -185,9 +185,9 @@ class Audit_Plan_Model extends Model
             $query->where(AUD_MAIN_FLOW . '.created_at', '<=', $endDate);
         }
 
-      $countQuery = clone $query;
-$org_total_counts = $countQuery->distinct(AUD_MAIN_FLOW.'.audit_auto_id')
-                               ->count(AUD_MAIN_FLOW.'.audit_auto_id');
+        $countQuery = clone $query;
+        $org_total_counts = $countQuery->distinct(AUD_MAIN_FLOW.'.audit_auto_id')
+                                    ->count(AUD_MAIN_FLOW.'.audit_auto_id');
 
 
         $query->orderBy(AUD_MAIN_FLOW . '.audit_auto_id', 'DESC');
