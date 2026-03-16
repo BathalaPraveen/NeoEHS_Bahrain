@@ -629,7 +629,7 @@ public static function getEmployeesByRole()
     $company_id = $user->company_id;
 
     $query = DB::table(MAS_EMP)
-    ->select('user_id', 'emp_name')
+    ->select('user_id', 'emp_name','user_role')
         ->where('status', '2');
 
     // If NOT admin or superadmin → restrict by company
