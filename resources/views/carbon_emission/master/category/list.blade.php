@@ -150,7 +150,7 @@
                     bottom2End: 'paging'
                 },
                 ajax: {
-                    url: "{{ admin_url('policy/category') }}",
+                    url: "{{ admin_url('carbon/category/list') }}",
                     type: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
