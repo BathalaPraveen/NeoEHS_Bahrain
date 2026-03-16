@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers\Carbon_Emission\Masters;
 use Illuminate\Support\Carbon;
-use App\Models\Policy_Management\Masters\Policy_Category_Master;
+use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -15,17 +15,17 @@ use DataTables;
 use Response;
 class Cabon_Category_Controller extends Controller
 {
-    private $poli_cat;
+    private $carbon_cat;
     public function __construct()
     {
-        $this->poli_cat = new Policy_Category_Master;
+        $this->carbon_cat = new Carbon_Category_Master;
     }
       public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
-                    $data = $this->poli_cat->list();
+                    $data = $this->carbon_cat->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
@@ -76,7 +76,7 @@ class Cabon_Category_Controller extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                $categorydata = $this->poli_cat->store();
+                $categorydata = $this->carbon_cat->store();
                 Session::flash('success', 'Your data has been created successfully!');
             } catch (Exception $ex) {
                 dd($ex);
@@ -93,7 +93,7 @@ class Cabon_Category_Controller extends Controller
     public function edit($id)
     {
         $type_id = $id;
-        $data = $this->poli_cat->where('id', '=', $type_id)->first();
+        $data = $this->carbon_cat->where('id', '=', $type_id)->first();
         if ($data) {
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
@@ -115,7 +115,7 @@ class Cabon_Category_Controller extends Controller
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-            $this->poli_cat->updates($id);
+            $this->carbon_cat->updates($id);
             Session::flash('success', 'Your data has been updated successfully!');
             return redirect(admin_url('policy/category'));
         } catch (Exception $ex) {
@@ -129,7 +129,7 @@ class Cabon_Category_Controller extends Controller
     {
         try {
             $id = decryptId($request->id);
-            $this->poli_cat->deleterecord($id);
+            $this->carbon_cat->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
@@ -138,7 +138,7 @@ class Cabon_Category_Controller extends Controller
     public function exportPdf(Request $request)
     {
         try {
-            $allData = $this->poli_cat->exportdata();
+            $allData = $this->carbon_cat->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -175,7 +175,7 @@ class Cabon_Category_Controller extends Controller
     public function ExportExcel(Request $request)
     {
         try {
-            $allData = $this->poli_cat->exportdata();
+            $allData = $this->carbon_cat->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -208,10 +208,10 @@ class Cabon_Category_Controller extends Controller
             $category = $request->category;
             $id = $request->id;
             if ($id == '') {
-                $record = $this->poli_cat->uniqueCheck($category);
+                $record = $this->carbon_cat->uniqueCheck($category);
             } else {
                 $id = decryptId($id);
-                $record = $this->poli_cat->ExistuniqueCheck($category, $id);
+                $record = $this->carbon_cat->ExistuniqueCheck($category, $id);
             }
             if ($record->count()) {
                 return Response::json(false);
