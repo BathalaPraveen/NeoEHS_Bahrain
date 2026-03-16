@@ -148,7 +148,7 @@ class Carbon_Location_Model extends Model
             return collect([]);
         }
     }
- public function getsubcatdata($subcat_id)
+    public function getsubcatdata($subcat_id)
     {
         $subcatid = is_array($subcat_id) ? $subcat_id : [$subcat_id];
         return $this->whereIn('id', $subcatid)

@@ -58,7 +58,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
-use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Cabon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Carbon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller};
 
 
 
