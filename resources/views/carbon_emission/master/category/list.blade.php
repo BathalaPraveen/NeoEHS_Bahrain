@@ -22,6 +22,7 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
+                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
                             <li class="breadcrumb-item active" aria-current="page">Category</li>
                         </ol>
@@ -76,7 +77,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('policy/category/add/submit') }}" method="POST" id="typeof_category">
+                    <form action="{{ admin_url('carbon/category/add/submit') }}" method="POST" id="typeof_category">
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
@@ -102,7 +103,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('policy/category/update') }}" method="POST" id="edit_typeof_category">
+                    <form action="{{ admin_url('carbon/category/update') }}" method="POST" id="edit_typeof_category">
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
@@ -204,7 +205,7 @@
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
-                                        "{{ admin_url('policy/category/export/pdf') }}" +
+                                        "{{ admin_url('carbon/category/export/pdf') }}" +
                                         '?search=' + searchValue;
                                 }
                             },
@@ -216,7 +217,7 @@
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
-                                        "{{ admin_url('policy/category/export/excel') }}" +
+                                        "{{ admin_url('carbon/category/export/excel') }}" +
                                         '?search=' + searchValue;
                                 }
                             },
@@ -254,10 +255,10 @@
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
                             remote: {
-                                url: "{{ admin_url('policy/unique')}}",
+                                url: "{{ admin_url('carbon/category/unique')}}",
                                 type: 'post',
                                 data: {
-                                    hse_cat: function() {
+                                    category: function() {
                                         return $('#category').val();
                                     },
                                     _token: '{{ csrf_token() }}'
@@ -270,7 +271,7 @@
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
                             remote: {
-                                url: "{{ admin_url('policy/unique')}}",
+                                url: "{{ admin_url('carbon/category/unique')}}",
                                 type: 'post',
                                 data: {
                                     category: function() {
@@ -323,7 +324,7 @@
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({
-                url: "{{ admin_url('policy/category/edit') }}/" + id,
+                url: "{{ admin_url('carbon/category/edit') }}/" + id,
                 type: "GET",
                 dataType: 'json',
                 success: function(response) {

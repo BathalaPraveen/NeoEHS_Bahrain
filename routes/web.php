@@ -1914,7 +1914,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/category/delete',  [Cabon_Category_Controller::class, 'delete']);
                 Route::get('/category/export/pdf', [Cabon_Category_Controller::class, 'exportPdf']);
                 Route::get('/category/export/excel', [Cabon_Category_Controller::class, 'ExportExcel']);
-                Route::post('/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
+                Route::post('/category/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
             });
         });
     });
