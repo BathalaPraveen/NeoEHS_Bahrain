@@ -125,7 +125,6 @@ class Assessment extends Model
             'correct_ans' => $request->correct_answer,
             'updated_by'  => Auth::id(),
 
-            // QUESTION IMAGE
             'question_path' =>
             !empty($request->question_image)
                 ? $request->question_image
@@ -136,7 +135,6 @@ class Assessment extends Model
                 ? basename($request->question_image)
                 : ($old->question_img ?? null),
 
-            // OPTION A
             'option_a' => $request->options[1] ?? $old->option_a,
             'option_a_path' =>
             !empty($request->option_image[1])
@@ -147,7 +145,6 @@ class Assessment extends Model
                 ? basename($request->option_image[1])
                 : ($old->option_a_img ?? null),
 
-            // OPTION B
             'option_b' => $request->options[2] ?? $old->option_b,
             'option_b_path' =>
             !empty($request->option_image[2])
@@ -158,7 +155,6 @@ class Assessment extends Model
                 ? basename($request->option_image[2])
                 : ($old->option_b_img ?? null),
 
-            // OPTION C
             'option_c' => $request->options[3] ?? $old->option_c,
             'option_c_path' =>
             !empty($request->option_image[3])
@@ -169,7 +165,6 @@ class Assessment extends Model
                 ? basename($request->option_image[3])
                 : ($old->option_c_img ?? null),
 
-            // OPTION D
             'option_d' => $request->options[4] ?? $old->option_d,
             'option_d_path' =>
             !empty($request->option_image[4])
@@ -181,7 +176,6 @@ class Assessment extends Model
                 : ($old->option_d_img ?? null),
         ]);
     }
-
 
     public function deleterecord($id)
     {
