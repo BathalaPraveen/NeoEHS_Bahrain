@@ -58,7 +58,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
-use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Cabon_SubCategory_Controller,Carbon_Country_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Cabon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Uom_Controller};
 
 
 
@@ -1930,7 +1930,19 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/country/export/pdf', [Carbon_Country_Controller::class, 'exportPdf']);
                 Route::get('/country/export/excel', [Carbon_Country_Controller::class, 'ExportExcel']);
                 Route::post('/country/unique', [Carbon_Country_Controller::class, 'Uniquecheck']);
-              
+
+
+                  //uom
+                Route::get('/uom/list', [Carbon_Uom_Controller::class, 'index']);
+                Route::post('/uom/list', [Carbon_Uom_Controller::class, 'index']);
+                Route::post('/uom/add/submit', [Carbon_Uom_Controller::class, 'Store']);
+                Route::get('/uom/edit/{id}', [Carbon_Uom_Controller::class, 'edit']);
+                Route::post('/uom/update', [Carbon_Uom_Controller::class, 'update']);
+                Route::post('/uom/delete',  [Carbon_Uom_Controller::class, 'delete']);
+                Route::get('/uom/export/pdf', [Carbon_Uom_Controller::class, 'exportPdf']);
+                Route::get('/uom/export/excel', [Carbon_Uom_Controller::class, 'ExportExcel']);
+                Route::post('/uom/unique', [Carbon_Uom_Controller::class, 'Uniquecheck']);
+
             });
         });
     });
