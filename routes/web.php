@@ -58,8 +58,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
-use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_Category_Controller};
-use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_SubCategory_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Cabon_SubCategory_Controller,Carbon_Country_Controller};
 
 
 
@@ -1907,21 +1906,31 @@ Route::middleware(['securityheader'])->group(function () {
              * Carbon Emission
              */
             Route::group(['prefix' => 'carbon'], function () {
-                Route::get('/category/list', [Cabon_Category_Controller::class, 'index']);
-                Route::post('/category/list', [Cabon_Category_Controller::class, 'index']);
-                Route::post('/category/add/submit', [Cabon_Category_Controller::class, 'Store']);
-                Route::get('/category/edit/{id}', [Cabon_Category_Controller::class, 'edit']);
-                Route::post('/category/update', [Cabon_Category_Controller::class, 'update']);
-                Route::post('/category/delete',  [Cabon_Category_Controller::class, 'delete']);
-                Route::get('/category/export/pdf', [Cabon_Category_Controller::class, 'exportPdf']);
-                Route::get('/category/export/excel', [Cabon_Category_Controller::class, 'ExportExcel']);
-                Route::post('/category/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
-                Route::post('/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
+                Route::get('/category/list', [Carbon_Category_Controller::class, 'index']);
+                Route::post('/category/list', [Carbon_Category_Controller::class, 'index']);
+                Route::post('/category/add/submit', [Carbon_Category_Controller::class, 'Store']);
+                Route::get('/category/edit/{id}', [Carbon_Category_Controller::class, 'edit']);
+                Route::post('/category/update', [Carbon_Category_Controller::class, 'update']);
+                Route::post('/category/delete',  [Carbon_Category_Controller::class, 'delete']);
+                Route::get('/category/export/pdf', [Carbon_Category_Controller::class, 'exportPdf']);
+                Route::get('/category/export/excel', [Carbon_Category_Controller::class, 'ExportExcel']);
+                Route::post('/category/unique', [Carbon_Category_Controller::class, 'Uniquecheck']);
 
                 //Sub Category
                 Route::get('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
                 Route::post('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
 
+                //country
+                Route::get('/country/list', [Carbon_Country_Controller::class, 'index']);
+                Route::post('/country/list', [Carbon_Country_Controller::class, 'index']);
+                Route::post('/country/add/submit', [Carbon_Country_Controller::class, 'Store']);
+                Route::get('/country/edit/{id}', [Carbon_Country_Controller::class, 'edit']);
+                Route::post('/country/update', [Carbon_Country_Controller::class, 'update']);
+                Route::post('/country/delete',  [Carbon_Country_Controller::class, 'delete']);
+                Route::get('/country/export/pdf', [Carbon_Country_Controller::class, 'exportPdf']);
+                Route::get('/country/export/excel', [Carbon_Country_Controller::class, 'ExportExcel']);
+                Route::post('/country/unique', [Carbon_Country_Controller::class, 'Uniquecheck']);
+              
             });
         });
     });
