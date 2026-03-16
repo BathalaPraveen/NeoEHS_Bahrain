@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-class Cabon_Category_Controller extends Controller
+class Carbon_Category_Controller extends Controller
 {
     private $carbon_cat;
     public function __construct()
@@ -57,7 +57,7 @@ class Cabon_Category_Controller extends Controller
                 }
             }
             $data = array(
-                'delete_url' =>  admin_url('policy/category/delete')
+                'delete_url' =>  admin_url('carbon/category/delete')
             );
         }
         return view('carbon_emission.master.category.list', $data);
@@ -83,11 +83,11 @@ class Cabon_Category_Controller extends Controller
                 report($ex);
                 Session::flash('error', 'Something went wrong, Please try after sometimes!');
             }
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/category/list'));
         } catch (Exception $ex) {
             dd($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/category/list'));
         }
     }
     public function edit($id)
@@ -117,12 +117,12 @@ class Cabon_Category_Controller extends Controller
             }
             $this->carbon_cat->updates($id);
             Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/category/list'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/category/list'));
         }
     }
     public function Delete(Request $request)
@@ -163,7 +163,7 @@ class Cabon_Category_Controller extends Controller
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
-            $view = view('policy_management.master.category.export_pdf', $data);
+            $view = view('carbon_emission.master.category.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
             $filename = "Category.pdf";

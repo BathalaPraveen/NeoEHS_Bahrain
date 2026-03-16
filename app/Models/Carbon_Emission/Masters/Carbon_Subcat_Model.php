@@ -123,12 +123,12 @@ class Carbon_Subcat_Model extends Model
                 ->leftJoin(CAR_CAT_MAS, CAR_SUBCAT_MAS . '.fk_cat_id', '=', CAR_CAT_MAS . '.id')
                 ->where(CAR_SUBCAT_MAS . '.subcategory_status', '=', '1')
                 ->select(
-                    DB::raw("CASE WHEN " . CAR_CAT_MAS . ".category_status = '0' THEN NULL ELSE " . CAR_CAT_MAS . ".category END AS category"),
+                    DB::raw("CASE WHEN " . CAR_CAT_MAS . ".status = '0' THEN NULL ELSE " . CAR_CAT_MAS . ".category END AS category"),
                     DB::raw("GROUP_CONCAT(" . CAR_SUBCAT_MAS . ".subcategory ORDER BY " . CAR_SUBCAT_MAS . ".id SEPARATOR ', ') as subcategories"),
                     DB::raw("MAX(" . CAR_SUBCAT_MAS . ".created_at) as created_at"),
                     DB::raw(CAR_CAT_MAS . ".id as id")
                 )
-                ->groupBy(CAR_CAT_MAS . '.category', CAR_CAT_MAS . '.id', CAR_CAT_MAS . '.category_status');
+                ->groupBy(CAR_CAT_MAS . '.category', CAR_CAT_MAS . '.id', CAR_CAT_MAS . '.status');
 
             if (!empty($request->search)) {
                 $search = $request->search;

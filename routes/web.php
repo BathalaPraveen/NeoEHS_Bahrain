@@ -60,6 +60,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
 use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_Category_Controller};
 use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_SubCategory_Controller, Carbon_SubCategory_Data_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Carbon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller};
 
 
 
@@ -1907,15 +1908,15 @@ Route::middleware(['securityheader'])->group(function () {
              * Carbon Emission
              */
             Route::group(['prefix' => 'carbon'], function () {
-                Route::get('/category/list', [Cabon_Category_Controller::class, 'index']);
-                Route::post('/category/list', [Cabon_Category_Controller::class, 'index']);
-                Route::post('/category/add/submit', [Cabon_Category_Controller::class, 'Store']);
-                Route::get('/category/edit/{id}', [Cabon_Category_Controller::class, 'edit']);
-                Route::post('/category/update', [Cabon_Category_Controller::class, 'update']);
-                Route::post('/category/delete',  [Cabon_Category_Controller::class, 'delete']);
-                Route::get('/category/export/pdf', [Cabon_Category_Controller::class, 'exportPdf']);
-                Route::get('/category/export/excel', [Cabon_Category_Controller::class, 'ExportExcel']);
-                Route::post('/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
+                Route::get('/category/list', [Carbon_Category_Controller::class, 'index']);
+                Route::post('/category/list', [Carbon_Category_Controller::class, 'index']);
+                Route::post('/category/add/submit', [Carbon_Category_Controller::class, 'Store']);
+                Route::get('/category/edit/{id}', [Carbon_Category_Controller::class, 'edit']);
+                Route::post('/category/update', [Carbon_Category_Controller::class, 'update']);
+                Route::post('/category/delete',  [Carbon_Category_Controller::class, 'delete']);
+                Route::get('/category/export/pdf', [Carbon_Category_Controller::class, 'exportPdf']);
+                Route::get('/category/export/excel', [Carbon_Category_Controller::class, 'ExportExcel']);
+                Route::post('/category/unique', [Carbon_Category_Controller::class, 'Uniquecheck']);
 
                 //Sub Category
                 Route::get('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
@@ -1934,6 +1935,52 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/subcatdata/export/excel', [Carbon_SubCategory_Data_Controller::class, 'ExportExcel']);
                 Route::post('subcatdata/unique', [Carbon_SubCategory_Data_Controller::class, 'Uniquecheck']);
                 Route::get('/ajax-list/{categoryId}', [Carbon_SubCategory_Data_Controller::class, 'getSubcategories']);
+                Route::get('/subcat/list', [Carbon_SubCategory_Controller::class, 'index']);
+                Route::post('/subcat/list', [Carbon_SubCategory_Controller::class, 'index']);
+                Route::get('/subcat/add', [Carbon_SubCategory_Controller::class, 'Sub_Add']);
+                Route::post('subcat/add_subcat/submit', [Carbon_SubCategory_Controller::class, 'Sub_Store']);
+                Route::get('/subcat/edit/{id}', [Carbon_SubCategory_Controller::class, 'Sub_Edit']);
+                Route::post('subcat/update', [Carbon_SubCategory_Controller::class, 'Sub_Update']);
+                Route::post('/subcat/delete',  [Carbon_SubCategory_Controller::class, 'Sub_Delete']);
+                Route::post('/subcat/row_delete',  [Carbon_SubCategory_Controller::class, 'SubRow_Delete']);
+                Route::post('/subcat/unique', [Carbon_SubCategory_Controller::class, 'SubuniqueCheck']);
+                Route::get('/subcat/export/excel', [Carbon_SubCategory_Controller::class, 'Sub_ExportExcel']);
+                Route::get('/subcat/export/pdf', [Carbon_SubCategory_Controller::class, 'Sub_ExportPdf']);
+
+                //country
+                Route::get('/country/list', [Carbon_Country_Controller::class, 'index']);
+                Route::post('/country/list', [Carbon_Country_Controller::class, 'index']);
+                Route::post('/country/add/submit', [Carbon_Country_Controller::class, 'Store']);
+                Route::get('/country/edit/{id}', [Carbon_Country_Controller::class, 'edit']);
+                Route::post('/country/update', [Carbon_Country_Controller::class, 'update']);
+                Route::post('/country/delete',  [Carbon_Country_Controller::class, 'delete']);
+                Route::get('/country/export/pdf', [Carbon_Country_Controller::class, 'exportPdf']);
+                Route::get('/country/export/excel', [Carbon_Country_Controller::class, 'ExportExcel']);
+                Route::post('/country/unique', [Carbon_Country_Controller::class, 'Uniquecheck']);
+
+                //location
+                Route::get('/location/list', [Carbon_Location_Controller::class, 'index']);
+                Route::post('/location/list', [Carbon_Location_Controller::class, 'index']);
+                Route::get('/location/add', [Carbon_Location_Controller::class, 'Location_Add']);
+                Route::post('/location/add_location/submit', [Carbon_Location_Controller::class, 'Location_Store']);
+                Route::get('/location/edit/{id}', [Carbon_Location_Controller::class, 'Location_Edit']);
+                Route::post('/location/update', [Carbon_Location_Controller::class, 'Location_Update']);
+                Route::post('/location/delete',  [Carbon_Location_Controller::class, 'Location_Delete']);
+                Route::get('/location/export/pdf', [Carbon_Location_Controller::class, 'Location_ExportPdf']);
+                Route::get('/location/export/excel', [Carbon_Location_Controller::class, 'Location_ExportExcel']);
+                Route::post('/location/unique', [Carbon_Location_Controller::class, 'SubuniqueCheck']);
+
+                  //uom
+                Route::get('/uom/list', [Carbon_Uom_Controller::class, 'index']);
+                Route::post('/uom/list', [Carbon_Uom_Controller::class, 'index']);
+                Route::post('/uom/add/submit', [Carbon_Uom_Controller::class, 'Store']);
+                Route::get('/uom/edit/{id}', [Carbon_Uom_Controller::class, 'edit']);
+                Route::post('/uom/update', [Carbon_Uom_Controller::class, 'update']);
+                Route::post('/uom/delete',  [Carbon_Uom_Controller::class, 'delete']);
+                Route::get('/uom/export/pdf', [Carbon_Uom_Controller::class, 'exportPdf']);
+                Route::get('/uom/export/excel', [Carbon_Uom_Controller::class, 'ExportExcel']);
+                Route::post('/uom/unique', [Carbon_Uom_Controller::class, 'Uniquecheck']);
+
             });
         });
     });
