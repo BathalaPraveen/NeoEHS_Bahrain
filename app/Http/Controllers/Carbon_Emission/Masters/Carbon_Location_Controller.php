@@ -1,32 +1,34 @@
 <?php
 namespace App\Http\Controllers\Carbon_Emission\Masters;
 use Illuminate\Support\Carbon;
-use App\Models\Carbon_Emission\Masters\Carbon_Subcat_Model;
-use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
+use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
+use App\Models\Carbon_Emission\Masters\Carbon_Location_Model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-class Cabon_SubCategory_Controller extends Controller
+class Carbon_Location_Controller extends Controller
 {
-    private $Carbon_Subcat;
-    private $carbon_cat;
+    private $carbon_country;
+    private $carbon_location;
     public function __construct()
     {
-        $this->Carbon_Subcat = new Carbon_Subcat_Model;
-        $this->carbon_cat = new Carbon_Category_Master;
+        $this->carbon_country = new Carbon_Country_Model;
+        $this->carbon_location = new Carbon_Location_Model;
     }
     public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
-                    $data = $this->Carbon_Subcat->list();
+                    $data = $this->carbon_location->list();
                     $datatables = Datatables::of($data['data'])
                        ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
@@ -35,7 +37,7 @@ class Cabon_SubCategory_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('carbon/subcat/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('carbon/location/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
@@ -54,117 +56,22 @@ class Cabon_SubCategory_Controller extends Controller
                 }
             }
             $data = array(
-                'delete_url' =>  admin_url('carbon/subcat/row_delete')
+                'delete_url' =>  admin_url('carbon/location/delete')
             );
         }
-        return view('carbon_emission.master.subcategory.list', $data);
+        return view('carbon_emission.master.location.list', $data);
     }
 
-    public function Sub_Add()
+    public function Location_Add()
     {
         try {
-            $category  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
+            $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
             $data = array(
-                'category' => $category,
+                'country' => $country,
             );
-            return view('carbon_emission.master.subcategory.add', $data);
+            return view('carbon_emission.master.location.add', $data);
         } catch (Exception $ex) {
             report($ex);
-        }
-    }
-
-    public function Sub_Store(Request $request)
-    {
-        try {
-            $rules = [
-                'cat_id' => 'required',
-            ];
-            $messages = [
-                'cat_id' => 'Please enter the Category',
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-            try {
-                $subcategory = $this->Carbon_Subcat->store();
-                Session::flash('success', 'Your data has been created successfully!');
-            } catch (Exception $ex) {
-                dd($ex);
-                report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            }
-            return redirect(admin_url('carbon/subcat/list'));
-        } catch (Exception $ex) {
-            dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('carbon/subcat/list'));
-        }
-    }
-
-    public function Sub_Edit(Request $request)
-    {
-        try {
-            $id = decryptId($request->id);
-            $category  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
-            $subcategory  = $this->Carbon_Subcat->select('id', 'subcategory')->where('subcategory_status', '1')
-                ->where('fk_cat_id', $id)
-                ->get();
-            $data = array(
-                'category' => $category,
-                'subcategory' => $subcategory,
-                'selected_cat_id' => $id,
-            );
-            return view('carbon_emission.master.subcategory.edit', $data);
-        } catch (Exception $error) {
-            report($error->getMessage());
-        }
-    }
-
-    public function Sub_Update(Request $request)
-    {
-        try {
-            $rules = [
-                'cat_id' => 'required',
-            ];
-            $messages = [
-                'cat_id.required' => 'Enter the Category',
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-            $this->Carbon_Subcat->updates();
-            Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('carbon/subcat/list'));
-        } catch (Exception $ex) {
-            report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('carbon/subcat/list'));
-        }
-    }
-
-    public function Sub_Delete(Request $request)
-    {
-        try {
-            $id = $request->id;
-            $this->Carbon_Subcat->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'Sub Category  deleted successfully'], 200);
-        } catch (Exception $ex) {
-            dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
-        }
-    }
-
-    public function SubRow_Delete(Request $request)
-    {
-        try {
-            $id = decryptId($request->id);
-            $this->Carbon_Subcat->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'SubCategory deleted successfully'], 200);
-        } catch (Exception $ex) {
-            dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
 
@@ -172,41 +79,127 @@ class Cabon_SubCategory_Controller extends Controller
     {
         if ($request->ajax()) {
 
-            $sub_cat = trim($request->sub_cat);
-            $category = decryptId($request->cat_id);
+            $location = trim($request->location);
+            $country = decryptId($request->country);
             $id = $request->id ?? null;
             if (!$id) {
-                $exists = $this->Carbon_Subcat->where('subcategory', $sub_cat)
-                    ->where('fk_cat_id', $category)
+                $exists = $this->carbon_location->where('location', $location)
+                    ->where('fk_country_id', $country)
                     ->exists();
             } else {
-                $exists = $this->Carbon_Subcat->where('subcategory', $sub_cat)
-                    ->where('fk_cat_id', $category)
+                $exists = $this->carbon_location->where('location', $location)
+                    ->where('fk_country_id', $country)
                     ->where('id', '!=', decryptId($id))
                     ->exists();
             }
-            // dd($exists);
             return response()->json(!$exists);
         }
     }
 
-    public function Sub_ExportPdf(Request $request)
+    public function Location_Store(Request $request)
     {
         try {
-            $allData = $this->Carbon_Subcat->exportdata();
+            $rules = [
+                'country' => 'required',
+            ];
+            $messages = [
+                'country' => 'Please enter the Country',
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            try {
+                $this->carbon_location->store();
+                Session::flash('success', 'Your data has been created successfully!');
+            } catch (Exception $ex) {
+                dd($ex);
+                report($ex);
+                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            }
+            return redirect(admin_url('carbon/location/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('carbon/location/list'));
+        }
+    }
+
+    public function Location_Edit(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
+            $location_data  = $this->carbon_location->find($id);
+            // dd($location_data);
+            $data = array(
+                'country' => $country,
+                'location_data' => $location_data,
+            );
+            return view('carbon_emission.master.location.edit', $data);
+        } catch (Exception $error) {
+            report($error->getMessage());
+        }
+    }
+
+    public function Location_Update(Request $request)
+    {
+        try {
+            $rules = [
+                'country' => 'required',
+            ];
+            $messages = [
+                'country' => 'Please enter the Country',
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            try {
+                $this->carbon_location->updates();
+                Session::flash('success', 'Your data has been updated successfully!');
+            } catch (Exception $ex) {
+                dd($ex);
+                report($ex);
+                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            }
+            return redirect(admin_url('carbon/location/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('carbon/location/list'));
+        }
+    }
+
+    public function Location_Delete(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $this->carbon_location->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => 'Location deleted successfully'], 200);
+        } catch (Exception $ex) {
+            dd($ex);
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+
+    public function Location_ExportPdf(Request $request)
+    {
+        try {
+            $allData = $this->carbon_location->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
+                'Country',
+                'Location',
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Sub Category Details",
+                'pagetitle' => "Carbon Location Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -217,40 +210,40 @@ class Cabon_SubCategory_Controller extends Controller
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $view = view('carbon_emission.master.subcategory.export_pdf', $data);
+            $view = view('carbon_emission.master.location.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = " Sub Category.pdf";
+            $filename = "Carbon Location.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
         }
     }
-    public function Sub_ExportExcel(Request $request)
+    public function Location_ExportExcel(Request $request)
     {
         try {
-            $allData = $this->Carbon_Subcat->exportdata();
+            $allData = $this->carbon_location->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
+                'Country',
+                'Location',
                 __("common.created_date")
             ];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
-                $export[] =  $data->category;
-                $export[] =  $data->subcategories;
+                $export[] =  $data->country;
+                $export[] =  $data->location;
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Sub Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Carbon Location.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
