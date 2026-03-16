@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers\Carbon_Emission\Masters;
 use Illuminate\Support\Carbon;
-use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
+use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -13,19 +13,19 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-class Cabon_Category_Controller extends Controller
+class Carbon_Country_Controller extends Controller
 {
-    private $carbon_cat;
+    private $carbon_country;
     public function __construct()
     {
-        $this->carbon_cat = new Carbon_Category_Master;
+        $this->carbon_country = new Carbon_Country_Model;
     }
       public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
-                    $data = $this->carbon_cat->list();
+                    $data = $this->carbon_country->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
@@ -57,43 +57,43 @@ class Cabon_Category_Controller extends Controller
                 }
             }
             $data = array(
-                'delete_url' =>  admin_url('policy/category/delete')
+                'delete_url' =>  admin_url('carbon/country/delete')
             );
         }
-        return view('carbon_emission.master.category.list', $data);
+        return view('carbon_emission.master.country.list', $data);
     }
     public function Store(Request $request)
     {
         try {
             $rules = [
-                'category' => 'required',
+                'country' => 'required',
             ];
             $messages = [
-                'category' => 'Please enter the Category',
+                'country' => 'Please enter the Category',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                $categorydata = $this->carbon_cat->store();
+                $categorydata = $this->carbon_country->store();
                 Session::flash('success', 'Your data has been created successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
                 Session::flash('error', 'Something went wrong, Please try after sometimes!');
             }
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/country/list'));
         } catch (Exception $ex) {
             dd($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/country/list'));
         }
     }
     public function edit($id)
     {
         $type_id = $id;
-        $data = $this->carbon_cat->where('id', '=', $type_id)->first();
+        $data = $this->carbon_country->where('id', '=', $type_id)->first();
         if ($data) {
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
@@ -106,31 +106,31 @@ class Cabon_Category_Controller extends Controller
         try {
             $id = decryptId($request->edit_id);
             $rules = [
-                'edit_category' => 'required',
+                'edit_country' => 'required',
             ];
             $messages = [
-                'edit_category.required' => 'Please enter Category',
+                'edit_country.required' => 'Please enter Country',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-            $this->carbon_cat->updates($id);
+            $this->carbon_country->updates($id);
             Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/country/list'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('policy/category'));
+            return redirect(admin_url('carbon/country/list'));
         }
     }
     public function Delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
-            $this->carbon_cat->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            $this->carbon_country->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => 'Country deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
@@ -138,19 +138,19 @@ class Cabon_Category_Controller extends Controller
     public function exportPdf(Request $request)
     {
         try {
-            $allData = $this->carbon_cat->exportdata();
+            $allData = $this->carbon_country->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
-                 'Category',
+                 'Country',
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Category Details",
+                'pagetitle' => "Country Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -163,10 +163,10 @@ class Cabon_Category_Controller extends Controller
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
-            $view = view('policy_management.master.category.export_pdf', $data);
+            $view = view('carbon_emission.master.country.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
+            $filename = "Country.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -175,25 +175,25 @@ class Cabon_Category_Controller extends Controller
     public function ExportExcel(Request $request)
     {
         try {
-            $allData = $this->carbon_cat->exportdata();
+            $allData = $this->carbon_country->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
-                'Category',
+                'Country',
                 __("common.created_date")
             ];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
-                $export[] =  $data->category;
+                $export[] =  $data->country;
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Country.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -205,13 +205,13 @@ class Cabon_Category_Controller extends Controller
       public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-            $category = $request->category;
+            $country = $request->country;
             $id = $request->id;
             if ($id == '') {
-                $record = $this->carbon_cat->uniqueCheck($category);
+                $record = $this->carbon_country->uniqueCheck($country);
             } else {
                 $id = decryptId($id);
-                $record = $this->carbon_cat->ExistuniqueCheck($category, $id);
+                $record = $this->carbon_country->ExistuniqueCheck($country, $id);
             }
             if ($record->count()) {
                 return Response::json(false);
