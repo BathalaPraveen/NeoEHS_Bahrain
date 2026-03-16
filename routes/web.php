@@ -1916,6 +1916,17 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/category/export/excel', [Cabon_Category_Controller::class, 'ExportExcel']);
                 Route::post('/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
             });
+            Route::group(['prefix' => 'carbon'], function () {
+                Route::get('/subcatdata/list', [Cabon_Category_Controller::class, 'index']);
+                Route::post('/subcatdata/list', [Cabon_Category_Controller::class, 'index']);
+                Route::post('/category/add/submit', [Cabon_Category_Controller::class, 'Store']);
+                Route::get('/category/edit/{id}', [Cabon_Category_Controller::class, 'edit']);
+                Route::post('/category/update', [Cabon_Category_Controller::class, 'update']);
+                Route::post('/category/delete',  [Cabon_Category_Controller::class, 'delete']);
+                Route::get('/category/export/pdf', [Cabon_Category_Controller::class, 'exportPdf']);
+                Route::get('/category/export/excel', [Cabon_Category_Controller::class, 'ExportExcel']);
+                Route::post('/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
+            });
         });
     });
 });
