@@ -58,6 +58,8 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
+use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_Category_Controller};
+
 
 
 Route::get('cache', function () {
@@ -1896,6 +1898,23 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/night/export/excel', [Ptw_Night_Permit::class, 'ExportExcel']);
                 Route::get('/night/export/pdf', [Ptw_Night_Permit::class, 'ExportPdf']);
                 Route::post('/night/night_delete/', [Ptw_Night_Permit::class, 'night_delete']);
+            });
+
+
+
+              /**
+             * Carbon Emission
+             */
+            Route::group(['prefix' => 'carbon'], function () {
+                Route::get('/category/list', [Cabon_Category_Controller::class, 'index']);
+                Route::post('/category/list', [Cabon_Category_Controller::class, 'index']);
+                Route::post('/category/add/submit', [Cabon_Category_Controller::class, 'Store']);
+                Route::get('/category/edit/{id}', [Cabon_Category_Controller::class, 'edit']);
+                Route::post('/category/update', [Cabon_Category_Controller::class, 'update']);
+                Route::post('/category/delete',  [Cabon_Category_Controller::class, 'delete']);
+                Route::get('/category/export/pdf', [Cabon_Category_Controller::class, 'exportPdf']);
+                Route::get('/category/export/excel', [Cabon_Category_Controller::class, 'ExportExcel']);
+                Route::post('/unique', [Cabon_Category_Controller::class, 'Uniquecheck']);
             });
         });
     });
