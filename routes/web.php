@@ -58,7 +58,8 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
-use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Carbon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller,Carbon_Production_Controller};
+use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController};
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller,Carbon_SubCategory_Data_Controller,Carbon_Production_Controller};
 
 
 
@@ -866,7 +867,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/emp/edit/{id}', [MasterController::class, 'employee_edit']);
                 Route::post('/emp/edit/submit', [MasterController::class, 'employee_update']);
                 Route::post('emp/delete', [MasterController::class, 'employee_delete']);
-                 Route::post('emp/unique', [MasterController::class, 'emp_uniquecheck']);
+                Route::post('emp/unique', [MasterController::class, 'emp_uniquecheck']);
 
                 Route::get('hse/employee/export/excel', [MasterController::class, 'employee_ExportExcel']);
                 Route::get('hse/employee/export/pdf', [MasterController::class, 'employee_ExportPdf']);
@@ -1902,9 +1903,10 @@ Route::middleware(['securityheader'])->group(function () {
 
 
 
-              /**
+            /**
              * Carbon Emission
              */
+
             Route::group(['prefix' => 'carbon'], function () {
                 //get Carbon Masters
                 Route::get('location/ajax-list/{country_id}/{id}', [Carbon_Location_Controller::class, 'list']);
@@ -1920,7 +1922,19 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/category/export/excel', [Carbon_Category_Controller::class, 'ExportExcel']);
                 Route::post('/category/unique', [Carbon_Category_Controller::class, 'Uniquecheck']);
 
-                //Sub Category
+                Route::get('/subcatdata/list', [Carbon_SubCategory_Data_Controller::class, 'index']);
+                Route::post('/subcatdata/list', [Carbon_SubCategory_Data_Controller::class, 'index']);
+                Route::get('subcatdata/add', [Carbon_SubCategory_Data_Controller::class, 'add']);
+                Route::post('/subcatdata/add/submit', [Carbon_SubCategory_Data_Controller::class, 'Store']);
+                Route::get('/subcatdata/edit/{id}', [Carbon_SubCategory_Data_Controller::class, 'edit']);
+                Route::post('/subcatdata/update', [Carbon_SubCategory_Data_Controller::class, 'update']);
+                Route::post('/delete_subcategorydata', [Carbon_SubCategory_Data_Controller::class, 'delete_subcategorydata']);
+                Route::post('/subcatdata/delete',  [Carbon_SubCategory_Data_Controller::class, 'delete']);
+                Route::get('/subcatdata/export/pdf', [Carbon_SubCategory_Data_Controller::class, 'exportPdf']);
+                Route::get('/subcatdata/export/excel', [Carbon_SubCategory_Data_Controller::class, 'ExportExcel']);
+                Route::post('subcatdata/unique', [Carbon_SubCategory_Data_Controller::class, 'Uniquecheck']);
+                Route::get('/ajax-list/{categoryId}', [Carbon_SubCategory_Data_Controller::class, 'getSubcategories']);
+
                 Route::get('/subcat/list', [Carbon_SubCategory_Controller::class, 'index']);
                 Route::post('/subcat/list', [Carbon_SubCategory_Controller::class, 'index']);
                 Route::get('/subcat/add', [Carbon_SubCategory_Controller::class, 'Sub_Add']);
@@ -1956,7 +1970,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/location/export/excel', [Carbon_Location_Controller::class, 'Location_ExportExcel']);
                 Route::post('/location/unique', [Carbon_Location_Controller::class, 'SubuniqueCheck']);
 
-                  //uom
+                //uom
                 Route::get('/uom/list', [Carbon_Uom_Controller::class, 'index']);
                 Route::post('/uom/list', [Carbon_Uom_Controller::class, 'index']);
                 Route::post('/uom/add/submit', [Carbon_Uom_Controller::class, 'Store']);
@@ -1977,6 +1991,42 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/production/delete',  [Carbon_Production_Controller::class, 'Production_Delete']);
                 Route::get('/production/export/pdf', [Carbon_Production_Controller::class, 'Production_ExportPdf']);
                 Route::get('/production/export/excel', [Carbon_Production_Controller::class, 'Production_ExportExcel']);
+
+                   //LCA
+                Route::get('/lca/uom/list', [Carbon_LcaUom_Controller::class, 'index']);
+                Route::post('/lca/uom/list', [Carbon_LcaUom_Controller::class, 'index']);
+                Route::post('/lca/uom/add/submit', [Carbon_LcaUom_Controller::class, 'Store']);
+                Route::get('/lca/uom/edit/{id}', [Carbon_LcaUom_Controller::class, 'edit']);
+                Route::post('/lca/uom/update', [Carbon_LcaUom_Controller::class, 'update']);
+                Route::post('/lca/uom/delete',  [Carbon_LcaUom_Controller::class, 'delete']);
+                Route::get('/lca/uom/export/pdf', [Carbon_LcaUom_Controller::class, 'exportPdf']);
+                Route::get('/lca/uom/export/excel', [Carbon_LcaUom_Controller::class, 'ExportExcel']);
+                Route::post('/lca/uom/unique', [Carbon_LcaUom_Controller::class, 'Uniquecheck']);
+
+                Route::get('/lca/product/list', [ProductController::class, 'index'])->middleware('role:location,view');
+                Route::post('/lca/product/list', [ProductController::class, 'index'])->middleware('role:location,view');
+                Route::get('/lca/product/add', [ProductController::class, 'add'])->middleware('role:location,add');
+                Route::post('/lca/product/add/submit',  [ProductController::class, 'store']);
+                Route::get('/lca/product/edit/{id}',  [ProductController::class, 'edit'])->middleware('role:location,edit');
+                Route::post('/lca/product/edit/submit', [ProductController::class, 'update']);
+                Route::post('/lca/product/unique', [ProductController::class, 'uniqueCheck']);
+                Route::post('/lca/product/delete',  [ProductController::class, 'delete'])->middleware('role:location,delete');
+                Route::get('/lca/product/export/excel', [ProductController::class, 'exportExcel']);
+                Route::get('/lca/product/export/pdf', [ProductController::class, 'exportPdf']);
+
+                // particulars
+                Route::get('/particulars/list', [Carbon_Particulars_Controller::class, 'index']);
+                Route::post('/particulars/list', [Carbon_Particulars_Controller::class, 'index']);
+                Route::get('particulars/add', [Carbon_Particulars_Controller::class, 'add']);
+                Route::get('/getsubcatdata/{subcategoryId}', [Carbon_Particulars_Controller::class, 'getSubcategoriesdata']);
+                Route::get('/getstatelocation/{country}', [Carbon_Particulars_Controller::class, 'getstatelocation']);
+                Route::post('/particulars/add/submit', [Carbon_Particulars_Controller::class, 'Store']);
+                Route::get('/particulars/edit/{id}', [Carbon_Particulars_Controller::class, 'edit']);
+                Route::post('/particulars/update/', [Carbon_Particulars_Controller::class, 'Update']);
+                Route::post('/particulars/delete/', [Carbon_Particulars_Controller::class, 'Delete']);
+                Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
+                Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
+
 
             });
         });
