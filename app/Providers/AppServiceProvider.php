@@ -456,6 +456,7 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_UOM_MAS') or define('CAR_UOM_MAS', 'carbon_uom_master');
         defined('CAR_LCA_UOM_MAS') or define('CAR_LCA_UOM_MAS', 'carbon_lca_uom_master');
         defined('CAR_LCA_PRO_MAS') or define('CAR_LCA_PRO_MAS', 'carbon_lca_product');
+        defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
 
 
         $equip_type = [

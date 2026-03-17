@@ -273,7 +273,7 @@ class Carbon_SubCategory_Data_Controller extends Controller
             $view = view('carbon_emission.master.subcategorydata.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "carbon_emission.master.subcategorydata.pdf";
+            $filename = "Subcategorydata.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -305,7 +305,7 @@ class Carbon_SubCategory_Data_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(' Sub Category Data.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(' SubCategory Data.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
