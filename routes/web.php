@@ -58,10 +58,8 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
-use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_Category_Controller};
-use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_SubCategory_Controller, Carbon_SubCategory_Data_Controller};
-use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Carbon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller};
-
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Carbon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller,Carbon_SubCategory_Data_Controller};
+use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController};
 
 
 Route::get('cache', function () {
@@ -1981,6 +1979,35 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/uom/export/pdf', [Carbon_Uom_Controller::class, 'exportPdf']);
                 Route::get('/uom/export/excel', [Carbon_Uom_Controller::class, 'ExportExcel']);
                 Route::post('/uom/unique', [Carbon_Uom_Controller::class, 'Uniquecheck']);
+
+
+                   //LCA
+                Route::get('/lca/uom/list', [Carbon_LcaUom_Controller::class, 'index']);
+                Route::post('/lca/uom/list', [Carbon_LcaUom_Controller::class, 'index']);
+                Route::post('/lca/uom/add/submit', [Carbon_LcaUom_Controller::class, 'Store']);
+                Route::get('/lca/uom/edit/{id}', [Carbon_LcaUom_Controller::class, 'edit']);
+                Route::post('/lca/uom/update', [Carbon_LcaUom_Controller::class, 'update']);
+                Route::post('/lca/uom/delete',  [Carbon_LcaUom_Controller::class, 'delete']);
+                Route::get('/lca/uom/export/pdf', [Carbon_LcaUom_Controller::class, 'exportPdf']);
+                Route::get('/lca/uom/export/excel', [Carbon_LcaUom_Controller::class, 'ExportExcel']);
+                Route::post('/lca/uom/unique', [Carbon_LcaUom_Controller::class, 'Uniquecheck']);
+
+                Route::get('/lca/product/list', [ProductController::class, 'index'])->middleware('role:location,view');
+                Route::post('/lca/product/list', [ProductController::class, 'index'])->middleware('role:location,view');
+                Route::get('/lca/product/add', [ProductController::class, 'add'])->middleware('role:location,add');
+                Route::post('/lca/product/add/submit',  [ProductController::class, 'store']);
+                Route::get('/lca/product/edit/{id}',  [ProductController::class, 'edit'])->middleware('role:location,edit');
+                Route::post('/lca/product/edit/submit', [ProductController::class, 'update']);
+                Route::post('/lca/product/unique', [ProductController::class, 'uniqueCheck']);
+                Route::post('/lca/product/delete',  [ProductController::class, 'delete'])->middleware('role:location,delete');
+                Route::get('/lca/product/export/excel', [ProductController::class, 'exportExcel']);
+                Route::get('/lca/product/export/pdf', [ProductController::class, 'exportPdf']);
+                // Route::get('location/import', [ProductController::class, 'import']);
+                // Route::post('location/import/submit', [ProductController::class, 'importSubmit']);
+                // Route::get('/lca/product/ajax-list/{companyId}/{id}', [ProductController::class, 'list']);
+                // Route::get('location/sampledownload', [ProductController::class, 'DownloadSample']);
+
+
 
             });
         });
