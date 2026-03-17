@@ -135,106 +135,107 @@
             location.reload();
         });
     });
-    $(document).ready(function() {
-        $('#subcategorydataadd').validate({
-            rules: {
-                category: {
-                    required: true
-                },
-                subcategory: {
-                    required: true
-                },
-                'subcategorydata[1]': {
-                    required: true,
-                    firstcharletter: true,
-                    remote: {
-                        url: "{{ admin_url('carbon/subcatdata/unique') }}",
-                        type: "post",
-                        data: {
-                            subcategorydata: function() {
-                                return $('#subcategorydata').val();
-                            },
-                            category: function() {
-                                return $('#category').val();
-                            },
-                            subcategory: function() {
-                                return $('#subcategory').val();
-                            },
-
-                            _token: "{{ csrf_token() }}"
-                        }
+  $(document).ready(function() {
+    $('#subcategorydataadd').validate({
+        rules: {
+            category: {
+                required: true
+            },
+            subcategory: {
+                required: true
+            },
+            'subcategorydata[1]': {
+                required: true,
+                firstcharletter: true,
+                remote: {
+                    url: "{{ admin_url('carbon/subcatdata/unique') }}",
+                    type: "post",
+                    data: {
+                        subcategorydata: function() {
+                            return $('input[name="subcategorydata[1]"]').val(); // FIXED: Use specific selector instead of $(this)
+                        },
+                        category: function() {
+                            return $('#category').val();
+                        },
+                        subcategory: function() {
+                            return $('#subcategory').val();
+                        },
+                        _token: "{{ csrf_token() }}"
                     }
                 }
-            },
-            messages: {
-                category: {
-                    required: "Category is required"
-                },
-                subcategory: {
-                    required: "SubCategory is required"
-                },
-                'subcategorydata[1]': {
-                    required: "SubCategory data is required",
-                    firstcharletter: "First character must be a letter",
-                    remote: "Employee already exists for this Unit and Designation"
-
-                }
-            },
-            errorElement: 'span',
-            errorPlacement: function(error, element) {
-                error.addClass('invalid-feedback');
-                if (element.closest('.form-input').length) {
-                    element.closest('.form-input').append(error);
-                } else {
-                    error.insertAfter(element);
-                }
-            },
-            highlight: function(element) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function(element) {
-                $(element).removeClass('is-invalid');
-            },
-            submitHandler: function(form) {
-                if ($(form).valid()) {
-                    form.submit();
-                }
-                return false;
             }
-        });
+        },
+        messages: {
+            category: {
+                required: "Category is required"
+            },
+            subcategory: {
+                required: "SubCategory is required"
+            },
+            'subcategorydata[1]': {
+                required: "SubCategory data is required",
+                firstcharletter: "First character must be a letter",
+                remote: "SubCategory data already exists for this Category and SubCategory"
+            }
+        },
+        errorElement: 'span',
+        errorPlacement: function(error, element) {
+            error.addClass('invalid-feedback');
+            if (element.closest('.form-input').length) {
+                element.closest('.form-input').append(error);
+            } else {
+                error.insertAfter(element);
+            }
+        },
+        highlight: function(element) {
+            $(element).addClass('is-invalid');
+        },
+        unhighlight: function(element) {
+            $(element).removeClass('is-invalid');
+        },
+        submitHandler: function(form) {
+            if ($(form).valid()) {
+                form.submit();
+            }
+            return false;
+        }
+    });
 
-        // Add More Subcategory data
-        var id = 1;
-        $('.addMorcerti').click(function() {
-            id++;
-            let inputGroup = `
-                <div class="col-md-12 mt-3 subcat-box">
-                    <div class="d-flex position-relative gap-2">
-                        <div class="flex-grow-1 form-input">
-                            <input type="text" name="subcategorydata[${id}]" class="form-control subcat-field"
-                                placeholder="Enter Subcategory data">
-                        </div>
-                        <button type="button" class="btn btn-danger delete-subcat" style="height: 100%;">
-                            <i class="fa fa-trash"></i>
-                        </button>
+    var id = 1;
+    $('.addMorcerti').click(function() {
+        id++;
+        let inputGroup = `
+            <div class="col-md-12 mt-3 subcat-box">
+                <div class="d-flex position-relative gap-2">
+                    <div class="flex-grow-1 form-input">
+                        <input type="text" name="subcategorydata[${id}]" class="form-control subcat-field"
+                            placeholder="Enter Subcategory data">
                     </div>
+                    <button type="button" class="btn btn-danger delete-subcat" style="height: 100%;">
+                        <i class="fa fa-trash"></i>
+                    </button>
                 </div>
-                `;
-            $('#subcat-section').append(inputGroup);
+            </div>
+            `;
+        $('#subcat-section').append(inputGroup);
 
-           $(`input[name="subcategorydata[${id}]"]`).rules("add", {
+        $(`input[name="subcategorydata[${id}]"]`).rules("add", {
             required: true,
             firstcharletter: true,
             remote: {
                 url: "{{ admin_url('carbon/subcatdata/unique') }}",
                 type: "post",
-                data: function() {
-                    return {
-                        subcategorydata: $(`input[name="subcategorydata[${id}]"]`).val(),
-                        category: $('#category').val(),
-                        subcategory: $('#subcategory').val(),
-                        _token: "{{ csrf_token() }}"
-                    };
+                data: {
+                    subcategorydata: function() {
+                        return $(`input[name="subcategorydata[${id}]"]`).val(); // FIXED: Use the specific input
+                    },
+                    category: function() {
+                        return $('#category').val();
+                    },
+                    subcategory: function() {
+                        return $('#subcategory').val();
+                    },
+                    _token: "{{ csrf_token() }}"
                 }
             },
             messages: {
@@ -243,21 +244,21 @@
                 remote: "SubCategory data already exists for this Category and SubCategory"
             }
         });
-        });
-
-        // Delete subcategory
-        $(document).on('click', '.delete-subcat', function() {
-            if ($('.subcat-box').length > 1) {
-                $(this).closest('.subcat-box').remove();
-            } else {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'At least one subcategory is required!',
-                    confirmButtonText: 'OK'
-                });
-            }
-        });
     });
+
+    // Delete subcategory
+    $(document).on('click', '.delete-subcat', function() {
+        if ($('.subcat-box').length > 1) {
+            $(this).closest('.subcat-box').remove();
+        } else {
+            Swal.fire({
+                icon: 'warning',
+                title: 'At least one subcategory is required!',
+                confirmButtonText: 'OK'
+            });
+        }
+    });
+});
 
     $(document).on('change', '#category', function() {
         var categoryId = $(this).val();

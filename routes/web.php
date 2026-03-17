@@ -1935,6 +1935,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/subcatdata/export/excel', [Carbon_SubCategory_Data_Controller::class, 'ExportExcel']);
                 Route::post('subcatdata/unique', [Carbon_SubCategory_Data_Controller::class, 'Uniquecheck']);
                 Route::get('/ajax-list/{categoryId}', [Carbon_SubCategory_Data_Controller::class, 'getSubcategories']);
+
                 Route::get('/subcat/list', [Carbon_SubCategory_Controller::class, 'index']);
                 Route::post('/subcat/list', [Carbon_SubCategory_Controller::class, 'index']);
                 Route::get('/subcat/add', [Carbon_SubCategory_Controller::class, 'Sub_Add']);
