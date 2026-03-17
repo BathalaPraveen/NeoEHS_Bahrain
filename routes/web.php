@@ -60,7 +60,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
 use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_Category_Controller};
 use App\Http\Controllers\Carbon_Emission\Masters\{Cabon_SubCategory_Controller, Carbon_SubCategory_Data_Controller};
-use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Carbon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller};
 
 
 
@@ -1907,7 +1907,9 @@ Route::middleware(['securityheader'])->group(function () {
             /**
              * Carbon Emission
              */
+
             Route::group(['prefix' => 'carbon'], function () {
+
                 Route::get('/category/list', [Carbon_Category_Controller::class, 'index']);
                 Route::post('/category/list', [Carbon_Category_Controller::class, 'index']);
                 Route::post('/category/add/submit', [Carbon_Category_Controller::class, 'Store']);
@@ -1918,11 +1920,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/category/export/excel', [Carbon_Category_Controller::class, 'ExportExcel']);
                 Route::post('/category/unique', [Carbon_Category_Controller::class, 'Uniquecheck']);
 
-                //Sub Category
-                Route::get('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
-                Route::post('/subcat/list', [Cabon_SubCategory_Controller::class, 'index']);
-            });
-            Route::group(['prefix' => 'carbon'], function () {
                 Route::get('/subcatdata/list', [Carbon_SubCategory_Data_Controller::class, 'index']);
                 Route::post('/subcatdata/list', [Carbon_SubCategory_Data_Controller::class, 'index']);
                 Route::get('subcatdata/add', [Carbon_SubCategory_Data_Controller::class, 'add']);
@@ -1971,7 +1968,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/location/export/excel', [Carbon_Location_Controller::class, 'Location_ExportExcel']);
                 Route::post('/location/unique', [Carbon_Location_Controller::class, 'SubuniqueCheck']);
 
-                  //uom
+                //uom
                 Route::get('/uom/list', [Carbon_Uom_Controller::class, 'index']);
                 Route::post('/uom/list', [Carbon_Uom_Controller::class, 'index']);
                 Route::post('/uom/add/submit', [Carbon_Uom_Controller::class, 'Store']);
@@ -1981,6 +1978,20 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/uom/export/pdf', [Carbon_Uom_Controller::class, 'exportPdf']);
                 Route::get('/uom/export/excel', [Carbon_Uom_Controller::class, 'ExportExcel']);
                 Route::post('/uom/unique', [Carbon_Uom_Controller::class, 'Uniquecheck']);
+
+                // particulars
+                Route::get('/particulars/list', [Carbon_Particulars_Controller::class, 'index']);
+                Route::post('/particulars/list', [Carbon_Particulars_Controller::class, 'index']);
+                Route::get('particulars/add', [Carbon_Particulars_Controller::class, 'add']);
+                Route::get('/getsubcatdata/{subcategoryId}', [Carbon_Particulars_Controller::class, 'getSubcategoriesdata']);
+                Route::get('/getstatelocation/{country}', [Carbon_Particulars_Controller::class, 'getstatelocation']);
+                Route::post('/particulars/add/submit', [Carbon_Particulars_Controller::class, 'Store']);
+                Route::get('/particulars/edit/{id}', [Carbon_Particulars_Controller::class, 'edit']);
+                Route::post('/particulars/update/', [Carbon_Particulars_Controller::class, 'Update']);
+                Route::post('/particulars/delete/', [Carbon_Particulars_Controller::class, 'Delete']);
+                  Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
+                Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
+
 
             });
         });
