@@ -253,4 +253,13 @@ class Carbon_Location_Controller extends Controller
             report($ex);
         }
     }
+
+    public function list(Request $request, $country_id)
+    {
+        $country_id = decryptId($country_id);
+        $id = decryptId($request->id);
+        $locations = $this->carbon_location->ajaxList($country_id, $id);
+        // dd(   $locations);
+        return response()->json($locations);
+    }
 }

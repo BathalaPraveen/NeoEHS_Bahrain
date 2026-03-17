@@ -58,7 +58,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
-use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Carbon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller,Carbon_SubCategory_Controller,Carbon_Country_Controller,Carbon_Location_Controller,Carbon_Uom_Controller,Carbon_Production_Controller};
 
 
 
@@ -1906,6 +1906,10 @@ Route::middleware(['securityheader'])->group(function () {
              * Carbon Emission
              */
             Route::group(['prefix' => 'carbon'], function () {
+                //get Carbon Masters
+                Route::get('location/ajax-list/{country_id}/{id}', [Carbon_Location_Controller::class, 'list']);
+
+
                 Route::get('/category/list', [Carbon_Category_Controller::class, 'index']);
                 Route::post('/category/list', [Carbon_Category_Controller::class, 'index']);
                 Route::post('/category/add/submit', [Carbon_Category_Controller::class, 'Store']);
@@ -1962,6 +1966,17 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/uom/export/pdf', [Carbon_Uom_Controller::class, 'exportPdf']);
                 Route::get('/uom/export/excel', [Carbon_Uom_Controller::class, 'ExportExcel']);
                 Route::post('/uom/unique', [Carbon_Uom_Controller::class, 'Uniquecheck']);
+
+                //production
+                Route::get('/production/list', [Carbon_Production_Controller::class, 'index']);
+                Route::post('/production/list', [Carbon_Production_Controller::class, 'index']);
+                Route::get('/production/add', [Carbon_Production_Controller::class, 'Production_Add']);
+                Route::post('/production/add_production/submit', [Carbon_Production_Controller::class, 'Production_Store']);
+                Route::get('/production/edit/{id}', [Carbon_Production_Controller::class, 'Production_Edit']);
+                Route::post('/production/update', [Carbon_Production_Controller::class, 'Production_Update']);
+                Route::post('/production/delete',  [Carbon_Production_Controller::class, 'Production_Delete']);
+                Route::get('/production/export/pdf', [Carbon_Production_Controller::class, 'Production_ExportPdf']);
+                Route::get('/production/export/excel', [Carbon_Production_Controller::class, 'Production_ExportExcel']);
 
             });
         });

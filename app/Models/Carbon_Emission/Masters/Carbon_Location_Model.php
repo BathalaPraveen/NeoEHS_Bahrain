@@ -156,6 +156,33 @@ class Carbon_Location_Model extends Model
                 ->unique()
                 ->implode(', ');
     }
+    public function ajaxList($country_id = '', $locationId ='')
+    {
+        $query = $this->select('id', 'location')
+                    ->where('status', '1');
+
+        if (!empty($country_id)) {
+            $query->where('fk_country_id', $country_id);
+        }
+
+        if (!empty($country_id) && !empty($locationId)) {
+            $query->orWhere(function ($q) use ($locationId, $country_id) {
+                $q->where('fk_country_id', $country_id)
+                ->where('id', $locationId);
+            });
+        }
+
+        $datas = $query->get();
+        $list = [];
+        foreach ($datas as $data) {
+            $list[] = [
+                'id' => encryptId($data->id),
+                'name' => $data->location
+            ];
+        }
+
+        return $list;
+    }
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(CAR_LOC_MAS));
