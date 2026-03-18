@@ -246,7 +246,7 @@ class Inspection_SubCategoryData extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(' Sub Category Data.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Inspection_subcategorydata.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

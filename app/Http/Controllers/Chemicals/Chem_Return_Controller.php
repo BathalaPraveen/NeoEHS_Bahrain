@@ -377,7 +377,7 @@ class Chem_Return_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Return Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Chemical Return Details.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

@@ -464,7 +464,7 @@ class Waste_Management_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Waste Mnagement.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Waste Management.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -553,7 +553,7 @@ class Waste_Management_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Waste Mnagement Report.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Waste Management Report.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

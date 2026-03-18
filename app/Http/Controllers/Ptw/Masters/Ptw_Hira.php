@@ -596,13 +596,10 @@ class Ptw_Hira extends Controller
     public function exportPdf(Request $request)
     {
         try {
-
             $data = $this->ptw->exportdata();
-
             if ($data->isEmpty()) {
                 return back()->with('error', 'No data found');
             }
-
             $viewData = [
                 'header' => [
                     'S.No',
@@ -614,7 +611,6 @@ class Ptw_Hira extends Controller
                 'content'   => $data,
                 'pagetitle' => 'HIRA Report',
             ];
-
             $property = [
                 'tempDir'      => public_path('pdf/temp'),
                 'mode'         => 'c',
@@ -622,20 +618,13 @@ class Ptw_Hira extends Controller
                 'margin_right' => 10,
                 'margin_top'   => 10,
             ];
-
             $mpdf = new \Mpdf\Mpdf($property);
-
-            // Auto margin
             $mpdf->setAutoTopMargin = 'stretch';
-
-            // Watermark (optional but consistent)
             $mpdf->SetWatermarkText('NEOEHS', 0.2, 45);
             $mpdf->showWatermarkText = true;
-
             $html = view('ptw.master.hira.export_pdf', $viewData)->render();
             $mpdf->WriteHTML($html);
-
-            $filename = 'HIRA_Report.pdf';
+            $filename = 'HIRA_Master.pdf';
             $mpdf->Output($filename, 'D');
         } catch (\Exception $ex) {
             report($ex);

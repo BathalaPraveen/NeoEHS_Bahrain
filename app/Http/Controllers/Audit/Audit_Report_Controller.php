@@ -1081,7 +1081,7 @@ class Audit_Report_Controller extends Controller
             $view = view('audit_management.audit_report.action_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "audit.pdf";
+            $filename = "Audit Report.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
