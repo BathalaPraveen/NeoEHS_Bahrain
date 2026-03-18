@@ -168,7 +168,7 @@ class Observation_Activities_Controller extends Controller
             $html = $view->render();
             $mpdf->WriteHTML($html);
             $filename = "Observation Type.pdf";
-            $mpdf->Output($filename, 'I');
+            $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
         }

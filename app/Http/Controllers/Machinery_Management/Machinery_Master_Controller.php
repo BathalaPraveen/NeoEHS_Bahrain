@@ -196,7 +196,7 @@ class Machinery_Master_Controller extends Controller
             $view = view('machinery_management.master.maintenance_type.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
+            $filename = "Maintenance Type.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

@@ -1331,35 +1331,45 @@
                 rules: {
                     audit_hod_approve_res: {
                         required: true,
+                        maxlength: 255
                     },
                     audit_plant_hd_approve_res: {
                         required: true,
+                        maxlength: 255
                     },
                     audit_plan_approve_res: {
                         required: true,
+                        maxlength: 255
                     },
                     audit_sched_approve_res: {
                         required: true,
+                        maxlength: 255
                     },
                     sched_approve_res: {
                         required: true,
+                        maxlength: 255
                     },
                 },
                 messages: {
                     audit_hod_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_plant_hd_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_plan_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_sched_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     sched_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                 },
                 errorElement: 'span',

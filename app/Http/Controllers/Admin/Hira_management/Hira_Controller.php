@@ -1182,7 +1182,7 @@ public function view(Request $request)
             // dd($html);
             $mpdf->WriteHTML($html);
             $filename = "Hira_Management.pdf";
-            $mpdf->Output($filename, 'I');
+            $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
@@ -1547,7 +1547,7 @@ public function view(Request $request)
             $html = $view->render();
             $mpdf->WriteHTML($html);
             $filename = "hira_management.pdf";
-            $mpdf->Output($filename, 'I');
+            $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
             dd($ex);

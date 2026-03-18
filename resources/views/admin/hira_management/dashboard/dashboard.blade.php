@@ -620,14 +620,14 @@
                                 export: {
                                     csv: {
                                         filename: "Hira_Likelihood",
-                                        headerCategory: "Likelihood",
+                                        headerCategory: "Hira_Likelihood",
                                         headerValue: "Count"
                                     },
                                     svg: {
-                                        filename: "Likelihood"
+                                        filename: "Hira_Likelihood"
                                     },
                                     png: {
-                                        filename: "Likelihood"
+                                        filename: "Hira_Likelihood"
                                     }
                                 }
                             },

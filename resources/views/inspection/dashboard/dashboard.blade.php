@@ -736,8 +736,22 @@
                         type: 'pie',
                         height: 340,
                         toolbar: {
-                            show: true
+                            show: true,
+                             export: {
+                                csv: {
+                                    filename: "Inspection_ATAR_Report_Risk_Rating",
+                                    headerCategory: "Status",
+                                    headerValue: "Count"
+                                },
+                                svg: {
+                                    filename: "Inspection_ATAR_Report_Risk_Rating"
+                                },
+                                png: {
+                                    filename: "Inspection_ATAR_Report_Risk_Rating"
+                                }
+                            }
                         },
+
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
 
@@ -870,8 +884,22 @@
                         type: 'pie',
                         height: 340,
                         toolbar: {
-                            show: true
+                            show: true,
+                             export: {
+                                csv: {
+                                    filename: "Inspection_ATAR_Report",
+                                    headerCategory: "Status",
+                                    headerValue: "Count"
+                                },
+                                svg: {
+                                    filename: "Inspection_ATAR_Report"
+                                },
+                                png: {
+                                    filename: "Inspection_ATAR_Report"
+                                }
+                            }
                         },
+
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
 

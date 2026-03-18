@@ -916,7 +916,8 @@
                         required: true
                     },
                     atar_plant_hd_approve_res: {
-                        required: true
+                        required: true,
+                        maxlength: 255
                     },
                     non_con: {
                         required: true
@@ -937,7 +938,8 @@
                         required: "Description is Required"
                     },
                     atar_plant_hd_approve_res: {
-                        required: "Reason is Required"
+                        required: "Reason is Required",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     non_con: {
                         required: "Please select NC Type (Critical/Major/Minor)"
