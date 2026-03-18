@@ -941,7 +941,23 @@
                                 height: 350,
                                 stacked: true,
                                 toolbar: {
-                                    show: true
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Incident_Months_Repoart",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Incident_Months_Repoart"
+                                        },
+                                        png: {
+                                            filename: "Incident_Months_Repoart"
+                                        }
+                                    },
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
@@ -1046,7 +1062,23 @@
                                     type: 'pie',
                                     height: 350,
                                     toolbar: {
-                                        show: true
+                                        show: true,
+                                        tools: {
+                                                download: true
+                                            },
+                                        export: {
+                                            csv: {
+                                                filename: "Incident_Atar_Status",
+                                                headerCategory: "Status",
+                                                headerValue: "Count"
+                                            },
+                                            svg: {
+                                                filename: "Incident_Atar_Status"
+                                            },
+                                            png: {
+                                                filename: "Incident_Atar_Status"
+                                            }
+                                        },
                                     },
                                     events: {
                                         dataPointSelection: function(event, chartContext, config) {
@@ -1177,7 +1209,23 @@
                                 height: 350,
                                 stacked: true,
                                 toolbar: {
-                                    show: true
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Incident_Status_Months",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Incident_Status_Months"
+                                        },
+                                        png: {
+                                            filename: "Incident_Status_Months"
+                                        }
+                                    },
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
@@ -1296,7 +1344,23 @@
                                 height: 350,
                                 stacked: true,
                                 toolbar: {
-                                    show: true
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Incident_Category_Months",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Incident_Category_Months"
+                                        },
+                                        png: {
+                                            filename: "Incident_Category_Months"
+                                        }
+                                    },
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {

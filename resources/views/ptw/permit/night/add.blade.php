@@ -661,12 +661,12 @@
            $('#fromtime').on('change', function () {
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
- 
+
                 if (to != '') {
- 
+
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
- 
+
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -675,17 +675,17 @@
                     }
                 }
             });
- 
+
             $('#totime').on('change', function () {
- 
+
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
- 
+
                 if (from != '') {
- 
+
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
- 
+
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -694,7 +694,7 @@
                     }
                 }
             });
- 
+
             function convertToMinutes(time) {
                 var parts = time.split(':');
                 return parseInt(parts[0]) * 60 + parseInt(parts[1]);
@@ -733,7 +733,10 @@
                         required: true
                     },
                     specific_area: {
-                        required: true
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     ptw_date: {
                         required: true
@@ -742,10 +745,18 @@
                         required: true
                     },
                     fromtime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     totime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     safety_sup_id: {
                         required: true

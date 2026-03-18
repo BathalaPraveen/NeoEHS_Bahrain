@@ -102,6 +102,14 @@
         height: 180
     });
 
+    $.validator.addMethod("ckrequired", function(value, element) {
+        var editorData = CKEDITOR.instances[element.id].getData()
+            .replace(/<[^>]*>/gi, '')
+            .replace(/&nbsp;/gi, '')
+            .trim();
+
+        return editorData.length > 0;
+    }, "Risk control measures is required");
     $.validator.setDefaults({
         ignore: []
     });
@@ -115,9 +123,7 @@
             ignore: [],
             rules: {
                 precaution: {
-                    required: function () {
-                        return CKEDITOR.instances['precaution'].getData().trim() === '';
-                    },
+                    ckrequired: true,
                     minlength: 5
                 },
                 required_status: {

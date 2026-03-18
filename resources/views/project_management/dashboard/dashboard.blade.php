@@ -464,7 +464,23 @@
                                 type: 'bar',
                                 height: 320,
                                 toolbar: {
-                                    show: true
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Project_Report",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Project_Report"
+                                        },
+                                        png: {
+                                            filename: "Project_Report"
+                                        }
+                                    },
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
@@ -583,6 +599,25 @@
                             chart: {
                                 type: 'pie',
                                 height: 300,
+                                toolbar: {
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Project_Status",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Project_Status"
+                                        },
+                                        png: {
+                                            filename: "Project_Status"
+                                        }
+                                    },
+                                },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
 
@@ -682,7 +717,23 @@
                                 type: 'bar',
                                 height: 320,
                                 toolbar: {
-                                    show: true
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Task_Report",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Task_Report"
+                                        },
+                                        png: {
+                                            filename: "Task_Report"
+                                        }
+                                    },
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
@@ -806,6 +857,25 @@
                             chart: {
                                 type: 'pie',
                                 height: '300',
+                                toolbar: {
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Task_Status",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Task_Status"
+                                        },
+                                        png: {
+                                            filename: "Task_Status"
+                                        }
+                                    },
+                                },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
 
