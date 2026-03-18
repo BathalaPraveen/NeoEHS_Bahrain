@@ -976,7 +976,9 @@ function loadEmployees() {
                             required: true
                         },
                         description: {
-                            required: true
+                            required: true,
+                            maxlength: 255,
+                            pattern: /\S+/
                         },
                         'photos[]': {
                             required: true
@@ -1011,7 +1013,9 @@ function loadEmployees() {
                             required: "Please select at least one Event Related To option"
                         },
                         description: {
-                            required: "Description is Required"
+                            required: "Description is Required",
+                            maxlength: "Maximum 255 characters allowed",
+                            pattern: "Description cannot be empty or only spaces"
                         },
                         'photos[]': {
                             required: "Please upload at least one file"
