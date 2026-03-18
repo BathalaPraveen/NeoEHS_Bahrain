@@ -318,7 +318,12 @@ class Audit_Atar_Controller extends Controller
             $image = $this->atar_img->imageget($ca_id);
             $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
             $employee  =  $this->employee->getEmployeesByRole();
-
+            $plant_head_role = ROLE_PLANTHEAD;
+            $plant_id = $AuditMainData->audit_loc_id;
+            $plantheads = getPlantHead($plant_id, $plant_head_role);
+            $Plant_head_ids = array_map(function ($item) {
+                    return $item->id;
+                }, $plantheads);
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
@@ -336,6 +341,7 @@ class Audit_Atar_Controller extends Controller
                 'log_data' => $log_data,
                 'image' => $image,
                 'user_type' => $user_type,
+                'Plant_head_ids' => $Plant_head_ids,
                 'PlantApprovalDetails' => $PlantApprovalDetails,
             );
             return view('audit_management.atar.view', $data);

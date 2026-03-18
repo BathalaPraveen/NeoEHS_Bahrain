@@ -88,6 +88,8 @@ class Audit_Report_Controller extends Controller
                             $user_id = Auth::id();
                             $empId = $user->id;
                             $user_type = $user->role;
+                            $auditors = explode(',', $row->auditor);
+                            $auditees = explode(',', $row->auditee);
                             $btn = '';
                             $btn .= ' <a href="' . admin_url('audit/report/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
                             <i class="fa-solid fa-square-check"></i>
@@ -97,15 +99,14 @@ class Audit_Report_Controller extends Controller
                                 (
                                     $user_type == ROLE_SUPERADMIN ||
                                     $user_type == ROLE_ADMIN ||
-                                    $empId == $row->lead_auditor ||
-                                    $empId == $row->lead_auditee
+                                    in_array($empId, $auditors) || in_array($empId, $auditees)
                                 )
                             ) {
                                 $btn .= ' <a href="' . admin_url('audit/ca_report/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
                                             <i class="fa-solid  fa-clipboard-list text-orange"></i>
                                         </a>';
                             }
-                            if ($row->audit_plan_app_status == 10 || $row->audit_plan_app_status == 7) {
+                            if (($row->audit_plan_app_status == 10 || $row->audit_plan_app_status == 7) && (in_array($empId, $auditors) || in_array($empId, $auditees)) ) {
                                 $btn .= ' <a href="' . admin_url('audit/ca_report_edit/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
                                 <i class="fa-solid fa-clipboard-list text-orange"></i>
                                 </a>';
@@ -268,8 +269,20 @@ class Audit_Report_Controller extends Controller
             $user_type = $user->role;
             $audit_plan_auto_id = decryptId($request->audit_plan_auto_id);
             $AuditReportData = $this->audit_report->find($audit_plan_auto_id);
+            $dept_head_role = ROLE_DEPT_HEAD;
+            $dept_id = $AuditReportData->audit_dept_id;
+            $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
+            $Department_head_ids = array_map(function ($head) {
+                return is_object($head) ? $head->id : $head;
+            }, $heads);
             $Auditfkid = $AuditReportData->audit_fk_id;
             $AuditPlanData = $this->audit_plan->find($Auditfkid);
+            $plant_head_role = ROLE_PLANTHEAD;
+            $plant_id = $AuditPlanData->audit_loc_id;
+            $plantheads = getPlantHead($plant_id, $plant_head_role);
+            $Plant_head_ids = array_map(function ($item) {
+                    return $item->id;
+                }, $plantheads);
             $Aupprovar_type_id = $AuditPlanData->audit_reporter_type_id ?? '';
             $AuditorApprovalDetails = $this->auditapproval_log->getapprovaldata($audit_plan_auto_id);
             $CaDetails = $this->atar->getplanautodata($audit_plan_auto_id);
@@ -282,10 +295,8 @@ class Audit_Report_Controller extends Controller
             $user = Auth::user();
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
-            $auditor = $AuditReportData->auditor;
-            $getauditorRole = getMulUserRoleIds(string_to_array($auditor));
-            $auditee = $AuditReportData->auditee;
-            $getauditeeRole = getMulUserRoleIds(string_to_array($auditee));
+            $lead_auditor = $AuditReportData->lead_auditor;
+            $lead_auditee = $AuditReportData->lead_auditee;
             $data = array(
                 'AuditPlanData' => $AuditPlanData,
                 'AuditReportData' => $AuditReportData,
@@ -302,8 +313,10 @@ class Audit_Report_Controller extends Controller
                 'audit_other_recom_rep' => $audit_other_recom_rep,
                 'audit_other_folow_rep' => $audit_other_folow_rep,
                 'user_type' => $user_type,
-                'getauditorRole' => $getauditorRole,
-                'getauditeeRole' => $getauditeeRole,
+                'lead_auditor' => $lead_auditor,
+                'lead_auditee' => $lead_auditee,
+                'Department_head_ids' => $Department_head_ids,
+                'Plant_head_ids' => $Plant_head_ids,
             );
             return view('audit_management.audit_report.audit_report_approval', $data);
         } catch (Exception $error) {
@@ -763,8 +776,10 @@ class Audit_Report_Controller extends Controller
                 $notificationMessage = getUsername($details['fk_uh_login_id']);
                 if ($details['audit_type_id'] == 2) {
                     $notificationMessage .= 'Audit Plan has been "Approved by the Lead Auditor/Auditee"';
+                    $assigned_user = implode(',', [$notifyto->auditor, $notifyto->auditee]);
                 } else {
                     $notificationMessage .= 'Request for Audit Reschedule';
+                    $assigned_user = $notifyto->created_by;
                 }
                 $notificationData = [
                     'notification_type' => 1,
@@ -778,7 +793,7 @@ class Audit_Report_Controller extends Controller
                         'style' => 'font-size: 1rem;',
                     ]),
                     'web_link' => admin_url('audit/report/' . encryptId($notfid)),
-                    'assigned_user' => $notifyto->created_by,
+                    'assigned_user' => $assigned_user,
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
