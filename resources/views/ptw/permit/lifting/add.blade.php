@@ -692,7 +692,10 @@
                         required: true
                     },
                     specific_area: {
-                        required: true
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     ptw_date: {
                         required: true
@@ -701,10 +704,18 @@
                         required: true
                     },
                     fromtime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     totime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     "approved_by[]": {
                         required: true
