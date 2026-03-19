@@ -203,4 +203,22 @@ class Master extends Controller
             report($ex);
         }
     }
+
+    public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $typeof_compliance = $request->typeof_compliance;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->typeof_compliance->uniqueCheck($typeof_compliance);
+            } else {
+                $id = decryptId($id);
+                $record = $this->typeof_compliance->ExistuniqueCheck($typeof_compliance, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 }

@@ -447,6 +447,31 @@
         .swal2-popup.swal2-toast .swal2-close {
             margin-left: auto !important;
         }
+
+        /* GLOBAL TABLE SCROLL FIX */
+.table-responsive {
+    overflow-x: auto;
+    scrollbar-width: thick; /* Firefox */
+    scrollbar-color: #888 #f1f1f1;
+}
+
+/* Chrome, Edge, Safari */
+.table-responsive::-webkit-scrollbar {
+    height: 12px; /* 🔥 bigger horizontal scroll */
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
     </style>
     <link rel="stylesheet" href="{{ asset('assets/admin/css/custom-style.css') }}">
     @stack('styless')
@@ -1323,7 +1348,7 @@
             const validator = $(form).data('validator');
 
             if (!validator.form()) {
-                return; 
+                return;
             }
 
             if (validator.pendingRequest > 0) {

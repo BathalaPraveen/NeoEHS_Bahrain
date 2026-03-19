@@ -730,6 +730,7 @@
             </div>
         </div>
     </div>
+    </div>
     @stop
 
     @push('script')
@@ -806,6 +807,7 @@
 
                     assigner_desc: {
                         required: true,
+                        maxlength: 255,
                         pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
                     },
                     task_plant_hd_approve_res: {
@@ -830,6 +832,7 @@
 
                     assigner_desc: {
                         required: "Description is required",
+                        maxlength: "Maximum 255 characters allowed",
                         pattern: "The first three characters must be alphanumeric.",
                     },
                     task_plant_hd_approve_res: {

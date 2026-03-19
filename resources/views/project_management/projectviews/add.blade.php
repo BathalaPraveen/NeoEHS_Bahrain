@@ -316,20 +316,19 @@
                 },
                 messages: {
                     cont_company: {
-                        required: "Company is required"
+                        required: "Company Name is required"
                     },
                     cont_unit: {
-                        required: "Unit is required"
+                        required: "Unit Name is required"
                     },
                     cont_location: {
-                        required: "Location is required"
+                        required: "Location Name is required"
                     },
                     cont_dept: {
-                        required: "Department is required"
+                        required: "Department Name is required"
                     },
                     project_title: {
-                        required: "Title of the Project is required",
-
+                        required: "Project is required",
                     },
                     start_date: {
                         required: "Start date is required"

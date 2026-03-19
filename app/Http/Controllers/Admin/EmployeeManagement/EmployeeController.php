@@ -431,7 +431,7 @@ class EmployeeController extends Controller
             $html = $view->render();
             $mpdf->WriteHTML($html);
             $filename = "Employee Master.pdf";
-            $mpdf->Output($filename, 'I');
+            $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
         }

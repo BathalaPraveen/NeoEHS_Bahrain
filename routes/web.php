@@ -1099,6 +1099,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete', [Document_Type::class, 'delete']);
                 Route::get('/export/excel', [Document_Type::class, 'exportExcel']);
                 Route::get('/export/pdf', [Document_Type::class, 'exportPdf']);
+                Route::post('/unique', [Document_Type::class, 'Uniquecheck']);
             });
             /**
              * Manage Document
@@ -1241,6 +1242,7 @@ Route::middleware(['securityheader'])->group(function () {
             Route::post('legal/master/delete',  [Master::class, 'delete']);
             Route::get('legal/master/export/pdf', [Master::class, 'exportPdf']);
             Route::get('legal/master/export/excel', [Master::class, 'ExportExcel']);
+            Route::post('legal/unique', [Master::class, 'Uniquecheck']);
 
             Route::get('legal/dashboard', [Legal_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
             Route::get('legal/dashboard/LegalDisplayCardDashboard', [Legal_Dashboard_Controller::class, 'LegalDisplayCardDashboard']);
