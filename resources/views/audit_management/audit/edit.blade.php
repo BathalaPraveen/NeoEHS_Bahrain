@@ -242,7 +242,7 @@
                                                                 Audit Operation Details
                                                                 <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                     id="">
-                                                                    <i class="fa fa-plus-square"> Add More</i>
+                                                                    <i class="fa fa-plus-square"></i> Add More
                                                                 </span>
                                                             </label>
                                                             @foreach ($audit_report_data as $index => $report)
@@ -463,59 +463,109 @@
                 }
             ]
         });
+        let isInitialLoad = true;
         $(document).ready(function() {
             var initialCompanyId = $('#cont_company').val();
             var preselectedLocationId = "{{ encryptId($audit_plan_data->audit_spec_loc_id) ?? '0' }}";
             var preselectedUnitId = "{{ encryptId($audit_plan_data->audit_loc_id) ?? '0' }}";
             if (initialCompanyId) {
-                fetchLocations(initialCompanyId, preselectedLocationId, function() {
-                    $('#cont_location').val(preselectedLocationId).trigger('change');
-                    fetchUnits(preselectedLocationId, preselectedUnitId, function() {
-                        @foreach ($audit_report_data as $index => $report)
-                            fetchDepartments(
-                                '{{ encryptId($audit_plan_data->audit_loc_id) }}',
-                                '{{ encryptId($report->audit_dept_id) }}',
-                                {{ $index }}
-                            );
-                        @endforeach
-                    });
+                fetchLocations(initialCompanyId, preselectedLocationId)
+                fetchUnits(preselectedLocationId, preselectedUnitId)
+                @foreach ($audit_report_data as $index => $report)
+                    fetchDepartments(
+                        '{{ encryptId($audit_plan_data->audit_loc_id) }}',
+                        '{{ encryptId($report->audit_dept_id) }}',
+                        {{ $index }}
+                    );
+                @endforeach
+            }
+           $('#cont_unit').on('change', function () {
+
+    var unitId = $(this).val();
+
+    clearEmployees();
+
+    $('.audit-row').each(function () {
+
+        let $row = $(this);
+        let $dept = $row.find('.department-select');
+
+        if(!unitId){
+            $dept.empty().append('<option value="">Select Department</option>');
+            return;
+        }
+
+        $.ajax({
+            url: "{{ admin_url('department/ajax-list') }}/" + unitId + "/0",
+            type: "GET",
+            success: function(data){
+
+                $dept.empty().append('<option value="">Select Department</option>');
+
+                $.each(data,function(i,row){
+
+                    $dept.append(
+                        `<option value="${row.id}">${row.name}</option>`
+                    );
+
+                });
+
+                $dept.trigger('change');
+
+            }
+        });
+
+    });
+
+});
+            function clearEmployees() {
+
+                $('.auditor-select').each(function() {
+                    $(this).empty().trigger('change');
+                });
+
+                $('.auditee-select').each(function() {
+                    $(this).empty().trigger('change');
+                });
+
+                $('select[id^="lead_auditor_"]').each(function() {
+                    $(this).empty().append('<option value="">Select Lead Auditor</option>');
+                });
+
+                $('select[id^="lead_auditee_"]').each(function() {
+                    $(this).empty().append('<option value="">Select Lead Auditee</option>');
+                });
+
+            }
+            function clearDepartments() {
+                $('.department-select').each(function () {
+                    $(this).empty().append('<option value="">Select Department</option>');
                 });
             }
-            $('#cont_unit').on('change', function() {
-                var unitId = $(this).val();
-                @foreach ($audit_report_data as $index => $report)
-                    fetchDepartments(
-                        unitId,
-                        '{{ encryptId($report->audit_dept_id) }}',
-                        {{ $index }}
-                    );
-                @endforeach
-            });
+
+
             $('#cont_company').on('change', function() {
                 var cont_company = $(this).val();
-                fetchLocations(cont_company, preselectedLocationId, function() {
-                    $('#cont_location').trigger('change');
-                });
-                @foreach ($audit_report_data as $index => $report)
-                    fetchDepartments(
-                        '',
-                        '{{ encryptId($report->audit_dept_id) }}',
-                        {{ $index }}
-                    );
-                @endforeach
+
+                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+
+                clearDepartments();
+                clearEmployees();
+
+                fetchLocations(cont_company);
+
             });
             $('#cont_location').on('change', function() {
                 var cont_location = $(this).val();
-                fetchUnits(cont_location, preselectedUnitId, function() {
-                    $('#cont_unit').trigger('change');
-                });
-                @foreach ($audit_report_data as $index => $report)
-                    fetchDepartments(
-                        '',
-                        '{{ encryptId($report->audit_dept_id) }}',
-                        {{ $index }}
-                    );
-                @endforeach
+
+                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+
+                clearDepartments();
+                clearEmployees();
+
+                fetchUnits(cont_location, preselectedUnitId);
+
             });
 
             function fetchDepartments(unitId, preselectedDepartmentId, index) {
@@ -534,7 +584,14 @@
                                 deptSelect.append('<option value="' + value.id + '" ' +
                                     selected + '>' + value.name + '</option>');
                             });
+                            // deptSelect.val(preselectedDepartmentId).trigger('change');
+                            // BEFORE (line 562):
                             deptSelect.val(preselectedDepartmentId).trigger('change');
+
+                            // AFTER:
+                            if (preselectedDepartmentId && preselectedDepartmentId != 0) {
+                                deptSelect.val(preselectedDepartmentId).trigger('change');
+                            }
                         },
                         error: function(xhr) {
                             console.error("Error fetching departments:", xhr.responseText);
@@ -545,7 +602,7 @@
                 }
             }
 
-            function fetchLocations(cont_company, preselectedLocationId, callback) {
+            function fetchLocations(cont_company, preselectedLocationId) {
                 if (cont_company) {
                     $.ajax({
                         url: "{{ admin_url('location/ajax-list/') }}" + cont_company + '/' +
@@ -555,8 +612,6 @@
                         success: function(data) {
                             console.log("Fetched Locations:", data);
                             console.log("Preselected Location ID:", preselectedLocationId);
-                            $('#cont_location').empty().append(
-                                '<option value="">Select Location</option>');
                             $.each(data, function(key, value) {
                                 console.log("Comparing:", value.id, "with",
                                     preselectedLocationId);
@@ -566,8 +621,9 @@
                                 $('#cont_location').append('<option value="' + value.id + '" ' +
                                     selected + '>' + value.name + '</option>');
                             });
-                            $('#cont_location').val(preselectedLocationId).trigger('change');
-                            if (callback) callback();
+                            if(preselectedLocationId){
+                                $('#cont_location').val(preselectedLocationId).trigger('change');
+                            }
                         }
                     });
                 } else {
@@ -575,11 +631,10 @@
                 }
             }
 
-            function fetchUnits(cont_location, preselectedUnitId, callback) {
+            function fetchUnits(cont_location, preselectedUnitId) {
                 if (cont_location) {
                     $.ajax({
-                        url: "{{ admin_url('unit/ajax-list/') }}" + cont_location + '/' +
-                            preselectedUnitId,
+                        url: "{{ admin_url('unit/ajax-list/') }}" + cont_location + '/' + preselectedUnitId,
                         type: 'GET',
                         dataType: 'json',
                         success: function(data) {
@@ -590,7 +645,6 @@
                                 $('#cont_unit').append('<option value="' + value.id + '" ' +
                                     selected + '>' + value.name + '</option>');
                             });
-                            if (callback) callback();
                         }
                     });
                 } else {
@@ -678,10 +732,18 @@
             });
             // Department change
             $(document).on('change', '.department-select', function() {
-                var index = $(this).closest('.audit-row').data('index');
-                var deptId = $(this).val();
-                getEmployee(deptId, index);
-            });
+
+    let deptId = $(this).val();
+    let $row = $(this).closest('.audit-row');
+
+    let auditorId = $row.find('.auditor-select').attr('id');
+    let index = auditorId.split('_')[1];
+
+    if(deptId){
+        getEmployee(deptId, index);
+    }
+
+});
             // Auditor -> Lead Auditor
             $(document).on('change', '.auditor-select', function() {
                 let index = $(this).closest('.audit-row').data('index');
@@ -953,14 +1015,16 @@
                 <div class="col-md-4 mb-2">
                     <label class="form-label require">Auditor</label>
                     <select name="auditplans[${rowIndex}][auditor][]"
-                            class="form-control select2 auditor-select"
-                            multiple></select>
+        id="auditor_${rowIndex}"
+        class="form-control select2 auditor-select"
+        multiple></select>
                 </div>
 
                 <div class="col-md-4 mb-2">
                     <label class="form-label require">Lead Auditor</label>
                     <select name="auditplans[${rowIndex}][lead_auditor]"
-                            class="form-control select2 lead-auditor-select">
+        id="lead_auditor_${rowIndex}"
+        class="form-control select2 lead-auditor-select">
                         <option value="">Select Lead Auditor</option>
                     </select>
                 </div>
@@ -968,14 +1032,16 @@
                 <div class="col-md-4 mb-2">
                     <label class="form-label require">Auditee</label>
                     <select name="auditplans[${rowIndex}][auditee][]"
-                            class="form-control select2 auditee-select"
-                            multiple></select>
+        id="auditee_${rowIndex}"
+        class="form-control select2 auditee-select"
+        multiple></select>
                 </div>
 
                 <div class="col-md-4 mb-2">
                     <label class="form-label require">Lead Auditee</label>
                     <select name="auditplans[${rowIndex}][lead_auditee]"
-                            class="form-control select2 lead-auditee-select">
+        id="lead_auditee_${rowIndex}"
+        class="form-control select2 lead-auditee-select">
                         <option value="">Select Lead Auditee</option>
                     </select>
                 </div>
