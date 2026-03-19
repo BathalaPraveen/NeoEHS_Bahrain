@@ -28,26 +28,6 @@ class Project_Employee_model extends Model
         'status' => '1',
         'trash' => 'NO',
     ];
-    public function getAcknowldge_details($id)
-    {
-        $query = DB::table(PRO_EMP . ' as me')
-            ->leftJoin(PROJECTS, 'me.fk_project_id', '=', PROJECTS . '.project_id')
-            ->leftJoin(MAS_EMP, 'me.employee_id', '=', MAS_EMP . '.id')
-            ->where('me.status', 'Y')
-            ->where('me.fk_project_id', $id);
-        $query->select(
-            'me.*',
-           MAS_EMP .'.emp_id as emp_id',
-            DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE " . MAS_EMP . ".emp_name END AS emp_name")
-        );
-        $data = $query->get();
-        $datas = [
-            'data' => $data,
-
-        ];
-        return $datas;
-    }
-
 
     public function store()
     {

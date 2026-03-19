@@ -661,7 +661,7 @@
                                                         </div>
                                                     @endif
                                                     @if (
-                                                        (in_array((int) $user_type, $AuditPermission['plant_head']) ||
+                                                        (in_array((int) $user_id, $Plant_head_ids) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
                                                             $AatarCaData->audit_app_status == 2)
                                                         <div class="card p-3">

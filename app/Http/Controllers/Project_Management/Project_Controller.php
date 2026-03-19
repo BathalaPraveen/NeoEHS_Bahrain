@@ -99,15 +99,6 @@ class Project_Controller extends Controller
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-                            if (
-                                in_array($empId, $empListArray) &&
-                                !(($theoryStart < $currentDate && $theoryEnd < $currentDate))
-                            ) {
-                                $btn .= ' <a href="' . admin_url('project_management/acknowledgeForm/' . encryptId($row->project_id)) . '"
-                                title="Acknowledge">
-                                <i class="fa-solid fa-check ack-icon"></i>
-                            </a>';
-                            }
                             // if (CheckUserPermission('pdf')) {
                                 $btn .= '<a href="' . admin_url('project_management/pdf/' . encryptId($row->project_id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
@@ -291,7 +282,7 @@ class Project_Controller extends Controller
                         'module' => 7,
                         'style' => 'font-size: 1rem;'
                     )),
-                    'web_link' => admin_url('acknowledgeForm/view/' . encryptId($notfid)),
+                    'web_link' => admin_url('project_management/view/' . encryptId($notfid)),
                     'assigned_user' => implode(',', [$project_data['reporter_id'], $project_data['team_members']]),
                     'created_by' => Auth::id(),
                 );
@@ -415,7 +406,7 @@ class Project_Controller extends Controller
                     'module' => 7,
                     'style' => 'font-size: 1rem;'
                 )),
-                'web_link' => admin_url('acknowledgeForm/view/' . encryptId($notfid)),
+                'web_link' => admin_url('project_management/view/' . encryptId($notfid)),
                 'assigned_user' => implode(',', [$project_data['reporter_id'], $project_data['team_members']]),
                 'created_by' => Auth::id(),
             );
@@ -434,57 +425,20 @@ class Project_Controller extends Controller
     {
         $id = decryptId($request->project_id);
         $ProjectData = $this->project->find($id);
-        $attendanceData = $this->project_employee->getAcknowldge_details($id);
         $data = [
             'ProjectData' => $ProjectData,
-            'attendanceData' => $attendanceData,
         ];
         return view('project_management.projectviews.view', $data);
     }
 
-    public function acknowldge(Request $request)
-    {
-        $id = decryptId($request->project_id);
-        $empId = Auth::id();
-        $ProjectData = $this->project->find($id);
-        $acknowldegeData = $this->project_employee->getAcknowldge_details($id);
-        $data = [
-            'empId' => $empId,
-            'ProjectData' => $ProjectData,
-            'acknowldegeData' => $acknowldegeData,
-        ];
-        return view('project_management.projectviews.acknowldge', $data);
-    }
-
-    public function ack_store(Request $request)
-    {
-        try {
-            $this->project_employee->store();
-
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Acknowledgement has been updated successfully!',
-            ]);
-        } catch (Exception $ex) {
-            report($ex);
-
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Something went wrong, please try again later!',
-                'error' => $ex->getMessage()
-            ], 500);
-        }
-    }
 
     public function pdf(Request $request)
     {
         try {
             $id = decryptId($request->project_id);
             $ProjectData = $this->project->find($id);
-            $attendanceData = $this->project_employee->getAcknowldge_details($id);
             $data = [
                 'ProjectData' => $ProjectData,
-                'attendanceData' => $attendanceData,
                 'pagetitle' => "Project"
             ];
             $property = [
