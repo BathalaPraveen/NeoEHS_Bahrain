@@ -49,7 +49,7 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="basic-form">
-                                            <form method="POST" id="machinery_form"
+                                            <form method="POST" id="policy_assign_form"
                                                 action="{{ admin_url('policy/assignpolicy/add/submit') }}"enctype="multipart/form-data">
                                                 @csrf
                                                 <div>
@@ -238,7 +238,7 @@
                                         </div>
                                         <hr>
                                         <div class="submit-button" style="text-align: right;">
-                                            <x-button-submit class="submit"></x-button-submit>
+                                            <x-button-submit class="submit-buttons"></x-button-submit>
                                         </div>
                                         </form>
                                     </div>
@@ -434,10 +434,10 @@
             }
         });
         $(document).ready(function() {
-            $(document).on('submit', '#machinery_form', function(e) {
+            $(document).on('submit', '#policy_assign_form', function(e) {
                 e.preventDefault();
             });
-            $('#machinery_form').validate({
+            $('#policy_assign_form').validate({
                 rules: {
                     cont_company: {
                         required: true,
@@ -519,8 +519,9 @@
                 unhighlight: function(element, errorClass, validClass) {
                     $(element).removeClass('is-invalid');
                 },
-                submitHandler: function(form) {
+                 submitHandler: function(form) {
                     if ($(form).valid()) {
+
                         form
                             .submit();
                     }
