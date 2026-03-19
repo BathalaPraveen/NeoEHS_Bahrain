@@ -676,7 +676,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('project/list', [Project_Controller::class, 'index']);
                 Route::get('/add', [Project_Controller::class, 'Add_Project']);
                 Route::post('/add/submit', [Project_Controller::class, 'Store']);
-                Route::post('/acknowldge/submit', [Project_Controller::class, 'ack_store']);
                 Route::post('/actionTaken/submit', [Project_Controller::class, 'action_taken']);
                 Route::get('/export/pdf', [Project_Controller::class, 'project_exportPdf']);
                 Route::get('/export/excel', [Project_Controller::class, 'project_ExportExcel']);
@@ -686,7 +685,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/edit/{project_id}', [Project_Controller::class, 'edit']);
                 Route::get('/view/{project_id}', [Project_Controller::class, 'view']);
                 Route::get('/pdf/{project_id}', [Project_Controller::class, 'pdf']);
-                Route::get('/acknowledgeForm/{project_id}', [Project_Controller::class, 'acknowldge']);
                 Route::get('/addAttendance/{project_id}', [Project_Controller::class, 'attendance']);
                 Route::post('/attendence/submit', [Project_Controller::class, 'att_store']);
                 Route::get('/view/{project_id}', [Project_Controller::class, 'view']);
