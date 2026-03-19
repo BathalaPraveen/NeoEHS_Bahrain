@@ -205,5 +205,23 @@ class Document_Type extends Controller
             report($ex);
         }
     }
+ public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $document_type = $request->document_type;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->document_type->uniqueCheck($document_type);
+            } else {
+                $id = decryptId($id);
+                $record = $this->document_type->ExistuniqueCheck($document_type, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 
+    
 }

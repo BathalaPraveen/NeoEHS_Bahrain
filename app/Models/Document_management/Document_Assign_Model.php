@@ -65,7 +65,7 @@ class Document_Assign_Model extends Model
             DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE  " . MAS_EMP . ".emp_name END AS emp_name"),
             DB::raw("CASE WHEN " . DOCMT_MAIN_FLOW . ".document_status = '0' THEN NULL ELSE " . DOCMT_MAIN_FLOW . ".document_doc_name END AS doc_name"),
         );
-        $query = $query->leftJoin(MAS_EMP, DOC_MAIN_FLOW . '.doc_assign_reporter_id', '=', MAS_EMP . '.id');
+        $query = $query->leftJoin(MAS_EMP, DOC_MAIN_FLOW . '.doc_assign_reporter_id', '=', MAS_EMP . '.user_id');
         $query = $query->leftJoin(COMP, DOC_MAIN_FLOW . '.doc_assign_comp_id', '=', COMP . '.id');
         $query = $query->leftJoin(LOC, DOC_MAIN_FLOW . '.doc_assign_spec_loc_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, DOC_MAIN_FLOW . '.doc_assign_dept_id', '=', DEPT . '.id');

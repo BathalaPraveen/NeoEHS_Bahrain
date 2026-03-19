@@ -229,7 +229,7 @@
                                         </div>
                                     </div>
                                     <div class="row card-bottom d-flex">
-                                        <div class="col-12 mt-2 mb-3 text-center">
+                                        <div class="col-12 mt-2 mb-3 text-end">
                                             <hr>
                                             <input type="hidden" name="action_type" id="action_type" value="1">
                                             <x-button-submit></x-button-submit>
@@ -327,19 +327,19 @@
                 },
                 messages: {
                     cont_company: {
-                        required: "Company is required"
+                        required: "Company Name is required"
                     },
                     cont_unit: {
-                        required: "Unit is required"
+                        required: "Unit Name is required"
                     },
                     cont_location: {
-                        required: "Location is required"
+                        required: "Location Name is required"
                     },
                     cont_dept: {
-                        required: "Department is required"
+                        required: "Department Name is required"
                     },
                     project_title: {
-                        required: "Title of the Project is required"
+                        required: "Project is required"
                     },
                     start_date: {
                         required: "Start date is required"

@@ -98,7 +98,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</a></li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</a></li>
                             <li class="breadcrumb-item" aria-current="page">Incident Reporting</li>
                         </ol>
                     </nav>
@@ -988,25 +989,26 @@
                                                                         <canvas id='image1_canvas'></canvas>
                                                                         <canvas id='image1_canvas_marked'></canvas>
                                                                         </div>
-                                                                        <img src="{{asset('public/assets/images/human_body_parts/male/full.png')}}"  usemap='#imgmap_1' class='imgmap_1' title='imgmap1' alt='imgmap1' id='img-imgmap1' />
+                                                                        <img src="{{asset('assets/images/human_body_parts/male/full.png')}}"  usemap='#imgmap_1' class='imgmap_1' title='imgmap1' alt='imgmap1' id='img-imgmap1' />
                                                                         <map id='imgmap1' name='imgmap_1' data-type='total' data-map="total">
+
                                                                         <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-face')"  title="Head" data-map="one"  shape="poly" coords="63,45,72,43,80,43,85,47,88,51,88,57,88,61,90,63,90,67,87,70,85,71,85,74,85,77,82,79,80,81,76,81,64,81,62,80,61,74,60,72,58,70,57,67,57,62,57,58,57,54,59,50,59,48" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()"  title="Neck" data-map="Two" shape="poly" coords="62,82,82,81,81,91,63,90" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Shoulder Front" data-map="three"  shape="poly" coords="62,88,73,91,72,107,28,108,34,99,42,96,49,96,57,94,59,93" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right shoulder Front" data-map="four"   shape="poly" coords="72,90,82,90,85,93,91,96,95,96,100,96,107,99,112,101,115,104,116,108,72,108" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm Front" data-map="five"  shape="poly" coords="28,108,48,107,46,110,43,118,43,129,41,150,26,146,27,129" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm Front" data-map="six"  shape="poly" coords="100,107,116,108,119,114,119,120,120,125,120,131,121,138,122,146,105,150,103,125,102,117,102,113" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Elbow Front" data-map="seven"  shape="poly" coords="26,145,40,150,40,157,39,164,22,156,24,151" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Elbow Front " data-map="eight"  shape="poly" coords="104,149,122,146,122,150,125,156,125,159,106,161" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Forearm Front" data-map="nine"  shape="poly" coords="21,155,39,163,36,172,33,179,28,192,25,195,17,190,18,181,19,174,19,167" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Forearm Front" data-map="ten"  shape="poly" coords="107,161,124,158,126,164,126,169,126,174,127,184,128,191,121,195,111,178" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Shoulder Front" data-map="three"  shape="poly" coords="62,88,73,91,72,107,28,108,34,99,42,96,49,96,57,94,59,93" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left shoulder Front" data-map="four"   shape="poly" coords="72,90,82,90,85,93,91,96,95,96,100,96,107,99,112,101,115,104,116,108,72,108" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm Front" data-map="five"  shape="poly" coords="28,108,48,107,46,110,43,118,43,129,41,150,26,146,27,129" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm Front" data-map="six"  shape="poly" coords="100,107,116,108,119,114,119,120,120,125,120,131,121,138,122,146,105,150,103,125,102,117,102,113" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Elbow Front" data-map="seven"  shape="poly" coords="26,145,40,150,40,157,39,164,22,156,24,151" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Elbow Front " data-map="eight"  shape="poly" coords="104,149,122,146,122,150,125,156,125,159,106,161" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Forearm Front" data-map="nine"  shape="poly" coords="21,155,39,163,36,172,33,179,28,192,25,195,17,190,18,181,19,174,19,167" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Forearm Front" data-map="ten"  shape="poly" coords="107,161,124,158,126,164,126,169,126,174,127,184,128,191,121,195,111,178" />
                                                                         <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-hand-right')" title="Right Hand " data-map="eleven"  shape="poly" coords="16,193,25,196,27,205,24,212,24,220,20,223,18,224,15,226,12,225,9,222,10,212,9,207,6,207,5,203,11,196" />
                                                                         <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-hand-left')" title="Left Hand" data-map="twelve"  shape="poly" coords="119,194,129,190,132,193,136,196,140,201,141,204,140,206,136,204,136,209,136,215,135,221,132,224,126,224,122,219,120,210" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Chest" data-map="thirteen"  shape="poly" coords="46,108,44,115,43,125,43,135,72,135,71,108" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Chest" data-map="fourteen"  shape="poly" coords="72,107,102,109,101,135,72,137" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Chest" data-map="thirteen"  shape="poly" coords="46,108,44,115,43,125,43,135,72,135,71,108" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Chest" data-map="fourteen"  shape="poly" coords="72,107,102,109,101,135,72,137" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Stomach" data-map="fifteen"  shape="poly" coords="43,135,102,135,101,143,99,145,98,150,98,155,97,160,97,166,73,166,49,166,48,150" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Hip" data-map="sixteen"  shape="poly" coords="48,166,72,166,72,189,45,189,48,173" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Hip" data-map="seventeen"  shape="poly" coords="72,166,97,166,97,173,101,180,101,189,72,190" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Hip" data-map="sixteen"  shape="poly" coords="48,166,72,166,72,189,45,189,48,173" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Hip" data-map="seventeen"  shape="poly" coords="72,166,97,166,97,173,101,180,101,189,72,190" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Pubis" data-map="eighteen"  shape="poly" coords="43,189,101,189,103,210,75,213,70,214,42,210,43,198" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Thigh" data-map="nineteen"  shape="poly" coords="74,214,103,210,103,226,103,237,102,243,100,248,96,257,78,259,75,239" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Thigh" data-map="twenty"  shape="poly" coords="49,259,66,259,69,253,69,247,69,239,69,230,71,215,42,211,42,235" />
@@ -1014,8 +1016,8 @@
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Knee" data-map="twentytwo"  shape="poly" coords="49,259,67,259,66,265,64,269,62,273,60,275,57,277,52,265" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Leg "  data-map="twentythree"  shape="poly" coords="81,267,87,277,91,277,93,271,96,277,99,284,99,292,96,302,93,314,90,326,81,326,77,302,77,292" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Leg " data-map="twentyfour"  shape="poly" coords="59,276,67,264,68,277,68,284,69,291,69,297,69,305,69,314,68,321,67,326,57,326,53,314,50,300,48,286,49,278,52,274,51,266,51,262" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Ankle" data-map="twentyfive"  shape="poly" coords="56,326,67,326,67,343,55,341,58,334" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Ankle" data-map="twentysix"  shape="poly" coords="80,327,89,327,92,345,80,343,78,345" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Ankle" data-map="twentyfive"  shape="poly" coords="56,326,67,326,67,343,55,341,58,334" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Ankle" data-map="twentysix"  shape="poly" coords="80,327,89,327,92,345,80,343,78,345" />
                                                                         <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-foot-left')" title="Left foot" data-map="twentyseven"  shape="poly" coords="79,342,91,342,98,350,100,354,99,357,85,357,78,357,78,353,76,350" />
                                                                         <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-foot-right')" title="Right Foot" data-map="twentyeight"  shape="poly" coords="54,342,66,342,69,353,69,356,58,356,47,356" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Back Skull" data-map="twentynine"  shape="poly" coords="199,77,196,77,196,73,196,70,198,67,197,63,199,57,201,54,205,51,209,50,214,50,219,51,224,54,227,59,227,64,227,67,229,71,228,75,225,79,223,84,218,86,210,86,202,86" />
@@ -1038,8 +1040,33 @@
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Knee Back"  data-map="fortysix" shape="poly" coords="215,257,237,257,233,263,232,270,232,277,234,282,218,281,218,275,219,264" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Calf"  shape="poly" data-map="fortyseven" coords="189,282,207,282,208,288,209,295,209,304,207,312,206,325,195,326,193,316,189,301,188,293,187,286" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Calf"  shape="poly"  data-map="fortyeight" coords="217,282,235,282,237,291,235,301,232,313,228,326,218,325,215,304,215,295" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Ankle"  shape="poly"  data-map="fortynine" coords="195,324,206,323,207,336,198,336,196,335" />
-                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Ankle"  shape="poly" data-map="fifty" coords="195,324,206,323,207,336,198,336,196,335" />
+                                                                                                                                <!-- 49 Right Ankle -->
+                                                                        <area data-parentid="0" data-isparent="0" onclick="changeImage()"
+                                                                        title="Left Ankle"
+                                                                        shape="poly"
+                                                                        data-map="fortynine"
+                                                                        coords="192,326,205,326,204,335,193,335" />
+
+                                                                        <!-- 50 Left Ankle -->
+                                                                        <area data-parentid="0" data-isparent="0" onclick="changeImage()"
+                                                                        title="Right Ankle"
+                                                                        shape="poly"
+                                                                        data-map="fifty"
+                                                                        coords="218,326,231,326,230,335,219,335" />
+
+                                                                        <!-- 51 Right Heel -->
+                                                                        <area data-parentid="0" data-isparent="0" onclick="changeImage()"
+                                                                        title="Left Heel"
+                                                                        shape="poly"
+                                                                        data-map="fiftyone"
+                                                                        coords="200,342,195,354,195,346,200,358,204,354,206,346" />
+
+
+                                                                        <area data-parentid="0" data-isparent="0" onclick="changeImage()"
+                                                                        title="Right Heel"
+                                                                        shape="poly"
+                                                                        data-map="fiftytwo"
+                                                                        coords="218,338,213,346,213,351,217,356,225,356,229,351,224,342" />
                                                                         </map>
                                                                         </div></script>
                                                                 <!--male total parts -->
@@ -1051,7 +1078,7 @@
                                                                         <canvas id='image1_canvas'></canvas>
                                                                         <canvas id='image1_canvas_marked'></canvas>
                                                                         </div>
-                                                                        <img src="{{asset('public/assets/images/human_body_parts/female/full.png') }}"  usemap='#imgmap_1' class='imgmap_1' title='imgmap1' alt='imgmap1' id='img-imgmap1' />
+                                                                        <img src="{{asset('assets/images/human_body_parts/female/full.png') }}"  usemap='#imgmap_1' class='imgmap_1' title='imgmap1' alt='imgmap1' id='img-imgmap1' />
                                                                         <map id='imgmap1' name='imgmap_1' data-type='total' data-map="total">
                                                                         <area alt="" onclick="changeImage('.female-face')" title="Head"  data-map="one" shape="poly" coords="56,43,55,32,59,25,61,23,66,21,74,21,80,23,86,30,87,34,88,41,87,45,88,47,86,53,85,55,82,60,78,64,74,68,69,69,68,70,61,65,59,57,56,54,54,50,53,46" />
                                                                         <area alt="" onclick="changeImage()" title="Neck"  data-map="two" shape="poly" coords="48,81,87,82,82,72,82,58,71,69,72,70,59,62,57,57,58,67,59,74,56,77" />
@@ -1119,7 +1146,7 @@
                                                                         <!--male otheer parts -->
                                                                         <div class="parts male-foot-right">
                                                                             <h4>Foot Right</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/male/front/Right-Foot.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/male/front/Right-Foot.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1158,7 +1185,7 @@
 
                                                                         <div class="parts male-foot-left">
                                                                             <h4>Foot Left</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/male/front/left-foot-01.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/male/front/left-foot-01.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1192,7 +1219,7 @@
 
                                                                         <div class="parts male-face">
                                                                             <h4>Head</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/male/front/male-face.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/male/front/male-face.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1262,7 +1289,7 @@
 
                                                                         <div class="parts male-hand-right">
                                                                             <h4>Right Hand</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/male/front/male-right-hand.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/male/front/male-right-hand.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1306,7 +1333,7 @@
 
                                                                         <div class="parts male-hand-left">
                                                                             <h4>Left Hand</h4>
-                                                                            <img src=" {{ asset('public/assets/images/human_body_parts/male/front/malelefthand-01.png') }}"
+                                                                            <img src=" {{ asset('assets/images/human_body_parts/male/front/malelefthand-01.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1354,7 +1381,7 @@
 
                                                                         <div class="parts female-foot-right">
                                                                             <h4>Foot Right</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/female/front/rightfoot-01.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/rightfoot-01.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1392,7 +1419,7 @@
                                                                         </div>
                                                                         <div class="parts female-foot-left">
                                                                             <h4>Foot Left</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/female/front/left-foot-01.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/left-foot-01.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1425,7 +1452,7 @@
                                                                         </div>
                                                                         <div class="parts female-hand-right">
                                                                             <h4>Right Hand</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/female/front/female-right-hand-01.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/female-right-hand-01.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1468,7 +1495,7 @@
                                                                         </div>
                                                                         <div class="parts female-hand-left">
                                                                             <h4>Left Hand</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/female/front/female-left-hand-01.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/female-left-hand-01.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1511,7 +1538,7 @@
                                                                         </div>
                                                                         <div class="parts female-face">
                                                                             <h4>Head</h4>
-                                                                            <img src="{{ asset('public/assets/images/human_body_parts/female/front/female-face.png') }}"
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/female-face.png') }}"
                                                                                 usemap='#imgmap_css_container_imgmap201293016112'
                                                                                 class='imgmap_css_container'
                                                                                 title='imgmap201293016112'
@@ -1644,7 +1671,7 @@
                                                         class="btn btn-secondary btn-warnings injcancel center"
                                                         data-bs-dismiss="modal">{{ 'Cancel' }}</button>
                                                     <!--
-                                                                                                                                                                    <button type="button" style="background-color: #ffc107;border-color: #ffc107;" class="btn btn-secondary btn-warnings clearbodyparts" data-bs-dismiss="modal">Clear</button> -->
+                                                                                                                                                                        <button type="button" style="background-color: #ffc107;border-color: #ffc107;" class="btn btn-secondary btn-warnings clearbodyparts" data-bs-dismiss="modal">Clear</button> -->
 
                                                 </div>
                                             </div>
@@ -1657,8 +1684,8 @@
                             </form>
                         </div>
                         <!--<div class="modal-footer">
-                                                                                                                                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                                                                                                                                            </div>-->
+                                                                                                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                                                                                                </div>-->
                     </div>
 
                 </div>
@@ -1671,6 +1698,75 @@
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
+    $(document).on("click", ".submit-buttons", function(e) {
+
+    let form = $("#incident_report_add");
+
+    if (!form.length) return;
+
+    let isValid = true;
+
+    $('.error-msg').remove();
+
+    // Investigation type validation
+    if (!$('input[name="detail_investigation"]:checked').length) {
+        $('.mb-3.mt-2').append(
+            '<div class="error-msg text-danger">Please select investigation type</div>'
+        );
+        isValid = false;
+    }
+
+    // If Investigation Required
+    if ($('#investigationRequired').is(':checked')) {
+
+        if ($('#lead_inv').val() === '') {
+            $('#lead_inv').after(
+                '<div class="error-msg text-danger">Lead Investigator is required</div>'
+            );
+            isValid = false;
+        }
+
+        if ($('#empSelect0').val() === '') {
+            $('#empSelect0').closest('td').append(
+                '<div class="error-msg text-danger">Employee is required</div>'
+            );
+            isValid = false;
+        }
+
+    }
+
+    // If Investigation NOT Required
+    if ($('#investigationNotRequired').is(':checked')) {
+
+        let descContent = '';
+
+        if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.noninvestigation_des) {
+            descContent = CKEDITOR.instances.noninvestigation_des.getData().trim();
+        } else {
+            descContent = $('#noninvestigation_des').val().trim();
+        }
+
+        if (descContent === '') {
+            $('#noninvestigation_des').after(
+                '<div class="error-msg text-danger">Description is required</div>'
+            );
+            isValid = false;
+        }
+    }
+
+    if (!isValid) {
+
+        e.preventDefault();
+        e.stopImmediatePropagation(); // stop SweetAlert
+
+        $('html, body').animate({
+            scrollTop: $('.error-msg').first().offset().top - 100
+        }, 300);
+
+        return false;
+    }
+
+});
         CKEDITOR.replace('noninvestigation_des', {
             toolbar: [{
                     name: 'basicstyles',
@@ -2306,6 +2402,9 @@
         }
 
         function triggerMapClick1() {
+            if (window.isEditMode) {
+                return;
+            }
             $("div.image-container .img-map-parts map area, div.img-content div.img-map map area").off('click').on('click',
                 function() {
                     // Get the correct canvas based on area type
@@ -2702,6 +2801,7 @@
         }
 
         function changeImage(part) {
+            window.isEditMode = false;
             $("div.image-container .img-map-parts .parts").hide();
             if (part != undefined) {
                 $("div.image-container .img-map-parts .parts" + part).show();
@@ -2713,10 +2813,13 @@
             if (img.length != 0) {
                 myInit1(img);
                 setTimeout(function() {
-                    triggerMapClick1();
+                    if (!window.isEditMode) { // 🔥 ADD THIS
+                        triggerMapClick1();
+                    }
                 }, 500);
 
             }
+
             if ('image2_canvas' in window.canvas_obj) {
                 canvasClear($("#image2_canvas")[0]);
                 canvasClear($("#image2_canvas_marked")[0]);
@@ -2784,15 +2887,37 @@
             canvasMark(map)
         }
 
+        // function canvasMark(map) {
+        //     var type = 2;
+        //     if ($(map).attr("data-map") == "total") {
+        //         type = 1;
+        //     }
+        //     $(map).find("area[desc]").each(function(i, area) {
+        //         var coordStr = $(area).attr('coords');
+        //         var canvas = $("#image" + type +
+        //             "_canvas_marked")[0];
+        //         drawPoly1(coordStr, canvas);
+        //     });
+        // }
+
         function canvasMark(map) {
+
+            // 🔥 STOP drawing in edit mode
+            if (window.isEditMode) {
+                return;
+            }
+
             var type = 2;
+
             if ($(map).attr("data-map") == "total") {
                 type = 1;
             }
+
+            var canvas = $("#image" + type + "_canvas_marked")[0];
+
             $(map).find("area[desc]").each(function(i, area) {
+
                 var coordStr = $(area).attr('coords');
-                var canvas = $("#image" + type +
-                    "_canvas_marked")[0];
                 drawPoly1(coordStr, canvas);
             });
         }

@@ -64,14 +64,19 @@
         <td class="label-cell">Department Name</td>
         <td class="value-cell">{{ getDepartment($LegalComplianceData->atar_dept_id ?? '-') }}</td>
     </tr>
-    <tr>
-         <td class="label-cell">Date of Legal Compliance</td>
-        <td class="value-cell">{{ Displaydateformat($LegalComplianceData->atar_report_datetime) }}</td>
-        <td class="label-cell">Legal Compliance Description</td>
-        <td class="full-value-cell" colspan="3">{{ strip_tags($LegalComplianceData->atar_imp_desc) }}</td>
+ <tr>
+        <td class="label-cell">Date of Legal Compliance</td>
+        <td class="value-cell" colspan="3">{{ Displaydateformat($LegalComplianceData->atar_report_datetime) }}
+        </td>
+
     </tr>
     <tr>
-        <td class="label-cell">Uploaded Images</td>
+        <td class="label-cell">Legal Compliance Description</td>
+        <td class="full-value-cell" colspan="3">
+            {{ trim(html_entity_decode(strip_tags($LegalComplianceData->atar_imp_desc))) }}</td>
+    </tr>
+    <tr>
+        <td class="label-cell">Uploads</td>
         <td class="full-value-cell" colspan="3">
             @if ($image->isNotEmpty())
                 @foreach ($image as $images)

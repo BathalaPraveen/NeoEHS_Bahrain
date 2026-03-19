@@ -151,7 +151,7 @@ class   LegalCompliance_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
-            $Designation = getUserdesignation($user_id);
+           $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $complianceType  = $this->typeof_compliance->select('haz_type_auto_id', 'haz_type_name')->where('haz_type_status', '1')->get();
             $data = array(
@@ -283,7 +283,7 @@ class   LegalCompliance_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
-            $Designation = getUserdesignation($user_id);
+            $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $data = array(
                 'complianceData' => $complianceData,
@@ -409,11 +409,13 @@ class   LegalCompliance_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $userrole=  $user->role;
+            $Designation = getUserdesignation($user->designation_id);
             // dd($atarlogstatus);
             $data = array(
                 'LegalComplianceData' => $LegalComplianceData,
                 'user_id' => $user_id,
                 'userrole' => $userrole,
+                'Designation' => $Designation,
                 'user' => $user,
                 'image' => $image,
                 'employeeList' => $employeeList,

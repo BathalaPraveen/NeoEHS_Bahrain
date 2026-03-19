@@ -1300,13 +1300,24 @@
 
                 return isValid;
             }
-            $(".submit-buttons").on("click", function(e) {
-                e.preventDefault();
-                if (validateForm(false)) {
-                    $("#action_type").val(2);
-                    $("#observationadd").submit();
+            // $(".submit-buttons").on("click", function(e) {
+            //     e.preventDefault();
+            //     if (validateForm(false)) {
+            //         $("#action_type").val(2);
+            //         $("#observationadd").submit();
+            //     }
+            // });
+               $(document).on("click", ".submit-buttons", function(e) {
+                let valid = validateForm(false);
+                if (!valid) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation(); // stops global swal script
+                    return false;
                 }
+                $("#action_type").val(2);
+
             });
+ 
 
             $("#drafted").on("click", function(e) {
                 e.preventDefault();

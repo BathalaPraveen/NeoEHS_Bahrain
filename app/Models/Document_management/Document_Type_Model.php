@@ -101,6 +101,17 @@ class Document_Type_Model extends Model
                 return collect([]);
             }
         }
+         public function UniqueCheck($data)
+    {
+        return $this->where('doc_document_type',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('doc_document_type',  $data)
+            ->where('doc_document_id', '!=', $id)
+            ->get();
+    }
         protected static function booted()
         {
             static::addGlobalScope(new TrashScope(DOC_TYP_MAS));

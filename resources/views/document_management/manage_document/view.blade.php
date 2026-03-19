@@ -202,7 +202,7 @@
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;"
                                                                                 colspan="4">
-                                                                                {{ strip_tags($documentData->document_new_doc) }}
+                                                                              {{ trim(html_entity_decode(strip_tags($documentData->document_desc))) }}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -213,13 +213,13 @@
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;"
                                                                                 colspan="4">
-                                                                                {{ strip_tags($documentData->document_desc) }}
+                                                                              {{ trim(html_entity_decode(strip_tags($documentData->document_new_doc))) }}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
                                                             </div>
-                                                            @if (!empty($image))
+                                                            @if ($image && $image->isNotEmpty())
                                                                 <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploads
                                                                     </label>
                                                                 <div class="row col-md-12">
@@ -380,12 +380,19 @@
                             ignore: [],
                             rules: {
                                 doc_appr_desc: {
-                                    required: true
+                                    required: true,
+                                    minlength:5,
+                                    maxlength:255,
+                                     normalizer: function(value) {
+                                        return $.trim(value); // 🔥 removes spaces
+                                    }
                                 },
                             },
                             messages: {
                                 doc_appr_desc: {
-                                    required: "{{ __('Remarks is required') }}"
+                                    required: "{{ __('Remarks is required') }}",
+                                    minlength: "{{ __('Minimum 5 characters required') }}",
+                                    maxlength: "{{ __('Maximum 255 characters allowed') }}"
                                 },
                             },
                             errorElement: 'span',
