@@ -618,13 +618,21 @@
                 ignore: [],
                 rules: {
                     hira_approval_reason: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+
                     },
                 },
                 messages: {
 
                     hira_approval_reason: {
-                        required: "{{ __('Reason required') }}"
+                        required: "{{ __('Reason required') }}",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     },
                 },
                 errorElement: 'span',
