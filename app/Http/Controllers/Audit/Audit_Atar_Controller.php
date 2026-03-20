@@ -309,13 +309,16 @@ class Audit_Atar_Controller extends Controller
     {
         try {
             $ca_id = decryptId($request->nc_id);
+            // dd( $ca_id);
             $AatarCaData = $this->atar->find($ca_id);
             $Auditfkid = $AatarCaData->audit_plan_id;
             $AuditMainData= $this->audit_plan->getplandata($Auditfkid);
             $AuditMainid= $AatarCaData->audit_plan_loc_id;
             $AuditReportData= $this->audit_report->find($AuditMainid);
             $log_data = $this->atar_act_log->CaActionget($ca_id);
+
             $image = $this->atar_img->imageget($ca_id);
+            
             $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
             $employee  =  $this->employee->getEmployeesByRole();
             $plant_head_role = ROLE_PLANTHEAD;
@@ -365,6 +368,7 @@ class Audit_Atar_Controller extends Controller
               return redirect()->back()->withErrors($validator)->withInput();
           }
           $data = $this->atar_act_log->CaActionSave();
+
           $ca_statusupd = $this->atar->actstatusupdate();
           $files = $request->file('useeafterfix');
           if (!empty($files)) {
@@ -380,7 +384,7 @@ class Audit_Atar_Controller extends Controller
                       $fileType = $file->getMimeType();
                       $file->move($destinationPath, $fileName);
                       $filePath = 'storage/atar/' . $fileName;
-                      $this->atar_img->store_image((int) $request->ca_id,(int) $data, $fileName, $fileExt, $fileSize, $filePath, $fileType);
+                      $this->atar_img->store_image((int) $data['ca_log_id'],(int) $data['fk_audit_auto_main_id'], $fileName, $fileExt, $fileSize, $filePath, $fileType);
                   }
               }
               if (!$files) {

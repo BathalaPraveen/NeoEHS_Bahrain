@@ -389,10 +389,11 @@
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody>
+                                                                            {{-- @dd($image); --}}
                                                                             @foreach ($log_data as $index => $log)
                                                                                 @php
                                                                                     $matchingFiles = $image->where(
-                                                                                        'fk_audit_main_id',
+                                                                                        'audit_ca_log_id',
                                                                                         $log->ca_log_id,
                                                                                     );
                                                                                     $rowSpan = max(
@@ -617,8 +618,7 @@
                                                                     <div class="col-md-12 mt-2 float-end">
                                                                         <span
                                                                             class="btn btn-xs btn-success float-end addMorcerti"><i
-                                                                                class="fa fa-plus-square"> Add
-                                                                                More</i></span>
+                                                                                class="fa fa-plus-square"></i> Add More</span>
                                                                     </div>
                                                                     <div class="col-md-12 competency-details">
                                                                         <div class="row">
@@ -913,11 +913,20 @@
             $('#atarview').validate({
                 rules: {
                     assigner_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     atar_plant_hd_approve_res: {
                         required: true,
-                        maxlength: 255
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     non_con: {
                         required: true
@@ -934,11 +943,14 @@
                     }
                 },
                 messages: {
-                    assigner_desc: {
-                        required: "Description is Required"
+                     assigner_desc: {
+                        required: "Description is Required",
+                        minlength: "Description must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     atar_plant_hd_approve_res: {
                         required: "Reason is Required",
+                        minlength: "Reason must be at least 3 characters",
                         maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     non_con: {

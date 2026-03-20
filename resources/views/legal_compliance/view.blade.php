@@ -1125,7 +1125,6 @@
                     },
                     atar_assign_hsse_desc: {
                         required: true,
-                        required: true,
                         minlength: 3,
                         maxlength: 255,
                         normalizer: function(value) {

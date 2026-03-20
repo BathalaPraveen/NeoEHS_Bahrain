@@ -637,10 +637,20 @@
                         required: true
                     };
                     rules["standards"] = {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 50,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+
                     };
                     messages["audit_type"] = "Please select an audit type";
-                    messages["standards"] = "Please enter standards";
+                    messages["standards"] = {
+                        required: "Please enter standards",
+                        minlength: "Standards must be at least 3 characters",
+                        maxlength: "Standards must not exceed 50 characters"
+                    };
                     $('[name^="auditplans"]').each(function() {
                         const name = $(this).attr('name');
 
@@ -797,7 +807,12 @@
                 let unitId = $('#cont_unit').val();
 
                 if (!unitId) {
-                    alert('Please select Unit first');
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Unit Required',
+                        text: 'Please select Unit first',
+                        confirmButtonText: 'OK'
+                    });
                     return;
                 }
 

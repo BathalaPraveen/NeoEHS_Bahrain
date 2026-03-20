@@ -56,7 +56,7 @@ class Audit_Img_Upl extends Model
     public function imageget($id)
     {
         $data = $this->where([
-                ['audit_ca_log_id', '=', $id],
+                ['fk_audit_main_id', '=', $id],
             ])
             ->get();
 
