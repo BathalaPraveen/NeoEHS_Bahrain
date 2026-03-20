@@ -405,6 +405,8 @@
         });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
+            clearDepartments();
+            clearEmployees();
             if (companyId) {
                 $.ajax({
                     url: "{{ admin_url('location/ajax-list') }}/" + companyId + "/0",
@@ -430,6 +432,8 @@
         });
         $(document).on('change', '#cont_location', function() {
             var locationId = $(this).val();
+            clearDepartments();
+            clearEmployees()
             if (locationId) {
                 $.ajax({
                     url: "{{ admin_url('unit/ajax-list') }}/" + locationId + "/0",
@@ -453,30 +457,42 @@
             }
         });
         $(document).on('change', '#cont_unit', function() {
-            var departmentId = $(this).val();
-            if (departmentId) {
-                $.ajax({
-                    url: "{{ admin_url('department/ajax-list') }}/" + departmentId + "/0",
-                    type: 'GET',
-                    dataType: 'json',
-                    success: function(data) {
-                        $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
-                        $.each(data, function(key, value) {
-                            $('#cont_dept').append('<option value="' + value.id + '">' +
-                                value
-                                .name + '</option>');
-                        });
-                        $('#cont_dept').trigger('change.');
-                    },
-                    error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
-                    }
-                });
-            } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
-                $('#cont_dept').trigger('change.');
-            }
+
+            var unitId = $(this).val();
+
+            clearDepartments();
+            clearEmployees();
+
+            if (!unitId) return;
+
+            $.ajax({
+                url: "{{ admin_url('department/ajax-list') }}/" + unitId + "/0",
+                type: 'GET',
+                dataType: 'json',
+
+                success: function(data) {
+
+                    let options = '<option value="">Select Department</option>';
+
+                    $.each(data, function(key, value) {
+                        options += `<option value="${value.id}">${value.name}</option>`;
+                    });
+
+                    // ✅ FIRST ROW
+                    $('#cont_dept').html(options).trigger('change');
+
+                    // ✅ ALL ADD-MORE ROWS
+                    $('.cont-dept').each(function () {
+                        $(this).html(options).trigger('change');
+                    });
+
+                },
+
+                error: function() {
+                    alert('Error fetching Department. Please try again.');
+                }
+            });
+
         });
         $('#cont_dept').on('change', function() {
             var selected = $(this).val();
@@ -732,6 +748,43 @@
 
 
 
+        function clearEmployees() {
+
+            // FIRST ROW
+            $('#auditor').empty().trigger('change');
+            $('#auditee').empty().trigger('change');
+
+            $('#lead_auditor').empty().append('<option value="">Select Lead Auditor</option>');
+            $('#lead_auditee').empty().append('<option value="">Select Lead Auditee</option>');
+
+            // ADD MORE ROWS
+            $('.auditor-select').each(function () {
+                $(this).empty().trigger('change');
+            });
+
+            $('.auditee-select').each(function () {
+                $(this).empty().trigger('change');
+            });
+
+            $('.lead-auditor-select').each(function () {
+                $(this).empty().append('<option value="">Select Lead Auditor</option>');
+            });
+
+            $('.lead-auditee-select').each(function () {
+                $(this).empty().append('<option value="">Select Lead Auditee</option>');
+            });
+
+        }
+        function clearDepartments() {
+
+            // for add-more rows
+            $('.cont-dept').each(function () {
+                $(this).empty().append('<option value="">Select Department</option>');
+            });
+
+            // for first row
+            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+        }
         $(document).ready(function() {
             $('.clockpicker').clockpicker({
                 autoclose: true
