@@ -1559,6 +1559,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/maintenance_type/delete',  [Machinery_Master_Controller::class, 'delete']);
                 Route::get('/maintenance_type/export/pdf', [Machinery_Master_Controller::class, 'exportPdf']);
                 Route::get('/maintenance_type/export/excel', [Machinery_Master_Controller::class, 'ExportExcel']);
+                Route::post('maintenance_type/unique', [Machinery_Master_Controller::class, 'MachineryUniquecheck']);
 
                 Route::get('/spare_parts', [Machinery_Master_Controller::class, 'spare_parts_list']);
                 Route::post('/spare_parts', [Machinery_Master_Controller::class, 'spare_parts_list']);
@@ -1568,6 +1569,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/spare_parts/delete',  [Machinery_Master_Controller::class, 'Spare_Parts_delete']);
                 Route::get('/spare_parts/export/pdf', [Machinery_Master_Controller::class, 'Spare_Parts_exportPdf']);
                 Route::get('/spare_parts/export/excel', [Machinery_Master_Controller::class, 'Spare_Parts_ExportExcel']);
+                Route::post('spare_parts/unique', [Machinery_Master_Controller::class, 'Spare_PartsUniquecheck']);
 
                 Route::get('/supplier', [Machinery_Master_Controller::class, 'supplier_list']);
                 Route::post('/supplier', [Machinery_Master_Controller::class, 'supplier_list']);

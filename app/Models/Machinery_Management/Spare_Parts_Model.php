@@ -99,7 +99,17 @@ class Spare_Parts_Model extends Model
             return collect([]);
         }
     }
+ public function UniqueCheck($data)
+    {
+        return $this->where('sparepart_name',  $data)->get();
+    }
 
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('sparepart_name',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
  public function getcatdata($cat_id)
     {
         $issuedate = $this->where([
