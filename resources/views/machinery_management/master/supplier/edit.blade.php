@@ -171,13 +171,31 @@
                 rules: {
                     company_name: {
                         required: true,
-                        minlength: 3
+                        minlength: 3,
+                          normalizer: function(value) {
+                            return $.trim(value);
+                        },
+                         remote: {
+                                url: "{{ admin_url('machinary/supplier/unique')}}",
+                                type: 'post',
+                                data: {
+                                    company_name: function() {
+                                        return $('#company_name').val();
+                                    },
+                                    id: function() {
+                                        return $('#id').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            },
                     },
+
                 },
                 messages: {
                     company_name: {
                         required: "Supplier Company Name is required",
-                        minlength: "Minimum 3 characters required"
+                        minlength: "Minimum 3 characters required",
+                        remote: "Supplier Company Name already exists"
                     },
                 },
                 errorElement: 'span',

@@ -126,12 +126,12 @@
                 <td class="label-cell">{{ __('common.company_name') }}</td>
                 <td class="value-cell">{{ getCompanyname($ProjectData->company_id) }}</td>
                 <td class="label-cell">{{ __('common.loc_name') }}</td>
-                <td class="value-cell">{{ getUnitname($ProjectData->location_id) }}</td>
+                <td class="value-cell">{{ getLocationname($ProjectData->location_id) }}</td>
             </tr>
 
             <tr>
                 <td class="label-cell">{{ __('common.unit_name') }}</td>
-                <td class="value-cell">{{ getLocationname($ProjectData->plant_id) }}</td>
+                <td class="value-cell">{{ getUnitname($ProjectData->plant_id) }}</td>
                 <td class="label-cell">{{ __('common.dept_name') }}</td>
                 <td class="value-cell">{{ getDepartment($ProjectData->department) }}</td>
             </tr>

@@ -23,6 +23,7 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
+                            <li class="breadcrumb-item" aria-current="page">Audit Management</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
                             <li class="breadcrumb-item active" aria-current="page">Audit Type</li>
                         </ol>

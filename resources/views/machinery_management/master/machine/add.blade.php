@@ -286,6 +286,9 @@
                                                                                         style="font-size: 12px;"></span>
                                                                             </div>
                                                                         </div>
+                                                                          <div style="font-size: 12px; color: #6c757d;">
+                                                                            Accepted formats: JPG, JPEG, PNG, GIF
+                                                                        </div>
                                                                         <span class="error fileuploaderror"></span>
                                                                     </div><br>
                                                                 </div>
