@@ -273,7 +273,7 @@ class Audit_Report_Controller extends Controller
             $dept_id = $AuditReportData->audit_dept_id;
             $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
             $Department_head_ids = array_map(function ($head) {
-                return is_object($head) ? $head->id : $head;
+                return is_object($head) ? $head->user_id : $head;
             }, $heads);
             $Auditfkid = $AuditReportData->audit_fk_id;
             $AuditPlanData = $this->audit_plan->find($Auditfkid);
@@ -281,7 +281,7 @@ class Audit_Report_Controller extends Controller
             $plant_id = $AuditPlanData->audit_loc_id;
             $plantheads = getPlantHead($plant_id, $plant_head_role);
             $Plant_head_ids = array_map(function ($item) {
-                    return $item->id;
+                    return $item->user_id;
                 }, $plantheads);
             $Aupprovar_type_id = $AuditPlanData->audit_reporter_type_id ?? '';
             $AuditorApprovalDetails = $this->auditapproval_log->getapprovaldata($audit_plan_auto_id);
@@ -474,7 +474,7 @@ class Audit_Report_Controller extends Controller
                     $dept_id = $request['audit_dept_id'];
                     $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
                     $head_ids = array_map(function ($head) {
-                        return is_object($head) ? $head->id : $head;
+                        return is_object($head) ? $head->user_id : $head;
                     }, $heads);
                     $assignedUsers = getUseremail(array_merge((array)$head_ids, (array)$actiontakenby));
                     $officer_email = array_unique((array)$assignedUsers);
@@ -592,7 +592,7 @@ class Audit_Report_Controller extends Controller
                     $heads = getDeptHead($dept_id, $dept_head_role);
 
                     $head_ids = array_map(function ($head) {
-                        return is_object($head) ? $head->id : $head;
+                        return is_object($head) ? $head->user_id : $head;
                     }, $heads);
 
                     $assignedUsers = getUseremail(array_merge((array)$head_ids, (array)$actiontakenby));
@@ -922,7 +922,7 @@ class Audit_Report_Controller extends Controller
                 $plant_id = $auditplandata->audit_loc_id;
                 $plantheads = getPlantHead($plant_id, $plant_head_role);
                 $ids = array_map(function ($item) {
-                    return $item->id;
+                    return $item->user_id;
                 }, $plantheads);
                 $notid = $details['fk_audit_plan_id'];
                 if ($request->approve == "Approve") {
@@ -1003,7 +1003,7 @@ class Audit_Report_Controller extends Controller
                 $dept_id = $notifyto->audit_dept_id;
                 $deptheads = getDeptHead($dept_id, $dept_head_role);
                 $ids = array_map(function ($item) {
-                    return $item->id;
+                    return $item->user_id;
                 }, $deptheads);
                 $notid = $details['fk_audit_plan_id'];
                 if ($request->approve == "Approve") {

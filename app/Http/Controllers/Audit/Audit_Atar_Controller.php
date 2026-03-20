@@ -322,7 +322,7 @@ class Audit_Atar_Controller extends Controller
             $plant_id = $AuditMainData->audit_loc_id;
             $plantheads = getPlantHead($plant_id, $plant_head_role);
             $Plant_head_ids = array_map(function ($item) {
-                    return $item->id;
+                    return $item->user_id;
                 }, $plantheads);
             $user_id = Auth::id();
             $user = Auth::user();
@@ -392,7 +392,7 @@ class Audit_Atar_Controller extends Controller
             $plant_head_role=ROLE_PLANTHEAD;
             $plantheads = getPlantHead($plant_id, $plant_head_role);
             $ids = array_map(function ($item) {
-                return $item->id;
+                return $item->user_id;
             }, $plantheads);
             $notid = $request['ca_id'];
             $message = 'Waiting for Plant Head Approval, details are as follows :';
