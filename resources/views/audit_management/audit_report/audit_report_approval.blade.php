@@ -1331,44 +1331,69 @@
                 rules: {
                     audit_hod_approve_res: {
                         required: true,
-                        maxlength: 255
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_plant_hd_approve_res: {
                         required: true,
-                        maxlength: 255
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_plan_approve_res: {
                         required: true,
-                        maxlength: 255
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_sched_approve_res: {
                         required: true,
-                        maxlength: 255
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     sched_approve_res: {
                         required: true,
-                        maxlength: 255
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                 },
                 messages: {
                     audit_hod_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
                         maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_plant_hd_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
                         maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_plan_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                         minlength: "Reason must be at least 3 characters",
                         maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_sched_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
                         maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     sched_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
                         maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                 },
