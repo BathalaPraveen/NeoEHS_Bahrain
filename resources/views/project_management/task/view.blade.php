@@ -16,9 +16,7 @@
         opacity: 1;
     }
 
-    span#useeafterfix\[\]-error {
-        padding: 86px;
-    }
+
 
     .btn-info,
     .btn-success,
@@ -749,7 +747,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew"><i class="fa fa-trash"></i></span>
+                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -807,12 +805,19 @@
 
                     assigner_desc: {
                         required: true,
+                        minlength: 3,
                         maxlength: 255,
-                        pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     task_plant_hd_approve_res: {
                         required: true,
-                        pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
 
                 },
@@ -832,12 +837,13 @@
 
                     assigner_desc: {
                         required: "Description is required",
+                        minlength: "{{ __('Description must be at least 3 characters') }}",
                         maxlength: "Maximum 255 characters allowed",
-                        pattern: "The first three characters must be alphanumeric.",
                     },
                     task_plant_hd_approve_res: {
                         required: "Reason is required",
-                        pattern: "The first three characters must be alphanumeric.",
+                        minlength: "{{ __('Reason must be at least 3 characters') }}",
+                        maxlength: "Maximum 255 characters allowed",
                     },
                 },
                 errorElement: 'span',
