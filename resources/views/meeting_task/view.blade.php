@@ -762,22 +762,32 @@
                 rules: {
                     assigner_desc: {
                         required: true,
-                        pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     reason: {
                         required: true,
-                        pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
 
                 },
                 messages: {
                     assigner_desc: {
                         required: "Description is required",
-                        pattern: "The first three characters must be alphanumeric.",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     },
                     reason: {
                         required: "Reason is required",
-                        pattern: "The first three characters must be alphanumeric.",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     },
 
                 },
