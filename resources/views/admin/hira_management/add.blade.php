@@ -200,7 +200,7 @@ html, body {
                                         <!-- Section Header -->
                                         <div class="col-12">
                                             <div class="container-bg mb-2">
-                                                <h5 class="mb-0">Hira</h5>
+                                                <h5 class="mb-0">HIRA</h5>
                                             </div>
                                         </div>
 
@@ -306,7 +306,7 @@ html, body {
                                                         </td>
 
                                                         <td style="width:90px">
-                                                            <select name="risk[0][severity]" id="seve_0" class="form-control" onchange="getriskmatrix(0)">
+                                                            <select name="risk[0][severity]" id="seve_0" class="form-control select2" onchange="getriskmatrix(0)">
                                                                 @foreach ($severity as $k => $v)
                                                                     <option value="{{ $k }}">{{ $v }}</option>
                                                                 @endforeach
@@ -314,7 +314,7 @@ html, body {
                                                         </td>
 
                                                         <td style="width:90px">
-                                                            <select name="risk[0][likelihood]" id="likel_0" class="form-control" onchange="getriskmatrix(0)">
+                                                            <select name="risk[0][likelihood]" id="likel_0" class="form-control select2" onchange="getriskmatrix(0)">
                                                                 @foreach ($likelihood as $k => $v)
                                                                     <option value="{{ $k }}">{{ $v }}</option>
                                                                 @endforeach
@@ -519,6 +519,10 @@ html, body {
                 maxDate: 0 // optional → disable future dates
             });
         });
+
+        function trimValue(value) {
+    return $.trim(value);
+}
         $.validator.setDefaults({
             ignore: []
         });
@@ -581,22 +585,42 @@ html, body {
                 if (!isDraft) {
                     Object.assign(rules, {
                         doc_no: {
-                            required: true
+                            required: true,
+                            minlength:3,
+                            maxlength:25,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         review_by: {
                             required: true
                         },
                         activity_details: {
-                            required: true
+                            required: true,
+                            minlength:3,
+                            maxlength:255,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         issue_no: {
-                            required: true
+                            required: true,
+                             minlength:1,
+                            maxlength:25,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         issue_date: {
                             required: true
                         },
                         revision_no: {
-                            required: true
+                            required: true,
+                             minlength:1,
+                            maxlength:25,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         revision_date: {
                             required: true
@@ -605,22 +629,30 @@ html, body {
                     });
                     Object.assign(messages, {
                         doc_no: {
-                            required: "Doc No is Required"
+                            required: "Doc No is Required",
+                            minlength: "Minimum 3 characters required",
+                            maxlength: "Maximum 25 characters allowed"
                         },
                         review_by: {
                             required: "Review By is Required"
                         },
                         activity_details: {
-                            required: "Activity Details is Required"
+                            required: "Activity Details is Required",
+                            minlength: "Minimum 3 characters required",
+                            maxlength: "Maximum 255 characters allowed"
                         },
                         issue_no: {
                             required: "Issue No is Required",
+                             minlength: "Minimum  characters required",
+                            maxlength: "Maximum 25 characters allowed"
                         },
                         issue_date: {
                             required: "Issue Date required"
                         },
                         revision_no: {
-                            required: "Revision No is Reqiured"
+                            required: "Revision No is Reqiured",
+                             minlength: "Minimum 1 characters required",
+                            maxlength: "Maximum 25 characters allowed"
                         },
                         revision_date: {
                             required: "Revision Date is Required"
@@ -632,23 +664,37 @@ html, body {
                     rules: rules,
                     messages: messages,
                     errorElement: 'span',
-                    errorPlacement: function(error, element) {
+                   errorPlacement: function(error, element) {
                         error.addClass('invalid-feedback');
-                        error.css('display', 'block'); // force show
+                        error.css('display', 'block');
 
-                        // Select2 handling
+                        // Select2
                         if (element.hasClass('select2-hidden-accessible')) {
                             element.next('.select2-container').after(error);
                             return;
                         }
 
-                        // If element inside risk table, place message under the element in same <td>
+                    if (element.attr('name')) {
+
+                            let name = element.attr('name');
+
+                            if (
+                                name.includes('[hazard]') ||
+                                name.includes('[latest_action]') ||
+                                name.includes('[required_action]')
+                            ) {
+                                element.closest('.d-flex').after(error);
+                                return;
+                            }
+                        }
+
+                        // Risk table normal fields
                         if (element.closest('#risk_table').length) {
                             element.after(error);
                             return;
                         }
 
-                        // normal fields (outside table)
+                        // Default
                         let holder = element.closest('.form-input');
                         if (holder.length) {
                             holder.append(error);
@@ -718,11 +764,44 @@ html, body {
             });
 
             // inputs
-            $(`[name="risk[${i}][hira_no]"]`).rules("add", reqMsg("HIRA No required"));
-            $(`[name="risk[${i}][activity]"]`).rules("add", reqMsg("Activity required"));
+
+
+            $(`[name="risk[${i}][hira_no]"]`).rules("add", {
+                required: true,
+                minlength: 3,
+                maxlength: 25,
+                normalizer: trimValue,
+                messages: {
+                    required: "HIRA No required"
+                }
+            });
+
+            $(`[name="risk[${i}][activity]"]`).rules("add", {
+                required: true,
+                minlength: 3,
+                maxlength: 25,
+                normalizer: trimValue,
+                messages: {
+                    required: "Activity required"
+                }
+            });
+
+
 
             // hazard[] first input required
-            $(`[name="risk[${i}][hazard][]"]:first`).rules("add", reqMsg("Hazard required"));
+            $(`#hazard_block_${i} input[name="risk[${i}][hazard][]"]:last`).rules("add", {
+                required: true,
+                minlength: 3,
+                maxlength: 25,
+                normalizer: function(value) {
+                    return $.trim(value);
+                },
+                messages: {
+                    required: "Hazard required",
+                    minlength: "Minimum 3 characters required",
+                    maxlength: "Maximum 25 characters allowed"
+                }
+            });
 
             // selects
             $(`[name="risk[${i}][department]"]`).rules("add", reqMsg("Select Department"));
@@ -733,8 +812,32 @@ html, body {
             $(`[name="risk[${i}][send_to_atar]"]`).rules("add", reqMsg("Select Send to ATAR"));
 
             // at least one latest_action and required_action
-            $(`[name="risk[${i}][latest_action][]"]:first`).rules("add", reqMsg("Latest Action required"));
-            $(`[name="risk[${i}][required_action][]"]:first`).rules("add", reqMsg("Required Action required"));
+            $(`#latest_action_block_${i} input[name="risk[${i}][latest_action][]"]:last`).rules("add", {
+                required: true,
+                minlength: 3,
+                maxlength: 25,
+                normalizer: function(value) {
+                    return $.trim(value);
+                },
+                messages: {
+                    required: "Latest Action required",
+                    minlength: "Minimum 3 characters required",
+                    maxlength: "Maximum 25 characters allowed"
+                }
+            });
+            $(`#required_action_block_${i} input[name="risk[${i}][required_action][]"]:last`).rules("add", {
+                required: true,
+                minlength: 3,
+                maxlength: 25,
+                normalizer: function(value) {
+                    return $.trim(value);
+                },
+                messages: {
+                    required: "Required Action required",
+                    minlength: "Minimum 3 characters required",
+                    maxlength: "Maximum 25 characters allowed"
+                }
+            });
         }
 
 
@@ -826,7 +929,11 @@ html, body {
 
         function add_more() {
 
-            let i = rowCount;
+            // let i = rowCount;
+
+            let i = $('#risk_body tr').length;
+
+
 
             let row = `
             <tr id="row_${i}">
@@ -849,14 +956,14 @@ html, body {
                 </div>
             </td>
             <td>
-                <select name="risk[${i}][severity]" id="seve_${i}" class="form-control" onchange="getriskmatrix(${i})">
+                <select name="risk[${i}][severity]" id="seve_${i}" class="form-control select2" onchange="getriskmatrix(${i})">
                 @foreach ($severity as $k => $v)
                     <option value="{{ $k }}">{{ $v }}</option>
                 @endforeach
                 </select>
             </td>
             <td>
-                <select name="risk[${i}][likelihood]" id="likel_${i}" class="form-control" onchange="getriskmatrix(${i})">
+                <select name="risk[${i}][likelihood]" id="likel_${i}" class="form-control select2" onchange="getriskmatrix(${i})">
                 @foreach ($likelihood as $k => $v)
                     <option value="{{ $k }}">{{ $v }}</option>
                 @endforeach

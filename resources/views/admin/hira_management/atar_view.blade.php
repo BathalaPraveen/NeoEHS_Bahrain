@@ -14,9 +14,7 @@
             color: #495057;
             opacity: 1;
         }
-        span#useeafterfix\[\]-error {
-            padding: 86px;
-        }
+
         .btn-info,
         .btn-success,
         .btn-danger {
@@ -606,9 +604,7 @@
                                                                         }
                                                                     @endphp
                                                                     <div class="col-md-4">
-                                                                        <label>{{ __('common.status') }} <span
-                                                                                class="error"> *
-                                                                            </span></label>
+                                                                        <label class="form-label require">{{ __('common.status') }}</label>
                                                                         <select class="form-control select2"
                                                                             checkSelect="select2" name="atar_app_statusS"
                                                                             id="atar_app_statusS" {{ $disabled }}
@@ -631,8 +627,7 @@
                                                                     @endif
                                                                     <div class="col-md-4  status_post">
                                                                         <div class="form-group form-input">
-                                                                            <label>Department Head <span class="error"> *
-                                                                                </span></label>
+                                                                           <label class="form-label require">Department Head </label>
                                                                             <select class="form-control specificdh select2"
                                                                                 checkSelect="select2"
                                                                                 name="atar_assign_unit_id"
@@ -645,7 +640,7 @@
                                                                     </div>
                                                                     <div class="col-md-4 status_post">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Target Date</label>
+                                                                            <label class="form-label require">Target Date</label>
                                                                             <input type="text"
                                                                                 name="atar_assigner_target_date"
                                                                                 id="atar_assigner_target_date"
@@ -744,7 +739,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="submit-button" style="text-align: right;">
+                                                            <div class="submit-button" style="text-align: center;">
                                                                 <x-button-submit class="submit"></x-button-submit>
                                                             </div>
                                                         </div>
@@ -876,7 +871,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew"><i class="fa fa-trash"></i></span>
+                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -923,13 +918,24 @@
                         required: true
                     },
                     assigner_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+
                     },
                     atar_risk_id: {
                         required: true
                     },
                     atar_assigner_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     atar_assign_unit_id: {
                         required: function() {
@@ -947,10 +953,20 @@
                         required: true
                     },
                     assigner_description: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     atar_assign_hsse_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     'useeafterfix[]': {
                         required: function() {
@@ -969,7 +985,9 @@
                         required: "{{ __('Select Assignee') }}"
                     },
                     assigner_desc: {
-                        required: "{{ __('Select Remarks') }}"
+                        required: "{{ __('Remarks required') }}",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed",
                     },
                     atar_assign_unit_id: {
                         required: "{{ __('Select Department Head') }}"
@@ -978,16 +996,22 @@
                         required: "{{ __('Select Target Date') }}"
                     },
                     atar_app_statusS: {
-                        required: "{{ __('Select Select') }}"
+                        required: "{{ __('Select Status') }}"
                     },
                     atar_assigner_desc: {
-                        required: "{{ __('Description required') }}"
+                        required: "{{ __('Description required') }}",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     },
                     assigner_description: {
-                        required: "{{ __('Description required') }}"
+                        required: "{{ __('Description required') }}",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     },
                     atar_assign_hsse_desc: {
-                        required: "{{ __('Reason required') }}"
+                        required: "{{ __('Reason required') }}",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     },
                     'useeafterfix[]': {
                         required: "{{ __('Image upload is required') }}",
@@ -1000,15 +1024,25 @@
                 errorElement: 'span',
                 errorPlacement: function(error, element) {
                     error.addClass('invalid-feedback');
-                    element.closest('.form-input').append(error);
+
+                    if (element.hasClass('select2')) {
+                        error.insertAfter(element.next('.select2')); // ✅ FIX
+                    } else {
+                        element.closest('.form-input').append(error);
+                    }
                 },
-                highlight: function(element, errorClass, validClass) {
-                    if (element.id !== "atar_date") {
+                highlight: function(element) {
+                    if ($(element).hasClass('select2')) {
+                        $(element).next('.select2').find('.select2-selection').addClass('is-invalid');
+                    } else {
                         $(element).addClass('is-invalid');
                     }
                 },
-                unhighlight: function(element, errorClass, validClass) {
-                    if (element.id !== "atar_date") {
+                unhighlight: function(element) {
+                    if ($(element).hasClass('select2')) {
+                        $(element).next('.select2').find('.select2-selection').removeClass(
+                            'is-invalid');
+                    } else {
                         $(element).removeClass('is-invalid');
                     }
                 },
