@@ -176,7 +176,7 @@
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
                                                                             colspan="4">
-                                                                            {{ strip_tags($listScheduledata->schedule_desc) ?: '-' }}
+                                                                           {{ trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($listScheduledata->schedule_desc)))) ?: '-' }}
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -560,6 +560,11 @@
                     },
                     approve_des: {
                         required: true,
+                        minlength:3,
+                        maxlength:255,
+                        normalizer: function(value) {
+                            return value.replace(/<[^>]*>/g, '').trim();
+                        }
                     },
                 },
                 messages: {
@@ -572,6 +577,8 @@
                     },
                     approve_des: {
                         required: "Reason is required",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "Reason must not exceed 255 characters"
                     },
                 },
                 errorElement: 'span',

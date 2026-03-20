@@ -1706,16 +1706,20 @@ if (!function_exists('iosNotification')) {
 }
 
 if (!function_exists('removeSpace')) {
-
     function removeSpace($value)
     {
-        $value = str_replace(' ', '', $value);
-        $value = preg_replace('/\s+/', '', $value);
+        // decode html entities (like &nbsp;)
+        $value = html_entity_decode($value, ENT_QUOTES, 'UTF-8');
 
-        return $value;
+        // replace nbsp with space
+        $value = str_replace('&nbsp;', ' ', $value);
+
+        // normalize spaces (not remove completely)
+        $value = preg_replace('/\s+/', ' ', $value);
+
+        return trim($value);
     }
 }
-
 if (!function_exists('get_financial_year_dates')) {
     function get_financial_year_dates($input_date = null)
     {

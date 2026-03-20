@@ -1582,6 +1582,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/supplier/view/{id}', [Machinery_Master_Controller::class, 'supplier_view']);
                 Route::get('/supplier/export/pdf', [Machinery_Master_Controller::class, 'supplier_exportPdf']);
                 Route::get('/supplier/export/excel', [Machinery_Master_Controller::class, 'supplier_ExportExcel']);
+                Route::post('supplier/unique', [Machinery_Master_Controller::class, 'SupplierUniquecheck']);
 
                 Route::get('/machine', [Machinery_Master_Controller::class, 'machine_list']);
                 Route::post('/machine', [Machinery_Master_Controller::class, 'machine_list']);

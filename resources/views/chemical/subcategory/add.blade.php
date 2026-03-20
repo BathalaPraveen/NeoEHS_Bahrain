@@ -157,9 +157,16 @@ $(document).ready(function () {
 
         errorElement: 'span',
 
-        errorPlacement: function (error, element) {
+       errorPlacement: function (error, element) {
+
             error.addClass('invalid-feedback');
-            element.after(error);
+
+            if (element.hasClass("select2-hidden-accessible")) {
+                element.next('.select2-container').after(error);
+            } else {
+                element.after(error);
+            }
+
         },
 
         highlight: function (element) {

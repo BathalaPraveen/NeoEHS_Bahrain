@@ -165,12 +165,12 @@
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Vendor Name</label>
                                                             <input type="text" class="form-control" id="vendorName"
-                                                                value="{{ $vendorData->vendor_name ?? '-' }}"
+                                                                value="{{ $vendorData->vendor_name ?? '' }}"
                                                                 name="vendor_name" required>
                                                         </div>
                                                     </div>
                                                     <input type="hidden" name="vendor_auto_id" id="vendor_auto_id"
-                                                        value={{ encryptId($vendorData->vendor_auto_id) ?? '-' }}>
+                                                        value={{ encryptId($vendorData->vendor_auto_id) ?? '' }}>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Vendor Category</label>
@@ -193,53 +193,53 @@
                                                             Person</label>
                                                         <input type="text" class="form-control" id="contactPerson"
                                                             name="contact_person"
-                                                            value="{{ $vendorData->vendor_contact_person ?? '-' }}">
+                                                            value="{{ $vendorData->vendor_contact_person ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="telephone" class="form-label">Telephone Number</label>
                                                         <input type="tel" class="form-control" id="telephone"
                                                             name="telephone"
-                                                            value="{{ $vendorData->vendor_tel_num ?? '-' }}">
+                                                            value="{{ $vendorData->vendor_tel_num ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="address1" class="form-label">Address 1</label>
                                                         <input type="text" class="form-control" id="address1"
                                                             name="address_1"
-                                                            value="{{ $vendorData->vendor_addr1 ?? '-' }}">
+                                                            value="{{ $vendorData->vendor_addr1 ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="address2" class="form-label">Address 2</label>
                                                         <input type="text" class="form-control" id="address2"
                                                             name="address_2"
-                                                            value="{{ $vendorData->vendor_addr2 ?? '-' }}">
+                                                            value="{{ $vendorData->vendor_addr2 ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="city" class="form-label">City</label>
                                                         <input type="text" class="form-control" id="city"
-                                                            name="city" value="{{ $vendorData->vendor_city ?? '-' }}">
+                                                            name="city" value="{{ $vendorData->vendor_city ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="state" class="form-label">State</label>
                                                         <input type="text" class="form-control" id="state"
                                                             name="state"
-                                                            value="{{ $vendorData->vendor_state ?? '-' }}">
+                                                            value="{{ $vendorData->vendor_state ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="country" class="form-label">Country</label>
                                                         <input type="text" class="form-control" id="country"
                                                             name="country"
-                                                            value="{{ $vendorData->vendor_country ?? '-' }}">
+                                                            value="{{ $vendorData->vendor_country ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="zipcode" class="form-label">Zipcode</label>
                                                         <input type="text" class="form-control" id="zipcode"
                                                             name="zipcode"
-                                                            value="{{ $vendorData->vendor_zipcode ?? '-' }}">
+                                                            value="{{ $vendorData->vendor_zipcode ?? ' ' }}">
                                                     </div>
                                                 </div>
                                             </div>
                                             <hr>
-                                            <div class="submit-button" style="text-align: right;">
+                                            <div class="submit-button" style="text-align: center;">
                                                 <input type="hidden" name="action_type" id="action_type"
                                                     value="1">
                                                 <x-button-submit class="submit" attr_sub="1"></x-button-submit>

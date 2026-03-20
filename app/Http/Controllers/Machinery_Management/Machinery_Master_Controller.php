@@ -684,6 +684,23 @@ class Machinery_Master_Controller extends Controller
             report($ex);
         }
     }
+ public function SupplierUniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $company_name = $request->company_name;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->supplier->uniqueCheck($company_name);
+            } else {
+                $id = decryptId($id);
+                $record = $this->supplier->ExistuniqueCheck($company_name, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 
 
 //Machine Master
