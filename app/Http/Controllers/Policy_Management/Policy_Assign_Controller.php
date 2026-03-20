@@ -68,16 +68,16 @@ class Policy_Assign_Controller extends Controller
                             $isOwner = ($row->reported_by == $user_id);
                             $isSuperAdmin = in_array($user_type, $Permission['view_supadmin']);
                             $btn = '';
-                            if (
-                                CheckUserPermission('edit') &&
-                                $row->operational_status == 2 &&
-                                ($isOwner || $isSuperAdmin)
-                            ) {
+                            // if (
+                            //     CheckUserPermission('edit') &&
+                            //     $row->operational_status == 2 &&
+                            //     ($isOwner || $isSuperAdmin)
+                            // ) {
                                 $btn .= '<a href="' . admin_url('policy/assignpolicy/edit/' . encryptId($row->assign_auto_id)) . '"
                                     title="Edit">
                                     <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
-                            }
+                            // }
                             if (CheckUserPermission('view')) {
                                 $btn .= '<a href="' . admin_url('policy/assignpolicy/view/' . encryptId($row->assign_auto_id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
                             }
@@ -247,12 +247,14 @@ class Policy_Assign_Controller extends Controller
     {
         try {
             $id = decryptId($request->id);
-            $PolicyData  = $this->policymain->select('*')->where('status', '1')
-                ->where('id', $id)
-                ->get();
+
             $AssignPolicyData  = $this->polyassign->select('*')->where('status', '1')
             ->where('assign_auto_id', $id)
             ->first();
+           
+             $PolicyData  = $this->policymain->select('*')->where('status', '1')
+                ->where('id', $AssignPolicyData->policy_name)
+                ->get();
             $PolicyCat  = $this->poli_cat->select('id', 'category')->where('status', '1')->get();
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $user_id = Auth::id();

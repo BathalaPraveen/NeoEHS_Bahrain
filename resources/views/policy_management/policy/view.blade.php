@@ -16,9 +16,6 @@
             opacity: 1;
         }
 
-        span#useeafterfix\[\]-error {
-            padding: 86px;
-        }
 
         .btn-info,
         .btn-success,
@@ -544,11 +541,19 @@
                 rules: {
                     approve_des: {
                         required: true,
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                 },
                 messages: {
                     approve_des: {
                         required: "Reason is required",
+                        minlength: "{{ __('Reason must be at least 3 characters') }}",
+                        maxlength: "{{ __('Reason must not exceed 255 characters') }}"
                     },
                 },
                 errorElement: 'span',
