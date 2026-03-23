@@ -92,7 +92,7 @@
                                             $url = 'meeting/task/saveApproveDetails';
                                         }
                                         $user_id = Auth::id();
-                                        $user_type = $user->designation_id;
+                                        $user_type = $user->role;
                                     @endphp
                                     <form method="POST" id="actiom_form" action="{{ admin_url($url) }}"
                                         enctype="multipart/form-data">
