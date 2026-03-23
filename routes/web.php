@@ -598,6 +598,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/export/excel', [Inspection_SubCategory::class, 'exportExcel']);
                 Route::get('/export/pdf', [Inspection_SubCategory::class, 'exportPdf']);
                 Route::get('/ajax-list/{categoryId}', [Inspection_SubCategory::class, 'getSubcategories']);
+                Route::post('/unique', [Inspection_SubCategory::class, 'SubuniqueCheck']);
             });
 
             /**
@@ -614,6 +615,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete_subcategorydata', [Inspection_SubCategoryData::class, 'delete_subcategorydata']);
                 Route::get('/export/excel', [Inspection_SubCategoryData::class, 'exportExcel']);
                 Route::get('/export/pdf', [Inspection_SubCategoryData::class, 'exportPdf']);
+                Route::post('/subcat_data_unique', [Inspection_SubCategoryData::class, 'SubDataUnique']);
             });
 
             Route::group(['prefix' => 'monthly_inspection'], function () {

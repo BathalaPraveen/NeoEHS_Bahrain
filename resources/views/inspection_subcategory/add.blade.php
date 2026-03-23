@@ -120,6 +120,22 @@
 
         }, "First character must be a letter");
 
+        $.validator.addMethod("uniqueSubCatInForm", function(value, element) {
+
+            let currentVal = value.trim().toLowerCase();
+            let isDuplicate = false;
+
+            $('input[name^="subcategory["]').not(element).each(function() {
+                if ($(this).val().trim().toLowerCase() === currentVal) {
+                    isDuplicate = true;
+                    return false;
+                }
+            });
+
+            return !isDuplicate;
+
+        }, "Duplicate Sub Category in the form");
+
         $(document).ready(function() {
             $(document).on('submit', '#subcategoryadd', function(e) {
                 e.preventDefault();
@@ -131,7 +147,25 @@
                     },
                     'subcategory[1]': {
                         required: true,
-                        firstcharletter: true,
+                        minlength: 3,
+                        maxlength: 20,
+                        uniqueSubCatInForm: true,
+                        normalizer: function (value) {
+                            return $.trim(value);
+                        },
+                        remote: {
+                            url: "{{ admin_url('inspection_subcategory/unique') }}",
+                            type: "post",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                subcategory: function () {
+                                    return $('input[name="subcategory[1]"]').val();
+                                },
+                                category: function () {
+                                    return $('#category').val();
+                                }
+                            }
+                        }
                     },
                 },
                 messages: {
@@ -140,7 +174,9 @@
                     },
                     'subcategory[1]': {
                         required: "SubCategory is required",
-                        firstcharletter: "First character must be a letter",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        remote: "SubCategory already exists for selected category"
                     },
                 },
                 errorElement: 'span',
@@ -188,10 +224,30 @@
                 $('#subcat-section').append(inputGroup);
                 $(`input[name="subcategory[${id}]"]`).rules("add", {
                     required: true,
-                    firstcharletter: true,
+                    minlength: 3,
+                    maxlength: 20,
+                    uniqueSubCatInForm: true,
+                    normalizer: function (value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('inspection_subcategory/unique') }}",
+                        type: "post",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            sub_cat: function () {
+                                return $(`input[name="subcategory[${id}]"]`).val();
+                            },
+                            category: function () {
+                                return $('#category').val();
+                            }
+                        }
+                    },
                     messages: {
-                        required: "Subcategory is required",
-                        firstcharletter: "First character must be a letter",
+                        required: "SubCategory is required",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        remote: "SubCategory already exists for selected category"
                     }
                 });
             });
