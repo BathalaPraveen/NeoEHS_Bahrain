@@ -710,7 +710,6 @@
                                                             </div>
                                                         </div>
                                                     @endif
-
                                                     @if (!empty($PlantapprovalDetails) && count($PlantapprovalDetails) > 0)
 
                                                         <div class="card p-3">

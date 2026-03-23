@@ -306,19 +306,21 @@ class Audit_CA_Model extends Model
         if (!File::exists($destinationPath)) {
             File::makeDirectory($destinationPath, 0777, true);
         }
+
         if ($request->file('corrective_preventive')) {
             foreach ($files as $index => $group) {
                 if (isset($group['image'])) {
                     $file = $group['image'];
                     $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                     $file->move($destinationPath, $fileName);
-                    $upload_data[$index] = 'storage/app/public/audit/capa/' . $fileName;
+                    $upload_data[$index] = 'storage/audit/capa/' . $fileName;
                 } else {
                     $upload_data[$index] = '';
                 }
             }
         }
 
+        $ca_ids = [];
         if (!empty($capa)) {
             foreach ($capa as $index => $cval) {
                 if (!empty($cval['desc']) && !empty($cval['action_by'])) {
@@ -340,11 +342,12 @@ class Audit_CA_Model extends Model
                         'nc_status'           => $req_ca == '2' ? "0" : "1",
                         'created_by'       => Auth::id(),
                     ];
-                    $ca_id = $this->create($data)->nc_id;
+                    $created = $this->create($data);
+                    $ca_ids[$index] = $created->nc_id;
                 }
             }
         }
-        return $ca_id;
+        return $ca_ids;
     }
 
     public function corrective_preventive_update($request)
@@ -366,12 +369,13 @@ class Audit_CA_Model extends Model
                     $file = $group['image'];
                     $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                     $file->move($destinationPath, $fileName);
-                    $upload_data[$index] = 'storage/app/public/audit/capa/' . $fileName;
+                    $upload_data[$index] = 'storage/audit/capa/' . $fileName;
                 } else {
                     $upload_data[$index] = '';
                 }
             }
         }
+        $nc_ids = [];
         if (!empty($capa)) {
             foreach ($capa as $index => $cval) {
                 if (!empty($cval['desc']) && !empty($cval['action_by'])) {
@@ -397,13 +401,16 @@ class Audit_CA_Model extends Model
                             return !is_null($value);
                         });
                         $this->where('nc_id', $nc_id)->update($filteredData);
+                        $nc_ids[$index] = $nc_id;
                     } else {
                         $data['ca_reference_no'] = 'CA-' . strtoupper(uniqid());
-                        $this->create($data);
+                        $created = $this->create($data);
+                        $nc_ids[$index] = $created->nc_id; // 👈 capture new id
                     }
                 }
             }
         }
+        return $nc_ids;
     }
 
     public function getdata($audit_plan_auto_id)

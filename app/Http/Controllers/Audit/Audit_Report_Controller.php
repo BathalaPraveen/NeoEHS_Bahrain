@@ -106,7 +106,7 @@ class Audit_Report_Controller extends Controller
                                             <i class="fa-solid  fa-clipboard-list text-orange"></i>
                                         </a>';
                             }
-                            if (($row->audit_plan_app_status == 10 || $row->audit_plan_app_status == 7) && (in_array($empId, $auditors) || in_array($empId, $auditees)) ) {
+                            if (($row->audit_plan_app_status == 10 || $row->audit_plan_app_status == 7) && (in_array($empId, $auditors) || in_array($empId, $auditees) || $user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) ) {
                                 $btn .= ' <a href="' . admin_url('audit/ca_report_edit/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
                                 <i class="fa-solid fa-clipboard-list text-orange"></i>
                                 </a>';
@@ -411,7 +411,6 @@ class Audit_Report_Controller extends Controller
     public function getAuditreport(Request $request)
     {
         try {
-            // dd($request);
             $user_id = Auth::id();
             $user_role = Auth::user()->role_id;
             $req_ca = $request->input('checkaccOptin', '2');
@@ -419,8 +418,9 @@ class Audit_Report_Controller extends Controller
             $AuditPlanData = $this->audit_report->find($planId)->update([
                 'req_ca' => $req_ca
             ]);
+
             if ($req_ca == 1) {
-                $caid = $this->atar->corrective_preventive($request);
+                $ca_ids = $this->atar->corrective_preventive($request);
             }
             $this->atar_other->store($request);
             $destinationPath = storage_path('app/public/audit/capa');
@@ -467,6 +467,7 @@ class Audit_Report_Controller extends Controller
                     $actionby_id = $item['action_by'] ?? null;
                     $actiontakenby = decryptId($actionby_id);
                     $target_date = $item['target_date'] ?? null;
+                    $nc_id = $ca_ids[$key] ?? null;
                     if (!$actionby_id || !$target_date) {
                         continue;
                     }
@@ -492,7 +493,7 @@ class Audit_Report_Controller extends Controller
                             'module' => 1,
                             'style' => 'font-size: 1rem;',
                         ]),
-                        'web_link' => admin_url('audit/atar/list/' . encryptId($caid)),
+                        'web_link' => $nc_id ? admin_url('audit/atar/report/' . encryptId($nc_id)) : '',
                         'assigned_user' => implode(',', array_merge((array)$head_ids, (array)$actiontakenby)),
                         'created_by' => Auth::id(),
                     ];
@@ -523,14 +524,13 @@ class Audit_Report_Controller extends Controller
     }
     public function getAuditreport_edit(Request $request)
     {
-        // dd( $request);
         try {
             $req_ca = $request->input('checkaccOptin', '2');
             $planId = $request->input('audit_plan_auto_id');
             $AuditPlanData = $this->audit_report->find($planId)->update([
                 'req_ca' => $req_ca
             ]);
-            $this->atar->corrective_preventive_update($request);
+            $nc_ids = $this->atar->corrective_preventive_update($request);
             $this->atar_other->details_update($request);
             $destinationPath = storage_path('app/public/audit/capa');
             $uploadedFiles = $request->file('imgUpload_inj');
@@ -547,7 +547,7 @@ class Audit_Report_Controller extends Controller
                     }
                 }
             }
-            $existingImgPaths = $request->input('imgup_inj', []); // defaults to [] if null
+            $existingImgPaths = $request->input('imgup_inj', []);
             $allImgPaths = array_merge((array)$existingImgPaths, $uploadedPaths);
             $imgpath = implode(',', $allImgPaths);
             $auditOverl = [
@@ -557,9 +557,9 @@ class Audit_Report_Controller extends Controller
             $this->audit_report->find($planId)->update($auditOverl);
             $user_id = Auth::id();
             $user_role = Auth::user()->role_id;
-            if ($req_ca == 1) {
-                $caid = $this->atar->corrective_preventive($request);
-            }
+            // if ($req_ca == 1) {
+            //     $caid = $this->atar->corrective_preventive($request);
+            // }
             $actionItems = $request->input('corrective_preventive', []);
             foreach ($actionItems as $key => $item) {
                 if (!empty($item['action_by'])) {
@@ -581,6 +581,7 @@ class Audit_Report_Controller extends Controller
                     $actionby_id = $item['action_by'] ?? null;
                     $actiontakenby = decryptId($actionby_id);
                     $target_date = $item['target_date'] ?? null;
+                    $nc_id = $nc_ids[$key] ?? ($item['nc_id'] ?? null);
 
                     if (!$actionby_id || !$target_date) {
                         continue;
@@ -615,7 +616,7 @@ class Audit_Report_Controller extends Controller
                             'module' => 1,
                             'style' => 'font-size: 1rem;',
                         ]),
-                        'web_link' => admin_url('audit/atar/list/' . encryptId($caid)),
+                        'web_link' => admin_url('audit/atar/report/' . encryptId($nc_id)),
                         'assigned_user' => implode(',', array_merge((array)$head_ids, (array)$actiontakenby)),
                         'created_by' => Auth::id(),
                     ];
