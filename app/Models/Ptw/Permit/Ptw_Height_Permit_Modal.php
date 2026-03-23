@@ -477,7 +477,7 @@ class Ptw_Height_Permit_Modal extends Model
         } else {
             $query->where('h.ptw_reporter_id', $userid);
         }
-
+        
         //SEARCH (DATATABLE)
 
         if (!empty($request->search['value'])) {
