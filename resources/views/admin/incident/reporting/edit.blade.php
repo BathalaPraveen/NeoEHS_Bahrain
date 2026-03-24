@@ -880,7 +880,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-0">
-                <span class="float-right removeCertinew"><i class="fa-solid fa-trash"></i></span>
+                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -1174,6 +1174,10 @@ data-row="${i}" title="Remove Row">
                         error.insertAfter(element.closest('.form-group'));
                         return;
                     }
+                    if (element.hasClass('invesPersonName')) {
+                            error.insertAfter(element.next('.select2')); // show below select2
+                            return;
+                        }
 
                     if (element.attr('name') === 'other_photo_img[]') {
                         error.appendTo(element.closest('.btn-file'));

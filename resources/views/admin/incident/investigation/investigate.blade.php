@@ -1692,61 +1692,63 @@
                                                                             id='img-imgmap201293016112' />
                                                                         <map id='imgmap201293016112' data-map="head"
                                                                             name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Right skull"
-                                                                                shape="poly" data-map="A"
-                                                                                coords="408,120,306,121,279,119,258,120,249,121,250,78,249,25,282,26,302,32,323,37,352,49,375,66,394,84,403,106" />
-                                                                            <area alt="" title="Left Skull"
-                                                                                shape="poly" data-map="B"
-                                                                                coords="250,29,251,118,88,121,95,106,105,89,113,76,127,63,137,54,154,46,171,38,194,32,215,27,243,26" />
-                                                                            <area alt="" title="Right Forehead"
-                                                                                shape="poly" data-map="C"
-                                                                                coords="250,121,406,122,417,151,417,172,415,198,409,206,310,206,250,208" />
-                                                                            <area alt="" title="Left Forehead"
-                                                                                shape="poly" data-map="D"
-                                                                                coords="250,121,250,208,89,207,82,176,82,156,88,130,89,121" />
-                                                                            <area alt="" title="Bridge of Nose"
-                                                                                shape="poly" data-map="E"
-                                                                                coords="250,239,210,309,287,310" />
-                                                                            <area alt="" title="Left Eyebrow"
-                                                                                shape="poly" data-map="F"
-                                                                                coords="102,243,248,242,250,206,127,207,89,207,90,214,97,217,103,225" />
-                                                                            <area alt="" title="Right Eyebrow"
-                                                                                shape="poly" data-map="G"
-                                                                                coords="386,243,250,242,250,206,410,206,406,218,398,233,390,243" />
-                                                                            <area alt="" id="test"
-                                                                                title="Left Eye" shape="poly"
-                                                                                data-map="H"
-                                                                                coords="216,297,102,297,104,244,246,244" />
-                                                                            <area alt="" title="Right Eye"
-                                                                                shape="poly" data-map="I"
-                                                                                coords="250,245,278,296,385,295,384,245" />
-                                                                            <area alt="" title="Nose"
-                                                                                shape="poly" data-map="J"
-                                                                                coords="210,312,286,311,322,381,173,382" />
-                                                                            <area alt="" title="Mouth"
-                                                                                shape="poly" data-map="K"
-                                                                                coords="173,382,322,381,338,411,158,413" />
-                                                                            <area alt="" title="Left Cheeks"
-                                                                                shape="poly" data-map="L"
-                                                                                coords="145,435,217,296,104,296,102,330,108,352,113,365,115,380,115,398,118,412,134,429" />
-                                                                            <area alt="" title="Right Cheeks"
-                                                                                shape="poly" data-map="M"
-                                                                                coords="349,429,311,362,280,297,385,297,386,335,381,354,381,366,373,387,368,400,362,412" />
-                                                                            <area alt="" title="Left Ear"
-                                                                                shape="poly" data-map="N"
-                                                                                coords="103,225,104,333,96,331,86,327,77,314,70,289,67,269,66,246,70,230,80,216,86,211,101,222" />
-                                                                            <area alt="" title="Right Ear"
-                                                                                shape="poly" data-map="O"
-                                                                                coords="385,245,385,334,404,326,414,314,419,298,428,282,433,266,434,255,431,234,422,221,407,212,399,230,393,238,388,244" />
-                                                                            <area alt="" title="Left Jaw"
-                                                                                shape="poly" data-map="P"
-                                                                                coords="154,443,249,442,250,410,159,411,151,421,144,434,151,440" />
-                                                                            <area alt="" title="Right Jaw"
-                                                                                shape="poly" data-map="Q"
-                                                                                coords="330,444,248,444,250,411,338,411,352,427,341,437,334,442" />
-                                                                            <area alt="" title="Chin"
-                                                                                shape="poly" data-map="R"
-                                                                                coords="159,443,249,442,333,442,318,454,302,466,287,471,258,474,237,474,205,474,196,472,177,462,164,451,158,446" />
+                                                                           <area alt="" title="Left skull"
+                                                                                    shape="poly" data-map="A"
+                                                                                    coords="408,120,306,121,279,119,258,120,249,121,250,78,249,25,282,26,302,32,323,37,352,49,375,66,394,84,403,106" />
+                                                                                <area alt="" title="Right Skull"
+                                                                                    shape="poly" data-map="B"
+                                                                                    coords="250,29,251,118,88,121,95,106,105,89,113,76,127,63,137,54,154,46,171,38,194,32,215,27,243,26" />
+                                                                                <area alt=""
+                                                                                    title="Left Forehead" shape="poly"
+                                                                                    data-map="C"
+                                                                                    coords="250,121,406,122,417,151,417,172,415,198,409,206,310,206,250,208" />
+                                                                                <area alt="" title="Right Forehead"
+                                                                                    shape="poly" data-map="D"
+                                                                                    coords="250,121,250,208,89,207,82,176,82,156,88,130,89,121" />
+                                                                                <area alt=""
+                                                                                    title="Bridge of Nose" shape="poly"
+                                                                                    data-map="E"
+                                                                                    coords="250,239,210,309,287,310" />
+                                                                                <area alt="" title="Right Eyebrow"
+                                                                                    shape="poly" data-map="F"
+                                                                                    coords="102,243,248,242,250,206,127,207,89,207,90,214,97,217,103,225" />
+                                                                                <area alt="" title="Left Eyebrow"
+                                                                                    shape="poly" data-map="G"
+                                                                                    coords="386,243,250,242,250,206,410,206,406,218,398,233,390,243" />
+                                                                                <area alt="" id="test"
+                                                                                    title="Right Eye" shape="poly"
+                                                                                    data-map="H"
+                                                                                    coords="216,297,102,297,104,244,246,244" />
+                                                                                <area alt="" title="Left Eye"
+                                                                                    shape="poly" data-map="I"
+                                                                                    coords="250,245,278,296,385,295,384,245" />
+                                                                                <area alt="" title="Nose"
+                                                                                    shape="poly" data-map="J"
+                                                                                    coords="210,312,286,311,322,381,173,382" />
+                                                                                <area alt="" title="Mouth"
+                                                                                    shape="poly" data-map="K"
+                                                                                    coords="173,382,322,381,338,411,158,413" />
+                                                                                <area alt="" title="Right Cheeks"
+                                                                                    shape="poly" data-map="L"
+                                                                                    coords="145,435,217,296,104,296,102,330,108,352,113,365,115,380,115,398,118,412,134,429" />
+                                                                                <area alt="" title="Left Cheeks"
+                                                                                    shape="poly" data-map="M"
+                                                                                    coords="349,429,311,362,280,297,385,297,386,335,381,354,381,366,373,387,368,400,362,412" />
+                                                                                <area alt="" title="Right Ear"
+                                                                                    shape="poly" data-map="N"
+                                                                                    coords="103,225,104,333,96,331,86,327,77,314,70,289,67,269,66,246,70,230,80,216,86,211,101,222" />
+                                                                                <area alt="" title="Left Ear"
+                                                                                    shape="poly" data-map="O"
+                                                                                    coords="385,245,385,334,404,326,414,314,419,298,428,282,433,266,434,255,431,234,422,221,407,212,399,230,393,238,388,244" />
+                                                                                <area alt="" title="Right Jaw"
+                                                                                    shape="poly" data-map="P"
+                                                                                    coords="154,443,249,442,250,410,159,411,151,421,144,434,151,440" />
+                                                                                <area alt="" title="Left Jaw"
+                                                                                    shape="poly" data-map="Q"
+                                                                                    coords="330,444,248,444,250,411,338,411,352,427,341,437,334,442" />
+                                                                                <area alt="" title="Chin"
+                                                                                    shape="poly" data-map="R"
+                                                                                    coords="159,443,249,442,333,442,318,454,302,466,287,471,258,474,237,474,205,474,196,472,177,462,164,451,158,446" />
                                                                         </map>
                                                                     </div>
 
@@ -3399,7 +3401,10 @@
                 $('#incident_report_edit').validate({
                     rules: {
                         activity: {
-                            required: true
+                            required: true,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         'superiorDatas[0][supEmployeeName]': {
                             required: true
@@ -3579,7 +3584,16 @@
                             error.insertAfter(element.closest('.col-md-12'));
                             return;
                         }
-
+                        if (element.attr('name') === 'superiorDatas[0][present]') {
+                            // Insert after the last radio button group div (after "No" option)
+                            error.insertAfter(element.closest('td').find('.form-check-inline:last'));
+                            return;
+                        }
+                        // For supervisor employee name select
+                        if (element.attr('name') && element.attr('name').includes('supEmployeeName')) {
+                            error.insertAfter(element.closest('div'));
+                            return;
+                        }
                         if (element.closest('.form-input').length) {
                             element.closest('.form-input').append(error);
                         } else {

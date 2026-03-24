@@ -28,9 +28,11 @@
                         <div class="d-lg-flex align-items-center gap-3">
                             <h5 class="card-title">Incident Reporting List</h5>
                             <div class="ms-auto">
+
+                                  <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('incident/reporting/add') }}" dataId=""
                                     class=""></x-button-add>
-                                <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
+
                             </div>
                         </div>
                     </div>

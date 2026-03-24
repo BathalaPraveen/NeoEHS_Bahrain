@@ -389,7 +389,7 @@ class Atar_Incident extends Controller
         $id = $request->atar_auto_id;
         try {
             $rules = [
-                'atar_approve_res' => 'required|string|max:255',
+                'atar_approve_res' => 'required|string',
             ];
             $messages = [
                 'atar_approve_res.required' => 'Reason is required.',

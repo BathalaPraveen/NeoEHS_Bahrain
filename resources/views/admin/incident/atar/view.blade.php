@@ -865,7 +865,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew"><i class="fa-solid fa-trash"></i></span>
+                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">

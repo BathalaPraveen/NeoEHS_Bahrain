@@ -350,8 +350,8 @@
                     name: 'tr_end_date',
                 },
                 {
-                    data: 'tr_end_date',
-                    name: 'tr_end_date',
+                    data: 'tr_report_datetime',
+                    name: 'tr_report_datetime',
                 },
                 {
                     data: 'status',
@@ -510,7 +510,7 @@
         });
 
 
-      
+
 
     });
 
@@ -520,19 +520,19 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
- 
+
             $('.end_date').datepicker('setStartDate', e.date);
         });
- 
+
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
- 
+
             $('.start_date').datepicker('setEndDate', e.date);
         });
- 
+
     });
 </script>
 @endpush

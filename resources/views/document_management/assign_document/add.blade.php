@@ -268,7 +268,7 @@
                                                     value="1">
                                                 <x-button-submit class="submit" attr_sub="1"></x-button-submit>
                                                 <button type="button" id="drafted" attr_drft="0"
-                                                    class="btn btn-info">{{ __('common.draft') }}</button>
+                                                    class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                             </div>
                                         </div>
                                 </div>
@@ -557,13 +557,15 @@ $(document).ready(function() {
                     },
                 });
             }
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
+            $(document).on("click", "#drafted", function(e) {
                 initializeValidation(true);
-                if ($("#assigndocadd").valid()) {
-                    $("#action_type").val(0);
-                    $("#assigndocadd").submit();
+                if (!$("#assigndocadd").valid()) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    return false;
                 }
+                $("#action_type").val(0);
+                // DO NOTHING → global Swal handles
             });
             $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();

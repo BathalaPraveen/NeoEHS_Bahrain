@@ -576,9 +576,7 @@ if (!function_exists('getDepartmentname')) {
 
 //     function getProjectname($userid)
 //     {
-
 //         $project = DB::table(PRO)->select('project_name')->where('id', $userid)->where('trash', 'NO')->first();
-
 //         if ($project == null) {
 //             return '';
 //         } else {
@@ -587,12 +585,9 @@ if (!function_exists('getDepartmentname')) {
 //     }
 // }
 if (!function_exists('getDesignationname')) {
-
     function getDesignationname($userid)
     {
-
         $designation = DB::table(DES)->select('designation_name')->where('id', $userid)->where('trash', 'NO')->first();
-
         if ($designation == null) {
             return '';
         } else {

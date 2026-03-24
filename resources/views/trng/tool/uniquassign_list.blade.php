@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Assignee List')
-@section('pageurl', admin_url('trng/tool/assignview'))
+@section('pageurl', admin_url('trng/tool/list'))
 @section('content')
 
 <div class="main-content app-content">
@@ -47,7 +47,7 @@
                                         <th>Meeting ID</th>
                                         <th>Employee ID</th>
                                         <th>Employee Name</th>
-                                        <th>signature_uploaded</th>
+                                        <th>Signature Uploaded</th>
                                         <th>Attendance</th>
                                     </tr>
                                 </thead>
@@ -118,7 +118,7 @@
                 },
                 data: function(d) {
                     d.training_auto_id = $('#training_auto_id').val();
-                   
+
                 }
             },
             columns: [{
@@ -138,7 +138,7 @@
                     data: 'emp_name',
                     name: 'emp_name',
                 },
-              
+
                 {
                     data: 'signature_uploaded',
                     name: 'signature_uploaded',
@@ -148,7 +148,7 @@
                     name: 'attendence_status',
                 },
 
-               
+
 
             ],
             language: {
@@ -182,7 +182,7 @@
                                     "{{ admin_url('trng/tool/uniqueassignee/export/pdf') }}" +
                                     '?search=' + searchValue +
                                     '&training_auto_id=' + training_auto_id ;
-                                  
+
 
                             }
                         },
@@ -198,7 +198,7 @@
                                     "{{ admin_url('trng/tool/uniqueassignee/export/excel') }}" +
                                     '?search=' + searchValue +
                                     '&training_auto_id=' + training_auto_id ;
-                                    
+
                             }
                         },
                     ]

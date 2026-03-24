@@ -301,7 +301,7 @@
                                                     value="1">
                                                 <x-button-submit class="submit" attr_sub="1"></x-button-submit>
                                                 <button type="button" id="drafted" attr_drft="0"
-                                                    class="btn btn-info">{{ __('common.draft') }}</button>
+                                                    class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                             </div>
                                         </div>
                                 </div>
@@ -607,20 +607,27 @@ $.validator.addMethod("ckmaxlength", function(value, element, param) {
                     });
                 }
             }
-            $("#drafted").on("click", function(e) {
-                $('.useeafterfix').each(function() {
-                    const field = $(this);
-                    const errorSpan = field.closest('.form-group').find('.useeafterfix_error');
-                    errorSpan.text('');
-                    field.removeClass('invalid-input is-invalid');
-                });
-                e.preventDefault();
-                initializeValidation(true);
-                if ($("#managedocadd").valid()) {
-                    $("#action_type").val(0);
-                    $("#managedocadd").submit();
-                }
-            });
+            $(document).on("click", "#drafted", function(e) {
+
+    $('.useeafterfix').each(function() {
+        const field = $(this);
+        const errorSpan = field.closest('.form-group').find('.useeafterfix_error');
+        errorSpan.text('');
+        field.removeClass('invalid-input is-invalid');
+    });
+
+    initializeValidation(true);
+
+    if (!$("#managedocadd").valid()) {
+        e.preventDefault();
+        e.stopImmediatePropagation(); // ⭐ important
+        return false;
+    }
+
+    $("#action_type").val(0);
+
+    // ✅ DO NOTHING → global swal will handle
+});
             $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();
                 initializeValidation(false);

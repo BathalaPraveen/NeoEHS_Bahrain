@@ -62,17 +62,17 @@
             <td colspan="4" class="section-header">Reporter Details</td>
         </tr>
 
-        <tr>
+       <tr>
             <td class="label-cell">Reporter</td>
-            <td class="value-cell">{{ $username }}</td>
+            <td class="value-cell">{{ getUsername($hseData->tr_reporter_id) }}</td>
 
             <td class="label-cell">Designation</td>
-            <td class="value-cell">{{ $Designation }}</td>
+            <td class="value-cell">{{getDesignationname( $hseData->tr_reporter_desg_id) }}</td>
         </tr>
 
         <tr>
             <td class="label-cell">Reported Date & Time</td>
-            <td colspan="3">{{ Displaydatetimeformat($currentDateTime) }}</td>
+            <td colspan="3">{{ Displaydatetimeformat($hseData->tr_report_datetime) }}</td>
         </tr>
     </table>
 

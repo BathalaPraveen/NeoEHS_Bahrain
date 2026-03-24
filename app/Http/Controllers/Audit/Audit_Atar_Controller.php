@@ -318,7 +318,7 @@ class Audit_Atar_Controller extends Controller
             $log_data = $this->atar_act_log->CaActionget($ca_id);
 
             $image = $this->atar_img->imageget($ca_id);
-            
+
             $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
             $employee  =  $this->employee->getEmployeesByRole();
             $plant_head_role = ROLE_PLANTHEAD;
@@ -422,7 +422,7 @@ class Audit_Atar_Controller extends Controller
                     'module' => 1,
                     'style' => 'font-size: 1rem;',
                 ]),
-                'web_link' => admin_url('audit/report/' . encryptId($notid)),
+                'web_link' => admin_url('audit/atar/report' . encryptId($notid)),
                 'assigned_user' => $assigned_user,
                 'created_by' => Auth::id(),
             ];
@@ -492,7 +492,7 @@ class Audit_Atar_Controller extends Controller
                   'module' => 1,
                   'style' => 'font-size: 1rem;',
               ]),
-              'web_link' => admin_url('audit/report/' . encryptId($notid)),
+              'web_link' => admin_url('audit/atar/report/' . encryptId($notid)),
               'assigned_user' => $assigned_user,
               'updated_by' => Auth::id(),
           ];
