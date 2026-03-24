@@ -74,10 +74,10 @@
                                                     </select>
                                                 </div>
                                             </div>
-                                         
+
                                             @php
                                                 // dd($chemical);
-                                                
+
                                             @endphp
                                             <div class="row g-3 border rounded m-1 mt-4 my-1 p-2 pb-4" id="chem_section">
                                                 <label class="fw-bold p-2"
@@ -152,7 +152,7 @@
 
                                         </div>
                                         <hr>
-                                        <div class="submit-button" style="text-align: right;">
+                                        <div class="submit-button" style="text-align: center;">
                                             <x-button-submit class="submit"></x-button-submit>
                                             <x-button-reset class=""></x-button-reset>
                                         </div>
@@ -331,7 +331,7 @@
             $('.addMorcerti').click(function() {
                 id++;
                 let inputGroup = `
-             
+
                 <div class="col-md-12 mt-3 chem-box">
                    <div class="d-flex position-relative gap-2">
                      <div class="flex-grow-1">
