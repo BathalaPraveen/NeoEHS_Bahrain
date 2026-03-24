@@ -495,7 +495,7 @@ class Ptw_Night_Permit_Modal extends Model
 
         }
         elseif (in_array($user_type, $permission['reviewer'])) {
-           $query->where( 'h.ptw_unit_id' , $user_unit);
+        $query->where( 'h.ptw_unit_id' , $user_unit);
 
         } elseif (in_array($user_type, $permission['approve'])) {
             $query->where('h.ptw_unit_id' , $user_unit);

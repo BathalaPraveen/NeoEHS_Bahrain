@@ -709,7 +709,7 @@
                                             $insAtarData->insp_reporter_id == $user_id))
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>EPC E&S Manager Approve Details</h5>
+                                            <h5>Approve Details</h5>
                                         </div>
                                         <div class="card-body">
                                             <div class="row">
@@ -870,19 +870,34 @@
                 ignore: [],
                 rules: {
                     insp_assigner_id: {
-                        required: true
+                        required: true,
                     },
                     assigner_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     insp_risk_id: {
                         required: true
                     },
                     insp_assigner_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     assigner_description: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     insp_hsse_type_id: {
                         required: true
@@ -896,7 +911,13 @@
                     //     extension: "jpg|jpeg|png|gif|bmp",
                     // },
                     insp_hsse_es_type_id: {
-                        required: true
+                        required: true,
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                 },
                 messages: {
@@ -904,16 +925,22 @@
                         required: "{{ __('Select Assignee') }}"
                     },
                     assigner_desc: {
-                        required: "{{ __('Select Remarks') }}"
+                        required: "{{ __('Select Remarks') }}",
+                        minlength: "Remarks must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     insp_risk_id: {
                         required: "{{ __('Select Risk Rating') }}"
                     },
                     insp_assigner_desc: {
-                        required: "{{ __('Description required') }}"
+                        required: "{{ __('Description required') }}",
+                        minlength: "Description must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     assigner_description: {
-                        required: "{{ __('Description required') }}"
+                        required: "{{ __('Description required') }}",
+                        minlength: "Description must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     insp_hsse_type_id: {
                         required: "{{ __('Reason required') }}"
@@ -923,7 +950,9 @@
                     //     extension: "Please upload a valid image (jpg, jpeg, png, gif, bmp).",
                     // },
                     insp_hsse_es_type_id: {
-                        required: "{{ __('Reason required') }}"
+                        required: "{{ __('Reason required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                 },
                 errorElement: 'span',

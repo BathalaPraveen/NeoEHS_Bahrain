@@ -351,7 +351,7 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Valid From</label>
                                                 <input type="text" name ="fromtime" id="fromtime"
-                                                    class="form-control" value="{{ $ptw_lifting_main->ptw_valid_from }}">
+                                                    class="form-control" value="{{ substr($ptw_lifting_main->ptw_valid_from, 0, 5) }}">
                                                 <span class="text-danger fromtime_error" style="font-size: 12px;"></span>
                                             </div>
                                         </div>
@@ -359,7 +359,7 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Valid To</label>
                                                 <input type="text" name ="totime" id="totime" class="form-control"
-                                                    value="{{ $ptw_lifting_main->ptw_valid_to }}">
+                                                    value="{{ substr($ptw_lifting_main->ptw_valid_to, 0, 5) }}">
                                                 <span class="text-danger totime_error" style="font-size: 12px;"></span>
                                             </div>
                                         </div>

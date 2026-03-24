@@ -555,6 +555,7 @@
             ]
         });
         CKEDITOR.instances['mintue_of_meet'].on('change', function() {
+            $('#mintue_of_meet').val(this.getData()); // 🔥 sync
             $('#mintue_of_meet').valid();
         });
 
@@ -575,6 +576,16 @@
 
             return isValid;
         }, "This employee already has a task with the same target date.");
+        $.validator.addMethod("ckEditorLength", function(value, element, params) {
+
+            let editorData = CKEDITOR.instances[element.id].getData();
+
+            // remove HTML tags
+            let plainText = $('<div>').html(editorData).text().trim();
+
+            return plainText.length >= params[0] && plainText.length <= params[1];
+
+        }, "Invalid length");
         $(document).ready(function() {
             $(document).on('submit', '#event_data', function(e) {
                 e.preventDefault();
@@ -584,6 +595,11 @@
                 rules: {
                     'title[1]': {
                         required: true,
+                        minlength: 3,
+                        maxlength: 25,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     'target_date[1]': {
                         required: true,
@@ -594,6 +610,11 @@
                     },
                     'task_details[1]': {
                         required: true,
+                        minlength: 3,
+                        maxlength: 25,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     'useeafterfix[1]': {
                         required: function(element) {
@@ -610,24 +631,18 @@
                     },
                     mintue_of_meet: {
                         required: function() {
-                            if (CKEDITOR.instances['mintue_of_meet']) {
-                                const data = CKEDITOR.instances['mintue_of_meet'].getData();
-                                const plainText = $('<div>').html(data).text().trim();
-                                if (plainText.length == 0) {
-                                    return true;
-                                } else {
-                                    return false;
-                                }
-                            }
-                            return true;
+                            let data = CKEDITOR.instances['mintue_of_meet'].getData();
+                            let text = $('<div>').html(data).text().trim();
+                            return text.length === 0;
                         },
-                        minlength: 5,
-                        maxlength: 600
-                    },
+                        ckEditorLength: [5, 600]
+                    }
                 },
                 messages: {
                     'title[1]': {
                         required: "Task title is required",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 25 characters allowed"
                     },
                     'target_date[1]': {
                         required: "Target date is required",
@@ -635,6 +650,8 @@
                     },
                     'task_details[1]': {
                         required: "Task description is required",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 25 characters allowed"
                     },
                     'assigned_to[1]': {
                         required: "Please select an employee",
@@ -649,8 +666,7 @@
                     },
                     mintue_of_meet: {
                         required: "MOM is required",
-                        minlength: "Minimum 5 characters required",
-                        maxlength: "Maximum 600 characters allowed"
+                        ckEditorLength: "Minimum 5 and Maximum 600 characters required"
                     }
                 },
                 errorElement: 'span',
@@ -819,15 +835,29 @@
                 // Validation rules
                 $(`[name="title[${rowCount}]"]`).rules("add", {
                     required: true,
+                    minlength: 3,
+                    maxlength: 255,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                        },
                     messages: {
-                        required: "Task title is required"
+                        required: "Task title is required",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     }
                 });
 
                 $(`[name="task_details[${rowCount}]"]`).rules("add", {
                     required: true,
+                    minlength: 3,
+                    maxlength: 255,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
                     messages: {
-                        required: "Task description is required"
+                        required: "Task description is required",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     }
                 });
 

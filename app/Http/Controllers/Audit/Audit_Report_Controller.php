@@ -106,7 +106,7 @@ class Audit_Report_Controller extends Controller
                                             <i class="fa-solid  fa-clipboard-list text-orange"></i>
                                         </a>';
                             }
-                            if (($row->audit_plan_app_status == 10 || $row->audit_plan_app_status == 7) && (in_array($empId, $auditors) || in_array($empId, $auditees)) ) {
+                            if (($row->audit_plan_app_status == 10 || $row->audit_plan_app_status == 7) && (in_array($empId, $auditors) || in_array($empId, $auditees) || $user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) ) {
                                 $btn .= ' <a href="' . admin_url('audit/ca_report_edit/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
                                 <i class="fa-solid fa-clipboard-list text-orange"></i>
                                 </a>';
@@ -411,7 +411,6 @@ class Audit_Report_Controller extends Controller
     public function getAuditreport(Request $request)
     {
         try {
-            // dd($request);
             $user_id = Auth::id();
             $user_role = Auth::user()->role_id;
             $req_ca = $request->input('checkaccOptin', '2');
@@ -419,8 +418,9 @@ class Audit_Report_Controller extends Controller
             $AuditPlanData = $this->audit_report->find($planId)->update([
                 'req_ca' => $req_ca
             ]);
+
             if ($req_ca == 1) {
-                $caid = $this->atar->corrective_preventive($request);
+                $ca_ids = $this->atar->corrective_preventive($request);
             }
             $this->atar_other->store($request);
             $destinationPath = storage_path('app/public/audit/capa');
@@ -463,23 +463,16 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_role' => $user_role,
                     'updated_by' => Auth::id(),
                 ];
-                foreach ($actionItems as $item) {
-                    $actionby_id = $item['action_by'] ?? null;
-                    $actiontakenby = decryptId($actionby_id);
-                    $target_date = $item['target_date'] ?? null;
-                    if (!$actionby_id || !$target_date) {
-                        continue;
-                    }
                     $dept_head_role = ROLE_DEPT_HEAD;
                     $dept_id = $request['audit_dept_id'];
                     $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
                     $head_ids = array_map(function ($head) {
                         return is_object($head) ? $head->user_id : $head;
                     }, $heads);
-                    $assignedUsers = getUseremail(array_merge((array)$head_ids, (array)$actiontakenby));
+                    $assignedUsers = getUseremail(array_merge((array)$head_ids));
                     $officer_email = array_unique((array)$assignedUsers);
                     Mail::to($officer_email)->queue(new AuditAtarEmail($item));
-                    $message = 'CA has been Created And Waiting for Department Head Approval, Details Are Follows:';
+                    $message = 'Waiting for Department Head Approval, Details Are Follows:';
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
@@ -487,17 +480,46 @@ class Audit_Report_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title' => $message,
-                            'message' => 'CA has been Created. ' . Displaydateformat($target_date) . ' is the Target Date.',
+                            'message' => 'Waiting for Department Head Approval and Audit Form Submitted',
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;',
                         ]),
-                        'web_link' => admin_url('audit/atar/list/' . encryptId($caid)),
-                        'assigned_user' => implode(',', array_merge((array)$head_ids, (array)$actiontakenby)),
+                        'web_link' => admin_url('audit/report/' . encryptId($planId)),
+                        'assigned_user' => implode(',', array_merge((array)$head_ids)),
                         'created_by' => Auth::id(),
                     ];
                     notificationSave($notificationData);
-                }
+                    foreach ($actionItems as $item) {
+                        $actionby_id = $item['action_by'] ?? null;
+                        $actiontakenby = decryptId($actionby_id);
+                        $target_date = $item['target_date'] ?? null;
+                        $nc_id = $ca_ids[$key] ?? null;
+                        if (!$actionby_id || !$target_date) {
+                            continue;
+                        }
+                        $assignedUsers = getUseremail(array_merge((array)$actiontakenby));
+                        $officer_email = array_unique((array)$assignedUsers);
+                        Mail::to($officer_email)->queue(new AuditAtarEmail($item));
+                        $message = 'CA has been Created, Details Are Follows:';
+                        $img = asset('assets/images/notifcation.png');
+                        $notificationData = [
+                            'notification_type' => 1,
+                            'module_type' => 6,
+                            'notification_message' => $message,
+                            'mobile_notification' => json_encode([
+                                'title' => $message,
+                                'message' => 'CA has been Created. ' . Displaydateformat($target_date) . ' is the Target Date.',
+                                'icon' => $img,
+                                'module' => 1,
+                                'style' => 'font-size: 1rem;',
+                            ]),
+                            'web_link' => $nc_id ? admin_url('audit/atar/report/' . encryptId($nc_id)) : '',
+                            'assigned_user' => implode(',', array_merge((array)$actiontakenby)),
+                            'created_by' => Auth::id(),
+                        ];
+                        notificationSave($notificationData);
+                    }
                 $data = $this->audit_report->find($planId)->update($auditNcFormUpdateData);
                 Session::flash('success', 'Success! Audit Plan CA Created Successfully.');
                 return redirect(admin_url('audit/audit_report/list'));
@@ -523,14 +545,13 @@ class Audit_Report_Controller extends Controller
     }
     public function getAuditreport_edit(Request $request)
     {
-        // dd( $request);
         try {
             $req_ca = $request->input('checkaccOptin', '2');
             $planId = $request->input('audit_plan_auto_id');
             $AuditPlanData = $this->audit_report->find($planId)->update([
                 'req_ca' => $req_ca
             ]);
-            $this->atar->corrective_preventive_update($request);
+            $nc_ids = $this->atar->corrective_preventive_update($request);
             $this->atar_other->details_update($request);
             $destinationPath = storage_path('app/public/audit/capa');
             $uploadedFiles = $request->file('imgUpload_inj');
@@ -547,7 +568,7 @@ class Audit_Report_Controller extends Controller
                     }
                 }
             }
-            $existingImgPaths = $request->input('imgup_inj', []); // defaults to [] if null
+            $existingImgPaths = $request->input('imgup_inj', []);
             $allImgPaths = array_merge((array)$existingImgPaths, $uploadedPaths);
             $imgpath = implode(',', $allImgPaths);
             $auditOverl = [
@@ -557,9 +578,9 @@ class Audit_Report_Controller extends Controller
             $this->audit_report->find($planId)->update($auditOverl);
             $user_id = Auth::id();
             $user_role = Auth::user()->role_id;
-            if ($req_ca == 1) {
-                $caid = $this->atar->corrective_preventive($request);
-            }
+            // if ($req_ca == 1) {
+            //     $caid = $this->atar->corrective_preventive($request);
+            // }
             $actionItems = $request->input('corrective_preventive', []);
             foreach ($actionItems as $key => $item) {
                 if (!empty($item['action_by'])) {
@@ -576,32 +597,51 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_by' => $user_id,
                     'report_form_submited_role' => $user_role,
                 ];
+                $dept_head_role = ROLE_DEPT_HEAD;
+                $dept_id = $request['audit_dept_id'];
+                $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
+                $head_ids = array_map(function ($head) {
+                    return is_object($head) ? $head->user_id : $head;
+                }, $heads);
+                $assignedUsers = getUseremail(array_merge((array)$head_ids));
+                $officer_email = array_unique((array)$assignedUsers);
+                Mail::to($officer_email)->queue(new AuditAtarEmail($item));
+                $message = 'Waiting for Department Head Approval, Details Are Follows:';
+                $img = asset('assets/images/notifcation.png');
+                $notificationData = [
+                    'notification_type' => 1,
+                    'module_type' => 6,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode([
+                        'title' => $message,
+                        'message' => 'Waiting for Department Head Approval and Audit Form Updated',
+                        'icon' => $img,
+                        'module' => 1,
+                        'style' => 'font-size: 1rem;',
+                    ]),
+                    'web_link' => admin_url('audit/report/' . encryptId($planId)),
+                    'assigned_user' => implode(',', array_merge((array)$head_ids)),
+                    'created_by' => Auth::id(),
+                ];
+                notificationSave($notificationData);
                 foreach ($actionItems as $item) {
 
                     $actionby_id = $item['action_by'] ?? null;
                     $actiontakenby = decryptId($actionby_id);
                     $target_date = $item['target_date'] ?? null;
+                    $nc_id = $nc_ids[$key] ?? ($item['nc_id'] ?? null);
 
                     if (!$actionby_id || !$target_date) {
                         continue;
                     }
 
-                    $dept_head_role = ROLE_DEPT_HEAD;
-                    $dept_id = $request['audit_dept_id'];
-
-                    $heads = getDeptHead($dept_id, $dept_head_role);
-
-                    $head_ids = array_map(function ($head) {
-                        return is_object($head) ? $head->user_id : $head;
-                    }, $heads);
-
-                    $assignedUsers = getUseremail(array_merge((array)$head_ids, (array)$actiontakenby));
+                    $assignedUsers = getUseremail(array_merge((array)$actiontakenby));
 
                     $officer_email = array_unique((array)$assignedUsers);
 
                     Mail::to($officer_email)->queue(new AuditAtarEmail($item));
 
-                    $message = 'CA has been Updated And Waiting for Department Head Approval, Details Are Follows:';
+                    $message = 'CA has been Updated, Details Are Follows:';
                     $img = asset('assets/images/notifcation.png');
 
                     $notificationData = [
@@ -615,8 +655,8 @@ class Audit_Report_Controller extends Controller
                             'module' => 1,
                             'style' => 'font-size: 1rem;',
                         ]),
-                        'web_link' => admin_url('audit/atar/list/' . encryptId($caid)),
-                        'assigned_user' => implode(',', array_merge((array)$head_ids, (array)$actiontakenby)),
+                        'web_link' => admin_url('audit/atar/report/' . encryptId($nc_id)),
+                        'assigned_user' => implode(',', array_merge((array)$actiontakenby)),
                         'created_by' => Auth::id(),
                     ];
                     notificationSave($notificationData);

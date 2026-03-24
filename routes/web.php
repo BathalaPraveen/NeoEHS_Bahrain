@@ -598,6 +598,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/export/excel', [Inspection_SubCategory::class, 'exportExcel']);
                 Route::get('/export/pdf', [Inspection_SubCategory::class, 'exportPdf']);
                 Route::get('/ajax-list/{categoryId}', [Inspection_SubCategory::class, 'getSubcategories']);
+                Route::post('/unique', [Inspection_SubCategory::class, 'SubuniqueCheck']);
             });
 
             /**
@@ -614,6 +615,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/delete_subcategorydata', [Inspection_SubCategoryData::class, 'delete_subcategorydata']);
                 Route::get('/export/excel', [Inspection_SubCategoryData::class, 'exportExcel']);
                 Route::get('/export/pdf', [Inspection_SubCategoryData::class, 'exportPdf']);
+                Route::post('/subcat_data_unique', [Inspection_SubCategoryData::class, 'SubDataUnique']);
             });
 
             Route::group(['prefix' => 'monthly_inspection'], function () {
@@ -686,7 +688,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/view/{project_id}', [Project_Controller::class, 'view']);
                 Route::get('/pdf/{project_id}', [Project_Controller::class, 'pdf']);
                 Route::get('/addAttendance/{project_id}', [Project_Controller::class, 'attendance']);
-                Route::post('/attendence/submit', [Project_Controller::class, 'att_store']);
                 Route::get('/view/{project_id}', [Project_Controller::class, 'view']);
                 Route::post('/delete',  [Project_Controller::class, 'project_delete']);
                 Route::post('/taskdata/delete',  [Project_Controller::class, 'taskdata_delete']);
@@ -727,7 +728,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/list', [Meeting_Controller::class, 'index']);
                 Route::get('/add', [Meeting_Controller::class, 'Add_Meetig']);
                 Route::post('/add/submit', [Meeting_Controller::class, 'Store']);
-                Route::post('/acknowldge/submit', [Meeting_Controller::class, 'ack_store']);
                 Route::post('/actionTaken/submit', [Meeting_Controller::class, 'actionTaken']);
                 Route::get('/export/pdf', [Meeting_Controller::class, 'meeting_exportPdf']);
                 Route::get('/export/excel', [Meeting_Controller::class, 'meeting_ExportExcel']);
@@ -736,7 +736,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/edit/{meeting_id}', [Meeting_Controller::class, 'edit']);
                 Route::get('/view/{meeting_id}', [Meeting_Controller::class, 'view']);
                 Route::get('/pdf/{meeting_id}', [Meeting_Controller::class, 'pdf']);
-                Route::get('/acknowledgeForm/{meeting_id}', [Meeting_Controller::class, 'acknowldge']);
                 Route::get('/addAttendance/{meeting_id}', [Meeting_Controller::class, 'attendance']);
                 Route::post('/attendence/submit', [Meeting_Controller::class, 'att_store']);
                 Route::get('/view/{meeting_id}', [Meeting_Controller::class, 'view']);
