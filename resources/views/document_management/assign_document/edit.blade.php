@@ -260,7 +260,7 @@
                                                     <x-button-submit class="submit" attr_sub="1"></x-button-submit>
                                                     @if ($docassignData->doc_assign_app_status == 0)
                                                         <button type="button" id="drafted" attr_drft="0"
-                                                            class="btn btn-info">{{ __('common.draft') }}</button>
+                                                            class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                                     @endif
                                                 </div>
                                             </div>
@@ -439,7 +439,6 @@
                     });
 
                     employeeSelect.prop('disabled', false);
-
                     var specificEmployee = @json($selectedEmployee);
 
                     if (specificEmployee && specificEmployee.length > 0) {
@@ -451,6 +450,7 @@
                 }
             });
         }
+
         $.validator.addMethod("notPastDate", function(value, element) {
             if (!value) return true;
             var parts = value.split("-");
@@ -567,19 +567,32 @@
                     },
                 });
             }
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
+            $(document).on("click", "#drafted", function(e) {
+
                 initializeValidation(true);
-                if ($("#assigndocedit").valid()) {
-                    $("#action_type").val(0);
-                    $("#assigndocedit").submit();
+
+                if (!$("#assigndocedit").valid()) {
+                    e.preventDefault();
+                    return false;
                 }
+
+                $("#action_type").val(0);
+
+                // ✅ DO NOTHING → allow global Swal to run
             });
-            $(".submit-buttons").on("click", function(e) {
-                e.preventDefault();
+            $(document).on("click", ".submit-buttons", function(e) {
+
+                // ✅ skip draft button
+                if ($(this).attr('id') === 'drafted') return;
+
                 initializeValidation(false);
+
+                if (!$("#assigndocedit").valid()) {
+                    e.preventDefault();
+                    return false;
+                }
+
                 $("#action_type").val(1);
-                $("#assigndocedit").submit();
             });
         });
     </script>

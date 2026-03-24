@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Hira Add')
+@section('title', 'HIRA Add')
 @section('pageurl', admin_url('hira/list'))
 @section('content')
     <style>
@@ -79,9 +79,9 @@ html, body {
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Hira</li>
-                        <li class="breadcrumb-item" aria-current="page">Hira Form</li>
-                        <li class="breadcrumb-item active" aria-current="page">Hira Form Add</li>
+                        <li class="breadcrumb-item" aria-current="page">HIRA</li>
+                        <li class="breadcrumb-item" aria-current="page">HIRA Form</li>
+                        <li class="breadcrumb-item active" aria-current="page">HIRA Form Add</li>
                     </ol>
                 </nav>
             </div>
@@ -96,7 +96,7 @@ html, body {
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Hira Form Add</h5>
+                                        <h5 class="card-title">HIRA Form Add</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('hira/list') }}"></x-button-back>

@@ -367,7 +367,7 @@
                                                                 attr_sub="1"></x-button-submit>
                                                             @if ($documentData->document_appr_status == 0)
                                                                 <button type="button" id="drafted" attr_drft="0"
-                                                                    class="btn btn-info">{{ __('common.draft') }}</button>
+                                                                    class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                                             @endif
                                                         </div>
                                                     </div>
@@ -636,36 +636,7 @@
                         required: "Department Name is required"
                     },
                 };
-                // if (!isDraft) {
-                //     Object.assign(rules, {
-                //         document_doc_name: { required: true },
-                //         document_doc_type: { required: true },
-                //         document_desc: {
-                //             ckrequired: true,
-                //             ckminlength: 5,
-                //             ckmaxlength: 600
-                //         },
-                //         document_new_doc: {
-                //             ckrequired: true,
-                //             ckminlength: 5,
-                //             ckmaxlength: 600
-                //         },
-                //     });
-                //     Object.assign(messages, {
-                //         document_doc_name: { required: "Document Name is Required" },
-                //         document_doc_type: { required: "Select Document Type" },
-                //         document_desc: {
-                //             ckrequired: "Document Description is Required",
-                //             ckminlength: "Minimum 5 characters Required",
-                //             ckmaxlength: "Maximum 600 characters allowed",
-                //         },
-                //         document_new_doc: {
-                //             ckrequired: "Create New Document Description is Required",
-                //             ckminlength: "Minimum 5 characters Required",
-                //             ckmaxlength: "Maximum 600 characters allowed",
-                //         },
-                //     });
-                // }
+
                 if (!isDraft) {
                     // 🔥 FINAL SUBMIT (strict validation)
                     Object.assign(rules, {
@@ -733,16 +704,19 @@
                     unhighlight: function(element) {
                         $(element).removeClass('is-invalid');
                     },
-                    submitHandler: function(form) {
-                        // Update CKEditor instances before submission
-                        if (typeof CKEDITOR !== 'undefined') {
-                            for (var instance in CKEDITOR.instances) {
-                                CKEDITOR.instances[instance].updateElement();
-                            }
+                    submitHandler: function(form, event) {
+                        if (event) {
+                            event.preventDefault();
                         }
-
-                        form.submit();
-                    }
+                        for (var instance in CKEDITOR.instances) {
+                            CKEDITOR.instances[instance].updateElement();
+                        }
+                        if ($("#action_type").val() == "0") {
+                            form.submit();
+                            return;
+                        }
+                        return false;
+                    },
                 });
                 // CKEditor change handlers
                 if (!isDraft && typeof CKEDITOR !== 'undefined') {
@@ -756,12 +730,16 @@
             }
             // Initialize validation for regular submission
             initializeValidation(false);
-            // Draft button handler
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
-                $("#action_type").val(0);
+            $(document).on("click", "#drafted", function(e) {
                 initializeValidation(true);
-                $("#managedocedit").submit();
+
+                if (!$("#managedocedit").valid()) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    return false;
+                }
+
+                $("#action_type").val(0);
             });
 
             $(".submit").on("click", function(e) {

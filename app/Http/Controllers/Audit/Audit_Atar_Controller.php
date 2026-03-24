@@ -422,7 +422,7 @@ class Audit_Atar_Controller extends Controller
                     'module' => 1,
                     'style' => 'font-size: 1rem;',
                 ]),
-                'web_link' => admin_url('audit/atar/report/' . encryptId($notid)),
+                'web_link' => admin_url('audit/atar/report' . encryptId($notid)),
                 'assigned_user' => $assigned_user,
                 'created_by' => Auth::id(),
             ];

@@ -71,17 +71,17 @@
                                                     <tr>
                                                         <td width="20%"><b>Reporter</b></td>
                                                         <td width="5%">:</td>
-                                                        <td width="25%">{{ $username }}</td>
+                                                        <td width="25%">{{ getUsername($trData->tr_reporter_id) }}</td>
 
                                                         <td width="20%"><b>{{ __('common.des_name') }}</b></td>
                                                         <td width="5%">:</td>
-                                                        <td width="25%">{{ $Designation }}</td>
+                                                        <td width="25%">{{getDesignationname( $trData->tr_reporter_desg_id) }}</td>
                                                     </tr>
 
                                                     <tr>
                                                         <td><b>Reported Date & Time</b></td>
                                                         <td>:</td>
-                                                        <td colspan="4">{{ Displaydatetimeformat($currentDateTime) }}</td>
+                                                        <td colspan="4">{{ Displaydatetimeformat($trData->tr_report_datetime) }}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>

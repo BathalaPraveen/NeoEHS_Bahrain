@@ -281,31 +281,39 @@ class Document_Assign_Model extends Model
         return $this->create($insert_array);
     }
 
-    public function updateAssigndoc($id)
-    {
-        $request = request();
-        $employeeList = $request->employee;
-        $employeeString = implode(',', $employeeList);
-        $update_array = array(
-            'doc_assign_reporter_id' => $request->user_id,
-            'doc_assign_reporter_type_id' => $request->doc_assign_reporter_type_id,
-            'doc_assign_reporter_desg_id' => $request->designation_id,
-            'doc_assign_report_datetime' => DBdatetimeformat($request->reported_date),
-            'doc_assign_comp_id'       => decryptId($request->cont_company),
-            'doc_assign_plant_id'      => decryptId($request->cont_unit),
-            'doc_assign_spec_loc_id'   => decryptId($request->cont_location),
-            'doc_assign_dept_id'       => decryptId($request->cont_dept),
-            'doc_assign_doctype_id'    => decryptId($request->doc_assign_doctype_id),
-            'doc_assign_start_date'    => DBdateformat($request->doc_assign_start_date)??'',
-            'doc_assign_end_date'      => DBdateformat($request->doc_assign_end_date)??'',
-            'doc_assign_docname_id'    => decryptId($request->doc_assign_docname_id),
-            'doc_assign_emp_id'        => $employeeString,
-            'doc_assign_app_status'    => $request->action_type,
-            'updated_by'               => Auth::id(),
-        );
-        // dd($update_array);
-        return $this->where('doc_assign_auto_id', $id)->update($update_array);
-    }
+ public function updateAssigndoc($id)
+{
+    $request = request();
+
+    $employeeString = implode(',', (array) $request->employee);
+
+    $update_array = array(
+        'doc_assign_reporter_id' => $request->user_id,
+        'doc_assign_reporter_type_id' => $request->doc_assign_reporter_type_id,
+        'doc_assign_reporter_desg_id' => $request->designation_id,
+        'doc_assign_report_datetime' => DBdatetimeformat($request->reported_date),
+        'doc_assign_comp_id'       => decryptId($request->cont_company),
+        'doc_assign_plant_id'      => decryptId($request->cont_unit),
+        'doc_assign_spec_loc_id'   => decryptId($request->cont_location),
+        'doc_assign_dept_id'       => decryptId($request->cont_dept),
+        'doc_assign_doctype_id'    => decryptId($request->doc_assign_doctype_id),
+        'doc_assign_start_date' => $request->doc_assign_start_date
+            ? DBdateformat($request->doc_assign_start_date)
+            : null,
+
+        'doc_assign_end_date' => $request->doc_assign_end_date
+            ? DBdateformat($request->doc_assign_end_date)
+            : null,
+
+        'doc_assign_docname_id'    => decryptId($request->doc_assign_docname_id),
+        'doc_assign_emp_id'        => $employeeString,
+        'doc_assign_app_status'    => $request->action_type,
+        'updated_by'               => Auth::id(),
+    );
+
+    return $this->where('doc_assign_auto_id', $id)->update($update_array);
+}
+
     public function exportdata()
     {
         $request = request();

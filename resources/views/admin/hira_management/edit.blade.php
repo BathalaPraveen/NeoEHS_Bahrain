@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Hira Edit Form')
+@section('title', 'HIRA Edit Form')
 @section('pageurl', admin_url('hira/list'))
 @section('content')
 

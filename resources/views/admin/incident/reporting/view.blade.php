@@ -98,8 +98,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</a></li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</a></li>
                             <li class="breadcrumb-item" aria-current="page">Incident Reporting</li>
                         </ol>
                     </nav>
@@ -991,7 +990,6 @@
                                                                         </div>
                                                                         <img src="{{asset('assets/images/human_body_parts/male/full.png')}}"  usemap='#imgmap_1' class='imgmap_1' title='imgmap1' alt='imgmap1' id='img-imgmap1' />
                                                                         <map id='imgmap1' name='imgmap_1' data-type='total' data-map="total">
-
                                                                         <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-face')"  title="Head" data-map="one"  shape="poly" coords="63,45,72,43,80,43,85,47,88,51,88,57,88,61,90,63,90,67,87,70,85,71,85,74,85,77,82,79,80,81,76,81,64,81,62,80,61,74,60,72,58,70,57,67,57,62,57,58,57,54,59,50,59,48" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()"  title="Neck" data-map="Two" shape="poly" coords="62,82,82,81,81,91,63,90" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Shoulder Front" data-map="three"  shape="poly" coords="62,88,73,91,72,107,28,108,34,99,42,96,49,96,57,94,59,93" />
@@ -1061,7 +1059,7 @@
                                                                         data-map="fiftyone"
                                                                         coords="200,342,195,354,195,346,200,358,204,354,206,346" />
 
-
+                                                                        <!-- 52 Left Heel -->
                                                                         <area data-parentid="0" data-isparent="0" onclick="changeImage()"
                                                                         title="Right Heel"
                                                                         shape="poly"
@@ -1227,34 +1225,34 @@
                                                                                 id='img-imgmap201293016112' />
                                                                             <map id='imgmap201293016112' data-map="head"
                                                                                 name='imgmap_css_container_imgmap201293016112'>
-                                                                                <area alt="" title="Right skull"
+                                                                                <area alt="" title="Left skull"
                                                                                     shape="poly" data-map="A"
                                                                                     coords="408,120,306,121,279,119,258,120,249,121,250,78,249,25,282,26,302,32,323,37,352,49,375,66,394,84,403,106" />
-                                                                                <area alt="" title="Left Skull"
+                                                                                <area alt="" title="Right Skull"
                                                                                     shape="poly" data-map="B"
                                                                                     coords="250,29,251,118,88,121,95,106,105,89,113,76,127,63,137,54,154,46,171,38,194,32,215,27,243,26" />
                                                                                 <area alt=""
-                                                                                    title="Right Forehead" shape="poly"
+                                                                                    title="Left Forehead" shape="poly"
                                                                                     data-map="C"
                                                                                     coords="250,121,406,122,417,151,417,172,415,198,409,206,310,206,250,208" />
-                                                                                <area alt="" title="Left Forehead"
+                                                                                <area alt="" title="Right Forehead"
                                                                                     shape="poly" data-map="D"
                                                                                     coords="250,121,250,208,89,207,82,176,82,156,88,130,89,121" />
                                                                                 <area alt=""
                                                                                     title="Bridge of Nose" shape="poly"
                                                                                     data-map="E"
                                                                                     coords="250,239,210,309,287,310" />
-                                                                                <area alt="" title="Left Eyebrow"
+                                                                                <area alt="" title="Right Eyebrow"
                                                                                     shape="poly" data-map="F"
                                                                                     coords="102,243,248,242,250,206,127,207,89,207,90,214,97,217,103,225" />
-                                                                                <area alt="" title="Right Eyebrow"
+                                                                                <area alt="" title="Left Eyebrow"
                                                                                     shape="poly" data-map="G"
                                                                                     coords="386,243,250,242,250,206,410,206,406,218,398,233,390,243" />
                                                                                 <area alt="" id="test"
-                                                                                    title="Left Eye" shape="poly"
+                                                                                    title="Right Eye" shape="poly"
                                                                                     data-map="H"
                                                                                     coords="216,297,102,297,104,244,246,244" />
-                                                                                <area alt="" title="Right Eye"
+                                                                                <area alt="" title="Left Eye"
                                                                                     shape="poly" data-map="I"
                                                                                     coords="250,245,278,296,385,295,384,245" />
                                                                                 <area alt="" title="Nose"
@@ -1263,22 +1261,22 @@
                                                                                 <area alt="" title="Mouth"
                                                                                     shape="poly" data-map="K"
                                                                                     coords="173,382,322,381,338,411,158,413" />
-                                                                                <area alt="" title="Left Cheeks"
+                                                                                <area alt="" title="Right Cheeks"
                                                                                     shape="poly" data-map="L"
                                                                                     coords="145,435,217,296,104,296,102,330,108,352,113,365,115,380,115,398,118,412,134,429" />
-                                                                                <area alt="" title="Right Cheeks"
+                                                                                <area alt="" title="Left Cheeks"
                                                                                     shape="poly" data-map="M"
                                                                                     coords="349,429,311,362,280,297,385,297,386,335,381,354,381,366,373,387,368,400,362,412" />
-                                                                                <area alt="" title="Left Ear"
+                                                                                <area alt="" title="Right Ear"
                                                                                     shape="poly" data-map="N"
                                                                                     coords="103,225,104,333,96,331,86,327,77,314,70,289,67,269,66,246,70,230,80,216,86,211,101,222" />
-                                                                                <area alt="" title="Right Ear"
+                                                                                <area alt="" title="Left Ear"
                                                                                     shape="poly" data-map="O"
                                                                                     coords="385,245,385,334,404,326,414,314,419,298,428,282,433,266,434,255,431,234,422,221,407,212,399,230,393,238,388,244" />
-                                                                                <area alt="" title="Left Jaw"
+                                                                                <area alt="" title="Right Jaw"
                                                                                     shape="poly" data-map="P"
                                                                                     coords="154,443,249,442,250,410,159,411,151,421,144,434,151,440" />
-                                                                                <area alt="" title="Right Jaw"
+                                                                                <area alt="" title="Left Jaw"
                                                                                     shape="poly" data-map="Q"
                                                                                     coords="330,444,248,444,250,411,338,411,352,427,341,437,334,442" />
                                                                                 <area alt="" title="Chin"
@@ -1546,20 +1544,20 @@
                                                                                 id='img-imgmap201293016112' />
                                                                             <map id='imgmap201293016112' data-map="head"
                                                                                 name='imgmap_css_container_imgmap201293016112'>
-                                                                                <area alt="" title="Right skull"
+                                                                                <area alt="" title="Left skull"
                                                                                     data-map='A' shape="poly"
                                                                                     coords="250,16,250,82,124,82,130,67,137,60,149,49,159,41,171,36,177,29,193,24,216,18" />
 
-                                                                                <area alt="" title="Left Skull"
+                                                                                <area alt="" title="Right Skull"
                                                                                     data-map='B' shape="poly"
                                                                                     coords="379,82,249,83,249,16,264,16,284,20,301,24,313,29,325,33,342,40,354,51,365,61,376,73" />
 
                                                                                 <area alt=""
-                                                                                    title="Right Forehead" data-map='C'
+                                                                                    title="Left Forehead" data-map='C'
                                                                                     shape="poly"
                                                                                     coords="107,134,249,132,250,83,121,82,115,97,109,112,105,124" />
 
-                                                                                <area alt="" title="Left Forehead"
+                                                                                <area alt="" title="Right Forehead"
                                                                                     data-map='D' shape="poly"
                                                                                     coords="397,133,250,133,251,82,380,81,387,91,393,111,395,123" />
 
@@ -1568,20 +1566,20 @@
                                                                                     shape="poly"
                                                                                     coords="250,191,198,306,306,305" />
 
-                                                                                <area alt="" title="Left Eyebrow"
+                                                                                <area alt="" title="Right Eyebrow"
                                                                                     data-map='F' shape="poly"
                                                                                     coords="250,194,395,193,396,181,398,162,398,146,397,133,250,133" />
 
-                                                                                <area alt="" title="Right Eyebrow"
+                                                                                <area alt="" title="Left Eyebrow"
                                                                                     data-map='G' shape="poly"
                                                                                     coords="105,193,249,194,250,134,106,135,104,152,105,163,106,174,106,187" />
 
                                                                                 <area alt="" id="test"
-                                                                                    title="Left Eye" data-map='H'
+                                                                                    title="Right Eye" data-map='H'
                                                                                     shape="poly"
                                                                                     coords="250,193,295,283,398,283,401,274,402,252,400,231,399,213,396,192" />
 
-                                                                                <area alt="" title="Right Eye"
+                                                                                <area alt="" title="Left Eye"
                                                                                     data-map='I' shape="poly"
                                                                                     coords="102,285,209,282,251,195,250,192,104,192,104,203,102,218,101,229,99,240,99,254,102,276" />
 
@@ -1593,27 +1591,27 @@
                                                                                     data-map='K' shape="poly"
                                                                                     coords="174,353,174,429,327,427,327,354" />
 
-                                                                                <area alt="" title="Left Cheeks"
+                                                                                <area alt="" title="Right Cheeks"
                                                                                     data-map='L' shape="poly"
                                                                                     coords="397,286,294,285,326,353,327,382,326,430,347,431,358,416,372,396,380,377,383,359,387,341" />
 
-                                                                                <area alt="" title="Right Cheeks"
+                                                                                <area alt="" title="Left Cheeks"
                                                                                     data-map='M' shape="poly"
                                                                                     coords="102,285,210,283,175,352,174,429,156,429,146,419,137,407,126,390,122,372,118,356,118,338,112,320" />
 
-                                                                                <area alt="" title="Left Ear"
+                                                                                <area alt="" title="Right Ear"
                                                                                     data-map='N' shape="poly"
                                                                                     coords="398,208,400,223,402,237,402,255,400,274,395,295,393,310,393,313,398,317,405,320,414,321,418,313,419,306,420,297,421,287,420,276,420,265,424,253,424,243,426,235,428,220,426,207,422,201,418,196,413,195,405,199,399,205" />
 
-                                                                                <area alt="" title="Right Ear"
+                                                                                <area alt="" title="Left Ear"
                                                                                     data-map='O' shape="poly"
                                                                                     coords="106,206,100,235,99,250,101,263,102,277,103,288,107,298,109,308,112,314,104,316,95,322,87,320,83,314,78,305,79,293,81,282,80,273,79,266,79,258,78,251,76,245,73,235,72,225,74,214,75,206,78,198,86,194,94,198" />
 
-                                                                                <area alt="" title="Left Jaw"
+                                                                                <area alt="" title="Right Jaw"
                                                                                     data-map='P' shape="poly"
                                                                                     coords="320,452,252,450,254,427,347,430,334,441,327,450" />
 
-                                                                                <area alt="" title="Right Jaw"
+                                                                                <area alt="" title="Left Jaw"
                                                                                     data-map='Q' shape="poly"
                                                                                     coords="182,452,254,453,254,430,158,429,161,439,174,447,181,452" />
 
@@ -1671,7 +1669,7 @@
                                                         class="btn btn-secondary btn-warnings injcancel center"
                                                         data-bs-dismiss="modal">{{ 'Cancel' }}</button>
                                                     <!--
-                                                                                                                                                                        <button type="button" style="background-color: #ffc107;border-color: #ffc107;" class="btn btn-secondary btn-warnings clearbodyparts" data-bs-dismiss="modal">Clear</button> -->
+                                                                                                                                                                    <button type="button" style="background-color: #ffc107;border-color: #ffc107;" class="btn btn-secondary btn-warnings clearbodyparts" data-bs-dismiss="modal">Clear</button> -->
 
                                                 </div>
                                             </div>
@@ -1684,8 +1682,8 @@
                             </form>
                         </div>
                         <!--<div class="modal-footer">
-                                                                                                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                                                                                                                                                </div>-->
+                                                                                                                                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                                                                                            </div>-->
                     </div>
 
                 </div>
@@ -1695,10 +1693,13 @@
     </div>
     </div>
     </div>
+    </div>
+    </div>
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
-    $(document).on("click", ".submit-buttons", function(e) {
+        // FIX: prevent SweetAlert if validation fails
+$(document).on("click", ".submit-buttons", function(e) {
 
     let form = $("#incident_report_add");
 
@@ -1717,43 +1718,54 @@
     }
 
     // If Investigation Required
-    if ($('#investigationRequired').is(':checked')) {
+  if ($('#investigationRequired').is(':checked')) {
 
-        if ($('#lead_inv').val() === '') {
-            $('#lead_inv').after(
-                '<div class="error-msg text-danger">Lead Investigator is required</div>'
-            );
-            isValid = false;
-        }
+    $('.error-msg').remove(); // ✅ remove old errors
 
-        if ($('#empSelect0').val() === '') {
-            $('#empSelect0').closest('td').append(
-                '<div class="error-msg text-danger">Employee is required</div>'
-            );
-            isValid = false;
-        }
-
+    // ✅ Lead Investigator
+    if ($('#lead_inv').val() === '') {
+        $('#lead_inv').next('.select2').after(
+            '<div class="error-msg text-danger mt-1">Lead Investigator is required</div>'
+        );
+        isValid = false;
     }
+
+    // ✅ Employee
+    if ($('#empSelect0').val() === '') {
+        $('#empSelect0').closest('td').append(
+            '<div class="error-msg text-danger mt-1">Employee is required</div>'
+        );
+        isValid = false;
+    }
+}
 
     // If Investigation NOT Required
-    if ($('#investigationNotRequired').is(':checked')) {
+ if ($('#investigationNotRequired').is(':checked')) {
 
-        let descContent = '';
+    let descContent = '';
 
-        if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.noninvestigation_des) {
-            descContent = CKEDITOR.instances.noninvestigation_des.getData().trim();
-        } else {
-            descContent = $('#noninvestigation_des').val().trim();
-        }
-
-        if (descContent === '') {
-            $('#noninvestigation_des').after(
-                '<div class="error-msg text-danger">Description is required</div>'
-            );
-            isValid = false;
-        }
+    if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances.noninvestigation_des) {
+        descContent = CKEDITOR.instances.noninvestigation_des.getData();
+    } else {
+        descContent = $('#noninvestigation_des').val();
     }
 
+    // ✅ Clean HTML
+    let cleanText = descContent.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim();
+
+    // ✅ Remove old error
+    $('.noninvestigation-error').remove();
+
+    if (cleanText === '') {
+
+        // ✅ THIS IS THE FIX
+        $('#cke_noninvestigation_des').after(
+            '<div class="noninvestigation-error text-danger mt-1">Description is required</div>'
+        );
+
+        isValid = false;
+    }
+}
     if (!isValid) {
 
         e.preventDefault();
@@ -1767,6 +1779,7 @@
     }
 
 });
+
         CKEDITOR.replace('noninvestigation_des', {
             toolbar: [{
                     name: 'basicstyles',
@@ -2402,9 +2415,6 @@
         }
 
         function triggerMapClick1() {
-            if (window.isEditMode) {
-                return;
-            }
             $("div.image-container .img-map-parts map area, div.img-content div.img-map map area").off('click').on('click',
                 function() {
                     // Get the correct canvas based on area type
@@ -2801,7 +2811,6 @@
         }
 
         function changeImage(part) {
-            window.isEditMode = false;
             $("div.image-container .img-map-parts .parts").hide();
             if (part != undefined) {
                 $("div.image-container .img-map-parts .parts" + part).show();
@@ -2813,13 +2822,10 @@
             if (img.length != 0) {
                 myInit1(img);
                 setTimeout(function() {
-                    if (!window.isEditMode) { // 🔥 ADD THIS
-                        triggerMapClick1();
-                    }
+                    triggerMapClick1();
                 }, 500);
 
             }
-
             if ('image2_canvas' in window.canvas_obj) {
                 canvasClear($("#image2_canvas")[0]);
                 canvasClear($("#image2_canvas_marked")[0]);
@@ -2887,37 +2893,15 @@
             canvasMark(map)
         }
 
-        // function canvasMark(map) {
-        //     var type = 2;
-        //     if ($(map).attr("data-map") == "total") {
-        //         type = 1;
-        //     }
-        //     $(map).find("area[desc]").each(function(i, area) {
-        //         var coordStr = $(area).attr('coords');
-        //         var canvas = $("#image" + type +
-        //             "_canvas_marked")[0];
-        //         drawPoly1(coordStr, canvas);
-        //     });
-        // }
-
         function canvasMark(map) {
-
-            // 🔥 STOP drawing in edit mode
-            if (window.isEditMode) {
-                return;
-            }
-
             var type = 2;
-
             if ($(map).attr("data-map") == "total") {
                 type = 1;
             }
-
-            var canvas = $("#image" + type + "_canvas_marked")[0];
-
             $(map).find("area[desc]").each(function(i, area) {
-
                 var coordStr = $(area).attr('coords');
+                var canvas = $("#image" + type +
+                    "_canvas_marked")[0];
                 drawPoly1(coordStr, canvas);
             });
         }
@@ -3112,5 +3096,6 @@
                 }
             });
         });
+
     </script>
 @endpush
