@@ -393,7 +393,7 @@ html, body {
                                         <hr>
                                         <input type="hidden" name="action_type" id="action_type" value="1">
                                         <x-button-submit></x-button-submit>
-                                        <button type="button" id="drafted" attr_drft="0" class="btn btn-info">{{ __('common.draft') }}</button>
+                                        <button type="button" id="drafted" attr_drft="0" class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                     </div>
                                 </div>
                             </form>
@@ -733,13 +733,24 @@ html, body {
                 }
 
             }
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
+            // $("#drafted").on("click", function(e) {
+            //     e.preventDefault();
+            //     initializeValidation(true);
+            //     if ($("#hiraadd").valid()) {
+            //         $("#action_type").val(0);
+            //         $("#hiraadd").submit();
+            //     }
+            // });
+             $(document).on("click", "#drafted", function(e) {
+                $("#action_type").val(0);
                 initializeValidation(true);
-                if ($("#hiraadd").valid()) {
-                    $("#action_type").val(0);
-                    $("#hiraadd").submit();
+                if (!$("#hiraadd").valid()) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    return false;
                 }
+                $("#action_type").val(0);
+                // DO NOTHING → global Swal handles
             });
            $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();
