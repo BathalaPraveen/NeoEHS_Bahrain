@@ -115,9 +115,10 @@ class Legal_Compliance_Model extends Model
                     ->orWhere(UNT . '.unit_name', 'LIKE', "%$search%")
                     ->orWhere(DEPT . '.department_name', 'LIKE', "%$search%")
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
+                    ->orWhere(LEG_TYP_MAS . '.haz_type_name', 'LIKE', "%{$search}%")
                     ->orWhere(LEG_MAIN_FLOW . '.atar_proj_name', 'LIKE', "%{$search}%")
                     ->orWhere(LEG_MAIN_FLOW . '.atar_hsse_date', DBdateformat($search))
-                    ->orWhere( LEG_MAIN_FLOW . '.atar_report_datetime','LIKE','%' . DBdatetimeformat($search) . '%' );
+                    ->orWhere(LEG_MAIN_FLOW . '.atar_report_datetime','LIKE','%' . DBdatetimeformat($search) . '%' );
 
             });
         }
@@ -358,15 +359,19 @@ class Legal_Compliance_Model extends Model
                 ->where(LEG_MAIN_FLOW . '.atar_reporter_id', $userid);
         }
         // Search
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
+        if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
                 $query->orWhere(LEG_MAIN_FLOW . '.atar_id', 'LIKE', "%$search%")
                     ->orWhere(COMP . '.company_name', 'LIKE', "%$search%")
                     ->orWhere(LOC . '.location_name', 'LIKE', "%$search%")
                     ->orWhere(UNT . '.unit_name', 'LIKE', "%$search%")
                     ->orWhere(DEPT . '.department_name', 'LIKE', "%$search%")
-                ->orWhereDate(LEG_MAIN_FLOW . '.atar_report_datetime', DBdatetimeformat($search));
+                    ->orWhere(USRS . '.name', 'LIKE', "%{$search}%")
+                    ->orWhere(LEG_TYP_MAS . '.haz_type_name', 'LIKE', "%{$search}%")
+                    ->orWhere(LEG_MAIN_FLOW . '.atar_proj_name', 'LIKE', "%{$search}%")
+                    ->orWhere(LEG_MAIN_FLOW . '.atar_hsse_date', DBdateformat($search))
+                    ->orWhere(LEG_MAIN_FLOW . '.atar_report_datetime','LIKE','%' . DBdatetimeformat($search) . '%' );
             });
         }
         // Filters

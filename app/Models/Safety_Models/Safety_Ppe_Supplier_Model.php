@@ -183,6 +183,7 @@ class Safety_Ppe_Supplier_Model extends Model
             $query->where(function ($query) use ($search) {
                 $query->orWhere(STOCK_DETAILS . '.id', 'LIKE', "%$search%")
                     ->orWhere(COMP . '.company_name', 'LIKE', "%$search%")
+                    ->orWhere(PPE_SUP . '.supplier_un_id', 'LIKE', "%$search%")
                     ->orWhere(LOC . '.location_name', 'LIKE', "%$search%")
                     ->orWhere(UNT . '.unit_name', 'LIKE', "%$search%")
                     ->orWhere(DEPT . '.department_name', 'LIKE', "%$search%")
@@ -322,10 +323,11 @@ class Safety_Ppe_Supplier_Model extends Model
 
             ]);
             // Search filter
-            if (!empty($request->search['value'])) {
-                $search = $request->search['value'];
+            if (!empty($request->search)) {
+                $search = $request->search;
                 $query->where(function ($query) use ($search) {
                     $query->orWhere(PPE_SUP . '.supplier_un_id', 'LIKE', "%$search%")
+                        ->orWhere(PPE_SUP . '.supplier_un_id', 'LIKE', "%$search%")
                         ->orWhere(COMP . '.company_name', 'LIKE', "%$search%")
                         ->orWhere(LOC . '.location_name', 'LIKE', "%$search%")
                         ->orWhere(UNT . '.unit_name', 'LIKE', "%$search%")
