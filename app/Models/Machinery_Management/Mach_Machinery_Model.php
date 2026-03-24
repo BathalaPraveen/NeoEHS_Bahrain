@@ -87,11 +87,13 @@ public function list()
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
                 $query->orWhere(MACH_MACHINE . '.mach_unique_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(MACH_SUP_MAS . '.supplier', 'LIKE', '%' . $search . '%');
+                    ->orWhere(MACH_MACHINE . '.created_at', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MACH_SUP_MAS . '.company_name', 'LIKE', '%' . $search . '%');
 
             });
         }
@@ -238,15 +240,17 @@ public function list()
 
 
         // Search
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
+        if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
                 $query->orWhere(MACH_MACHINE . '.mach_unique_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(MACH_SUP_MAS . '.supplier', 'LIKE', '%' . $search . '%');
+                    ->orWhere(MACH_MACHINE . '.created_at', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MACH_SUP_MAS . '.company_name', 'LIKE', '%' . $search . '%');
             });
         }
 

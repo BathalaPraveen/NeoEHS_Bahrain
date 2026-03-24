@@ -156,7 +156,7 @@ class Ptw_Night_Permit extends Controller
             $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '5')->where('approve_status', '1')->get();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-            $employeelist = $this->employee->select('user_id', 'emp_name')->where('status', 2)->get();
+            $employeelist = $this->employee->getEmployeesByRole();
             $precaution_status_drop = PRE_STATUS;
             $user_id = Auth::id();
             $user = Auth::user();
@@ -439,7 +439,7 @@ class Ptw_Night_Permit extends Controller
             $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
 
-            $employeelist = $this->employee->select('user_id', 'emp_name')->where('status', 2)->get();
+            $employeelist = $this->employee->getEmployeesByRole();
             $ptw_night_main = $this->ptw_night_permit->find($id);
             $items = $this->ptw_night_Item->where('fk_ptw_id', $id)->get();
             // dd($items);

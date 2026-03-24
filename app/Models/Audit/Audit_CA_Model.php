@@ -83,7 +83,6 @@ class Audit_CA_Model extends Model
             AUD_MAIN_FLOW . '.audit_spec_loc_id',
             AUD_MAIN_FLOW . '.audit_id',
 
-
         ]);
         $query->where(AUD_CA . '.auditplan_status', '!=', 0);
         $query = $query->leftJoin(AUD_MAIN_FLOW, AUD_CA . '.audit_plan_id', '=', AUD_MAIN_FLOW . '.audit_auto_id');
@@ -111,10 +110,18 @@ class Audit_CA_Model extends Model
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
-                $query->orWhere(AUD_PLAN . '.audit_plan_id', 'LIKE', '%' . $search . '%')
+                $query->orWhere(AUD_MAIN_FLOW . '.audit_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(AUD_CA . '.ca_reference_no', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(UNT . '.cont_unit', 'LIKE', '%' . $search . '%')
+                    ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
+                    if (strtolower($search) == 'critical') {
+                        $query->orWhere(AUD_CA . '.nc_type', 0);
+                    } elseif (strtolower($search) == 'major') {
+                        $query->orWhere(AUD_CA . '.nc_type', 1);
+                    } elseif (strtolower($search) == 'minor') {
+                        $query->orWhere(AUD_CA . '.nc_type', 2);
+                    }
             });
         }
 
@@ -236,11 +243,18 @@ class Audit_CA_Model extends Model
         if (!empty($request->search)) {
             $search = $request->search;
             $query->where(function ($query) use ($search) {
-                $query->orWhere(AUD_CA . '.audit_id', 'LIKE', '%' . $search . '%')
+                $query->orWhere(AUD_MAIN_FLOW . '.audit_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(AUD_CA . '.ca_reference_no', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(MAS_AUD_TYP . '.audit_type', 'LIKE', '%' . $search . '%');
+                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
+                    if (strtolower($search) == 'critical') {
+                        $query->orWhere(AUD_CA . '.nc_type', 0);
+                    } elseif (strtolower($search) == 'major') {
+                        $query->orWhere(AUD_CA . '.nc_type', 1);
+                    } elseif (strtolower($search) == 'minor') {
+                        $query->orWhere(AUD_CA . '.nc_type', 2);
+                    }
             });
         }
         if ($request->has('cont_company') && $request->cont_company) {

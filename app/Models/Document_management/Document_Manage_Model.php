@@ -88,6 +88,7 @@ class Document_Manage_Model extends Model
             $query->where(function ($query) use ($search) {
                 $query
                     ->orWhere(DOCMT_MAIN_FLOW . '.document_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(DOCMT_MAIN_FLOW . '.document_doc_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
@@ -310,6 +311,7 @@ class Document_Manage_Model extends Model
             $query->where(function ($query) use ($search) {
                 $query
                     ->orWhere(DOCMT_MAIN_FLOW . '.document_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(DOCMT_MAIN_FLOW . '.document_doc_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')

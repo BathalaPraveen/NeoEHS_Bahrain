@@ -78,6 +78,14 @@ class PTW_HIRA_Model extends Model
                     ->orWhere('hira', 'LIKE', "%$search%")
                     ->orWhere('approve_status', 'LIKE', "%$search%")
                     ->orWhere('created_at', 'LIKE', "%$search%");
+                    if (strtolower($search) == 'hira approved') {
+                        $q->orWhere('approve_status', 1);
+                    } elseif (strtolower($search) == 'hira rejected') {
+                        $q->orWhere('approve_status', 2);
+                    } elseif(strtolower($search) == 'approval pending') {
+                        $q->orWhere('approve_status',0);
+                    }
+
             });
             foreach (ALL_PERMIT_DROP as $key => $value) {
                 if (stripos($value, $search) !== false) {
@@ -214,12 +222,18 @@ class PTW_HIRA_Model extends Model
                 $query->where(function ($q) use ($search) {
                     $q->where('permit', 'LIKE', "%$search%")
                         ->orWhere('hira', 'LIKE', "%$search%")
-                        ->orWhere('approve_status', 'LIKE', "%$search%")
                         ->orWhereRaw("DATE_FORMAT(created_at, '%d-%m-%Y') LIKE ?", ["%{$search}%"]);
                     foreach (ALL_PERMIT_DROP as $key => $value) {
                         if (stripos($value, $search) !== false) {
                                 $q->orWhere('permit', $key);
                             }
+                    }
+                    if (strtolower($search) == 'hira approved') {
+                        $q->orWhere('approve_status', 1);
+                    } elseif (strtolower($search) == 'hira rejected') {
+                        $q->orWhere('approve_status', 2);
+                    } elseif(strtolower($search) == 'approval pending') {
+                        $q->orWhere('approve_status',0);
                     }
 
                 });
