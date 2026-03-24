@@ -211,7 +211,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Project Report - Based on Staus</h5>
+                            <h5 class="card-title">Project Report - Based on Status</h5>
                         </div>
                         <div class="card-body" id="projectStatus"></div>
                     </div>

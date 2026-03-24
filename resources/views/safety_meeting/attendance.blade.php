@@ -300,7 +300,7 @@
                                         <div class="submit-button" style="text-align:center;">
                                             <input type="hidden" name="action_type" id="action_type" value="1">
                                             <x-button-submit class="submit-buttons" attr_sub="1"></x-button-submit>
-                                            <button type="button" id="drafted" attr_drft="0" class="btn btn-info">
+                                            <button type="button" id="drafted" attr_drft="0" class="btn btn-info submit-buttons">
                                                 {{ __('common.draft') }}
                                             </button>
                                         </div>
@@ -318,10 +318,21 @@
     <script type="text/javascript">
         $(document).ready(function() {
 
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
+            // $("#drafted").on("click", function(e) {
+            //     e.preventDefault();
+            //     $("#action_type").val(0);
+            //     $(".attendence").submit();
+            // });
+             $(document).on("click", "#drafted", function(e) {
                 $("#action_type").val(0);
-                $(".attendence").submit();
+                initializeValidation(true);
+                if (!$(".attendence").valid()) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    return false;
+                }
+                $("#action_type").val(0);
+                // DO NOTHING → global Swal handles
             });
 
             $(document).on("click", ".submit-buttons", function(e) {
