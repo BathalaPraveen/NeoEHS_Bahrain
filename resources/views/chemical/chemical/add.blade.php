@@ -134,7 +134,7 @@
 
                                                 </div>
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <x-button-submit class="submit"></x-button-submit>
                                                     <x-button-reset class=""></x-button-reset>
                                                 </div>
@@ -161,7 +161,7 @@
         });
 
         $(document).ready(function() {
-      
+
             $('#chemical_data').validate({
                 rules: {
                     cat_id: {
@@ -282,7 +282,7 @@
 
 
                 $(`input[name="chemical[${id}]"]`).rules("add", {
-                   
+
                     required: true,
                     minlength: 3,
                     maxlength: 20,

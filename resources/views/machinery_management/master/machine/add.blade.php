@@ -253,7 +253,7 @@
                                                             PHOTO DETAILS
                                                             <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                 id="">
-                                                                <i class="fa fa-plus-square"> Add More</i>
+                                                                <i class="fa fa-plus-square"></i>Add More
                                                             </span>
                                                         </label>
                                                         <div class="competency-details">
@@ -305,9 +305,8 @@
 
 
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <x-button-submit class="submit"></x-button-submit>
-                                                    <x-button-reset class=""></x-button-reset>
                                                 </div>
                                             </form>
                                         </div>
