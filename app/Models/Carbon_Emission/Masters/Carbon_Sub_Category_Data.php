@@ -185,15 +185,13 @@ class Carbon_Sub_Category_Data extends Model
 
 public function uniqueCheck($subcategorydata, $category, $subcategory)
 {
-    // DB::enableQueryLog(); // Start logging
 
     $result = $this->whereIn('subcategorydata', $subcategorydata)
                    ->where('fk_category_id', $category)
                    ->where('fk_subcategory_id', $subcategory)
                    ->get();
 
-    // Print last query
-    // dd(DB::getQueryLog());
+   
 
     return $result;
 }

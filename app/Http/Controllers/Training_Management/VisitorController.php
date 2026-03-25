@@ -647,7 +647,7 @@ class VisitorController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Visitor.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -691,7 +691,7 @@ class VisitorController extends Controller
             $view = view('trng.visitor.assignee_unique_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Visitor Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -828,7 +828,7 @@ class VisitorController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Visitor.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -872,7 +872,7 @@ class VisitorController extends Controller
             $view = view('trng.visitor.assignee_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Visitor Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

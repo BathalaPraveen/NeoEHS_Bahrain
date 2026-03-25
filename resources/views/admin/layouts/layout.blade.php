@@ -983,10 +983,10 @@
         </div>
     </div>
     <!-- Popper JS -->
-    <script src="{{ asset('assets/admin/libs/@popperjs/core/umd/popper.min.js') }}"></script>
+     <script src="{{ asset('assets/admin/libs/@popperjs/core/umd/popper.min.js') }}"></script>
     <!-- Bootstrap JS -->
-    <script src="{{ asset('assets/admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/jqueryvalidation/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/jqueryvalidation/additional-methods.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/zabuto-calendar/js/zabuto_calendar.min.js') }}"></script>
@@ -994,8 +994,7 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/fullcalendar/main.min.css') }}">
     <!-- FullCalendar JS -->
     <script src="{{ asset('assets/plugins/fullcalendar/main.min.js') }}"></script>
-    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+   
     <script src="{{ asset('assets/plugins/jasny-bootstrap/js/jasny-bootstrap.min.js') }}"></script>
     {{-- <script src="{{ asset('/assets/plugins/jquery/jquery.min.js') }}"></script> --}}
     {{-- <script src="{{ asset('/assets/plugins/jquery/jquery.min.js.bak') }}"></script> --}}
@@ -1003,7 +1002,6 @@
     {{-- <script src="{{ asset('/assets/plugins/jquery-validation/jquery-validation/dist/additional-methods.min.js') }}"> --}}
     <script src="{{ url('/assets/plugins/jasny-bootstrap/js/jasny-bootstrap.min.js') }}"></script>
     <script src="{{ url('assets/js/rwdImageMaps.js') }}"></script>
-    </script>
     <!-- Defaultmenu JS -->
     <script src="{{ asset('assets/admin/js/defaultmenu.min.js') }}"></script>
     <!-- Node Waves JS-->
@@ -1161,15 +1159,13 @@
             $('.select2').select2();
             $('.single-select').select2({
                 theme: 'bootstrap4',
-                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' :
-                    'style',
+                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style',
                 placeholder: $(this).data('placeholder'),
                 allowClear: Boolean($(this).data('allow-clear')),
             });
             $('.multiple-select').select2({
                 theme: 'bootstrap4',
-                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' :
-                    'style',
+                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style',
                 placeholder: $(this).data('placeholder'),
                 allowClear: Boolean($(this).data('allow-clear')),
             });
@@ -1292,87 +1288,87 @@
                     toast.addEventListener('mouseleave', Swal.resumeTimer)
                 }
             });
-            @if ($message = Session::get('success'))
-                toastMixin.fire({
-                    icon: 'success',
-                    animation: true,
-                    title: '{{ $message }}',
-                    showCloseButton: true,
-                });
+            @if($message = Session::get('success'))
+            toastMixin.fire({
+                icon: 'success',
+                animation: true,
+                title: '{{ $message }}',
+                showCloseButton: true,
+            });
             @endif
-            @if ($message = Session::get('error'))
-                toastMixin.fire({
-                    icon: 'error',
-                    animation: true,
-                    title: '{{ $message }}',
-                    showCloseButton: true,
-                });
+            @if($message = Session::get('error'))
+            toastMixin.fire({
+                icon: 'error',
+                animation: true,
+                title: '{{ $message }}',
+                showCloseButton: true,
+            });
             @endif
         });
-</script>
+    </script>
 
 
-<script>
-    document.addEventListener('click', function(e) {
-        const submitBtn = e.target.closest('.submit-buttons');
-        if (!submitBtn) return;
-        const form = submitBtn.closest('form');
-        if (!form) return;
-        e.preventDefault();
-        if (typeof $ !== 'undefined' && $(form).data('validator')) {
-            const validator = $(form).data('validator');
+    <script>
+        document.addEventListener('click', function(e) {
+            const submitBtn = e.target.closest('.submit-buttons');
+            if (!submitBtn) return;
+            const form = submitBtn.closest('form');
+            if (!form) return;
+            e.preventDefault();
+            if (typeof $ !== 'undefined' && $(form).data('validator')) {
+                const validator = $(form).data('validator');
 
-            if (!validator.form()) {
-                return; 
-            }
+                if (!validator.form()) {
+                    return;
+                }
 
-            if (validator.pendingRequest > 0) {
+                if (validator.pendingRequest > 0) {
 
-                const wait = setInterval(function() {
+                    const wait = setInterval(function() {
 
-                    if (validator.pendingRequest === 0) {
+                        if (validator.pendingRequest === 0) {
 
-                        clearInterval(wait);
+                            clearInterval(wait);
 
-                        if (validator.form()) {
-                            showSwal(submitBtn, form);
+                            if (validator.form()) {
+                                showSwal(submitBtn, form);
+                            }
+
                         }
 
-                    }
+                    }, 100);
 
-                }, 100);
+                    return;
+                }
 
-                return;
             }
 
-        }
-
-        showSwal(submitBtn, form);
-
-    });
-
-    function showSwal(submitBtn, form) {
-
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "Do you want to submit?",
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#0cac1a',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes',
-            cancelButtonText: 'No'
-        }).then((result) => {
-
-            if (result.isConfirmed) {
-                submitBtn.disabled = true;
-                form.submit();
-            }
+            showSwal(submitBtn, form);
 
         });
 
-    }
-</script>
+        function showSwal(submitBtn, form) {
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to submit?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0cac1a',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No'
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+                    submitBtn.disabled = true;
+                    form.submit();
+                }
+
+            });
+
+        }
+    </script>
 
 
     <script>
@@ -1436,7 +1432,6 @@
                 }
             });
         });
-
     </script>
     @stack('scripts')
     @stack('script')

@@ -52,7 +52,7 @@
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Observation</li>
                         <li class="breadcrumb-item" aria-current="page">Observation Form</li>
-                        <li class="breadcrumb-item active" aria-current="page">Observation Form Add</li>
+                        <li class="breadcrumb-item active" aria-current="page">Add Observation</li>
                     </ol>
                 </nav>
             </div>
@@ -69,7 +69,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Observation Form Add</h5>
+                                        <h5 class="card-title">Add Observation </h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('observation/list') }}"></x-button-back>
@@ -314,6 +314,9 @@
                                                                     <span class="text-danger useeafterfix_error"
                                                                         style="font-size: 12px;"></span>
                                                             </div>
+                                                            <small class="text-muted">
+                                                                Allowed files: JPG, JPEG, PNG
+                                                            </small>
                                                         </div>
                                                         <span class="error fileuploaderror"></span>
                                                     </div><br>
@@ -344,261 +347,422 @@
 </div>
 @stop
 @push('script')
-<script type="text/javascript">
-    function dateData() {
-        $(".datepicker").datepicker({
-            autoclose: true,
-            startDate: new Date(),
-            format: 'dd-mm-yyyy'
-        }).on('changeDate', function(selected) {
-            var minDate = new Date(selected.date.valueOf());
-        });
-    }
 
-    // Function to validate file inputs
-    function validateFileInputs() {
-        let isValid = true;
-        $('input[name="useeafterfix[]"]').each(function() {
-            let field = $(this);
-            let fileInputGroup = field.closest('.fileinput');
-            let errorSpan = field.closest('.form-input').find('.fileuploaderror');
-            
-            // Clear previous errors
-            errorSpan.text('');
-            field.removeClass('is-invalid');
-            
-            // Check if file is selected
-            if (!field.val()) {
-                errorSpan.text('Image upload is required').addClass('text-danger');
-                field.addClass('is-invalid');
-                isValid = false;
+
+<script type="text/javascript" nonce="projectcab">
+    CKEDITOR.replace('obs_desc', {
+        toolbar: [{
+                name: 'basicstyles',
+                items: ['Bold', 'Italic', 'Underline', 'Strike', 'RemoveFormat', 'Subscript', 'Superscript']
+            },
+            {
+                name: 'paragraph',
+                items: ['NumberedList', 'BulletedList']
+            },
+            {
+                name: 'colors',
+                items: ['TextColor', ]
             }
-        });
-        return isValid;
-    }
-
-    // Initialize file input change handlers
-    function initializeFileInputHandlers() {
-        $(document).on('change', 'input[name="useeafterfix[]"]', function(event) {
-            let file = event.target.files[0];
-            let field = $(this);
-            let fileInputGroup = field.closest('.fileinput');
-            let errorSpan = field.closest('.form-input').find('.fileuploaderror');
-            let previewImg = fileInputGroup.find('.fileinput-preview img');
-            
-            // Clear error when file is selected
-            errorSpan.text('');
-            field.removeClass('is-invalid');
-
-            if (file) {
-                // Check if it's an image file
-                if (['image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/bmp'].includes(file.type)) {
-                    let reader = new FileReader();
-                    reader.onload = function(e) {
-                        previewImg.attr("src", e.target.result);
-                    };
-                    reader.readAsDataURL(file);
-                } else if (file.type === 'application/pdf') {
-                    // For PDF files, show PDF icon
-                    previewImg.attr("src", "{{ asset('assets/images/pdf-icon.jpg') }}");
-                } else {
-                    // Invalid file type
-                    $(this).val('');
-                    previewImg.attr("src", "{{ asset('assets/images/photo.png') }}");
-                    Swal.fire("Error", "Please upload PNG / JPG / JPEG image or PDF file", "error");
-                }
-            }
-        });
-    }
-
-    $(document).on('click', '.addMorcerti', function(e) {
-        e.preventDefault();
-        let newFields = `
-            <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew" style="cursor: pointer;">
-                    <i class="fa fa-trash" style="color:red!important;"></i>
-                </span>
-                <div class="form-group form-input">
-                    <div class="fileinput fileinput-new" data-provides="fileinput">
-                        <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                            <img src="{{ asset('assets/images/photo.png') }}" />
-                        </div>
-                        <div style="margin-right: 5px;">
-                            <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                <input type="file" name="useeafterfix[]" class="form-control" accept="image/*,application/pdf">
-                            </span>
-                        </div>
-                        <small class="text-muted">
-                            Allowed files: JPG, JPEG, PNG, PDF
-                        </small>
-                    </div>
-                    <span class="error fileuploaderror text-danger" style="font-size: 12px;"></span>
-                </div>
-            </div>
-        `;
-        $('.competency-details .row').append(newFields);
-        
-        // Re-initialize any additional plugins if needed
-        if ($.fn.select2) {
-            $('.select2').select2();
-        }
-    });
-
-    // Remove the dynamically added field
-    $(document).on('click', '.removeCertinew', function() {
-        $(this).closest('.col-sm-4').remove();
+        ]
     });
 
     $(document).ready(function() {
-        // Initialize file input handlers
-        initializeFileInputHandlers();
-        
-        dateData();
-        setTargetDate();
-
-        function setTargetDate() {
-            var riskRating = $('#obs_risk_id').val();
-            console.log('Risk Rating:', riskRating);
-            if (!riskRating) {
-                $('#obs_assigner_target_date').val('');
-                return;
-            }
-            var targetDate = new Date();
-            if (riskRating == 1) {
-                targetDate.setDate(targetDate.getDate() + 10);
-            } else if (riskRating == 2) {
-                targetDate.setDate(targetDate.getDate() + 5);
-            } else if (riskRating == 3) {
-                targetDate.setHours(targetDate.getHours() + 48);
-            } else {
-                $('#obs_assigner_target_date').val('');
-                return;
-            }
-            var formattedDate = ('0' + targetDate.getDate()).slice(-2) + '-' +
-                ('0' + (targetDate.getMonth() + 1)).slice(-2) + '-' +
-                targetDate.getFullYear();
-
-            $('#obs_assigner_target_date').val(formattedDate);
-            $('#obs_assigner_target_date').datepicker('update', formattedDate);
-            $('#obs_assigner_target_date_hidden').val(formattedDate)
-        }
-        
-        $('#obs_risk_id').on('change', function() {
-            setTargetDate();
+        $('#resetform').on('click', function(e) {
+            e.preventDefault();
+            location.reload();
         });
+    });
 
-        $('#observationView').validate({
-            ignore: [],
-            rules: {
-                obs_assigner_id: {
+    function toggleFields() {
+        var obsType = $('#obs_type_id').val();
+
+        if (obsType) {
+            $('.risk_rating').show();
+        } else {
+            $('.risk_rating').hide();
+            $('#obs_risk_id').val('').trigger('change');
+        }
+    }
+
+    $(document).ready(function() {
+        toggleFields();
+        $('#obs_type_id').on('change', function() {
+            toggleFields();
+        });
+    });
+
+    $(document).on('change', '#cont_company', function() {
+        var companyId = $(this).val();
+        if (companyId) {
+            $.ajax({
+                url: "{{ admin_url('location/ajax-list') }}/" + companyId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $.each(data, function(key, value) {
+                        $('#cont_location').append('<option value="' + value.id + '">' +
+                            value
+                            .name + '</option>');
+                    });
+                    $('#cont_location').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching locations. Please try again.');
+                }
+            });
+        } else {
+            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').trigger('change.');
+        }
+    });
+
+    $(document).on('change', '#cont_location', function() {
+        var locationId = $(this).val();
+        if (locationId) {
+            $.ajax({
+                url: "{{ admin_url('unit/ajax-list') }}/" + locationId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $.each(data, function(key, value) {
+                        $('#cont_unit').append('<option value="' + value.id + '">' + value
+                            .name + '</option>');
+                    });
+                    $('#cont_unit').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching unit. Please try again.');
+                }
+            });
+        } else {
+            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').trigger('change.');
+        }
+    });
+
+    $(document).on('change', '#cont_unit', function() {
+        var departmentId = $(this).val();
+        if (departmentId) {
+            $.ajax({
+                url: "{{ admin_url('department/ajax-list') }}/" + departmentId + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#cont_dept').empty().append(
+                        '<option value="">Select Department</option>');
+                    $.each(data, function(key, value) {
+                        $('#cont_dept').append('<option value="' + value.id + '">' +
+                            value
+                            .name + '</option>');
+                    });
+                    $('#cont_dept').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching Department. Please try again.');
+                }
+            });
+        } else {
+            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').trigger('change.');
+        }
+    });
+
+    $(document).ready(function() {
+        $("#obs_date").val('');
+        let today = new Date();
+        let pastTwoDays = new Date();
+        pastTwoDays.setDate(today.getDate() - 2);
+        $("#obs_date").datepicker({
+            autoclose: true,
+            format: 'dd-mm-yyyy',
+            todayHighlight: true,
+            startDate: pastTwoDays,
+            endDate: today
+        });
+        $("#obs_date").on('focus', function() {
+            $(this).val('');
+        });
+    });
+
+    $.validator.setDefaults({
+        ignore: []
+    });
+
+    $(document).ready(function() {
+        // Function to validate all file inputs
+        function validateAllFileInputs(errorMessage) {
+            let isValid = true;
+            $('.useeafterfix').each(function() {
+                let field = $(this);
+                let errorSpan = field.closest('.form-group').find('.useeafterfix_error');
+
+                // Clear previous errors
+                errorSpan.text('');
+                field.removeClass('invalid-input is-invalid');
+
+                // Check if file is selected
+                if (!field.val()) {
+                    errorSpan.text(errorMessage);
+                    field.addClass('invalid-input is-invalid');
+                    isValid = false;
+                }
+            });
+            return isValid;
+        }
+
+        // Function to initialize file input change handlers
+        function initializeFileInputHandlers() {
+            $(".useeafterfix").off('change').on('change', function(event) {
+                let file = event.target.files[0];
+                let field = $(this);
+                let errorSpan = field.closest('.form-group').find('.useeafterfix_error');
+
+                // Clear error when file is selected
+                errorSpan.text('');
+                field.removeClass('invalid-input is-invalid');
+
+                if (file) {
+                    if (!['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
+                        field.val('');
+                        Swal.fire("Error", "Please upload PNG / JPG / JPEG image", "error");
+                    } else {
+                        // Update preview image
+                        let reader = new FileReader();
+                        reader.onload = function(e) {
+                            field.closest('.fileinput').find('.fileinput-preview img').attr("src", e.target.result);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            });
+        }
+
+        // Initialize file input handlers on page load
+        initializeFileInputHandlers();
+
+        function initializeValidation(isDraft) {
+            if ($('#observationadd').data('validator')) {
+                $('#observationadd').validate().destroy();
+            }
+
+            const rules = {
+                cont_company: {
                     required: true
                 },
-                assigner_desc: {
+                cont_location: {
                     required: true
                 },
-                obs_risk_id: {
+                cont_unit: {
                     required: true
                 },
-                obs_assigner_desc: {
+                cont_dept: {
                     required: true
                 },
-                assigner_description: {
+                obs_project_id: {
                     required: true
                 },
-                obs_hsse_type_id: {
-                    required: true
+            };
+
+            const messages = {
+                cont_company: {
+                    required: "Select Company"
                 },
-                'useeafterfix[]': {
-                    required: function() {
-                        // Check if we're in a section that requires images
-                        let requiresImage = $('.competency-details').is(':visible');
-                        if (!requiresImage) return true;
-                        
-                        // Check if at least one file is uploaded
-                        return $('input[name="useeafterfix[]"]').filter(function() {
-                            return this.value !== "";
-                        }).length > 0;
+                cont_location: {
+                    required: "Select Location"
+                },
+                cont_unit: {
+                    required: "Select Unit"
+                },
+                cont_dept: {
+                    required: "Select Department"
+                },
+                obs_project_id: {
+                    required: "Select Project"
+                },
+            };
+
+            if (!isDraft) {
+                Object.assign(rules, {
+                    obs_cat_id: {
+                        required: true
                     },
-                    extension: "jpg|jpeg|png|gif|bmp|pdf",
-                },
-                obs_hsse_es_type_id: {
-                    required: true
-                },
-            },
-            messages: {
-                obs_assigner_id: {
-                    required: "{{ __('Select Assignee') }}"
-                },
-                assigner_desc: {
-                    required: "{{ __('Remarks required') }}"
-                },
-                obs_risk_id: {
-                    required: "{{ __('Select Risk Rating') }}"
-                },
-                obs_assigner_desc: {
-                    required: "{{ __('Description required') }}"
-                },
-                assigner_description: {
-                    required: "{{ __('Description required') }}"
-                },
-                obs_hsse_type_id: {
-                    required: "{{ __('Reason required') }}"
-                },
-                'useeafterfix[]': {
-                    required: "{{ __('Image upload is required') }}",
-                    extension: "Please upload a valid file (jpg, jpeg, png, gif, bmp, pdf).",
-                },
-                obs_hsse_es_type_id: {
-                    required: "{{ __('Reason required') }}"
-                },
-            },
-            errorElement: 'span',
-            errorPlacement: function(error, element) {
-                error.addClass('invalid-feedback');
-                if (element.attr('name') === 'useeafterfix[]') {
-                    // For file inputs, place error in the fileuploaderror span
-                    element.closest('.form-input').find('.fileuploaderror').html(error);
-                } else {
+                    obs_date: {
+                        required: true
+                    },
+                    obs_type_id: {
+                        required: true
+                    },
+                                       obs_desc: {
+                        required: function() {
+                            const data = CKEDITOR.instances['obs_desc'].getData();
+                            const plainText = $('<div>').html(data).text().trim();
+                            return plainText.length === 0;
+                        },
+                        minlength: 5,
+                        maxlength: 600,
+                        normalizer: function(value) {
+                            const data = CKEDITOR.instances['obs_desc'].getData();
+                            return $('<div>').html(data).text().trim();
+                        }
+                    },
+                    obs_risk_id: {
+                        required: function() {
+                            return $('#obs_type_id').val() != 3;
+                        },
+                    },
+                });
+
+                Object.assign(messages, {
+                    obs_cat_id: {
+                        required: "Select HSE Category"
+                    },
+                    obs_date: {
+                        required: "Date of Observation is Required"
+                    },
+                    obs_type_id: {
+                        required: "Select Observation Type"
+                    },
+                    obs_desc: {
+                        required: "Observation Description is Required",
+                        minlength: "Minimum 5 characters required",
+                        maxlength: "Maximum 600 characters allowed",
+                    },
+                    obs_risk_id: {
+                        required: "Select Risk Rating"
+                    },
+                });
+            }
+
+            $('#observationadd').validate({
+                ignore: [],
+                rules: rules,
+                messages: messages,
+                errorElement: 'span',
+                errorPlacement: function(error, element) {
+                    error.addClass('invalid-feedback');
                     element.closest('.form-input').append(error);
-                }
-            },
-            highlight: function(element, errorClass, validClass) {
-                if (element.name !== "useeafterfix[]") {
+                },
+                highlight: function(element) {
                     $(element).addClass('is-invalid');
-                }
-            },
-            unhighlight: function(element, errorClass, validClass) {
-                if (element.name !== "useeafterfix[]") {
+                },
+                unhighlight: function(element) {
                     $(element).removeClass('is-invalid');
+                },
+                invalidHandler: function() {
+                    if (!isDraft) {
+                        validateAllFileInputs('Image is required');
+                    }
+                },
+                submitHandler: function(form) {
+
+                    let actionType = $("#action_type").val();
+
+                    if (actionType == 0) {
+                        form.submit();
+                        return;
+                    }
+
+                    Swal.fire({
+                        title: "Are you sure?",
+                        text: "Do you want to submit this form?",
+                        icon: "question",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            form.submit();
+                        }
+                    });
                 }
-            },
-            submitHandler: function(form) {
-                // Validate file inputs manually
-                if (!validateFileInputs()) {
-                    Swal.fire("Error", "Please upload all required images", "error");
-                    return false;
-                }
-                
-                // Show SweetAlert before submission
+            });
+
+            if (!isDraft) {
+                CKEDITOR.instances['obs_desc'].on('change', function() {
+                    $('#obs_desc').valid();
+                });
+            }
+        }
+
+        $("#drafted").on("click", function(e) {
+            e.preventDefault();
+
+            $('.useeafterfix').each(function() {
+                const field = $(this);
+                const errorSpan = field.closest('.form-group').find('.useeafterfix_error');
+                errorSpan.text('');
+                field.removeClass('invalid-input is-invalid');
+            });
+
+            initializeValidation(true);
+            if ($("#observationadd").valid()) {
+                $("#action_type").val(0);
+
                 Swal.fire({
-                    title: "Are you sure?",
-                    text: "Do you want to submit this form?",
-                    icon: "warning",
+                    title: "Save as Draft?",
+                    text: "Do you want to save this form as draft?",
+                    icon: "question",
                     showCancelButton: true,
                     confirmButtonColor: "#3085d6",
                     cancelButtonColor: "#d33",
-                    confirmButtonText: "Yes, submit it!"
+                    confirmButtonText: "Yes",
+                    cancelButtonText: "No"
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        for (let instance in CKEDITOR.instances) {
-                            CKEDITOR.instances[instance].updateElement();
-                        }
-                        form.submit();
+                        $("#observationadd").submit();
                     }
                 });
-            },
+            }
+        });
+
+        $(".submit-buttons").on("click", function(e) {
+            e.preventDefault();
+            initializeValidation(false);
+
+            if ($("#observationadd").valid() && validateAllFileInputs('Image is required')) {
+                $("#action_type").val(1);
+                $("#observationadd").submit();
+            }
+        });
+
+        $(document).on('click', '.addMorcerti', function(e) {
+            e.preventDefault();
+
+            let newFields = `
+                <div class="col-sm-4 mt-3">
+                    <span class="float-right removeCertinew"><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
+                    <div class="form-group form-input">
+                        <div class="fileinput fileinput-new" data-provides="fileinput">
+                            <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
+                                <img src="{{ asset('assets/images/photo.png') }}" />
+                            </div>
+                            <div style="margin-right: 5px;">
+                                <span class="btn-file" style="display: inline-block;">
+                                    <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
+                                    <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                    <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*"><br>
+                                    <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
+                                </span>
+                            </div>
+                        </div>
+                        <span class="error fileuploaderror"></span>
+                    </div>
+                </div>
+            `;
+
+            $('.competency-details .row').append(newFields);
+
+            initializeFileInputHandlers();
+
+            if ($.fn.select2) {
+                $('.select2').select2();
+            }
+        });
+
+        $(document).on('click', '.removeCertinew', function() {
+            $(this).closest('.col-sm-4').remove();
         });
     });
 </script>

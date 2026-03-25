@@ -963,7 +963,7 @@ class TrainingController extends Controller
 
                         if (empty($feedback_type)) {
 
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_image/' . $main_id . '/' . $emp_trng_id) . '" 
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
                                     title="Feedback Form">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
@@ -976,7 +976,7 @@ class TrainingController extends Controller
                                 </a>';
                         } elseif ($feedback_type == 1) {
 
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_image/' . $main_id . '/' . $emp_trng_id) . '" 
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
                                     title="Feedback Form">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
@@ -1073,7 +1073,7 @@ class TrainingController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Training.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1120,7 +1120,7 @@ class TrainingController extends Controller
             $view = view('trng.training.assignee_unique_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Training Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1235,7 +1235,6 @@ class TrainingController extends Controller
     public function SaveFeedbackImgae(Request $request)
     {
         try {
-
             $request->validate([
                 'training_id'    => 'required',
                 'employee_id'    => 'required',
@@ -1287,6 +1286,7 @@ class TrainingController extends Controller
                 'message' => 'Feedback data saved successfully'
             ]);
         } catch (\Exception $e) {
+            dd($e);
             return response()->json([
                 'status'  => false,
                 'message' => 'Feedback data cannot be saved',
@@ -1494,7 +1494,7 @@ class TrainingController extends Controller
 
                         if (empty($feedback_type)) {
 
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_image/' . $main_id . '/' . $emp_trng_id) . '" 
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
                                     title="Feedback Form">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
@@ -1507,7 +1507,7 @@ class TrainingController extends Controller
                                 </a>';
                         } elseif ($feedback_type == 1) {
 
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_image/' . $main_id . '/' . $emp_trng_id) . '" 
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
                                     title="Feedback Form">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
@@ -1643,7 +1643,7 @@ class TrainingController extends Controller
             $view = view('trng.training.assignee_other_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Training Employees.pdf";
+            $filename = "HSE Training Other Employees.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1736,7 +1736,7 @@ class TrainingController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Training.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1782,7 +1782,7 @@ class TrainingController extends Controller
             $view = view('trng.training.assignee_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Training Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

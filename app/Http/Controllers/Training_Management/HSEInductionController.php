@@ -1203,7 +1203,7 @@ class HSEInductionController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Induction.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1218,7 +1218,6 @@ class HSEInductionController extends Controller
 
         try {
             $allData = $this->hse_employee->exportdata($id);
-            // dd($allData);
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -1295,7 +1294,7 @@ class HSEInductionController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('HSE Induction.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1340,7 +1339,7 @@ class HSEInductionController extends Controller
             $view = view('trng.induction.assignee_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Induction Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1449,7 +1448,7 @@ class HSEInductionController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Induction.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Report.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1498,7 +1497,7 @@ class HSEInductionController extends Controller
             $view = view('trng.induction.report_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Induction.pdf";
+            $filename = "Report.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Assignee List')
-@section('pageurl', admin_url('trng/training/assigneelist'))
+@section('pageurl', admin_url('trng/tool/assigneelist'))
 @section('content')
 
 <div class="main-content app-content">

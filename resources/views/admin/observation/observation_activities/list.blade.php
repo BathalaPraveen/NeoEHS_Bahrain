@@ -318,9 +318,16 @@
                              remote: {
                             url: "{{ admin_url('type_of_activities/unique')}}",
                             type: 'post',
-                            data: {
-                                hse_cat: function() {
-                                    return $('#hse_cat').val();
+                          
+                             data: {
+                                hse_type: function() {
+                                    return $('#hse_type').val();
+                                },
+                                edit_hse_type: function() {
+                                    return $('#edit_hse_type').val();
+                                },
+                                edit_id: function() {
+                                    return $('#edit_id').val();
                                 },
                                 _token: '{{ csrf_token() }}'
 

@@ -136,7 +136,7 @@
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Observation Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">Observation View</li>
+                        <li class="breadcrumb-item active" aria-current="page">View Observation </li>
                     </ol>
                 </nav>
             </div>
@@ -151,7 +151,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Observation View</h5>
+                                        <h5 class="card-title">View Observation </h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('observation/list') }}"></x-button-back>
@@ -395,7 +395,7 @@
                                                         {{-- PDF --}}
                                                         @elseif ($extension === 'pdf')
                                                         <a href="{{ $fileFullpath }}" target="_blank">
-                                                           
+
                                                             <p class="mt-2 mb-0">View PDF</p>
                                                         </a>
 
@@ -505,7 +505,7 @@
                                 @if ($getObsApproval->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">EPC E&S Manager Approval Log Details</h5>
+                                        <h5 style="color:#fff;">Verifier Approval Log Details</h5>
                                     </div>
                                     @foreach ($getObsApproval as $approval)
                                     <div class="log-section">
@@ -597,11 +597,10 @@
                                 </div>
                                 @endif
 
-                                <!-- PC/OE - HSSE Manager Approval Log Details -->
-                                @if ($observationData->obs_app_status == 3 ||$observationData->obs_app_status == 3 || $observationData->obs_app_status == 10|| $observationData->obs_app_status == 9)
+                                @if (in_array($observationData->obs_app_status, [3, 9, 10]) && $getObsfinalApproval->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">PC/OE - HSSE Manager Approval Log Details</h5>
+                                        <h5 style="color:#fff;">Approver - Approval Log Details</h5>
                                     </div>
                                     @foreach ($getObsfinalApproval as $finalapproval)
                                     <div class="log-section">
@@ -646,12 +645,13 @@
                                 </div>
                                 @endif
 
-                                <!-- PC/OE - HSSE Manager Approve Details -->
                                 @if ( (in_array((int) $user_type, $obsPermission['view_supadmin']) ||
-                                in_array((int) $user_type, $obsPermission['view_ad']))
-                                && ($observationData->obs_app_status == 9)) <div class="p-4 border rounded" style="margin-bottom:20px;">
+                                in_array((int) $user_type, $obsPermission['view_ad']) ||
+                                in_array((int) $user_type, $obsPermission['approve']))
+                                && ($observationData->obs_app_status == 9))
+                                <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">PC/OE - HSSE Manager Approve Details</h5>
+                                        <h5 style="color:#fff;">Approver - Approve Details</h5>
                                     </div>
 
                                     <div class="row g-3">
@@ -683,9 +683,11 @@
                                     <input type="hidden" name="aisi_desc" value="{{ $observationData->obs_assigner_desc }}">
                                     <input type="hidden" name="aisi_target_date" value="{{ \Carbon\Carbon::parse($observationData->obs_final_tar_date_time)->format('Y-m-d') }}">
 
-                                    <div class="btn-submit-section">
+                                    <div class="btn-submit-section text-center">
                                         <input type="hidden" name="editobtype" value="{{ $observationData->obs_type_id}}" />
-                                        <input type="submit" class="btn btn-success" name="approve" value="Approve" />
+
+                                        <input type="submit" class="btn btn-success me-2" name="approve" value="Approve" />
+
                                         <input type="submit" class="btn btn-danger" name="reject" value="Reject" />
                                     </div>
                                 </div>
@@ -693,12 +695,12 @@
 
                                 <!-- EPC E&S Manager Approve Details -->
                                 @if (
-                                (in_array((int) $user_type, $obsPermission['approve']) || in_array((int) $user_type, $obsPermission['plant_head']) ||
+                                (in_array((int) $user_type, $obsPermission['verifier']) || in_array((int) $user_type, $obsPermission['view_ad']) ||
                                 in_array((int) $user_type, $obsPermission['view_supadmin'])) &&
                                 ($observationData->obs_app_status == 5 || $observationData->obs_app_status == 10))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">EPC E&S Manager Approve Details</h5>
+                                        <h5 style="color:#fff;">Verifier Approve Details</h5>
                                     </div>
                                     <div class="row g-3">
                                         <div class="col-md-4 form-input">
@@ -729,7 +731,7 @@
                                     <input type="hidden" name="aisi_desc" value="{{ $observationData->obs_assigner_desc }}">
                                     <input type="hidden" name="aisi_target_date" value="{{ \Carbon\Carbon::parse($observationData->obs_final_tar_date_time)->format('Y-m-d') }}">
 
-                                    <div class="btn-submit-section">
+                                    <div class="btn-submit-section text-center">
                                         <input type="hidden" name="editobtype" value="{{ $observationData->obs_type_id}}" />
                                         <input type="submit" class="btn btn-success" name="approve" value="Approve" />
                                         <input type="submit" class="btn btn-danger" name="reject" value="Reject" />
@@ -777,7 +779,7 @@
                                 )
 
                                 )
-                                <div class="btn-submit-section">
+                                <div class="btn-submit-section text-center">
                                     <x-button-submit class="submit"></x-button-submit>
                                 </div>
                                 @endif
@@ -793,6 +795,12 @@
 @stop
 @push('script')
 <script type="text/javascript">
+    $(document).ready(function() {
+        $.validator.addMethod("noLeadingSpaces", function(value, element) {
+            return value.trim().length >= 3;
+        }, "Please enter at least 3 characters");
+    });
+
     function dateData() {
         $(".datepicker").datepicker({
             autoclose: true,
@@ -805,21 +813,21 @@
 
     function validateFileInputs() {
         let isValid = true;
-        
+
         $('input[name="useeafterfix[]"]').each(function() {
             let field = $(this);
             let errorSpan = field.closest('.form-input').find('.fileuploaderror');
-            
+
             errorSpan.text('');
             field.removeClass('is-invalid');
-            
+
             if (!field.val()) {
                 errorSpan.text('Image upload is required').addClass('text-danger');
                 field.addClass('is-invalid');
                 isValid = false;
             }
         });
-        
+
         return isValid;
     }
 
@@ -829,13 +837,13 @@
             let field = $(this);
             let previewImg = field.closest('.fileinput').find('.fileinput-preview img');
             let errorSpan = field.closest('.form-input').find('.fileuploaderror');
-            
+
             errorSpan.text('');
             field.removeClass('is-invalid');
 
             if (file) {
                 if (file.type.match('image.*')) {
-                    
+
                     let reader = new FileReader();
                     reader.onload = function(e) {
                         previewImg.attr("src", e.target.result);
@@ -846,7 +854,7 @@
                 } else {
                     $(this).val('');
                     previewImg.attr("src", "{{ asset('assets/images/photo.png') }}");
-                    
+
                     Swal.fire({
                         icon: 'error',
                         title: 'Error',
@@ -884,7 +892,7 @@
         </div>
     `;
         $('.competency-details .row').append(newFields);
-        
+
         initializeFileInputHandlers();
     });
 
@@ -894,7 +902,7 @@
 
     $(document).ready(function() {
         initializeFileInputHandlers();
-        
+
         dateData();
         setTargetDate();
 
@@ -924,7 +932,7 @@
             $('#obs_assigner_target_date').datepicker('update', formattedDate);
             $('#obs_assigner_target_date_hidden').val(formattedDate)
         }
-        
+
         $('#obs_risk_id').on('change', function() {
             setTargetDate();
         });
@@ -932,25 +940,75 @@
         $('#observationView').validate({
             ignore: [],
             rules: {
-                obs_assigner_id: { required: true },
-                assigner_desc: { required: true },
-                obs_risk_id: { required: true },
-                obs_assigner_desc: { required: true },
-                assigner_description: { required: true },
-                obs_hsse_type_id: { required: true },
-                obs_hsse_es_type_id: { required: true },
-                'useeafterfix[]': { required: true },
+                obs_assigner_id: {
+                    required: true
+                },
+                assigner_desc: {
+                    required: true,
+                    noLeadingSpaces: true
+
+                },
+                obs_risk_id: {
+                    required: true
+                },
+                obs_assigner_desc: {
+                    required: true,
+                    noLeadingSpaces: true
+
+                },
+                assigner_description: {
+                    required: true,
+                    noLeadingSpaces: true
+
+                },
+                obs_hsse_type_id: {
+                    required: true,
+                    noLeadingSpaces: true
+
+                },
+                obs_hsse_es_type_id: {
+                    required: true,
+                    noLeadingSpaces: true
+
+                },
+                'useeafterfix[]': {
+                    required: true
+                },
             },
             messages: {
-                obs_assigner_id: { required: "{{ __('Select Assignee') }}" },
-                assigner_desc: { required: "{{ __('Remarks required') }}" },
-                obs_risk_id: { required: "{{ __('Select Risk Rating') }}" },
-                obs_assigner_desc: { required: "{{ __('Description required') }}" },
-                assigner_description: { required: "{{ __('Description required') }}" },
-                obs_hsse_type_id: { required: "{{ __('Reason required') }}" },
-                obs_hsse_es_type_id: { required: "{{ __('Reason required') }}" },
-                'useeafterfix[]':{
-                    required:"{{'image is required'}}"
+                obs_assigner_id: {
+                    required: "{{ __('Select Assignee') }}"
+                },
+                assigner_desc: {
+                    required: "{{ __('Remarks required') }}",
+                    noLeadingSpaces: "Please enter at least 3 characters"
+
+                },
+                obs_risk_id: {
+                    required: "{{ __('Select Risk Rating') }}"
+                },
+                obs_assigner_desc: {
+                    required: "{{ __('Description required') }}",
+                    noLeadingSpaces: "Please enter at least 3 characters"
+
+                },
+                assigner_description: {
+                    required: "{{ __('Description required') }}",
+                    noLeadingSpaces: "Please enter at least 3 characters"
+
+                },
+                obs_hsse_type_id: {
+                    required: "{{ __('Reason required') }}",
+                    noLeadingSpaces: "Please enter at least 3 characters"
+
+                },
+                obs_hsse_es_type_id: {
+                    required: "{{ __('Reason required') }}",
+                    noLeadingSpaces: "Please enter at least 3 characters"
+
+                },
+                'useeafterfix[]': {
+                    required: "{{'image is required'}}"
                 }
             },
             errorElement: 'span',
@@ -964,7 +1022,7 @@
             unhighlight: function(element) {
                 $(element).removeClass('is-invalid');
             },
-             submitHandler: function(form) {
+            submitHandler: function(form) {
                 for (instance in CKEDITOR.instances) {
                     CKEDITOR.instances[instance].updateElement();
                 }

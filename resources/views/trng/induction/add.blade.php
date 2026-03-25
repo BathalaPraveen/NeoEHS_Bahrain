@@ -69,7 +69,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title"> HSE Induction Add</h5>
+                                        <h5 class="card-title"> Add HSE Induction </h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/hse/list') }}"></x-button-back>
@@ -584,11 +584,17 @@
                 Object.assign(rules, {
                     tr_conducted_by: {
                         required: true,
-                        minlength: 3
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     tr_title: {
                         required: true,
-                        minlength: 3
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     start_date: {
                         required: true
@@ -606,12 +612,15 @@
                     },
                     tr_venue_desc: {
                         required: true,
-                        minlength: 5
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
 
                     faculty_name: {
                         required: true,
-                        minlength: 5
+                        minlength: 3
                     },
                     "empunit[]": {
                         required: true
@@ -628,6 +637,7 @@
                     tr_conducted_by: {
                         required: "Enter Faculty Nmae",
                         minlength: "Minimum 3 characters"
+
                     },
                     start_date: {
                         required: "Select Start Date"
@@ -643,15 +653,17 @@
                     },
                     faculty_name: {
                         required: "Enter Faculty Name",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters"
                     },
                     tr_venue_desc: {
                         required: "Enter Venue",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters"
+
                     },
                     tr_title: {
                         required: "Enter Induction Title",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters"
+
                     },
                     "empunit[]": "Select at least one Unit",
                     "tr_emp_des[]": "Select at least one Designation",
@@ -700,7 +712,7 @@
 
             if ($("#hseadd").valid()) {
                 $("#action_type").val(0);
-                $("#hseadd").submit();
+                showSwal(this, document.getElementById('hseadd'));
             }
         });
 

@@ -531,6 +531,8 @@
                 loadEmployeeDetails($row, employee);
             }
         });
+
+      
     });
     $(document).ready(function() {
 
@@ -987,12 +989,18 @@
 
             if (!isDraft) {
                 Object.assign(rules, {
-                    tr_conducted_by: {
-                        required: true,
-                    },
                     tr_title: {
                         required: true,
-                    },
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },                    },
+                    tr_conducted_by: {
+                        required: true,
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },                    },
                     start_date: {
                         required: true
                     },
@@ -1005,17 +1013,24 @@
                     end_time: {
                         required: true,
                         greaterThanStartTime: true
-
                     },
                     tr_venue_desc: {
                         required: true,
-                        minlength: 5
-                    }
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },                    }
                 });
 
                 Object.assign(messages, {
-                    tr_title: "Enter Meeting Title",
-                    tr_conducted_by: "Enter Faculty Name",
+                    tr_title: {
+                        required: "Enter Meeting Title",
+                        minlength: "Minimum 3 characters",
+                    },
+                    tr_conducted_by: {
+                        required: "Enter Faculty Name",
+                        minlength: "Minimum 3 characters",
+                    },
                     start_date: "Select Start Date",
                     end_date: "Select End Date",
                     start_time: "Select Start Time",
@@ -1023,7 +1038,10 @@
                         required: "Select End Time",
                         greaterThanStartTime: "End Date/Time must be greater than Start Date/Time"
                     },
-                    tr_venue_desc: "Enter Venue"
+                    tr_venue_desc: {
+                        required: "Enter Venue",
+                        minlength: "Minimum 3 characters",
+                    }
                 });
             }
 
@@ -1085,9 +1103,11 @@
                 $(this).find('input[name^="vst_name"]').rules('add', {
                     required: true,
                     minlength: 3,
-                    messages: {
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },                    messages: {
                         required: "Enter Employee Name",
-                        minlength: "Minimum 3 characters"
+                        minlength: "Minimum 3 characters",
                     }
                 });
             });
@@ -1103,7 +1123,7 @@
 
             if ($('#trainingadd').valid()) {
                 $('#action_type').val(1);
-                $('#trainingadd').submit();
+                showSwal(this, document.getElementById('trainingadd'));
             }
         });
 
@@ -1115,7 +1135,7 @@
 
             if ($('#trainingadd').valid()) {
                 $('#action_type').val(0);
-                $('#trainingadd').submit();
+                showSwal(this, document.getElementById('trainingadd'));
             }
         });
 

@@ -7,6 +7,7 @@
             border: 1px solid red;
         }
 
+        
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
@@ -174,9 +175,14 @@
             }
         },
         errorElement: 'span',
-        errorPlacement: function (error, element) {
+         errorPlacement: function (error, element) {
             error.addClass('invalid-feedback');
-            error.insertAfter(element);
+            
+            if (element.hasClass('select2') || element.is('select')) {
+                error.insertAfter(element.next('.select2-container'));
+            } else {
+                error.insertAfter(element);
+            }
         },
         highlight: function (element) {
             $(element).addClass('is-invalid');
@@ -194,20 +200,21 @@
 
         let inputName = `sub_cat[${id}]`;
 
-        let inputGroup = `
-            <div class="col-md-12 mt-3 subcat-box">
-                <div class="d-flex gap-2">
-                    <div class="flex-grow-1">
-                        <input type="text" name="${inputName}"
-                            class="form-control subcat-field"
-                            placeholder="Enter Subcategory">
-                    </div>
-                    <button type="button" class="btn btn-danger delete-subcat">
-                        <i class="fa fa-trash"></i>
-                    </button>
-                </div>
+       // In your add more function, update the delete button HTML:
+let inputGroup = `
+    <div class="col-md-12 mt-3 subcat-box">
+        <div class="d-flex gap-2">
+            <div class="flex-grow-1">
+                <input type="text" name="${inputName}"
+                    class="form-control subcat-field"
+                    placeholder="Enter Subcategory">
             </div>
-        `;
+            <button type="button" class="btn btn-danger delete-subcat" style="height: 38px;">
+                <i class="fa fa-trash"></i>
+            </button>
+        </div>
+    </div>
+`;
 
         $('#subcat-section').append(inputGroup);
 

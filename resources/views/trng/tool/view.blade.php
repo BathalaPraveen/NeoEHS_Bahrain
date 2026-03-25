@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'View Toolbox Talk Meeting')
-@section('pageurl', admin_url('trng/training/view'))
+@section('pageurl', admin_url('trng/training/list'))
 
 @section('style')
 <style>

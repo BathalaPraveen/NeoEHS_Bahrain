@@ -204,21 +204,26 @@ class Observation_Category extends Controller
         }
     }
 
+  
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-            $hse_cat = $request->hse_cat;
-            $id = $request->id;
-            if ($id == '') {
-                $record = $this->observation_category->uniqueCheck($hse_cat);
+
+            $hse_cat = trim($request->hse_cat);
+            $edit_hse_cat = trim($request->edit_hse_cat);
+            $editId = $request->edit_id;
+
+            if (empty($editId)) {
+                $exists = $this->observation_category->where('hse_cat', $hse_cat)->exists();
             } else {
-                $id = decryptId($id);
-                $record = $this->observation_category->ExistuniqueCheck($hse_cat, $id);
+                $id = decryptId($editId);
+
+                $exists = $this->observation_category->where('hse_cat', $edit_hse_cat)
+                    ->where('hse_id', '!=', $id)
+                    ->exists();
             }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return Response::json(true);
+
+            return response()->json(!$exists);
         }
     }
 

@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'View Visitor Induction')
-@section('pageurl', admin_url('trng/visitor/view'))
+@section('pageurl', admin_url('trng/visitor/list'))
 
 @section('style')
 <style>
@@ -46,7 +46,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Visitor Induction</h5>
+                                        <h5 class="card-title">View Visitor Induction</h5>
                                     </div>
                                     <div class="ms-auto">
 

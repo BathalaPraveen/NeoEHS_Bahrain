@@ -52,7 +52,7 @@
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Training Management</li>
                         <li class="breadcrumb-item" aria-current="page">Visitor Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">Induction Edit</li>
+                        <li class="breadcrumb-item active" aria-current="page">Edit Visitor Induction</li>
                     </ol>
                 </nav>
             </div>
@@ -69,7 +69,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Induction Edit</h5>
+                                        <h5 class="card-title">Edit Visitor Induction</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/visitor/list') }}"></x-button-back>
@@ -587,6 +587,7 @@
                 $('#visitoredit').validate().destroy();
             }
 
+
             var validator = $('#visitoredit').validate({
                 ignore: [],
                 errorElement: 'span',
@@ -636,7 +637,10 @@
                 Object.assign(rules, {
                     vst_conducted_by: {
                         required: true,
-                        minlength: 3
+                        minlength: 3,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     start_date: {
                         required: true
@@ -654,18 +658,26 @@
                     },
                     vst_venue_desc: {
                         required: true,
-                        minlength: 5
+                        minlength: 3,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+
                     },
                     vst_induction_desc: {
                         required: true,
-                        minlength: 5
+                        minlength: 3,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     }
                 });
 
                 Object.assign(messages, {
                     vst_conducted_by: {
                         required: "Enter Induction Conducted By",
-                        minlength: "Minimum 3 characters"
+                        minlength: "Minimum 3 characters",
+
                     },
                     start_date: {
                         required: "Select Start Date"
@@ -681,11 +693,15 @@
                     },
                     vst_venue_desc: {
                         required: "Enter Venue Description",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters",
+
+
                     },
                     vst_induction_desc: {
                         required: "Enter Induction Description",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters",
+
+
                     }
                 });
             }
@@ -699,13 +715,15 @@
                     $(this).rules("add", {
                         required: true,
                         minlength: 3,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                         messages: {
                             required: "Visitor Name is required",
-                            minlength: "Visitor Name must be at least 3 characters"
+                            minlength: "Minimum 3 characters",
                         }
                     });
                 });
-
                 $('input[name^="signatureUploaded"]').each(function() {
                     $(this).rules("remove");
 
@@ -750,7 +768,10 @@
                             required: true,
                             minlength: 3,
                             messages: {
-                                required: "Enter Remarks"
+                                required: "Enter Remarks",
+                                normalizer: function(value) {
+                                    return $.trim(value);
+                                },
                             }
                         });
                     }
@@ -764,7 +785,7 @@
 
             if ($("#visitoredit").valid()) {
                 $("#action_type").val(0);
-                $("#visitoredit").submit();
+                showSwal(this, document.getElementById('visitoredit'));
             }
         });
 
@@ -774,14 +795,10 @@
 
             if ($("#visitoredit").valid()) {
                 $("#action_type").val(1);
-                $("#visitoredit").submit();
+                showSwal(this, document.getElementById('visitoredit'));
             }
         });
-        let rowCount = {
-            {
-                count($visitorDetails)
-            }
-        };
+        let rowCount = {{count($visitorDetails)}};
         $(document).on('click', '.addPersonInter', function() {
             rowCount++;
 

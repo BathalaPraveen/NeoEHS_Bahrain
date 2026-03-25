@@ -593,7 +593,10 @@
                 Object.assign(rules, {
                     vst_conducted_by: {
                         required: true,
-                        minlength: 3
+                        minlength: 3,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     start_date: {
                         required: true
@@ -611,18 +614,26 @@
                     },
                     vst_venue_desc: {
                         required: true,
-                        minlength: 5
+                        minlength: 3,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+
                     },
                     vst_induction_desc: {
                         required: true,
-                        minlength: 5
+                        minlength: 3,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     }
                 });
 
                 Object.assign(messages, {
                     vst_conducted_by: {
                         required: "Enter Induction Conducted By",
-                        minlength: "Minimum 3 characters"
+                        minlength: "Minimum 3 characters",
+
                     },
                     start_date: {
                         required: "Select Start Date"
@@ -638,11 +649,12 @@
                     },
                     vst_venue_desc: {
                         required: "Enter Venue Description",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters",
+
                     },
                     vst_induction_desc: {
                         required: "Enter Induction Description",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters",
                     }
                 });
             }
@@ -651,18 +663,19 @@
             validator.settings.messages = messages;
 
             if (!isDraft) {
-
                 $('input[name^="vst_name"]').each(function() {
                     $(this).rules("add", {
                         required: true,
                         minlength: 3,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                         messages: {
                             required: "Visitor Name is required",
-                            minlength: "Visitor Name must be at least 3 characters"
+                            minlength: "Minimum 3 characters",
                         }
                     });
                 });
-
 
                 $('input[name^="signatureUploaded"]').each(function() {
 
@@ -704,8 +717,11 @@
                         $(this).rules("add", {
                             required: true,
                             minlength: 3,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
                             messages: {
-                                required: "Enter Remarks"
+                                required: "Enter Remarks",
                             }
                         });
                     }
@@ -719,7 +735,7 @@
 
             if ($("#visitoradd").valid()) {
                 $("#action_type").val(0);
-                $("#visitoradd").submit();
+                showSwal(this, document.getElementById('visitoradd'));
             }
         });
 

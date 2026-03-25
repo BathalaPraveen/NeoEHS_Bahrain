@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'View HSE Induction')
-@section('pageurl', admin_url('trng/hse/view'))
+@section('pageurl', admin_url('trng/hse/list'))
 
 @section('style')
 <style>
@@ -26,7 +26,7 @@
                         </li>
                         <li class="breadcrumb-item">Training Management</li>
                         <li class="breadcrumb-item">HSE Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">HSE Induction view</li>
+                        <li class="breadcrumb-item active" aria-current="page">View HSE Induction</li>
                     </ol>
                 </nav>
             </div>
@@ -46,7 +46,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">HSE Induction</h5>
+                                        <h5 class="card-title">View HSE Induction</h5>
                                     </div>
                                     <div class="ms-auto">
 

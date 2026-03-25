@@ -108,10 +108,14 @@ class Observation_Model extends Model
                     $query->orWhere(OBS_MAIN . '.obs_assigner_id', $userid)
                         ->orWhere(OBS_MAIN . '.obs_reporter_id', $userid);
                 });
+        } elseif (in_array($user_type, $obsPermission['verifier'])) {
+            $query->where(OBS_MAIN . '.obs_status', 1)
+                ->orWhere(OBS_MAIN . '.obs_assigner_id', $userid)->whereIn(OBS_MAIN . '.obs_app_status', [5, 9, 10, 7]);
         } elseif (in_array($user_type, $obsPermission['approve'])) {
             $query->where(OBS_MAIN . '.obs_status', 1)
-                ->whereIn(OBS_MAIN . '.obs_app_status', [5, 9, 10,7]);
-        }  else {
+            ->orWhere(OBS_MAIN . '.obs_assigner_id', $userid)   
+                ->whereIn(OBS_MAIN . '.obs_app_status', [9, 10,]);
+        } else {
             $query->where(OBS_MAIN . '.obs_status', '1')
                 ->where(OBS_MAIN . '.obs_reporter_id', $userid);
         }
@@ -182,6 +186,7 @@ class Observation_Model extends Model
 
             $query->where(OBS_MAIN . '.created_at', '<=', $endDate);
         }
+
         // Status filters
         if ($request->has('obs_app_status') && ($request->obs_app_status || $request->obs_app_status == '0')) {
             $query->where(OBS_MAIN . '.obs_app_status', decryptId($request->obs_app_status));
