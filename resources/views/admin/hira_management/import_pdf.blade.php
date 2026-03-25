@@ -48,13 +48,14 @@
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ $value->activity_details ?? '-' }}
                 </td>
+                 <td style='padding: 7px;border: 0.5px solid'>
+                    {{ Displaydatetimeformat($value->reported_datetime) }}
+                </td>
                 <td style='padding: 7px;border: 0.5px solid'>
 
                     {{ strip_tags($hira_status[$value->hirarc_flow_status]) ?? '-' }}
                 </td>
-                <td style='padding: 7px;border: 0.5px solid'>
-                    {{ Displaydatetimeformat($value->reported_datetime) }}
-                </td>
+
 
             </tr>
             @php

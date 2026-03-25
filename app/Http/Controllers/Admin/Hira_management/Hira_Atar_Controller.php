@@ -268,7 +268,7 @@ public function view(Request $request)
             }
             $header = [
                 __("common.sno"),
-                'Hira Atar ID',
+                'HIRA Atar ID',
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
@@ -289,8 +289,8 @@ public function view(Request $request)
                 $export[] =  $data->unit_name;
                 $export[] =  $data->department_name;
                 $export[] =  $data->responsibe_person_name;
-                $export[] =  Displaydatetimeformat($data->atar_final_tar_date_time) ;
-                $export[] =  Displaydatetimeformat($data->atar_report_datetime);
+                $export[] =  Displaydateformat($data->atar_assign_hod_date) ?? '-' ;
+                $export[] =  Displaydatetimeformat($data->atar_report_datetime)?? '-' ;
                 $text = strip_tags($Hira_atar_status[$data->atar_app_status]);
                 $export[] = substr($text, 0, 50);
                 $exportData[] = $export;
@@ -315,7 +315,7 @@ public function view(Request $request)
             }
             $header = [
                 __("common.sno"),
-                'Hira Atar ID',
+                'HIRA Atar ID',
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
@@ -328,7 +328,7 @@ public function view(Request $request)
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Hira ATAR Details",
+                'pagetitle' => "HIRA ATAR Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
