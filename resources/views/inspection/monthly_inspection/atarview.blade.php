@@ -184,7 +184,8 @@
                                                             <td style="width: 20%; text-align: left;"><b>Project</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
-                                                                {{ $insAtarData->insp_project_id }}
+                                                                 {{ isset($insAtarData->insp_project_id) ? getProject($insAtarData->insp_project_id) : '-' }}
+                                                             
                                                             </td>
                                                             <td style="width: 20%; text-align: left;"><b>Category</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
@@ -550,7 +551,7 @@
                                 @if ($getObsApproval->isNotEmpty())
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>EPC E&S Manager Approval Log Details</h5>
+                                            <h5>Approval Log Details</h5>
                                         </div>
                                         @foreach ($getObsApproval as $approval)
                                             <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
@@ -667,7 +668,7 @@
                                                 <div class="col-md-12 competency-details">
                                                     <div class="row">
                                                         <div class="col-md-4 mt-2">
-                                                            <label class="mb-2">Image Upload</label>
+                                                            <label class="mb-2">Uploads</label>
                                                             <div class="form-group form-input">
                                                                 <div class="fileinput fileinput-new"
                                                                     data-provides="fileinput">
@@ -807,7 +808,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew"><i class="fa fa-trash"></i></span>
+              <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">

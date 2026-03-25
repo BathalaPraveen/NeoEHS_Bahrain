@@ -49,7 +49,7 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="basic-form">
-                                            <form method="POST" id="policy_assign_form"
+                                            <form method="POST" id="policyassignform"
                                                 action="{{ admin_url('policy/assignpolicy/add/submit') }}"enctype="multipart/form-data">
                                                 @csrf
                                                 <div>
@@ -237,8 +237,8 @@
                                                 </div>
                                         </div>
                                         <hr>
-                                        <div class="submit-button" style="text-align: right;">
-                                            <x-button-submit class="submit-buttons"></x-button-submit>
+                                        <div class="submit-buttons" style="text-align: center;">
+                                            <x-button-submit class="submit"></x-button-submit>
                                         </div>
                                         </form>
                                     </div>
@@ -434,10 +434,10 @@
             }
         });
         $(document).ready(function() {
-            $(document).on('submit', '#policy_assign_form', function(e) {
-                e.preventDefault();
-            });
-            $('#policy_assign_form').validate({
+            // $(document).on('submit', '#policyassignform', function(e) {
+            //     e.preventDefault();
+            // });
+            $('#policyassignform').validate({
                 rules: {
                     cont_company: {
                         required: true,
@@ -519,15 +519,43 @@
                 unhighlight: function(element, errorClass, validClass) {
                     $(element).removeClass('is-invalid');
                 },
-                 submitHandler: function(form) {
-                    if ($(form).valid()) {
-
-                        form
-                            .submit();
-                    }
-                    return false;
-                }
+                // submitHandler: function(form) {
+                //     if ($(form).valid()) {
+                //         form
+                //             .submit();
+                //     }
+                //     return false;
+                // }
             });
         });
+        $(document).on('submit', '#policyassignform', function(e) {
+
+    e.preventDefault(); // stop normal submit
+
+    const form = this;
+
+    // run validation manually
+    if (!$(form).valid()) {
+        return;
+    }
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "Do you want to submit?",
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#0cac1a',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+            form.submit(); // final submit
+        }
+
+    });
+
+});
     </script>
 @endpush

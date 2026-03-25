@@ -553,9 +553,9 @@
             }
         });
         $(document).ready(function() {
-            $(document).on('submit', '#policy_form', function(e) {
-                e.preventDefault();
-            });
+            // $(document).on('submit', '#policy_form', function(e) {
+            //     e.preventDefault();
+            // });
             $('#policy_form').validate({
                 rules: {
                     cont_company: {
@@ -638,14 +638,42 @@
                 unhighlight: function(element, errorClass, validClass) {
                     $(element).removeClass('is-invalid');
                 },
-                submitHandler: function(form) {
-                    if ($(form).valid()) {
-                        form
-                            .submit();
-                    }
-                    return false;
-                }
+                // submitHandler: function(form) {
+                //     if ($(form).valid()) {
+                //         form
+                //             .submit();
+                //     }
+                //     return false;
+                // }
             });
+        });
+        $(document).on('submit', '#policy_form', function(e) {
+
+            e.preventDefault();
+
+            const form = this;
+
+            if (!$(form).valid()) {
+                return;
+            }
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to update?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0cac1a',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No'
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+
+            });
+
         });
     </script>
 @endpush

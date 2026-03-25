@@ -179,6 +179,21 @@ class Audit_CA_Model extends Model
                 (int)$request->dashboard_month
             );
         }
+         if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
+            $startDate = Carbon::parse( $request->dashboard_start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_CA . '.created_at', '>=', $startDate);
+        }
+
+        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
+            $endDate = Carbon::parse( $request->dashboard_end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_CA . '.created_at', '<=', $endDate);
+        }
         $org_total_counts = $query->count();
 
         $query->orderBy(AUD_CA . '.nc_id', 'DESC');
@@ -301,6 +316,21 @@ class Audit_CA_Model extends Model
                 AUD_CA . '.created_at',
                 (int)$request->dashboard_month
             );
+        }
+        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
+            $startDate = Carbon::parse( $request->dashboard_start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_CA . '.created_at', '>=', $startDate);
+        }
+
+        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
+            $endDate = Carbon::parse( $request->dashboard_end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_CA . '.created_at', '<=', $endDate);
         }
         $query->orderBy(AUD_CA . '.nc_id', 'DESC');
         return $query->get();

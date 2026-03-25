@@ -86,7 +86,7 @@
                                     placeholder="Enter The Category">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -110,7 +110,7 @@
                             <label class="form-label require">Category</label>
                             <input type="text" name="edit_category" id="edit_category" class="form-control">
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>

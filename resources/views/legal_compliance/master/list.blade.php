@@ -85,7 +85,7 @@
                                     placeholder="Enter Type Of Legal Compliance">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -109,7 +109,7 @@
                             <label class="form-label require">Type of Legal Compliance</label>
                             <input type="text" name="edit_type_com" id="edit_type_com" class="form-control">
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>

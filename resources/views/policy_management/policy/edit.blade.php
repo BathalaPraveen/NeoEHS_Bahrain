@@ -174,7 +174,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                    
+
                                                 <div>
                                                     <div class="row g-3 border rounded m-2 my-2 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
@@ -449,7 +449,7 @@
                                                     </div>
                                                 </div>
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <x-button-submit class="submit"></x-button-submit>
                                                 </div>
                                             </form>

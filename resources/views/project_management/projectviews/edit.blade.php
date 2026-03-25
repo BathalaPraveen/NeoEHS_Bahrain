@@ -294,7 +294,7 @@
 
             }, "Minimum 5 characters required");
             $.validator.addMethod("ckmaxlength", function(value, element, param) {
-                let data = CKEDITOR.instances['project_description'].getData();
+                let data = CKEDITOR.instances['project_decription'].getData();
                 let text = $('<div>').html(data).text().trim();
                 return text.length <= param;
             }, "Maximum 600 characters allowed");

@@ -387,7 +387,11 @@ $(document).ready(function() {
             cont_location: { required: true },
             cont_unit: { required: true },
             cont_dept: { required: true },
-            vendor_name: { required: true },
+            vendor_name: { required: true,
+                normalizer: function(value) {
+                    return $.trim(value);
+                }
+             },
             main_category_id: { required: true }
         },
         messages: {

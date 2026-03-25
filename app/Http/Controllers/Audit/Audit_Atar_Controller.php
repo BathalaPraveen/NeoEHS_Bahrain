@@ -156,6 +156,8 @@ class Audit_Atar_Controller extends Controller
             'company' => $request->get('company'),
             'location' => $request->get('location'),
             'unit' => $request->get('unit'),
+            'start_date' => $request->get('start_date'),
+            'end_date' => $request->get('end_date'),
         );
         return view('audit_management.atar.list', $data);
     }
