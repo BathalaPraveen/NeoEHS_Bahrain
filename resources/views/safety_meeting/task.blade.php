@@ -375,7 +375,7 @@
                                                 <div class="card-body">
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label ">Create New MOM</label>
+                                                            <label class="form-label require">Create New MOM</label>
                                                             <textarea name="mintue_of_meet" id="mintue_of_meet">{{ old('mintue_of_meet', $mom ?? '') }}</textarea>
                                                         </div>
                                                     </div>

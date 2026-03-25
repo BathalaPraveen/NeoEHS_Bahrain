@@ -117,8 +117,11 @@ if (!function_exists('Displaydatetimeformat')) {
 
     function Displaydatetimeformat($date)
     {
-
-        return date('d-m-Y H:i:s', strtotime($date));
+        if ($date != null) {
+            return date('d-m-Y H:i:s', strtotime($date));
+        } else {
+            return '';
+        }
     }
 }
 
