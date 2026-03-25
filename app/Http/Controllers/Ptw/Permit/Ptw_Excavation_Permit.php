@@ -89,13 +89,13 @@ class Ptw_Excavation_Permit extends Controller
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('ptw_report_datetime', function ($row) {
-                            return Displaydateformat($row->ptw_report_datetime);
+                            return Displaydatetimeformat($row->ptw_report_datetime);
                         })
                         ->addColumn('ptw_review_datetime', function ($row) {
-                            return Displaydateformat($row->ptw_review_datetime);
+                            return Displaydatetimeformat($row->ptw_review_datetime);
                         })
                         ->addColumn('ptw_approve_datetime', function ($row) {
-                            return Displaydateformat($row->ptw_approve_datetime);
+                            return Displaydatetimeformat($row->ptw_approve_datetime);
                         })
                         ->addColumn('action', function ($row) use ($user) {
                             $btn = '';
@@ -1208,7 +1208,7 @@ class Ptw_Excavation_Permit extends Controller
                 'Applied By',
                 'Applied Date & Time',
                 'Reviewed By',
-                'Reviwed Date & Time',
+                'Reviewed Date & Time',
                 'Approved By',
                 "Approved Date & Time",
                 __('common.status'),
@@ -1255,7 +1255,7 @@ class Ptw_Excavation_Permit extends Controller
                 'Applied By',
                 'Applied Date & Time',
                 'Reviewed By',
-                'Reviwed Date & Time',
+                'Reviewed Date & Time',
                 'Approved By',
                 "Approved Date & Time",
                 __('common.status'),

@@ -99,7 +99,6 @@
                         </div>
                         <div class="submit-button" style="text-align: right;">
                             <x-button-submit class="submit"></x-button-submit>
-                            <x-button-reset class=""></x-button-reset>
                         </div>
                     </form>
                 </div>
@@ -251,7 +250,7 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-            $(document).on('click', '#resetform', function() {
+           $(document).on('click', '#resetform', function() {
                 $('#formsearch .single-select').val('');
                 $('#formsearch .single-select').trigger('change');
                 setTimeout(function() {

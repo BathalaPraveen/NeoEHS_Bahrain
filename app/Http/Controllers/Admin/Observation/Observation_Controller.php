@@ -372,7 +372,7 @@ class Observation_Controller extends Controller
                     Mail::to($officer_email)->queue(new ObservationEmail($details));
                     // Notification
                     $message = 'New Observation has been created';
-                    $img = url('public/assets/images/notifcation.png');
+                      $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
                         'module_type' => 1,
@@ -543,7 +543,7 @@ class Observation_Controller extends Controller
                 // Notification
                 $notfid = $id;
                 $message = 'Observation has been updated';
-                $img = url('public/assets/images/notifcation.png');
+                  $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 1,
@@ -791,7 +791,7 @@ class Observation_Controller extends Controller
                 Mail::to($officer_email)->queue(new observationSupervisoremail($details));
                 // Notification
                 $message = 'Activity of the CA has been assigned';
-                $img = url('public/assets/images/notifcation.png');
+                  $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 1,
@@ -890,7 +890,7 @@ class Observation_Controller extends Controller
                 'web_link' => admin_url('observation/view/' . encryptId($notfid)),
 
             ];
-            $planthead = getMulEmpIds($Permission['approve']);
+            $planthead = getMulEmpIds($Permission['verifier']);
             // dd($planthead);
             $sup_admin = getMulEmpIds($Permission['view_supadmin']);
             $admin = getMulEmpIds($Permission['view_ad']);
@@ -901,8 +901,8 @@ class Observation_Controller extends Controller
             Mail::to($officer_email)->queue(new observationCaemail($details));
 
             // Notification
-            $message = 'Waiting for EPC E&S Manager approve';
-            $img = url('public/assets/images/notifcation.png');
+            $message = 'Waiting for Verifier approve';
+              $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
                 'module_type' => 1,
@@ -910,7 +910,7 @@ class Observation_Controller extends Controller
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
                     'message' => getUsername($details['obs_reporter_id']) . ' has been assigned CA to ' . getUsername($details['obs_assigner_id']) . ' and Target Date to complete CA  ' .
-                        Displaydatetimeformat($details['obs_final_tar_date_time']) . ' EPC E&S Manager has been waiting to approve',
+                        Displaydatetimeformat($details['obs_final_tar_date_time']) . 'Verifier has been waiting to approve',
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
@@ -986,25 +986,25 @@ class Observation_Controller extends Controller
                 $approvaldata = $this->ObsApproval_log->selectOne($id);
                 // dd($approvaldata);
                 if ($details['obs_app_status'] == 9) {
-                    $message = 'EPC E&S Manager has "Approved" the action item and is "Waiting for HSE Manager Approval."';
+                    $message = 'Verifier has "Approved" the action item and is "Waiting for Approver Approval."';
                 } else {
-                    $message = 'EPC E&S Manager has "Rejected"';
+                    $message = 'Verifier has "Rejected"';
                 }
-                $img = url('public/assets/images/notifcation.png');
+                  $img = asset('assets/images/notifcation.png');
                 $notificationMessage = getUsername($approvaldata->approver_role_id) . ' has ';
 
                 if ($details['obs_app_status'] == 9) {
-                    $notificationMessage .= 'Approved and is Waiting for HSE Manager Approval';
+                    $notificationMessage .= 'Approved and is Waiting for Approver Approval';
 
                     $sup_admin = getMulEmpIds($Permission['view_supadmin']);
                     $admin = getMulEmpIds($Permission['view_ad']);
+                    $approver = getMulEmpIds($Permission['approve']);
                     $assignedUsers = array_unique(
-                        array_merge($sup_admin, $admin)
+                        array_merge($sup_admin, $admin,$approver)
                     );
                 } else {
                     $notificationMessage .= 'Rejected';
                     $assigner = $details['obs_assigner_id'];
-
                     $assignedUsers = [$assigner];
                 }
                 $officer_email = getUseremail($assignedUsers);
@@ -1095,11 +1095,11 @@ class Observation_Controller extends Controller
                 // Notification
                 $approvaldata = $this->ObsApproval_log->find($ca_log_id);
                 if ($details['obs_app_status'] == 3) {
-                    $message = 'PC/OE - HSSE Manager has been "Approved" the action item and "Closed" the Observation';
+                    $message = 'Approver has been "Approved" the action item and "Closed" the Observation';
                 } else {
-                    $message = 'PC/OE - HSSE Manager has been "Rejected"';
+                    $message = 'Approver has been "Rejected"';
                 }
-                $img = url('public/assets/images/notifcation.png');
+                  $img = asset('assets/images/notifcation.png');
                 $notificationMessage = getUsername($approvaldata->approver_login_id) . ' has ';
                 if ($details['obs_app_status'] == 3) {
                     $notificationMessage .= 'Approved and Closed';
@@ -1108,9 +1108,9 @@ class Observation_Controller extends Controller
                     $notificationMessage .= 'Rejected';
                     $sup_admin = getMulEmpIds($Permission['view_supadmin']);
                     $admin = getMulEmpIds(roleid: $Permission['view_ad']);
-                    $approve = getMulEmpIds($Permission['approve']);
+                    $verifier = getMulEmpIds($Permission['verifier']);
                     $assignedUsers = array_unique(
-                        array_merge($sup_admin, $admin, $approve)
+                        array_merge($sup_admin, $admin, $verifier)
                     );
                 }
                 $officer_email = getUseremail($assignedUsers);
@@ -1231,7 +1231,7 @@ class Observation_Controller extends Controller
                     Mail::to($officer_email)->queue(new CronObsEmail($taskDetails));
                     // Send notification
                     $message = 'The Observation is overdue. Please update the target date.';
-                    $img = url('public/assets/images/notifcation.png');
+                      $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
                         'module_type' => 1,

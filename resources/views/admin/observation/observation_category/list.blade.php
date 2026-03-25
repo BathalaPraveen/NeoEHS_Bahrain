@@ -304,9 +304,15 @@
                             remote: {
                             url: "{{ admin_url('observation_category/unique')}}",
                             type: 'post',
-                            data: {
+                             data: {
                                 hse_cat: function() {
                                     return $('#hse_cat').val();
+                                },
+                                edit_hse_cat: function() {
+                                    return $('#edit_hse_cat').val();
+                                },
+                                edit_id: function() {
+                                    return $('#edit_id').val();
                                 },
                                 _token: '{{ csrf_token() }}'
 

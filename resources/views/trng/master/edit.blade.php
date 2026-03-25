@@ -40,7 +40,7 @@
 
                         <li class="breadcrumb-item" aria-current="page">Training Management</li>
                         <li class="breadcrumb-item" aria-current="page">Master</li>
-                        <li class="breadcrumb-item active" aria-current="page">Question Edit</li>
+                        <li class="breadcrumb-item active" aria-current="page">Edit Question </li>
                     </ol>
                 </nav>
             </div>
@@ -57,7 +57,7 @@
 
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Question Edit</h5>
+                                        <h5 class="card-title">Edit Question </h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/question/list') }}"></x-button-back>
@@ -505,6 +505,9 @@
             },
             "Invalid format"
         );
+           $.validator.addMethod("noLeadingSpaces3", function(value, element) {
+            return !/^\s{1,3}/.test(value);
+        }, "First 3 characters should not be space");
         $(document).on('click', '#resetform', function() {
             $('#questionadd .select2').val('');
             $('#questionadd .select2').trigger('change');
@@ -518,19 +521,24 @@
                     required: true
                 },
                 "question": {
-                    required: true
+                    required: true,
+                    noLeadingSpaces3: true
                 },
                 "options[1]": {
-                    required: true
+                    required: true,
+                    noLeadingSpaces3: true
                 },
                 "options[2]": {
-                    required: true
+                    required: true,
+                    noLeadingSpaces3: true
                 },
                 "options[3]": {
-                    required: true
+                    required: true,
+                    noLeadingSpaces3: true
                 },
                 "options[4]": {
-                    required: true
+                    required: true,
+                    noLeadingSpaces3: true
                 },
                 "correct_answer": {
                     required: true
@@ -540,24 +548,30 @@
                 "type": {
                     required: "Type is Required"
                 },
-                "question": {
-                    required: "Exam Question is Required"
+              "question": {
+                    required: "Exam Question is Required",
+                    noLeadingSpaces3: "First 3 characters should not be space"
                 },
                 "options[1]": {
-                    required: "Option A is Required"
+                    required: "Option A is Required",
+                    noLeadingSpaces3: "First 3 characters should not be space"
+
                 },
                 "options[2]": {
-                    required: "Option B is Required"
+                    required: "Option B is Required",
+                    noLeadingSpaces3: "First 3 characters should not be space"
+
                 },
                 "options[3]": {
-                    required: "Option C is Required"
+                    required: "Option C is Required",
+                    noLeadingSpaces3: "First 3 characters should not be space"
+
                 },
                 "options[4]": {
-                    required: "Option D is Required"
+                    required: "Option D is Required",
+                    noLeadingSpaces3: "First 3 characters should not be space"
+
                 },
-                "correct_answer": {
-                    required: "Please select the correct answer"
-                }
             },
 
             highlight: function(element, errorClass, validClass) {

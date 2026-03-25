@@ -967,7 +967,7 @@ class ToolController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('ToolBox Talk Meeting.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1011,7 +1011,7 @@ class ToolController extends Controller
             $view = view('trng.tool.assignee_unique_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Toolbox Talk Meeting Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1101,7 +1101,7 @@ class ToolController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('ToolBox Talk Meeting Other Employee Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Other Employee Details.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1129,7 +1129,7 @@ class ToolController extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "ToolBox Talk Meeting Other Employee Details",
+                'pagetitle' => "Other Employee Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -1247,7 +1247,7 @@ class ToolController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('ToolBox Talk Meeting.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1290,7 +1290,7 @@ class ToolController extends Controller
             $view = view('trng.tool.assignee_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Toolbox Talk Meeting Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

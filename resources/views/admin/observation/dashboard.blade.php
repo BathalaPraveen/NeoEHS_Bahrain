@@ -566,9 +566,20 @@
                                 type: 'bar',
                                 height: 350,
                                 stacked: true,
-                                toolbar: {
-                                    show: true
-                                },
+                                 toolbar: {
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "Category_Count"
+                                    },
+                                    svg: {
+                                        filename: "Category_Count"
+                                    },
+                                    png: {
+                                        filename: "Category_Count"
+                                    }
+                                }
+                            },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
 

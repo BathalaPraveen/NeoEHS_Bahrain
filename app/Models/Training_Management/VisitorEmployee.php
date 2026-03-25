@@ -63,6 +63,8 @@ class VisitorEmployee extends Model
         $query = $this->from(TRNG_VST_EMP)->select(
             TRNG_VST_EMP . '.*',
             DB::raw("CASE WHEN main_flow.vst_status = '0' THEN NULL ELSE main_flow.vst_uni_id END AS vst_uni_id"),
+            DB::raw("CASE WHEN " . "extra_ppe_mas.ppe_status = '0' THEN NULL ELSE "  . "extra_ppe_mas.ppe END AS ppe")
+
         );
 
         $query->leftJoin(
@@ -70,6 +72,12 @@ class VisitorEmployee extends Model
             TRNG_VST_EMP . '.fk_visitor_id',
             '=',
             'main_flow.vst_auto_id'
+        );
+        $query->leftJoin(
+            TRNG_PPE_MAS . ' as extra_ppe_mas',
+            'extra_ppe_mas.id',
+            '=',
+            TRNG_VST_EMP . '.extra_ppe'
         );
         $query->where(
             TRNG_VST_EMP . '.fk_visitor_id',
@@ -95,13 +103,27 @@ class VisitorEmployee extends Model
         ) {
             $search = $request->search['value'];
 
-            $query->where(function ($query) use ($search) {
-                $query->orWhere('main_flow.vst_uni_id', 'LIKE', "%{$search}%")
-                    ->orWhere(TRNG_VST_EMP . '.name', 'LIKE', "%{$search}%")
-                    ->orWhere(TRNG_VST_EMP . '.extra_ppe', 'LIKE', "%{$search}%")
-                    ->orWhere(TRNG_VST_EMP . '.is_allowed', 'LIKE', "%{$search}%")
-                    ->orWhere(TRNG_VST_EMP . '.remarks', 'LIKE', "%{$search}%");
-            });
+
+            if ($request->search['value'] != null || $request->search['value'] != '') {
+
+                $search = strtolower($request->search['value']);
+
+                $query->where(function ($query) use ($search) {
+
+                    $query->orWhere('main_flow.vst_uni_id', 'LIKE', "%{$search}%")
+                        ->orWhere(TRNG_VST_EMP . '.name', 'LIKE', "%{$search}%")
+                        ->orWhere('extra_ppe_mas.ppe', 'LIKE', "%{$search}%")
+                        ->orWhere(TRNG_VST_EMP . '.remarks', 'LIKE', "%{$search}%");
+
+                    if ($search == 'allowed') {
+                        $query->orWhere(TRNG_VST_EMP . '.is_allowed', 1);
+                    }
+
+                    if ($search == 'not allowed') {
+                        $query->orWhere(TRNG_VST_EMP . '.is_allowed', 0);
+                    }
+                });
+            }
         }
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
@@ -128,7 +150,6 @@ class VisitorEmployee extends Model
     public function exportdata()
     {
 
-
         $request = request();
         $user = Auth::user();
         $user_type = $user->role;
@@ -142,6 +163,8 @@ class VisitorEmployee extends Model
         $query = $this->from(TRNG_VST_EMP)->select(
             TRNG_VST_EMP . '.*',
             DB::raw("CASE WHEN main_flow.vst_status = '0' THEN NULL ELSE main_flow.vst_uni_id END AS vst_uni_id"),
+            DB::raw("CASE WHEN " . "extra_ppe_mas.ppe_status = '0' THEN NULL ELSE "  . "extra_ppe_mas.ppe END AS ppe")
+
         );
 
         $query->leftJoin(
@@ -149,6 +172,12 @@ class VisitorEmployee extends Model
             TRNG_VST_EMP . '.fk_visitor_id',
             '=',
             'main_flow.vst_auto_id'
+        );
+        $query->leftJoin(
+            TRNG_PPE_MAS . ' as extra_ppe_mas',
+            'extra_ppe_mas.id',
+            '=',
+            TRNG_VST_EMP . '.extra_ppe'
         );
         $query->where(
             TRNG_VST_EMP . '.fk_visitor_id',
@@ -170,15 +199,24 @@ class VisitorEmployee extends Model
 
 
         $search = $request->input('search');
-
         if (!empty($search)) {
 
+            $search = strtolower($search);
+
             $query->where(function ($query) use ($search) {
+
                 $query->orWhere('main_flow.vst_uni_id', 'LIKE', "%{$search}%")
                     ->orWhere(TRNG_VST_EMP . '.name', 'LIKE', "%{$search}%")
-                    ->orWhere(TRNG_VST_EMP . '.extra_ppe', 'LIKE', "%{$search}%")
-                    ->orWhere(TRNG_VST_EMP . '.is_allowed', 'LIKE', "%{$search}%")
+                    ->orWhere('extra_ppe_mas.ppe', 'LIKE', "%{$search}%")
                     ->orWhere(TRNG_VST_EMP . '.remarks', 'LIKE', "%{$search}%");
+
+                if ($search == 'allowed') {
+                    $query->orWhere(TRNG_VST_EMP . '.is_allowed', 1);
+                }
+
+                if ($search == 'not allowed') {
+                    $query->orWhere(TRNG_VST_EMP . '.is_allowed', 0);
+                }
             });
         }
 
@@ -206,6 +244,8 @@ class VisitorEmployee extends Model
         $query = $this->from(TRNG_VST_EMP)->select(
             TRNG_VST_EMP . '.*',
             DB::raw("CASE WHEN main_flow.vst_status = '0' THEN NULL ELSE main_flow.vst_uni_id END AS vst_uni_id"),
+            DB::raw("CASE WHEN " . "extra_ppe_mas.ppe_status = '0' THEN NULL ELSE "  . "extra_ppe_mas.ppe END AS ppe")
+
         );
 
         $query->leftJoin(
@@ -213,6 +253,12 @@ class VisitorEmployee extends Model
             TRNG_VST_EMP . '.fk_visitor_id',
             '=',
             'main_flow.vst_auto_id'
+        );
+        $query->leftJoin(
+            TRNG_PPE_MAS . ' as extra_ppe_mas',
+            'extra_ppe_mas.id',
+            '=',
+            TRNG_VST_EMP . '.extra_ppe'
         );
 
         if (in_array($user_type, $trPermission['view_supadmin'])) {
@@ -267,12 +313,22 @@ class VisitorEmployee extends Model
 
         if (!empty($search)) {
 
+            $search = strtolower($search);
+
             $query->where(function ($query) use ($search) {
+
                 $query->orWhere('main_flow.vst_uni_id', 'LIKE', "%{$search}%")
                     ->orWhere(TRNG_VST_EMP . '.name', 'LIKE', "%{$search}%")
-                    ->orWhere(TRNG_VST_EMP . '.extra_ppe', 'LIKE', "%{$search}%")
-                    ->orWhere(TRNG_VST_EMP . '.is_allowed', 'LIKE', "%{$search}%")
+                    ->orWhere('extra_ppe_mas.ppe', 'LIKE', "%{$search}%")
                     ->orWhere(TRNG_VST_EMP . '.remarks', 'LIKE', "%{$search}%");
+
+                if ($search == 'allowed') {
+                    $query->orWhere(TRNG_VST_EMP . '.is_allowed', 1);
+                }
+
+                if ($search == 'not allowed') {
+                    $query->orWhere(TRNG_VST_EMP . '.is_allowed', 0);
+                }
             });
         }
         if ($request->has('dashboard_comp') && $request->dashboard_comp) {
@@ -454,8 +510,11 @@ class VisitorEmployee extends Model
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
             DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
-            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name")
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+            DB::raw("CASE WHEN " . "extra_ppe_mas.ppe_status = '0' THEN NULL ELSE "  . "extra_ppe_mas.ppe END AS ppe")
         );
+
+
 
         $query->leftJoin(
             TRNG_VISITOR_FLOW_SEE . ' as main_flow',
@@ -464,6 +523,12 @@ class VisitorEmployee extends Model
             'main_flow.vst_auto_id'
         );
 
+        $query->leftJoin(
+            TRNG_PPE_MAS . ' as extra_ppe_mas',
+            'extra_ppe_mas.id',
+            '=',
+            TRNG_VST_EMP . '.extra_ppe'
+        );
         $query->leftJoin(COMP, 'main_flow.vst_comp_id', '=', COMP . '.id');
         $query->leftJoin(LOC, 'main_flow.vst_area_id', '=', LOC . '.id');
         $query->leftJoin(DEPT, 'main_flow.vst_dept_id', '=', DEPT . '.id');
@@ -520,15 +585,24 @@ class VisitorEmployee extends Model
             $query->where('main_flow.created_at', '<=', $endDate);
         }
 
-        // Search
         if ($request->search['value'] != null || $request->search['value'] != '') {
-            $search = $request->search['value'];
+
+            $search = strtolower($request->search['value']);
+
             $query->where(function ($query) use ($search) {
-                $query->orWhere(TRNG_VISITOR_FLOW_SEE . '.vst_uni_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
+
+                $query->orWhere('main_flow.vst_uni_id', 'LIKE', "%{$search}%")
+                    ->orWhere(TRNG_VST_EMP . '.name', 'LIKE', "%{$search}%")
+                    ->orWhere('extra_ppe_mas.ppe', 'LIKE', "%{$search}%")
+                    ->orWhere(TRNG_VST_EMP . '.remarks', 'LIKE', "%{$search}%");
+
+                if ($search == 'allowed') {
+                    $query->orWhere(TRNG_VST_EMP . '.is_allowed', 1);
+                }
+
+                if ($search == 'not allowed') {
+                    $query->orWhere(TRNG_VST_EMP . '.is_allowed', 0);
+                }
             });
         }
 

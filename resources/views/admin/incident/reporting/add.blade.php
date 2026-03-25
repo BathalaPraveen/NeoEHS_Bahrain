@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Incident Reporting Add')
+@section('title', 'Add Incident Reporting')
 @section('pageurl', admin_url('incident/reporting/list'))
 @section('content')
     <style>

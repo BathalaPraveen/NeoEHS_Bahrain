@@ -155,8 +155,15 @@ $(document).ready(function () {
         },
         errorElement: 'span',
         errorClass: 'invalid-feedback',
-        errorPlacement: function (error, element) {
-            error.insertAfter(element);
+         errorElement: 'span',
+         errorPlacement: function (error, element) {
+            error.addClass('invalid-feedback');
+            
+            if (element.hasClass('select2') || element.is('select')) {
+                error.insertAfter(element.next('.select2-container'));
+            } else {
+                error.insertAfter(element);
+            }
         },
         highlight: function (element) {
             $(element).addClass('is-invalid');
@@ -205,9 +212,9 @@ $(document).ready(function () {
 
                         <input type="hidden" name="sub_cat_id[${id}]">
                     </div>
-                    <button type="button" class="btn btn-danger delete-subcat">
-                        <i class="fa fa-trash"></i>
-                    </button>
+                      <button type="button" class="btn btn-danger delete-subcat" style="height: 38px;">
+                <i class="fa fa-trash"></i>
+            </button>
                 </div>
             </div>
         `;

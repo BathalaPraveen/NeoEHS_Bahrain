@@ -294,7 +294,7 @@ class Meeting_Controller extends Controller
 
                 $notfid = $meeitng_data['meetingdata']['meeting_id'];
                 $message = 'New Safety Meeting has been created';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 9,
@@ -401,7 +401,7 @@ class Meeting_Controller extends Controller
 
                 $notfid = $meeitng_data['meetingdata']['meeting_id'];
                 $message = 'Safety Meeting has been updated';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $details = [
                         'meeting_id' => $meeitng_data['meetingdata']['meeting_id'],
                         'meeting_unique_id' => $meeitng_data['meetingdata']['meeting_unique_id'],
@@ -558,7 +558,7 @@ class Meeting_Controller extends Controller
             }
 
             $header = [
-                'SL.No.',
+                'S No',
                 'Meeting ID',
                 __('common.company_name'),
                 __("common.unit_name"),
@@ -607,7 +607,7 @@ class Meeting_Controller extends Controller
             }
 
             $header = [
-                'SL.No.',
+                'S No',
                 'Meeting ID',
                 __('common.company_name'),
                 __("common.unit_name"),
@@ -750,7 +750,7 @@ class Meeting_Controller extends Controller
                 );
                 $notfid = $task['task_id'];
                 $message = 'Activity of the CA has been assigned';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 9,
@@ -947,7 +947,7 @@ class Meeting_Controller extends Controller
             $notfid = $taskCaData['task_id'];
             $assigned_user = implode(',', $ids);
             $message = 'Waiting for Meeting Plant Head Approval, details are as follows :';
-            $img = url('public/assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $assignedUsers = array_unique(array_merge($ids));
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
@@ -996,7 +996,7 @@ class Meeting_Controller extends Controller
             } else {
                 $message = 'CA rejected. Details are as follows:';
             }
-            $img = url('public/assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $notificationMessage = getUsername($taskDatas['task_reporter_id']) . ' has ';
             if ($taskDatas['task_status'] == 3) {
                 $notificationMessage .= 'Closed CA';
@@ -1068,7 +1068,7 @@ class Meeting_Controller extends Controller
             foreach ($task_data as $task) {
                 $notfid = $task['task_id'];
                 $message = 'Activity of the CA has been assigned';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 9,
@@ -1295,7 +1295,7 @@ public function task_overdue_status_update()
                 Mail::to($officer_email)->queue(new CronTaskEmail($taskDetails));
                 // Send notification
                 $message = 'The task is overdue. Please update the target date.';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = [
                     'notification_type' => 1,
                     'module_type' => 9,

@@ -121,7 +121,7 @@ class MasterController extends Controller
 
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('HSE Induction.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Question.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -524,24 +524,28 @@ class MasterController extends Controller
         }
     }
 
-      public function ppe_uniquecheck(Request $request)
+
+    public function ppe_uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-            $ppe = $request->ppe;
-            $id = $request->edit_id;
-            if ($id == '') {
-                $record = $this->ppe->uniqueCheck($ppe);
+
+            $ppe = trim($request->ppe);
+            $editppe = trim($request->editppe);
+            $editId = $request->edit_id;
+
+            if (empty($editId)) {
+                $exists = $this->ppe->where('ppe', $ppe)->exists();
             } else {
-                $id = decryptId($id);
-                $record = $this->ppe->ExistuniqueCheck($ppe, $id);
+                $id = decryptId($editId);
+
+                $exists = $this->ppe->where('ppe', $editppe)
+                    ->where('id', '!=', $id)
+                    ->exists();
             }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return Response::json(true);
+
+            return response()->json(!$exists);
         }
     }
-
     public function ppe_delete(Request $request)
     {
         try {
@@ -700,7 +704,7 @@ class MasterController extends Controller
             $view = view('trng.master.designation.import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Employee.pdf";
+            $filename = "Designation.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -747,25 +751,29 @@ class MasterController extends Controller
         }
     }
 
-     public function des_uniquecheck(Request $request)
+
+
+    public function des_uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-            $des = $request->des;
-            $id = $request->edit_id;
-            if ($id == '') {
-                $record = $this->designation->uniqueCheck($des);
+
+            $des = trim($request->des);
+            $editdes = trim($request->editdes);
+            $editId = $request->edit_id;
+
+            if (empty($editId)) {
+                $exists = $this->designation->where('designation', $des)->exists();
             } else {
-                $id = decryptId($id);
-                $record = $this->designation->ExistuniqueCheck($des, $id);
+                $id = decryptId($editId);
+
+                $exists = $this->designation->where('designation', $editdes)
+                    ->where('id', '!=', $id)
+                    ->exists();
             }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return Response::json(true);
+
+            return response()->json(!$exists);
         }
     }
-
-
 
     //  employee
 
@@ -940,10 +948,10 @@ class MasterController extends Controller
             $unit_id = decryptId($request->unit_id);
             $id = $request->id;
             if ($id == '') {
-                $record = $this->employee->uniqueCheck($employee_name,$desid_id,$unit_id);
+                $record = $this->employee->uniqueCheck($employee_name, $desid_id, $unit_id);
             } else {
                 $id = decryptId($id);
-                $record = $this->employee->ExistuniqueCheck($employee_name,$desid_id,$unit_id,$id);
+                $record = $this->employee->ExistuniqueCheck($employee_name, $desid_id, $unit_id, $id);
             }
             if ($record->count()) {
                 return Response::json(false);
@@ -1229,7 +1237,7 @@ class MasterController extends Controller
         }
     }
 
-     public function fed_uniquecheck(Request $request)
+    public function fed_uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $fed = $request->fed;

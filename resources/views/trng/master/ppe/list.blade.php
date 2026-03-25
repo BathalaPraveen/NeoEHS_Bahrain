@@ -345,6 +345,12 @@
                                 ppe: function() {
                                     return $('#ppe').val();
                                 },
+                                editppe: function() {
+                                    return $('#editppe').val();
+                                },
+                                edit_id: function() {
+                                    return $('#edit_id').val();
+                                },
                                 _token: '{{ csrf_token() }}'
 
                             }
@@ -390,6 +396,7 @@
                 success: function(response) {
                     console.log(response);
                     if (response.success) {
+                        console.log(response);
                         $("#edit_id").val(response.encrypted_id);
                         $("#editppe").val(response.data.ppe);
                         $("#editModal").modal("show");

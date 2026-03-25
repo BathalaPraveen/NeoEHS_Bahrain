@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Observation Edit Form')
+@section('title', 'Edit Observation')
 @section('pageurl', admin_url('observation/list'))
 @section('content')
 
@@ -25,7 +25,7 @@
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Observation</li>
                         <li class="breadcrumb-item" aria-current="page">Observation Form</li>
-                        <li class="breadcrumb-item active" aria-current="page">Observation Edit Form</li>
+                        <li class="breadcrumb-item active" aria-current="page">Edit Observation</li>
                     </ol>
                 </nav>
             </div>
@@ -42,7 +42,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Observation Edit Form</h5>
+                                        <h5 class="card-title">View Observation </h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('observation/list') }}"></x-button-back>
@@ -274,7 +274,7 @@
                                                 @endphp
 
                                                 <div class="col-md-4 mt-2">
-                                                    <label class="mb-2">Image Upload</label>
+                                                    <label class="mb-2 require">Image Upload</label>
                                                     <div class="form-group form-input">
                                                         <div class="fileinput fileinput-new"
                                                             data-provides="fileinput">
@@ -320,14 +320,15 @@
                                                 @endforeach
                                                 @else
                                                 <div class="col-md-4 mt-2">
-                                                    <label class="mb-2">Image Upload</label>
+                                                    <label class="mb-2 require">Image Upload</label>
                                                     <div class="form-group form-input">
                                                         <div class="fileinput fileinput-new"
                                                             data-provides="fileinput">
                                                             <div class="fileinput-preview img-thumbnail"
                                                                 data-trigger="fileinput"
                                                                 style="width: 200px; height: 150px;">
-                                                                <img src="{{('assets/images/photo.png') }}">
+                                                                <img
+                                                                    src="{{ asset('assets/images/photo.png') }}" />
                                                             </div>
                                                             <div style="margin-right: 5px;">
                                                                 <span class="btn-file"
@@ -357,9 +358,17 @@
                         <div class="row card-bottom d-flex">
                             <div class="col-12 mt-2 mb-3 text-center">
                                 <hr>
+
                                 <input type="hidden" name="action_type" id="action_type" value="1">
+
+
                                 <x-button-submit></x-button-submit>
-                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">{{__('common.draft')}}</button>
+                                @if(isset($observationData) && $observationData->obs_app_status == 0)
+                                <button type="button" id="drafted" attr_drft="0" class="btn btn-info">
+                                    {{ __('common.draft') }}
+                                </button>
+                                @endif
+
                             </div>
                         </div>
 
@@ -635,12 +644,18 @@
                     obs_type_id: {
                         required: true
                     },
-                    obs_desc: {
+                                       obs_desc: {
                         required: function() {
-                            return CKEDITOR.instances['obs_desc'].getData().trim() === '';
+                            const data = CKEDITOR.instances['obs_desc'].getData();
+                            const plainText = $('<div>').html(data).text().trim();
+                            return plainText.length === 0;
                         },
                         minlength: 5,
                         maxlength: 600,
+                        normalizer: function(value) {
+                            const data = CKEDITOR.instances['obs_desc'].getData();
+                            return $('<div>').html(data).text().trim();
+                        }
                     },
                     obs_risk_id: {
                         required: function() {
@@ -689,15 +704,36 @@
                     }
                 },
                 submitHandler: function(form) {
+
                     if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances['obs_desc']) {
                         CKEDITOR.instances['obs_desc'].updateElement();
                     }
+
+                    let actionType = $("#action_type").val();
+
+                    if (actionType == 0) {
+                        form.submit();
+                        return;
+                    }
+
                     if (!isDraft) {
                         const fileValid = validateFieldGroup('.useeafterfix', 'Image is required');
                         if (!fileValid) return false;
                     }
-                    form.submit();
-                },
+
+                    Swal.fire({
+                        title: "Are you sure?",
+                        text: "Do you want to submit this form?",
+                        icon: "question",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            form.submit();
+                        }
+                    });
+                }
             });
             if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances['obs_desc']) {
                 $('#obs_desc').val(CKEDITOR.instances['obs_desc'].getData()).trigger('change');
@@ -707,17 +743,33 @@
             }
         }
         $("#drafted").on("click", function(e) {
+            e.preventDefault();
+
             $('.useeafterfix').each(function() {
                 const field = $(this);
                 const errorSpan = field.closest('.form-group').find('.useeafterfix_error');
                 errorSpan.text('');
                 field.removeClass('invalid-input is-invalid');
             });
-            e.preventDefault();
+
             initializeValidation(true);
+
             if ($("#observationedit").valid()) {
+
                 $("#action_type").val(0);
-                $("#observationedit").submit();
+
+                Swal.fire({
+                    title: "Save as Draft?",
+                    text: "Do you want to save this form as draft?",
+                    icon: "question",
+                    showCancelButton: true,
+                    confirmButtonText: "Yes",
+                    cancelButtonText: "No"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $("#observationedit").submit();
+                    }
+                });
             }
         });
         $(".submit-buttons").on("click", function(e) {

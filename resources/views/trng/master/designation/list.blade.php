@@ -292,14 +292,22 @@
                              remote: {
                             url: "{{ admin_url('trng/des/unique')}}",
                             type: 'post',
-                            data: {
+                           
+                              data: {
                                 des: function() {
                                     return $('#des').val();
+                                },
+                                editdes: function() {
+                                    return $('#editdes').val();
+                                },
+                                edit_id: function() {
+                                    return $('#edit_id').val();
                                 },
                                 _token: '{{ csrf_token() }}'
 
                             }
                         }
+
                             
                         },
                     },

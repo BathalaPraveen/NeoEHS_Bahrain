@@ -69,7 +69,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title"> HSE Training Add</h5>
+                                        <h5 class="card-title"> Add HSE Training </h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/training/list') }}"></x-button-back>
@@ -392,7 +392,7 @@
             location.reload();
         });
 
-
+       
     });
     $(document).ready(function() {
 
@@ -502,7 +502,9 @@
         $row.find('input[name^="vst_name"]').rules("add", {
             required: true,
             minlength: 3,
-            messages: {
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },            messages: {
                 required: "Enter Employee Name",
                 minlength: "Minimum 3 characters"
             }
@@ -638,6 +640,7 @@
                 $('#trainingadd').validate().destroy();
             }
 
+
             var validator = $('#trainingadd').validate({
                 ignore: [],
                 errorElement: 'span',
@@ -695,7 +698,10 @@
                 Object.assign(rules, {
                     tr_title: {
                         required: true,
-                        minlength: 3
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     start_date: {
                         required: true
@@ -713,12 +719,18 @@
                     },
                     tr_venue_desc: {
                         required: true,
-                        minlength: 5
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
 
                     tr_conducted_by: {
                         required: true,
-                        minlength: 5
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     "empunit[]": {
                         required: true
@@ -735,6 +747,7 @@
                     tr_title: {
                         required: "Enter Training Tiltle",
                         minlength: "Minimum 3 characters"
+
                     },
                     start_date: {
                         required: "Select Start Date"
@@ -750,11 +763,13 @@
                     },
                     tr_conducted_by: {
                         required: "Enter Faculty Name",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters"
+
                     },
                     tr_venue_desc: {
                         required: "Enter Venue",
-                        minlength: "Minimum 5 characters"
+                        minlength: "Minimum 3 characters"
+
                     },
                     "empunit[]": "Select at least one Unit",
                     "tr_emp_des[]": "Select at least one Designation",
@@ -771,7 +786,13 @@
                 $('.visitor-wrapper tr.visitor-row input[name^="vst_name"]').each(function() {
                     $(this).rules("add", {
                         required: true,
-                        minlength: 3
+                        minlength: 3,
+                      normalizer: function(value) {
+                            return $.trim(value);
+                        },                        messages: {
+                            required: "Enter Employee Name",
+                            minlength: "Minimum 3 characters"
+                        }
                     });
                 });
 
@@ -785,7 +806,7 @@
 
             if ($("#trainingadd").valid()) {
                 $("#action_type").val(0);
-                $("#trainingadd").submit();
+                showSwal(this, document.getElementById('trainingadd'));
             }
         });
 
