@@ -331,7 +331,7 @@ class CompanyController extends Controller
             $html = $view->render();
             $mpdf->WriteHTML($html);
             $filename = "Company Master.pdf";
-            $mpdf->Output($filename, 'I');
+            $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
 
             report($ex);

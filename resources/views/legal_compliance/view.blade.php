@@ -8,31 +8,36 @@
             padding: 8px;
             text-align: center;
         }
+
         #atar_assigner_target_date:disabled,
         #fk_atar_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
-        span#useeafterfix\[\]-error {
-            padding: 86px;
-        }
+
+
+
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
+
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
+
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
+
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
+
         .btn-danger:hover,
         .btn-danger:focus {
             background-color: rgb(220, 53, 69);
@@ -116,7 +121,8 @@
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
                                                                                 <b>Legal
-                                                                                    Compliance ID</b></td>
+                                                                                    Compliance ID</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -124,7 +130,8 @@
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
                                                                                 <b>Reporter
-                                                                                    Name</b></td>
+                                                                                    Name</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -138,7 +145,8 @@
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
                                                                                 <b>Reporter's
-                                                                                    Designation</b></td>
+                                                                                    Designation</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -150,7 +158,8 @@
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
                                                                                 <b>Reported
-                                                                                    Date and Time</b></td>
+                                                                                    Date and Time</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -159,14 +168,16 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>{{ __('common.company_name') }}</b></td>
+                                                                                <b>{{ __('common.company_name') }}</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 {{ getCompanyname(isset($LegalComplianceData->atar_comp_id) ? $LegalComplianceData->atar_comp_id : '-') }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>{{ __('common.loc_name') }}</b></td>
+                                                                                <b>{{ __('common.loc_name') }}</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -175,14 +186,16 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>{{ __('common.unit_name') }}</b></td>
+                                                                                <b>{{ __('common.unit_name') }}</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 {{ getUnitname(isset($LegalComplianceData->atar_spec_loc_id) ? $LegalComplianceData->atar_spec_loc_id : '-') }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>{{ __('common.dept_name') }}</b></td>
+                                                                                <b>{{ __('common.dept_name') }}</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -192,7 +205,8 @@
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
                                                                                 <b>Date of
-                                                                                    Legal Compliance</b></td>
+                                                                                    Legal Compliance</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -200,36 +214,49 @@
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
                                                                                 <b>Legal
-                                                                                    Description</b></td>
+                                                                                    Description</b>
+                                                                            </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
-                                                                                {{ strip_tags($LegalComplianceData->atar_imp_desc) }}
+                                                                                {{ trim(html_entity_decode(strip_tags($LegalComplianceData->atar_imp_desc))) }}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
                                                             </div>
                                                             @if ($image->isNotEmpty())
-                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploaded
-                                                                    Images:</label>
+                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploads
+                                                                </label>
                                                                 <div class="row col-md-12 ms-2">
                                                                     @foreach ($image as $images)
                                                                         <div class="col-md-3 mb-2">
                                                                             <div class="fileinput-preview img-thumbnail"
                                                                                 style="width: 200px; height: 150px; text-align: center;">
-                                                                               @if (!empty($images->atar_file_path))
+                                                                                @if (!empty($images->atar_file_path))
                                                                                     @php
-                                                                                        $filePath = $images->atar_file_path;
-                                                                                        $fileFullpath = asset($filePath);
-                                                                                        $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
-                                                                                        $imageExtensions = ['jpg','jpeg','png'];
+                                                                                        $filePath =
+                                                                                            $images->atar_file_path;
+                                                                                        $fileFullpath = asset(
+                                                                                            $filePath,
+                                                                                        );
+                                                                                        $extension = strtolower(
+                                                                                            pathinfo(
+                                                                                                $filePath,
+                                                                                                PATHINFO_EXTENSION,
+                                                                                            ),
+                                                                                        );
+                                                                                        $imageExtensions = [
+                                                                                            'jpg',
+                                                                                            'jpeg',
+                                                                                            'png',
+                                                                                        ];
                                                                                     @endphp
 
-                                                                                    @if(in_array($extension, $imageExtensions))
-
+                                                                                    @if (in_array($extension, $imageExtensions))
                                                                                         {{-- IMAGE PREVIEW --}}
-                                                                                        <a data-fancybox="gallery" href="{{ $fileFullpath }}">
+                                                                                        <a data-fancybox="gallery"
+                                                                                            href="{{ $fileFullpath }}">
                                                                                             <img src="{{ $fileFullpath }}"
                                                                                                 alt="Legal Compliance Image"
                                                                                                 style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
@@ -237,18 +264,24 @@
                                                                                     @else
                                                                                         {{-- DOCUMENT VIEW --}}
                                                                                         <div class="text-center">
-                                                                                            @if($extension == 'pdf')
-                                                                                                <i class="fa fa-file-pdf-o text-danger fa-3x"></i>
-                                                                                            @elseif(in_array($extension, ['doc','docx']))
-                                                                                                <i class="fa fa-file-word-o text-primary fa-3x"></i>
-                                                                                            @elseif(in_array($extension, ['xls','xlsx']))
-                                                                                                <i class="fa fa-file-excel-o text-success fa-3x"></i>
+                                                                                            @if ($extension == 'pdf')
+                                                                                                <i
+                                                                                                    class="fa fa-file-pdf-o text-danger fa-3x"></i>
+                                                                                            @elseif(in_array($extension, ['doc', 'docx']))
+                                                                                                <i
+                                                                                                    class="fa fa-file-word-o text-primary fa-3x"></i>
+                                                                                            @elseif(in_array($extension, ['xls', 'xlsx']))
+                                                                                                <i
+                                                                                                    class="fa fa-file-excel-o text-success fa-3x"></i>
                                                                                             @else
-                                                                                                <i class="fa fa-file-o fa-3x"></i>
+                                                                                                <i
+                                                                                                    class="fa fa-file-o fa-3x"></i>
                                                                                             @endif
 
                                                                                             <br>
-                                                                                            <a href="{{ $fileFullpath }}" target="_blank">View File</a>
+                                                                                            <a href="{{ $fileFullpath }}"
+                                                                                                target="_blank">View
+                                                                                                File</a>
                                                                                         </div>
                                                                                     @endif
                                                                                 @else
@@ -275,7 +308,8 @@
                                                             <div class="card-header m-0 mt-2 "
                                                                 style="background: #e45454 !important;padding:10px;color:#ffffff;">
                                                                 <b>
-                                                                    Assign Details</b></div>
+                                                                    Assign Details</b>
+                                                            </div>
                                                             <div class="card-body p-0">
                                                                 <div class="table-responsive table-bordered">
                                                                     @foreach ($atarlogstatus as $lgesc)
@@ -297,7 +331,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Assigned
-                                                                                            Person's Role</b></td>
+                                                                                            Person's Role</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -310,7 +345,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Assigned
-                                                                                            Person's Designation</b></td>
+                                                                                            Person's Designation</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -321,7 +357,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Assigned
-                                                                                            Date & Time</b></td>
+                                                                                            Date & Time</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -344,7 +381,8 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Target Date for CA</b></td>
+                                                                                        <b>Target Date for CA</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -357,7 +395,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Reason for
-                                                                                            Assign</b></td>
+                                                                                            Assign</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -393,7 +432,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Assignee
-                                                                                            Name</b></td>
+                                                                                            Name</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -404,7 +444,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Assignee
-                                                                                            Role</b></td>
+                                                                                            Role</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -417,7 +458,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Assignee
-                                                                                            Designation</b></td>
+                                                                                            Designation</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -428,7 +470,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Submitted
-                                                                                            Date</b></td>
+                                                                                            Date</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -441,7 +484,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Description
-                                                                                            entered by Assignee</b></td>
+                                                                                            entered by Assignee</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -454,7 +498,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>Uploaded
-                                                                                            Images</b></td>
+                                                                                            Images</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -471,25 +516,69 @@
                                                                                             @if ($filteredImages->isNotEmpty())
                                                                                                 @foreach ($filteredImages as $actimg)
                                                                                                     @php
+                                                                                                        $filePath =
+                                                                                                            $actimg->atar_file_path;
                                                                                                         $fileFullpath = !empty(
-                                                                                                            $actimg->atar_file_path
+                                                                                                            $filePath
                                                                                                         )
                                                                                                             ? asset(
-                                                                                                                '' .
-                                                                                                                    $actimg->atar_file_path,
+                                                                                                                $filePath,
                                                                                                             )
                                                                                                             : asset(
                                                                                                                 'assets/images/photo.png',
                                                                                                             );
+                                                                                                        $extension = strtolower(
+                                                                                                            pathinfo(
+                                                                                                                $filePath,
+                                                                                                                PATHINFO_EXTENSION,
+                                                                                                            ),
+                                                                                                        );
+
+                                                                                                        $imageExtensions = [
+                                                                                                            'jpg',
+                                                                                                            'jpeg',
+                                                                                                            'png',
+                                                                                                        ];
                                                                                                     @endphp
+
                                                                                                     <div class="fileinput-preview img-thumbnail"
-                                                                                                        style="width: 200px; height: 150px; text-align: center; overflow: hidden;">
-                                                                                                        <a data-fancybox="gallery"
-                                                                                                            href="{{ $fileFullpath }}">
-                                                                                                            <img src="{{ $fileFullpath }}"
-                                                                                                                alt="Legal Compliance Image"
-                                                                                                                style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
-                                                                                                        </a>
+                                                                                                        style="width: 200px; height: 150px; text-align: center; overflow: hidden; display:flex; align-items:center; justify-content:center;">
+
+                                                                                                        @if (in_array($extension, $imageExtensions))
+                                                                                                            {{-- IMAGE --}}
+                                                                                                            <a data-fancybox="gallery"
+                                                                                                                href="{{ $fileFullpath }}">
+                                                                                                                <img src="{{ $fileFullpath }}"
+                                                                                                                    style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
+                                                                                                            </a>
+                                                                                                        @else
+                                                                                                            {{-- FILE --}}
+                                                                                                            <div
+                                                                                                                class="text-center">
+                                                                                                                @if ($extension == 'pdf')
+                                                                                                                    <i
+                                                                                                                        class="fa fa-file-pdf-o text-danger fa-2x"></i>
+                                                                                                                @elseif(in_array($extension, ['doc', 'docx']))
+                                                                                                                    <i
+                                                                                                                        class="fa fa-file-word-o text-primary fa-2x"></i>
+                                                                                                                @elseif(in_array($extension, ['xls', 'xlsx']))
+                                                                                                                    <i
+                                                                                                                        class="fa fa-file-excel-o text-success fa-2x"></i>
+                                                                                                                @else
+                                                                                                                    <i
+                                                                                                                        class="fa fa-file-o fa-2x"></i>
+                                                                                                                @endif
+
+                                                                                                                <br>
+
+                                                                                                                <a href="{{ $fileFullpath }}"
+                                                                                                                    target="_blank">
+                                                                                                                    Click to
+                                                                                                                    open
+                                                                                                                </a>
+                                                                                                            </div>
+                                                                                                        @endif
+
                                                                                                     </div>
                                                                                                 @endforeach
                                                                                             @else
@@ -570,7 +659,8 @@
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
                                                                                         <b>CA
-                                                                                            Completed By</b></td>
+                                                                                            Completed By</b>
+                                                                                    </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -583,8 +673,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            Approved
-                                                                                            Reason<b></b></td>
+                                                                                            <b> Approved Reason</b></td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
                                                                                             :</td>
@@ -599,7 +688,8 @@
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
                                                                                             <b>Rejected
-                                                                                                for Reason</b></td>
+                                                                                                 Reason</b>
+                                                                                        </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
                                                                                             :</td>
@@ -657,7 +747,8 @@
                                                                         }
                                                                     @endphp
                                                                     <div class="col-md-4">
-                                                                        <label class="form-label require">{{ __('common.status') }}</label>
+                                                                        <label
+                                                                            class="form-label require">{{ __('common.status') }}</label>
                                                                         <select class="form-control select2"
                                                                             checkSelect="select2" name="atar_app_statusS"
                                                                             id="atar_app_statusS" {{ $disabled }}
@@ -680,7 +771,8 @@
                                                                     @endif
                                                                     <div class="col-md-4  status_post">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">Department Head</label>
+                                                                            <label class="form-label require">Department
+                                                                                Head</label>
                                                                             <select class="form-control specificdh select2"
                                                                                 checkSelect="select2"
                                                                                 name="atar_assign_unit_id"
@@ -693,7 +785,8 @@
                                                                     </div>
                                                                     <div class="col-md-4 status_post">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">Target Date</label>
+                                                                            <label class="form-label require">Target
+                                                                                Date</label>
                                                                             <input type="text"
                                                                                 name="atar_assigner_target_date"
                                                                                 id="atar_assigner_target_date"
@@ -754,13 +847,13 @@
                                                                     <div class="col-md-12 mt-2 float-end">
                                                                         <span
                                                                             class="btn btn-xs btn-success float-end addMorcerti"><i
-                                                                                class="fa fa-plus-square"> Add
-                                                                                More</i></span>
+                                                                                class="fa fa-plus-square"></i> Add
+                                                                            More</span>
                                                                     </div>
                                                                     <div class="col-md-12 competency-details">
                                                                         <div class="row">
                                                                             <div class="col-md-4 mt-2">
-                                                                                <label class="mb-2">Image Upload</label>
+                                                                                <label class="mb-2">Upload</label>
                                                                                 <div class="form-group form-input">
                                                                                     <div class="fileinput fileinput-new"
                                                                                         data-provides="fileinput">
@@ -784,6 +877,11 @@
                                                                                                     accept="image/*,application/pdf"><br>
                                                                                         </div>
                                                                                     </div>
+                                                                                    <p class="mini-txt">Accepts only PDF,
+                                                                                        DOC,
+                                                                                        DOCX, XLS, XLSX, JPG, JPEG, PNG
+                                                                                        files
+                                                                                    </p>
                                                                                     <span
                                                                                         class="error fileuploaderror"></span>
                                                                                 </div><br>
@@ -820,7 +918,7 @@
                                                                             <input type="text" readonly
                                                                                 name="so_desg_name" id='atar_by_des'
                                                                                 class="form-control"
-                                                                                value="{{ getDesignationname($LegalComplianceData->atar_reporter_desg_id) }}">
+                                                                                value="{{ $Designation }}">
                                                                         </div>
                                                                     </div>
                                                                     <input type="hidden" id="fk_atar_so_role_id"
@@ -872,9 +970,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success  submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger "
+                                                                    <input type="submit" class="btn btn-danger  submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>
@@ -899,6 +997,7 @@
         if (eventDept != '') {
             getdhDetails(eventDept);
         }
+
         function getdhDetails(eventDept) {
             if (eventDept) {
                 $.ajax({
@@ -910,7 +1009,8 @@
                             '<option value="">Select Department Head</option>');
                         $.each(data, function(key, value) {
                             // console.log(JSON.stringify(value.id));
-                            $('#atar_assign_unit_id').append('<option value="' + value.user_id + '">' + value
+                            $('#atar_assign_unit_id').append('<option value="' + value.user_id + '">' +
+                                value
                                 .emp_name + '</option>');
                         });
                         $('#atar_assign_unit_id').trigger('change.');
@@ -924,6 +1024,7 @@
                 $('#atar_assign_unit_id').trigger('change.');
             }
         }
+
         function dateData() {
             $(".datepicker").datepicker({
                 autoclose: true,
@@ -937,7 +1038,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew"><i class="fa fa-trash"></i></span>
+                  <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -984,13 +1085,23 @@
                         required: true
                     },
                     assigner_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value); // 🔥 removes spaces before validation
+                        }
                     },
                     atar_risk_id: {
                         required: true
                     },
                     atar_assigner_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     atar_assign_unit_id: {
                         required: function() {
@@ -1005,13 +1116,20 @@
                         }
                     },
                     atar_app_statusS: {
-                        required: true
+                        required: function() {
+                            return !$('#atar_app_statusS').is(':disabled');
+                        }
                     },
                     assigner_description: {
                         required: true
                     },
                     atar_assign_hsse_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     'useeafterfix[]': {
                         required: function() {
@@ -1019,7 +1137,7 @@
                                 return this.value !== "";
                             }).length === 0;
                         },
-                        extension: "jpg|jpeg|png|gif|bmp",
+                        extension: "pdf|doc|docx|xls|xlsx|jpg|jpeg|png",
                     },
                     atar_hsse_es_type_id: {
                         required: true
@@ -1030,7 +1148,9 @@
                         required: "{{ __('Select Assignee') }}"
                     },
                     assigner_desc: {
-                        required: "{{ __('Select Remarks') }}"
+                        required: "{{ __('Select Remarks') }}",
+                        minlength: "{{ __('Remarks must be at least 3 characters') }}",
+                        maxlength: "{{ __('Remarks must not exceed 255 characters') }}"
                     },
                     atar_assign_unit_id: {
                         required: "{{ __('Select Department Head') }}"
@@ -1039,20 +1159,24 @@
                         required: "{{ __('Select Target Date') }}"
                     },
                     atar_app_statusS: {
-                        required: "{{ __('Select Select') }}"
+                        required: "{{ __('Please select status') }}"
                     },
                     atar_assigner_desc: {
-                        required: "{{ __('Description required') }}"
+                        required: "{{ __('Description required') }}",
+                        minlength: "{{ __('Remarks must be at least 3 characters') }}",
+                        maxlength: "{{ __('Remarks must not exceed 255 characters') }}"
                     },
                     assigner_description: {
                         required: "{{ __('Description required') }}"
                     },
                     atar_assign_hsse_desc: {
-                        required: "{{ __('Reason required') }}"
+                        required: "{{ __('Reason required') }}",
+                        minlength: "{{ __('Remarks must be at least 3 characters') }}",
+                        maxlength: "{{ __('Remarks must not exceed 255 characters') }}"
                     },
                     'useeafterfix[]': {
-                        required: "{{ __('Image upload is required') }}",
-                        extension: "Please upload a valid image (jpg, jpeg, png, gif, bmp).",
+                        required: "{{ __('upload is required') }}",
+                        extension: "Accepts only PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG files",
                     },
                     atar_hsse_es_type_id: {
                         required: "{{ __('Reason required') }}"
@@ -1061,15 +1185,25 @@
                 errorElement: 'span',
                 errorPlacement: function(error, element) {
                     error.addClass('invalid-feedback');
-                    element.closest('.form-input').append(error);
+
+                    if (element.hasClass('select2')) {
+                        error.insertAfter(element.next('.select2')); // ✅ FIX
+                    } else {
+                        element.closest('.form-input').append(error);
+                    }
                 },
-                highlight: function(element, errorClass, validClass) {
-                    if (element.id !== "atar_date") {
+                highlight: function(element) {
+                    if ($(element).hasClass('select2')) {
+                        $(element).next('.select2').find('.select2-selection').addClass('is-invalid');
+                    } else {
                         $(element).addClass('is-invalid');
                     }
                 },
-                unhighlight: function(element, errorClass, validClass) {
-                    if (element.id !== "atar_date") {
+                unhighlight: function(element) {
+                    if ($(element).hasClass('select2')) {
+                        $(element).next('.select2').find('.select2-selection').removeClass(
+                            'is-invalid');
+                    } else {
                         $(element).removeClass('is-invalid');
                     }
                 },

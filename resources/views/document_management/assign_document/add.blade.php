@@ -234,7 +234,7 @@
                                                             <label class="form-label require">Employee Name</label>
                                                             <select name="employee[]" id="employee"
                                                                 class="form-control select2" multiple style="width: 100%">
-                                                                <option value="">Select Employee Name</option>
+                                                                {{-- <option value="">Select Employee Name</option> --}}
                                                             </select>
                                                             <span class="text-danger cont_company_error"
                                                                 style="font-size: 12px;"></span>
@@ -268,7 +268,7 @@
                                                     value="1">
                                                 <x-button-submit class="submit" attr_sub="1"></x-button-submit>
                                                 <button type="button" id="drafted" attr_drft="0"
-                                                    class="btn btn-info">{{ __('common.draft') }}</button>
+                                                    class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                             </div>
                                         </div>
                                 </div>
@@ -370,39 +370,52 @@
             var empId = $(this).val();
             getEmployee(empId)
         });
-        function getEmployee(empId) {
-            var url = "{{ admin_url('assign_document/getEmployee') }}";
-            var data = {
-                empId: empId,
-                _token: '{{ csrf_token() }}'
-            };
-            $.ajax({
-                type: 'GET',
-                url: url,
-                data: data,
-                cache: false,
-                success: function(response) {
-                    var employeeSelect = $('#employee');
-                    employeeSelect.empty().append('<option value="">Select Employee Name</option>');
-                    $.each(response, function(index, employee) {
-                        employeeSelect.append(
-                            $('<option>', {
-                                value: employee.user_id,
-                                text: employee.emp_name
-                            })
-                        );
-                    });
-                    var specificEmployee = '';
-                    if (specificEmployee !== '') {
-                        $employeeSelect.val(specificEmployee).prop('disabled', true);
-                    }
-                },
-                error: function(xhr) {
-                    console.log("Error fetching employee list", xhr);
-                }
-            });
-        }
+       function getEmployee(empId) {
+    var employeeSelect = $('#employee');
 
+    if (!empId) {
+        // ✅ when no department selected
+        employeeSelect.empty().append(
+            '<option value="" disabled selected>Please select department first</option>'
+        );
+        return;
+    }
+
+    var url = "{{ admin_url('assign_document/getEmployee') }}";
+    var data = {
+        empId: empId,
+        _token: '{{ csrf_token() }}'
+    };
+
+    $.ajax({
+        type: 'GET',
+        url: url,
+        data: data,
+        success: function(response) {
+            employeeSelect.empty();
+
+            if (response.length === 0) {
+                employeeSelect.append(
+                    '<option value="" disabled selected>No employees found</option>'
+                );
+            } else {
+                $.each(response, function(index, employee) {
+                    employeeSelect.append(
+                        $('<option>', {
+                            value: employee.user_id,
+                            text: employee.emp_name
+                        })
+                    );
+                });
+            }
+        }
+    });
+}
+$(document).ready(function() {
+    $('#employee').empty().append(
+        '<option value="" disabled selected>Please select department first</option>'
+    );
+});
         // Add Form: Always start from today
         $("#doc_assign_start_date").datepicker({
             autoclose: true,
@@ -544,13 +557,15 @@
                     },
                 });
             }
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
+            $(document).on("click", "#drafted", function(e) {
                 initializeValidation(true);
-                if ($("#assigndocadd").valid()) {
-                    $("#action_type").val(0);
-                    $("#assigndocadd").submit();
+                if (!$("#assigndocadd").valid()) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    return false;
                 }
+                $("#action_type").val(0);
+                // DO NOTHING → global Swal handles
             });
             $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();

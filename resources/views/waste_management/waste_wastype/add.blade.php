@@ -92,7 +92,7 @@
                                         </div>
                                         <div id="additionalwastetype"></div><br>
                                     </div>
-                                    <div class="submit-button" style="text-align: right;">
+                                    <div class="submit-button" style="text-align: center;">
                                         <x-button-submit class="submit"></x-button-submit>
                                     </div>
                                 </form>
@@ -155,7 +155,8 @@
             $('#waste_was_type').validate({
                 rules: {
                     main_category_id: {
-                        required: true
+                        required: true,
+
                     },
                     sub_category_id: {
                         required: true
@@ -188,6 +189,9 @@
             function addwastetypeValidation(field) {
                 $(field).rules('add', {
                     required: true,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
                     messages: {
                         required: "{{ __('Waste Type is Required') }}"
                     }

@@ -88,6 +88,10 @@
                                     value="{{ $month }}">
                                 <input type="hidden" class="" name="dashboard_status" id="dashboard_status"
                                     value="{{ $audit_plan_app_status }}">
+                                <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
+                                    value="{{ $start_date }}">
+                                <input type="hidden" class="" name="end_date" id="dashboard_end_date"
+                                    value="{{ $end_date }}">
                             <div class="card">
                                 <div id="search" class="collapse">
                                     <form action="" id="formsearch">
@@ -315,6 +319,8 @@
                         d.dashboard_loc = $('#dashboard_loc').val();
                         d.dashboard_month = $('#dashboard_month').val();
                         d.dashboard_status = $('#dashboard_status').val();
+                        d.dashboard_start_date = $('#dashboard_start_date').val();
+                        d.dashboard_end_date = $('#dashboard_end_date').val();
                     }
                 },
                 columns: [{
@@ -403,6 +409,8 @@
                                     dashboard_loc = $('#dashboard_loc').val();
                                     dashboard_month = $('#dashboard_month').val();
                                     dashboard_status = $('#dashboard_status').val();
+                                    dashboard_start_date = $('#dashboard_start_date').val();
+                                    dashboard_end_date = $('#dashboard_end_date').val();
 
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
@@ -420,6 +428,8 @@
                                         '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_loc=' + dashboard_loc +
                                         '&dashboard_status=' + dashboard_status +
+                                        '&dashboard_start_date=' + dashboard_start_date +
+                                        '&dashboard_end_date=' + dashboard_end_date +
                                         '&dashboard_month=' + dashboard_month;
                                 }
                             },
@@ -440,6 +450,8 @@
                                     dashboard_loc = $('#dashboard_loc').val();
                                     dashboard_month = $('#dashboard_month').val();
                                     dashboard_status = $('#dashboard_status').val();
+                                    dashboard_start_date = $('#dashboard_start_date').val();
+                                    dashboard_end_date = $('#dashboard_end_date').val();
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -456,6 +468,8 @@
                                         '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_loc=' + dashboard_loc +
                                         '&dashboard_status=' + dashboard_status +
+                                        '&dashboard_start_date=' + dashboard_start_date +
+                                        '&dashboard_end_date=' + dashboard_end_date +
                                         '&dashboard_month=' + dashboard_month;
                                 }
                             },

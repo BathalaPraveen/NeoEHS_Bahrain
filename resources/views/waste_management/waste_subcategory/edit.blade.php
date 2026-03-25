@@ -106,7 +106,7 @@
                                         <div id="additionalSubCategories"></div>
                                     </div>
 
-                                    <div class="submit-button mt-4" style="text-align: right;">
+                                    <div class="submit-button mt-4" style="text-align: center;">
                                         <x-button-submit class="submit"></x-button-submit>
                                         <x-button-reset class="submit"></x-button-reset>
                                     </div>

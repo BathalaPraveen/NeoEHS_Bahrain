@@ -22,6 +22,7 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
+                            <li class="breadcrumb-item" aria-current="page">Policy Management</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
                             <li class="breadcrumb-item active" aria-current="page">Version</li>
                         </ol>
@@ -85,7 +86,7 @@
                                     placeholder="Enter The Version">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -109,7 +110,7 @@
                             <label class="form-label require">Version</label>
                             <input type="text" name="edit_version" id="edit_version" class="form-control">
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>

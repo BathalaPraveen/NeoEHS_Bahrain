@@ -1083,7 +1083,7 @@
                 $.each(employeeData, function(index, emp) {
                     if (emp.emp_name) {
                         options +=
-                            `<option value="${emp.id}" data-name="${emp.emp_name}">${emp.emp_name}</option>`;
+                            `<option value="${emp.user_id}" data-name="${emp.emp_name}">${emp.emp_name}</option>`;
                     }
                 });
                 return options;
@@ -1221,13 +1221,21 @@
             }
 
             function showError(input, message) {
-                $(input).addClass("is-invalid");
+                let $input = $(input);
 
-                if ($(input).closest(".form-group").length > 0) {
-                    $(input).closest(".form-group").append(
-                        `<span class="text-danger error-msg d-block">${message}</span>`);
-                } else {
-                    $(input).after(`<span class="text-danger error-msg d-block">${message}</span>`);
+                $input.addClass("is-invalid");
+
+                if ($input.hasClass("select2")) {
+                    let select2Container = $input.next('.select2-container');
+                    select2Container.after(`<span class="text-danger error-msg d-block">${message}</span>`);
+                }
+                else if ($input.closest(".form-group").length > 0) {
+                    $input.closest(".form-group").append(
+                        `<span class="text-danger error-msg d-block">${message}</span>`
+                    );
+                }
+                else {
+                    $input.after(`<span class="text-danger error-msg d-block">${message}</span>`);
                 }
             }
 
@@ -1300,13 +1308,24 @@
 
                 return isValid;
             }
-            $(".submit-buttons").on("click", function(e) {
-                e.preventDefault();
-                if (validateForm(false)) {
-                    $("#action_type").val(2);
-                    $("#observationadd").submit();
+            // $(".submit-buttons").on("click", function(e) {
+            //     e.preventDefault();
+            //     if (validateForm(false)) {
+            //         $("#action_type").val(2);
+            //         $("#observationadd").submit();
+            //     }
+            // });
+               $(document).on("click", ".submit-buttons", function(e) {
+                let valid = validateForm(false);
+                if (!valid) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation(); // stops global swal script
+                    return false;
                 }
+                $("#action_type").val(2);
+
             });
+
 
             $("#drafted").on("click", function(e) {
                 e.preventDefault();

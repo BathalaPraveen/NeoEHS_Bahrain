@@ -478,12 +478,12 @@ class Machinery_Schedule_Controller extends Controller
                     'spare_part'   => 'required|array',
                     'spare_part.*' => 'required',
                     'status' => 'required',
-                    'schedule_desc' => 'required|string|max:255',
+                    // 'schedule_desc' => 'required|string|max:255',
                 ];
                 $messages = [
                     'spare_part.required' => 'Spare Part is required.',
                     'status.required' => 'Status is required.',
-                    'schedule_desc.required' => 'Description is required.',
+                    // 'schedule_desc.required' => 'Description is required.',
                 ];
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -559,12 +559,12 @@ class Machinery_Schedule_Controller extends Controller
                 $rules = [
                     'spare_part'   => 'required|array',
                     'spare_part.*' => 'required',
-                    'schedule_desc' => 'required|string|max:255',
+                    // 'schedule_desc' => 'required|string|max:255',
                 ];
                 $messages = [
                     'spare_part.required' => 'Spare Part is required.',
                     'status.required' => 'Status is required.',
-                    'schedule_desc.required' => 'Description is required.',
+                    // 'schedule_desc.required' => 'Description is required.',
                 ];
 
             $validator = Validator::make($request->all(), $rules, $messages);

@@ -85,7 +85,7 @@
                                         class="form-control" placeholder="Enter Document Type">
                                 </div>
                             </div>
-                            <div class="submit-button" style="text-align: right;">
+                            <div class="submit-button" style="text-align: center;">
                                 <x-button-submit class="submit"></x-button-submit>
                             </div>
                         </form>
@@ -110,7 +110,7 @@
                                 <input type="text" name="doc_document_type" id="edit_doc_document_type"
                                     class="form-control">
                             </div>
-                            <div class="submit-button" style="text-align: right;">
+                            <div class="submit-button" style="text-align: center;">
                                 <x-button-submit class="submit"></x-button-submit>
                             </div>
                         </form>
@@ -262,6 +262,20 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                                url: "{{ admin_url('document_type/unique') }}",
+                                type: 'post',
+                                data: {
+                                    document_type: function() {
+                                        return $(formId).find('input[name="doc_document_type"]').val();
+                                    },
+                                    id: function() {
+                                        return $('#edit_id').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
+
                         },
                     },
                     messages: {
@@ -270,6 +284,7 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Document Type already exists"
                         },
                     },
                     errorElement: 'span',

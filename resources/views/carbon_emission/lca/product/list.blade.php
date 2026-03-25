@@ -14,7 +14,7 @@
                             <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
                             <li class="breadcrumb-item" aria-current="page">LCA</li>
                             <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Praduct</li>
+                            <li class="breadcrumb-item active" aria-current="page">Product</li>
                         </ol>
                     </nav>
                 </div>
@@ -25,7 +25,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Praduct List</h5>
+                                    <h5 class="card-title">Product List</h5>
                                 </div>
                                 <div class="ms-auto">
                                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>

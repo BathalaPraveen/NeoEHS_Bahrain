@@ -118,15 +118,9 @@ class Meeting_Controller extends Controller
                                 </a>';
                             }
 
-                            if (
-                                in_array($empId, $empListArray) &&
-                                !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
-                            ) {
-                                $btn .= ' <a href="' . admin_url('meeting/acknowledgeForm/' . encryptId($row->meeting_id)) . '" title="Acknowledge"><i class="fa-solid fa-check"></i></a>';
-                            }
-                            if (CheckUserPermission('pdf')) {
+                            // if (CheckUserPermission('pdf')) {
                                 $btn .= '<a href="' . admin_url('meeting/pdf/' . encryptId($row->meeting_id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
-                            }
+                            // }
 
                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->meeting_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
@@ -477,27 +471,6 @@ class Meeting_Controller extends Controller
         return view('safety_meeting.view', $data);
     }
 
-    public function acknowldge(Request $request)
-    {
-        $id = decryptId($request->meeting_id);
-        $empId = Auth::id();
-        $MeetingData = $this->meeting->find($id);
-        $selectedEmployee = explode(',', $MeetingData->emplist);
-        $employeelist = $this->employee
-            ->select('id', 'emp_name')
-            ->where('status', 2)
-            ->whereIn('id', $selectedEmployee)
-            ->get();
-        $acknowldegeData = $this->meet_employee->getAcknowldge_details($id);
-        $data = [
-            'employeelist'=> $employeelist,
-            'empId'=>$empId,
-            'MeetingData' => $MeetingData,
-            'acknowldegeData' => $acknowldegeData,
-        ];
-        return view('safety_meeting.acknowldge', $data);
-    }
-
     public function attendance(Request $request)
     {
         $id = decryptId($request->meeting_id);
@@ -518,24 +491,6 @@ class Meeting_Controller extends Controller
 
         ];
         return view('safety_meeting.attendance', $data);
-    }
-    public function ack_store(Request $request)
-    {
-        try {
-            $this->meet_employee->store();
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Acknowledgement has been updated successfully!',
-            ]);
-        } catch (Exception $ex) {
-            report($ex);
-
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Something went wrong, please try again later!',
-                'error' => $ex->getMessage()
-            ], 500);
-        }
     }
 
     public function att_store(Request $request)

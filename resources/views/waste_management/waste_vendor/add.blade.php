@@ -227,7 +227,7 @@
                                                 </div>
                                             </div>
                                             <hr>
-                                            <div class="submit-button" style="text-align: right;">
+                                            <div class="submit-button" style="text-align: center;">
                                                 <input type="hidden" name="action_type" id="action_type"
                                                     value="1">
                                                 <x-button-submit class="submit" attr_sub="1"></x-button-submit>
@@ -350,7 +350,12 @@
                 required: true
             },
             vendor_name: {
-                required: true
+                required: true,
+                minlength:3,
+                maxlength:25,
+                normalizer: function(value) {
+                    return value.replace(/<[^>]*>/g, '').trim();
+                }
             },
             main_category_id: {
                 required: true
@@ -371,9 +376,11 @@
                 required: "Department Name is Required"
             },
             vendor_name: {
-                required: "Vendor Name is Required"
+                required: "Vendor Name is Required",
+                minlength: "Vendor Name must be at least 3 characters",
+                maxlength: "Vendor Name must not exceed 25 characters"
             },
-            main_category_id: {  
+            main_category_id: {
                 required: "Vendor Category is Required"
             }
         },

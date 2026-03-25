@@ -126,12 +126,12 @@
                 <td class="label-cell">{{ __('common.company_name') }}</td>
                 <td class="value-cell">{{ getCompanyname($ProjectData->company_id) }}</td>
                 <td class="label-cell">{{ __('common.loc_name') }}</td>
-                <td class="value-cell">{{ getUnitname($ProjectData->location_id) }}</td>
+                <td class="value-cell">{{ getLocationname($ProjectData->location_id) }}</td>
             </tr>
 
             <tr>
                 <td class="label-cell">{{ __('common.unit_name') }}</td>
-                <td class="value-cell">{{ getLocationname($ProjectData->plant_id) }}</td>
+                <td class="value-cell">{{ getUnitname($ProjectData->plant_id) }}</td>
                 <td class="label-cell">{{ __('common.dept_name') }}</td>
                 <td class="value-cell">{{ getDepartment($ProjectData->department) }}</td>
             </tr>
@@ -169,65 +169,5 @@
                 </td>
             </tr>
         </table>
-        <table class="info-table">
-            <tr>
-                <td colspan="4" class="section-header">Acknowledge Details</td>
-            </tr>
-        </table>
-
-        <table class="info-table acknowledge-table">
-            <thead>
-                <tr>
-                    <th>S.No</th>
-                    <th>Employee ID</th>
-                    <th>Employee Name</th>
-                    <th>Acknowledge Status</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @if (!empty($attendanceData['data']) && count($attendanceData['data']) > 0)
-                    @foreach ($attendanceData['data'] as $index => $data)
-                        @php
-                            $ackStatus = $data->acknowledge_status;
-
-                            $ackText = match ($ackStatus) {
-                                'Y' => 'Acknowledged',
-                                'P' => 'Pending',
-                                'N' => 'Rejected',
-                                default => '-',
-                            };
-
-                            $ackClass = match ($ackStatus) {
-                                'Y' => 'badge-success',
-                                'P' => 'badge-warning',
-                                'N' => 'badge-danger',
-                                default => '',
-                            };
-                        @endphp
-
-                        <tr>
-                            <td class="text-center">{{ $index + 1 }}</td>
-                            <td class="text-center">{{ $data->emp_id }}</td>
-                            <td>{{ $data->emp_name }}</td>
-                            <td class="text-center">
-                                <span class="badge {{ $ackClass }}">
-                                    {{ $ackText }}
-                                </span>
-                            </td>
-                        </tr>
-                    @endforeach
-                @else
-                    <tr>
-                        <td colspan="4" class="text-center text-muted">
-                            No records found.
-                        </td>
-                    </tr>
-                @endif
-            </tbody>
-        </table>
-
-
-
     </div>
 @endsection

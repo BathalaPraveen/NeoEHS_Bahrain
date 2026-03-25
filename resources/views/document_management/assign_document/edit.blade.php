@@ -2,32 +2,36 @@
 @section('title', 'Manage Document Master Edit')
 @section('pageurl', admin_url('assign_document/list'))
 @section('content')
-     <style>
-          .invalid-input {
-        border: 1px solid red;
-    }
-    /* span#useeafterfix\[\]-error {
-        padding: 86px;
-    } */
-    .btn-info {
-        border-radius: 7px;
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
-    .btn-info:hover {
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
-    .btn-info:focus {
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
-    .fa {
-        color: #fff !important;
-        font-size: 13px;
-    }
+    <style>
+        .invalid-input {
+            border: 1px solid red;
+        }
+
+        /* span#useeafterfix\[\]-error {
+            padding: 86px;
+        } */
+        .btn-info {
+            border-radius: 7px;
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
+
+        .btn-info:hover {
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
+
+        .btn-info:focus {
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
+
+        .fa {
+            color: #fff !important;
+            font-size: 13px;
+        }
     </style>
-   <div class="main-content app-content">
+    <div class="main-content app-content">
         <div class="container-fluid main-content">
             <!--breadcrumb-->
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
@@ -38,8 +42,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Document Management</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('assign_document/list') }}"
-                                    class="">Assign Document</a></li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('assign_document/list') }}" class="">Assign Document</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Assign Document Add</li>
                         </ol>
                     </nav>
@@ -57,7 +61,7 @@
                                             <h5 class="card-title">Edit Assign Document</h5>
                                         </div>
                                         <div class="ms-auto">
-                                          <x-button-back href="{{ admin_url('assign_document/list') }}"></x-button-back>
+                                            <x-button-back href="{{ admin_url('assign_document/list') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>
@@ -73,8 +77,8 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary "
-                                                        style=" color:white; font-size:18px;"
-                                                        id="card-header-box">Reporter Details</label>
+                                                        style=" color:white; font-size:18px;" id="card-header-box">Reporter
+                                                        Details</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label class="form-label">Submitted By</label>
@@ -82,15 +86,19 @@
                                                                 id='doc_assign_reporter_id' class="form-control"
                                                                 value="{{ getUsername($docassignData->doc_assign_reporter_id) }}">
                                                         </div>
-                                                        <input type="hidden" id="user_id" name="user_id" value="{{ $user_id }}">
+                                                        <input type="hidden" id="user_id" name="user_id"
+                                                            value="{{ $user_id }}">
                                                     </div>
-                                                   <div class="col-md-4">
+                                                    <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label class="form-label">{{ __('common.des_name') }}</label>
-                                                            <input type="text" readonly name="doc_assign_reporter_desg_id" id='doc_assign_reporter_desg_id' class="form-control"
-                                                            value="{{ getDesignationname($docassignData->doc_assign_reporter_desg_id) }}">
+                                                            <input type="text" readonly
+                                                                name="doc_assign_reporter_desg_id"
+                                                                id='doc_assign_reporter_desg_id' class="form-control"
+                                                                value="{{ getDesignationname($docassignData->doc_assign_reporter_desg_id) }}">
                                                         </div>
-                                                        <input type="hidden" id="designation_id"name="designation_id" value="{{ $user->designation_id }}">
+                                                        <input type="hidden" id="designation_id"name="designation_id"
+                                                            value="{{ $user->designation_id }}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
@@ -103,10 +111,10 @@
                                                 </div>
                                             </div>
                                             <div>
-                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
+                                                <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;"
-                                                        id="card-header-box">Operating Management Details</label>
+                                                        style="color:white; font-size:18px;" id="card-header-box">Operating
+                                                        Management Details</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label
@@ -170,13 +178,14 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;"
-                                                        id="card-header-box">Document Assign Details</label>
+                                                        style="color:white; font-size:18px;" id="card-header-box">Document
+                                                        Assign Details</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Document Type</label>
-                                                            <select name="doc_assign_doctype_id" id="doc_assign_doctype_id"
-                                                                class=" form-control select2" style="width: 100%">
+                                                            <select name="doc_assign_doctype_id"
+                                                                id="doc_assign_doctype_id" class=" form-control select2"
+                                                                style="width: 100%">
                                                                 <option value="">Select Document Type</option>
                                                                 @foreach ($document_type as $cat)
                                                                     <option value="{{ encryptId($cat->doc_document_id) }}"
@@ -193,8 +202,8 @@
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Document Name</label>
                                                             <select name="doc_assign_docname_id"
-                                                                id="doc_assign_docname_id"
-                                                                class=" form-control select2" style="width: 100%">
+                                                                id="doc_assign_docname_id" class=" form-control select2"
+                                                                style="width: 100%">
                                                                 <option value="">Select Document Name</option>
                                                                 @foreach ($manage_document as $doc_name)
                                                                     <option
@@ -213,8 +222,7 @@
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Employee</label>
                                                             <select name="employee[]" id="employee"
-                                                                class="form-control select2" multiple
-                                                                style="width: 100%">
+                                                                class="form-control select2" multiple style="width: 100%">
                                                                 <option value="">{{ __('common.select_dept') }}
                                                                 </option>
                                                             </select>
@@ -252,7 +260,7 @@
                                                     <x-button-submit class="submit" attr_sub="1"></x-button-submit>
                                                     @if ($docassignData->doc_assign_app_status == 0)
                                                         <button type="button" id="drafted" attr_drft="0"
-                                                            class="btn btn-info">{{ __('common.draft') }}</button>
+                                                            class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                                     @endif
                                                 </div>
                                             </div>
@@ -328,8 +336,10 @@
                     success: function(data) {
                         $('#cont_location').empty().append('<option value="">Select Location</option>');
                         $.each(data, function(key, value) {
-                            var selected = (String(value.id).trim() === String(preselectedLocationId).trim()) ? 'selected' : '';
-                            $('#cont_location').append('<option value="' + value.id + '" ' + selected + '>' + value.name + '</option>');
+                            var selected = (String(value.id).trim() === String(preselectedLocationId)
+                                .trim()) ? 'selected' : '';
+                            $('#cont_location').append('<option value="' + value.id + '" ' + selected +
+                                '>' + value.name + '</option>');
                         });
                         $('#cont_location').val(preselectedLocationId).trigger('change');
                         if (callback) callback();
@@ -339,6 +349,7 @@
                 $('#cont_location').empty().append('<option value="">Select Location</option>');
             }
         }
+
         function fetchUnits(cont_location, preselectedUnitId, callback) {
             if (cont_location) {
                 $.ajax({
@@ -349,7 +360,8 @@
                         $('#cont_unit').empty().append('<option value="">Select Unit</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedUnitId) ? 'selected' : '';
-                            $('#cont_unit').append('<option value="' + value.id + '" ' + selected + '>' + value.name + '</option>');
+                            $('#cont_unit').append('<option value="' + value.id + '" ' + selected +
+                                '>' + value.name + '</option>');
                         });
                         if (callback) callback();
                     }
@@ -358,6 +370,7 @@
                 $('#cont_unit').empty().append('<option value="">Select Unit</option>');
             }
         }
+
         function fetchDepartments(cont_unit, preselectedDepartmentId, callback) {
             if (cont_unit) {
                 $.ajax({
@@ -368,7 +381,8 @@
                         $('#cont_dept').empty().append('<option value="">Select Department</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedDepartmentId) ? 'selected' : '';
-                            $('#cont_dept').append('<option value="' + value.id + '" ' + selected + '>' + value.name + '</option>');
+                            $('#cont_dept').append('<option value="' + value.id + '" ' + selected +
+                                '>' + value.name + '</option>');
                         });
                         if (callback) callback();
                     }
@@ -377,20 +391,44 @@
                 $('#cont_dept').empty().append('<option value="">Select Department</option>');
             }
         }
+
         function getEmployee(empId) {
+            var employeeSelect = $('#employee');
+
+            // ✅ If no department selected
+            if (!empId) {
+                employeeSelect.empty().append(
+                    '<option value="" disabled selected>Please select department first</option>'
+                );
+                employeeSelect.prop('disabled', true);
+                return;
+            }
+
             var url = "{{ admin_url('assign_document/getEmployee') }}";
             var data = {
                 empId: empId,
                 _token: '{{ csrf_token() }}'
             };
+
             $.ajax({
                 type: 'GET',
                 url: url,
                 data: data,
                 cache: false,
                 success: function(response) {
-                    var employeeSelect = $('#employee');
-                    employeeSelect.empty().append('<option value="">Select Employee Name</option>');
+
+                    employeeSelect.empty();
+
+                    // ✅ No employees found
+                    if (!response || response.length === 0) {
+                        employeeSelect.append(
+                            '<option value="" disabled selected>No employees found</option>'
+                        );
+                        employeeSelect.prop('disabled', true);
+                        return;
+                    }
+
+                    // ✅ Populate employees
                     $.each(response, function(index, employee) {
                         employeeSelect.append(
                             $('<option>', {
@@ -399,11 +437,12 @@
                             })
                         );
                     });
+
+                    employeeSelect.prop('disabled', false);
                     var specificEmployee = @json($selectedEmployee);
-                    if (specificEmployee) {
-                        employeeSelect.val(specificEmployee).prop('', true);
-                    } else {
-                        employeeSelect.prop('disabled', false);
+
+                    if (specificEmployee && specificEmployee.length > 0) {
+                        employeeSelect.val(specificEmployee).trigger('change');
                     }
                 },
                 error: function(xhr) {
@@ -420,11 +459,11 @@
             today.setHours(0, 0, 0, 0);
             return inputDate >= today;
         }, "Document End Date must be today or a future date");
-       $("#doc_assign_start_date").datepicker({
+        $("#doc_assign_start_date").datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
             startDate: new Date()
-        }).on('changeDate', function (e) {
+        }).on('changeDate', function(e) {
             var startDate = e.date;
             $('#doc_assign_end_date').val('');
             $('#doc_assign_end_date').datepicker('setStartDate', startDate);
@@ -457,7 +496,7 @@
                     },
                 };
                 const messages = {
-                     cont_company: {
+                    cont_company: {
                         required: "Company Name is required"
                     },
                     cont_location: {
@@ -486,7 +525,7 @@
                         },
                         doc_assign_end_date: {
                             required: true,
-                            notPastDate:true
+                            notPastDate: true
                         }
                     });
                     Object.assign(messages, {
@@ -528,19 +567,32 @@
                     },
                 });
             }
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
+            $(document).on("click", "#drafted", function(e) {
+
                 initializeValidation(true);
-                if ($("#assigndocedit").valid()) {
-                    $("#action_type").val(0);
-                    $("#assigndocedit").submit();
+
+                if (!$("#assigndocedit").valid()) {
+                    e.preventDefault();
+                    return false;
                 }
+
+                $("#action_type").val(0);
+
+                // ✅ DO NOTHING → allow global Swal to run
             });
-            $(".submit-buttons").on("click", function(e) {
-                e.preventDefault();
+            $(document).on("click", ".submit-buttons", function(e) {
+
+                // ✅ skip draft button
+                if ($(this).attr('id') === 'drafted') return;
+
                 initializeValidation(false);
+
+                if (!$("#assigndocedit").valid()) {
+                    e.preventDefault();
+                    return false;
+                }
+
                 $("#action_type").val(1);
-                $("#assigndocedit").submit();
             });
         });
     </script>

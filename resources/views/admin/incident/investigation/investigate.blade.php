@@ -1474,56 +1474,81 @@
                                                   </div>
                                                   <img src="{{asset('assets/images/human_body_parts/male/full.png')}}"  usemap='#imgmap_1' class='imgmap_1' title='imgmap1' alt='imgmap1' id='img-imgmap1' />
                                                   <map id='imgmap1' name='imgmap_1' data-type='total' data-map="total">
-                                                  <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-face')"  title="Head" data-map="one"  shape="poly" coords="63,45,72,43,80,43,85,47,88,51,88,57,88,61,90,63,90,67,87,70,85,71,85,74,85,77,82,79,80,81,76,81,64,81,62,80,61,74,60,72,58,70,57,67,57,62,57,58,57,54,59,50,59,48" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()"  title="Neck" data-map="Two" shape="poly" coords="62,82,82,81,81,91,63,90" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Shoulder Front" data-map="three"  shape="poly" coords="62,88,73,91,72,107,28,108,34,99,42,96,49,96,57,94,59,93" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right shoulder Front" data-map="four"   shape="poly" coords="72,90,82,90,85,93,91,96,95,96,100,96,107,99,112,101,115,104,116,108,72,108" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm Front" data-map="five"  shape="poly" coords="28,108,48,107,46,110,43,118,43,129,41,150,26,146,27,129" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm Front" data-map="six"  shape="poly" coords="100,107,116,108,119,114,119,120,120,125,120,131,121,138,122,146,105,150,103,125,102,117,102,113" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Elbow Front" data-map="seven"  shape="poly" coords="26,145,40,150,40,157,39,164,22,156,24,151" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Elbow Front " data-map="eight"  shape="poly" coords="104,149,122,146,122,150,125,156,125,159,106,161" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Forearm Front" data-map="nine"  shape="poly" coords="21,155,39,163,36,172,33,179,28,192,25,195,17,190,18,181,19,174,19,167" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Forearm Front" data-map="ten"  shape="poly" coords="107,161,124,158,126,164,126,169,126,174,127,184,128,191,121,195,111,178" />
-                                                  <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-hand-right')" title="Right Hand " data-map="eleven"  shape="poly" coords="16,193,25,196,27,205,24,212,24,220,20,223,18,224,15,226,12,225,9,222,10,212,9,207,6,207,5,203,11,196" />
-                                                  <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-hand-left')" title="Left Hand" data-map="twelve"  shape="poly" coords="119,194,129,190,132,193,136,196,140,201,141,204,140,206,136,204,136,209,136,215,135,221,132,224,126,224,122,219,120,210" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Chest" data-map="thirteen"  shape="poly" coords="46,108,44,115,43,125,43,135,72,135,71,108" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Chest" data-map="fourteen"  shape="poly" coords="72,107,102,109,101,135,72,137" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Stomach" data-map="fifteen"  shape="poly" coords="43,135,102,135,101,143,99,145,98,150,98,155,97,160,97,166,73,166,49,166,48,150" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Hip" data-map="sixteen"  shape="poly" coords="48,166,72,166,72,189,45,189,48,173" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Hip" data-map="seventeen"  shape="poly" coords="72,166,97,166,97,173,101,180,101,189,72,190" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Pubis" data-map="eighteen"  shape="poly" coords="43,189,101,189,103,210,75,213,70,214,42,210,43,198" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Thigh" data-map="nineteen"  shape="poly" coords="74,214,103,210,103,226,103,237,102,243,100,248,96,257,78,259,75,239" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Thigh" data-map="twenty"  shape="poly" coords="49,259,66,259,69,253,69,247,69,239,69,230,71,215,42,211,42,235" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Knee" data-map="twentyone"  shape="poly" coords="79,258,97,258,94,268,92,274,86,276,81,276" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Knee" data-map="twentytwo"  shape="poly" coords="49,259,67,259,66,265,64,269,62,273,60,275,57,277,52,265" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Leg "  data-map="twentythree"  shape="poly" coords="81,267,87,277,91,277,93,271,96,277,99,284,99,292,96,302,93,314,90,326,81,326,77,302,77,292" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Leg " data-map="twentyfour"  shape="poly" coords="59,276,67,264,68,277,68,284,69,291,69,297,69,305,69,314,68,321,67,326,57,326,53,314,50,300,48,286,49,278,52,274,51,266,51,262" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Ankle" data-map="twentyfive"  shape="poly" coords="56,326,67,326,67,343,55,341,58,334" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Ankle" data-map="twentysix"  shape="poly" coords="80,327,89,327,92,345,80,343,78,345" />
-                                                  <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-foot-left')" title="Left foot" data-map="twentyseven"  shape="poly" coords="79,342,91,342,98,350,100,354,99,357,85,357,78,357,78,353,76,350" />
-                                                  <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-foot-right')" title="Right Foot" data-map="twentyeight"  shape="poly" coords="54,342,66,342,69,353,69,356,58,356,47,356" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Back Skull" data-map="twentynine"  shape="poly" coords="199,77,196,77,196,73,196,70,198,67,197,63,199,57,201,54,205,51,209,50,214,50,219,51,224,54,227,59,227,64,227,67,229,71,228,75,225,79,223,84,218,86,210,86,202,86" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Back Neck" data-map="thirty"  shape="poly" coords="201,85,209,87,219,87,221,97,202,97" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Shoulder Back" data-map="thirtyone"  shape="poly" coords="201,96,212,96,212,121,167,122,166,118,170,110,176,106,183,102,193,102" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Shoulder Back" data-map="thirtytwo"  shape="poly" coords="211,96,222,96,226,100,234,102,240,103,246,105,253,109,256,115,256,121,212,121" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm Back" data-map="thirtythree"  shape="poly" coords="167,120,184,121,182,128,184,143,179,163,163,156,168,136" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm back" data-map="thirtyfour"  shape="poly" coords="241,121,257,122,261,156,245,163,239,145" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Elbow back" data-map="thirtyfive"  shape="poly" coords="164,156,181,162,177,174,161,166" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Elbow back" data-map="thirtysix"  shape="poly" coords="244,161,261,155,264,162,264,166,248,171,245,168" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm Back " data-map="thirtyseven"  shape="poly" coords="161,164,177,174,167,198,157,194,160,185,159,174" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm Back" data-map="thirtyeight"  shape="poly" coords="247,170,263,164,265,185,267,192,267,195,257,198,251,182,247,174" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Upper Back " data-map="thirtynine"  shape="poly" coords="183,122,242,121,242,128,241,136,241,143,239,147,238,153,237,155,187,156,184,148,181,129" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Lower Back"   data-map="forty"  shape="poly" coords="187,154,237,154,237,175,240,188,186,187,187,176" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Buttock"  data-map="fortyone"  shape="poly" coords="185,188,211,188,213,212,209,215,208,218,181,217,183,202,184,199,184,195" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Buttock"  data-map="fortytwo" shape="poly" coords="211,213,211,188,239,188,241,194,241,198,242,202,243,208,241,215,242,218,216,219" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm String"  data-map="fortythree" shape="poly" coords="182,217,208,217,209,254,208,258,189,257,184,247,183,234,182,228" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm String"  data-map="fortyfour" shape="poly" coords="213,218,242,218,241,230,241,243,236,256,217,256" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Knee Back"  data-map="forty-five" shape="poly" coords="189,257,207,257,206,268,206,276,208,282,189,282,191,274,192,265" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Knee Back"  data-map="fortysix" shape="poly" coords="215,257,237,257,233,263,232,270,232,277,234,282,218,281,218,275,219,264" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Calf"  shape="poly" data-map="fortyseven" coords="189,282,207,282,208,288,209,295,209,304,207,312,206,325,195,326,193,316,189,301,188,293,187,286" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Calf"  shape="poly"  data-map="fortyeight" coords="217,282,235,282,237,291,235,301,232,313,228,326,218,325,215,304,215,295" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Ankle"  shape="poly"  data-map="fortynine" coords="195,324,206,323,207,336,198,336,196,335" />
-                                                  <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Ankle"  shape="poly" data-map="fifty" coords="195,324,206,323,207,336,198,336,196,335" />
+                                                <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-face')"  title="Head" data-map="one"  shape="poly" coords="63,45,72,43,80,43,85,47,88,51,88,57,88,61,90,63,90,67,87,70,85,71,85,74,85,77,82,79,80,81,76,81,64,81,62,80,61,74,60,72,58,70,57,67,57,62,57,58,57,54,59,50,59,48" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()"  title="Neck" data-map="Two" shape="poly" coords="62,82,82,81,81,91,63,90" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Shoulder Front" data-map="three"  shape="poly" coords="62,88,73,91,72,107,28,108,34,99,42,96,49,96,57,94,59,93" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left shoulder Front" data-map="four"   shape="poly" coords="72,90,82,90,85,93,91,96,95,96,100,96,107,99,112,101,115,104,116,108,72,108" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm Front" data-map="five"  shape="poly" coords="28,108,48,107,46,110,43,118,43,129,41,150,26,146,27,129" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm Front" data-map="six"  shape="poly" coords="100,107,116,108,119,114,119,120,120,125,120,131,121,138,122,146,105,150,103,125,102,117,102,113" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Elbow Front" data-map="seven"  shape="poly" coords="26,145,40,150,40,157,39,164,22,156,24,151" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Elbow Front " data-map="eight"  shape="poly" coords="104,149,122,146,122,150,125,156,125,159,106,161" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Forearm Front" data-map="nine"  shape="poly" coords="21,155,39,163,36,172,33,179,28,192,25,195,17,190,18,181,19,174,19,167" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Forearm Front" data-map="ten"  shape="poly" coords="107,161,124,158,126,164,126,169,126,174,127,184,128,191,121,195,111,178" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-hand-right')" title="Right Hand " data-map="eleven"  shape="poly" coords="16,193,25,196,27,205,24,212,24,220,20,223,18,224,15,226,12,225,9,222,10,212,9,207,6,207,5,203,11,196" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-hand-left')" title="Left Hand" data-map="twelve"  shape="poly" coords="119,194,129,190,132,193,136,196,140,201,141,204,140,206,136,204,136,209,136,215,135,221,132,224,126,224,122,219,120,210" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Chest" data-map="thirteen"  shape="poly" coords="46,108,44,115,43,125,43,135,72,135,71,108" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Chest" data-map="fourteen"  shape="poly" coords="72,107,102,109,101,135,72,137" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Stomach" data-map="fifteen"  shape="poly" coords="43,135,102,135,101,143,99,145,98,150,98,155,97,160,97,166,73,166,49,166,48,150" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Hip" data-map="sixteen"  shape="poly" coords="48,166,72,166,72,189,45,189,48,173" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Hip" data-map="seventeen"  shape="poly" coords="72,166,97,166,97,173,101,180,101,189,72,190" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Pubis" data-map="eighteen"  shape="poly" coords="43,189,101,189,103,210,75,213,70,214,42,210,43,198" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Thigh" data-map="nineteen"  shape="poly" coords="74,214,103,210,103,226,103,237,102,243,100,248,96,257,78,259,75,239" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Thigh" data-map="twenty"  shape="poly" coords="49,259,66,259,69,253,69,247,69,239,69,230,71,215,42,211,42,235" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Knee" data-map="twentyone"  shape="poly" coords="79,258,97,258,94,268,92,274,86,276,81,276" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Knee" data-map="twentytwo"  shape="poly" coords="49,259,67,259,66,265,64,269,62,273,60,275,57,277,52,265" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Leg "  data-map="twentythree"  shape="poly" coords="81,267,87,277,91,277,93,271,96,277,99,284,99,292,96,302,93,314,90,326,81,326,77,302,77,292" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Leg " data-map="twentyfour"  shape="poly" coords="59,276,67,264,68,277,68,284,69,291,69,297,69,305,69,314,68,321,67,326,57,326,53,314,50,300,48,286,49,278,52,274,51,266,51,262" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Ankle" data-map="twentyfive"  shape="poly" coords="56,326,67,326,67,343,55,341,58,334" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Ankle" data-map="twentysix"  shape="poly" coords="80,327,89,327,92,345,80,343,78,345" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-foot-left')" title="Left foot" data-map="twentyseven"  shape="poly" coords="79,342,91,342,98,350,100,354,99,357,85,357,78,357,78,353,76,350" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-foot-right')" title="Right Foot" data-map="twentyeight"  shape="poly" coords="54,342,66,342,69,353,69,356,58,356,47,356" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Back Skull" data-map="twentynine"  shape="poly" coords="199,77,196,77,196,73,196,70,198,67,197,63,199,57,201,54,205,51,209,50,214,50,219,51,224,54,227,59,227,64,227,67,229,71,228,75,225,79,223,84,218,86,210,86,202,86" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Back Neck" data-map="thirty"  shape="poly" coords="201,85,209,87,219,87,221,97,202,97" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Shoulder Back" data-map="thirtyone"  shape="poly" coords="201,96,212,96,212,121,167,122,166,118,170,110,176,106,183,102,193,102" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Shoulder Back" data-map="thirtytwo"  shape="poly" coords="211,96,222,96,226,100,234,102,240,103,246,105,253,109,256,115,256,121,212,121" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm Back" data-map="thirtythree"  shape="poly" coords="167,120,184,121,182,128,184,143,179,163,163,156,168,136" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm back" data-map="thirtyfour"  shape="poly" coords="241,121,257,122,261,156,245,163,239,145" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Elbow back" data-map="thirtyfive"  shape="poly" coords="164,156,181,162,177,174,161,166" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Elbow back" data-map="thirtysix"  shape="poly" coords="244,161,261,155,264,162,264,166,248,171,245,168" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm Back " data-map="thirtyseven"  shape="poly" coords="161,164,177,174,167,198,157,194,160,185,159,174" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm Back" data-map="thirtyeight"  shape="poly" coords="247,170,263,164,265,185,267,192,267,195,257,198,251,182,247,174" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Upper Back " data-map="thirtynine"  shape="poly" coords="183,122,242,121,242,128,241,136,241,143,239,147,238,153,237,155,187,156,184,148,181,129" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Lower Back"   data-map="forty"  shape="poly" coords="187,154,237,154,237,175,240,188,186,187,187,176" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Buttock"  data-map="fortyone"  shape="poly" coords="185,188,211,188,213,212,209,215,208,218,181,217,183,202,184,199,184,195" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Buttock"  data-map="fortytwo" shape="poly" coords="211,213,211,188,239,188,241,194,241,198,242,202,243,208,241,215,242,218,216,219" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Arm String"  data-map="fortythree" shape="poly" coords="182,217,208,217,209,254,208,258,189,257,184,247,183,234,182,228" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Arm String"  data-map="fortyfour" shape="poly" coords="213,218,242,218,241,230,241,243,236,256,217,256" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Knee Back"  data-map="forty-five" shape="poly" coords="189,257,207,257,206,268,206,276,208,282,189,282,191,274,192,265" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Knee Back"  data-map="fortysix" shape="poly" coords="215,257,237,257,233,263,232,270,232,277,234,282,218,281,218,275,219,264" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left Calf"  shape="poly" data-map="fortyseven" coords="189,282,207,282,208,288,209,295,209,304,207,312,206,325,195,326,193,316,189,301,188,293,187,286" />
+                                                                        <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Calf"  shape="poly"  data-map="fortyeight" coords="217,282,235,282,237,291,235,301,232,313,228,326,218,325,215,304,215,295" />
+                                                                                                                                <!-- 49 Right Ankle -->
+                                                                        <area data-parentid="0" data-isparent="0" onclick="changeImage()"
+                                                                        title="Left Ankle"
+                                                                        shape="poly"
+                                                                        data-map="fortynine"
+                                                                        coords="192,326,205,326,204,335,193,335" />
+
+                                                                        <!-- 50 Left Ankle -->
+                                                                        <area data-parentid="0" data-isparent="0" onclick="changeImage()"
+                                                                        title="Right Ankle"
+                                                                        shape="poly"
+                                                                        data-map="fifty"
+                                                                        coords="218,326,231,326,230,335,219,335" />
+
+                                                                        <!-- 51 Right Heel -->
+                                                                        <area data-parentid="0" data-isparent="0" onclick="changeImage()"
+                                                                        title="Left Heel"
+                                                                        shape="poly"
+                                                                        data-map="fiftyone"
+                                                                        coords="200,342,195,354,195,346,200,358,204,354,206,346" />
+
+
+                                                                        <area data-parentid="0" data-isparent="0" onclick="changeImage()"
+                                                                        title="Right Heel"
+                                                                        shape="poly"
+                                                                        data-map="fiftytwo"
+                                                                        coords="218,338,213,346,213,351,217,356,225,356,229,351,224,342" />
                                                   </map>
                                                   </div></script>
                                                             <!--male total parts -->
@@ -1667,61 +1692,63 @@
                                                                             id='img-imgmap201293016112' />
                                                                         <map id='imgmap201293016112' data-map="head"
                                                                             name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Right skull"
-                                                                                shape="poly" data-map="A"
-                                                                                coords="408,120,306,121,279,119,258,120,249,121,250,78,249,25,282,26,302,32,323,37,352,49,375,66,394,84,403,106" />
-                                                                            <area alt="" title="Left Skull"
-                                                                                shape="poly" data-map="B"
-                                                                                coords="250,29,251,118,88,121,95,106,105,89,113,76,127,63,137,54,154,46,171,38,194,32,215,27,243,26" />
-                                                                            <area alt="" title="Right Forehead"
-                                                                                shape="poly" data-map="C"
-                                                                                coords="250,121,406,122,417,151,417,172,415,198,409,206,310,206,250,208" />
-                                                                            <area alt="" title="Left Forehead"
-                                                                                shape="poly" data-map="D"
-                                                                                coords="250,121,250,208,89,207,82,176,82,156,88,130,89,121" />
-                                                                            <area alt="" title="Bridge of Nose"
-                                                                                shape="poly" data-map="E"
-                                                                                coords="250,239,210,309,287,310" />
-                                                                            <area alt="" title="Left Eyebrow"
-                                                                                shape="poly" data-map="F"
-                                                                                coords="102,243,248,242,250,206,127,207,89,207,90,214,97,217,103,225" />
-                                                                            <area alt="" title="Right Eyebrow"
-                                                                                shape="poly" data-map="G"
-                                                                                coords="386,243,250,242,250,206,410,206,406,218,398,233,390,243" />
-                                                                            <area alt="" id="test"
-                                                                                title="Left Eye" shape="poly"
-                                                                                data-map="H"
-                                                                                coords="216,297,102,297,104,244,246,244" />
-                                                                            <area alt="" title="Right Eye"
-                                                                                shape="poly" data-map="I"
-                                                                                coords="250,245,278,296,385,295,384,245" />
-                                                                            <area alt="" title="Nose"
-                                                                                shape="poly" data-map="J"
-                                                                                coords="210,312,286,311,322,381,173,382" />
-                                                                            <area alt="" title="Mouth"
-                                                                                shape="poly" data-map="K"
-                                                                                coords="173,382,322,381,338,411,158,413" />
-                                                                            <area alt="" title="Left Cheeks"
-                                                                                shape="poly" data-map="L"
-                                                                                coords="145,435,217,296,104,296,102,330,108,352,113,365,115,380,115,398,118,412,134,429" />
-                                                                            <area alt="" title="Right Cheeks"
-                                                                                shape="poly" data-map="M"
-                                                                                coords="349,429,311,362,280,297,385,297,386,335,381,354,381,366,373,387,368,400,362,412" />
-                                                                            <area alt="" title="Left Ear"
-                                                                                shape="poly" data-map="N"
-                                                                                coords="103,225,104,333,96,331,86,327,77,314,70,289,67,269,66,246,70,230,80,216,86,211,101,222" />
-                                                                            <area alt="" title="Right Ear"
-                                                                                shape="poly" data-map="O"
-                                                                                coords="385,245,385,334,404,326,414,314,419,298,428,282,433,266,434,255,431,234,422,221,407,212,399,230,393,238,388,244" />
-                                                                            <area alt="" title="Left Jaw"
-                                                                                shape="poly" data-map="P"
-                                                                                coords="154,443,249,442,250,410,159,411,151,421,144,434,151,440" />
-                                                                            <area alt="" title="Right Jaw"
-                                                                                shape="poly" data-map="Q"
-                                                                                coords="330,444,248,444,250,411,338,411,352,427,341,437,334,442" />
-                                                                            <area alt="" title="Chin"
-                                                                                shape="poly" data-map="R"
-                                                                                coords="159,443,249,442,333,442,318,454,302,466,287,471,258,474,237,474,205,474,196,472,177,462,164,451,158,446" />
+                                                                           <area alt="" title="Left skull"
+                                                                                    shape="poly" data-map="A"
+                                                                                    coords="408,120,306,121,279,119,258,120,249,121,250,78,249,25,282,26,302,32,323,37,352,49,375,66,394,84,403,106" />
+                                                                                <area alt="" title="Right Skull"
+                                                                                    shape="poly" data-map="B"
+                                                                                    coords="250,29,251,118,88,121,95,106,105,89,113,76,127,63,137,54,154,46,171,38,194,32,215,27,243,26" />
+                                                                                <area alt=""
+                                                                                    title="Left Forehead" shape="poly"
+                                                                                    data-map="C"
+                                                                                    coords="250,121,406,122,417,151,417,172,415,198,409,206,310,206,250,208" />
+                                                                                <area alt="" title="Right Forehead"
+                                                                                    shape="poly" data-map="D"
+                                                                                    coords="250,121,250,208,89,207,82,176,82,156,88,130,89,121" />
+                                                                                <area alt=""
+                                                                                    title="Bridge of Nose" shape="poly"
+                                                                                    data-map="E"
+                                                                                    coords="250,239,210,309,287,310" />
+                                                                                <area alt="" title="Right Eyebrow"
+                                                                                    shape="poly" data-map="F"
+                                                                                    coords="102,243,248,242,250,206,127,207,89,207,90,214,97,217,103,225" />
+                                                                                <area alt="" title="Left Eyebrow"
+                                                                                    shape="poly" data-map="G"
+                                                                                    coords="386,243,250,242,250,206,410,206,406,218,398,233,390,243" />
+                                                                                <area alt="" id="test"
+                                                                                    title="Right Eye" shape="poly"
+                                                                                    data-map="H"
+                                                                                    coords="216,297,102,297,104,244,246,244" />
+                                                                                <area alt="" title="Left Eye"
+                                                                                    shape="poly" data-map="I"
+                                                                                    coords="250,245,278,296,385,295,384,245" />
+                                                                                <area alt="" title="Nose"
+                                                                                    shape="poly" data-map="J"
+                                                                                    coords="210,312,286,311,322,381,173,382" />
+                                                                                <area alt="" title="Mouth"
+                                                                                    shape="poly" data-map="K"
+                                                                                    coords="173,382,322,381,338,411,158,413" />
+                                                                                <area alt="" title="Right Cheeks"
+                                                                                    shape="poly" data-map="L"
+                                                                                    coords="145,435,217,296,104,296,102,330,108,352,113,365,115,380,115,398,118,412,134,429" />
+                                                                                <area alt="" title="Left Cheeks"
+                                                                                    shape="poly" data-map="M"
+                                                                                    coords="349,429,311,362,280,297,385,297,386,335,381,354,381,366,373,387,368,400,362,412" />
+                                                                                <area alt="" title="Right Ear"
+                                                                                    shape="poly" data-map="N"
+                                                                                    coords="103,225,104,333,96,331,86,327,77,314,70,289,67,269,66,246,70,230,80,216,86,211,101,222" />
+                                                                                <area alt="" title="Left Ear"
+                                                                                    shape="poly" data-map="O"
+                                                                                    coords="385,245,385,334,404,326,414,314,419,298,428,282,433,266,434,255,431,234,422,221,407,212,399,230,393,238,388,244" />
+                                                                                <area alt="" title="Right Jaw"
+                                                                                    shape="poly" data-map="P"
+                                                                                    coords="154,443,249,442,250,410,159,411,151,421,144,434,151,440" />
+                                                                                <area alt="" title="Left Jaw"
+                                                                                    shape="poly" data-map="Q"
+                                                                                    coords="330,444,248,444,250,411,338,411,352,427,341,437,334,442" />
+                                                                                <area alt="" title="Chin"
+                                                                                    shape="poly" data-map="R"
+                                                                                    coords="159,443,249,442,333,442,318,454,302,466,287,471,258,474,237,474,205,474,196,472,177,462,164,451,158,446" />
                                                                         </map>
                                                                     </div>
 
@@ -3374,7 +3401,10 @@
                 $('#incident_report_edit').validate({
                     rules: {
                         activity: {
-                            required: true
+                            required: true,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         'superiorDatas[0][supEmployeeName]': {
                             required: true
@@ -3554,7 +3584,16 @@
                             error.insertAfter(element.closest('.col-md-12'));
                             return;
                         }
-
+                        if (element.attr('name') === 'superiorDatas[0][present]') {
+                            // Insert after the last radio button group div (after "No" option)
+                            error.insertAfter(element.closest('td').find('.form-check-inline:last'));
+                            return;
+                        }
+                        // For supervisor employee name select
+                        if (element.attr('name') && element.attr('name').includes('supEmployeeName')) {
+                            error.insertAfter(element.closest('div'));
+                            return;
+                        }
                         if (element.closest('.form-input').length) {
                             element.closest('.form-input').append(error);
                         } else {

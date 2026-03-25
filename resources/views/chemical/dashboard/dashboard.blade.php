@@ -461,7 +461,23 @@
                             type: 'pie',
                             height: 340,
                             toolbar: {
-                                show: true
+                                show: true,
+                                tools: {
+                                        download: true
+                                    },
+                                export: {
+                                    csv: {
+                                        filename: "Chemical_Stock_Category",
+                                        headerCategory: "Status",
+                                        headerValue: "Count"
+                                    },
+                                    svg: {
+                                        filename: "Chemical_Stock_Category"
+                                    },
+                                    png: {
+                                        filename: "Chemical_Stock_Category"
+                                    }
+                                },
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -559,7 +575,23 @@
                             type: 'donut',
                             height: 340,
                             toolbar: {
-                                show: true
+                                show: true,
+                                tools: {
+                                        download: true
+                                    },
+                                export: {
+                                    csv: {
+                                        filename: "Chemical_Stock_SubCategory",
+                                        headerCategory: "Status",
+                                        headerValue: "Count"
+                                    },
+                                    svg: {
+                                        filename: "Chemical_Stock_SubCategory"
+                                    },
+                                    png: {
+                                        filename: "Chemical_Stock_SubCategory"
+                                    }
+                                },
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {

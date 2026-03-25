@@ -264,7 +264,7 @@
                                                             PHOTO DETAILS
                                                             <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                 id="">
-                                                                <i class="fa fa-plus-square"> Add More</i>
+                                                                <i class="fa fa-plus-square"></i>Add More
                                                             </span>
                                                         </label>
                                                         <div class="competency-details">
@@ -296,6 +296,7 @@
                                                                                 'bmp',
                                                                                 'webp',
                                                                                 'jfif',
+                                                                                'svg',
                                                                             ]);
                                                                             $isPDF = $extension === 'pdf';
                                                                         @endphp
@@ -372,11 +373,14 @@
                                                                                         <input type="file"
                                                                                             name="useeafterfix[]"
                                                                                             class="form-control useeafterfix"
-                                                                                            accept="image/*"><br>
+                                                                                            accept=".jpg,.jpeg,.png,.gif,.webp"><br>
                                                                                         <span
                                                                                             class="text-danger useeafterfix_error"
                                                                                             style="font-size: 12px;"></span>
                                                                                 </div>
+                                                                            </div>
+                                                                              <div style="font-size: 12px; color: #6c757d;">
+                                                                                Accepted formats: JPG, JPEG, PNG, GIF
                                                                             </div>
                                                                             <span class="error fileuploaderror"></span>
                                                                         </div><br>
@@ -384,13 +388,12 @@
                                                                 @endif
                                                             </div>
                                                         </div>
-                                                       
+
                                                     </div>
                                                 </div>
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <x-button-submit class="submit"></x-button-submit>
-                                                    <x-button-reset class=""></x-button-reset>
                                                 </div>
                                             </form>
                                         </div>
@@ -436,7 +439,7 @@
                                     <span class="btn-file" style="display: inline-block;">
                                         <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                                         <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*"><br>
+                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept=".jpg,.jpeg,.png,.gif,.webp"><br>
                                         <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                                     </span>
                                 </div>

@@ -141,7 +141,7 @@ class Ptw_Hiwt extends Controller
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
-                $export[] =  $data->precaution;
+                $export[] =   trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($data->precaution))));
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;

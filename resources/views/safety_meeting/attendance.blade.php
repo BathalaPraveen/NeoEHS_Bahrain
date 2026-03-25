@@ -47,7 +47,7 @@
     </style>
 @endpush
 @section('content')
-<div class="main-content app-content">
+    <div class="main-content app-content">
         <div class="container-fluid">
             <!--breadcrumb-->
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
@@ -58,7 +58,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Safety Meeting</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">Safety Meeting List</a></li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">Safety
+                                    Meeting List</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Mark Attendance</li>
                         </ol>
                     </nav>
@@ -78,8 +79,7 @@
                                             <h5 class="card-title">Mark Attendance</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back
-                                                href="{{ admin_url('meeting/list') }}"></x-button-back>
+                                            <x-button-back href="{{ admin_url('meeting/list') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>
@@ -91,132 +91,137 @@
                                                 Details</h5>
                                         </div>
                                         <div class="card-body p-0">
-                                                <div class="table-responsive table-bordered">
-                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Meeting ID</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ $MeetingData->meeting_unique_id }}
-                                                                </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                        Name</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ getUsername($MeetingData->reporter_id) }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                        Designation</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ getDesignationname($MeetingData->designation) }}
-                                                                </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Created Date and Time</b></td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ Displaydatetimeformat($MeetingData->created_date_time) }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.company_name') }}</b></td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ getCompanyname($MeetingData->company_id) }}
-                                                                </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.loc_name') }}</b></td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ getLocationname($MeetingData->location_id) }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.unit_name') }}
-                                                                    </b></td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ getUnitname($MeetingData->plant_id) }}
-                                                                </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.dept_name') }}</b></td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ getDepartment($MeetingData->department) }}
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
+                                            <div class="table-responsive table-bordered">
+                                                <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="width: 20%; text-align: left;"><b>Meeting ID</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ $MeetingData->meeting_unique_id }}
+                                                            </td>
+                                                            <td style="width: 20%; text-align: left;"><b>Reporter
+                                                                    Name</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ getUsername($MeetingData->reporter_id) }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 20%; text-align: left;"><b>Reporter's
+                                                                    Designation</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ getDesignationname($MeetingData->designation) }}
+                                                            </td>
+                                                            <td style="width: 20%; text-align: left;"><b>Created Date and
+                                                                    Time</b></td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ Displaydatetimeformat($MeetingData->created_date_time) }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('common.company_name') }}</b></td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ getCompanyname($MeetingData->company_id) }}
+                                                            </td>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('common.loc_name') }}</b></td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ getLocationname($MeetingData->location_id) }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('common.unit_name') }}
+                                                                </b></td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ getUnitname($MeetingData->plant_id) }}
+                                                            </td>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('common.dept_name') }}</b></td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ getDepartment($MeetingData->department) }}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
                                             </div>
+                                        </div>
                                     </div>
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>Meeting
-                                                    Details</h5>
+                                                Details</h5>
                                         </div>
                                         <div class="card-body p-0">
-                                                <div class="table-responsive table-bordered">
-                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
-                                                        <tbody>
-                                                            <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.dept_name') }}</b></td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',',
-                                                                    $MeetingData->department_group))) }}
-                                                                </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Employee List</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',',
-                                                                    $MeetingData->emplist))) }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.start_date') }}</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ Displaydateformat($MeetingData->sdate) }}
-                                                                </td>
-                                                                <td style="width: 20%; text-align: left;"><b>End Date</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ Displaydateformat($MeetingData->edate) }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Start Time</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ Displaytimeformat($MeetingData->meetingstarttime) }}
-                                                                </td>
-                                                                <td style="width: 20%; text-align: left;"><b>End Time</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td style="width: 25%; text-align: left;">
-                                                                    {{ Displaytimeformat($MeetingData->meetingendtime) }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Meeting Agenda</b>
-                                                                </td>
-                                                                <td style="width: 5%; text-align: center;">:</td>
-                                                                <td colspan="4" style="width: 25%; text-align: left;">
-                                                                    {!! $MeetingData->meeting_agenda !!}
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
+                                            <div class="table-responsive table-bordered">
+                                                <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('common.dept_name') }}</b></td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $MeetingData->department_group))) }}
+                                                            </td>
+                                                            <td style="width: 20%; text-align: left;"><b>Employee List</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $MeetingData->emplist))) }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('common.start_date') }}</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ Displaydateformat($MeetingData->sdate) }}
+                                                            </td>
+                                                            <td style="width: 20%; text-align: left;"><b>End Date</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ Displaydateformat($MeetingData->edate) }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 20%; text-align: left;"><b>Start Time</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ Displaytimeformat($MeetingData->meetingstarttime) }}
+                                                            </td>
+                                                            <td style="width: 20%; text-align: left;"><b>End Time</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td style="width: 25%; text-align: left;">
+                                                                {{ Displaytimeformat($MeetingData->meetingendtime) }}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 20%; text-align: left;"><b>Meeting Agenda</b>
+                                                            </td>
+                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                            <td colspan="4" style="width: 25%; text-align: left;">
+                                                                {!! $MeetingData->meeting_agenda !!}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
                                             </div>
+                                        </div>
                                     </div>
                                     <form class="attendence" action="{{ admin_url('meeting/attendence/submit') }}"
                                         method="POST">
@@ -229,13 +234,15 @@
                                                 <div class="card-body">
                                                     <div class="row viewpage">
                                                         <div class="col-12 table-responsive">
-                                                            <table class="table table-bordered text-center align-middle mb-0">
+                                                            <table
+                                                                class="table table-bordered text-center align-middle mb-0">
                                                                 <thead class="table-light">
                                                                     <tr>
                                                                         <th class="text-center">S.No</th>
                                                                         <th class="text-center">Employee Id</th>
                                                                         <th class="text-center">Employee Name</th>
-                                                                        <th class="text-center">Attendance (Present / Absent)</th>
+                                                                        <th class="text-center">Attendance (Present /
+                                                                            Absent)</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -293,7 +300,7 @@
                                         <div class="submit-button" style="text-align:center;">
                                             <input type="hidden" name="action_type" id="action_type" value="1">
                                             <x-button-submit class="submit-buttons" attr_sub="1"></x-button-submit>
-                                            <button type="button" id="drafted" attr_drft="0" class="btn btn-info">
+                                            <button type="button" id="drafted" attr_drft="0" class="btn btn-info submit-buttons">
                                                 {{ __('common.draft') }}
                                             </button>
                                         </div>
@@ -306,40 +313,55 @@
             </div>
         </div>
     </div>
-    @stop
-    @push('script')
-        <script type="text/javascript">
-            $(document).ready(function() {
+@stop
+@push('script')
+    <script type="text/javascript">
+        $(document).ready(function() {
 
-                $("#drafted").on("click", function(e) {
+            // $("#drafted").on("click", function(e) {
+            //     e.preventDefault();
+            //     $("#action_type").val(0);
+            //     $(".attendence").submit();
+            // });
+             $(document).on("click", "#drafted", function(e) {
+                $("#action_type").val(0);
+                initializeValidation(true);
+                if (!$(".attendence").valid()) {
                     e.preventDefault();
-                    $("#action_type").val(0);
-                    $(".attendence").submit();
-                });
+                    e.stopImmediatePropagation();
+                    return false;
+                }
+                $("#action_type").val(0);
+                // DO NOTHING → global Swal handles
+            });
 
-                $(".submit-buttons").on("click", function(e) {
-                    e.preventDefault();
+            $(document).on("click", ".submit-buttons", function(e) {
 
-                    let isValid = true;
-                    $("span.error").text('');
+                let form = $(this).closest("form");
+                let isValid = true;
 
-                    $("span.error").text('');
+                $("span.error").text('');
 
-                    $("select[name='attendances[]']").each(function(index) {
-                        let selectedValue = $(this).val();
-                        if (selectedValue == 'P') {
-                            isValid = false;
-                            $("#attendance_error_" + index).text("Attendance is required");
-                        }
-                    });
+                $("select[name='attendances[]']").each(function(index) {
 
-                    if (isValid) {
-                        $("#action_type").val(1);
-                         $(this).off("click");
-                         this.click();
+                    let selectedValue = $(this).val();
+
+                    // Adjust based on your values
+                    if (!selectedValue || selectedValue === '' || selectedValue === 'P') {
+                        isValid = false;
+                        $("#attendance_error_" + index).text("Attendance is required");
                     }
+
                 });
+
+                if (!isValid) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    return false;
+                }
 
             });
-        </script>
-    @endpush
+
+        });
+    </script>
+@endpush

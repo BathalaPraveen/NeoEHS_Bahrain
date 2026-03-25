@@ -1195,12 +1195,12 @@ class Monthly_Controller extends Controller
                 '0' => 'Yes',
                 '1' => 'No',
             ];
-            $projectList = [
-                '1' => '1100MWac AHK Solar PV Independent Power Plant',
-            ];
+            // $projectList = [
+            //     '1' => '1100MWac AHK Solar PV Independent Power Plant',
+            // ];
             $risk_ratingdropdown = $risk_rating;
             $risk_name = $risk_rating[$insAtarData->insp_supervisor_risk_id] ?? '';
-            $insAtarData->insp_project_id = isset($projectList['1']) ? $projectList['1'] : '';
+            // $insAtarData->insp_project_id = isset($projectList['1']) ? $projectList['1'] : '';
             $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
             $obslogstatus = $this->MonthlyEscalation_log->selectOne($insp_item_auto_id);
             $obscastatus = $this->MonthlyAction_log->selectOne($insp_item_auto_id);

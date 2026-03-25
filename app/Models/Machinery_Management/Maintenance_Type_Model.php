@@ -100,6 +100,17 @@ class Maintenance_Type_Model extends Model
         }
     }
 
+     public function UniqueCheck($data)
+    {
+        return $this->where('maintenance_type',  $data)->get();
+    }
+
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('maintenance_type',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
  public function getcatdata($cat_id)
     {
         $issuedate = $this->where([

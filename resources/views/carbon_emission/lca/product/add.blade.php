@@ -15,8 +15,8 @@
                         <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
                         <li class="breadcrumb-item" aria-current="page">LCA</li>
                         <li class="breadcrumb-item" aria-current="page">Master</li>
-                        <li class="breadcrumb-item" aria-current="page">Praduct</li>
-                        <li class="breadcrumb-item active" aria-current="page">Praduct Add</li>
+                        <li class="breadcrumb-item" aria-current="page">Product</li>
+                        <li class="breadcrumb-item active" aria-current="page">Product Add</li>
                     </ol>
                 </nav>
             </div>
@@ -33,7 +33,7 @@
 
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Praduct Add</h5>
+                                        <h5 class="card-title">Product Add</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('carbon/lca/product/list') }}"></x-button-back>

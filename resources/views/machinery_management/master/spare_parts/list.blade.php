@@ -257,15 +257,36 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/
-,
+                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            remote: {
+                                url: "{{ admin_url('machinary/spare_parts/unique')}}",
+                                type: 'post',
+                                data: {
+                                    sparepart_name: function() {
+                                        return $('#sparepart_name').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            },
                         },
                         edit_sparepart_name: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/
-,
+                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                             remote: {
+                                url: "{{ admin_url('machinary/spare_parts/unique')}}",
+                                type: 'post',
+                                data: {
+                                    sparepart_name: function() {
+                                        return $('#edit_sparepart_name').val();
+                                    },
+                                    id: function() {
+                                        return $('#edit_id').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            },
                         },
 
                     },
@@ -275,12 +296,14 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Spare Part already exists"
                         },
                         edit_sparepart_name: {
                             required: "Spare Part is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Spare Part already exists"
                         },
 
 

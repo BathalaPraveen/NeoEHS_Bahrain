@@ -447,6 +447,31 @@
         .swal2-popup.swal2-toast .swal2-close {
             margin-left: auto !important;
         }
+
+        /* GLOBAL TABLE SCROLL FIX */
+.table-responsive {
+    overflow-x: auto;
+    scrollbar-width: thick; /* Firefox */
+    scrollbar-color: #888 #f1f1f1;
+}
+
+/* Chrome, Edge, Safari */
+.table-responsive::-webkit-scrollbar {
+    height: 12px; /* 🔥 bigger horizontal scroll */
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
     </style>
     <link rel="stylesheet" href="{{ asset('assets/admin/css/custom-style.css') }}">
     @stack('styless')
@@ -1308,14 +1333,74 @@
     </script>
 
 
-    <script>
+<script>
+    // document.addEventListener('click', function(e) {
+    //     const submitBtn = e.target.closest('.submit-buttons');
+    //     if (!submitBtn) return;
+    //     const form = submitBtn.closest('form');
+    //     if (!form) return;
+    //     e.preventDefault();
+    //     if (typeof $ !== 'undefined' && $(form).data('validator')) {
+    //         const validator = $(form).data('validator');
+
+    //         if (!validator.form()) {
+    //             return;
+    //         }
+
+    //         if (validator.pendingRequest > 0) {
+
+    //             const wait = setInterval(function() {
+
+    //                 if (validator.pendingRequest === 0) {
+
+    //                     clearInterval(wait);
+
+    //                     if (validator.form()) {
+    //                         showSwal(submitBtn, form);
+    //                     }
+
+    //                 }
+
+    //             }, 100);
+
+    //             return;
+    //         }
+
+    //     }
+
+    //     showSwal(submitBtn, form);
+
+    // });
+
         document.addEventListener('click', function(e) {
+
             const submitBtn = e.target.closest('.submit-buttons');
             if (!submitBtn) return;
+
             const form = submitBtn.closest('form');
             if (!form) return;
+
             e.preventDefault();
+
+            // ✅ ADD THIS BLOCK (SAFE FOR ALL PAGES)
+            const name = submitBtn.getAttribute('name');
+            const value = submitBtn.value;
+
+            if (name) {
+                // remove old temp inputs
+                form.querySelectorAll('input[data-temp-btn]').forEach(el => el.remove());
+
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = name;
+                hidden.value = value;
+                hidden.setAttribute('data-temp-btn', 'true');
+
+                form.appendChild(hidden);
+            }
+
             if (typeof $ !== 'undefined' && $(form).data('validator')) {
+
                 const validator = $(form).data('validator');
 
                 if (!validator.form()) {
@@ -1340,10 +1425,28 @@
 
                     return;
                 }
-
             }
 
             showSwal(submitBtn, form);
+        });
+
+    function showSwal(submitBtn, form) {
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to submit?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#0cac1a',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+                submitBtn.disabled = true;
+                form.submit();
+            }
 
         });
 

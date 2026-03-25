@@ -318,15 +318,7 @@
                                                                     data-index="0">
                                                                     <option value="">Select - Emp
                                                                     </option>
-                                                                    {{-- @foreach ($employee as $em)
-                                                                        <option value="{{ $em->user_id }}"
-                                                                            data-empid="{{ $em->emp_id }}"
-                                                                            data-role="{{ $em->designation_name }}"
-                                                                            data-roleid="{{ $em->designation_id }}"
-                                                                            data-phone="{{ $em->mobile_no }}">
-                                                                            {{ $em->emp_name }}
-                                                                        </option>
-                                                                    @endforeach --}}
+
 
                                                                 </select>
                                                             </div>
@@ -759,7 +751,7 @@ function loadEmployees() {
                 e.preventDefault();
                 let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew"><i class="fa-solid fa-trash"></i></span>
+                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -952,10 +944,16 @@ function loadEmployees() {
                 $('#incident_report_add').validate({
                     rules: {
                         eventDate: {
-                            required: true
+                            required: true,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         eventTime: {
-                            required: true
+                            required: true,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         cont_unit: {
                             required: true
@@ -976,7 +974,9 @@ function loadEmployees() {
                             required: true
                         },
                         description: {
-                            required: true
+                            required: true,
+                            maxlength: 255,
+                            pattern: /\S+/
                         },
                         'photos[]': {
                             required: true
@@ -1011,7 +1011,9 @@ function loadEmployees() {
                             required: "Please select at least one Event Related To option"
                         },
                         description: {
-                            required: "Description is Required"
+                            required: "Description is Required",
+                            maxlength: "Maximum 255 characters allowed",
+                            pattern: "Description cannot be empty or only spaces"
                         },
                         'photos[]': {
                             required: "Please upload at least one file"
@@ -1041,6 +1043,11 @@ function loadEmployees() {
 
                         if (element.attr('name') === 'photos[]') {
                             error.appendTo(element.closest('.btn-file'));
+                            return;
+                        }
+
+                        if (element.hasClass('invesPersonName')) {
+                            error.insertAfter(element.next('.select2')); // show below select2
                             return;
                         }
                         if (element.closest('.form-input').length) {

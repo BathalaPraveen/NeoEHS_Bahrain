@@ -984,7 +984,7 @@
                                                                                 <th style="width:15%;">Action</th>
                                                                             </tr>
                                                                         </thead>
-                                                                        <tbody class="con_improve" id="con_imp">
+                                                                        <tbody class="con_improve" id="fol_act">
                                                                             @if (!empty($audit_other_folow_rep) && count($audit_other_folow_rep) > 0)
                                                                                 @foreach ($audit_other_folow_rep as $index => $item)
                                                                                     @php
@@ -1112,7 +1112,7 @@
                                                                                     <div class="file-upload-area">
                                                                                         <input type="file"
                                                                                             class="form-control-file imgUpload d-none"
-                                                                                            accept="image/png, image/jpeg, .pdf, .doc, .docx, .xlsx"
+                                                                                            accept="image/png, image/jpeg"
                                                                                             name="imgUpload_inj[]"
                                                                                             multiple>
                                                                                     </div>
@@ -1663,16 +1663,21 @@
             }
 
             function showError(input, message) {
-                $(input).addClass("is-invalid");
+                let $input = $(input);
 
-                if ($(input).closest(".form-group").length > 0) {
-                    $(input).closest(".form-group").append(
+                $input.addClass("is-invalid");
+
+                if ($input.hasClass("select2")) {
+                    let select2Container = $input.next('.select2-container');
+                    select2Container.after(`<span class="text-danger error-msg d-block">${message}</span>`);
+                }
+                else if ($input.closest(".form-group").length > 0) {
+                    $input.closest(".form-group").append(
                         `<span class="text-danger error-msg d-block">${message}</span>`
                     );
-                } else {
-                    $(input).after(
-                        `<span class="text-danger error-msg d-block">${message}</span>`
-                    );
+                }
+                else {
+                    $input.after(`<span class="text-danger error-msg d-block">${message}</span>`);
                 }
             }
 

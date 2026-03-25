@@ -132,14 +132,15 @@
             </tr>
             <tr>
                 <td class="label-cell">Document Description</td>
-                <td class="full-value-cell" colspan="4"> {{ strip_tags($documentData->document_desc) }}</td>
+                <td class="full-value-cell" colspan="4">{{ trim(html_entity_decode(strip_tags($documentData->document_desc))) }}</td>
             </tr>
             <tr>
                 <td class="label-cell">Create New Document</td>
-                <td class="full-value-cell" colspan="4"> {{ strip_tags($documentData->document_new_doc) }}</td>
+                <td class="full-value-cell" colspan="4">{{ trim(html_entity_decode(strip_tags($documentData->document_new_doc))) }}</td>
             </tr>
+            @if ($image && $image->isNotEmpty())
             <tr>
-                <td class="label-cell">Uploaded Images</td>
+                <td class="label-cell">Uploads</td>
                 <td class="full-value-cell" colspan="3">
                     <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; max-width: 100%;">
                         @php
@@ -168,11 +169,12 @@
                                 @endif
                             @endforeach
                         @else
-                            <p>No images uploaded.</p>
+                            <p>No uploads.</p>
                         @endif
                     </div>
                 </td>
             </tr>
+            @endif
         </table>
         @if (!empty($approvels) && $approvels->count())
             <table class="info-table">

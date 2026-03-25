@@ -311,7 +311,7 @@ class Audit_Plan_Controller extends Controller
                     $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
 
                     $head_ids = array_map(function ($head) {
-                        return is_object($head) ? $head->id : $head;
+                        return is_object($head) ? $head->user_id : $head;
                     }, $heads);
 
                     $officer_email = getUseremail($head_ids);
@@ -489,7 +489,7 @@ class Audit_Plan_Controller extends Controller
                     $heads = getDeptHead($dept_id, $dept_head_role);
 
                     $head_ids = array_map(function ($head) {
-                        return is_object($head) ? $head->id : $head;
+                        return is_object($head) ? $head->user_id : $head;
                     }, $heads);
 
                     $officer_email = getUseremail($head_ids);

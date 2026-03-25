@@ -240,7 +240,7 @@ class Chem_Issue_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Issue Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Chemical Issue Details.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

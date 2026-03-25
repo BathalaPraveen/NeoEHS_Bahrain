@@ -83,7 +83,6 @@ class Audit_CA_Model extends Model
             AUD_MAIN_FLOW . '.audit_spec_loc_id',
             AUD_MAIN_FLOW . '.audit_id',
 
-
         ]);
         $query->where(AUD_CA . '.auditplan_status', '!=', 0);
         $query = $query->leftJoin(AUD_MAIN_FLOW, AUD_CA . '.audit_plan_id', '=', AUD_MAIN_FLOW . '.audit_auto_id');
@@ -111,10 +110,18 @@ class Audit_CA_Model extends Model
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
-                $query->orWhere(AUD_PLAN . '.audit_plan_id', 'LIKE', '%' . $search . '%')
+                $query->orWhere(AUD_MAIN_FLOW . '.audit_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(AUD_CA . '.ca_reference_no', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(UNT . '.cont_unit', 'LIKE', '%' . $search . '%')
+                    ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
+                    if (strtolower($search) == 'critical') {
+                        $query->orWhere(AUD_CA . '.nc_type', 0);
+                    } elseif (strtolower($search) == 'major') {
+                        $query->orWhere(AUD_CA . '.nc_type', 1);
+                    } elseif (strtolower($search) == 'minor') {
+                        $query->orWhere(AUD_CA . '.nc_type', 2);
+                    }
             });
         }
 
@@ -171,6 +178,21 @@ class Audit_CA_Model extends Model
                 AUD_CA . '.created_at',
                 (int)$request->dashboard_month
             );
+        }
+         if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
+            $startDate = Carbon::parse( $request->dashboard_start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_CA . '.created_at', '>=', $startDate);
+        }
+
+        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
+            $endDate = Carbon::parse( $request->dashboard_end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_CA . '.created_at', '<=', $endDate);
         }
         $org_total_counts = $query->count();
 
@@ -236,11 +258,18 @@ class Audit_CA_Model extends Model
         if (!empty($request->search)) {
             $search = $request->search;
             $query->where(function ($query) use ($search) {
-                $query->orWhere(AUD_CA . '.audit_id', 'LIKE', '%' . $search . '%')
+                $query->orWhere(AUD_MAIN_FLOW . '.audit_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(AUD_CA . '.ca_reference_no', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(MAS_AUD_TYP . '.audit_type', 'LIKE', '%' . $search . '%');
+                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
+                    if (strtolower($search) == 'critical') {
+                        $query->orWhere(AUD_CA . '.nc_type', 0);
+                    } elseif (strtolower($search) == 'major') {
+                        $query->orWhere(AUD_CA . '.nc_type', 1);
+                    } elseif (strtolower($search) == 'minor') {
+                        $query->orWhere(AUD_CA . '.nc_type', 2);
+                    }
             });
         }
         if ($request->has('cont_company') && $request->cont_company) {
@@ -288,6 +317,21 @@ class Audit_CA_Model extends Model
                 (int)$request->dashboard_month
             );
         }
+        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
+            $startDate = Carbon::parse( $request->dashboard_start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_CA . '.created_at', '>=', $startDate);
+        }
+
+        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
+            $endDate = Carbon::parse( $request->dashboard_end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_CA . '.created_at', '<=', $endDate);
+        }
         $query->orderBy(AUD_CA . '.nc_id', 'DESC');
         return $query->get();
     }
@@ -306,19 +350,21 @@ class Audit_CA_Model extends Model
         if (!File::exists($destinationPath)) {
             File::makeDirectory($destinationPath, 0777, true);
         }
+
         if ($request->file('corrective_preventive')) {
             foreach ($files as $index => $group) {
                 if (isset($group['image'])) {
                     $file = $group['image'];
                     $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                     $file->move($destinationPath, $fileName);
-                    $upload_data[$index] = 'storage/app/public/audit/capa/' . $fileName;
+                    $upload_data[$index] = 'storage/audit/capa/' . $fileName;
                 } else {
                     $upload_data[$index] = '';
                 }
             }
         }
 
+        $ca_ids = [];
         if (!empty($capa)) {
             foreach ($capa as $index => $cval) {
                 if (!empty($cval['desc']) && !empty($cval['action_by'])) {
@@ -340,11 +386,12 @@ class Audit_CA_Model extends Model
                         'nc_status'           => $req_ca == '2' ? "0" : "1",
                         'created_by'       => Auth::id(),
                     ];
-                    $ca_id = $this->create($data)->nc_id;
+                    $created = $this->create($data);
+                    $ca_ids[$index] = $created->nc_id;
                 }
             }
         }
-        return $ca_id;
+        return $ca_ids;
     }
 
     public function corrective_preventive_update($request)
@@ -366,12 +413,13 @@ class Audit_CA_Model extends Model
                     $file = $group['image'];
                     $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                     $file->move($destinationPath, $fileName);
-                    $upload_data[$index] = 'storage/app/public/audit/capa/' . $fileName;
+                    $upload_data[$index] = 'storage/audit/capa/' . $fileName;
                 } else {
                     $upload_data[$index] = '';
                 }
             }
         }
+        $nc_ids = [];
         if (!empty($capa)) {
             foreach ($capa as $index => $cval) {
                 if (!empty($cval['desc']) && !empty($cval['action_by'])) {
@@ -397,13 +445,16 @@ class Audit_CA_Model extends Model
                             return !is_null($value);
                         });
                         $this->where('nc_id', $nc_id)->update($filteredData);
+                        $nc_ids[$index] = $nc_id;
                     } else {
                         $data['ca_reference_no'] = 'CA-' . strtoupper(uniqid());
-                        $this->create($data);
+                        $created = $this->create($data);
+                        $nc_ids[$index] = $created->nc_id; // 👈 capture new id
                     }
                 }
             }
         }
+        return $nc_ids;
     }
 
     public function getdata($audit_plan_auto_id)

@@ -75,7 +75,7 @@
                                             </div>
                                         </div>
                                         <div id="additionalSubCategories"></div><br>
-                                        <div class="submit-button" style="text-align: right;">
+                                        <div class="submit-button" style="text-align: center;">
                                             <x-button-submit class="submit"></x-button-submit>
                                         </div>
                                     </div>

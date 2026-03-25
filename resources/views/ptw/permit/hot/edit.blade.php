@@ -351,7 +351,7 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Valid From</label>
                                                 <input type="text" name ="fromtime" id="fromtime"
-                                                    class="form-control" value="{{ $ptw_hot_main->ptw_valid_from }}">
+                                                    class="form-control" value="{{ substr($ptw_hot_main->ptw_valid_from, 0, 5) }}">
                                                 <span class="text-danger fromtime_error" style="font-size: 12px;"></span>
                                             </div>
                                         </div>
@@ -359,7 +359,7 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Valid To</label>
                                                 <input type="text" name ="totime" id="totime" class="form-control"
-                                                    value="{{ $ptw_hot_main->ptw_valid_to }}">
+                                                    value="{{ substr($ptw_hot_main->ptw_valid_to, 0, 5) }}">
                                                 <span class="text-danger totime_error" style="font-size: 12px;"></span>
                                             </div>
                                         </div>
@@ -778,15 +778,15 @@
                 donetext: 'Done',
             });
             $('#fromtime').on('change', function () {
- 
+
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
- 
+
                 if (to != '') {
- 
+
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
- 
+
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -795,17 +795,17 @@
                     }
                 }
             });
- 
+
             $('#totime').on('change', function () {
- 
+
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
- 
+
                 if (from != '') {
- 
+
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
- 
+
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -814,12 +814,12 @@
                     }
                 }
             });
- 
+
             function convertToMinutes(time) {
                 var parts = time.split(':');
                 return parseInt(parts[0]) * 60 + parseInt(parts[1]);
             }
- 
+
 
             $(document).on('change', '.start_date', function() {
                 var startDate = $(this).val();
@@ -854,7 +854,10 @@
                         required: true
                     },
                     specific_area: {
-                        required: true
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     ptw_date: {
                         required: true
@@ -863,10 +866,18 @@
                         required: true
                     },
                     fromtime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     totime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     "approved_by[]": {
                         required: true

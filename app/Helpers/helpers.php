@@ -576,9 +576,7 @@ if (!function_exists('getDepartmentname')) {
 
 //     function getProjectname($userid)
 //     {
-
 //         $project = DB::table(PRO)->select('project_name')->where('id', $userid)->where('trash', 'NO')->first();
-
 //         if ($project == null) {
 //             return '';
 //         } else {
@@ -587,12 +585,9 @@ if (!function_exists('getDepartmentname')) {
 //     }
 // }
 if (!function_exists('getDesignationname')) {
-
     function getDesignationname($userid)
     {
-
         $designation = DB::table(DES)->select('designation_name')->where('id', $userid)->where('trash', 'NO')->first();
-
         if ($designation == null) {
             return '';
         } else {
@@ -1706,16 +1701,20 @@ if (!function_exists('iosNotification')) {
 }
 
 if (!function_exists('removeSpace')) {
-
     function removeSpace($value)
     {
-        $value = str_replace(' ', '', $value);
-        $value = preg_replace('/\s+/', '', $value);
+        // decode html entities (like &nbsp;)
+        $value = html_entity_decode($value, ENT_QUOTES, 'UTF-8');
 
-        return $value;
+        // replace nbsp with space
+        $value = str_replace('&nbsp;', ' ', $value);
+
+        // normalize spaces (not remove completely)
+        $value = preg_replace('/\s+/', ' ', $value);
+
+        return trim($value);
     }
 }
-
 if (!function_exists('get_financial_year_dates')) {
     function get_financial_year_dates($input_date = null)
     {

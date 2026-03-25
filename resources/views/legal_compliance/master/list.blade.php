@@ -85,7 +85,7 @@
                                     placeholder="Enter Type Of Legal Compliance">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -109,7 +109,7 @@
                             <label class="form-label require">Type of Legal Compliance</label>
                             <input type="text" name="edit_type_com" id="edit_type_com" class="form-control">
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -256,12 +256,38 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                                url: "{{ admin_url('legal/unique') }}",
+                                type: 'post',
+                                data: {
+                                    typeof_compliance: function() {
+                                        return $('#type_com').val();
+                                    },
+                                    id: function() {
+                                        return '';
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
                         },
                         edit_type_com: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                                url: "{{ admin_url('legal/unique') }}",
+                                type: 'post',
+                                data: {
+                                    typeof_compliance: function() {
+                                        return $('#edit_type_com').val();
+                                    },
+                                    id: function() {
+                                        return $('#edit_id').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
                         },
                     },
                     messages: {
@@ -270,12 +296,14 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Type of Legal Compliance already exists"
                         },
                         edit_type_com: {
                             required: "Type of Legal Compliance is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Type of Legal Compliance already exists"
                         },
                     },
                     errorElement: 'span',

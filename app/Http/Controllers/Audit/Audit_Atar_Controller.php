@@ -156,6 +156,8 @@ class Audit_Atar_Controller extends Controller
             'company' => $request->get('company'),
             'location' => $request->get('location'),
             'unit' => $request->get('unit'),
+            'start_date' => $request->get('start_date'),
+            'end_date' => $request->get('end_date'),
         );
         return view('audit_management.atar.list', $data);
     }
@@ -309,16 +311,24 @@ class Audit_Atar_Controller extends Controller
     {
         try {
             $ca_id = decryptId($request->nc_id);
+            // dd( $ca_id);
             $AatarCaData = $this->atar->find($ca_id);
             $Auditfkid = $AatarCaData->audit_plan_id;
             $AuditMainData= $this->audit_plan->getplandata($Auditfkid);
             $AuditMainid= $AatarCaData->audit_plan_loc_id;
             $AuditReportData= $this->audit_report->find($AuditMainid);
             $log_data = $this->atar_act_log->CaActionget($ca_id);
+
             $image = $this->atar_img->imageget($ca_id);
+
             $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
             $employee  =  $this->employee->getEmployeesByRole();
-
+            $plant_head_role = ROLE_PLANTHEAD;
+            $plant_id = $AuditMainData->audit_loc_id;
+            $plantheads = getPlantHead($plant_id, $plant_head_role);
+            $Plant_head_ids = array_map(function ($item) {
+                    return $item->user_id;
+                }, $plantheads);
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
@@ -336,6 +346,7 @@ class Audit_Atar_Controller extends Controller
                 'log_data' => $log_data,
                 'image' => $image,
                 'user_type' => $user_type,
+                'Plant_head_ids' => $Plant_head_ids,
                 'PlantApprovalDetails' => $PlantApprovalDetails,
             );
             return view('audit_management.atar.view', $data);
@@ -359,6 +370,7 @@ class Audit_Atar_Controller extends Controller
               return redirect()->back()->withErrors($validator)->withInput();
           }
           $data = $this->atar_act_log->CaActionSave();
+
           $ca_statusupd = $this->atar->actstatusupdate();
           $files = $request->file('useeafterfix');
           if (!empty($files)) {
@@ -374,7 +386,7 @@ class Audit_Atar_Controller extends Controller
                       $fileType = $file->getMimeType();
                       $file->move($destinationPath, $fileName);
                       $filePath = 'storage/atar/' . $fileName;
-                      $this->atar_img->store_image((int) $request->ca_id,(int) $data, $fileName, $fileExt, $fileSize, $filePath, $fileType);
+                      $this->atar_img->store_image((int) $data['ca_log_id'],(int) $data['fk_audit_auto_main_id'], $fileName, $fileExt, $fileSize, $filePath, $fileType);
                   }
               }
               if (!$files) {
@@ -386,7 +398,7 @@ class Audit_Atar_Controller extends Controller
             $plant_head_role=ROLE_PLANTHEAD;
             $plantheads = getPlantHead($plant_id, $plant_head_role);
             $ids = array_map(function ($item) {
-                return $item->id;
+                return $item->user_id;
             }, $plantheads);
             $notid = $request['ca_id'];
             $message = 'Waiting for Plant Head Approval, details are as follows :';
@@ -412,7 +424,7 @@ class Audit_Atar_Controller extends Controller
                     'module' => 1,
                     'style' => 'font-size: 1rem;',
                 ]),
-                'web_link' => admin_url('audit/report/' . encryptId($notid)),
+                'web_link' => admin_url('audit/atar/report' . encryptId($notid)),
                 'assigned_user' => $assigned_user,
                 'created_by' => Auth::id(),
             ];
@@ -482,7 +494,7 @@ class Audit_Atar_Controller extends Controller
                   'module' => 1,
                   'style' => 'font-size: 1rem;',
               ]),
-              'web_link' => admin_url('audit/report/' . encryptId($notid)),
+              'web_link' => admin_url('audit/atar/report/' . encryptId($notid)),
               'assigned_user' => $assigned_user,
               'updated_by' => Auth::id(),
           ];

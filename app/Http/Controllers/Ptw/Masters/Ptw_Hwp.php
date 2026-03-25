@@ -141,7 +141,7 @@ public function edit($id)
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
-                $export[] =  $data->precaution;
+                $export[] =   trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($data->precaution))));
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
@@ -193,7 +193,7 @@ public function edit($id)
             $filename = "HWP_Master.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-     
+
             report($ex);
         }
     }

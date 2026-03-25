@@ -87,11 +87,13 @@ public function list()
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
                 $query->orWhere(MACH_MACHINE . '.mach_unique_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(MACH_SUP_MAS . '.supplier', 'LIKE', '%' . $search . '%');
+                    ->orWhere(MACH_MACHINE . '.created_at', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MACH_SUP_MAS . '.company_name', 'LIKE', '%' . $search . '%');
 
             });
         }
@@ -173,24 +175,24 @@ public function list()
     {
         $request = request();
         $insert_array = array(
-            'mach_unique_id' => $request->unique_id,
-            'company_id' => decryptId($request->cont_company),
-            'location_id' => decryptId($request->cont_location),
-            'unit_id' => decryptId($request->cont_unit),
-            'department_id' => decryptId($request->cont_dept),
-            'machine_name' => $request->machine_name,
-            'model_name' => $request->model_name,
-            'machine_no' => $request->machine_no,
-            'supplier' => decryptId($request->supplier),
-            'manufacturer_name' => $request->manufacturer_name,
-            'warrenty_period' => $request->warrenty_period,
-            'warrenty_type' => $request->warrenty_type,
-            'machine_desc' => $request->machine_desc,
-            'machine_date' => DBdateformat($request->machine_date),
-            'insurance_date' => DBdateformat($request->insurance_date),
-            'reported_date' => DBdatetimeformat($request->reported_date),
-            'reported_by' => $request->reported_by,
-            'created_by' => Auth::id()
+            'mach_unique_id'   => $request->unique_id ?? null,
+            'company_id'       => !empty($request->cont_company) ? decryptId($request->cont_company) : null,
+            'location_id'      => !empty($request->cont_location) ? decryptId($request->cont_location) : null,
+            'unit_id'          => !empty($request->cont_unit) ? decryptId($request->cont_unit) : null,
+            'department_id'    => !empty($request->cont_dept) ? decryptId($request->cont_dept) : null,
+            'machine_name'     => $request->machine_name ?? null,
+            'model_name'       => $request->model_name ?? null,
+            'machine_no'       => $request->machine_no ?? null,
+            'supplier'         => !empty($request->supplier) ? decryptId($request->supplier) : null,
+            'manufacturer_name'=> $request->manufacturer_name ?? null,
+            'warrenty_period'  => $request->warrenty_period ?? null,
+            'warrenty_type'    => $request->warrenty_type ?? null,
+            'machine_desc'     => $request->machine_desc ?? null,
+            'machine_date'     => !empty($request->machine_date) ? DBdateformat($request->machine_date) : null,
+            'insurance_date'   => !empty($request->insurance_date) ? DBdateformat($request->insurance_date) : null,
+            'reported_date'    => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : null,
+            'reported_by'      => $request->reported_by ?? null,
+            'created_by'       => Auth::id()
         );
         return $this->create($insert_array);
     }
@@ -238,15 +240,17 @@ public function list()
 
 
         // Search
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
+        if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
                 $query->orWhere(MACH_MACHINE . '.mach_unique_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(MACH_SUP_MAS . '.supplier', 'LIKE', '%' . $search . '%');
+                    ->orWhere(MACH_MACHINE . '.created_at', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MACH_SUP_MAS . '.company_name', 'LIKE', '%' . $search . '%');
             });
         }
 
@@ -328,26 +332,34 @@ public function list()
     {
         $request = request();
         $id = $request->id;
-        $data = [
-            'mach_unique_id' => $request->unique_id,
-            'company_id' => decryptId($request->cont_company),
-            'location_id' => decryptId($request->cont_location),
-            'unit_id' => decryptId($request->cont_unit),
-            'department_id' => decryptId($request->cont_dept),
-            'machine_name' => $request->machine_name,
-            'model_name' => $request->model_name,
-            'machine_no' => $request->machine_no,
-            'supplier' => decryptId($request->supplier),
-            'manufacturer_name' => $request->manufacturer_name,
-            'warrenty_period' => $request->warrenty_period,
-            'warrenty_type' => $request->warrenty_type,
-            'machine_desc' => $request->machine_desc,
-            'machine_date' => DBdateformat($request->machine_date),
-            'insurance_date' => DBdateformat($request->insurance_date),
-            'reported_date' => DBdatetimeformat($request->reported_date),
-            'reported_by' => $request->reported_by,
-            'updated_by' => Auth::id()
+          $data = [
+            'mach_unique_id'    => $request->unique_id ?? null,
+
+            'company_id'        => !empty($request->cont_company) ? decryptId($request->cont_company) : null,
+            'location_id'       => !empty($request->cont_location) ? decryptId($request->cont_location) : null,
+            'unit_id'           => !empty($request->cont_unit) ? decryptId($request->cont_unit) : null,
+            'department_id'     => !empty($request->cont_dept) ? decryptId($request->cont_dept) : null,
+
+            'machine_name'      => !empty($request->machine_name) ? $request->machine_name : null,
+            'model_name'        => !empty($request->model_name) ? $request->model_name : null,
+            'machine_no'        => !empty($request->machine_no) ? $request->machine_no : null,
+
+            'supplier'          => !empty($request->supplier) ? decryptId($request->supplier) : null,
+
+            'manufacturer_name' => !empty($request->manufacturer_name) ? $request->manufacturer_name : null,
+            'warrenty_period'   => !empty($request->warrenty_period) ? $request->warrenty_period : null,
+            'warrenty_type'     => !empty($request->warrenty_type) ? $request->warrenty_type : null,
+            'machine_desc'      => !empty($request->machine_desc) ? $request->machine_desc : null,
+
+            'machine_date'      => !empty($request->machine_date) ? DBdateformat($request->machine_date) : null,
+            'insurance_date'    => !empty($request->insurance_date) ? DBdateformat($request->insurance_date) : null,
+            'reported_date'     => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : null,
+
+            'reported_by'       => !empty($request->reported_by) ? $request->reported_by : null,
+
+            'updated_by'        => Auth::id()
         ];
+
         $this->where('id', $id)->update($data);
         return response()->json(['status' => 'success']);
     }

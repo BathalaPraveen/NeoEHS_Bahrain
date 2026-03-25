@@ -366,7 +366,7 @@
                                                     </div>
                                                 </div>
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <input type="hidden" name="action_type" id="action_type"
                                                         value="1">
                                                     <x-button-submit class="submit" attr_sub="1"></x-button-submit>
@@ -386,6 +386,7 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
 @stop
 @push('script')
@@ -589,12 +590,21 @@
                 });
                 return isValid;
             }
+            CKEDITOR.instances['atar_desc'].on('change', function() {
+                CKEDITOR.instances['atar_desc'].updateElement();
+                $('#atar_desc').valid();
+            });
             function initializeValidation(isDraft) {
                 $('#legaledit').validate({
                     ignore: [],
                     rules: {
                         legal_comp_title: {
-                            required: !isDraft
+                            required: !isDraft,
+                            minlength: isDraft ? 0 : 3,
+                            maxlength: 25,
+                            normalizer: function(value) {
+                                return $.trim(value); // 🔥 removes spaces
+                            }
                         },
                         legal_comp_freq: {
                             required: !isDraft
@@ -615,12 +625,15 @@
                             required: true
                         },
                         atar_desc: {
-                            required: function() {
-                                if (isDraft) return false;
-                                return CKEDITOR.instances['atar_desc'].getData().trim() === '';
-                            },
+                            required: !isDraft,
                             minlength: isDraft ? 0 : 5,
-                            maxlength: 600,
+                            maxlength: 255,
+                            normalizer: function(value) {
+                                return value
+                                    .replace(/<[^>]*>/g, '')
+                                    .replace(/&nbsp;/gi, '')
+                                    .trim();
+                            }
                         },
                         "useeafterfix[]": {
                             required: function() {
@@ -632,7 +645,9 @@
                     },
                     messages: {
                         legal_comp_title: {
-                            required: "Legal Compliance Title is required"
+                            required: "Legal Compliance Title is required",
+                            minlength: "Minimum 3 characters required",
+                            maxlength: "Maximum 25 characters allowed"
                         },
                         legal_comp_freq: {
                             required: "Frequency is required"
@@ -655,7 +670,7 @@
                         atar_desc: {
                             required: "Compliance Description is Required",
                             minlength: "Minimum 5 characters required",
-                            maxlength: "Maximum 600 characters allowed",
+                            maxlength: "Maximum 255 characters allowed",
                         },
                         "useeafterfix[]": {
                             required: ""
@@ -682,10 +697,7 @@
                             CKEDITOR.instances[instance].updateElement();
                         }
                         if (!isDraft) {
-                            let editorData = CKEDITOR.instances['atar_desc'].getData().trim();
-                            if (editorData === '' || editorData.length < 5) {
-                                return false;
-                            }
+
                           let fileRequiredValid = validateFieldGroup('.useeafterfix', 'Upload is required');
                           if (!fileRequiredValid) return false;
 
@@ -718,6 +730,9 @@
                 e.preventDefault();
                 let actionType = $(this).attr("id") === "drafted" ? 0 : 1;
                 $("#action_type").val(actionType);
+                 for (var instance in CKEDITOR.instances) {
+                    CKEDITOR.instances[instance].updateElement();
+                }
                 let validator = $("#legaledit").data('validator');
                 if (validator) {
                     validator.destroy();

@@ -162,13 +162,24 @@
                         normalizer: function(value) {
                             return $.trim(value);
                         },
+                         remote: {
+                                url: "{{ admin_url('machinary/supplier/unique')}}",
+                                type: 'post',
+                                data: {
+                                    company_name: function() {
+                                        return $('#company_name').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            },
 
                     },
                 },
                 messages: {
                     company_name: {
-                        required: "Supplier Company Nmae is required",
-                        minlength: "Minimum 3 characters required"
+                        required: "Supplier Company Name is required",
+                        minlength: "Minimum 3 characters required",
+                        remote: "Supplier Company Name already exists"
                     },
 
                 },

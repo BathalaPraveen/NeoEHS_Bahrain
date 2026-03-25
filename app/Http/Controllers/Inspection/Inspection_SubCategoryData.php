@@ -246,13 +246,36 @@ class Inspection_SubCategoryData extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(' Sub Category Data.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Inspection_subcategorydata.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
                 );
         } catch (Exception $ex) {
             report($ex);
+        }
+    }
+    public function SubDataUnique(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $subcategorydata = trim($request->subcategorydata);
+            $cat = decryptId($request->category);
+            $subcat = $request->subcategory;
+            $data_id = $request->data_id;
+
+            $query = $this->inspection_subcategorydata
+                ->whereRaw('LOWER(subcategorydata) = ?', [strtolower($subcategorydata)])
+                ->where('fk_category_id', $cat)
+                ->where('fk_subcategory_id', $subcat);
+
+            if (!empty($data_id)) {
+                $query->where('id', '!=', $data_id);
+            }
+
+            $exists = $query->exists();
+
+            return response()->json(!$exists);
         }
     }
 }

@@ -16,9 +16,6 @@
             opacity: 1;
         }
 
-        span#useeafterfix\[\]-error {
-            padding: 86px;
-        }
 
         .btn-info,
         .btn-success,
@@ -510,9 +507,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger "
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>
@@ -544,11 +541,19 @@
                 rules: {
                     approve_des: {
                         required: true,
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                 },
                 messages: {
                     approve_des: {
                         required: "Reason is required",
+                        minlength: "{{ __('Reason must be at least 3 characters') }}",
+                        maxlength: "{{ __('Reason must not exceed 255 characters') }}"
                     },
                 },
                 errorElement: 'span',

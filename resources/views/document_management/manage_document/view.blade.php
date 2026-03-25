@@ -202,7 +202,7 @@
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;"
                                                                                 colspan="4">
-                                                                                {{ strip_tags($documentData->document_new_doc) }}
+                                                                               {{ trim(html_entity_decode(strip_tags($documentData->document_desc))) }}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -213,15 +213,14 @@
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;"
                                                                                 colspan="4">
-                                                                                {{ strip_tags($documentData->document_desc) }}
+                                                                             {{ trim(html_entity_decode(strip_tags($documentData->document_new_doc))) }}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
                                                             </div>
-                                                            @if (!empty($image))
-                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploads
-                                                                    </label>
+                                                          @if ($image && $image->isNotEmpty())
+                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploads</label>
                                                                 <div class="row col-md-12">
                                                                     @foreach ($image as $akey => $attachmnt)
                                                                         @php
@@ -351,9 +350,9 @@
                                                                 <div class="form-group m-t-10"
                                                                     style="text-align: center;">
                                                                     <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                        <input type="submit" class="btn btn-success"
+                                                                        <input type="submit" class="btn btn-success submit-buttons"
                                                                             name="approve" value="Approve" />
-                                                                        <input type="submit" class="btn btn-danger"
+                                                                        <input type="submit" class="btn btn-danger submit-buttons"
                                                                             name="reject" value="Reject" />
                                                                     </div>
                                                                 </div>
@@ -368,6 +367,7 @@
                         </div>
                     </div>
                 </div>
+                 </div>
                 </div>
                 </div>
                 </div>
@@ -378,14 +378,21 @@
                     $(document).ready(function() {
                         $('#observationView').validate({
                             ignore: [],
-                            rules: {
+                             rules: {
                                 doc_appr_desc: {
-                                    required: true
+                                    required: true,
+                                    minlength:5,
+                                    maxlength:255,
+                                     normalizer: function(value) {
+                                        return $.trim(value); // 🔥 removes spaces
+                                    }
                                 },
                             },
                             messages: {
                                 doc_appr_desc: {
-                                    required: "{{ __('Remarks is required') }}"
+                                    required: "{{ __('Remarks is required') }}",
+                                    minlength: "{{ __('Minimum 5 characters required') }}",
+                                    maxlength: "{{ __('Maximum 255 characters allowed') }}"
                                 },
                             },
                             errorElement: 'span',

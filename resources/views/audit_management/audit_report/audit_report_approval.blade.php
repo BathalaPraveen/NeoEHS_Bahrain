@@ -710,7 +710,6 @@
                                                             </div>
                                                         </div>
                                                     @endif
-
                                                     @if (!empty($PlantapprovalDetails) && count($PlantapprovalDetails) > 0)
 
                                                         <div class="card p-3">
@@ -821,7 +820,7 @@
                                                         </div>
                                                     @endif
                                                     @if (
-                                                        (in_array((int) $user_type, $AuditPermission['dept_head']) ||
+                                                        (in_array((int) $user_id, $Department_head_ids) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
                                                             $AuditReportData->audit_plan_app_status == 1)
                                                         <div class="card p-3">
@@ -957,15 +956,7 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    {{-- @php
-                                    $Aupprovar_type_id = is_array($Aupprovar_type_id) ? $Aupprovar_type_id : [$Aupprovar_type_id];
-
-                                @endphp --}}
-                                                    @if (
-                                                        (in_array((string) $user_type, $getauditorRole) ||
-                                                            in_array((string) $user_type, $getauditeeRole) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 3)
+                                                    @if ( ($user_id == $lead_auditee || $user_id == $lead_auditor || in_array((int) $user_type, $AuditPermission['view_supadmin'])) && $AuditReportData->audit_plan_app_status == 3)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
                                                                 <b>Auditor Approval / Reschedule Request</b>
@@ -1042,10 +1033,7 @@
                                                         </div>
                                                     @endif
 
-                                                    @if (
-                                                        (in_array((string) $user_type, $AuditPermission['view_supadmin']) ||
-                                                            in_array((string) $user_type, $AuditPermission['view_ad'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 4)
+                                                    @if ((in_array((string) $user_type, $AuditPermission['view_supadmin']) || in_array((string) $user_type, $AuditPermission['view_ad']) || $user_id == $AuditReportData->created_by) && $AuditReportData->audit_plan_app_status == 4)
                                                         {{-- @if ($AuditReportData->audit_plan_app_status == 4) --}}
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
@@ -1146,7 +1134,7 @@
                                                         </div>
                                                     @endif
                                                     @if (
-                                                        ((in_array((int) $user_type, $AuditPermission['dept_head']) ||
+                                                        ((in_array((int) $user_id, $Department_head_ids) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
                                                             $AuditReportData->audit_plan_app_status == 8) ||
                                                             $AuditReportData->audit_plan_app_status == 12)
@@ -1235,11 +1223,7 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if (
-                                                        (in_array((int) $user_type, $AuditPermission['plant_head']) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_ad']) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 9)
+                                                    @if ((in_array((int) $user_id, $Plant_head_ids) || in_array((int) $user_type, $AuditPermission['view_ad']) || in_array((int) $user_type, $AuditPermission['view_supadmin'])) && $AuditReportData->audit_plan_app_status == 9)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
                                                                 <b>Plant Head Approve Details</b>
@@ -1346,35 +1330,70 @@
                 rules: {
                     audit_hod_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_plant_hd_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_plan_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_sched_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     sched_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                 },
                 messages: {
                     audit_hod_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_plant_hd_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_plan_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                         minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_sched_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     sched_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                 },
                 errorElement: 'span',

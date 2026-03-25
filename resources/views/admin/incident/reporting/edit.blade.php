@@ -311,7 +311,7 @@
                                             </div>
                                         </div>
                                         <div class="col-md-12 m-b-5 mt-0">
-                                            <label class="form-label require">Immediate Action Taken</label>
+                                            <label class="form-label ">Immediate Action Taken</label>
                                             <textarea cols="5" rows="2" class="form-control comment" name="immediateAction" id="immediateAction">{{ $inc_nodif_data->immediate_action_taken }}</textarea>
                                         </div>
                                     </div>
@@ -880,7 +880,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-0">
-                <span class="float-right removeCertinew"><i class="fa-solid fa-trash"></i></span>
+                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -1111,7 +1111,9 @@ data-row="${i}" title="Remove Row">
                         required: true
                     },
                     description: {
-                        required: true
+                        required: true,
+                        maxlength: 255,
+                        pattern: /\S+/
                     },
                     'other_photo_img[]': {
                         required: true
@@ -1143,7 +1145,9 @@ data-row="${i}" title="Remove Row">
                         required: "Please select at least one Event Related To option"
                     },
                     description: {
-                        required: "Description is Required"
+                        required: "Description is Required",
+                        maxlength: "Maximum 255 characters allowed",
+                        pattern: "Description cannot be empty or only spaces"
                     },
                     'other_photo_img[]': {
                         required: "Please upload at least one file"
@@ -1170,6 +1174,10 @@ data-row="${i}" title="Remove Row">
                         error.insertAfter(element.closest('.form-group'));
                         return;
                     }
+                    if (element.hasClass('invesPersonName')) {
+                            error.insertAfter(element.next('.select2')); // show below select2
+                            return;
+                        }
 
                     if (element.attr('name') === 'other_photo_img[]') {
                         error.appendTo(element.closest('.btn-file'));

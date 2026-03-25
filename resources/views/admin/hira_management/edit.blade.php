@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Hira Edit Form')
+@section('title', 'HIRA Edit Form')
 @section('pageurl', admin_url('hira/list'))
 @section('content')
 
@@ -198,7 +198,7 @@
                                             <!-- Section Header -->
                                             <div class="col-12">
                                                 <div class="container-bg mb-2">
-                                                    <h5 class="mb-0">Hira</h5>
+                                                    <h5 class="mb-0">HIRA</h5>
                                                 </div>
                                             </div>
 
@@ -302,7 +302,7 @@
                                                                     value="{{ $risk->hira_sub_num }}">
                                                             </td>
 
-                                                            <td>
+                                                            <td >
                                                                 <input type="hidden"
                                                                     name="risk[{{ $i }}][department_old]"
                                                                     id="dept_old_{{ $i }}"
@@ -310,7 +310,7 @@
 
                                                                 <select name="risk[{{ $i }}][department]"
                                                                     id="dept_{{ $i }}"
-                                                                    class="form-control select2 specificDepartment_Risk">
+                                                                    class="form-control select2 specificDepartment_Risk"style="width:100%">
 
                                                                 </select>
                                                             </td>
@@ -796,7 +796,21 @@
 
 
 
-
+    function textRule(msg, max = 25) {
+        return {
+            required: true,
+            minlength: 3,
+            maxlength: max,
+            normalizer: function(value) {
+                return $.trim(value);
+            },
+            messages: {
+                required: msg,
+                minlength: "Minimum 3 characters required",
+                maxlength: "Maximum " + max + " characters allowed"
+            }
+        };
+    }
 
         $.validator.setDefaults({
             ignore: []
@@ -820,34 +834,63 @@
             }
             const encType3 = "{{ encryptId(3) }}";
 
+            // function addRiskRowRules(i) {
+            //     const req = (msg) => ({
+            //         required: true,
+            //         messages: {
+            //             required: msg
+            //         }
+            //     });
+
+            //     $(`[name="risk[${i}][hira_no]"]`).rules("add", req("HIRA No required"));
+
+
+
+            //     $(`[name="risk[${i}][department]"]`).rules("add", req("Select Department"));
+            //     $(`[name="risk[${i}][activity]"]`).rules("add", req("Activity required"));
+
+            //     // first hazard input required (your first row uses hazard[] but add_hazard uses hazard_name[])
+            //     let hz1 = $(`[name="risk[${i}][hazard][]"]`).first();
+            //     let hz2 = $(`[name="risk[${i}][hazard_name][]"]`).first();
+            //     if (hz1.length) hz1.rules("add", req("Hazard required"));
+            //     if (hz2.length) hz2.rules("add", req("Hazard required"));
+
+            //     $(`[name="risk[${i}][severity]"]`).rules("add", req("Select Severity"));
+            //     $(`[name="risk[${i}][likelihood]"]`).rules("add", req("Select Likelihood"));
+            //     $(`[name="risk[${i}][status]"]`).rules("add", req("Select Status"));
+            //     $(`[name="risk[${i}][recommendation]"]`).rules("add", req("Select Recommendation"));
+
+            //     // latest/required action - first input required
+            //     $(`[name="risk[${i}][latest_action][]"]`).first().rules("add", req("Latest Action required"));
+            //     $(`[name="risk[${i}][required_action][]"]`).first().rules("add", req("Required Action required"));
+            // }
             function addRiskRowRules(i) {
+
                 const req = (msg) => ({
                     required: true,
-                    messages: {
-                        required: msg
-                    }
+                    messages: { required: msg }
                 });
 
-                $(`[name="risk[${i}][hira_no]"]`).rules("add", req("HIRA No required"));
-                $(`[name="risk[${i}][department]"]`).rules("add", req("Select Department"));
-                $(`[name="risk[${i}][activity]"]`).rules("add", req("Activity required"));
 
-                // first hazard input required (your first row uses hazard[] but add_hazard uses hazard_name[])
+                $(`[name="risk[${i}][hira_no]"]`).rules("add", textRule("HIRA No required", 25));
+
+                $(`[name="risk[${i}][activity]"]`).rules("add", textRule("Activity required"));
+
                 let hz1 = $(`[name="risk[${i}][hazard][]"]`).first();
                 let hz2 = $(`[name="risk[${i}][hazard_name][]"]`).first();
-                if (hz1.length) hz1.rules("add", req("Hazard required"));
-                if (hz2.length) hz2.rules("add", req("Hazard required"));
 
+                if (hz1.length) hz1.rules("add", textRule("Hazard required"));
+                if (hz2.length) hz2.rules("add", textRule("Hazard required"));
+
+                $(`[name="risk[${i}][department]"]`).rules("add", req("Select Department"));
                 $(`[name="risk[${i}][severity]"]`).rules("add", req("Select Severity"));
                 $(`[name="risk[${i}][likelihood]"]`).rules("add", req("Select Likelihood"));
                 $(`[name="risk[${i}][status]"]`).rules("add", req("Select Status"));
                 $(`[name="risk[${i}][recommendation]"]`).rules("add", req("Select Recommendation"));
 
-                // latest/required action - first input required
-                $(`[name="risk[${i}][latest_action][]"]`).first().rules("add", req("Latest Action required"));
-                $(`[name="risk[${i}][required_action][]"]`).first().rules("add", req("Required Action required"));
+                $(`[name="risk[${i}][latest_action][]"]`).first().rules("add", textRule("Latest Action required"));
+                $(`[name="risk[${i}][required_action][]"]`).first().rules("add", textRule("Required Action required"));
             }
-
             function addRiskRulesForAllRows() {
                 $('#risk_body tr[id^="row_"]').each(function() {
                     const id = $(this).attr('id'); // row_0
@@ -901,50 +944,78 @@
                 if (!isDraft) {
                     Object.assign(rules, {
                         doc_no: {
-                            required: true
+                            required: true,
+                            minlength:3,
+                            maxlength:25,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         review_by: {
                             required: true
                         },
                         activity_details: {
-                            required: true
+                            required: true,
+                            minlength:3,
+                            maxlength:255,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         issue_no: {
-                            required: true
+                            required: true,
+                             minlength:1,
+                            maxlength:25,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         issue_date: {
                             required: true
                         },
                         revision_no: {
-                            required: true
+                            required: true,
+                             minlength:1,
+                            maxlength:25,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            }
                         },
                         revision_date: {
                             required: true
-                        },
+                        }
                     });
 
                     Object.assign(messages, {
                         doc_no: {
-                            required: "Doc No is Required"
+                            required: "Doc No is Required",
+                            minlength: "Minimum 3 characters required",
+                            maxlength: "Maximum 25 characters allowed"
                         },
                         review_by: {
                             required: "Review By is Required"
                         },
                         activity_details: {
-                            required: "Activity Details is Required"
+                            required: "Activity Details is Required",
+                            minlength: "Minimum 3 characters required",
+                            maxlength: "Maximum 255 characters allowed"
                         },
                         issue_no: {
-                            required: "Issue No is Required"
+                            required: "Issue No is Required",
+                            minlength: "Minimum  characters required",
+                            maxlength: "Maximum 25 characters allowed"
                         },
                         issue_date: {
                             required: "Issue Date required"
                         },
                         revision_no: {
-                            required: "Revision No is Required"
+                            required: "Revision No is Reqiured",
+                            minlength: "Minimum 1 characters required",
+                            maxlength: "Maximum 25 characters allowed"
                         },
                         revision_date: {
                             required: "Revision Date is Required"
-                        },
+                        }
                     });
                 }
                 $('#hiraedit').validate({
@@ -954,26 +1025,35 @@
                     errorElement: 'span',
 
                     errorPlacement: function(error, element) {
-                        error.addClass('invalid-feedback');
-                        error.css('display', 'block');
 
-                        // select2
-                        if (element.hasClass('select2-hidden-accessible')) {
-                            element.next('.select2-container').after(error);
-                            return;
-                        }
+    error.addClass('invalid-feedback d-block');
 
-                        // risk table field
-                        if (element.closest('#risk_table').length) {
-                            element.after(error);
-                            return;
-                        }
+    // Select2 fix
+    if (element.hasClass('select2-hidden-accessible')) {
+        element.next('.select2-container').after(error);
+        return;
+    }
 
-                        // normal form fields
-                        const holder = element.closest('.form-input');
-                        if (holder.length) holder.append(error);
-                        else element.after(error);
-                    },
+    // 🔥 FLEX FIELD FIX (hazard / latest / required)
+    if (element.closest('.d-flex').length) {
+        element.closest('.d-flex').after(error);
+        return;
+    }
+
+    // Table inputs
+    if (element.closest('#risk_table').length) {
+        element.after(error);
+        return;
+    }
+
+    // Default
+    let holder = element.closest('.form-input');
+    if (holder.length) {
+        holder.append(error);
+    } else {
+        element.after(error);
+    }
+},
 
                     highlight: function(element) {
                         $(element).addClass('is-invalid');
@@ -1083,7 +1163,9 @@
 
         function add_more() {
 
-            let i = rowCount;
+            // let i = rowCount;
+                let i = $('#risk_body tr').length;
+
 
             let row = `
       <tr id="row_${i}">
@@ -1218,6 +1300,12 @@
 
             rowCount++;
         }
+
+         /* REMOVE ROW */
+        function remove_row(i) {
+            $('#row_' + i).remove();
+        }
+
 
         /* =========================
          ADD HAZARD
