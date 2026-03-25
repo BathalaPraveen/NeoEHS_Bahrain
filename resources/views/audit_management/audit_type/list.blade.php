@@ -88,7 +88,7 @@
                                     placeholder="Enter Audit Type">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -112,7 +112,7 @@
                             <label class="form-label require">Audit Type</label>
                             <input type="text" name="audit_type" id="edit_audit_type" class="form-control" required>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -261,6 +261,9 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
                             remote: {
                                 url: "{{ admin_url('audit_type/unique') }}",
                                 type: 'post',

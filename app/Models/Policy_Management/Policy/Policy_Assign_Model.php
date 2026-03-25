@@ -83,9 +83,10 @@ class Policy_Assign_Model extends Model
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(POLI_TYP . '.policy_type', 'LIKE', '%' . $search . '%')
-                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%')
+                    ->orWhereDate(POLI_ASSIGN . '.created_at', DBdatetimeformat($search));
             });
-             $query->orWhereDate(POLI_ASSIGN . '.created_at', DBdatetimeformat($search));
+
         }
         // Filters
         if ($request->has('cont_company') && $request->cont_company) {
@@ -258,9 +259,10 @@ class Policy_Assign_Model extends Model
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(POLI_TYP . '.policy_type', 'LIKE', '%' . $search . '%')
-                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%')
+                    ->orWhereDate(POLI_ASSIGN . '.created_at', DBdatetimeformat($search));
             });
-              $query->orWhereDate(POLI_ASSIGN . '.created_at', DBdatetimeformat($search));
+
         }
         // Filters
            if ($request->has('cont_company') && $request->cont_company) {
