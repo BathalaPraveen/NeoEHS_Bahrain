@@ -1338,43 +1338,101 @@
 
 
 <script>
-    document.addEventListener('click', function(e) {
-        const submitBtn = e.target.closest('.submit-buttons');
-        if (!submitBtn) return;
-        const form = submitBtn.closest('form');
-        if (!form) return;
-        e.preventDefault();
-        if (typeof $ !== 'undefined' && $(form).data('validator')) {
-            const validator = $(form).data('validator');
+    // document.addEventListener('click', function(e) {
+    //     const submitBtn = e.target.closest('.submit-buttons');
+    //     if (!submitBtn) return;
+    //     const form = submitBtn.closest('form');
+    //     if (!form) return;
+    //     e.preventDefault();
+    //     if (typeof $ !== 'undefined' && $(form).data('validator')) {
+    //         const validator = $(form).data('validator');
 
-            if (!validator.form()) {
-                return;
+    //         if (!validator.form()) {
+    //             return;
+    //         }
+
+    //         if (validator.pendingRequest > 0) {
+
+    //             const wait = setInterval(function() {
+
+    //                 if (validator.pendingRequest === 0) {
+
+    //                     clearInterval(wait);
+
+    //                     if (validator.form()) {
+    //                         showSwal(submitBtn, form);
+    //                     }
+
+    //                 }
+
+    //             }, 100);
+
+    //             return;
+    //         }
+
+    //     }
+
+    //     showSwal(submitBtn, form);
+
+    // });
+
+        document.addEventListener('click', function(e) {
+
+            const submitBtn = e.target.closest('.submit-buttons');
+            if (!submitBtn) return;
+
+            const form = submitBtn.closest('form');
+            if (!form) return;
+
+            e.preventDefault();
+
+            // ✅ ADD THIS BLOCK (SAFE FOR ALL PAGES)
+            const name = submitBtn.getAttribute('name');
+            const value = submitBtn.value;
+
+            if (name) {
+                // remove old temp inputs
+                form.querySelectorAll('input[data-temp-btn]').forEach(el => el.remove());
+
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = name;
+                hidden.value = value;
+                hidden.setAttribute('data-temp-btn', 'true');
+
+                form.appendChild(hidden);
             }
 
-            if (validator.pendingRequest > 0) {
+            if (typeof $ !== 'undefined' && $(form).data('validator')) {
 
-                const wait = setInterval(function() {
+                const validator = $(form).data('validator');
 
-                    if (validator.pendingRequest === 0) {
+                if (!validator.form()) {
+                    return;
+                }
 
-                        clearInterval(wait);
+                if (validator.pendingRequest > 0) {
 
-                        if (validator.form()) {
-                            showSwal(submitBtn, form);
+                    const wait = setInterval(function() {
+
+                        if (validator.pendingRequest === 0) {
+
+                            clearInterval(wait);
+
+                            if (validator.form()) {
+                                showSwal(submitBtn, form);
+                            }
+
                         }
 
-                    }
+                    }, 100);
 
-                }, 100);
-
-                return;
+                    return;
+                }
             }
 
-        }
-
-        showSwal(submitBtn, form);
-
-    });
+            showSwal(submitBtn, form);
+        });
 
     function showSwal(submitBtn, form) {
 

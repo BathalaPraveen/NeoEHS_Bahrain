@@ -639,9 +639,9 @@
                                             </div>
                                             <div class="form-group m-t-10" style="text-align: center;">
                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                    <input type="submit" class="btn btn-success " name="approve"
+                                                    <input type="submit" class="btn btn-success submit-buttons" name="approve"
                                                         value="Approve" />
-                                                    <input type="submit" class="btn btn-danger " name="reject"
+                                                    <input type="submit" class="btn btn-danger submit-buttons" name="reject"
                                                         value="Reject" />
                                                 </div>
                                             </div>

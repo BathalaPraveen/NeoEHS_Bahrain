@@ -211,7 +211,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">HIRA - Based on Staus</h5>
+                            <h5 class="card-title">HIRA - Based on Status</h5>
                         </div>
                         <div class="card-body" id="hiraStatus"></div>
                     </div>
@@ -254,7 +254,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">HIRA ATAR - Based on Staus</h5>
+                            <h5 class="card-title">HIRA ATAR - Based on Status</h5>
                         </div>
                         <div class="card-body" id="atarStatus"></div>
                     </div>

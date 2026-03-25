@@ -483,9 +483,9 @@
                                         </div>
                                     </div>
 
-                                    <div class="btn-submit-section">
-                                        <input type="submit" class="btn btn-success" name="approve" value="Approve" />
-                                        <input type="submit" class="btn btn-danger" name="reject" value="Reject" />
+                                    <div class="btn-submit-section  text-center">
+                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
+                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
                                     </div>
                                 </div>
                                 @endif
@@ -522,9 +522,9 @@
                                         </div>
                                     </div>
 
-                                    <div class="btn-submit-section">
-                                        <input type="submit" class="btn btn-success" name="approve" value="Approve" />
-                                        <input type="submit" class="btn btn-danger" name="reject" value="Reject" />
+                                    <div class="btn-submit-section text-center">
+                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
+                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
                                     </div>
                                 </div>
                                 @endif

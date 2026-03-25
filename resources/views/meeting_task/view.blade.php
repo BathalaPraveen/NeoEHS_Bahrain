@@ -582,7 +582,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button text-center" style="text-align: right;">
                                                     <x-button-submit class="submit"></x-button-submit>
                                                 </div>
                                             @endif
@@ -644,10 +644,10 @@
                                                         </div>
 
                                                         <div class="form-group mt-10" style="text-align: center;">
-                                                            <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                <input type="submit" class="btn btn-success "
+                                                            <div class="col-sm-offset-2 col-sm-12">
+                                                                <input type="submit" class="btn btn-success submit-buttons"
                                                                     name="approve" value="Approve" />
-                                                                <input type="submit" class="btn btn-danger "
+                                                                <input type="submit" class="btn btn-danger submit-buttons"
                                                                     name="reject" value="Reject" />
                                                             </div>
                                                         </div>
