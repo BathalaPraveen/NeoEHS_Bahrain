@@ -123,7 +123,7 @@
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Incident</li>
-                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/investigation/list') }}">Investigation</a></li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Investigation</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Add Incident Investigation</li>
                     </ol>
                 </nav>
@@ -627,11 +627,11 @@
                                             <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                 <!-- <div class="d-flex justify-content-between align-items-center p-2 mb-2"
                                                     style="background-color:#262b66; color:white; font-size:18px; border-radius:4px;">
-                                                    <span class="fw-bold">6(a). Are there any person(s) injured?</span>
+                                                    <span class="fw-bold"></span>
                                                 </div> -->
                                                 <div class="container-bg p-9">
                                                     <h5>6(a). Are there any person(s) injured?</h5>
-                                                </div>
+                                                </div>6(a). Are there any person(s) injured?
 
                                                 <div class="col-md-12">
                                                     <div class="form-check form-check-inline">
@@ -1402,14 +1402,14 @@
                                             </div>
                                         </div>
                                         <hr>
-                                        <div class="submit-button" style="text-align: right;">
+                                        <div class="submit-button text-center">
                                             <input type="hidden" name="SUMBIT_PROCESS" id="SUMBIT_PROCESS"
                                                 value="1">
                                             <input class="form-control STATUS_PROCESS" type="hidden" value=""
                                                 name="STATUS_PROCESS" id="STATUS_PROCESS" />
-                                            <x-button-submit class="submit" attr_sub="1"></x-button-submit>
-                                            <button type="button" id="drafted" attr_drft="0"
-                                                class="btn btn-info">{{ __('common.draft') }}</button>
+                                            <x-button-submit class="submit submit-buttons" value="1" attr_sub="1"></x-button-submit>
+                                            <button type="button" id="drafted" attr_drft="0" value="0"
+                                                class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1474,7 +1474,7 @@
                                                   </div>
                                                   <img src="{{asset('assets/images/human_body_parts/male/full.png')}}"  usemap='#imgmap_1' class='imgmap_1' title='imgmap1' alt='imgmap1' id='img-imgmap1' />
                                                   <map id='imgmap1' name='imgmap_1' data-type='total' data-map="total">
-                                                <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-face')"  title="Head" data-map="one"  shape="poly" coords="63,45,72,43,80,43,85,47,88,51,88,57,88,61,90,63,90,67,87,70,85,71,85,74,85,77,82,79,80,81,76,81,64,81,62,80,61,74,60,72,58,70,57,67,57,62,57,58,57,54,59,50,59,48" />
+                                                 <area alt="" data-parentid = "0" data-isparent="1"  onclick="changeImage('.male-face')"  title="Head" data-map="one"  shape="poly" coords="63,45,72,43,80,43,85,47,88,51,88,57,88,61,90,63,90,67,87,70,85,71,85,74,85,77,82,79,80,81,76,81,64,81,62,80,61,74,60,72,58,70,57,67,57,62,57,58,57,54,59,50,59,48" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()"  title="Neck" data-map="Two" shape="poly" coords="62,82,82,81,81,91,63,90" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Right Shoulder Front" data-map="three"  shape="poly" coords="62,88,73,91,72,107,28,108,34,99,42,96,49,96,57,94,59,93" />
                                                                         <area alt="" data-parentid = "0" data-isparent="0"  onclick="changeImage()" title="Left shoulder Front" data-map="four"   shape="poly" coords="72,90,82,90,85,93,91,96,95,96,100,96,107,99,112,101,115,104,116,108,72,108" />
@@ -1692,7 +1692,7 @@
                                                                             id='img-imgmap201293016112' />
                                                                         <map id='imgmap201293016112' data-map="head"
                                                                             name='imgmap_css_container_imgmap201293016112'>
-                                                                           <area alt="" title="Left skull"
+                                                                            <area alt="" title="Left skull"
                                                                                     shape="poly" data-map="A"
                                                                                     coords="408,120,306,121,279,119,258,120,249,121,250,78,249,25,282,26,302,32,323,37,352,49,375,66,394,84,403,106" />
                                                                                 <area alt="" title="Right Skull"
@@ -2079,6 +2079,7 @@
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>                                                                                           </div>-->
                 </div>
             </div>
+        </div>
         </div>
         </div>
         </div>
@@ -3368,33 +3369,49 @@
                 });
             });
 
-            // Skip validation for draft submission
-            $("#drafted").on("click", function(e) {
-                e.preventDefault(); // Prevent default form submission
+            $(document).off("click", ".submit-buttons");
 
-                // Set draft mode values
-                $("#SUMBIT_PROCESS").val(0);
-                $('#STATUS_PROCESS').val('5');
+            $(document).on("click", ".submit-buttons", function(e) {
 
-                // Submit the form without validation
-                var validator = $("#incident_report_edit").validate();
-                validator.destroy(); // Completely remove validation
-                $("#incident_report_edit").submit();
-            });
-
-            // Full validation for final submission
-            $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();
 
-                // Set submit mode values
-                $("#SUMBIT_PROCESS").val(1);
-                $('#STATUS_PROCESS').val('13');
+                let btn = $(this);
 
-                // Validate and submit
-                var form = $("#incident_report_edit");
-                if (form.valid()) {
-                    form.submit();
+                let isDraft = btn.val() == "0";
+
+                if (isDraft) {
+                    $("#SUMBIT_PROCESS").val(0);
+                    $('#STATUS_PROCESS').val('5');
+                    var form = $("#incident_report_edit");
+                    form.validate().settings.ignore = "*";
+                } else {
+                    $("#SUMBIT_PROCESS").val(1);
+                    $('#STATUS_PROCESS').val('13');
+                    var form = $("#incident_report_edit");
+                    form.validate().settings.ignore = [];
+                    let isValid = form.valid();
+                    if (!isValid) {
+                        e.stopImmediatePropagation();
+                        return;
+                    }
                 }
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: isDraft ? "Save as Draft?" : "Do you want to submit?",
+                    icon: "question",
+                    showCancelButton: true,
+                    confirmButtonColor: '#0cac1a',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No'
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+
+                        form[0].submit();
+                    }
+                });
             });
 
             $(function() {
@@ -3407,47 +3424,58 @@
                             }
                         },
                         'superiorDatas[0][supEmployeeName]': {
-                            required: true
+                            required: true,
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         'superiorDatas[0][present]': {
-                            required: true
+                            required: true,
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         'personDatas[0][perEmployeeName]': {
-                            required: true
+                            required: true,
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         immuediateCause: {
                             required: function() {
                                 return validateCKEditor('immuediateCause');
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         possibleCause: {
                             required: function() {
                                 return validateCKEditor('possibleCause');
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         contributingCause: {
                             required: function() {
                                 return validateCKEditor('contributingCause');
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         userfile: {
                             required: function() {
                                 return validateCKEditor('userfile');
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         recommendation: {
                             required: function() {
                                 return validateCKEditor('recommendation');
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         'activePlanDatas[0][activePreventive]': {
-                            required: true
+                            required: true,
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         'activePlanDatas[0][activeResponName]': {
-                            required: true
+                            required: true,
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         'activePlanDatas[0][activeDate]': {
-                            required: true
+                            required: true,
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         'attachments[0][file]': {
                             required: true,
@@ -3455,42 +3483,50 @@
                             filesize: 2097152
                         },
                         'attachments[0][description]': {
-                            required: true
+                            required: true,
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         assetDetails: {
-                            required: true
+                            required: true,
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         "assetDatas[0][assetEstimate]": {
                             required: function() {
                                 return $("#idassetDetailsY").is(":checked");
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         "assetDatas[0][assetNameOfOperator]": {
                             required: function() {
                                 return $("#idassetDetailsY").is(":checked");
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         "assetDatas[0][assetPhone]": {
                             required: function() {
                                 return $("#idassetDetailsY").is(":checked");
                             },
+                            normalizer: function(value) { return $.trim(value); },
                             minlength: 10,
                             maxlength: 16
                         },
                         "assetDatas[0][assetOwner]": {
                             required: function() {
                                 return $("#idassetDetailsY").is(":checked");
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         "assetDatas[0][assetPlate]": {
                             required: function() {
                                 return $("#idassetDetailsY").is(":checked");
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         },
                         "assetDatas[0][assetDescription]": {
                             required: function() {
                                 return $("#idassetDetailsY").is(":checked");
-                            }
+                            },
+                            normalizer: function(value) { return $.trim(value); }
                         }
                     },
                     messages: {
@@ -3565,35 +3601,42 @@
                     errorElement: 'span',
                     errorPlacement: function(error, element) {
                         error.addClass('invalid-feedback text-danger');
+                        error.css({'display': 'block', 'margin-top': '4px', 'font-size': '12px'});
 
-                        if (element.attr('name') === 'superiorDatas[0][present]') {
+                        // Supervisor employee name (select2)
+                        if (element.attr('name') === 'superiorDatas[0][supEmployeeName]') {
                             error.insertAfter(element.closest('div'));
                             return;
                         }
 
+                        // Supervisor present (radio buttons) - place AFTER the entire td div
+                        if (element.attr('name') === 'superiorDatas[0][present]') {
+                            var td = element.closest('td');
+                            td.find('.error').remove(); // remove duplicates
+                            td.append(error);           // append at bottom of td
+                            return;
+                        }
+
+                        // File attachment
                         if (element.attr('name') === 'attachments[0][file]') {
                             error.appendTo(element.closest('.fileinput'));
                             return;
                         }
 
-                        if (element.attr('name') === 'immuediateCause' ||
-                            element.attr('name') === 'possibleCause' ||
-                            element.attr('name') === 'contributingCause' ||
-                            element.attr('name') === 'userfile' ||
-                            element.attr('name') === 'recommendation') {
+                        // CKEditor fields
+                        if (['immuediateCause', 'possibleCause', 'contributingCause', 'userfile', 'recommendation']
+                            .includes(element.attr('name'))) {
                             error.insertAfter(element.closest('.col-md-12'));
                             return;
                         }
-                        if (element.attr('name') === 'superiorDatas[0][present]') {
-                            // Insert after the last radio button group div (after "No" option)
-                            error.insertAfter(element.closest('td').find('.form-check-inline:last'));
+
+                        // Select2 dropdowns
+                        if (element.hasClass('select2-hidden-accessible')) {
+                            error.insertAfter(element.next('.select2-container'));
                             return;
                         }
-                        // For supervisor employee name select
-                        if (element.attr('name') && element.attr('name').includes('supEmployeeName')) {
-                            error.insertAfter(element.closest('div'));
-                            return;
-                        }
+
+                        // Default
                         if (element.closest('.form-input').length) {
                             element.closest('.form-input').append(error);
                         } else {
@@ -3643,24 +3686,16 @@
                 function validateCKEditor(editorId) {
                     if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances[editorId]) {
                         const data = CKEDITOR.instances[editorId].getData();
-                        const plainText = data.replace(/<[^>]*>/g, '').trim();
+                        // Strip HTML tags, &nbsp;, and whitespace
+                        const plainText = data
+                            .replace(/<[^>]*>/g, '')
+                            .replace(/&nbsp;/gi, '')
+                            .replace(/\s+/g, '')
+                            .trim();
                         return plainText.length === 0;
                     }
                     return true;
                 }
-
-                const ckEditorFields = ['immuediateCause', 'possibleCause', 'contributingCause', 'userfile',
-                    'recommendation'
-                ];
-                ckEditorFields.forEach(function(field) {
-                    if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances[field]) {
-                        CKEDITOR.instances[field].on('change', function() {
-                            $('#' + field).val(this.getData());
-                            $('#incident_report_edit').validate().element('#' + field);
-                        });
-                    }
-                });
-
                 $("input[name='assetDetails']").change(function() {
                     if ($("#idassetDetailsY").is(":checked")) {
                         $(".AssetDetailsHide").removeClass("d-none");
@@ -3712,13 +3747,6 @@
                         '[name="superiorDatas[0][present]"]');
                 });
 
-                $("#drafted").on("click", function(e) {
-                    e.preventDefault();
-                    $("#SUMBIT_PROCESS").val(0);
-                    $('#STATUS_PROCESS').val('5');
-                    $("#incident_report_edit").validate().cancelSubmit = true;
-                    $("#incident_report_edit").submit();
-                });
             });
 
 

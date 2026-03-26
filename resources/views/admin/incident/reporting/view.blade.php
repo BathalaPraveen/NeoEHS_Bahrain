@@ -922,7 +922,7 @@
 
 
                                                     </div>
-                                                    <div class="submit-button mt-2" style="text-align: right;">
+                                                    <div class="submit-button text-center">
                                                         <input type="hidden" name="action_type" id="action_type"
                                                             value="1">
                                                         <x-button-submit class="submit" attr_sub="1"></x-button-submit>
