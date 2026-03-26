@@ -2,6 +2,7 @@
     .custom-add-btn {
         background-color: #4b65fb;
         color: #ffffff;
+        padding: 8px 16px;
     }
 
     .custom-add-btn:hover {

@@ -43,14 +43,15 @@
                     {{  $value->responsibe_person_name }}
                 </td>
                 <td style='padding: 7px;border: 0.5px solid'>
-                    {{ Displaydatetimeformat($value->atar_final_tar_date_time) }}
+                    {{ Displaydatetimeformat($value->atar_assign_hod_date) }}
+                </td>
+
+                <td style='padding: 7px;border: 0.5px solid'>
+                    {{ Displaydatetimeformat($value->atar_report_datetime) }}
                 </td>
                 <td style='padding: 7px;border: 0.5px solid'>
 
                     {{ strip_tags($hira_status[$value->atar_app_status]) ?? '-' }}
-                </td>
-                <td style='padding: 7px;border: 0.5px solid'>
-                    {{ Displaydatetimeformat($value->reported_datetime) }}
                 </td>
 
             </tr>

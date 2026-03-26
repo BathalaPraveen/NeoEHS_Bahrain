@@ -89,7 +89,7 @@ class Policy_Assign_Controller extends Controller
                         ->rawColumns(['action', 'created_date','status_text'])
                         ->setFilteredRecords($data['filter_records'])
                         ->setTotalRecords($data['total_records'])
-                        // ->skipPaging()
+                        ->skipPaging()
                         ->make(true);
                     return $datatables;
                 } catch (Exception $ex) {

@@ -98,8 +98,8 @@
                                          href="{{ admin_url('administration/notification/view/' . encryptId($notification['id'])) }}">
                                          <div class="d-flex align-items-center">
                                              <div class="pe-2 lh-1">
-                                                 <img class="w-100 p-2" src="{{ asset($notification['icon']) }}"
-                                                     alt="">
+                                                 <img  src="{{ asset($notification['icon']) }}"
+                                                     alt=""style="width:70px; height:70px; object-fit:contain; padding:4px;">
                                              </div>
                                              <div class="flex-grow-1 d-flex align-items-center justify-content-between">
                                                  <div>
