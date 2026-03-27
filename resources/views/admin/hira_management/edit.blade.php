@@ -620,12 +620,12 @@
 
                             </div>
                             <div class="row card-bottom d-flex">
-                                <div class="col-12 mt-2 mb-3 text-center">
+                                <div class="submit-button col-12 mt-2 mb-3 text-center">
                                     <hr>
                                     <input type="hidden" name="action_type" id="action_type" value="1">
                                     <x-button-submit></x-button-submit>
                                     <button type="button" id="drafted" attr_drft="0"
-                                        class="btn btn-info">{{ __('common.draft') }}</button>
+                                        class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                 </div>
                             </div>
 
@@ -887,7 +887,21 @@
                 $(`[name="risk[${i}][likelihood]"]`).rules("add", req("Select Likelihood"));
                 $(`[name="risk[${i}][status]"]`).rules("add", req("Select Status"));
                 $(`[name="risk[${i}][recommendation]"]`).rules("add", req("Select Recommendation"));
-
+                $(`[name="risk[${i}][rec_yes_text]"]`).rules("add", {
+                    required: function () {
+                        return $(`[name="risk[${i}][recommendation]"]`).val() == '2';
+                    },
+                    minlength: 3,
+                    maxlength: 255,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
+                    messages: {
+                        required: "Recommendation is required",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
+                    }
+                });
                 $(`[name="risk[${i}][latest_action][]"]`).first().rules("add", textRule("Latest Action required"));
                 $(`[name="risk[${i}][required_action][]"]`).first().rules("add", textRule("Required Action required"));
             }
@@ -898,6 +912,7 @@
                     addRiskRowRules(i);
                 });
             }
+
 
             function initializeValidation(isDraft) {
 
@@ -1084,29 +1099,41 @@
                 }
             }
 
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
-                initializeValidation(true);
-                if ($("#hiraedit").valid()) {
-                    $("#action_type").val(0);
-                    $("#hiraedit").submit();
-                }
-            });
-            $(".submit-buttons").on("click", function(e) {
-                e.preventDefault();
-                initializeValidation(false);
-                if ($("#hiraedit").valid()) {
-                    console.log('All validations passed, submitting form');
-                    $("#action_type").val(1);
-                    $("#hiraedit").submit();
-                } else {
-                    $("#hiraedit").validate().invalid;
-                    $.each($("#hiraedit").validate().errorList, function(key, value) {
-                        console.log("Invalid field:", value.element.name, "- Error:", value
-                            .message);
-                    });
-                }
-            });
+ $(document).on("click", "#drafted", function(e) {
+
+    e.preventDefault();
+
+    initializeValidation(true);
+
+    if (!$("#hiraedit").valid()) {
+        return false;
+    }
+
+    $("#action_type").val(0);
+
+    // 🔥 CALL GLOBAL SWAL
+    showSwal(this, $("#hiraedit")[0]);
+});
+
+$(document).on('click', '.submit-buttons', function(e) {
+
+    if ($(this).attr('id') === 'drafted') return;
+
+    e.preventDefault(); // 🔥 STOP DEFAULT
+
+    initializeValidation(false);
+
+    if (!$('#hiraedit').valid()) {
+        return false;
+    }
+
+    $('#action_type').val(1);
+
+    // 🔥 CALL GLOBAL SWAL
+    showSwal(this, $('#hiraedit')[0]);
+});
+
+           
         });
 
 

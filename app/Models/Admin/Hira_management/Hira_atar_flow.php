@@ -269,6 +269,7 @@ class Hira_atar_flow extends Model
             ATAR_FLOW_HIRA . '.atar_final_tar_date_time',
             ATAR_FLOW_HIRA . '.atar_app_status',
             ATAR_FLOW_HIRA . '.atar_assign_hod_id',
+            ATAR_FLOW_HIRA . '.atar_assign_hod_date',
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
             DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
@@ -721,7 +722,17 @@ class Hira_atar_flow extends Model
             ];
         }
 
-
+   public function cronstatus($taskDetails)
+    {
+        $currentDate = todayDbdate();
+        $caid = $taskDetails['atar_auto_id'];
+        $status_log = [
+            "audit_app_status" => '8',
+            'cron_sent_data' => $currentDate,
+            'updated_by' => Auth::id()
+        ];
+        return $this->where('nc_id', $caid)->update($status_log);
+    }
 
 
     protected static function booted()

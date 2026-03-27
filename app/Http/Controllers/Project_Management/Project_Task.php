@@ -117,7 +117,7 @@ class Project_Task extends Controller
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-        $employeeList  = $this->employee->getEmployeesByRole();
+        $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
         $AtarStatus  = $this->Task_Status_Model
             ->select('status_id', 'status_text')
             ->where('trash', 'NO')
@@ -155,13 +155,13 @@ class Project_Task extends Controller
             $log_data = $this->Task_log->CaActionget($task_id);
             $image = $this->Task_attach->imageget($task_id);
             $final_log = $this->Task_log->finalAppget($task_id);
-            $atarPermission = INCPERM;
+            $atarPermission = PERMIS;
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
-            $allemployee = $this->employee->getEmployeesByRole();
+            $allemployee = $this->employee->select('user_id', 'emp_name')->where('status', 2)->get();
 
             $data = array(
                 'Task_data' => $Task_data,
@@ -240,13 +240,13 @@ class Project_Task extends Controller
                 'assigned_to'           => $task_data->assigned_to,
             ];
             $plant_id= $notifyto->plant_id;
-            $plant_head_role=ROLE_PLANTHEAD;
+            $plant_head_role=ROLE_APPROVAL;
             $plantheads = getPlantHead($plant_id, $plant_head_role);
             $ids = array_map(function ($item) {
                 return $item->user_id;
             }, $plantheads);
             $notid = $request['task_id'];
-            $message = 'Waiting for Project Plant Head Approval, details are as follows :';
+            $message = 'Waiting for Approval For Task Completion, details are as follows :';
             $assigned_user = implode(',', $ids);
             $img = asset('assets/images/notifcation.png');
             $assignedUsers = array_unique(array_merge($ids));
@@ -258,7 +258,7 @@ class Project_Task extends Controller
             Mail::to($officer_email)->queue(
                 new ProjectTaskCaEmail($details)
             );
-            $notificationMessage = 'Waiting for Plant Head Approval';
+            $notificationMessage = 'Task has been Completed and Waiting for Approval ';
             $notificationData = [
                 'notification_type' => 1,
                 'module_type' => 7,
@@ -308,10 +308,10 @@ class Project_Task extends Controller
             $notid = $id;
             if ($request->approve == "Approve") {
                 $message = 'CA Closed, details are as follows';
-                $assigned_user = $assigned_user = $getCaData['assigned_to'] . ',' . $ProjectData['reporter_id'];
+                $assigned_user = $assigned_user = $getCaData['assigned_to'] ;
                 $assigned_user_email = [
-                    $getCaData['assigned_to'],
-                    $ProjectData['reporter_id']
+                    $getCaData['assigned_to']
+
                 ];
             } else {
                 $message = 'CA rejected. Details are as follows:';
@@ -576,6 +576,7 @@ class Project_Task extends Controller
     public function task_overdue_status_update()
     {
         try {
+            $Permission=PERMIS;
             $currentDate = todayDbdate();
             $task_data = $this->pro_task
                 ->where('target_date', '<',  $currentDate)
@@ -599,7 +600,8 @@ class Project_Task extends Controller
                         'target_date' => $task->target_date,
                         'assigned_to' => $task->assigned_to,
                     ];
-                    $officer_email = getsingleUseremail($taskDetails['task_reporter_id']);
+                    // $officer_email = getsingleUseremail($taskDetails['task_reporter_id']);
+                    $officer_email = getsingleUseremail($Permission['view_supadmin']);
                     // Send email
                     Mail::to($officer_email)->queue(new CronProjectTaskEmail($taskDetails));
                     // Send notification
@@ -617,7 +619,7 @@ class Project_Task extends Controller
                             'style' => 'font-size: 1rem;'
                         ]),
                         'web_link' => admin_url('project_management/task/view/' . encryptId($task->task_id)),
-                        'assigned_user' => $task['task_reporter_id'],
+                        'assigned_user' =>$Permission['view_supadmin'],
                         'created_by' => Auth::id(),
                     ];
                     notificationSave($notificationData);

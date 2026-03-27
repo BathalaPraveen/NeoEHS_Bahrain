@@ -253,11 +253,11 @@ class Project_Controller extends Controller
                     'team_members' => $project_data['team_members'],
                     'UpdateorCreate' => 1,
                 ];
-                $reporter = (array) $project_data['reporter_id'];
+                // $reporter = (array) $project_data['reporter_id'];
                 $emplist  = is_array($project_data['team_members'])
                     ? $project_data['team_members']
                     : explode(',', $project_data['team_members']); // convert string to array if CSV
-                $assignedUsers = array_unique(array_merge($reporter, $emplist));
+                $assignedUsers = array_unique(array_merge( $emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -283,7 +283,7 @@ class Project_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('project_management/view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$project_data['reporter_id'], $project_data['team_members']]),
+                     'assigned_user' => implode(',', $assignedUsers),
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -377,11 +377,11 @@ class Project_Controller extends Controller
                 'team_members' => $project_data['team_members'],
                 'UpdateorCreate' => 2,
             ];
-            $reporter = (array) $project_data['reporter_id'];
+            // $reporter = (array) $project_data['reporter_id'];
             $emplist  = is_array($project_data['team_members'])
                 ? $project_data['team_members']
                 : explode(',', $project_data['team_members']); // convert string to array if CSV
-            $assignedUsers = array_unique(array_merge($reporter, $emplist));
+            $assignedUsers = array_unique(array_merge( $emplist));
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
                 $officer_email = explode(',', $officer_email);
@@ -407,7 +407,7 @@ class Project_Controller extends Controller
                     'style' => 'font-size: 1rem;'
                 )),
                 'web_link' => admin_url('project_management/view/' . encryptId($notfid)),
-                'assigned_user' => implode(',', [$project_data['reporter_id'], $project_data['team_members']]),
+                 'assigned_user' => implode(',', $assignedUsers),
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
@@ -521,7 +521,7 @@ class Project_Controller extends Controller
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
-                'SL.No.',
+                'S No',
                 'Project ID',
                 'Company Name',
                 'Location Name',
@@ -596,8 +596,9 @@ class Project_Controller extends Controller
         try {
             $id = decryptId($request->project_id);
             $ProjectData = $this->project->find($id);
-            $taskData = $this->task_project->select('*')->where('status', '1')->where('fk_project_id', $id)->get();
+            $taskData = $this->task_project->select('*')->where('status', [1, 8])->where('fk_project_id', $id)->get();
             $allemployee = $this->employee->getEmployeesByRole();
+            
             $data = [
                 'ProjectData' => $ProjectData,
                 'allemployee' => $allemployee,
@@ -630,12 +631,12 @@ class Project_Controller extends Controller
                     'target_date' => $task['target_date'],
                     'assigned_to' => $task['assigned_to'],
                 ];
-                $reporter = (array) $task['task_reporter_id'];
+                // $reporter = (array) $task['task_reporter_id'];
                 $emplist  = is_array($task['assigned_to'])
                     ? $task['assigned_to']
                     : explode(',', $task['assigned_to']);
 
-                $assignedUsers = array_unique(array_merge($reporter, $emplist));
+                $assignedUsers = array_unique(array_merge( $emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -661,7 +662,7 @@ class Project_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('project_management/task/view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$task['task_reporter_id'], $task['assigned_to']]),
+                     'assigned_user' => implode(',', $assignedUsers),
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);

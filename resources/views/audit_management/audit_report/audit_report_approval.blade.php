@@ -605,7 +605,7 @@
                                                     @if (!empty($DeptapprovalDetails) && count($DeptapprovalDetails) > 0)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>HOD Approve Details</b>
+                                                                <b>Verifier Approve Details</b>
                                                             </div>
                                                             <div class="card-body p-0 ">
                                                                 @foreach ($DeptapprovalDetails as $Deptdata)
@@ -896,9 +896,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success"
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger"
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>
@@ -1023,9 +1023,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="audit[approve]" value="Approve" />
-                                                                    <input type="submit" class="btn btn-primary "
+                                                                    <input type="submit" class="btn btn-primary submit-buttons"
                                                                         name="audit[reschedule]"
                                                                         value="Request Reschedule" />
                                                                 </div>
@@ -1125,22 +1125,24 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success"
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="audit[reschedule]" value="Reschedule" />
-                                                                    <input type="submit" class="btn btn-danger"
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="audit[reject]" value="Reject" />
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if (
-                                                        ((in_array((int) $user_id, $Department_head_ids) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 8) ||
-                                                            $AuditReportData->audit_plan_app_status == 12)
+                                                   @if (
+                                                            (
+                                                                in_array((int) $user_id, $verifier_ids) ||
+                                                                in_array((int) $user_type, $AuditPermission['view_supadmin'])
+                                                            ) &&
+                                                            in_array($AuditReportData->audit_plan_app_status, [8, 12])
+                                                        )
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Department Head Approve Details</b>
+                                                                <b>Verifier Approve Details</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -1215,18 +1217,18 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger "
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if ((in_array((int) $user_id, $Plant_head_ids) || in_array((int) $user_type, $AuditPermission['view_ad']) || in_array((int) $user_type, $AuditPermission['view_supadmin'])) && $AuditReportData->audit_plan_app_status == 9)
+                                                    @if ((in_array((int) $user_id, $approver_ids) || in_array((int) $user_type, $AuditPermission['view_ad']) || in_array((int) $user_type, $AuditPermission['view_supadmin'])) && $AuditReportData->audit_plan_app_status == 9)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -1302,9 +1304,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger "
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>

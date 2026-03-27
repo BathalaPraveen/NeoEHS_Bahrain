@@ -185,7 +185,7 @@
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                  {{ isset($insAtarData->insp_project_id) ? getProject($insAtarData->insp_project_id) : '-' }}
-                                                             
+
                                                             </td>
                                                             <td style="width: 20%; text-align: left;"><b>Category</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
@@ -703,11 +703,14 @@
                                         </div>
                                     </div>
                                 @endif
-                                @if (
-                                    ($insAtarData->insp_app_status == 5 || $insAtarData->insp_app_status == 10) &&
-                                        (in_array((int) $user_type, $Permission['view_ad']) ||
-                                            in_array((int) $user_type, $Permission['view_supadmin']) ||
-                                            $insAtarData->insp_reporter_id == $user_id))
+                                 @if (
+                                    in_array($insAtarData->insp_app_status, [5, 10]) &&
+                                    (
+                                        in_array((int) $user_type, $Permission['view_ad']) ||
+                                        in_array((int) $user_type, $Permission['view_supadmin']) ||
+                                        in_array((int) $user_id, $approver_ids)
+                                    )
+                                )
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>Approve Details</h5>

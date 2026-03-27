@@ -403,6 +403,7 @@ class Atar_Incident extends Controller
             $dataReport = $this->atar_incident->DeptHeadappr_rejstatus($id);
             $data = $this->atar_inc_approval_log->DeptHeadapproval($id);
             $atar_data = $this->atar_incident->find($id);
+            // dd( $atar_data);
             $details = [
                 'fk_uh_login_id' => $data->fk_uh_login_id,
                 'fk_uh_app_desc' => $data->fk_uh_app_desc,
@@ -412,7 +413,7 @@ class Atar_Incident extends Controller
                 'atar_loc_id' => $atar_data->atar_loc_id,
                 'atar_dept_id' => $atar_data->atar_dept_id,
                 'approval_type_id' => $data->approval_type_id,
-
+                'depthead' => $request->atar_assign_hod_id,
             ];
             if ($request->approve == "Approve") {
                 $message = 'CA Closed, details are as follows';
@@ -420,7 +421,7 @@ class Atar_Incident extends Controller
                 $notificationMessage = getUsername($request['user_id']) . ' Was Closed CA. Details are as follows:' ;
             } else {
                 $message = 'CA rejected. Details are as follows:';
-                $assignedUsers = array($atar_data['atar_reporter_id']);
+                $assignedUsers = array($atar_data['depthead']);
                 $notificationMessage = getUsername($request['user_id']) . ' Rejected CA. Details are as follows:' ;
             }
             $img = asset('assets/images/notifcation.png');

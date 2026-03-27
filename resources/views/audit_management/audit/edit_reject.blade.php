@@ -388,13 +388,10 @@
                                                             @endforeach
                                                         </div>
                                                         <hr>
-                                                        <div class="submit-button" style="text-align: right;">
+                                                        <div class="submit-button text-center">
                                                             <input type="hidden" name="action_type" id="action_type"
                                                                 value="1">
-                                                            <x-button-submit class="submit"
-                                                                attr_sub="1"></x-button-submit>
-                                                            {{-- <button type="button" id="drafted" attr_drft="0"
-                                                        class="btn btn-info">{{ __('common.draft') }}</button> --}}
+                                                            <x-button-submit class="submit submit-buttons" value="1"></x-button-submit>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -811,26 +808,39 @@
                 });
             }
             initializeValidation(false);
-            $("#drafted").on("click", function(e) {
+
+            $(document).on("click", ".submit-buttons", function(e) {
+
                 e.preventDefault();
+
                 clearValidationErrors();
-                initializeValidation(true);
-                if ($("#observationadd").valid()) {
-                    $("#action_type").val(0);
-                    $("#observationadd").submit();
+
+                initializeValidation(false);
+                let action_value = $("#action_type").val(1);
+
+                if (!$("#auditadd").valid()) {
+                    return;
                 }
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: "Do you want to submit?",
+                    icon: "question",
+                    showCancelButton: true,
+                    confirmButtonColor: '#0cac1a',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No'
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+
+                        $("#action_type").val(action_value);
+
+                        $("#auditadd")[0].submit();
+                    }
+                });
             });
-           $(".submit-buttons").on("click", function(e) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            clearValidationErrors();
-            initializeValidation(false);
-            if ($("#observationadd").valid()) {
-                $("#action_type").val(1);
-                $(this).off("click"); 
-                this.click();         
-            }
-        });
 
             function clearValidationErrors() {
                 $('.invalid-feedback').remove();

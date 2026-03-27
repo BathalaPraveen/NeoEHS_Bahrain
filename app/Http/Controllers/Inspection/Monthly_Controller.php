@@ -779,7 +779,7 @@ class Monthly_Controller extends Controller
                     'insp_assigner_id' => $inspectiondata->insp_assigner_id,
                     'insp_assigner_desc' => $inspectiondata->insp_assigner_desc,
                 ];
-                $officer_email = getUseremail([$details['insp_reporter_id'], $details['insp_assigner_id']]);
+                $officer_email = getUseremail( $details['insp_assigner_id']);
                 Mail::to($officer_email)->queue(new InspectionSupervisoremail($details));
                 // Notification
                 $notfid = $id;
@@ -799,7 +799,7 @@ class Monthly_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('monthly_inspection/atar_view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$details['insp_reporter_id'], $details['insp_assigner_id']]),
+                    'assigned_user' => $details['insp_assigner_id'],
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -815,9 +815,10 @@ class Monthly_Controller extends Controller
             return redirect(admin_url('monthly_inspection/atar'));
         }
     }
-    public function saveCADetails(Request $request)
+     public function saveCADetails(Request $request)
     {
         $id = $request->insp_item_auto_id;
+        $Permission=PERMIS;
         try {
             $rules = [
                 'insp_assigner_desc' => 'required',
@@ -858,6 +859,13 @@ class Monthly_Controller extends Controller
             ];
             $insp_risk_id = $risk_rating[$inspectiondata->insp_supervisor_risk_id] ?? 'Unknown';
             $inspection_category = $this->inspection_category->find($inspectiondata->fk_item_cat_id);
+
+            $approverrole = $Permission['approve'];
+            $approvers = getApprovers($approverrole);
+            $approver_ids = array_map(function ($approvers) {
+                    return $approvers->user_id;
+            }, $approvers);
+
             $details = [
                 'insp_id' => $inspectiondata->insp_atar_uni_id,
                 'insp_reporter_id' => $inspectiondata->insp_reporter_id,
@@ -874,7 +882,8 @@ class Monthly_Controller extends Controller
                 'insp_assigner_id' => $inspectiondata->insp_assigner_id,
                 'insp_assigner_desc' => $inspectiondata->insp_assigner_desc,
             ];
-            $officer_email = getUseremail([$details['insp_reporter_id'], $details['insp_assigner_id']]);
+            $assigned_user = implode(',', $approver_ids);
+            $officer_email = getUseremail( $assigned_user);
             Mail::to($officer_email)->queue(new InspectionCAemail($details));
             // Notification
             $notfid = $id;
@@ -886,15 +895,13 @@ class Monthly_Controller extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
-                    'message' => getUsername($details['insp_reporter_id']) . ' has been assigned CA to ' . getUsername($details['insp_assigner_id']) . ' and
-                            Target Date to complete CA' .
-                        Displaydatetimeformat($details['insp_final_tar_date_time']) . 'Inspector has been waiting to approve',
+                                      'message' => getUsername($details['insp_assigner_id']) . ' has been Done CA  and'  . 'ATAR has been Waiting For Approver approval',
                     'icon' => $img,
                     'module' => 2,
                     'style' => 'font-size: 1rem;'
                 )),
                 'web_link' => admin_url('monthly_inspection/atar_view/' . encryptId($notfid)),
-                'assigned_user' => implode(',', [$details['insp_reporter_id'], $details['insp_assigner_id']]),
+                'assigned_user' =>  $assigned_user,
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
@@ -902,6 +909,7 @@ class Monthly_Controller extends Controller
             return redirect(admin_url('monthly_inspection/atar'));
         } catch (Exception $ex) {
             Log::error('Error in saveCADetails: ' . $ex->getMessage());
+            dd($ex);
             Session::flash('error', 'Something went wrong, Please try again later!');
             return redirect(admin_url('monthly_inspection/atar'));
         }
@@ -966,7 +974,7 @@ class Monthly_Controller extends Controller
                     'insp_hsse_es_appr_rej_desc' => $inspectiondata->insp_hsse_es_appr_rej_desc,
                     'insp_app_status' => $inspectiondata->insp_app_status,
                 ];
-                $officer_email = getUseremail([$details['insp_reporter_id'], $details['insp_assigner_id']]);
+                $officer_email = getUseremail([$details['insp_reporter_id']]);
                 Mail::to($officer_email)->queue(new InspectionApprovalmail($details));
                 // Notification
                 $notfid = $id;
@@ -994,7 +1002,7 @@ class Monthly_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('monthly_inspection/atar_view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$details['insp_reporter_id'], $details['insp_assigner_id']]),
+                    'assigned_user' =>[$details['insp_reporter_id']],
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -1184,6 +1192,7 @@ class Monthly_Controller extends Controller
     public function atar_view(Request $request)
     {
         try {
+            $Permission=PERMIS;
             $insp_item_auto_id = decryptId($request->insp_item_auto_id);
             $insAtarData = $this->monthly_items->find($insp_item_auto_id);
             $inspection_category = $this->inspection_category->find($insAtarData->fk_item_cat_id);
@@ -1215,6 +1224,11 @@ class Monthly_Controller extends Controller
             $user = Auth::user();
             $user_type = $user->role;
             $user_des = $user->designation_id;
+            $approverrole = $Permission['approve'];
+            $approvers = getApprovers($approverrole);
+            $approver_ids = array_map(function ($approvers) {
+                return $approvers->user_id;
+            }, $approvers);
             $data = array(
                 'insAtarData' => $insAtarData,
                 'risk_rating' => $risk_name,
@@ -1231,6 +1245,7 @@ class Monthly_Controller extends Controller
                 'user_id' => $user_id,
                 'user_type' => $user_type,
                 'user_des' => $user_des,
+                'approver_ids' => $approver_ids,
             );
             return view('inspection.monthly_inspection.atarview', $data);
         } catch (Exception $error) {

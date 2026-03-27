@@ -606,7 +606,6 @@ class Investigation extends Controller
     public function investSave(Request $request)
     {
         try {
-
             $incident_id = $request->input('incident_id');
             $result = array();
             $result['inc_authority_involved'] = $request->input('authorityInvol') ?? null;
@@ -1003,50 +1002,50 @@ class Investigation extends Controller
                 );
                 notificationSave($notificationData);
 
-                $ins_act_Data = $this->ins_act_pla->where('inc_invest_id', $notifyDetail->incident_investigation_id)->get();
-                if ($ins_act_Data->isNotEmpty()) {
-                    $responsibilityIds = $ins_act_Data->pluck('resposibility_id')->unique();
+                // $ins_act_Data = $this->ins_act_pla->where('inc_invest_id', $notifyDetail->incident_investigation_id)->get();
+                // if ($ins_act_Data->isNotEmpty()) {
+                //     $responsibilityIds = $ins_act_Data->pluck('resposibility_id')->unique();
 
-                    foreach ($responsibilityIds as $resId) {
-                        $message = 'ATAR has been assigned';
-                        $img = url('public/assets/images/notifcation.png');
-                        $plan = $ins_act_Data->where('resposibility_id', $resId)->first();
+                //     foreach ($responsibilityIds as $resId) {
+                //         $message = 'ATAR has been assigned';
+                //         $img = asset('assets/images/notifcation.png');
+                //         $plan = $ins_act_Data->where('resposibility_id', $resId)->first();
 
-                        $notificationData = [
-                            'notification_type' => 1,
-                            'module_type' => 8,
-                            'notification_message' => $message,
-                            'mobile_notification' => json_encode([
-                                'title' => $message,
-                                'message' => getUsername($details['event_reported_by']) .
-                                    ' has been assigned ATAR to ' . getUsername($resId) .
-                                    ' and ATAR assigned Date : ' . Displaydateformat($plan->date_by_when),
-                                'icon' => $img,
-                                'module' => 8,
-                                'style' => 'font-size: 1rem;'
-                            ]),
-                            'web_link' => admin_url('incident/atar/list'),
-                            'assigned_user' => $resId,
-                            'created_by' => Auth::id(),
-                        ];
-                        notificationSave($notificationData);
+                //         $notificationData = [
+                //             'notification_type' => 1,
+                //             'module_type' => 8,
+                //             'notification_message' => $message,
+                //             'mobile_notification' => json_encode([
+                //                 'title' => $message,
+                //                 'message' => getUsername($details['event_reported_by']) .
+                //                     ' has been assigned ATAR to ' . getUsername($resId) .
+                //                     ' and ATAR assigned Date : ' . Displaydateformat($plan->date_by_when),
+                //                 'icon' => $img,
+                //                 'module' => 8,
+                //                 'style' => 'font-size: 1rem;'
+                //             ]),
+                //             'web_link' => admin_url('incident/atar/list'),
+                //             'assigned_user' => $resId,
+                //             'created_by' => Auth::id(),
+                //         ];
+                //         notificationSave($notificationData);
 
-                        $details = [
-                            'incident_id' => $incident_id,
-                            'incident_notify_id' => $incident_Data->incident_notify_id, //NOI-2025001
-                            'company_id' => $notifyDetail->company_id,
-                            'location_id' => $notifyDetail->location_id,
-                            'specific_location_id' => $notifyDetail->specific_location_id,
-                            'dept_id' => $notifyDetail->dept_id,
-                            'event_reported_by' => $notifyDetail->event_reported_by,
-                            'resposibility_id' => $resId,
-                            'assigned_date' => $plan->date_by_when,
-                        ];
+                //         $details = [
+                //             'incident_id' => $incident_id,
+                //             'incident_notify_id' => $incident_Data->incident_notify_id, //NOI-2025001
+                //             'company_id' => $notifyDetail->company_id,
+                //             'location_id' => $notifyDetail->location_id,
+                //             'specific_location_id' => $notifyDetail->specific_location_id,
+                //             'dept_id' => $notifyDetail->dept_id,
+                //             'event_reported_by' => $notifyDetail->event_reported_by,
+                //             'resposibility_id' => $resId,
+                //             'assigned_date' => $plan->date_by_when,
+                //         ];
 
-                        $officer_email = getsingleUseremail($resId);
-                        Mail::to($officer_email)->queue(new InvestigationAtarSend($details));
-                    }
-                }
+                //         $officer_email = getsingleUseremail($resId);
+                //         Mail::to($officer_email)->queue(new InvestigationAtarSend($details));
+                //     }
+                // }
             }
             Session::flash('success', 'Your Investigation Report has been Updated successfully!');
             return redirect(admin_url('incident/investigation/list'));
@@ -1060,6 +1059,7 @@ class Investigation extends Controller
     public function investUpdate(Request $request)
     {
         try {
+            // dd($request->input('SUMBIT_PROCESS'));
             $incident_id = $request->input('incident_id');
             $result = array();
             $result['inc_authority_involved'] = $request->input('authorityInvol') ?? null;

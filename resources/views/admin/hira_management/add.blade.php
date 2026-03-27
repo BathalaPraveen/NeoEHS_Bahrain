@@ -821,7 +821,21 @@ html, body {
             $(`[name="risk[${i}][status]"]`).rules("add", reqMsg("Select Status"));
             $(`[name="risk[${i}][recommendation]"]`).rules("add", reqMsg("Select Recommendation"));
             $(`[name="risk[${i}][send_to_atar]"]`).rules("add", reqMsg("Select Send to ATAR"));
-
+            $(`[name="risk[${i}][rec_yes_text]"]`).rules("add", {
+                required: function() {
+                    return $(`[name="risk[${i}][recommendation]"]`).val() == '2';
+                },
+                minlength: 3,
+                maxlength: 255,
+                normalizer: function(value) {
+                    return $.trim(value);
+                },
+                messages: {
+                    required: "Recommendation is required",
+                    minlength: "Minimum 3 characters required",
+                    maxlength: "Maximum 255 characters allowed"
+                }
+            });
             // at least one latest_action and required_action
             $(`#latest_action_block_${i} input[name="risk[${i}][latest_action][]"]:last`).rules("add", {
                 required: true,

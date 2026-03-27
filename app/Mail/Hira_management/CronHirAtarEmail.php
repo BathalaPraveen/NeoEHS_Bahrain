@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Mail\Legal;
+namespace App\Mail\Hira_management;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

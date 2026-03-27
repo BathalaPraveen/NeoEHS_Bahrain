@@ -1018,7 +1018,7 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/fullcalendar/main.min.css') }}">
     <!-- FullCalendar JS -->
     <script src="{{ asset('assets/plugins/fullcalendar/main.min.js') }}"></script>
-   
+
     <script src="{{ asset('assets/plugins/jasny-bootstrap/js/jasny-bootstrap.min.js') }}"></script>
     {{-- <script src="{{ asset('/assets/plugins/jquery/jquery.min.js') }}"></script> --}}
     {{-- <script src="{{ asset('/assets/plugins/jquery/jquery.min.js.bak') }}"></script> --}}
@@ -1429,27 +1429,8 @@
     showSwal(submitBtn, form);
 });
 
-        function showSwal(submitBtn, form) {
-
-            Swal.fire({
-                title: 'Are you sure?',
-                text: "Do you want to submit?",
-                icon: 'question',
-                showCancelButton: true,
-                confirmButtonColor: '#0cac1a',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No'
-            }).then((result) => {
-
-                if (result.isConfirmed) {
-                    submitBtn.disabled = true;
-                    form.submit();
-                }
-
-            });
-
         }
+    }
     </script>
 
 
