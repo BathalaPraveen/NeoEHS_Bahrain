@@ -2,1625 +2,1608 @@
 @section('title', 'Incident Investigation')
 @section('pageurl', admin_url('incident/investigation/list'))
 @section('content')
-<style>
-    .invalid-input {
-        border: 1px solid red;
-    }
+    <style>
+        .invalid-input {
+            border: 1px solid red;
+        }
 
-    span#useeafterfix\[\]-error {
-        padding: 86px;
-    }
+        span#useeafterfix\[\]-error {
+            padding: 86px;
+        }
 
-    .btn-info {
-        border-radius: 7px;
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
+        .btn-info {
+            border-radius: 7px;
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
 
-    .btn-info:hover {
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
+        .btn-info:hover {
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
 
-    .btn-info:focus {
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
+        .btn-info:focus {
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
 
-    .addbodyparts {
-        display: none;
-    }
+        .addbodyparts {
+            display: none;
+        }
 
-    canvas {
-        pointer-events: none;
-        position: absolute;
-    }
+        canvas {
+            pointer-events: none;
+            position: absolute;
+        }
 
-    audio,
-    canvas,
-    progress,
-    video {
-        display: inline-block;
-        vertical-align: baseline;
-    }
+        audio,
+        canvas,
+        progress,
+        video {
+            display: inline-block;
+            vertical-align: baseline;
+        }
 
-    .imgmap_css_container {
-        height: 250px !important;
-        width: 250px !important;
-    }
+        .imgmap_css_container {
+            height: 250px !important;
+            width: 250px !important;
+        }
 
-    .col-lg-4,
-    .col-md-4,
-    .col-sm-4 {
-        float: left;
-        position: relative;
-        min-height: 1px;
-        padding-right: 15px;
-        padding-left: 15px;
-    }
+        .col-lg-4,
+        .col-md-4,
+        .col-sm-4 {
+            float: left;
+            position: relative;
+            min-height: 1px;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
 
-    .fa-trash-o {
-        margin-top: 5px !important;
-    }
+        .fa-trash-o {
+            margin-top: 5px !important;
+        }
 
-    .fa-trash-o:before {
-        color: red !important;
-        content: "\f014" !important;
-    }
-</style>
-<style>
-    .newhr {
-        margin-top: 15px;
-        margin-bottom: 15px;
-        border-color: white;
-    }
+        .fa-trash-o:before {
+            color: red !important;
+            content: "\f014" !important;
+        }
+    </style>
+    <style>
+        .newhr {
+            margin-top: 15px;
+            margin-bottom: 15px;
+            border-color: white;
+        }
 
-    /*.card-header{
-                                                            color: #fff;
-                                                            background-color: ##203669;
-                                                        }*/
-    .card-header {
-        background-color: #203669 !important;
-    }
+        /*.card-header{
+                                                                    color: #fff;
+                                                                    background-color: ##203669;
+                                                                }*/
+        .card-header {
+            background-color: #203669 !important;
+        }
 
-    .card-link {
-        color: #fff;
-    }
+        .card-link {
+            color: #fff;
+        }
 
-    .card-header a:hover {
-        color: #fff;
-    }
+        .card-header a:hover {
+            color: #fff;
+        }
 
-    .red {
-        color: red;
-    }
+        .red {
+            color: red;
+        }
 
-    .rootUps {
-        width: 220%;
-        height: 100%;
-    }
+        .rootUps {
+            width: 220%;
+            height: 100%;
+        }
 
-    .sizeChnRq {
-        font-size: 15.5px;
-    }
+        .sizeChnRq {
+            font-size: 15.5px;
+        }
 
-    .sizeChnRqq {
-        font-size: 15px;
-    }
+        .sizeChnRqq {
+            font-size: 15px;
+        }
 
-    .select2-container {
-        width: 100% !important;
-    }
-    /*Toy button disable if not edit mode*/
-    .readonly-action {
-    pointer-events: none !important;
-    opacity: 0.5 !important;
-    cursor: not-allowed !important;
-    }
-    .disabled-link {
-    pointer-events: none;
-    opacity: 0.6;
-}
-</style>
+        .select2-container {
+            width: 100% !important;
+        }
 
-<style>
-    label .text-danger {
-        display: inline;
-        margin-left: 2px;
-    }
-    
-    #verifiedBy + .text-danger,
-    #reviewdBy + .text-danger,
-    #approvedBy + .text-danger {
-        display: block;
-        margin-top: 5px;
-        font-size: 13px;
-        color: #dc3545;
-    }
-    
-    .eventVerifiedAcceptError,
-    .eventReviewAcceptError,
-    .evenApprovedAcceptError {
-        margin-top: 5px;
-        min-height: 20px;
-    }
-    
-    .eventVerifiedAcceptError .text-danger,
-    .eventReviewAcceptError .text-danger,
-    .evenApprovedAcceptError .text-danger {
-        display: block;
-        font-size: 13px;
-        color: #dc3545;
-    }
-    
-    .is-invalid {
-        border-color: #dc3545 !important;
-    }
-    
-    .eventVerifiedAcceptError {
-        width: 100%;
-    }
-</style>
-<div class="main-content app-content">
-    <div class="container-fluid">
-        <!--breadcrumb-->
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <div class="">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-0 p-0">
-                        <li class="breadcrumb-item">
-                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                        </li>
-                        <li class="breadcrumb-item" aria-current="page">Incident</li>
-                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Investigation</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Edit Incident Investigation</li>
-                    </ol>
-                </nav>
+        /*Toy button disable if not edit mode*/
+        .readonly-action {
+            pointer-events: none !important;
+            opacity: 0.5 !important;
+            cursor: not-allowed !important;
+        }
+
+        .disabled-link {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+    </style>
+
+    <style>
+        label .text-danger {
+            display: inline;
+            margin-left: 2px;
+        }
+
+        #verifiedBy+.text-danger,
+        #reviewdBy+.text-danger,
+        #approvedBy+.text-danger {
+            display: block;
+            margin-top: 5px;
+            font-size: 13px;
+            color: #dc3545;
+        }
+
+        .eventVerifiedAcceptError,
+        .eventReviewAcceptError,
+        .evenApprovedAcceptError {
+            margin-top: 5px;
+            min-height: 20px;
+        }
+
+        .eventVerifiedAcceptError .text-danger,
+        .eventReviewAcceptError .text-danger,
+        .evenApprovedAcceptError .text-danger {
+            display: block;
+            font-size: 13px;
+            color: #dc3545;
+        }
+
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+
+        .eventVerifiedAcceptError {
+            width: 100%;
+        }
+    </style>
+    <div class="main-content app-content">
+        <div class="container-fluid">
+            <!--breadcrumb-->
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <div class="">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item" aria-current="page">Incident</li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('incident/reporting/list') }}">Investigation</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Edit Incident Investigation</li>
+                        </ol>
+                    </nav>
+                </div>
+
             </div>
+            <!--end breadcrumb-->
+            <div class="row">
+                <div class="col">
+                    <div class="card mainCard">
+                        <div class="card border-top border-0 border-4 border-primary">
 
-        </div>
-        <!--end breadcrumb-->
-        <div class="row">
-            <div class="col">
-                <div class="card mainCard">
-                    <div class="card border-top border-0 border-4 border-primary">
+                            <div class="card-body">
+                                <div class="card-header">
+                                    <div class="d-lg-flex align-items-center gap-3">
 
-                        <div class="card-body">
-                            <div class="card-header">
-                                <div class="d-lg-flex align-items-center gap-3">
-
-                                    <div class="position-relative">
-                                        <h5 class="card-title">Edit Incident Investigation</h5>
-                                    </div>
-                                    <div class="ms-auto">
-                                        <x-button-back
-                                            href="{{ admin_url('incident/investigation/list') }}"></x-button-back>
+                                        <div class="position-relative">
+                                            <h5 class="card-title">Edit Incident Investigation</h5>
+                                        </div>
+                                        <div class="ms-auto">
+                                            <x-button-back
+                                                href="{{ admin_url('incident/investigation/list') }}"></x-button-back>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <hr />
-                            <form method="POST" id="incident_report_edit"
-                                action="{{ admin_url('incident/investigation/investUpdate') }}"
-                                enctype="multipart/form-data">
-                                @csrf
-                                <div class="row">
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                             <div class="container-bg p-9">
+                                <hr />
+                                <form method="POST" id="incident_report_edit"
+                                    action="{{ admin_url('incident/investigation/investUpdate') }}"
+                                    enctype="multipart/form-data">
+                                    @csrf
+                                    <div class="row">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>1.Basic Facts</h5>
                                                 </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label require">Event Date</label>
-                                                    <input type="date" id="eventDate" name="eventDate"
-                                                        @disabled(true) class="form-control"
-                                                        value="{{ $inc_nodif_data->event_date }}">
-                                                    <span class="text-danger cert_start_date_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <input type="hidden" name="acc_prim_id" id="acc_prim_id"
-                                                value="{{ $incident_id }} ">
-                                            <input type="hidden" name="incident_id" value="<?php echo $incident_id; ?>">
-                                            <input type="hidden" name="incident_investigation_id"
-                                                value="<?php echo $incident_investigation_id; ?>">
-                                            <input type="hidden" name="eventTime" value="<?php echo $inc_nodif_data->event_time; ?>">
-                                            <input type="hidden" name="eventDate" value="<?php echo $inc_nodif_data->event_date; ?>">
-                                            <div class="col-md-3">
-                                                <div class="form-group clockpicker" data-autoclose="true">
-                                                    <label class="form-label require">Event Time</label>
-                                                    <input type="text" class="form-control" name="eventTime"
-                                                        @disabled(true)
-                                                        value="{{ $inc_nodif_data->event_time }}">
-                                                    <span class="text-danger cert_end_date_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label
-                                                        class="form-label require">{{ __('common.company_name') }}</label>
-                                                    <select name="cont_company" id="cont_company"
-                                                        @disabled(true)
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">{{ __('common.select_comp') }}
-                                                        </option>
-                                                        @foreach ($companyList as $list)
-                                                        <option value="{{ encryptId($list->id) }}"
-                                                            @if ($inc_nodif_data->company_id == $list->id) selected @endif>
-                                                            {{ $list->company_name }}
-                                                        </option>
-                                                        @endforeach
-                                                    </select>
-                                                    <span class="text-danger cont_company_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label
-                                                        class="form-label require">{{ __('common.loc_name') }}</label>
-                                                    <select name="cont_location" id="cont_location"
-                                                        @disabled(true)
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">{{ __('common.select_loc') }}
-                                                        </option>
-                                                    </select>
-                                                    <span class="text-danger cont_location_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label
-                                                        class="form-label require">{{ __('common.unit_name') }}</label>
-                                                    <select name="cont_unit" id="cont_unit"
-                                                        @disabled(true)
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">{{ __('common.select_unit') }}
-                                                        </option>
-                                                    </select>
-                                                    <span class="text-danger cont_unit_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label
-                                                        class="form-label require">{{ __('common.dept_name') }}</label>
-                                                    <select name="cont_dept" id="cont_dept"
-                                                        @disabled(true)
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">{{ __('common.select_dept') }}
-                                                        </option>
-                                                    </select>
-                                                    <span class="text-danger cont_dept_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Exact Location</label>
-                                                    <input type="text" name="exactlocation" id='exactlocation'
-                                                        @disabled(true) class="form-control" readonly
-                                                        placeholder="Enter Exact Location"
-                                                        value="{{ $inc_nodif_data->exact_location }}">
-                                                    <span class="text-danger exactlocation_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <div class="row mt-2">
                                                 <div class="col-md-3">
-                                                    <label>Work related </label>
-                                                    <div>
-                                                        <div class="form-check-inline">
-                                                            <input class="form-check-input" type="radio"
-                                                                id="idworkrelatedY" name="workrelated"
-                                                                value="Y"
-                                                                {{ $details['IncidentInvestigationData']['incident_work_related'] == 'Y' ? 'checked' : '' }}>
-
-                                                            <label class="form-check-label" for="idworkrelatedY">
-                                                                Yes
-                                                            </label>
-                                                        </div>
-                                                        <div class="form-check-inline">
-                                                            <input class="form-check-input" type="radio"
-                                                                id="idworkrelatedN" name="workrelated"
-                                                                value="N"
-                                                                {{ $details['IncidentInvestigationData']['incident_work_related'] == 'N' ? 'checked' : '' }}>
-                                                            <label class="form-check-label" for="idworkrelatedN">
-                                                                No
-                                                            </label>
-                                                            {{-- @if ($inc_nodif_data->status != 5) @disabled(true)
-                                                                @endif --}}
-                                                        </div>
-                                                        <span class="error idtype1error"></span>
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label require">Event Date</label>
+                                                        <input type="date" id="eventDate" name="eventDate"
+                                                            @disabled(true) class="form-control"
+                                                            value="{{ $inc_nodif_data->event_date }}">
+                                                        <span class="text-danger cert_start_date_error"
+                                                            style="font-size: 12px;"></span>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-12 m-b-5 mt-2">
-                                                <label class="form-label require">Activity</label>
-                                                <textarea cols="5" rows="3" class="form-control activity" name="activity" id="activity">{{ $details['IncidentInvestigationData']['activity'] ?? '' }}</textarea>
+                                                <input type="hidden" name="acc_prim_id" id="acc_prim_id"
+                                                    value="{{ $incident_id }} ">
+                                                <input type="hidden" name="incident_id" value="<?php echo $incident_id; ?>">
+                                                <input type="hidden" name="incident_investigation_id"
+                                                    value="<?php echo $incident_investigation_id; ?>">
+                                                <input type="hidden" name="eventTime" value="<?php echo $inc_nodif_data->event_time; ?>">
+                                                <input type="hidden" name="eventDate" value="<?php echo $inc_nodif_data->event_date; ?>">
+                                                <div class="col-md-3">
+                                                    <div class="form-group clockpicker" data-autoclose="true">
+                                                        <label class="form-label require">Event Time</label>
+                                                        <input type="text" class="form-control" name="eventTime"
+                                                            @disabled(true)
+                                                            value="{{ $inc_nodif_data->event_time }}">
+                                                        <span class="text-danger cert_end_date_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label
+                                                            class="form-label require">{{ __('common.company_name') }}</label>
+                                                        <select name="cont_company" id="cont_company"
+                                                            @disabled(true) class=" form-control select2"
+                                                            style="width: 100%">
+                                                            <option value="">{{ __('common.select_comp') }}
+                                                            </option>
+                                                            @foreach ($companyList as $list)
+                                                                <option value="{{ encryptId($list->id) }}"
+                                                                    @if ($inc_nodif_data->company_id == $list->id) selected @endif>
+                                                                    {{ $list->company_name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        <span class="text-danger cont_company_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label
+                                                            class="form-label require">{{ __('common.loc_name') }}</label>
+                                                        <select name="cont_location" id="cont_location"
+                                                            @disabled(true) class=" form-control select2"
+                                                            style="width: 100%">
+                                                            <option value="">{{ __('common.select_loc') }}
+                                                            </option>
+                                                        </select>
+                                                        <span class="text-danger cont_location_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label
+                                                            class="form-label require">{{ __('common.unit_name') }}</label>
+                                                        <select name="cont_unit" id="cont_unit" @disabled(true)
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_unit') }}
+                                                            </option>
+                                                        </select>
+                                                        <span class="text-danger cont_unit_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label
+                                                            class="form-label require">{{ __('common.dept_name') }}</label>
+                                                        <select name="cont_dept" id="cont_dept"
+                                                            @disabled(true) class=" form-control select2"
+                                                            style="width: 100%">
+                                                            <option value="">{{ __('common.select_dept') }}
+                                                            </option>
+                                                        </select>
+                                                        <span class="text-danger cont_dept_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">Exact Location</label>
+                                                        <input type="text" name="exactlocation" id='exactlocation'
+                                                            @disabled(true) class="form-control" readonly
+                                                            placeholder="Enter Exact Location"
+                                                            value="{{ $inc_nodif_data->exact_location }}">
+                                                        <span class="text-danger exactlocation_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-2">
+                                                    <div class="col-md-3">
+                                                        <label>Work related </label>
+                                                        <div>
+                                                            <div class="form-check-inline">
+                                                                <input class="form-check-input" type="radio"
+                                                                    id="idworkrelatedY" name="workrelated" value="Y"
+                                                                    {{ $details['IncidentInvestigationData']['incident_work_related'] == 'Y' ? 'checked' : '' }}>
+
+                                                                <label class="form-check-label" for="idworkrelatedY">
+                                                                    Yes
+                                                                </label>
+                                                            </div>
+                                                            <div class="form-check-inline">
+                                                                <input class="form-check-input" type="radio"
+                                                                    id="idworkrelatedN" name="workrelated" value="N"
+                                                                    {{ $details['IncidentInvestigationData']['incident_work_related'] == 'N' ? 'checked' : '' }}>
+                                                                <label class="form-check-label" for="idworkrelatedN">
+                                                                    No
+                                                                </label>
+                                                                {{-- @if ($inc_nodif_data->status != 5) @disabled(true)
+                                                                @endif --}}
+                                                            </div>
+                                                            <span class="error idtype1error"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 m-b-5 mt-2">
+                                                    <label class="form-label require">Activity</label>
+                                                    <textarea cols="5" rows="3" class="form-control activity" name="activity" id="activity">{{ $details['IncidentInvestigationData']['activity'] ?? '' }}</textarea>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                             <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>2.Incident Classification</h5>
                                                 </div>
-                                            <div id="section_2" class="collapse multi-collapse show"
-                                                data-parent="#accordion">
-                                                <div class="card-body p-0">
-                                                    <div class="row">
-                                                        <div class="col-md-12">
-                                                            <table>
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th colspan="3">
-                                                                            Select All&nbsp;&nbsp;&nbsp;&nbsp;
-                                                                            <input type="checkbox"
-                                                                                class="checkAllClass">
-                                                                        </th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    @php $i = 1; @endphp
-                                                                    @foreach ($inc_class as $ic)
-                                                                    @if ($i == 1 || $i % 3 == 1)
-                                                                    <tr>
-                                                                        @endif
+                                                <div id="section_2" class="collapse multi-collapse show"
+                                                    data-parent="#accordion">
+                                                    <div class="card-body p-0">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <table>
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th colspan="3">
+                                                                                Select All&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                                <input type="checkbox"
+                                                                                    class="checkAllClass">
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        @php $i = 1; @endphp
+                                                                        @foreach ($inc_class as $ic)
+                                                                            @if ($i == 1 || $i % 3 == 1)
+                                                                                <tr>
+                                                                            @endif
 
-                                                                        <td>
-                                                                            <input type="checkbox"
-                                                                                name="CLASSFICATION_MST_ID[{{ $ic['classfication_mst_id'] }}]"
-                                                                                id="nostyle_chk{{ $i }}"
-                                                                                class="incidentClass"
-                                                                                value="{{ $ic['classfication_mst_id'] }}"
-                                                                                {{ !empty($checkClassify) && in_array($ic['classfication_mst_id'], $checkClassify) ? 'checked' : '' }}>
-                                                                            &nbsp;&nbsp;&nbsp;&nbsp;{{ $ic['classfication_name'] }}
-                                                                        </td>
+                                                                            <td>
+                                                                                <input type="checkbox"
+                                                                                    name="CLASSFICATION_MST_ID[{{ $ic['classfication_mst_id'] }}]"
+                                                                                    id="nostyle_chk{{ $i }}"
+                                                                                    class="incidentClass"
+                                                                                    value="{{ $ic['classfication_mst_id'] }}"
+                                                                                    {{ !empty($checkClassify) && in_array($ic['classfication_mst_id'], $checkClassify) ? 'checked' : '' }}>
+                                                                                &nbsp;&nbsp;&nbsp;&nbsp;{{ $ic['classfication_name'] }}
+                                                                            </td>
 
-                                                                        @if ($i % 3 == 0)
-                                                                    </tr>
-                                                                    @endif
+                                                                            @if ($i % 3 == 0)
+                                                                                </tr>
+                                                                            @endif
 
-                                                                    @php $i++; @endphp
-                                                                    @endforeach
+                                                                            @php $i++; @endphp
+                                                                        @endforeach
 
-                                                                    {{-- Close the last row if not a multiple of 3
+                                                                        {{-- Close the last row if not a multiple of 3
                                                                         --}}
-                                                                    @if (($i - 1) % 3 != 0)
-                                                                    </tr>
-                                                                    @endif
-                                                                </tbody>
-                                                            </table>
+                                                                        @if (($i - 1) % 3 != 0)
+                                                                            </tr>
+                                                                        @endif
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                           <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
                                                     <h5>3. Supervisor/Superior details</h5>
-                                                    <button type="button"
-                                                        class="btn btn-warning btn-sm addPersonInter">
+                                                    <button type="button" class="btn btn-warning btn-sm addPersonInter">
                                                         Add
                                                     </button>
                                                 </div>
-                                            <div class="row personInfo table-responsive">
-                                                <table class="table table-bordered personInterTable1">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Employee Name</th>
-                                                            <th>Employee ID</th>
-                                                            <th>Phone</th>
-                                                            <th>Present</th>
-                                                            <th>Actions</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @if($details['superiorAllDetails']->isNotEmpty())
-                                                            @php
-                                                            $n = isset($details['superiorAllDetails'])
-                                                            ? count($details['superiorAllDetails'])
-                                                            : 0;
-                                                            @endphp
-                                                            @for ($i = 0; $i < $n; $i++)
-                                                                <tr id="RowInterView{{ $i }}">
-                                                                <td>
-                                                                    <div>
-                                                                        <select
-                                                                            class="form-control select2 invesPersonName"
-                                                                            name="superiorDatas[{{ $i }}][supEmployeeName]"
-                                                                            id="empSelect{{ $i }}"
-                                                                            data-index="{{ $i }}">
-                                                                            <option value="">Select - Emp
-                                                                            </option>
-                                                                            @foreach ($employee as $em)
-                                                                            <option
-                                                                                value="{{ $em->user_id }}"
-                                                                                data-empid="{{ $em->emp_id }}"
-                                                                                data-role="{{ $em->designation_name }}"
-                                                                                data-roleid="{{ $em->designation_id }}"
-                                                                                data-phone="{{ $em->mobile_no }}"
-                                                                                @if (isset($details['superiorAllDetails'][$i]['name']) && $details['superiorAllDetails'][$i]['name']==$em->user_id) selected @endif>
-                                                                                {{ $em->emp_name }}
-                                                                            </option>
-                                                                            @endforeach
-                                                                        </select>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="superiorDatas[{{ $i }}][supEmployeeId]"
-                                                                        class="form-control personEmpIds"
-                                                                        id="suppersonEmpIds{{ $i }}"
-                                                                        value="{{ isset($details['superiorAllDetails'][$i]['emp_id']) ? $details['superiorAllDetails'][$i]['emp_id'] : '' }}"
-                                                                        readonly>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="superiorDatas[{{ $i }}][mobile]"
-                                                                        class="form-control perMobile"
-                                                                        id="supperMobile{{ $i }}"
-                                                                        value="{{ isset($details['superiorAllDetails'][$i]['phone']) ? $details['superiorAllDetails'][$i]['phone'] : '' }}"
-                                                                        readonly>
-                                                                </td>
-                                                                <td>
-                                                                    <div>
-                                                                        <div class="form-check-inline">
-                                                                            <input class="form-check-input"
-                                                                                type="radio"
-                                                                                id="idsuperiorPresentY{{ $i }}"
-                                                                                name="superiorDatas[{{ $i }}][present]"
-                                                                                value="Y"
-                                                                                @if (isset($details['superiorAllDetails'][$i]['present']) && $details['superiorAllDetails'][$i]['present']=='Y' ) checked @endif>
-                                                                            <label class="form-check-label"
-                                                                                for="idsuperiorPresentY{{ $i }}">
-                                                                                Yes
-                                                                            </label>
-                                                                        </div>
-                                                                        <div class="form-check-inline">
-                                                                            <input class="form-check-input"
-                                                                                type="radio"
-                                                                                id="idsuperiorPresentN{{ $i }}"
-                                                                                name="superiorDatas[{{ $i }}][present]"
-                                                                                value="N"
-                                                                                @if (isset($details['superiorAllDetails'][$i]['present']) && $details['superiorAllDetails'][$i]['present']=='N' ) checked @endif>
-                                                                            <label class="form-check-label"
-                                                                                for="idsuperiorPresentN{{ $i }}">
-                                                                                No
-                                                                            </label>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    @if ($i == 0)
-                                                                    {{ ' - ' }}
-                                                                    @else
-                                                                    <a href="javascript:void(0);"
-                                                                        data-id="{{ $details['superiorAllDetails'][$i]['incident_sup_id'] }}"
-                                                                        data-row="{{ $i }}"
-                                                                        class="recordDelete btn btn-danger btn-sm"
-                                                                        style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </a>
-                                                                    @endif
-                                                                </td>
-                                                                <input type="hidden"
-                                                                    class="form-control incident_sup_id"
-                                                                    value="{{ isset($details['superiorAllDetails'][$i]['incident_sup_id']) ? $details['superiorAllDetails'][$i]['incident_sup_id'] : '' }}"
-                                                                    name="superiorDatas[{{ $i }}][incident_sup_id]"
-                                                                    id="incident_sup_id{{ $i }}">
-                                                                </tr>
-                                                            @endfor
-                                                        @else
-                                                        <tr id="RowInterView0">
-                                                                <td>
-                                                                    <div>
-                                                                        <select
-                                                                            class="form-control select2 invesPersonName"
-                                                                            name="superiorDatas[0][supEmployeeName]"
-                                                                            id="empSelect0" data-index="0">
-                                                                            <option value="">Select - Emp
-                                                                            </option>
-                                                                            @foreach ($employee as $em)
-                                                                            <option value="{{ $em->user_id }}"
-                                                                                data-empid="{{ $em->emp_id }}"
-                                                                                data-role="{{ $em->designation_name }}"
-                                                                                data-roleid="{{ $em->designation_id }}"
-                                                                                data-phone="{{ $em->mobile_no }}">
-                                                                                {{ $em->emp_name }}
-                                                                            </option>
-                                                                            @endforeach
-                                                                        </select>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="superiorDatas[0][supEmployeeId]"
-                                                                        class="form-control personEmpIds"
-                                                                        id="suppersonEmpIds0" readonly>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="superiorDatas[0][mobile]"
-                                                                        class="form-control perMobile"
-                                                                        id="supperMobile0" readonly>
-                                                                </td>
-                                                                <td>
-                                                                    <div>
-                                                                        <div class="form-check-inline">
-                                                                            <input class="form-check-input"
-                                                                                type="radio" id="idsuperiorPresentY"
-                                                                                name="superiorDatas[0][present]"
-                                                                                value="Y">
-                                                                            <label class="form-check-label"
-                                                                                for="idsuperiorPresentY">
-                                                                                Yes
-                                                                            </label>
-                                                                        </div>
-                                                                        <div class="form-check-inline">
-                                                                            <input class="form-check-input"
-                                                                                type="radio" id="idsuperiorPresentN"
-                                                                                name="superiorDatas[0][present]"
-                                                                                value="N">
-                                                                            <label class="form-check-label"
-                                                                                for="idsuperiorPresentN">
-                                                                                No
-                                                                            </label>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td></td>
+                                                <div class="row personInfo table-responsive">
+                                                    <table class="table table-bordered personInterTable1">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Employee Name</th>
+                                                                <th>Employee ID</th>
+                                                                <th>Phone</th>
+                                                                <th>Present</th>
+                                                                <th>Actions</th>
                                                             </tr>
-                                                        @endif
-                                                    </tbody>
-                                                </table>
+                                                        </thead>
+                                                        <tbody>
+                                                            @if ($details['superiorAllDetails']->isNotEmpty())
+                                                                @php
+                                                                    $n = isset($details['superiorAllDetails'])
+                                                                        ? count($details['superiorAllDetails'])
+                                                                        : 0;
+                                                                @endphp
+                                                                @for ($i = 0; $i < $n; $i++)
+                                                                    <tr id="RowInterView{{ $i }}">
+                                                                        <td>
+                                                                            <div>
+                                                                                <select
+                                                                                    class="form-control select2 invesPersonName"
+                                                                                    name="superiorDatas[{{ $i }}][supEmployeeName]"
+                                                                                    id="empSelect{{ $i }}"
+                                                                                    data-index="{{ $i }}">
+                                                                                    <option value="">Select - Emp
+                                                                                    </option>
+                                                                                    @foreach ($employee as $em)
+                                                                                        <option
+                                                                                            value="{{ $em->user_id }}"
+                                                                                            data-empid="{{ $em->emp_id }}"
+                                                                                            data-role="{{ $em->designation_name }}"
+                                                                                            data-roleid="{{ $em->designation_id }}"
+                                                                                            data-phone="{{ $em->mobile_no }}"
+                                                                                            @if (isset($details['superiorAllDetails'][$i]['name']) && $details['superiorAllDetails'][$i]['name'] == $em->user_id) selected @endif>
+                                                                                            {{ $em->emp_name }}
+                                                                                        </option>
+                                                                                    @endforeach
+                                                                                </select>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="text"
+                                                                                name="superiorDatas[{{ $i }}][supEmployeeId]"
+                                                                                class="form-control personEmpIds"
+                                                                                id="suppersonEmpIds{{ $i }}"
+                                                                                value="{{ isset($details['superiorAllDetails'][$i]['emp_id']) ? $details['superiorAllDetails'][$i]['emp_id'] : '' }}"
+                                                                                readonly>
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="text"
+                                                                                name="superiorDatas[{{ $i }}][mobile]"
+                                                                                class="form-control perMobile"
+                                                                                id="supperMobile{{ $i }}"
+                                                                                value="{{ isset($details['superiorAllDetails'][$i]['phone']) ? $details['superiorAllDetails'][$i]['phone'] : '' }}"
+                                                                                readonly>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div>
+                                                                                <div class="form-check-inline">
+                                                                                    <input class="form-check-input"
+                                                                                        type="radio"
+                                                                                        id="idsuperiorPresentY{{ $i }}"
+                                                                                        name="superiorDatas[{{ $i }}][present]"
+                                                                                        value="Y"
+                                                                                        @if (isset($details['superiorAllDetails'][$i]['present']) && $details['superiorAllDetails'][$i]['present'] == 'Y') checked @endif>
+                                                                                    <label class="form-check-label"
+                                                                                        for="idsuperiorPresentY{{ $i }}">
+                                                                                        Yes
+                                                                                    </label>
+                                                                                </div>
+                                                                                <div class="form-check-inline">
+                                                                                    <input class="form-check-input"
+                                                                                        type="radio"
+                                                                                        id="idsuperiorPresentN{{ $i }}"
+                                                                                        name="superiorDatas[{{ $i }}][present]"
+                                                                                        value="N"
+                                                                                        @if (isset($details['superiorAllDetails'][$i]['present']) && $details['superiorAllDetails'][$i]['present'] == 'N') checked @endif>
+                                                                                    <label class="form-check-label"
+                                                                                        for="idsuperiorPresentN{{ $i }}">
+                                                                                        No
+                                                                                    </label>
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="javascript:void(0);"
+                                                                                data-id="{{ $details['superiorAllDetails'][$i]['incident_sup_id'] }}"
+                                                                                data-row="{{ $i }}"
+                                                                                class="recordDelete btn btn-danger btn-sm"
+                                                                                style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
+                                                                                <i class="fa fa-trash"></i>
+                                                                            </a>
+                                                                        </td>
+                                                                        <input type="hidden"
+                                                                            class="form-control incident_sup_id"
+                                                                            value="{{ isset($details['superiorAllDetails'][$i]['incident_sup_id']) ? $details['superiorAllDetails'][$i]['incident_sup_id'] : '' }}"
+                                                                            name="superiorDatas[{{ $i }}][incident_sup_id]"
+                                                                            id="incident_sup_id{{ $i }}">
+                                                                    </tr>
+                                                                @endfor
+                                                            @else
+                                                                <tr id="RowInterView0">
+                                                                    <td>
+                                                                        <div>
+                                                                            <select
+                                                                                class="form-control select2 invesPersonName"
+                                                                                name="superiorDatas[0][supEmployeeName]"
+                                                                                id="empSelect0" data-index="0">
+                                                                                <option value="">Select - Emp
+                                                                                </option>
+                                                                                @foreach ($employee as $em)
+                                                                                    <option value="{{ $em->user_id }}"
+                                                                                        data-empid="{{ $em->emp_id }}"
+                                                                                        data-role="{{ $em->designation_name }}"
+                                                                                        data-roleid="{{ $em->designation_id }}"
+                                                                                        data-phone="{{ $em->mobile_no }}">
+                                                                                        {{ $em->emp_name }}
+                                                                                    </option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="text"
+                                                                            name="superiorDatas[0][supEmployeeId]"
+                                                                            class="form-control personEmpIds"
+                                                                            id="suppersonEmpIds0" readonly>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="text"
+                                                                            name="superiorDatas[0][mobile]"
+                                                                            class="form-control perMobile"
+                                                                            id="supperMobile0" readonly>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div>
+                                                                            <div class="form-check-inline">
+                                                                                <input class="form-check-input"
+                                                                                    type="radio" id="idsuperiorPresentY"
+                                                                                    name="superiorDatas[0][present]"
+                                                                                    value="Y">
+                                                                                <label class="form-check-label"
+                                                                                    for="idsuperiorPresentY">
+                                                                                    Yes
+                                                                                </label>
+                                                                            </div>
+                                                                            <div class="form-check-inline">
+                                                                                <input class="form-check-input"
+                                                                                    type="radio" id="idsuperiorPresentN"
+                                                                                    name="superiorDatas[0][present]"
+                                                                                    value="N">
+                                                                                <label class="form-check-label"
+                                                                                    for="idsuperiorPresentN">
+                                                                                    No
+                                                                                </label>
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td></td>
+                                                                </tr>
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                           <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
                                                     <h5>3a. Investigation Team
                                                     </h5>
                                                     <button type="button" class="btn btn-warning btn-sm addInvPer">
                                                         Add
                                                     </button>
                                                 </div>
-                                            <div class="row personInfo table-responsive">
-                                                <table class="table table-bordered InvpersonInterTable2">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Employee Name</th>
-                                                            <th>Employee ID</th>
-                                                            <th>Designation</th>
-                                                            <th>Phone Number</th>
-                                                            <th>Actions</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @php $i = 0; @endphp
-                                                        @foreach ($investigation_emp as $index => $emp)
-                                                        {{-- @dd($emp); --}}
-                                                        <tr id="RowInterView{{ $i }}">
-                                                            <td>
-                                                                <select
-                                                                    class="form-control InvPersonName select2"
-                                                                    name="invesEmployeeInform[{{ $i }}][employeeInvesName]"
-                                                                    id="empSelecto{{ $i }}"
-                                                                    data-index="{{ $i }}">
-                                                                    <option value="">Select - Emp
-                                                                    </option>
-                                                                    @foreach ($employee as $em)
-                                                                    <option value="{{ $em->user_id}}"
-                                                                        data-empid="{{ $em->emp_id }}"
-                                                                        data-role="{{ $em->designation_name }}"
-                                                                        data-roleid="{{ $em->designation_id }}"
-                                                                        data-phone="{{ $em->mobile_no }}"
-                                                                        {{ $em->user_id == $emp->emp_name ? 'selected' : '' }}>
-                                                                        {{ $em->emp_name }}
-                                                                    </option>
-                                                                    @endforeach
-                                                                </select>
-                                                            </td>
-                                                            <td>
-                                                                <input type="hidden"
-                                                                    name="invesEmployeeInform[{{ $i }}][incident_notify_person_id]"
-                                                                    value="<?php echo $emp->incident_notify_person_id; ?>">
-                                                                <input type="text"
-                                                                    name="invesEmployeeInform[{{ $i }}][invesEmployeeid]"
-                                                                    class="form-control personEmpIds"
-                                                                    id="InvpersonEmpIds{{ $i }}"
-                                                                    value="{{ $emp->emp_id }}" readonly>
-                                                            </td>
-                                                            <td>
-                                                                <input type="text"
-                                                                    name="invesEmployeeInform[{{ $i }}][invesDesignation]"
-                                                                    class="form-control invesDesignation"
-                                                                    id="InvperJobTitle{{ $i }}"
-                                                                    value="{{ getUserdesignation($emp->designation_id) }}"
-                                                                    readonly>
-                                                                <input type="hidden"
-                                                                    name="invesEmployeeInform[{{ $i }}][InvpersonJobTitleId]"
-                                                                    id="InvpersonJobTitleId{{ $i }}"
-                                                                    value="{{ $emp->designation_id }}">
-                                                            </td>
-                                                            <td>
-                                                                <input type="text"
-                                                                    name="invesEmployeeInform[{{ $i }}][empMobile]"
-                                                                    class="form-control empMobile"
-                                                                    id="InvperMobile{{ $i }}"
-                                                                    value="{{ $emp->phone_no }}" readonly>
-                                                            </td>
-                                                            <td>
-                                                                @if ($i == 0)
-                                                                {{ ' - ' }}
-                                                                @else
-                                                                <a href="javascript:void(0);"
-                                                                    data-id="{{ $emp['inc_investigation_team_id'] }}"
-                                                                    data-row="{{ $i }}"
-                                                                    class="recordDelete_inv btn btn-danger btn-sm"
-                                                                    style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
-                                                                    <i class="fa fa-trash"></i>
-                                                                </a>
-                                                                @endif
-                                                                <input
-                                                                    class="form-control inc_investigation_team_id"
-                                                                    type="hidden" autocomplete="off"
-                                                                    value="{{ $emp['inc_investigation_team_id'] ?? '' }}"
-                                                                    alt="{{ $i }}"
-                                                                    name="invesEmployeeInform[{{ $i }}][inc_investigation_team_id]"
-                                                                    id="inc_investigation_team_id{{ $i }}">
-                                                            </td>
-                                                        </tr>
-                                                        @php $i++; @endphp
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Investigation summary</label>
-                                                    @php
-                                                        $summary = $details['incidentTeamSummary']->first();
-                                                    @endphp
+                                                <div class="row personInfo table-responsive">
+                                                    <table class="table table-bordered InvpersonInterTable2">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Employee Name</th>
+                                                                <th>Employee ID</th>
+                                                                <th>Designation</th>
+                                                                <th>Phone Number</th>
+                                                                <th>Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @php $i = 0; @endphp
+                                                            @foreach ($investigation_emp as $index => $emp)
+                                                                {{-- @dd($emp); --}}
+                                                                <tr id="RowInvView{{ $i }}">
+                                                                    <td>
+                                                                        <select class="form-control InvPersonName select2"
+                                                                            name="invesEmployeeInform[{{ $i }}][employeeInvesName]"
+                                                                            id="empSelecto{{ $i }}"
+                                                                            data-index="{{ $i }}">
+                                                                            <option value="">Select - Emp
+                                                                            </option>
+                                                                            @foreach ($employee as $em)
+                                                                                <option value="{{ $em->user_id }}"
+                                                                                    data-empid="{{ $em->emp_id }}"
+                                                                                    data-role="{{ $em->designation_name }}"
+                                                                                    data-roleid="{{ $em->designation_id }}"
+                                                                                    data-phone="{{ $em->mobile_no }}"
+                                                                                    {{ $em->user_id == $emp->emp_name ? 'selected' : '' }}>
+                                                                                    {{ $em->emp_name }}
+                                                                                </option>
+                                                                            @endforeach
+                                                                        </select>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="hidden"
+                                                                            name="invesEmployeeInform[{{ $i }}][incident_notify_person_id]"
+                                                                            value="<?php echo $emp->incident_notify_person_id; ?>">
+                                                                        <input type="text"
+                                                                            name="invesEmployeeInform[{{ $i }}][invesEmployeeid]"
+                                                                            class="form-control personEmpIds"
+                                                                            id="InvpersonEmpIds{{ $i }}"
+                                                                            value="{{ $emp->emp_id }}" readonly>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="text"
+                                                                            name="invesEmployeeInform[{{ $i }}][invesDesignation]"
+                                                                            class="form-control invesDesignation"
+                                                                            id="InvperJobTitle{{ $i }}"
+                                                                            value="{{ getUserdesignation($emp->designation_id) }}"
+                                                                            readonly>
+                                                                        <input type="hidden"
+                                                                            name="invesEmployeeInform[{{ $i }}][InvpersonJobTitleId]"
+                                                                            id="InvpersonJobTitleId{{ $i }}"
+                                                                            value="{{ $emp->designation_id }}">
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="text"
+                                                                            name="invesEmployeeInform[{{ $i }}][empMobile]"
+                                                                            class="form-control empMobile"
+                                                                            id="InvperMobile{{ $i }}"
+                                                                            value="{{ $emp->phone_no }}" readonly>
+                                                                    </td>
+                                                                    <td>
+                                                                        <a href="javascript:void(0);"
+                                                                            data-id="{{ $emp['inc_investigation_team_id'] }}"
+                                                                            data-row="{{ $i }}"
+                                                                            class="recordDelete_inv btn btn-danger btn-sm"
+                                                                            style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
+                                                                            <i class="fa fa-trash"></i>
+                                                                        </a>
+                                                                        <input
+                                                                            class="form-control inc_investigation_team_id"
+                                                                            type="hidden" autocomplete="off"
+                                                                            value="{{ $emp['inc_investigation_team_id'] ?? '' }}"
+                                                                            alt="{{ $i }}"
+                                                                            name="invesEmployeeInform[{{ $i }}][inc_investigation_team_id]"
+                                                                            id="inc_investigation_team_id{{ $i }}">
+                                                                    </td>
+                                                                </tr>
+                                                                @php $i++; @endphp
+                                                            @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">Investigation summary</label>
+                                                        @php
+                                                            $summary = $details['incidentTeamSummary']->first();
+                                                        @endphp
 
-                                                    @if ($summary->investigation_team_summary)
-                                                        <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor">
+                                                        @if ($summary->investigation_team_summary)
+                                                            <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor">
                                                                             {!! $summary->investigation_team_summary !!}
                                                                         </textarea>
-                                                    @else
-                                                        <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor"></textarea>
-                                                    @endif
+                                                        @else
+                                                            <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor"></textarea>
+                                                        @endif
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                             <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>4.Who informed about the incident</h5>
                                                 </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Employee ID</label>
-                                                    <input type="text" name="employeeId" id='employeeId'
-                                                        @disabled(true) class="form-control"
-                                                        value="{{ $inc_nodif_data->ic_passport_no }}">
-                                                    <span class="text-danger exactlocation_error"
-                                                        style="font-size: 12px;"></span>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">Employee ID</label>
+                                                        <input type="text" name="employeeId" id='employeeId'
+                                                            @disabled(true) class="form-control"
+                                                            value="{{ $inc_nodif_data->ic_passport_no }}">
+                                                        <span class="text-danger exactlocation_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Name</label>
-                                                    <input type="text" name="empName" id='empName'
-                                                        @disabled(true) class="form-control"
-                                                        value="{{ $inc_nodif_data->event_report_name }}">
-                                                    <span class="text-danger exactlocation_error"
-                                                        style="font-size: 12px;"></span>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">Name</label>
+                                                        <input type="text" name="empName" id='empName'
+                                                            @disabled(true) class="form-control"
+                                                            value="{{ $inc_nodif_data->event_report_name }}">
+                                                        <span class="text-danger exactlocation_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Designation</label>
-                                                    <input type="text" name="designation" id='designation'
-                                                        @disabled(true) class="form-control"
-                                                        value="{{ getUserdesignation($inc_nodif_data->event_report_designation) }}">
-                                                    <span class="text-danger exactlocation_error"
-                                                        style="font-size: 12px;"></span>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">Designation</label>
+                                                        <input type="text" name="designation" id='designation'
+                                                            @disabled(true) class="form-control"
+                                                            value="{{ getUserdesignation($inc_nodif_data->event_report_designation) }}">
+                                                        <span class="text-danger exactlocation_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Phone no</label>
-                                                    <input type="text" name="empPhnNo" id='empPhnNo'
-                                                        @disabled(true) class="form-control"
-                                                        value="{{ $inc_nodif_data->phone_no }}">
-                                                    <span class="text-danger exactlocation_error"
-                                                        style="font-size: 12px;"></span>
+                                                <div class="col-md-3">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">Phone no</label>
+                                                        <input type="text" name="empPhnNo" id='empPhnNo'
+                                                            @disabled(true) class="form-control"
+                                                            value="{{ $inc_nodif_data->phone_no }}">
+                                                        <span class="text-danger exactlocation_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                            <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>5. Was an authority Involved</h5>
                                                 </div>
-                                            <div id="section_5" class="collapse multi-collapse show"
-                                                data-parent="#accordion">
-                                                <div class="col-md-3">
-                                                    <label></label>
-                                                    <div>
-                                                        <div class="form-check-inline">
-                                                            <input class="form-check-input" type="radio"
-                                                                id="idauthorityzY" value="Y"
-                                                                {{ isset($details['IncidentInvestigationData']['inc_authority_involved']) &&
-                                                                        $details['IncidentInvestigationData']['inc_authority_involved'] == 'Y'
-                                                                            ? 'checked'
-                                                                            : '' }}
-                                                                name="authorityInvol">
-                                                            <label class="form-check-label" for="idauthorityzY">
-                                                                Yes
-                                                            </label>
+                                                <div id="section_5" class="collapse multi-collapse show"
+                                                    data-parent="#accordion">
+                                                    <div class="col-md-3">
+                                                        <label></label>
+                                                        <div>
+                                                            <div class="form-check-inline">
+                                                                <input class="form-check-input" type="radio"
+                                                                    id="idauthorityzY" value="Y"
+                                                                    {{ isset($details['IncidentInvestigationData']['inc_authority_involved']) &&
+                                                                    $details['IncidentInvestigationData']['inc_authority_involved'] == 'Y'
+                                                                        ? 'checked'
+                                                                        : '' }}
+                                                                    name="authorityInvol">
+                                                                <label class="form-check-label" for="idauthorityzY">
+                                                                    Yes
+                                                                </label>
+                                                            </div>
+                                                            <div class="form-check-inline">
+                                                                <input class="form-check-input" type="radio"
+                                                                    id="idauthorityzN" value="N"
+                                                                    {{ isset($details['IncidentInvestigationData']['inc_authority_involved']) &&
+                                                                    $details['IncidentInvestigationData']['inc_authority_involved'] == 'N'
+                                                                        ? 'checked'
+                                                                        : '' }}
+                                                                    name="authorityInvol">
+                                                                <label class="form-check-label" for="idauthorityzN">
+                                                                    No
+                                                                </label>
+                                                            </div>
+                                                            <span class="error idtype1error"></span>
                                                         </div>
-                                                        <div class="form-check-inline">
-                                                            <input class="form-check-input" type="radio"
-                                                                id="idauthorityzN" value="N"
-                                                                {{ isset($details['IncidentInvestigationData']['inc_authority_involved']) &&
-                                                                        $details['IncidentInvestigationData']['inc_authority_involved'] == 'N'
-                                                                            ? 'checked'
-                                                                            : '' }}
-                                                                name="authorityInvol">
-                                                            <label class="form-check-label" for="idauthorityzN">
-                                                                No
-                                                            </label>
-                                                        </div>
-                                                        <span class="error idtype1error"></span>
                                                     </div>
-                                                </div>
-                                                <div class="col-md-3 authorityInvolvedHide d-none">
-                                                    <label></label>
-                                                    <div>
-                                                        <input class="form-control authorityInvolved"
-                                                            type="text"
-                                                            value="{{ isset($details['IncidentInvestigationData']['authority_involved_detail']) ? $details['IncidentInvestigationData']['authority_involved_detail'] : '' }}"
-                                                            name="authorityInvolved" id="authorityInvolved">
+                                                    <div class="col-md-3 authorityInvolvedHide d-none">
+                                                        <label></label>
+                                                        <div>
+                                                            <input class="form-control authorityInvolved" type="text"
+                                                                value="{{ isset($details['IncidentInvestigationData']['authority_involved_detail']) ? $details['IncidentInvestigationData']['authority_involved_detail'] : '' }}"
+                                                                name="authorityInvolved" id="authorityInvolved">
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    {{-- @dd($details); --}}
+                                        {{-- @dd($details); --}}
 
-                                    {{-- Employee toe --}}
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                             <div class="container-bg p-9">
+                                        {{-- Employee toe --}}
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>6(a). Are there any person(s) injured?</h5>
                                                 </div>
 
-                                            <div class="col-md-12">
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input injuredPersonRadio"
-                                                        type="radio" name="hasInjuredPersons" id="injuredYes"
-                                                        value="Y"
-                                                        {{ isset($details['IncidentInvestigationData']['injured_person']) &&
-                                                                $details['IncidentInvestigationData']['injured_person'] == 'Y'
-                                                                    ? 'checked'
-                                                                    : '' }}>
+                                                <div class="col-md-12">
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input injuredPersonRadio" type="radio"
+                                                            name="hasInjuredPersons" id="injuredYes" value="Y"
+                                                            {{ isset($details['IncidentInvestigationData']['injured_person']) &&
+                                                            $details['IncidentInvestigationData']['injured_person'] == 'Y'
+                                                                ? 'checked'
+                                                                : '' }}>
 
-                                                    <label class="form-check-label" for="injuredYes">Yes</label>
+                                                        <label class="form-check-label" for="injuredYes">Yes</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input injuredPersonRadio" type="radio"
+                                                            name="hasInjuredPersons" id="injuredNo" value="N"
+                                                            {{ isset($details['IncidentInvestigationData']['injured_person']) &&
+                                                            $details['IncidentInvestigationData']['injured_person'] == 'N'
+                                                                ? 'checked'
+                                                                : '' }}>
+                                                        <label class="form-check-label" for="injuredNo">No</label>
+                                                    </div>
                                                 </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input injuredPersonRadio"
-                                                        type="radio" name="hasInjuredPersons" id="injuredNo"
-                                                        value="N"
-                                                        {{ isset($details['IncidentInvestigationData']['injured_person']) &&
-                                                                $details['IncidentInvestigationData']['injured_person'] == 'N'
-                                                                    ? 'checked'
-                                                                    : '' }}>
-                                                    <label class="form-check-label" for="injuredNo">No</label>
-                                                </div>
-                                            </div>
 
-                                            <div class="InjuredpersonContainer" style="display: none;">
+                                                <div class="InjuredpersonContainer" style="display: none;">
 
-                                                 <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2 mt-3">
-                                                    <h5>Injured Person (IP) Details (provide the
-                                                        details of all IPs involved) -
-                                                        Employee</h5>
+                                                    <div
+                                                        class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2 mt-3">
+                                                        <h5>Injured Person (IP) Details (provide the
+                                                            details of all IPs involved) -
+                                                            Employee</h5>
                                                         <button type="button"
-                                                        class="btn btn-warning btn-sm addPersonInjured">Add</button>
+                                                            class="btn btn-warning btn-sm addPersonInjured">Add</button>
+                                                    </div>
+
+
+                                                    <table class="table table-bordered border">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td colspan="4">
+                                                                    <div class="row personInterRow" data-index="0">
+                                                                        <div class="col-md-3">
+                                                                            <label>Employee Name</label>
+                                                                            <select
+                                                                                class="form-control select2 injPersonName"
+                                                                                alt="0"
+                                                                                name="injDatas[0][perEmployeeName]"
+                                                                                id="perEmployeeName0">
+                                                                                <option value="">Select -
+                                                                                    Employee</option>
+                                                                                @foreach ($Empdetailswithdept as $em)
+                                                                                    <option value="{{ $em->user_id }}"
+                                                                                        data-emp_id="{{ $em->emp_id }}"
+                                                                                        data-dept_id="{{ $em->department_id }}"
+                                                                                        data-dept_name="{{ $em->department_name }}"
+                                                                                        data-desig_id="{{ $em->designation_id }}"
+                                                                                        data-desig_name="{{ $em->designation_name }}">
+                                                                                        {{ $em->emp_name }}
+                                                                                    </option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                            <input type="hidden" name="injDatas[0][id]"
+                                                                                id="injPersonId0" value="">
+                                                                            <input type="hidden"
+                                                                                name="injDatas[0][inc_id]"
+                                                                                id="injPersonIncId0" value="">
+                                                                            <input type="hidden"
+                                                                                name="injDatas[0][inc_inv_id]"
+                                                                                id="injPersonIncInvId0" value="">
+                                                                        </div>
+                                                                        <div class="col-md-3">
+                                                                            <label>Employee ID</label>
+                                                                            <input type="text"
+                                                                                name="injDatas[0][perEmployeeId]"
+                                                                                class="form-control injEmpIds"
+                                                                                id="injEmpIds0" value="" readonly>
+                                                                        </div>
+                                                                        <div class="col-md-3">
+                                                                            <label>Designation</label>
+                                                                            <input type="text"
+                                                                                name="injDatas[0][personJobTitle]"
+                                                                                class="form-control injJobTitle"
+                                                                                id="injJobTitle0" value="" readonly>
+                                                                            <input type="hidden"
+                                                                                name="injDatas[0][perEmployeedesigid]"
+                                                                                id="injdesid0" value="">
+                                                                            <input type="hidden" alt="0"
+                                                                                name="injDatas[0][personJobTitleId]"
+                                                                                class="form-control" id="injJobTitleId0"
+                                                                                value="0" readonly>
+                                                                        </div>
+                                                                        <div class="col-md-3 d-flex align-items-end">
+                                                                            <span
+                                                                                class="input-group-addon injury-btn btn btn-info "
+                                                                                data-id="0" data-injid=""
+                                                                                data-injuryid="0" attr_emp=""
+                                                                                alt="0"><i class="fa fa-male"
+                                                                                    aria-hidden="true"></i></span>
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td colspan="4">
+                                                                    <div class="row">
+                                                                        <div class="col-md-3 mt-2">
+                                                                            <label>Department</label>
+                                                                            <input type="hidden"
+                                                                                name="injDatas[0][perEmployeeDeptid]"
+                                                                                id="injdeptid0" value="">
+                                                                            <input type="text" readonly
+                                                                                name="injDatas[0][perEmployeeDeptname]"
+                                                                                id="injdeptname0" value=""
+                                                                                class="form-control">
+                                                                        </div>
+                                                                        <div class="col-md-3 mt-2">
+                                                                            <label>Department Head</label>
+                                                                            <input type="hidden"
+                                                                                name="injDatas[0][perEmployeeDepthodid]"
+                                                                                id="injhodid0" value="">
+                                                                            <input type="text" readonly
+                                                                                name="injDatas[0][perEmployeeDepthodname]"
+                                                                                id="injhodname0" value=""
+                                                                                class="form-control">
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
                                                 </div>
-
-
-                                                <table class="table table-bordered border">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td colspan="4">
-                                                                <div class="row personInterRow" data-index="0">
-                                                                    <div class="col-md-3">
-                                                                        <label>Employee Name</label>
-                                                                        <select
-                                                                            class="form-control select2 injPersonName"
-                                                                            alt="0"
-                                                                            name="injDatas[0][perEmployeeName]"
-                                                                            id="perEmployeeName0">
-                                                                            <option value="">Select -
-                                                                                Employee</option>
-                                                                            @foreach ($Empdetailswithdept as $em)
-                                                                            <option
-                                                                                value="{{ $em->user_id }}"
-                                                                                data-emp_id="{{ $em->emp_id }}"
-                                                                                data-dept_id="{{ $em->department_id }}"
-                                                                                data-dept_name="{{ $em->department_name }}"
-                                                                                data-desig_id="{{ $em->designation_id }}"
-                                                                                data-desig_name="{{ $em->designation_name }}">
-                                                                                {{ $em->emp_name }}
-                                                                            </option>
-                                                                            @endforeach
-                                                                        </select>
-                                                                        <input type="hidden"
-                                                                            name="injDatas[0][id]"
-                                                                            id="injPersonId0" value="">
-                                                                        <input type="hidden"
-                                                                            name="injDatas[0][inc_id]"
-                                                                            id="injPersonIncId0" value="">
-                                                                        <input type="hidden"
-                                                                            name="injDatas[0][inc_inv_id]"
-                                                                            id="injPersonIncInvId0"
-                                                                            value="">
-                                                                    </div>
-                                                                    <div class="col-md-3">
-                                                                        <label>Employee ID</label>
-                                                                        <input type="text"
-                                                                            name="injDatas[0][perEmployeeId]"
-                                                                            class="form-control injEmpIds"
-                                                                            id="injEmpIds0" value=""
-                                                                            readonly>
-                                                                    </div>
-                                                                    <div class="col-md-3">
-                                                                        <label>Designation</label>
-                                                                        <input type="text"
-                                                                            name="injDatas[0][personJobTitle]"
-                                                                            class="form-control injJobTitle"
-                                                                            id="injJobTitle0" value=""
-                                                                            readonly>
-                                                                        <input type="hidden"
-                                                                            name="injDatas[0][perEmployeedesigid]"
-                                                                            id="injdesid0" value="">
-                                                                        <input type="hidden" alt="0"
-                                                                            name="injDatas[0][personJobTitleId]"
-                                                                            class="form-control"
-                                                                            id="injJobTitleId0" value="0"
-                                                                            readonly>
-                                                                    </div>
-                                                                    <div class="col-md-3 d-flex align-items-end">
-                                                                        <span
-                                                                            class="input-group-addon injury-btn btn btn-info "
-                                                                            data-id="0" data-injid=""
-                                                                            data-injuryid="0" attr_emp=""
-                                                                            alt="0"><i class="fa fa-male"
-                                                                                aria-hidden="true"></i></span>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="4">
-                                                                <div class="row">
-                                                                    <div class="col-md-3 mt-2">
-                                                                        <label>Department</label>
-                                                                        <input type="hidden"
-                                                                            name="injDatas[0][perEmployeeDeptid]"
-                                                                            id="injdeptid0" value="">
-                                                                        <input type="text" readonly
-                                                                            name="injDatas[0][perEmployeeDeptname]"
-                                                                            id="injdeptname0" value=""
-                                                                            class="form-control">
-                                                                    </div>
-                                                                    <div class="col-md-3 mt-2">
-                                                                        <label>Department Head</label>
-                                                                        <input type="hidden"
-                                                                            name="injDatas[0][perEmployeeDepthodid]"
-                                                                            id="injhodid0" value="">
-                                                                        <input type="text" readonly
-                                                                            name="injDatas[0][perEmployeeDepthodname]"
-                                                                            id="injhodname0" value=""
-                                                                            class="form-control">
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
                                             </div>
                                         </div>
-                                    </div>
 
 
-                                    {{-- contractor toe --}}
+                                        {{-- contractor toe --}}
 
-                                    <div>
-                                        @php $j = 0; @endphp
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                              <div class="container-bg p-9">
+                                        <div>
+                                            @php $j = 0; @endphp
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>6(b). Are there any Contractor/Visitor person(s) injured?</h5>
                                                 </div>
 
-                                            <div class="col-md-12">
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input injuredContractorRadio"
-                                                        type="radio" name="hasInjuredContractors"
-                                                        id="injuredContractorYes" value="Y"
-                                                        {{ isset($details['IncidentInvestigationData']['injured_person_cont']) &&
-                                                                $details['IncidentInvestigationData']['injured_person_cont'] == 'Y'
-                                                                    ? 'checked'
-                                                                    : '' }}>
-                                                    <label class="form-check-label"
-                                                        for="injuredContractorYes">Yes</label>
+                                                <div class="col-md-12">
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input injuredContractorRadio"
+                                                            type="radio" name="hasInjuredContractors"
+                                                            id="injuredContractorYes" value="Y"
+                                                            {{ isset($details['IncidentInvestigationData']['injured_person_cont']) &&
+                                                            $details['IncidentInvestigationData']['injured_person_cont'] == 'Y'
+                                                                ? 'checked'
+                                                                : '' }}>
+                                                        <label class="form-check-label"
+                                                            for="injuredContractorYes">Yes</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input injuredContractorRadio"
+                                                            type="radio" name="hasInjuredContractors"
+                                                            id="injuredContractorNo" value="N"
+                                                            {{ isset($details['IncidentInvestigationData']['injured_person_cont']) &&
+                                                            $details['IncidentInvestigationData']['injured_person_cont'] == 'N'
+                                                                ? 'checked'
+                                                                : '' }}>
+                                                        <label class="form-check-label"
+                                                            for="injuredContractorNo">No</label>
+                                                    </div>
                                                 </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input injuredContractorRadio"
-                                                        type="radio" name="hasInjuredContractors"
-                                                        id="injuredContractorNo" value="N"
-                                                        {{ isset($details['IncidentInvestigationData']['injured_person_cont']) &&
-                                                                $details['IncidentInvestigationData']['injured_person_cont'] == 'N'
-                                                                    ? 'checked'
-                                                                    : '' }}>
-                                                    <label class="form-check-label"
-                                                        for="injuredContractorNo">No</label>
-                                                </div>
-                                            </div>
 
-                                            <div class="ContractorpersonContainer" style="display: none;">
+                                                <div class="ContractorpersonContainer" style="display: none;">
 
-                                                  <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2 mt-3">
-                                                    <h5>Injured Person (IP) Details (provide the
-                                                        details of all IPs involved) -
-                                                        Contractor/Visitor</h5>
-                                                          <button type="button"
-                                                        class="btn btn-warning btn-sm addContractorInter">Add</button>
-                                                </div>
-                                                <table class="table table-bordered border mb-0">
-                                                    <input type="hidden"
-                                                        name="contractorDatas[{{ $j }}][id]"
-                                                        id="contractorId{{ $j }}" value="">
-                                                    <input type="hidden"
-                                                        name="contractorDatas[{{ $j }}][inc_id]"
-                                                        id="contractorIncId{{ $j }}" value="">
-                                                    <input type="hidden"
-                                                        name="contractorDatas[{{ $j }}][inc_inv_id]"
-                                                        id="contractorIncInvId{{ $j }}"
-                                                        value="">
-                                                    <thead>
-                                                        <tr>
-                                                            <th width="30%">Contractor/Visitor Name</th>
-                                                            <th width="25%">Phone</th>
-                                                            <th width="25%">Designation</th>
-                                                            <th width="20%">Actions</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <!-- First Contractor Row -->
-                                                        <tr>
-                                                            <td>
-                                                                <input type="text"
-                                                                    name="contractorDatas[{{ $j }}][contractorName]"
-                                                                    class="form-control form-control-sm contractorName"
-                                                                    id="contractorName{{ $j }}">
-                                                            </td>
-                                                            <td>
-                                                                <input type="text"
-                                                                    name="contractorDatas[{{ $j }}][contractorPhone]"
-                                                                    class="form-control form-control-sm contractorPhone"
-                                                                    id="contractorPhone{{ $j }}">
-                                                            </td>
-                                                            <td>
-                                                                <input type="text"
-                                                                    name="contractorDatas[{{ $j }}][contractorDesignation]"
-                                                                    class="form-control form-control-sm contractorDesignation"
-                                                                    id="contractorDesignation{{ $j }}">
-                                                            </td>
-                                                            <td class="text-center">
-                                                                <div class="btn-group btn-group-sm">
-                                                                    <button type="button"
-                                                                        class="btn btn-info contractor-injury-btn"
-                                                                        data-id="{{ $j }}"
-                                                                        data-injid="" data-injuryid="0"
-                                                                        attr_emp="" alt="{{ $j }}"
-                                                                        title="Toe Image">
-                                                                        <i class="fa fa-male"></i>
-                                                                    </button>
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                        <!-- Remarks Row -->
-                                                        <tr>
-                                                            <td colspan="4" class="p-2">
-                                                                <div class="form-group mb-0">
-                                                                    <label class="mb-1">Remarks</label>
+                                                    <div
+                                                        class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2 mt-3">
+                                                        <h5>Injured Person (IP) Details (provide the
+                                                            details of all IPs involved) -
+                                                            Contractor/Visitor</h5>
+                                                        <button type="button"
+                                                            class="btn btn-warning btn-sm addContractorInter">Add</button>
+                                                    </div>
+                                                    <table class="table table-bordered border mb-0">
+                                                        <input type="hidden"
+                                                            name="contractorDatas[{{ $j }}][id]"
+                                                            id="contractorId{{ $j }}" value="">
+                                                        <input type="hidden"
+                                                            name="contractorDatas[{{ $j }}][inc_id]"
+                                                            id="contractorIncId{{ $j }}" value="">
+                                                        <input type="hidden"
+                                                            name="contractorDatas[{{ $j }}][inc_inv_id]"
+                                                            id="contractorIncInvId{{ $j }}" value="">
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30%">Contractor/Visitor Name</th>
+                                                                <th width="25%">Phone</th>
+                                                                <th width="25%">Designation</th>
+                                                                <th width="20%">Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <!-- First Contractor Row -->
+                                                            <tr>
+                                                                <td>
                                                                     <input type="text"
-                                                                        name="contractorDatas[{{ $j }}][contractorRemark]"
-                                                                        class="form-control form-control-sm contractorRemark"
-                                                                        id="contractorRemark{{ $j }}">
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
+                                                                        name="contractorDatas[{{ $j }}][contractorName]"
+                                                                        class="form-control form-control-sm contractorName"
+                                                                        id="contractorName{{ $j }}">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="text"
+                                                                        name="contractorDatas[{{ $j }}][contractorPhone]"
+                                                                        class="form-control form-control-sm contractorPhone"
+                                                                        id="contractorPhone{{ $j }}">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="text"
+                                                                        name="contractorDatas[{{ $j }}][contractorDesignation]"
+                                                                        class="form-control form-control-sm contractorDesignation"
+                                                                        id="contractorDesignation{{ $j }}">
+                                                                </td>
+                                                                <td class="text-center">
+                                                                    <div class="btn-group btn-group-sm">
+                                                                        <button type="button"
+                                                                            class="btn btn-info contractor-injury-btn"
+                                                                            data-id="{{ $j }}" data-injid=""
+                                                                            data-injuryid="0" attr_emp=""
+                                                                            alt="{{ $j }}" title="Toe Image">
+                                                                            <i class="fa fa-male"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                            <!-- Remarks Row -->
+                                                            <tr>
+                                                                <td colspan="4" class="p-2">
+                                                                    <div class="form-group mb-0">
+                                                                        <label class="mb-1">Remarks</label>
+                                                                        <input type="text"
+                                                                            name="contractorDatas[{{ $j }}][contractorRemark]"
+                                                                            class="form-control form-control-sm contractorRemark"
+                                                                            id="contractorRemark{{ $j }}">
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                           <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>7. Competency Records</h5>
                                                 </div>
-                                            <div class="col-md-12 m-b-5">
-                                                <textarea cols="5" rows="2" class="form-control comment" name="description" id="description">{{ $details['IncidentInvestigationData']['competency_records'] ?? '' }}</textarea>
+                                                <div class="col-md-12 m-b-5">
+                                                    <textarea cols="5" rows="2" class="form-control comment" name="description" id="description">{{ $details['IncidentInvestigationData']['competency_records'] ?? '' }}</textarea>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                            <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
                                                     <h5>8. Asset Details (Provide the details of all
                                                         assets involved)</h5>
                                                     <button type="button" class="btn btn-warning btn-sm addAssetDet">
                                                         Add
                                                     </button>
                                                 </div>
-                                            <div class="row">
-                                                <div>
-                                                    <div class="form-check-inline">
-                                                        <input class="form-check-input" type="radio"
-                                                            id="idassetDetailsY" name="assetDetails"
-                                                            value="Y"
-                                                            {{ isset($details['IncidentInvestigationData']['asset_details']) &&
-                                                                    $details['IncidentInvestigationData']['asset_details'] == 'Y'
-                                                                        ? 'checked'
-                                                                        : '' }}>
-                                                        <label class="form-check-label" for="idassetDetailsY">
-                                                            Yes
-                                                        </label>
+                                                <div class="row">
+                                                    <div>
+                                                        <div class="form-check-inline">
+                                                            <input class="form-check-input" type="radio"
+                                                                id="idassetDetailsY" name="assetDetails" value="Y"
+                                                                {{ isset($details['IncidentInvestigationData']['asset_details']) &&
+                                                                $details['IncidentInvestigationData']['asset_details'] == 'Y'
+                                                                    ? 'checked'
+                                                                    : '' }}>
+                                                            <label class="form-check-label" for="idassetDetailsY">
+                                                                Yes
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check-inline">
+                                                            <input class="form-check-input" type="radio"
+                                                                id="idassetDetailsN" name="assetDetails" value="N"
+                                                                {{ isset($details['IncidentInvestigationData']['asset_details']) &&
+                                                                $details['IncidentInvestigationData']['asset_details'] == 'N'
+                                                                    ? 'checked'
+                                                                    : '' }}>
+                                                            <label class="form-check-label" for="idassetDetailsN">
+                                                                No
+                                                            </label>
+                                                        </div>
+                                                        <span class="error idtype1error"></span>
                                                     </div>
-                                                    <div class="form-check-inline">
-                                                        <input class="form-check-input" type="radio"
-                                                            id="idassetDetailsN" name="assetDetails"
-                                                            value="N"
-                                                            {{ isset($details['IncidentInvestigationData']['asset_details']) &&
-                                                                    $details['IncidentInvestigationData']['asset_details'] == 'N'
-                                                                        ? 'checked'
-                                                                        : '' }}>
-                                                        <label class="form-check-label" for="idassetDetailsN">
-                                                            No
-                                                        </label>
-                                                    </div>
-                                                    <span class="error idtype1error"></span>
-                                                </div>
-                                                <span class="error" id="assetDetail_error"></span>
+                                                    <span class="error" id="assetDetail_error"></span>
 
-                                                @php
-                                                $assetCount = isset($details['AssetAllDetails'])
-                                                ? count($details['AssetAllDetails'])
-                                                : 1;
-                                                @endphp
+                                                    @php
+                                                        $assetCount = isset($details['AssetAllDetails'])
+                                                            ? count($details['AssetAllDetails'])
+                                                            : 1;
+                                                    @endphp
 
-                                                <div class="col-md-13 AssetDetailsHide mt-2 {{ isset($details['IncidentInvestigationData']['asset_details']) && $details['IncidentInvestigationData']['asset_details'] == 'Y' ? '' : 'd-none' }}">
-                                                    <div class="row AssetInfo">
-                                                        <table class="table table-bordered AssetTable">
-                                                            {{--
+                                                    <div
+                                                        class="col-md-13 AssetDetailsHide mt-2 {{ isset($details['IncidentInvestigationData']['asset_details']) && $details['IncidentInvestigationData']['asset_details'] == 'Y' ? '' : 'd-none' }}">
+                                                        <div class="row AssetInfo">
+                                                            <table class="table table-bordered AssetTable">
+                                                                {{--
                                                                 @dd($details['IncidentInvestigationData']['AssetAllDetails']);
                                                                 --}}
-                                                            @if($details['AssetAllDetails']->isNotEmpty())
-                                                                @for ($i = 0; $i < $assetCount; $i++)
-                                                                    @php
-                                                                        $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
-                                                                    @endphp
-                                                                    <tbody id="uniqAsstId{{ $i }}">
-                                                                        <tr id="RowAsset{{ $i }}">
-                                                                            <td>
-                                                                            <label>Estimated Cost of Damage {!! $showAsterisk !!}</label>
+                                                                @if ($details['AssetAllDetails']->isNotEmpty())
+                                                                    @for ($i = 0; $i < $assetCount; $i++)
+                                                                        @php
+                                                                            $showAsterisk =
+                                                                                $i == 0
+                                                                                    ? '<span class="text-danger">*</span>'
+                                                                                    : '';
+                                                                        @endphp
+                                                                        <tbody id="uniqAsstId{{ $i }}">
+                                                                            <tr id="RowAsset{{ $i }}">
+                                                                                <td>
+                                                                                    <label>Estimated Cost of Damage
+                                                                                        {!! $showAsterisk !!}</label>
 
+                                                                                    <input type="text"
+                                                                                        name="assetDatas[{{ $i }}][assetEstimate]"
+                                                                                        class="form-control assetEstimate"
+                                                                                        id="assetEstimate{{ $i }}"
+                                                                                        maxlength="50"
+                                                                                        value="{{ $details['AssetAllDetails'][$i]['est_cost_of_damage'] ?? '' }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <label>Name of Operator/Driver/Vessel
+                                                                                        Master
+                                                                                        {!! $showAsterisk !!}</label><br>
+                                                                                    <input type="text"
+                                                                                        name="assetDatas[{{ $i }}][assetNameOfOperator]"
+                                                                                        class="form-control assetNameOfOperator"
+                                                                                        id="assetNameOfOperator{{ $i }}"
+                                                                                        value="{{ $details['AssetAllDetails'][$i]['name_of_operator_driver_master'] ?? '' }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <label>Phone No
+                                                                                        {!! $showAsterisk !!}</label>
+                                                                                    <br>
+                                                                                    <input type="text"
+                                                                                        name="assetDatas[{{ $i }}][assetPhone]"
+                                                                                        class="form-control assetPhone"
+                                                                                        id="assetPhone{{ $i }}"
+                                                                                        maxlength="16" minlength="10"
+                                                                                        value="{{ $details['AssetAllDetails'][$i]['phone_no'] ?? '' }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <label class="OwnerClass">Owner/Company
+                                                                                        Name
+                                                                                        {!! $showAsterisk !!}</label><br>
+                                                                                    <input type="text"
+                                                                                        name="assetDatas[{{ $i }}][assetOwner]"
+                                                                                        class="form-control assetOwner"
+                                                                                        id="assetOwner{{ $i }}"
+                                                                                        maxlength="100"
+                                                                                        value="{{ $details['AssetAllDetails'][$i]['owner_comp_name'] ?? '' }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <label>Plate No
+                                                                                        {!! $showAsterisk !!}</label><br>
+                                                                                    <input type="text"
+                                                                                        name="assetDatas[{{ $i }}][assetPlate]"
+                                                                                        class="form-control assetPlate"
+                                                                                        id="assetPlate{{ $i }}"
+                                                                                        maxlength="20"
+                                                                                        value="{{ $details['AssetAllDetails'][$i]['plate_no'] ?? '' }}">
+                                                                                </td>
+                                                                            </tr>
+                                                                            <tr id="RowAsset{{ $i }}">
+                                                                                <td colspan="4">
+                                                                                    <label>Description
+                                                                                        {!! $showAsterisk !!}</label>
+
+                                                                                    <textarea class="form-control assetDescription" name="assetDatas[{{ $i }}][assetDescription]"
+                                                                                        id="assetDescription{{ $i }}">{{ $details['AssetAllDetails'][$i]['description'] ?? '' }}</textarea>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <a href="javascript:void(0);"
+                                                                                        data-id="{{ $details['AssetAllDetails'][$i]['inc_asset_detail_id'] }}"
+                                                                                        data-row="{{ $i }}"
+                                                                                        class="recordDelete_ass btn btn-danger btn-sm"
+                                                                                        style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
+                                                                                        <i class="fa fa-trash"></i>
+                                                                                    </a>
+                                                                                </td>
+                                                                                <input type="hidden"
+                                                                                    class="form-control inc_asset_detail_id"
+                                                                                    value="{{ $details['AssetAllDetails'][$i]['inc_asset_detail_id'] ?? '' }}"
+                                                                                    name="assetDatas[{{ $i }}][inc_asset_detail_id]"
+                                                                                    id="inc_asset_detail_id{{ $i }}">
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    @endfor
+                                                                @else
+                                                                    <tbody id="uniqAsstId0">
+                                                                        <tr id="RowAsset0">
+                                                                            <td>
+                                                                                <label>Estimated Cost of Damage <span
+                                                                                        class="text-danger">*</span></label>
                                                                                 <input type="text"
-                                                                                    name="assetDatas[{{ $i }}][assetEstimate]"
+                                                                                    name="assetDatas[0][assetEstimate]"
                                                                                     class="form-control assetEstimate"
-                                                                                    id="assetEstimate{{ $i }}"
-                                                                                    maxlength="50"
-                                                                                    value="{{ $details['AssetAllDetails'][$i]['est_cost_of_damage'] ?? '' }}">
+                                                                                    id="assetEstimate0" maxlength="50">
                                                                             </td>
                                                                             <td>
-                                                                            <label>Name of Operator/Driver/Vessel Master {!! $showAsterisk !!}</label><br>
+                                                                                <label>Name of Operator/Driver/Vessel Master
+                                                                                    <span
+                                                                                        class="text-danger">*</span></label><br>
                                                                                 <input type="text"
-                                                                                    name="assetDatas[{{ $i }}][assetNameOfOperator]"
+                                                                                    name="assetDatas[0][assetNameOfOperator]"
                                                                                     class="form-control assetNameOfOperator"
-                                                                                    id="assetNameOfOperator{{ $i }}"
-                                                                                    value="{{ $details['AssetAllDetails'][$i]['name_of_operator_driver_master'] ?? '' }}">
+                                                                                    id="assetNameOfOperator0">
                                                                             </td>
                                                                             <td>
-                                                                                <label>Phone No {!! $showAsterisk !!}</label>
-                                                                                <br>
+                                                                                <label>Phone No <span
+                                                                                        class="text-danger">*</span></label><br>
                                                                                 <input type="text"
-                                                                                    name="assetDatas[{{ $i }}][assetPhone]"
+                                                                                    name="assetDatas[0][assetPhone]"
                                                                                     class="form-control assetPhone"
-                                                                                    id="assetPhone{{ $i }}"
-                                                                                    maxlength="16" minlength="10"
-                                                                                    value="{{ $details['AssetAllDetails'][$i]['phone_no'] ?? '' }}">
+                                                                                    id="assetPhone0" maxlength="16"
+                                                                                    minlength="10">
                                                                             </td>
                                                                             <td>
-                                                                            <label class="OwnerClass">Owner/Company Name {!! $showAsterisk !!}</label><br>
+                                                                                <label class="OwnerClass">Owner/Company
+                                                                                    Name <span
+                                                                                        class="text-danger">*</span></label><br><br>
                                                                                 <input type="text"
-                                                                                    name="assetDatas[{{ $i }}][assetOwner]"
+                                                                                    name="assetDatas[0][assetOwner]"
                                                                                     class="form-control assetOwner"
-                                                                                    id="assetOwner{{ $i }}"
-                                                                                    maxlength="100"
-                                                                                    value="{{ $details['AssetAllDetails'][$i]['owner_comp_name'] ?? '' }}">
+                                                                                    id="assetOwner0" maxlength="100">
                                                                             </td>
                                                                             <td>
-                                                                            <label>Plate No {!! $showAsterisk !!}</label><br>
+                                                                                <label>Plate No <span
+                                                                                        class="text-danger">*</span></label><br>
                                                                                 <input type="text"
-                                                                                    name="assetDatas[{{ $i }}][assetPlate]"
+                                                                                    name="assetDatas[0][assetPlate]"
                                                                                     class="form-control assetPlate"
-                                                                                    id="assetPlate{{ $i }}"
-                                                                                    maxlength="20"
-                                                                                    value="{{ $details['AssetAllDetails'][$i]['plate_no'] ?? '' }}">
+                                                                                    id="assetPlate0" maxlength="20">
                                                                             </td>
                                                                         </tr>
-                                                                        <tr id="RowAsset{{ $i }}">
+                                                                        <tr id="RowAsset0">
                                                                             <td colspan="4">
-                                                                            <label>Description {!! $showAsterisk !!}</label>
-
-                                                                                <textarea class="form-control assetDescription" name="assetDatas[{{ $i }}][assetDescription]"
-                                                                                    id="assetDescription{{ $i }}">{{ $details['AssetAllDetails'][$i]['description'] ?? '' }}</textarea>
+                                                                                <label>Description <span
+                                                                                        class="text-danger">*</span></label>
+                                                                                <textarea class="form-control assetDescription" name="assetDatas[0][assetDescription]" id="assetDescription0"></textarea>
                                                                             </td>
-                                                                            <td>
-                                                                                <a href="javascript:void(0);"
-                                                                                    data-id="{{ $details['AssetAllDetails'][$i]['inc_asset_detail_id'] }}"
-                                                                                    data-row="{{ $i }}"
-                                                                                    class="recordDelete_ass btn btn-danger btn-sm"
-                                                                                    style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
-                                                                                    <i class="fa fa-trash"></i>
-                                                                                </a>
-                                                                            </td>
-                                                                            <input type="hidden"
-                                                                                class="form-control inc_asset_detail_id"
-                                                                                value="{{ $details['AssetAllDetails'][$i]['inc_asset_detail_id'] ?? '' }}"
-                                                                                name="assetDatas[{{ $i }}][inc_asset_detail_id]"
-                                                                                id="inc_asset_detail_id{{ $i }}">
+                                                                            <td> - </td>
                                                                         </tr>
                                                                     </tbody>
-                                                                @endfor
-                                                            @else
-                                                                <tbody id="uniqAsstId0">
-                                                                    <tr id="RowAsset0">
-                                                                        <td>
-                                                                            <label>Estimated Cost of Damage <span
-                                                                                    class="text-danger">*</span></label>
-                                                                            <input type="text"
-                                                                                name="assetDatas[0][assetEstimate]"
-                                                                                class="form-control assetEstimate"
-                                                                                id="assetEstimate0" maxlength="50">
-                                                                        </td>
-                                                                        <td>
-                                                                            <label>Name of Operator/Driver/Vessel Master
-                                                                                <span
-                                                                                    class="text-danger">*</span></label><br>
-                                                                            <input type="text"
-                                                                                name="assetDatas[0][assetNameOfOperator]"
-                                                                                class="form-control assetNameOfOperator"
-                                                                                id="assetNameOfOperator0">
-                                                                        </td>
-                                                                        <td>
-                                                                            <label>Phone No <span
-                                                                                    class="text-danger">*</span></label><br>
-                                                                            <input type="text"
-                                                                                name="assetDatas[0][assetPhone]"
-                                                                                class="form-control assetPhone"
-                                                                                id="assetPhone0" maxlength="16"
-                                                                                minlength="10">
-                                                                        </td>
-                                                                        <td>
-                                                                            <label class="OwnerClass">Owner/Company
-                                                                                Name <span
-                                                                                    class="text-danger">*</span></label><br><br>
-                                                                            <input type="text"
-                                                                                name="assetDatas[0][assetOwner]"
-                                                                                class="form-control assetOwner"
-                                                                                id="assetOwner0" maxlength="100">
-                                                                        </td>
-                                                                        <td>
-                                                                            <label>Plate No <span
-                                                                                    class="text-danger">*</span></label><br>
-                                                                            <input type="text"
-                                                                                name="assetDatas[0][assetPlate]"
-                                                                                class="form-control assetPlate"
-                                                                                id="assetPlate0" maxlength="20">
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr id="RowAsset0">
-                                                                        <td colspan="4">
-                                                                            <label>Description <span
-                                                                                    class="text-danger">*</span></label>
-                                                                            <textarea class="form-control assetDescription" name="assetDatas[0][assetDescription]" id="assetDescription0"></textarea>
-                                                                        </td>
-                                                                        <td> - </td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            @endif
-                                                        </table>
+                                                                @endif
+                                                            </table>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                           <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
                                                     <h5> 9a. Persons Interviewed - Employee</h5>
                                                     <button type="button"
                                                         class="btn btn-warning btn-sm addPersonInterview">
                                                         Add
                                                     </button>
                                                 </div>
-                                            <div class="row personInfo table-responsive">
-                                                <table class="table table-bordered personInterTable3">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Employee Name</th>
-                                                            <th>Employee ID</th>
-                                                            <th>Designation</th>
-                                                            <th>Phone Number</th>
-                                                            <th>Actions</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @if($details['personInterviewd']->isNotEmpty())
-                                                        <!-- Added tbody element -->
-                                                            @php $i = 0; @endphp
-                                                            @foreach ($details['personInterviewd'] as $index => $emp)
-                                                            <tr id="RowInterView{{ $i }}">
-                                                                <td>
-                                                                    <div>
-                                                                        <select
-                                                                            class="form-control InterPersonName select2"
-                                                                            name="personDatas[{{ $i }}][perEmployeeName]"
-                                                                            id="empSelect2{{ $i }}"
-                                                                            data-index="{{ $i }}">
-                                                                            <option value="">Select - Emp
-                                                                            </option>
-                                                                            @foreach ($employee as $em)
-                                                                            <option
-                                                                                value="{{ $em->user_id }}"
-                                                                                data-empid="{{ $em->emp_id }}"
-                                                                                data-role="{{ $em->designation_name }}"
-                                                                                data-roleid="{{ $em->designation_id }}"
-                                                                                data-phone="{{ $em->mobile_no }}"
-                                                                                {{ $em->user_id == $emp->emp_name ? 'selected' : '' }}>
-                                                                                {{ $em->emp_name }}
-                                                                            </option>
-                                                                            @endforeach
-                                                                        </select>
+                                                <div class="row personInfo table-responsive">
+                                                    <table class="table table-bordered personInterTable3">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Employee Name</th>
+                                                                <th>Employee ID</th>
+                                                                <th>Designation</th>
+                                                                <th>Phone Number</th>
+                                                                <th>Actions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @if ($details['personInterviewd']->isNotEmpty())
+                                                                <!-- Added tbody element -->
+                                                                @php $i = 0; @endphp
+                                                                @foreach ($details['personInterviewd'] as $index => $emp)
+                                                                    <tr id="RowInterView{{ $i }}">
+                                                                        <td>
+                                                                            <div>
+                                                                                <select
+                                                                                    class="form-control InterPersonName select2"
+                                                                                    name="personDatas[{{ $i }}][perEmployeeName]"
+                                                                                    id="empSelect2{{ $i }}"
+                                                                                    data-index="{{ $i }}">
+                                                                                    <option value="">Select - Emp
+                                                                                    </option>
+                                                                                    @foreach ($employee as $em)
+                                                                                        <option
+                                                                                            value="{{ $em->user_id }}"
+                                                                                            data-empid="{{ $em->emp_id }}"
+                                                                                            data-role="{{ $em->designation_name }}"
+                                                                                            data-roleid="{{ $em->designation_id }}"
+                                                                                            data-phone="{{ $em->mobile_no }}"
+                                                                                            {{ $em->user_id == $emp->emp_name ? 'selected' : '' }}>
+                                                                                            {{ $em->emp_name }}
+                                                                                        </option>
+                                                                                    @endforeach
+                                                                                </select>
 
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="hidden"
-                                                                        name="personDatas[{{ $i }}][incident_notify_person_id]"
-                                                                        value="<?php echo $emp->incident_notify_person_id; ?>">
-                                                                    <input type="text"
-                                                                        name="personDatas[{{ $i }}][perEmployeeId]"
-                                                                        class="form-control personEmpIds"
-                                                                        id="personEmpIds{{ $i }}"
-                                                                        value="{{ $emp->emp_id }}" readonly>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="personDatas[{{ $i }}][personJobTitle]"
-                                                                        class="form-control perJobTitle"
-                                                                        id="perJobTitle{{ $i }}"
-                                                                        value="{{ getUserdesignation($emp->job_title) }}"
-                                                                        readonly>
-                                                                    <input type="hidden"
-                                                                        name="personDatas[{{ $i }}][personJobTitleId]"
-                                                                        id="personJobTitleId{{ $i }}"
-                                                                        value="{{ $emp->job_title }}">
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="personDatas[{{ $i }}][personMobile]"
-                                                                        class="form-control personMobile"
-                                                                        id="personMobile{{ $i }}"
-                                                                        value="{{ $emp->phone }}" readonly>
-                                                                </td>
-                                                                <td>
-                                                                    @if ($i == 0)
-                                                                    {{ ' - ' }}
-                                                                    @else
-                                                                    <a href="javascript:void(0);"
-                                                                        data-id="{{ $emp['invest_interviewed_detail_id'] }}"
-                                                                        data-row="{{ $i }}"
-                                                                        class="recordDelete_per_emp btn btn-danger btn-sm"
-                                                                        style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </a>
-                                                                    @endif
-                                                                    <input
-                                                                        class="form-control invest_interviewed_detail_id"
-                                                                        type="hidden" autocomplete="off"
-                                                                        value="{{ $emp['invest_interviewed_detail_id'] ?? '' }}"
-                                                                        alt="{{ $i }}"
-                                                                        name="personDatas[{{ $i }}][invest_interviewed_detail_id]"
-                                                                        id="invest_interviewed_detail_id{{ $i }}">
-                                                                </td>
-                                                            </tr>
-                                                            @php $i++; @endphp
-                                                            @endforeach
-                                                        @else
-                                                        <tr id="RowInterView0">
-                                                                <td>
-                                                                    <div>
-                                                                        <select
-                                                                            class="form-control select2 InterPersonName"
-                                                                            name="personDatas[0][perEmployeeName]"
-                                                                            id="empSelectp0" data-index="0">
-                                                                            <option value="">Select - Emp
-                                                                            </option>
-                                                                            @foreach ($employee as $em)
-                                                                            <option value="{{ $em->user_id }}"
-                                                                                data-empid="{{ $em->emp_id }}"
-                                                                                data-role="{{ $em->designation_name }}"
-                                                                                data-roleid="{{ $em->designation_id }}"
-                                                                                data-phone="{{ $em->mobile_no }}">
-                                                                                {{ $em->emp_name }}
-                                                                            </option>
-                                                                            @endforeach
-                                                                        </select>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="personDatas[0][perEmployeeId]"
-                                                                        class="form-control personEmpIds"
-                                                                        id="personEmpIds0" readonly>
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="personDatas[0][personJobTitle]"
-                                                                        class="form-control perJobTitle"
-                                                                        id="perJobTitle0" readonly>
-                                                                    <input type="hidden"
-                                                                        name="personDatas[0][personJobTitleId]"
-                                                                        id="personJobTitleId0">
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="personDatas[0][personMobile]"
-                                                                        class="form-control perMobile" id="perMobile0"
-                                                                        readonly>
-                                                                </td>
-                                                                <td></td>
-                                                            </tr>
-                                                        @endif
-                                                    </tbody>
-                                                </table>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="hidden"
+                                                                                name="personDatas[{{ $i }}][incident_notify_person_id]"
+                                                                                value="<?php echo $emp->incident_notify_person_id; ?>">
+                                                                            <input type="text"
+                                                                                name="personDatas[{{ $i }}][perEmployeeId]"
+                                                                                class="form-control personEmpIds"
+                                                                                id="personEmpIds{{ $i }}"
+                                                                                value="{{ $emp->emp_id }}" readonly>
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="text"
+                                                                                name="personDatas[{{ $i }}][personJobTitle]"
+                                                                                class="form-control perJobTitle"
+                                                                                id="perJobTitle{{ $i }}"
+                                                                                value="{{ getUserdesignation($emp->job_title) }}"
+                                                                                readonly>
+                                                                            <input type="hidden"
+                                                                                name="personDatas[{{ $i }}][personJobTitleId]"
+                                                                                id="personJobTitleId{{ $i }}"
+                                                                                value="{{ $emp->job_title }}">
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="text"
+                                                                                name="personDatas[{{ $i }}][personMobile]"
+                                                                                class="form-control personMobile"
+                                                                                id="personMobile{{ $i }}"
+                                                                                value="{{ $emp->phone }}" readonly>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a href="javascript:void(0);"
+                                                                                data-id="{{ $emp['invest_interviewed_detail_id'] }}"
+                                                                                data-row="{{ $i }}"
+                                                                                class="recordDelete_per_emp btn btn-danger btn-sm"
+                                                                                style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
+                                                                                <i class="fa fa-trash"></i>
+                                                                            </a>
+                                                                            <input
+                                                                                class="form-control invest_interviewed_detail_id"
+                                                                                type="hidden" autocomplete="off"
+                                                                                value="{{ $emp['invest_interviewed_detail_id'] ?? '' }}"
+                                                                                alt="{{ $i }}"
+                                                                                name="personDatas[{{ $i }}][invest_interviewed_detail_id]"
+                                                                                id="invest_interviewed_detail_id{{ $i }}">
+                                                                        </td>
+                                                                    </tr>
+                                                                    @php $i++; @endphp
+                                                                @endforeach
+                                                            @else
+                                                                <tr id="RowInterView0">
+                                                                    <td>
+                                                                        <div>
+                                                                            <select
+                                                                                class="form-control select2 InterPersonName"
+                                                                                name="personDatas[0][perEmployeeName]"
+                                                                                id="empSelectp0" data-index="0">
+                                                                                <option value="">Select - Emp
+                                                                                </option>
+                                                                                @foreach ($employee as $em)
+                                                                                    <option value="{{ $em->user_id }}"
+                                                                                        data-empid="{{ $em->emp_id }}"
+                                                                                        data-role="{{ $em->designation_name }}"
+                                                                                        data-roleid="{{ $em->designation_id }}"
+                                                                                        data-phone="{{ $em->mobile_no }}">
+                                                                                        {{ $em->emp_name }}
+                                                                                    </option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="text"
+                                                                            name="personDatas[0][perEmployeeId]"
+                                                                            class="form-control personEmpIds"
+                                                                            id="personEmpIds0" readonly>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="text"
+                                                                            name="personDatas[0][personJobTitle]"
+                                                                            class="form-control perJobTitle"
+                                                                            id="perJobTitle0" readonly>
+                                                                        <input type="hidden"
+                                                                            name="personDatas[0][personJobTitleId]"
+                                                                            id="personJobTitleId0">
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="text"
+                                                                            name="personDatas[0][personMobile]"
+                                                                            class="form-control perMobile" id="perMobile0"
+                                                                            readonly>
+                                                                    </td>
+                                                                    <td></td>
+                                                                </tr>
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                              <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
                                                     <h5>9b. Persons Interviewed - Contractor</h5>
                                                     <button type="button"
                                                         class="btn btn-warning btn-sm addPersonconInter">
                                                         Add
                                                     </button>
                                                 </div>
-                                            <div class="row personInfo">
-                                                <div class="col-md-12">
-                                                    <div class="table-responsive">
-                                                        <table class="table table-bordered personconInterTable"
-                                                            id="contractorTable">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th>Contractor Name</th>
-                                                                    <th>Designation</th>
-                                                                    <th>Phone Number</th>
-                                                                    <th>Remarks</th>
-                                                                    <th>Actions</th>
-                                                                </tr>
-                                                            </thead>
-                                                            @if ($details['personconInterviewd']->isNotEmpty())
-                                                            <tbody>
-                                                                @php $i = 0; @endphp
-                                                                @foreach ($details['personconInterviewd'] as $contractor)
-                                                                <tr id="RowInterView{{ $i }}">
-                                                                    <td>
-                                                                        <input type="hidden"
-                                                                            name="personconDatas[{{ $i }}][invest_interviewed_detail_id]"
-                                                                            value="<?php echo $contractor->invest_interviewed_detail_id; ?>">
-                                                                        <input type="text"
-                                                                            name="personconDatas[{{ $i }}][con_name]"
-                                                                            class="form-control con_name"
-                                                                            id="con_name{{ $i }}"
-                                                                            data-index="{{ $i }}"
-                                                                            value="{{ $contractor->con_name }}">
-                                                                    </td>
-                                                                    <td>
-                                                                        <input type="text"
-                                                                            name="personconDatas[{{ $i }}][DESIGNATION_NAME]"
-                                                                            class="form-control DESIGNATION_NAME"
-                                                                            id="DESIGNATION_NAME{{ $i }}"
-                                                                            value="{{ $contractor->job_title }}">
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="input-group">
-                                                                            <input type="text"
-                                                                                maxlength="16"
-                                                                                minlength="10"
-                                                                                name="personconDatas[{{ $i }}][personMobile]"
-                                                                                class="form-control perMobile"
-                                                                                id="perMobile{{ $i }}"
-                                                                                value="{{ $contractor->phone }}">
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <input type="text"
-                                                                            name="personconDatas[{{ $i }}][remarks]"
-                                                                            class="form-control remarks"
-                                                                            id="remarks{{ $i }}"
-                                                                            data-index="{{ $i }}"
-                                                                            value="{{ $contractor->remark }}">
-                                                                    </td>
-                                                                    <td>
-                                                                        @if ($i == 0)
-                                                                        {{ ' - ' }}
-                                                                        @else
-                                                                        <a href="javascript:void(0);"
-                                                                            data-id="{{ $contractor->invest_interviewed_detail_id }}"
-                                                                            data-row="{{ $i }}"
-                                                                            class="recordDelete_per_con btn btn-danger btn-sm"
-                                                                            style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </a>
-                                                                        @endif
-                                                                    </td>
-                                                                </tr>
-                                                                @php $i++; @endphp
-                                                                @endforeach
-                                                            </tbody>
-                                                            @else
-                                                            <tbody>
-                                                                <tr id="RowInterView0">
-                                                                    <td>
-                                                                        <input type="text"
-                                                                            name="personconDatas[0][con_name]"
-                                                                            class="form-control con_name"
-                                                                            id="con_name0" data-index="0">
-                                                                    </td>
-                                                                    <td>
-                                                                        <input type="text"
-                                                                            name="personconDatas[0][DESIGNATION_NAME]"
-                                                                            class="form-control DESIGNATION_NAME"
-                                                                            id="DESIGNATION_NAME0">
-                                                                    </td>
-                                                                    <td>
-                                                                        <input type="text" maxlength="16"
-                                                                            minlength="10"
-                                                                            name="personconDatas[0][personMobile]"
-                                                                            class="form-control perMobile"
-                                                                            id="perMobile0">
-                                                                    </td>
-                                                                    <td>
-                                                                        <input type="text"
-                                                                            name="personconDatas[0][remarks]"
-                                                                            class="form-control remarks"
-                                                                            id="remarks0" data-index="0">
-                                                                    </td>
-                                                                    <td></td>
-                                                                </tr>
-                                                            </tbody>
-                                                            @endif
-                                                        </table>
+                                                <div class="row personInfo">
+                                                    <div class="col-md-12">
+                                                        <div class="table-responsive">
+                                                            <table class="table table-bordered personconInterTable"
+                                                                id="contractorTable">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Contractor Name</th>
+                                                                        <th>Designation</th>
+                                                                        <th>Phone Number</th>
+                                                                        <th>Remarks</th>
+                                                                        <th>Actions</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                @if ($details['personconInterviewd']->isNotEmpty())
+                                                                    <tbody>
+                                                                        @php $i = 0; @endphp
+                                                                        @foreach ($details['personconInterviewd'] as $contractor)
+                                                                            <tr id="RowInterView{{ $i }}">
+                                                                                <td>
+                                                                                    <input type="hidden"
+                                                                                        name="personconDatas[{{ $i }}][invest_interviewed_detail_id]"
+                                                                                        value="<?php echo $contractor->invest_interviewed_detail_id; ?>">
+                                                                                    <input type="text"
+                                                                                        name="personconDatas[{{ $i }}][con_name]"
+                                                                                        class="form-control con_name"
+                                                                                        id="con_name{{ $i }}"
+                                                                                        data-index="{{ $i }}"
+                                                                                        value="{{ $contractor->con_name }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text"
+                                                                                        name="personconDatas[{{ $i }}][DESIGNATION_NAME]"
+                                                                                        class="form-control DESIGNATION_NAME"
+                                                                                        id="DESIGNATION_NAME{{ $i }}"
+                                                                                        value="{{ $contractor->job_title }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div class="input-group">
+                                                                                        <input type="text"
+                                                                                            maxlength="16" minlength="10"
+                                                                                            name="personconDatas[{{ $i }}][personMobile]"
+                                                                                            class="form-control perMobile"
+                                                                                            id="perMobile{{ $i }}"
+                                                                                            value="{{ $contractor->phone }}">
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text"
+                                                                                        name="personconDatas[{{ $i }}][remarks]"
+                                                                                        class="form-control remarks"
+                                                                                        id="remarks{{ $i }}"
+                                                                                        data-index="{{ $i }}"
+                                                                                        value="{{ $contractor->remark }}">
+                                                                                </td>
+                                                                                <td>
+                                                                                    <a href="javascript:void(0);"
+                                                                                        data-id="{{ $contractor->invest_interviewed_detail_id }}"
+                                                                                        data-row="{{ $i }}"
+                                                                                        class="recordDelete_per_con btn btn-danger btn-sm"
+                                                                                        style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
+                                                                                        <i class="fa fa-trash"></i>
+                                                                                    </a>
+                                                                                </td>
+                                                                            </tr>
+                                                                            @php $i++; @endphp
+                                                                        @endforeach
+                                                                    </tbody>
+                                                                @else
+                                                                    <tbody>
+                                                                        <tr id="RowInterView0">
+                                                                            <td>
+                                                                                <input type="text"
+                                                                                    name="personconDatas[0][con_name]"
+                                                                                    class="form-control con_name"
+                                                                                    id="con_name0" data-index="0">
+                                                                            </td>
+                                                                            <td>
+                                                                                <input type="text"
+                                                                                    name="personconDatas[0][DESIGNATION_NAME]"
+                                                                                    class="form-control DESIGNATION_NAME"
+                                                                                    id="DESIGNATION_NAME0">
+                                                                            </td>
+                                                                            <td>
+                                                                                <input type="text" maxlength="16"
+                                                                                    minlength="10"
+                                                                                    name="personconDatas[0][personMobile]"
+                                                                                    class="form-control perMobile"
+                                                                                    id="perMobile0">
+                                                                            </td>
+                                                                            <td>
+                                                                                <input type="text"
+                                                                                    name="personconDatas[0][remarks]"
+                                                                                    class="form-control remarks"
+                                                                                    id="remarks0" data-index="0">
+                                                                            </td>
+                                                                            <td></td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                @endif
+                                                            </table>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                           <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
                                                     <h5>10. Circumstances</h5>
-                                                    <button type="button"
-                                                        class="btn btn-warning btn-sm addCircumstance">
+                                                    <button type="button" class="btn btn-warning btn-sm addCircumstance">
                                                         Add
                                                     </button>
                                                 </div>
-                                            <div id="section_9" class="collapse multi-collapse show"
-                                                data-parent="#accordion">
-                                                <div class="card-body">
-                                                    <div class="row circumstanceInfo table-responsive">
-                                                        <table class="table table-bordered circumstanceTable">
-                                                            @if ($details['circumstanceDetails']->isNotEmpty())
-                                                                @php
-                                                                $n = isset($details['circumstanceDetails'])
-                                                                ? count($details['circumstanceDetails'])
-                                                                : 1;
-                                                                // dd($details['circumstanceDetails']);
-                                                                @endphp
-                                                                @for ($i = 0; $i < $n; $i++)
-                                                                    {{-- @dd({{
+                                                <div id="section_9" class="collapse multi-collapse show"
+                                                    data-parent="#accordion">
+                                                    <div class="card-body">
+                                                        <div class="row circumstanceInfo table-responsive">
+                                                            <table class="table table-bordered circumstanceTable">
+                                                                @if ($details['circumstanceDetails']->isNotEmpty())
+                                                                    @php
+                                                                        $n = isset($details['circumstanceDetails'])
+                                                                            ? count($details['circumstanceDetails'])
+                                                                            : 1;
+                                                                        // dd($details['circumstanceDetails']);
+                                                                    @endphp
+                                                                    @for ($i = 0; $i < $n; $i++)
+                                                                        {{-- @dd({{
                                                                         $details['circumstanceDetails']['circumstance_desc']
                                                                         }}); --}} <tr
-                                                                    id="RowCircumstance{{ $i }}">
-                                                                    <td style="width: 17%;">
-                                                                        <textarea cols="5" rows="2" class="form-control circumDescrOne"
-                                                                            name="circumstanceDatas[{{ $i }}][circumDescrOne]" id="circumDescrOne{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc'] ?? '' }}</textarea>
-                                                                    </td>
-                                                                    <td style="width: 4%; text-align: center;">
-                                                                        <i class="fas fa-arrow-right"
-                                                                            style="font-size: 2em;"></i>
-                                                                    </td>
-                                                                    <td style="width: 17%;">
-                                                                        <textarea cols="5" rows="2" class="form-control circumDescrTwo"
-                                                                            name="circumstanceDatas[{{ $i }}][circumDescrTwo]" id="circumDescrTwo{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc_two'] ?? '' }}</textarea>
-                                                                    </td>
-                                                                    <td style="width: 4%; text-align: center;">
-                                                                        <i class="fas fa-arrow-right"
-                                                                            style="font-size: 2em;"></i>
-                                                                    </td>
-                                                                    <td style="width: 17%;">
-                                                                        <textarea cols="5" rows="2" class="form-control circumDescrThree"
-                                                                            name="circumstanceDatas[{{ $i }}][circumDescrThree]" id="circumDescrThree{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc_three'] ?? '' }}</textarea>
-                                                                    </td>
-                                                                    <td style="width: 4%; text-align: center;">
-                                                                        <i class="fas fa-arrow-right"
-                                                                            style="font-size: 2em;"></i>
-                                                                    </td>
-                                                                    <td style="width: 17%;">
-                                                                        <textarea cols="5" rows="2" class="form-control circumDescrFour"
-                                                                            name="circumstanceDatas[{{ $i }}][circumDescrFour]" id="circumDescrFour{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc_four'] ?? '' }}</textarea>
-                                                                    </td>
-                                                                    <td style="width: 4%; text-align: center;">
-                                                                        <i class="fas fa-arrow-right"
-                                                                            style="font-size: 2em;"></i>
-                                                                    </td>
-                                                                    <td style="width: 17%;">
-                                                                        <textarea cols="5" rows="2" class="form-control circumDescrFive"
-                                                                            name="circumstanceDatas[{{ $i }}][circumDescrFive]" id="circumDescrFive{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc_five'] ?? '' }}</textarea>
-                                                                    </td>
-                                                                    <td style="width: 3%; text-align: center;">
-                                                                        @if ($i == 0)
-                                                                        {{ ' - ' }}
-                                                                        @else
-                                                                        <a href="javascript:void(0);"
-                                                                            data-id="{{ $details['circumstanceDetails'][$i]['inc_circumstance_info'] }}"
-                                                                            data-row="{{ $i }}"
-                                                                            class="recordDelete_cir btn btn-danger btn-sm"
-                                                                            style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </a>
-                                                                        @endif
-                                                                    </td>
-                                                                    <input type="hidden"
-                                                                        class="form-control count_column"
-                                                                        value="{{ $i }}"
-                                                                        name="circumstanceDatas[{{ $i }}][count_column]"
-                                                                        id="count_column{{ $i }}">
-                                                                    <input type="hidden"
-                                                                        class="form-control inc_circumstance_info"
-                                                                        value="{{ $details['circumstanceDetails'][$i]['inc_circumstance_info'] ?? '' }}"
-                                                                        name="circumstanceDatas[{{ $i }}][inc_circumstance_info]"
-                                                                        id="inc_circumstance_info{{ $i }}">
-                                                                    </tr>
-                                                                @endfor
+                                                                            id="RowCircumstance{{ $i }}">
+                                                                            <td style="width: 17%;">
+                                                                                <textarea cols="5" rows="2" class="form-control circumDescrOne"
+                                                                                    name="circumstanceDatas[{{ $i }}][circumDescrOne]" id="circumDescrOne{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc'] ?? '' }}</textarea>
+                                                                            </td>
+                                                                            <td style="width: 4%; text-align: center;">
+                                                                                <i class="fas fa-arrow-right"
+                                                                                    style="font-size: 2em;"></i>
+                                                                            </td>
+                                                                            <td style="width: 17%;">
+                                                                                <textarea cols="5" rows="2" class="form-control circumDescrTwo"
+                                                                                    name="circumstanceDatas[{{ $i }}][circumDescrTwo]" id="circumDescrTwo{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc_two'] ?? '' }}</textarea>
+                                                                            </td>
+                                                                            <td style="width: 4%; text-align: center;">
+                                                                                <i class="fas fa-arrow-right"
+                                                                                    style="font-size: 2em;"></i>
+                                                                            </td>
+                                                                            <td style="width: 17%;">
+                                                                                <textarea cols="5" rows="2" class="form-control circumDescrThree"
+                                                                                    name="circumstanceDatas[{{ $i }}][circumDescrThree]" id="circumDescrThree{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc_three'] ?? '' }}</textarea>
+                                                                            </td>
+                                                                            <td style="width: 4%; text-align: center;">
+                                                                                <i class="fas fa-arrow-right"
+                                                                                    style="font-size: 2em;"></i>
+                                                                            </td>
+                                                                            <td style="width: 17%;">
+                                                                                <textarea cols="5" rows="2" class="form-control circumDescrFour"
+                                                                                    name="circumstanceDatas[{{ $i }}][circumDescrFour]" id="circumDescrFour{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc_four'] ?? '' }}</textarea>
+                                                                            </td>
+                                                                            <td style="width: 4%; text-align: center;">
+                                                                                <i class="fas fa-arrow-right"
+                                                                                    style="font-size: 2em;"></i>
+                                                                            </td>
+                                                                            <td style="width: 17%;">
+                                                                                <textarea cols="5" rows="2" class="form-control circumDescrFive"
+                                                                                    name="circumstanceDatas[{{ $i }}][circumDescrFive]" id="circumDescrFive{{ $i }}">{{ $details['circumstanceDetails'][$i]['circumstance_desc_five'] ?? '' }}</textarea>
+                                                                            </td>
+                                                                            <td style="width: 3%; text-align: center;">
+                                                                                <a href="javascript:void(0);"
+                                                                                    data-id="{{ $details['circumstanceDetails'][$i]['inc_circumstance_info'] }}"
+                                                                                    data-row="{{ $i }}"
+                                                                                    class="recordDelete_cir btn btn-danger btn-sm"
+                                                                                    style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
+                                                                                    <i class="fa fa-trash"></i>
+                                                                                </a>
+                                                                            </td>
+                                                                            <input type="hidden"
+                                                                                class="form-control count_column"
+                                                                                value="{{ $i }}"
+                                                                                name="circumstanceDatas[{{ $i }}][count_column]"
+                                                                                id="count_column{{ $i }}">
+                                                                            <input type="hidden"
+                                                                                class="form-control inc_circumstance_info"
+                                                                                value="{{ $details['circumstanceDetails'][$i]['inc_circumstance_info'] ?? '' }}"
+                                                                                name="circumstanceDatas[{{ $i }}][inc_circumstance_info]"
+                                                                                id="inc_circumstance_info{{ $i }}">
+                                                                        </tr>
+                                                                    @endfor
                                                                 @else
                                                                     <tr id="RowCircumstance0">
                                                                         <td style="width: 17%;">
@@ -1664,89 +1647,90 @@
                                                                         </td>
                                                                     </tr>
                                                                 @endif
-                                                        </table>
+                                                            </table>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                          <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>11. Immediate Causes</h5>
                                                 </div>
-                                            <div class="col-md-12">
-                                                <textarea name="immuediateCause" id="immuediateCause" ckedit="ckeditor">{{ $details['IncidentInvestigationData']['immediate_causes'] ?? '' }}</textarea>
+                                                <div class="col-md-12">
+                                                    <textarea name="immuediateCause" id="immuediateCause" ckedit="ckeditor">{{ $details['IncidentInvestigationData']['immediate_causes'] ?? '' }}</textarea>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                              <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>12. Possible Root Causess</h5>
                                                 </div>
-                                            <div class="col-md-12">
-                                                <textarea name="possibleCause" id="possibleCause" ckedit="ckeditor">{{ $details['IncidentInvestigationData']['possible_root_causes'] ?? '' }}</textarea>
+                                                <div class="col-md-12">
+                                                    <textarea name="possibleCause" id="possibleCause" ckedit="ckeditor">{{ $details['IncidentInvestigationData']['possible_root_causes'] ?? '' }}</textarea>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                             <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>13. Contributing Causal Factors</h5>
                                                 </div>
-                                            <div class="col-md-12">
-                                                <textarea name="contributingCause" id="contributingCause" ckedit="ckeditor">{{ $details['IncidentInvestigationData']['contribute_causal_factor'] ?? '' }}</textarea>
+                                                <div class="col-md-12">
+                                                    <textarea name="contributingCause" id="contributingCause" ckedit="ckeditor">{{ $details['IncidentInvestigationData']['contribute_causal_factor'] ?? '' }}</textarea>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                           <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>14. Root cause analysis</h5>
                                                 </div>
-                                            <div class="col-md-12">
-                                                <textarea name="userfile" id="userfile" ckedit="ckeditor">{{ $details['rootUpload']->description ?? '' }}</textarea>
-                                                <input type="hidden" name="invest_attachment_id"
-                                                    value="{{ $details['rootUpload']->invest_attachment_id ?? '' }}">
+                                                <div class="col-md-12">
+                                                    <textarea name="userfile" id="userfile" ckedit="ckeditor">{{ $details['rootUpload']->description ?? '' }}</textarea>
+                                                    <input type="hidden" name="invest_attachment_id"
+                                                        value="{{ $details['rootUpload']->invest_attachment_id ?? '' }}">
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                             <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>15. Was the Hazard/Risk Identified ?</h5>
                                                 </div>
-                                            <div>
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" value="Y"
-                                                        id="idhazardIdentyY" name="hazardRisk"
-                                                        {{ isset($details['IncidentInvestigationData']['hazard_risk_identify']) &&
-                                                                $details['IncidentInvestigationData']['hazard_risk_identify'] == 'Y'
-                                                                    ? 'checked'
-                                                                    : '' }}>
-                                                    <label class="form-check-label" for="idhazardIdentyY">
-                                                        Yes
-                                                    </label>
+                                                <div>
+                                                    <div class="form-check-inline">
+                                                        <input class="form-check-input" type="radio" value="Y"
+                                                            id="idhazardIdentyY" name="hazardRisk"
+                                                            {{ isset($details['IncidentInvestigationData']['hazard_risk_identify']) &&
+                                                            $details['IncidentInvestigationData']['hazard_risk_identify'] == 'Y'
+                                                                ? 'checked'
+                                                                : '' }}>
+                                                        <label class="form-check-label" for="idhazardIdentyY">
+                                                            Yes
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check-inline">
+                                                        <input class="form-check-input" type="radio" value="N"
+                                                            id="idhazardIdentyN" name="hazardRisk"
+                                                            {{ isset($details['IncidentInvestigationData']['hazard_risk_identify']) &&
+                                                            $details['IncidentInvestigationData']['hazard_risk_identify'] == 'N'
+                                                                ? 'checked'
+                                                                : '' }}>
+                                                        <label class="form-check-label" for="idhazardIdentyN">
+                                                            No
+                                                        </label>
+                                                    </div>
+                                                    <span class="error idtype1error"></span>
                                                 </div>
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" value="N"
-                                                        id="idhazardIdentyN" name="hazardRisk"
-                                                        {{ isset($details['IncidentInvestigationData']['hazard_risk_identify']) &&
-                                                                $details['IncidentInvestigationData']['hazard_risk_identify'] == 'N'
-                                                                    ? 'checked'
-                                                                    : '' }}>
-                                                    <label class="form-check-label" for="idhazardIdentyN">
-                                                        No
-                                                    </label>
-                                                </div>
-                                                <span class="error idtype1error"></span>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                            <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
                                                     <h5>16. Action Plan (All action to be transferred
                                                         to "Incident/Accident Tracking and Recording Register")</h5>
                                                     <button type="button"
@@ -1755,90 +1739,94 @@
                                                     </button>
                                                 </div>
 
-                                            <div class="table-responsive">
-                                                <table class="table table-bordered ActivePlanTable">
-                                                    <tbody>
-                                                        @if ($details['activePlanAllDetails']->isNotEmpty())
-                                                            @php
-                                                            $n = isset($details['activePlanAllDetails'])
-                                                            ? count($details['activePlanAllDetails'])
-                                                            : 1;
-                                                            @endphp
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered ActivePlanTable">
+                                                        <tbody>
+                                                            @if ($details['activePlanAllDetails']->isNotEmpty())
+                                                                @php
+                                                                    $n = isset($details['activePlanAllDetails'])
+                                                                        ? count($details['activePlanAllDetails'])
+                                                                        : 1;
+                                                                @endphp
 
-                                                            @for ($i = 0; $i < $n; $i++)
-                                                            @php
-                                                                $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
-                                                            @endphp
-                                                                <tr id="RowActionPlan{{ $i }}">
-                                                                <td>
-                                                                <label>Corrective / Preventive {!! $showAsterisk !!}</label>
+                                                                @for ($i = 0; $i < $n; $i++)
+                                                                    @php
+                                                                        $showAsterisk =
+                                                                            $i == 0
+                                                                                ? '<span class="text-danger">*</span>'
+                                                                                : '';
+                                                                    @endphp
+                                                                    <tr id="RowActionPlan{{ $i }}">
+                                                                        <td>
+                                                                            <label>Corrective / Preventive
+                                                                                {!! $showAsterisk !!}</label>
 
-                                                            <textarea cols="5" rows="2" class="form-control activePreventive"
-                                                                            name="activePlanDatas[{{ $i }}][activePreventive]" 
-                                                                            id="activePreventive{{ $i }}">{{ trim($details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '') }}</textarea>
-                                                                </td>
+                                                                            <textarea cols="5" rows="2" class="form-control activePreventive"
+                                                                                name="activePlanDatas[{{ $i }}][activePreventive]" id="activePreventive{{ $i }}">{{ trim($details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '') }}</textarea>
+                                                                        </td>
 
-                                                                <td>
-                                                                <label>Responsibility (by whom?) {!! $showAsterisk !!}</label>
-                                                                    <select
-                                                                        class="form-control activeResponName select2"
-                                                                        name="activePlanDatas[{{ $i }}][activeResponName]">
-                                                                        <option value="">Select - Emp
-                                                                        </option>
-                                                                        @foreach ($employee as $emp_name)
-                                                                        <option
-                                                                            value="{{ encryptId($emp_name->user_id) }}"
-                                                                            data-name="{{ $emp_name->emp_name }}"
-                                                                            @if (isset($details['activePlanAllDetails'][$i]['resposibility_id']) &&
-                                                                            $details['activePlanAllDetails'][$i]['resposibility_id']==$emp_name->user_id) selected @endif>
-                                                                            {{ $emp_name->emp_name }}
-                                                                        </option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                </td>
+                                                                        <td>
+                                                                            <label>Responsibility (by whom?)
+                                                                                {!! $showAsterisk !!}</label>
+                                                                            <select
+                                                                                class="form-control activeResponName select2"
+                                                                                name="activePlanDatas[{{ $i }}][activeResponName]">
+                                                                                <option value="">Select - Emp
+                                                                                </option>
+                                                                                @foreach ($employee as $emp_name)
+                                                                                    <option
+                                                                                        value="{{ encryptId($emp_name->user_id) }}"
+                                                                                        data-name="{{ $emp_name->emp_name }}"
+                                                                                        @if (isset($details['activePlanAllDetails'][$i]['resposibility_id']) &&
+                                                                                                $details['activePlanAllDetails'][$i]['resposibility_id'] == $emp_name->user_id) selected @endif>
+                                                                                        {{ $emp_name->emp_name }}
+                                                                                    </option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                        </td>
 
-                                                                <td>
-                                                                    <label>Date by when {!! $showAsterisk !!}</label>
-                                                                    <input type="text"
-                                                                        name="activePlanDatas[{{ $i }}][activeDate]"
-                                                                        class="form-control datepick"
-                                                                        autocomplete="off"
-                                                                        value="{{ isset($details['activePlanAllDetails'][$i]['date_by_when'])
-                                                                                        ? date('d-m-Y', strtotime($details['activePlanAllDetails'][$i]['date_by_when']))
-                                                                                        : '' }}" />
-                                                                </td>
+                                                                        <td>
+                                                                            <label>Date by when
+                                                                                {!! $showAsterisk !!}</label>
+                                                                            <input type="text"
+                                                                                name="activePlanDatas[{{ $i }}][activeDate]"
+                                                                                class="form-control datepick"
+                                                                                autocomplete="off"
+                                                                                value="{{ isset($details['activePlanAllDetails'][$i]['date_by_when'])
+                                                                                    ? date('d-m-Y', strtotime($details['activePlanAllDetails'][$i]['date_by_when']))
+                                                                                    : '' }}" />
+                                                                        </td>
 
-                                                                <td>
-                                                                    <a href="javascript:void(0);"
-                                                                        data-id="{{ $details['activePlanAllDetails'][$i]['action_plan_id'] }}"
-                                                                        data-row="{{ $i }}"
-                                                                        class="recordDelete_act btn btn-danger btn-sm"
-                                                                        style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </a>
-                                                                </td>
+                                                                        <td>
+                                                                            <a href="javascript:void(0);"
+                                                                                data-id="{{ $details['activePlanAllDetails'][$i]['action_plan_id'] }}"
+                                                                                data-row="{{ $i }}"
+                                                                                class="recordDelete_act btn btn-danger btn-sm"
+                                                                                style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
+                                                                                <i class="fa fa-trash"></i>
+                                                                            </a>
+                                                                        </td>
 
-                                                                <td>
-                                                                    <div class="btn btn-warning btn-sm AtarPageInsert"
-                                                                        id="AtarPageInsert{{ $i }}"
-                                                                        attr_oldcapa="{{ $details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '' }}"
-                                                                        attr_r="{{ $details['activePlanAllDetails'][$i]['action_plan_id'] ?? '' }}"
-                                                                        alt="{{ $i }}"
-                                                                        style="pointer-events: none;"
-                                                                        title="Please enter corrective/preventive action">
-                                                                        Report to ATAR
-                                                                    </div>
-                                                                    <input type="hidden"
-                                                                        name="AtarPageInsertId{{ $i }}"
-                                                                        value="{{ $i }}">
-                                                                </td>
-                                                                <input type="hidden"
-                                                                    name="activePlanDatas[{{ $i }}][action_plan_id]"
-                                                                    value="{{ $details['activePlanAllDetails'][$i]['action_plan_id'] ?? '' }}">
-                                                                </tr>
+                                                                        <td>
+                                                                            <div class="btn btn-warning btn-sm AtarPageInsert"
+                                                                                id="AtarPageInsert{{ $i }}"
+                                                                                attr_oldcapa="{{ $details['activePlanAllDetails'][$i]['ca_pa_desc'] ?? '' }}"
+                                                                                attr_r="{{ $details['activePlanAllDetails'][$i]['action_plan_id'] ?? '' }}"
+                                                                                alt="{{ $i }}"
+                                                                                style="pointer-events: none;"
+                                                                                title="Please enter corrective/preventive action">
+                                                                                Report to ATAR
+                                                                            </div>
+                                                                            <input type="hidden"
+                                                                                name="AtarPageInsertId{{ $i }}"
+                                                                                value="{{ $i }}">
+                                                                        </td>
+                                                                        <input type="hidden"
+                                                                            name="activePlanDatas[{{ $i }}][action_plan_id]"
+                                                                            value="{{ $details['activePlanAllDetails'][$i]['action_plan_id'] ?? '' }}">
+                                                                    </tr>
                                                                 @endfor
                                                             @else
-
                                                                 <tr id="RowActionPlan0">
                                                                     <td>
                                                                         <label>Corrective / Preventive</label>
@@ -1852,11 +1840,11 @@
                                                                             name="activePlanDatas[0][activeResponName]">
                                                                             <option value="">Select - Emp</option>
                                                                             @foreach ($employee as $emp_name)
-                                                                            <option
-                                                                                value="{{ encryptId($emp_name->user_id) }}"
-                                                                                data-name="{{ $emp_name->emp_name }}">
-                                                                                {{ $emp_name->emp_name }}
-                                                                            </option>
+                                                                                <option
+                                                                                    value="{{ encryptId($emp_name->user_id) }}"
+                                                                                    data-name="{{ $emp_name->emp_name }}">
+                                                                                    {{ $emp_name->emp_name }}
+                                                                                </option>
                                                                             @endforeach
                                                                         </select>
                                                                     </td>
@@ -1885,15 +1873,16 @@
                                                                         value="">
                                                                 </tr>
                                                             @endif
-                                                    </tbody>
-                                                </table>
-                                                <div class="alert-msg"></div>
+                                                        </tbody>
+                                                    </table>
+                                                    <div class="alert-msg"></div>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                              <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2">
                                                     <h5>17. Attachments (Witness statement, training
                                                         record, photo/sketch, division report etc)</h5>
                                                     <button type="button"
@@ -1901,579 +1890,580 @@
                                                         <i class="fas fa-plus"></i> Add
                                                     </button>
                                                 </div>
-                                            <div class="row AttachInfo table-responsive">
-                                                <table class="table table-bordered AttachTable">
-                                                    <tbody>
-                                                        @if ($details['attachAllDetail']->isNotEmpty())
-                                                            @php
-                                                            $n = isset($details['attachAllDetail'])
-                                                            ? count($details['attachAllDetail'])
-                                                            : 1;
-                                                            @endphp
-                                                            @for ($i = 0; $i < $n; $i++)
+                                                <div class="row AttachInfo table-responsive">
+                                                    <table class="table table-bordered AttachTable">
+                                                        <tbody>
+                                                            @if ($details['attachAllDetail']->isNotEmpty())
                                                                 @php
-                                                                    $showAsterisk = ($i == 0) ? '<span class="text-danger">*</span>' : '';
+                                                                    $n = isset($details['attachAllDetail'])
+                                                                        ? count($details['attachAllDetail'])
+                                                                        : 1;
                                                                 @endphp
-                                                                <tr id="RowAttach{{ $i }}">
-                                                                <td width="40%">
-                                                                <label>File {!! $showAsterisk !!}</label>
-                                                                    <div class="form-group form-input">
-                                                                        <div class="fileinput fileinput-new mb-0"
-                                                                            data-provides="fileinput">
-                                                                            @if (isset($details['attachAllDetail'][$i]['file_name']) && $details['attachAllDetail'][$i]['file_name'])
-                                                                            @if (in_array(strtolower($details['attachAllDetail'][$i]['file_ext']), ['jpg', 'jpeg', 'png', 'gif']))
-                                                                            <div class="fileinput-preview img-thumbnail"
-                                                                                data-trigger="fileinput"
-                                                                                style="width: 200px; height: 150px;">
-                                                                            <img src="{{ asset($details['attachAllDetail'][$i]['file_path'] . '/' . $details['attachAllDetail'][$i]['file_name']) }}"
-                                                                                class="img-fluid" />
+                                                                @for ($i = 0; $i < $n; $i++)
+                                                                    @php
+                                                                        $showAsterisk =
+                                                                            $i == 0
+                                                                                ? '<span class="text-danger">*</span>'
+                                                                                : '';
+                                                                    @endphp
+                                                                    <tr id="RowAttach{{ $i }}">
+                                                                        <td width="40%">
+                                                                            <label>File {!! $showAsterisk !!}</label>
+                                                                            <div class="form-group form-input">
+                                                                                <div class="fileinput fileinput-new mb-0"
+                                                                                    data-provides="fileinput">
+                                                                                    @if (isset($details['attachAllDetail'][$i]['file_name']) && $details['attachAllDetail'][$i]['file_name'])
+                                                                                        @if (in_array(strtolower($details['attachAllDetail'][$i]['file_ext']), ['jpg', 'jpeg', 'png', 'gif']))
+                                                                                            <div class="fileinput-preview img-thumbnail"
+                                                                                                data-trigger="fileinput"
+                                                                                                style="width: 200px; height: 150px;">
+                                                                                                <img src="{{ asset($details['attachAllDetail'][$i]['file_path'] . '/' . $details['attachAllDetail'][$i]['file_name']) }}"
+                                                                                                    class="img-fluid" />
 
-                                                                            </div>
-                                                                            @else
-                                                                            <div class="fileinput-preview img-thumbnail"
-                                                                                data-trigger="fileinput"
-                                                                                style="width: 200px; height: 150px;">
-                                                                                <img src="{{ asset('assets/images/photo.png') }}"
-                                                                                    class="img-fluid" />
+                                                                                            </div>
+                                                                                        @else
+                                                                                            <div class="fileinput-preview img-thumbnail"
+                                                                                                data-trigger="fileinput"
+                                                                                                style="width: 200px; height: 150px;">
+                                                                                                <img src="{{ asset('assets/images/photo.png') }}"
+                                                                                                    class="img-fluid" />
 
-                                                                            </div>
-                                                                            <div class="mt-2">
-                                                                                    <a target="_blank"
-                                                                                        href="{{ asset($details['attachAllDetail'][$i]['file_path'] . '/' . $details['attachAllDetail'][$i]['file_name']) }}"
-                                                                                        class="btn btn-sm btn-info">
+                                                                                            </div>
+                                                                                            <div class="mt-2">
+                                                                                                <a target="_blank"
+                                                                                                    href="{{ asset($details['attachAllDetail'][$i]['file_path'] . '/' . $details['attachAllDetail'][$i]['file_name']) }}"
+                                                                                                    class="btn btn-sm btn-info">
 
-                                                                                        View PDF File
-                                                                                    </a>
+                                                                                                    View PDF File
+                                                                                                </a>
+                                                                                            </div>
+                                                                                        @endif
+                                                                                    @else
+                                                                                        <div class="fileinput-preview img-thumbnail"
+                                                                                            data-trigger="fileinput"
+                                                                                            style="width: 200px; height: 150px;">
+                                                                                            <img src="{{ asset('assets/images/photo.png') }}"
+                                                                                                class="img-fluid" />
+                                                                                        </div>
+                                                                                    @endif
+                                                                                    <div class="mt-2">
+                                                                                        <span class="btn-file"
+                                                                                            style="display: inline-block;">
+                                                                                            <span
+                                                                                                class="btn btn-sm btn-primary fileinput-new">
+                                                                                                <i
+                                                                                                    class="fas fa-upload"></i>
+                                                                                                Select File
+                                                                                            </span>
+                                                                                            <span
+                                                                                                class="btn btn-sm btn-warning fileinput-exists">
+                                                                                                <i
+                                                                                                    class="fas fa-sync-alt"></i>
+                                                                                                Change
+                                                                                            </span>
+                                                                                            <input type="file"
+                                                                                                accept="image/*,application/pdf"
+                                                                                                name="attachments[{{ $i }}][file]"
+                                                                                                class="form-control other_competency_certi">
+                                                                                        </span>
+                                                                                        @if (isset($details['attachAllDetail'][$i]['file_name']) && $details['attachAllDetail'][$i]['file_name'])
+                                                                                            <a href="#"
+                                                                                                class="btn btn-sm btn-danger fileinput-exists"
+                                                                                                data-dismiss="fileinput">
+                                                                                                Remove
+                                                                                            </a>
+                                                                                        @endif
+                                                                                    </div>
+                                                                                    <small
+                                                                                        class="form-text text-muted">Allowed
+                                                                                        types: JPG, PNG, PDF (Max
+                                                                                        2MB)</small>
+                                                                                    <span
+                                                                                        class="error fileuploaderror text-danger"></span>
                                                                                 </div>
-                                                                            @endif
-                                                                            @else
-                                                                            <div class="fileinput-preview img-thumbnail"
-                                                                                data-trigger="fileinput"
-                                                                                style="width: 200px; height: 150px;">
-                                                                                <img src="{{ asset('assets/images/photo.png') }}"
-                                                                                    class="img-fluid" />
+
+                                                                                <input type="hidden"
+                                                                                    name="attachments[{{ $i }}][file_name]"
+                                                                                    value="{{ $details['attachAllDetail'][$i]['file_name'] ?? '' }}">
+                                                                                <input type="hidden"
+                                                                                    name="attachments[{{ $i }}][file_path]"
+                                                                                    value="{{ $details['attachAllDetail'][$i]['file_path'] ?? '' }}">
+                                                                                <input type="hidden"
+                                                                                    name="attachments[{{ $i }}][file_size]"
+                                                                                    value="{{ $details['attachAllDetail'][$i]['file_size'] ?? '' }}">
+                                                                                <input type="hidden"
+                                                                                    name="attachments[{{ $i }}][file_ext]"
+                                                                                    value="{{ $details['attachAllDetail'][$i]['file_ext'] ?? '' }}">
+                                                                                <input type="hidden"
+                                                                                    name="attachments[{{ $i }}][invest_attachment_id]"
+                                                                                    value="{{ $details['attachAllDetail'][$i]['invest_attachment_id'] ?? '' }}">
                                                                             </div>
-                                                                            @endif
-                                                                            <div class="mt-2">
-                                                                                <span class="btn-file"
-                                                                                    style="display: inline-block;">
-                                                                                    <span
-                                                                                        class="btn btn-sm btn-primary fileinput-new">
-                                                                                        <i
-                                                                                            class="fas fa-upload"></i>
-                                                                                        Select File
-                                                                                    </span>
-                                                                                    <span
-                                                                                        class="btn btn-sm btn-warning fileinput-exists">
-                                                                                        <i
-                                                                                            class="fas fa-sync-alt"></i>
-                                                                                        Change
-                                                                                    </span>
-                                                                                    <input type="file"
-                                                                                        accept="image/*,application/pdf"
-                                                                                        name="attachments[{{ $i }}][file]"
-                                                                                        class="form-control other_competency_certi">
-                                                                                </span>
-                                                                                @if (isset($details['attachAllDetail'][$i]['file_name']) && $details['attachAllDetail'][$i]['file_name'])
-                                                                                <a href="#"
-                                                                                    class="btn btn-sm btn-danger fileinput-exists"
-                                                                                    data-dismiss="fileinput">
-                                                                                    Remove
-                                                                                </a>
-                                                                                @endif
-                                                                            </div>
-                                                                            <small
-                                                                                class="form-text text-muted">Allowed
-                                                                                types: JPG, PNG, PDF (Max
-                                                                                2MB)</small>
-                                                                            <span
-                                                                                class="error fileuploaderror text-danger"></span>
-                                                                        </div>
+                                                                        </td>
 
-                                                                        <input type="hidden"
-                                                                            name="attachments[{{ $i }}][file_name]"
-                                                                            value="{{ $details['attachAllDetail'][$i]['file_name'] ?? '' }}">
-                                                                        <input type="hidden"
-                                                                            name="attachments[{{ $i }}][file_path]"
-                                                                            value="{{ $details['attachAllDetail'][$i]['file_path'] ?? '' }}">
-                                                                        <input type="hidden"
-                                                                            name="attachments[{{ $i }}][file_size]"
-                                                                            value="{{ $details['attachAllDetail'][$i]['file_size'] ?? '' }}">
-                                                                        <input type="hidden"
-                                                                            name="attachments[{{ $i }}][file_ext]"
-                                                                            value="{{ $details['attachAllDetail'][$i]['file_ext'] ?? '' }}">
-                                                                        <input type="hidden"
-                                                                            name="attachments[{{ $i }}][invest_attachment_id]"
-                                                                            value="{{ $details['attachAllDetail'][$i]['invest_attachment_id'] ?? '' }}">
-                                                                    </div>
-                                                                </td>
+                                                                        <td width="50%">
+                                                                            <label>Description
+                                                                                {!! $showAsterisk !!}</label>
+                                                                            <textarea class="form-control" name="attachments[{{ $i }}][description]" rows="4"
+                                                                                placeholder="Enter file description...">{{ $details['attachAllDetail'][$i]['description'] ?? '' }}</textarea>
+                                                                            {{-- @dd($details['attachAllDetail']); --}}
+                                                                        </td>
 
-                                                                <td width="50%">
-                                                                    <label>Description {!! $showAsterisk !!}</label>
-                                                                    <textarea class="form-control" name="attachments[{{ $i }}][description]" rows="4"
-                                                                        placeholder="Enter file description...">{{ $details['attachAllDetail'][$i]['description'] ?? '' }}</textarea>
-                                                                    {{-- @dd($details['attachAllDetail']); --}}
-                                                                </td>
-
-                                                                <td width="10%" class="align-middle">
-                                                                    @if ($i == 0)
-                                                                    {{ ' - ' }}
-                                                                    @else
-                                                                    <a href="javascript:void(0);"
-                                                                        data-id="{{ $details['attachAllDetail'][$i]['invest_attachment_id'] }}"
-                                                                        data-row="{{ $i }}"
-                                                                        class="recordDelete_attach btn btn-danger btn-sm"
-                                                                        style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </a>
-                                                                    @endif
-                                                                </td>
-                                                                </tr>
+                                                                        <td width="10%" class="align-middle">
+                                                                            <a href="javascript:void(0);"
+                                                                                data-id="{{ $details['attachAllDetail'][$i]['invest_attachment_id'] }}"
+                                                                                data-row="{{ $i }}"
+                                                                                class="recordDelete_attach btn btn-danger btn-sm"
+                                                                                style="border-radius: 2px; padding: 5px 10px; cursor: pointer;">
+                                                                                <i class="fa fa-trash"></i>
+                                                                            </a>
+                                                                        </td>
+                                                                    </tr>
                                                                 @endfor
-                                                        @else
-                                                        <tr id="RowAttach0">
-                                                                <td width="40%">
-                                                                    <label>File <span
-                                                                            class="text-danger">*</span></label>
-                                                                    <div class="form-group form-input">
-                                                                        <div class="fileinput fileinput-new mb-0"
-                                                                            data-provides="fileinput">
-                                                                            <div class="fileinput-preview img-thumbnail"
-                                                                                data-trigger="fileinput"
-                                                                                style="width: 200px; height: 150px;">
-                                                                                <img src="{{ asset('assets/images/photo.png') }}"
-                                                                                    class="img-fluid" />
+                                                            @else
+                                                                <tr id="RowAttach0">
+                                                                    <td width="40%">
+                                                                        <label>File <span
+                                                                                class="text-danger">*</span></label>
+                                                                        <div class="form-group form-input">
+                                                                            <div class="fileinput fileinput-new mb-0"
+                                                                                data-provides="fileinput">
+                                                                                <div class="fileinput-preview img-thumbnail"
+                                                                                    data-trigger="fileinput"
+                                                                                    style="width: 200px; height: 150px;">
+                                                                                    <img src="{{ asset('assets/images/photo.png') }}"
+                                                                                        class="img-fluid" />
+                                                                                </div>
+                                                                                <div class="mt-2">
+                                                                                    <span class="btn-file"
+                                                                                        style="display: inline-block;">
+                                                                                        <span
+                                                                                            class="btn btn-sm btn-primary fileinput-new">
+                                                                                            <i class="fas fa-upload"></i>
+                                                                                            Select File
+                                                                                        </span>
+                                                                                        <span
+                                                                                            class="btn btn-sm btn-warning fileinput-exists">
+                                                                                            <i
+                                                                                                class="fas fa-sync-alt"></i>
+                                                                                            Change
+                                                                                        </span>
+                                                                                        <input type="file"
+                                                                                            accept="image/*,application/pdf"
+                                                                                            name="attachments[0][file]"
+                                                                                            class="form-control other_competency_certi"></span>
+                                                                                </div>
+                                                                                <small
+                                                                                    class="form-text text-muted">Allowed
+                                                                                    types: JPG, PNG, PDF (Max 2MB)</small>
+                                                                                <span
+                                                                                    class="error fileuploaderror text-danger"></span>
                                                                             </div>
-                                                                            <div class="mt-2">
-                                                                                <span class="btn-file"
-                                                                                    style="display: inline-block;">
-                                                                                    <span
-                                                                                        class="btn btn-sm btn-primary fileinput-new">
-                                                                                        <i class="fas fa-upload"></i>
-                                                                                        Select File
-                                                                                    </span>
-                                                                                    <span
-                                                                                        class="btn btn-sm btn-warning fileinput-exists">
-                                                                                        <i class="fas fa-sync-alt"></i>
-                                                                                        Change
-                                                                                    </span>
-                                                                                    <input type="file"
-                                                                                        accept="image/*,application/pdf"
-                                                                                        name="attachments[0][file]"
-                                                                                        class="form-control other_competency_certi"></span>
-                                                                            </div>
-                                                                            <small class="form-text text-muted">Allowed
-                                                                                types: JPG, PNG, PDF (Max 2MB)</small>
-                                                                            <span
-                                                                                class="error fileuploaderror text-danger"></span>
                                                                         </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td width="50%">
-                                                                    <label>Description <span
-                                                                            class="text-danger">*</span></label>
-                                                                    <textarea class="form-control" name="attachments[0][description]" rows="4"
-                                                                        placeholder="Enter file description..."></textarea>
-                                                                </td>
-                                                                <td width="10%" class="align-middle">
-                                                                    <!-- Delete button will be added dynamically for new rows -->
-                                                                </td>
-                                                            </tr>
-                                                        @endif
-                                                    </tbody>
-                                                </table>
+                                                                    </td>
+                                                                    <td width="50%">
+                                                                        <label>Description <span
+                                                                                class="text-danger">*</span></label>
+                                                                        <textarea class="form-control" name="attachments[0][description]" rows="4"
+                                                                            placeholder="Enter file description..."></textarea>
+                                                                    </td>
+                                                                    <td width="10%" class="align-middle">
+                                                                        <!-- Delete button will be added dynamically for new rows -->
+                                                                    </td>
+                                                                </tr>
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                               <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>18. This accident is avoidable ?</h5>
                                                 </div>
-                                            <div class="col-md-3">
-                                                <label>Was the accident avoidable?</label>
-                                                <div>
-                                                    <div class="form-check-inline">
-                                                        <input class="form-check-input accidentAvoid"
-                                                            type="radio" id="idaccidentAvoidY"
-                                                            value="Y" name="accidentAvoidab"
-                                                            {{ isset($details['IncidentInvestigationData']['accitent_avoidable']) &&
-                                                                    $details['IncidentInvestigationData']['accitent_avoidable'] == 'Y'
-                                                                        ? 'checked'
-                                                                        : '' }}>
-                                                        <label class="form-check-label" for="idaccidentAvoidY">
-                                                            Yes
-                                                        </label>
+                                                <div class="col-md-3">
+                                                    <label>Was the accident avoidable?</label>
+                                                    <div>
+                                                        <div class="form-check-inline">
+                                                            <input class="form-check-input accidentAvoid" type="radio"
+                                                                id="idaccidentAvoidY" value="Y"
+                                                                name="accidentAvoidab"
+                                                                {{ isset($details['IncidentInvestigationData']['accitent_avoidable']) &&
+                                                                $details['IncidentInvestigationData']['accitent_avoidable'] == 'Y'
+                                                                    ? 'checked'
+                                                                    : '' }}>
+                                                            <label class="form-check-label" for="idaccidentAvoidY">
+                                                                Yes
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check-inline">
+                                                            <input class="form-check-input accidentAvoid" type="radio"
+                                                                id="idaccidentAvoidN" value="N"
+                                                                name="accidentAvoidab"
+                                                                {{ isset($details['IncidentInvestigationData']['accitent_avoidable']) &&
+                                                                $details['IncidentInvestigationData']['accitent_avoidable'] == 'N'
+                                                                    ? 'checked'
+                                                                    : '' }}>
+                                                            <label class="form-check-label" for="idaccidentAvoidN">
+                                                                No
+                                                            </label>
+                                                        </div>
+                                                        <span class="error idtype1error"></span>
                                                     </div>
-                                                    <div class="form-check-inline">
-                                                        <input class="form-check-input accidentAvoid"
-                                                            type="radio" id="idaccidentAvoidN"
-                                                            value="N" name="accidentAvoidab"
-                                                            {{ isset($details['IncidentInvestigationData']['accitent_avoidable']) &&
-                                                                    $details['IncidentInvestigationData']['accitent_avoidable'] == 'N'
-                                                                        ? 'checked'
-                                                                        : '' }}>
-                                                        <label class="form-check-label" for="idaccidentAvoidN">
-                                                            No
-                                                        </label>
-                                                    </div>
-                                                    <span class="error idtype1error"></span>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <textarea class="form-control" name="accidentAvoidabdes" id="accidentAvoidabdes"
+                                                        placeholder="Describe if avoidable...">{{ isset($details['IncidentInvestigationData']['accitent_avoidable']) ? $details['IncidentInvestigationData']['accitent_avoidable_des'] : '' }}</textarea>
                                                 </div>
                                             </div>
-                                            <div class="col-md-9">
-                                                <textarea class="form-control" name="accidentAvoidabdes" id="accidentAvoidabdes"
-                                                    placeholder="Describe if avoidable...">{{ isset($details['IncidentInvestigationData']['accitent_avoidable']) ? $details['IncidentInvestigationData']['accitent_avoidable_des'] : '' }}</textarea>
-                                            </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                              <div class="container-bg p-9">
+                                        <div>
+                                            <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                                <div class="container-bg p-9">
                                                     <h5>19. Proposed Action/Recommendation</h5>
                                                 </div>
-                                            <div class="col-md-12">
-                                                <textarea name="recommendation" id="recommendation" ckedit="ckeditor">{{ isset($details['IncidentInvestigationData']['invest_proposed_action']) ? $details['IncidentInvestigationData']['invest_proposed_action'] : '' }}</textarea>
+                                                <div class="col-md-12">
+                                                    <textarea name="recommendation" id="recommendation" ckedit="ckeditor">{{ isset($details['IncidentInvestigationData']['invest_proposed_action']) ? $details['IncidentInvestigationData']['invest_proposed_action'] : '' }}</textarea>
+                                                </div>
                                             </div>
                                         </div>
+                                        @if (
+                                            $inc_nodif_data->ins_app_status == 7 ||
+                                                $inc_nodif_data->ins_app_status == 5 ||
+                                                $inc_nodif_data->ins_app_status == 0 ||
+                                                $inc_nodif_data->ins_app_status == null)
+                                            <hr>
+                                            <div class="submit-button text-center">
+
+                                                <input type="hidden" name="SUMBIT_PROCESS" id="SUMBIT_PROCESS"
+                                                    value="1">
+
+                                                <input class="form-control STATUS_PROCESS" type="hidden"
+                                                    value="" name="STATUS_PROCESS" id="STATUS_PROCESS" />
+
+                                                {{-- Submit Button --}}
+                                                <x-button-submit class="submit submit-buttons" value="1"
+                                                    attr_sub="1"></x-button-submit>
+
+                                                {{-- Draft Button --}}
+                                                <button type="button" id="drafted" value="0" attr_drft="0"
+                                                    class="btn btn-info submit-buttons">
+                                                    {{ __('common.draft') }}
+                                                </button>
+
+                                            </div>
+                                        @endif
                                     </div>
+                                </form>
+
                                 @if (
-                                    $inc_nodif_data->ins_app_status == 7 || 
-                                    $inc_nodif_data->ins_app_status == 5 || 
-                                    $inc_nodif_data->ins_app_status == 0 || 
-                                    $inc_nodif_data->ins_app_status == null
-                                )
-                                <hr>
-                                <div class="submit-button text-center">
-
-                                    <input type="hidden" name="SUMBIT_PROCESS" id="SUMBIT_PROCESS" value="1">
-
-                                    <input class="form-control STATUS_PROCESS" 
-                                        type="hidden"
-                                        value=""
-                                        name="STATUS_PROCESS" 
-                                        id="STATUS_PROCESS" />
-
-                                    {{-- Submit Button --}}
-                                    <x-button-submit class="submit submit-buttons" value="1" attr_sub="1"></x-button-submit>
-
-                                    {{-- Draft Button --}}
-                                    <button type="button" id="drafted" value="0" attr_drft="0"
-                                        class="btn btn-info submit-buttons">
-                                        {{ __('common.draft') }}
-                                    </button>
-
-                                </div>
-                                @endif
-                                </div>
-                            </form>
-
-                            @if (
-                            ($inc_nodif_data->ins_app_status != 7 &&
-                            $inc_nodif_data->ins_app_status != 5 &&
-                            $inc_nodif_data->ins_app_status != 12 &&
-                            in_array((int) $user_type, $IncidentPermission['reviewer'])) ||
-                            in_array((int) $user_type, $IncidentPermission['verifier']) ||
-                            in_array((int) $user_type, $IncidentPermission['approve_final']) ||
-                            in_array((int) $user_type, $IncidentPermission['view_supadmin']))
-                            <form method="POST" id="atarview"
-                                action="{{ admin_url('incident/investigation/investSaveReview') }}"
-                                enctype="multipart/form-data">
-                                @csrf
-                                <input type="hidden" name="incident_id" id="incident_id"
-                                    class="form-control" value="{{ $incident_id }}">
-                                <input type="hidden" name="incident_investigation_id"
-                                    id="incident_investigation_id" class="form-control"
-                                    value="{{ $incident_investigation_id }}">
-                                @if (in_array((int) $user_type, $IncidentPermission['reviewer']) ||
-                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
-                                <div>
-                                    <div class="card reviewed row g-3 border rounded m-2 p-2 pb-4 d-none">
-                                           <div class="container-bg p-9">
-                                                    <h5>Reviewed By</h5>
-                                                </div>
-                                        <div id="section_20" class="collapse multi-collapse show"
-                                            data-parent="#accordion">
-                                            <div class="card-body">
-                                                <div class="row">
-                                                    <div class="col-md-3">
-                                                        <label>Name</label>
-                                                        <input type="text" readonly name="so_name"
-                                                            id='so_name' class="form-control"
-                                                            value="{{ getUsername($user_id) }}">
+                                    ($inc_nodif_data->ins_app_status != 7 &&
+                                        $inc_nodif_data->ins_app_status != 5 &&
+                                        $inc_nodif_data->ins_app_status != 12 &&
+                                        in_array((int) $user_type, $IncidentPermission['reviewer'])) ||
+                                        in_array((int) $user_type, $IncidentPermission['verifier']) ||
+                                        in_array((int) $user_type, $IncidentPermission['approve_final']) ||
+                                        in_array((int) $user_type, $IncidentPermission['view_supadmin']))
+                                    <form method="POST" id="atarview"
+                                        action="{{ admin_url('incident/investigation/investSaveReview') }}"
+                                        enctype="multipart/form-data">
+                                        @csrf
+                                        <input type="hidden" name="incident_id" id="incident_id"
+                                            class="form-control" value="{{ $incident_id }}">
+                                        <input type="hidden" name="incident_investigation_id"
+                                            id="incident_investigation_id" class="form-control"
+                                            value="{{ $incident_investigation_id }}">
+                                        @if (in_array((int) $user_type, $IncidentPermission['reviewer']) ||
+                                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
+                                            <div>
+                                                <div class="card reviewed row g-3 border rounded m-2 p-2 pb-4 d-none">
+                                                    <div class="container-bg p-9">
+                                                        <h5>Reviewed By</h5>
                                                     </div>
-                                                    <div class="col-md-3">
-                                                        <label>Employee ID</label>
-                                                        <input type="text" name="Revuserid"
-                                                            id="Revuserid" class="form-control"
-                                                            value="{{ $user->emp_id }}" readonly>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label>Designation</label>
-                                                        <input type="text" name="RevuserDes"
-                                                            id="RevuserDes" class="form-control"
-                                                            value="{{ getDesignationname($user->designation_id) }}"
-                                                            readonly>
-                                                        <input type="hidden" name="RevuserDes_id"
-                                                            id="RevuserDes_id" class="form-control"
-                                                            value="{{ $user->designation_id }}"
-                                                            readonly>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label>Date and Time</label>
-                                                        <input type="text" name="RevCurrentDate"
-                                                            id="RevCurrentDate" class="form-control"
-                                                            value="{{ Displaydatetimeformat(now()) }}"
-                                                            readonly>
-                                                    </div>
-                                                </div>
+                                                    <div id="section_20" class="collapse multi-collapse show"
+                                                        data-parent="#accordion">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-md-3">
+                                                                    <label>Name</label>
+                                                                    <input type="text" readonly name="so_name"
+                                                                        id='so_name' class="form-control"
+                                                                        value="{{ getUsername($user_id) }}">
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Employee ID</label>
+                                                                    <input type="text" name="Revuserid"
+                                                                        id="Revuserid" class="form-control"
+                                                                        value="{{ $user->emp_id }}" readonly>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Designation</label>
+                                                                    <input type="text" name="RevuserDes"
+                                                                        id="RevuserDes" class="form-control"
+                                                                        value="{{ getDesignationname($user->designation_id) }}"
+                                                                        readonly>
+                                                                    <input type="hidden" name="RevuserDes_id"
+                                                                        id="RevuserDes_id" class="form-control"
+                                                                        value="{{ $user->designation_id }}" readonly>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Date and Time</label>
+                                                                    <input type="text" name="RevCurrentDate"
+                                                                        id="RevCurrentDate" class="form-control"
+                                                                        value="{{ Displaydatetimeformat(now()) }}"
+                                                                        readonly>
+                                                                </div>
+                                                            </div>
 
-                                                <div class="row mt-3">
-                                                    <div class="col-md-12">
-                                                        <label>Remark <span
-                                                                class="text-danger">*</span></label>
-                                                        <textarea name="reviewdBy" id="reviewdBy" class="form-control" rows="3"></textarea>
-                                                    </div>
+                                                            <div class="row mt-3">
+                                                                <div class="col-md-12">
+                                                                    <label>Remark <span
+                                                                            class="text-danger">*</span></label>
+                                                                    <textarea name="reviewdBy" id="reviewdBy" class="form-control" rows="3"></textarea>
+                                                                </div>
 
-                                                    <div class="col-md-9 mt-3">
-                                                        <div class="form-check form-check-inline">
-                                                            <input class="form-check-input ReviewAccept"
-                                                                type="radio" id="idReviewAcceptA"
-                                                                value="A" name="ReviewAcpRej">
-                                                            <label class="form-check-label"
-                                                                for="idReviewAcceptA">Review
-                                                                Accept</label>
+                                                                <div class="col-md-9 mt-3">
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input class="form-check-input ReviewAccept"
+                                                                            type="radio" id="idReviewAcceptA"
+                                                                            value="A" name="ReviewAcpRej">
+                                                                        <label class="form-check-label"
+                                                                            for="idReviewAcceptA">Review
+                                                                            Accept</label>
+                                                                    </div>
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input class="form-check-input ReviewReject"
+                                                                            type="radio" id="idReviewRejectR"
+                                                                            value="R" name="ReviewAcpRej">
+                                                                        <label class="form-check-label"
+                                                                            for="idReviewRejectR">Review
+                                                                            Reject</label>
+                                                                    </div>
+                                                                    <span
+                                                                        class="error eventReviewAcceptError text-danger"></span>
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                        <div class="form-check form-check-inline">
-                                                            <input class="form-check-input ReviewReject"
-                                                                type="radio" id="idReviewRejectR"
-                                                                value="R" name="ReviewAcpRej">
-                                                            <label class="form-check-label"
-                                                                for="idReviewRejectR">Review
-                                                                Reject</label>
-                                                        </div>
-                                                        <span
-                                                            class="error eventReviewAcceptError text-danger"></span>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                @endif
-                                @if (in_array((int) $user_type, $IncidentPermission['verifier']) ||
-                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
-                                <div>
-                                    <div class="card verified row g-3 border rounded m-2 p-2 pb-4 d-none">
-                                             <div class="container-bg p-9">
-                                                    <h5>Verified By</h5>
-                                                </div>
-                                        <div id="section_21" class="collapse multi-collapse show"
-                                            data-parent="#accordion">
-                                            <div class="card-body">
-                                                <div class="row">
-                                                    <div class="col-md-3">
-                                                        <label>Name</label>
-                                                        <input type="text" readonly name="so_name"
-                                                            id='so_name' class="form-control"
-                                                            value="{{ getUsername($user_id) }}">
+                                        @endif
+                                        @if (in_array((int) $user_type, $IncidentPermission['verifier']) ||
+                                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
+                                            <div>
+                                                <div class="card verified row g-3 border rounded m-2 p-2 pb-4 d-none">
+                                                    <div class="container-bg p-9">
+                                                        <h5>Verified By</h5>
                                                     </div>
-                                                    <div class="col-md-3">
-                                                        <label>Employee ID</label>
-                                                        <input type="text" name="Revuserid"
-                                                            id="Revuserid" class="form-control"
-                                                            value="{{ $user->emp_id }}" readonly>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label>Designation</label>
-                                                        <input type="text" name="RevuserDes"
-                                                            id="RevuserDes" class="form-control"
-                                                            value="{{ getDesignationname($user->designation_id) }}"
-                                                            readonly>
-                                                        <input type="hidden" name="RevuserDes_id"
-                                                            id="RevuserDes_id" class="form-control"
-                                                            value="{{ $user->designation_id }}"
-                                                            readonly>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label>Date and Time</label>
-                                                        <input type="text" name="RevCurrentDate"
-                                                            id="RevCurrentDate" class="form-control"
-                                                            value="{{ Displaydatetimeformat(now()) }}"
-                                                            readonly>
-                                                    </div>
-                                                </div>
+                                                    <div id="section_21" class="collapse multi-collapse show"
+                                                        data-parent="#accordion">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-md-3">
+                                                                    <label>Name</label>
+                                                                    <input type="text" readonly name="so_name"
+                                                                        id='so_name' class="form-control"
+                                                                        value="{{ getUsername($user_id) }}">
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Employee ID</label>
+                                                                    <input type="text" name="Revuserid"
+                                                                        id="Revuserid" class="form-control"
+                                                                        value="{{ $user->emp_id }}" readonly>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Designation</label>
+                                                                    <input type="text" name="RevuserDes"
+                                                                        id="RevuserDes" class="form-control"
+                                                                        value="{{ getDesignationname($user->designation_id) }}"
+                                                                        readonly>
+                                                                    <input type="hidden" name="RevuserDes_id"
+                                                                        id="RevuserDes_id" class="form-control"
+                                                                        value="{{ $user->designation_id }}" readonly>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Date and Time</label>
+                                                                    <input type="text" name="RevCurrentDate"
+                                                                        id="RevCurrentDate" class="form-control"
+                                                                        value="{{ Displaydatetimeformat(now()) }}"
+                                                                        readonly>
+                                                                </div>
+                                                            </div>
 
-                                                <div class="row mt-3">
-                                                    <div class="col-md-12">
-                                                        <label for="verifiedBy">Remark <span class="text-danger">*</span></label>
-                                                        <textarea name="verifiedBy" id="verifiedBy" class="form-control" rows="3" cols="40"></textarea>
-                                                    </div>
-                                                </div>
+                                                            <div class="row mt-3">
+                                                                <div class="col-md-12">
+                                                                    <label for="verifiedBy">Remark <span
+                                                                            class="text-danger">*</span></label>
+                                                                    <textarea name="verifiedBy" id="verifiedBy" class="form-control" rows="3" cols="40"></textarea>
+                                                                </div>
+                                                            </div>
 
-                                                <div class="row mt-3">
-                                                    <div class="col-md-9">
-                                                        <div class="form-check form-check-inline">
-                                                            <input class="form-check-input VerifiedAccept"
-                                                                type="radio" id="idVerifiedAcceptA"
-                                                                value="A" name="VerifiedAcpRej">
-                                                            <label class="form-check-label"
-                                                                for="idVerifiedAcceptA">Verify
-                                                                Accept</label>
+                                                            <div class="row mt-3">
+                                                                <div class="col-md-9">
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input class="form-check-input VerifiedAccept"
+                                                                            type="radio" id="idVerifiedAcceptA"
+                                                                            value="A" name="VerifiedAcpRej">
+                                                                        <label class="form-check-label"
+                                                                            for="idVerifiedAcceptA">Verify
+                                                                            Accept</label>
+                                                                    </div>
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input class="form-check-input VerifiedReject"
+                                                                            type="radio" id="idVerifiedRejectR"
+                                                                            value="R" name="VerifiedAcpRej">
+                                                                        <label class="form-check-label"
+                                                                            for="idVerifiedRejectR">Revert</label>
+                                                                    </div>
+                                                                    <span class="error eventVerifiedAcceptError"></span>
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                        <div class="form-check form-check-inline">
-                                                            <input class="form-check-input VerifiedReject"
-                                                                type="radio" id="idVerifiedRejectR"
-                                                                value="R" name="VerifiedAcpRej">
-                                                            <label class="form-check-label"
-                                                                for="idVerifiedRejectR">Revert</label>
-                                                        </div>
-                                                        <span
-                                                            class="error eventVerifiedAcceptError"></span>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                @endif
-                                @if (in_array((int) $user_type, $IncidentPermission['approve_final']) ||
-                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
-                                <div>
-                                    <div class="card approved row g-3 border rounded m-2 p-2 pb-4 d-none">
-                                          <div class="container-bg p-9">
-                                                    <h5> Approved By</h5>
-                                                </div>
-                                        <div id="section_22" class="collapse multi-collapse show"
-                                            data-parent="#accordion">
-                                            <div class="card-body">
-                                                <div class="row">
-                                                    <div class="col-md-3">
-                                                        <label>Name</label>
-                                                        <input type="text" readonly name="so_name"
-                                                            id='so_name' class="form-control"
-                                                            value="{{ getUsername($user_id) }}">
+                                        @endif
+                                        @if (in_array((int) $user_type, $IncidentPermission['approve_final']) ||
+                                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
+                                            <div>
+                                                <div class="card approved row g-3 border rounded m-2 p-2 pb-4 d-none">
+                                                    <div class="container-bg p-9">
+                                                        <h5> Approved By</h5>
                                                     </div>
-                                                    <div class="col-md-3">
-                                                        <label>Employee ID</label>
-                                                        <input type="text" name="Revuserid"
-                                                            id="Revuserid" class="form-control"
-                                                            value="{{ $user->emp_id }}" readonly>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label>Designation</label>
-                                                        <input type="text" name="RevuserDes"
-                                                            id="RevuserDes" class="form-control"
-                                                            value="{{ getDesignationname($user->designation_id) }}"
-                                                            readonly>
-                                                        <input type="hidden" name="RevuserDes_id"
-                                                            id="RevuserDes_id" class="form-control"
-                                                            value="{{ $user->designation_id }}"
-                                                            readonly>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label>Date and Time</label>
-                                                        <input type="text" name="RevCurrentDate"
-                                                            id="RevCurrentDate" class="form-control"
-                                                            value="{{ Displaydatetimeformat(now()) }}"
-                                                            readonly>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-12 mt-3">
-                                                        <label>Remark <span
-                                                                class="text-danger">*</span></label>
-                                                        <textarea name="approvedBy" id="approvedBy" class="form-control" rows="3" cols="40"></textarea>
-                                                    </div>
+                                                    <div id="section_22" class="collapse multi-collapse show"
+                                                        data-parent="#accordion">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-md-3">
+                                                                    <label>Name</label>
+                                                                    <input type="text" readonly name="so_name"
+                                                                        id='so_name' class="form-control"
+                                                                        value="{{ getUsername($user_id) }}">
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Employee ID</label>
+                                                                    <input type="text" name="Revuserid"
+                                                                        id="Revuserid" class="form-control"
+                                                                        value="{{ $user->emp_id }}" readonly>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Designation</label>
+                                                                    <input type="text" name="RevuserDes"
+                                                                        id="RevuserDes" class="form-control"
+                                                                        value="{{ getDesignationname($user->designation_id) }}"
+                                                                        readonly>
+                                                                    <input type="hidden" name="RevuserDes_id"
+                                                                        id="RevuserDes_id" class="form-control"
+                                                                        value="{{ $user->designation_id }}" readonly>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <label>Date and Time</label>
+                                                                    <input type="text" name="RevCurrentDate"
+                                                                        id="RevCurrentDate" class="form-control"
+                                                                        value="{{ Displaydatetimeformat(now()) }}"
+                                                                        readonly>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-md-12 mt-3">
+                                                                    <label>Remark <span
+                                                                            class="text-danger">*</span></label>
+                                                                    <textarea name="approvedBy" id="approvedBy" class="form-control" rows="3" cols="40"></textarea>
+                                                                </div>
 
-                                                    <div class="col-md-9 mt-2">
-                                                        <div class="form-check form-check-inline">
-                                                            <input class="form-check-input ApprovedAccept"
-                                                                type="radio" id="idApprovedAcceptA"
-                                                                value="A" name="ApprovedAcpRej">
-                                                            <label class="form-check-label"
-                                                                for="idApprovedAcceptA">Approve</label>
+                                                                <div class="col-md-9 mt-2">
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input class="form-check-input ApprovedAccept"
+                                                                            type="radio" id="idApprovedAcceptA"
+                                                                            value="A" name="ApprovedAcpRej">
+                                                                        <label class="form-check-label"
+                                                                            for="idApprovedAcceptA">Approve</label>
+                                                                    </div>
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input class="form-check-input ApprovedReject"
+                                                                            type="radio" id="idApprovedRejectR"
+                                                                            value="R" name="ApprovedAcpRej">
+                                                                        <label class="form-check-label"
+                                                                            for="idApprovedRejectR">Revert</label>
+                                                                    </div>
+                                                                    <span
+                                                                        class="error evenApprovedAcceptError text-danger"></span>
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                        <div class="form-check form-check-inline">
-                                                            <input class="form-check-input ApprovedReject"
-                                                                type="radio" id="idApprovedRejectR"
-                                                                value="R" name="ApprovedAcpRej">
-                                                            <label class="form-check-label"
-                                                                for="idApprovedRejectR">Revert</label>
-                                                        </div>
-                                                        <span
-                                                            class="error evenApprovedAcceptError text-danger"></span>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                @endif
+                                        @endif
 
-                                @if ($inc_nodif_data->ins_app_status != 5 && $inc_nodif_data->ins_app_status != 7 && $inc_nodif_data->ins_app_status != 12)
-                                <div class="form-group m-t-10 mb-2" style="text-align: center; d-none">
-                                    <div class="Approvesubmit">
-                                        <button type="submit" id="review_save" attr_sub="1"
-                                            class="btn btn-primary ">Submit</button>
-                                    </div>
-                                </div>
+                                        @if (
+                                            $inc_nodif_data->ins_app_status != 5 &&
+                                                $inc_nodif_data->ins_app_status != 7 &&
+                                                $inc_nodif_data->ins_app_status != 12)
+                                            <div class="form-group m-t-10 mb-2" style="text-align: center; d-none">
+                                                <div class="Approvesubmit">
+                                                    <button type="submit" id="review_save" attr_sub="1"
+                                                        class="btn btn-primary ">Submit</button>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </form>
                                 @endif
-                            </form>
-                            @endif
+                            </div>
                         </div>
                     </div>
                 </div>
+                <!--end row-->
             </div>
-            <!--end row-->
-        </div>
 
-        <!-- Injury Details Modal -->
+            <!-- Injury Details Modal -->
 
 
-        <div id="injury_model" class="modal  fade" role="dialog" data-keyboard="false" data-backdrop="static">
-            <div class="modal-dialog modal-lg">
+            <div id="injury_model" class="modal  fade" role="dialog" data-keyboard="false"
+                data-backdrop="static">
+                <div class="modal-dialog modal-lg">
 
-                <!-- Modal content-->
-                <div class="modal-content">
-                    <div class="modal-header panel-box-header" style="display: flex;justify-content: end">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header panel-box-header" style="display: flex;justify-content: end">
 
-                        <h4 class="modal-title panel-box-title" style="color:#000000 !important;"></h4>
-                        <button type="button" class="close" style="opacity: 1;"
-                            data-bs-dismiss="modal">&times;</button>
-                    </div>
-                    <div class="modal-body modal-pic ">
-                        <!-- model content here -->
-                        <!-- invetigation form start-->
-                        @php
-                        $is_ready_only = '';
-                        @endphp
-                        <form id="injuryform" autocomplete="off" enctype="multipart/form-data">
+                            <h4 class="modal-title panel-box-title" style="color:#000000 !important;"></h4>
+                            <button type="button" class="close" style="opacity: 1;"
+                                data-bs-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body modal-pic ">
+                            <!-- model content here -->
+                            <!-- invetigation form start-->
+                            @php
+                                $is_ready_only = '';
+                            @endphp
+                            <form id="injuryform" autocomplete="off" enctype="multipart/form-data">
 
 
-                            <input type="hidden" name="humanbodyinjury" id="humanbodyinjury1">
-                            <input type="hidden" name="humanbodyinjurylabel" id="humanbodyinjurylabel1">
-                            <input type="hidden" name="body_prim_id" id="body_prim_id" value="">
-                            <input type="hidden" name="injury_id" id="injury_id" value="">
-                            <input type="hidden" name="bodypartimage" id="bodypartimage">
-                            <div class="container-fluid1">
+                                <input type="hidden" name="humanbodyinjury" id="humanbodyinjury1">
+                                <input type="hidden" name="humanbodyinjurylabel" id="humanbodyinjurylabel1">
+                                <input type="hidden" name="body_prim_id" id="body_prim_id" value="">
+                                <input type="hidden" name="injury_id" id="injury_id" value="">
+                                <input type="hidden" name="bodypartimage" id="bodypartimage">
+                                <div class="container-fluid1">
 
-                                <div class="box-body1 box-group">
-                                    <div class="box">
+                                    <div class="box-body1 box-group">
+                                        <div class="box">
 
-                                        <!-- /.box-header -->
-                                        <div class="box-body">
+                                            <!-- /.box-header -->
+                                            <div class="box-body">
 
-                                            <div class="bodyparts">
-                                                <div class="row"
-                                                    style="{{ $is_ready_only == 1 ? 'pointer-events: none;' : '' }}">
-                                                    <div class="col-lg-12 col-md-12 col-sm-12">
-                                                        <input type="hidden" name="imgMapdata" id="imgMapdata1">
-                                                        <div class="img-content col-lg-4 col-md-4 col-sm-4"
-                                                            data-type='img-full'>
-                                                            <div class="img-map">
-                                                            </div>
-                                                            <!--Male total parts-->
-                                                            <script type="text/template" id="tmp-male">
+                                                <div class="bodyparts">
+                                                    <div class="row"
+                                                        style="{{ $is_ready_only == 1 ? 'pointer-events: none;' : '' }}">
+                                                        <div class="col-lg-12 col-md-12 col-sm-12">
+                                                            <input type="hidden" name="imgMapdata" id="imgMapdata1">
+                                                            <div class="img-content col-lg-4 col-md-4 col-sm-4"
+                                                                data-type='img-full'>
+                                                                <div class="img-map">
+                                                                </div>
+                                                                <!--Male total parts-->
+                                                                <script type="text/template" id="tmp-male">
                                                                 <div class="img-wrap male">
                                                   <div class="canvas">
                                                   <canvas id='image1_canvas'></canvas>
@@ -2558,10 +2548,10 @@
                                                                         coords="218,338,213,346,213,351,217,356,225,356,229,351,224,342" />
                                                   </map>
                                                   </div></script>
-                                                            <!--male total parts -->
+                                                                <!--male total parts -->
 
-                                                            <!--female total parts -->
-                                                            <script type="text/template" id="tmp-female">
+                                                                <!--female total parts -->
+                                                                <script type="text/template" id="tmp-female">
                                                                 <div class="img-wrap female" >
                                                   <div class="canvas">
                                                   <canvas id='image1_canvas'></canvas>
@@ -2624,82 +2614,104 @@
                                                   </map>
                                                   </div>
                                               </script>
-                                                            <!--female total parts -->
+                                                                <!--female total parts -->
 
-                                                        </div>
-                                                        <div class="img-sgl-content col-lg-4 col-md-4 col-sm-4"
-                                                            data-type='img-full'>
+                                                            </div>
+                                                            <div class="img-sgl-content col-lg-4 col-md-4 col-sm-4"
+                                                                data-type='img-full'>
 
-                                                            <div class="image-container">
-                                                                <div class="img-map-parts">
-                                                                    <!--male otheer parts -->
-                                                                    <div class="parts male-foot-right">
-                                                                        <h4>Foot Right</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/male/front/Right-Foot.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="foot-right"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Right Finger 1"
-                                                                                data-map='foot-right-finger1' shape="poly"
-                                                                                coords="599,779,604,796,591,823,586,844,592,868,605,883,616,890,631,897,648,898,667,895,678,886,692,878,701,861,701,845,700,814,701,789,702,764,705,747,703,737" />
-                                                                            <area alt="" title="Right Finger 2"
-                                                                                data-map='foot-right-finger2' shape="poly"
-                                                                                coords="506,779,503,808,496,835,487,868,486,885,493,898,505,904,525,902,549,892,565,860,568,845,573,818,590,784,593,779" />
-                                                                            <area alt="" title="Right Finger 3"
-                                                                                data-map='foot-right-finger3' shape="poly"
-                                                                                coords="444,757,430,793,415,832,410,859,417,874,444,877,466,867,478,829,491,796,502,779" />
-                                                                            <area alt="" title="Right Finger 4"
-                                                                                data-map='foot-right-finger4' shape="poly"
-                                                                                coords="403,731,416,740,440,756,434,776,426,794,416,812,407,835,390,846,374,843,362,833,359,816,367,792" />
-                                                                            <area alt="" title="Right Finger 5"
-                                                                                data-map='foot-right-finger5' shape="poly"
-                                                                                coords="373,687,404,730,378,765,361,780,344,777,333,756,339,732" />
-                                                                        </map>
-                                                                    </div>
+                                                                <div class="image-container">
+                                                                    <div class="img-map-parts">
+                                                                        <!--male otheer parts -->
+                                                                        <div class="parts male-foot-right">
+                                                                            <h4>Foot Right</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/male/front/Right-Foot.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112'
+                                                                                data-map="foot-right"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt=""
+                                                                                    title="Right Finger 1"
+                                                                                    data-map='foot-right-finger1'
+                                                                                    shape="poly"
+                                                                                    coords="599,779,604,796,591,823,586,844,592,868,605,883,616,890,631,897,648,898,667,895,678,886,692,878,701,861,701,845,700,814,701,789,702,764,705,747,703,737" />
+                                                                                <area alt=""
+                                                                                    title="Right Finger 2"
+                                                                                    data-map='foot-right-finger2'
+                                                                                    shape="poly"
+                                                                                    coords="506,779,503,808,496,835,487,868,486,885,493,898,505,904,525,902,549,892,565,860,568,845,573,818,590,784,593,779" />
+                                                                                <area alt=""
+                                                                                    title="Right Finger 3"
+                                                                                    data-map='foot-right-finger3'
+                                                                                    shape="poly"
+                                                                                    coords="444,757,430,793,415,832,410,859,417,874,444,877,466,867,478,829,491,796,502,779" />
+                                                                                <area alt=""
+                                                                                    title="Right Finger 4"
+                                                                                    data-map='foot-right-finger4'
+                                                                                    shape="poly"
+                                                                                    coords="403,731,416,740,440,756,434,776,426,794,416,812,407,835,390,846,374,843,362,833,359,816,367,792" />
+                                                                                <area alt=""
+                                                                                    title="Right Finger 5"
+                                                                                    data-map='foot-right-finger5'
+                                                                                    shape="poly"
+                                                                                    coords="373,687,404,730,378,765,361,780,344,777,333,756,339,732" />
+                                                                            </map>
+                                                                        </div>
 
-                                                                    <div class="parts male-foot-left">
-                                                                        <h4>Foot Left</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/male/front/left-foot-01.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="foot-left"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Left Finger 1"
-                                                                                data-map='foot-left-finger1' shape="poly"
-                                                                                coords="336,737,442,777,438,787,441,796,447,810,456,835,447,868,432,887,396,897,369,892,358,881,347,866,343,850" />
-                                                                            <area alt="" title="Left Finger 2"
-                                                                                data-map='foot-left-finger2' shape="poly"
-                                                                                coords="443,780,459,788,466,813,471,834,478,861,488,887,501,896,526,903,540,903,549,894,558,877,554,857,545,831,541,811,537,799,537,777" />
-                                                                            <area alt="" title="Left Finger 3"
-                                                                                data-map='foot-left-finger3' shape="poly"
-                                                                                coords="540,779,598,756,618,798,627,835,637,861,622,874,596,876,582,872,574,868,553,801" />
-                                                                            <area alt="" title="Left Finger 4"
-                                                                                data-map='foot-left-finger4' shape="poly"
-                                                                                coords="598,760,636,730,660,766,674,788,684,808,683,821,680,836,666,844,645,847,632,830" />
-                                                                            <area alt="" title="Left Finger 5"
-                                                                                data-map='foot-left-finger5' shape="poly"
-                                                                                coords="642,730,667,686,689,718,704,739,708,759,703,776,688,779,674,779,657,756" />
-                                                                        </map>
-                                                                    </div>
+                                                                        <div class="parts male-foot-left">
+                                                                            <h4>Foot Left</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/male/front/left-foot-01.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112'
+                                                                                data-map="foot-left"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt=""
+                                                                                    title="Left Finger 1"
+                                                                                    data-map='foot-left-finger1'
+                                                                                    shape="poly"
+                                                                                    coords="336,737,442,777,438,787,441,796,447,810,456,835,447,868,432,887,396,897,369,892,358,881,347,866,343,850" />
+                                                                                <area alt=""
+                                                                                    title="Left Finger 2"
+                                                                                    data-map='foot-left-finger2'
+                                                                                    shape="poly"
+                                                                                    coords="443,780,459,788,466,813,471,834,478,861,488,887,501,896,526,903,540,903,549,894,558,877,554,857,545,831,541,811,537,799,537,777" />
+                                                                                <area alt=""
+                                                                                    title="Left Finger 3"
+                                                                                    data-map='foot-left-finger3'
+                                                                                    shape="poly"
+                                                                                    coords="540,779,598,756,618,798,627,835,637,861,622,874,596,876,582,872,574,868,553,801" />
+                                                                                <area alt=""
+                                                                                    title="Left Finger 4"
+                                                                                    data-map='foot-left-finger4'
+                                                                                    shape="poly"
+                                                                                    coords="598,760,636,730,660,766,674,788,684,808,683,821,680,836,666,844,645,847,632,830" />
+                                                                                <area alt=""
+                                                                                    title="Left Finger 5"
+                                                                                    data-map='foot-left-finger5'
+                                                                                    shape="poly"
+                                                                                    coords="642,730,667,686,689,718,704,739,708,759,703,776,688,779,674,779,657,756" />
+                                                                            </map>
+                                                                        </div>
 
-                                                                    <div class="parts male-face">
-                                                                        <h4>Head</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/male/front/male-face.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="head"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Left skull"
+                                                                        <div class="parts male-face">
+                                                                            <h4>Head</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/male/front/male-face.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112' data-map="head"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt="" title="Left skull"
                                                                                     shape="poly" data-map="A"
                                                                                     coords="408,120,306,121,279,119,258,120,249,121,250,78,249,25,282,26,302,32,323,37,352,49,375,66,394,84,403,106" />
                                                                                 <area alt="" title="Right Skull"
@@ -2709,18 +2721,21 @@
                                                                                     title="Left Forehead" shape="poly"
                                                                                     data-map="C"
                                                                                     coords="250,121,406,122,417,151,417,172,415,198,409,206,310,206,250,208" />
-                                                                                <area alt="" title="Right Forehead"
+                                                                                <area alt=""
+                                                                                    title="Right Forehead"
                                                                                     shape="poly" data-map="D"
                                                                                     coords="250,121,250,208,89,207,82,176,82,156,88,130,89,121" />
                                                                                 <area alt=""
-                                                                                    title="Bridge of Nose" shape="poly"
-                                                                                    data-map="E"
+                                                                                    title="Bridge of Nose"
+                                                                                    shape="poly" data-map="E"
                                                                                     coords="250,239,210,309,287,310" />
-                                                                                <area alt="" title="Right Eyebrow"
-                                                                                    shape="poly" data-map="F"
+                                                                                <area alt=""
+                                                                                    title="Right Eyebrow" shape="poly"
+                                                                                    data-map="F"
                                                                                     coords="102,243,248,242,250,206,127,207,89,207,90,214,97,217,103,225" />
-                                                                                <area alt="" title="Left Eyebrow"
-                                                                                    shape="poly" data-map="G"
+                                                                                <area alt=""
+                                                                                    title="Left Eyebrow" shape="poly"
+                                                                                    data-map="G"
                                                                                     coords="386,243,250,242,250,206,410,206,406,218,398,233,390,243" />
                                                                                 <area alt="" id="test"
                                                                                     title="Right Eye" shape="poly"
@@ -2735,8 +2750,9 @@
                                                                                 <area alt="" title="Mouth"
                                                                                     shape="poly" data-map="K"
                                                                                     coords="173,382,322,381,338,411,158,413" />
-                                                                                <area alt="" title="Right Cheeks"
-                                                                                    shape="poly" data-map="L"
+                                                                                <area alt=""
+                                                                                    title="Right Cheeks" shape="poly"
+                                                                                    data-map="L"
                                                                                     coords="145,435,217,296,104,296,102,330,108,352,113,365,115,380,115,398,118,412,134,429" />
                                                                                 <area alt="" title="Left Cheeks"
                                                                                     shape="poly" data-map="M"
@@ -2756,343 +2772,421 @@
                                                                                 <area alt="" title="Chin"
                                                                                     shape="poly" data-map="R"
                                                                                     coords="159,443,249,442,333,442,318,454,302,466,287,471,258,474,237,474,205,474,196,472,177,462,164,451,158,446" />
-                                                                        </map>
+                                                                            </map>
+                                                                        </div>
+
+                                                                        <div class="parts male-hand-right">
+                                                                            <h4>Right Hand</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/male/front/male-right-hand.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112'
+                                                                                data-map="hand-right"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt="" title="Right Palm"
+                                                                                    data-map='hand-right-palm'
+                                                                                    shape="poly"
+                                                                                    coords="383,283,384,269,384,256,384,250,382,235,382,221,379,209,376,197,374,187,371,178,368,170,365,164,364,160,243,135,231,140,225,144,218,149,212,155,205,160,198,169,196,171,191,230,201,236,206,243,212,255,212,268,210,278,207,289,207,298,196,312,194,314,240,322,253,325,275,325,293,324,332,312,347,307,336,308,347,306" />
+                                                                                <area alt=""
+                                                                                    title="Right Thumb Finger"
+                                                                                    data-map='hand-right-thumb'
+                                                                                    shape="poly"
+                                                                                    coords="136,203,145,199,153,195,161,193,169,189,171,189,175,185,179,180,184,179,186,176,191,173,197,171,191,233,183,236,173,239,164,242,157,245,151,249,138,252,129,252,117,253,105,255,97,254,91,250,87,244,83,238,83,230,90,222,102,216,112,211,120,208,124,206" />
+                                                                                <area alt=""
+                                                                                    title="Right Index Finger"
+                                                                                    data-map='hand-right-index'
+                                                                                    shape="poly"
+                                                                                    coords="197,426,195,434,192,439,188,442,183,444,178,445,168,443,162,437,159,430,159,426,159,421,161,412,162,404,165,396,167,389,170,379,172,373,176,358,182,347,183,343,187,331,189,325,194,316,194,315,241,323,218,375,207,397,205,405,203,405" />
+                                                                                <area alt=""
+                                                                                    title="Right Middle Finger"
+                                                                                    data-map='hand-right-middle'
+                                                                                    shape="poly"
+                                                                                    coords="249,324,293,325,289,333,287,342,288,351,289,361,285,379,281,389,279,394,280,403,278,416,278,426,278,437,278,452,278,464,276,473,271,479,264,480,258,480,251,480,243,473,240,465,237,447,237,423,237,408,236,390,240,376,241,357" />
+                                                                                <area alt=""
+                                                                                    title="Right Ring Finger"
+                                                                                    data-map='hand-right-ring'
+                                                                                    shape="poly"
+                                                                                    coords="295,324,331,313,334,327,334,339,334,351,335,359,334,366,333,371,333,381,333,391,331,400,331,407,331,413,330,423,329,429,327,436,325,444,322,450,315,451,305,453,296,447,291,439,291,410,294,404,294,393,293,377,291,362,291,352,291,347" />
+                                                                                <area alt=""
+                                                                                    title="Right Little Finger"
+                                                                                    data-map='hand-right-little'
+                                                                                    shape="poly"
+                                                                                    coords="347,306,382,284,394,306,399,321,406,340,411,352,412,359,415,370,416,384,415,392,408,397,397,397,385,393,377,368,369,354,366,339,359,334" />
+
+                                                                            </map>
+                                                                        </div>
+
+                                                                        <div class="parts male-hand-left">
+                                                                            <h4>Left Hand</h4>
+                                                                            <img src=" {{ asset('assets/images/human_body_parts/male/front/malelefthand-01.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112'
+                                                                                data-map="hand-left"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt="" title="Left Palm"
+                                                                                    data-map='hand-left-palm'
+                                                                                    shape="poly"
+                                                                                    coords="130,158,258,132,269,135,277,141,284,146,291,152,297,158,304,166,305,168,312,232,301,234,297,240,291,252,290,257,293,280,296,298,309,317,260,326,251,326,205,327,165,314,150,308,112,285,110,260,112,231,115,209" />
+                                                                                <area alt=""
+                                                                                    title="Left Thumb Finger"
+                                                                                    data-map='hand-left-thumb'
+                                                                                    shape="poly"
+                                                                                    coords="311,233,304,168,318,174,327,181,331,186,346,191,361,197,367,201,380,205,392,210,405,216,413,219,419,224,422,228,423,235,421,241,415,249,411,253,397,255,371,253,345,243" />
+                                                                                <area alt=""
+                                                                                    title="Left Index Finger"
+                                                                                    data-map='hand-left-index'
+                                                                                    shape="poly"
+                                                                                    coords="261,325,309,318,317,333,319,343,321,348,324,353,328,364,337,393,339,404,343,416,345,430,343,440,340,446,333,450,319,452,309,444,307,434,299,413,293,399,279,368,274,362,261,330" />
+                                                                                <area alt=""
+                                                                                    title="Left Middle Finger"
+                                                                                    data-map='hand-left-middle'
+                                                                                    shape="poly"
+                                                                                    coords="252,325,256,342,257,351,259,361,261,372,261,381,264,391,264,400,264,408,264,418,264,426,264,438,262,454,262,465,257,480,249,488,235,490,225,483,221,474,220,454,220,432,219,416,219,401,220,397,216,390,213,382,211,368,211,358,211,349,211,342,210,334,208,328" />
+                                                                                <area alt=""
+                                                                                    title="Left Ring Finger"
+                                                                                    data-map='hand-left-ring'
+                                                                                    shape="poly"
+                                                                                    coords="203,327,205,336,207,343,208,354,208,364,206,372,206,385,206,394,205,403,205,411,206,422,207,434,207,444,206,452,203,455,199,458,193,460,187,461,181,461,174,457,171,450,169,438,169,431,166,425,166,416,166,408,163,396,164,387,165,379,163,371,164,367,163,364,162,356,162,349,163,339,163,331,164,320,167,315" />
+                                                                                <area alt=""
+                                                                                    title="Left Little Finger"
+                                                                                    data-map='hand-left-little'
+                                                                                    shape="poly"
+                                                                                    coords="113,284,151,309,143,322,137,336,132,342,129,345,129,351,126,360,120,369,118,378,114,386,109,396,105,401,98,404,91,404,82,402,78,395,76,385,82,358,95,323" />
+
+                                                                            </map>
+                                                                        </div>
+                                                                        <!--male other parts -->
+
+
+                                                                        <!--Female parts-->
+
+                                                                        <div class="parts female-foot-right">
+                                                                            <h4>Foot Right</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/rightfoot-01.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112'
+                                                                                data-map="foot-right"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt=""
+                                                                                    title="Right Finger 1"
+                                                                                    data-map='foot-right-finger1'
+                                                                                    shape="poly"
+                                                                                    coords="573,764,629,760,626,781,625,796,627,802,629,836,629,857,621,885,603,903,590,906,566,896,552,884,547,855,552,826" />
+                                                                                <area alt=""
+                                                                                    title="Right Finger 2"
+                                                                                    data-map='foot-right-finger2'
+                                                                                    shape="poly"
+                                                                                    coords="514,778,569,763,555,817,546,844,536,874,523,885,508,886,497,879,496,852" />
+                                                                                <area alt=""
+                                                                                    title="Right Finger 3"
+                                                                                    data-map='foot-right-finger3'
+                                                                                    shape="poly"
+                                                                                    coords="507,796,508,775,494,767,475,758,469,788,461,814,458,843,462,857,475,860,487,856,498,843" />
+                                                                                <area alt=""
+                                                                                    title="Right Finger 4"
+                                                                                    data-map='foot-right-finger4'
+                                                                                    shape="poly"
+                                                                                    coords="439,703,458,732,472,754,469,775,462,810,453,829,436,829,427,816,422,797" />
+                                                                                <area alt=""
+                                                                                    title="Right Finger 5"
+                                                                                    data-map='foot-right-finger5'
+                                                                                    shape="poly"
+                                                                                    coords="430,697,431,744,424,773,420,781,406,781,400,763,399,708,397,674,399,674" />
+                                                                            </map>
+                                                                        </div>
+                                                                        <div class="parts female-foot-left">
+                                                                            <h4>Foot Left</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/left-foot-01.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112'
+                                                                                data-map="foot-left"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt=""
+                                                                                    title="Left Finger 1"
+                                                                                    data-map='foot-left-finger1'
+                                                                                    shape="poly"
+                                                                                    coords="413,761,468,764,483,801,495,833,499,863,489,883,481,897,462,904,444,907,431,898,422,883,411,850,415,790" />
+                                                                                <area alt=""
+                                                                                    title="Left Finger 2"
+                                                                                    data-map='foot-left-finger2'
+                                                                                    shape="poly"
+                                                                                    coords="469,765,523,777,527,795,533,808,540,830,543,845,545,851,546,858,546,870,543,885,529,887,517,885,503,869,488,820" />
+                                                                                <area alt=""
+                                                                                    title="Left Finger 3"
+                                                                                    data-map='foot-left-finger3'
+                                                                                    shape="poly"
+                                                                                    coords="532,777,534,799,538,825,546,853,561,862,571,858,582,849,582,823,580,797,567,756" />
+                                                                                <area alt=""
+                                                                                    title="Left Finger 4"
+                                                                                    data-map='foot-left-finger4'
+                                                                                    shape="poly"
+                                                                                    coords="569,754,599,706,613,770,617,802,610,823,600,829,583,828" />
+                                                                                <area alt=""
+                                                                                    title="Left Finger 5"
+                                                                                    data-map='foot-left-finger5'
+                                                                                    shape="poly"
+                                                                                    coords="611,701,612,744,619,780,637,777,643,763,644,720,645,669" />
+                                                                            </map>
+                                                                        </div>
+                                                                        <div class="parts female-hand-right">
+                                                                            <h4>Right Hand</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/female-right-hand-01.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112'
+                                                                                data-map="hand-right"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt="" title="Right Palm"
+                                                                                    data-map='hand-right-palm'
+                                                                                    shape="poly"
+                                                                                    coords="348,136,348,92,349,29,347,21,291,14,231,18,235,52,232,91,225,116,210,141,189,160,175,175,196,232,203,239,214,250,222,275,226,299,224,317,249,319,285,325,308,326,351,305,374,292,370,228,362,174" />
+                                                                                <area alt=""
+                                                                                    title="Right Thumb Finger"
+                                                                                    data-map='hand-right-thumb'
+                                                                                    shape="poly"
+                                                                                    coords="177,175,193,231,181,243,170,254,155,273,127,287,111,285,107,277,124,260" />
+                                                                                <area alt=""
+                                                                                    title="Right Index Finger"
+                                                                                    data-map='hand-right-index'
+                                                                                    shape="poly"
+                                                                                    coords="246,456,251,419,257,379,256,348,260,324,224,318,220,380,221,425,221,439,219,453,233,461" />
+                                                                                <area alt=""
+                                                                                    title="Right Middle Finger"
+                                                                                    data-map='hand-right-middle'
+                                                                                    shape="poly"
+                                                                                    coords="264,322,272,412,271,433,272,456,272,473,277,482,284,485,295,482,300,471,303,439,303,363,303,331,305,325" />
+                                                                                <area alt=""
+                                                                                    title="Right Ring Finger"
+                                                                                    data-map='hand-right-ring'
+                                                                                    shape="poly"
+                                                                                    coords="308,324,344,310,347,345,348,395,348,433,346,453,342,461,330,463,320,449,321,410" />
+                                                                                <area alt=""
+                                                                                    title="Right Little Finger"
+                                                                                    data-map='hand-right-little'
+                                                                                    shape="poly"
+                                                                                    coords="364,365,370,395,381,404,389,406,392,395,394,377,392,363,388,341,384,315,376,289,347,308" />
+
+                                                                            </map>
+                                                                        </div>
+                                                                        <div class="parts female-hand-left">
+                                                                            <h4>Left Hand</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/female-left-hand-01.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112'
+                                                                                data-map="hand-left"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt="" title="Left Palm"
+                                                                                    data-map='hand-left-palm'
+                                                                                    shape="poly"
+                                                                                    coords="152,20,177,14,209,13,230,13,250,16,268,18,267,36,266,54,267,68,267,79,269,94,274,106,278,120,284,133,294,144,305,152,314,162,322,173,316,198,309,221,304,235,291,243,283,258,280,272,277,286,276,295,277,315,267,318,239,326,221,326,201,326,194,325,173,317,159,310,148,302,124,289,126,262,128,242,132,210,138,187,142,158,146,151,150,134,153,106" />
+                                                                                <area alt=""
+                                                                                    title="Left Thumb Finger"
+                                                                                    data-map='hand-left-thumb'
+                                                                                    shape="poly"
+                                                                                    coords="364,237,372,253,378,261,388,269,394,275,391,283,384,287,366,283,350,275,335,263,319,243,312,236,304,234,311,211,320,185,325,174" />
+                                                                                <area alt=""
+                                                                                    title="Left Index Finger"
+                                                                                    data-map='hand-left-index'
+                                                                                    shape="poly"
+                                                                                    coords="269,461,277,455,280,450,282,421,279,364,275,316,262,320,249,323,240,324,243,360,245,398,251,440,258,459" />
+                                                                                <area alt=""
+                                                                                    title="Left Middle Finger"
+                                                                                    data-map='hand-left-middle'
+                                                                                    shape="poly"
+                                                                                    coords="193,325,214,326,236,324,235,327,234,340,233,361,232,388,231,409,228,422,228,448,226,478,218,488,204,484,197,461,198,335" />
+                                                                                <area alt=""
+                                                                                    title="Left Ring Finger"
+                                                                                    data-map='hand-left-ring'
+                                                                                    shape="poly"
+                                                                                    coords="155,308,172,317,189,324,190,339,186,371,181,400,180,423,176,451,171,462,164,463,153,456,151,422,151,374" />
+                                                                                <area alt=""
+                                                                                    title="Left Little Finger"
+                                                                                    data-map='hand-left-little'
+                                                                                    shape="poly"
+                                                                                    coords="105,389,106,398,111,407,120,406,123,401,130,392,133,379,138,356,143,339,146,324,149,317,151,307,144,302,137,295,125,289,117,312" />
+
+                                                                            </map>
+                                                                        </div>
+                                                                        <div class="parts female-face">
+                                                                            <h4>Head</h4>
+                                                                            <img src="{{ asset('assets/images/human_body_parts/female/front/female-face.png') }}"
+                                                                                usemap='#imgmap_css_container_imgmap201293016112'
+                                                                                class='imgmap_css_container'
+                                                                                title='imgmap201293016112'
+                                                                                alt='imgmap201293016112'
+                                                                                id='img-imgmap201293016112' />
+                                                                            <map id='imgmap201293016112' data-map="head"
+                                                                                name='imgmap_css_container_imgmap201293016112'>
+                                                                                <area alt="" title="Right skull"
+                                                                                    data-map='A' shape="poly"
+                                                                                    coords="250,16,250,82,124,82,130,67,137,60,149,49,159,41,171,36,177,29,193,24,216,18" />
+
+                                                                                <area alt="" title="Left Skull"
+                                                                                    data-map='B' shape="poly"
+                                                                                    coords="379,82,249,83,249,16,264,16,284,20,301,24,313,29,325,33,342,40,354,51,365,61,376,73" />
+
+                                                                                <area alt=""
+                                                                                    title="Right Forehead"
+                                                                                    data-map='C' shape="poly"
+                                                                                    coords="107,134,249,132,250,83,121,82,115,97,109,112,105,124" />
+
+                                                                                <area alt=""
+                                                                                    title="Left Forehead" data-map='D'
+                                                                                    shape="poly"
+                                                                                    coords="397,133,250,133,251,82,380,81,387,91,393,111,395,123" />
+
+                                                                                <area alt=""
+                                                                                    title="Bridge of Nose"
+                                                                                    data-map='E' shape="poly"
+                                                                                    coords="250,191,198,306,306,305" />
+
+                                                                                <area alt=""
+                                                                                    title="Left Eyebrow" data-map='F'
+                                                                                    shape="poly"
+                                                                                    coords="250,194,395,193,396,181,398,162,398,146,397,133,250,133" />
+
+                                                                                <area alt=""
+                                                                                    title="Right Eyebrow" data-map='G'
+                                                                                    shape="poly"
+                                                                                    coords="105,193,249,194,250,134,106,135,104,152,105,163,106,174,106,187" />
+
+                                                                                <area alt="" id="test"
+                                                                                    title="Left Eye" data-map='H'
+                                                                                    shape="poly"
+                                                                                    coords="250,193,295,283,398,283,401,274,402,252,400,231,399,213,396,192" />
+
+                                                                                <area alt="" title="Right Eye"
+                                                                                    data-map='I' shape="poly"
+                                                                                    coords="102,285,209,282,251,195,250,192,104,192,104,203,102,218,101,229,99,240,99,254,102,276" />
+
+                                                                                <area alt="" title="Nose"
+                                                                                    data-map='J' shape="poly"
+                                                                                    coords="199,305,304,306,326,351,175,351" />
+
+                                                                                <area alt="" title="Mouth"
+                                                                                    data-map='K' shape="poly"
+                                                                                    coords="174,353,174,429,327,427,327,354" />
+
+                                                                                <area alt="" title="Left Cheeks"
+                                                                                    data-map='L' shape="poly"
+                                                                                    coords="397,286,294,285,326,353,327,382,326,430,347,431,358,416,372,396,380,377,383,359,387,341" />
+
+                                                                                <area alt=""
+                                                                                    title="Right Cheeks" data-map='M'
+                                                                                    shape="poly"
+                                                                                    coords="102,285,210,283,175,352,174,429,156,429,146,419,137,407,126,390,122,372,118,356,118,338,112,320" />
+
+                                                                                <area alt="" title="Left Ear"
+                                                                                    data-map='N' shape="poly"
+                                                                                    coords="398,208,400,223,402,237,402,255,400,274,395,295,393,310,393,313,398,317,405,320,414,321,418,313,419,306,420,297,421,287,420,276,420,265,424,253,424,243,426,235,428,220,426,207,422,201,418,196,413,195,405,199,399,205" />
+
+                                                                                <area alt="" title="Right Ear"
+                                                                                    data-map='O' shape="poly"
+                                                                                    coords="106,206,100,235,99,250,101,263,102,277,103,288,107,298,109,308,112,314,104,316,95,322,87,320,83,314,78,305,79,293,81,282,80,273,79,266,79,258,78,251,76,245,73,235,72,225,74,214,75,206,78,198,86,194,94,198" />
+
+                                                                                <area alt="" title="Left Jaw"
+                                                                                    data-map='P' shape="poly"
+                                                                                    coords="320,452,252,450,254,427,347,430,334,441,327,450" />
+
+                                                                                <area alt="" title="Right Jaw"
+                                                                                    data-map='Q' shape="poly"
+                                                                                    coords="182,452,254,453,254,430,158,429,161,439,174,447,181,452" />
+
+                                                                                <area alt="" title="Chin"
+                                                                                    data-map='R' shape="poly"
+                                                                                    coords="181,451,320,452,302,465,290,475,277,483,252,480,240,483,222,479,200,469" />
+
+                                                                            </map>
+                                                                        </div>
+
+                                                                        <!--/Female other parts-->
                                                                     </div>
-
-                                                                    <div class="parts male-hand-right">
-                                                                        <h4>Right Hand</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/male/front/male-right-hand.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="hand-right"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Right Palm"
-                                                                                data-map='hand-right-palm' shape="poly"
-                                                                                coords="383,283,384,269,384,256,384,250,382,235,382,221,379,209,376,197,374,187,371,178,368,170,365,164,364,160,243,135,231,140,225,144,218,149,212,155,205,160,198,169,196,171,191,230,201,236,206,243,212,255,212,268,210,278,207,289,207,298,196,312,194,314,240,322,253,325,275,325,293,324,332,312,347,307,336,308,347,306" />
-                                                                            <area alt="" title="Right Thumb Finger"
-                                                                                data-map='hand-right-thumb' shape="poly"
-                                                                                coords="136,203,145,199,153,195,161,193,169,189,171,189,175,185,179,180,184,179,186,176,191,173,197,171,191,233,183,236,173,239,164,242,157,245,151,249,138,252,129,252,117,253,105,255,97,254,91,250,87,244,83,238,83,230,90,222,102,216,112,211,120,208,124,206" />
-                                                                            <area alt="" title="Right Index Finger"
-                                                                                data-map='hand-right-index' shape="poly"
-                                                                                coords="197,426,195,434,192,439,188,442,183,444,178,445,168,443,162,437,159,430,159,426,159,421,161,412,162,404,165,396,167,389,170,379,172,373,176,358,182,347,183,343,187,331,189,325,194,316,194,315,241,323,218,375,207,397,205,405,203,405" />
-                                                                            <area alt="" title="Right Middle Finger"
-                                                                                data-map='hand-right-middle' shape="poly"
-                                                                                coords="249,324,293,325,289,333,287,342,288,351,289,361,285,379,281,389,279,394,280,403,278,416,278,426,278,437,278,452,278,464,276,473,271,479,264,480,258,480,251,480,243,473,240,465,237,447,237,423,237,408,236,390,240,376,241,357" />
-                                                                            <area alt="" title="Right Ring Finger"
-                                                                                data-map='hand-right-ring' shape="poly"
-                                                                                coords="295,324,331,313,334,327,334,339,334,351,335,359,334,366,333,371,333,381,333,391,331,400,331,407,331,413,330,423,329,429,327,436,325,444,322,450,315,451,305,453,296,447,291,439,291,410,294,404,294,393,293,377,291,362,291,352,291,347" />
-                                                                            <area alt="" title="Right Little Finger"
-                                                                                data-map='hand-right-little' shape="poly"
-                                                                                coords="347,306,382,284,394,306,399,321,406,340,411,352,412,359,415,370,416,384,415,392,408,397,397,397,385,393,377,368,369,354,366,339,359,334" />
-
-                                                                        </map>
-                                                                    </div>
-
-                                                                    <div class="parts male-hand-left">
-                                                                        <h4>Left Hand</h4>
-                                                                        <img src=" {{ asset('assets/images/human_body_parts/male/front/malelefthand-01.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="hand-left"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Left Palm"
-                                                                                data-map='hand-left-palm' shape="poly"
-                                                                                coords="130,158,258,132,269,135,277,141,284,146,291,152,297,158,304,166,305,168,312,232,301,234,297,240,291,252,290,257,293,280,296,298,309,317,260,326,251,326,205,327,165,314,150,308,112,285,110,260,112,231,115,209" />
-                                                                            <area alt="" title="Left Thumb Finger"
-                                                                                data-map='hand-left-thumb' shape="poly"
-                                                                                coords="311,233,304,168,318,174,327,181,331,186,346,191,361,197,367,201,380,205,392,210,405,216,413,219,419,224,422,228,423,235,421,241,415,249,411,253,397,255,371,253,345,243" />
-                                                                            <area alt="" title="Left Index Finger"
-                                                                                data-map='hand-left-index' shape="poly"
-                                                                                coords="261,325,309,318,317,333,319,343,321,348,324,353,328,364,337,393,339,404,343,416,345,430,343,440,340,446,333,450,319,452,309,444,307,434,299,413,293,399,279,368,274,362,261,330" />
-                                                                            <area alt="" title="Left Middle Finger"
-                                                                                data-map='hand-left-middle' shape="poly"
-                                                                                coords="252,325,256,342,257,351,259,361,261,372,261,381,264,391,264,400,264,408,264,418,264,426,264,438,262,454,262,465,257,480,249,488,235,490,225,483,221,474,220,454,220,432,219,416,219,401,220,397,216,390,213,382,211,368,211,358,211,349,211,342,210,334,208,328" />
-                                                                            <area alt="" title="Left Ring Finger"
-                                                                                data-map='hand-left-ring' shape="poly"
-                                                                                coords="203,327,205,336,207,343,208,354,208,364,206,372,206,385,206,394,205,403,205,411,206,422,207,434,207,444,206,452,203,455,199,458,193,460,187,461,181,461,174,457,171,450,169,438,169,431,166,425,166,416,166,408,163,396,164,387,165,379,163,371,164,367,163,364,162,356,162,349,163,339,163,331,164,320,167,315" />
-                                                                            <area alt="" title="Left Little Finger"
-                                                                                data-map='hand-left-little' shape="poly"
-                                                                                coords="113,284,151,309,143,322,137,336,132,342,129,345,129,351,126,360,120,369,118,378,114,386,109,396,105,401,98,404,91,404,82,402,78,395,76,385,82,358,95,323" />
-
-                                                                        </map>
-                                                                    </div>
-                                                                    <!--male other parts -->
-
-
-                                                                    <!--Female parts-->
-
-                                                                    <div class="parts female-foot-right">
-                                                                        <h4>Foot Right</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/female/front/rightfoot-01.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="foot-right"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Right Finger 1"
-                                                                                data-map='foot-right-finger1' shape="poly"
-                                                                                coords="573,764,629,760,626,781,625,796,627,802,629,836,629,857,621,885,603,903,590,906,566,896,552,884,547,855,552,826" />
-                                                                            <area alt="" title="Right Finger 2"
-                                                                                data-map='foot-right-finger2' shape="poly"
-                                                                                coords="514,778,569,763,555,817,546,844,536,874,523,885,508,886,497,879,496,852" />
-                                                                            <area alt="" title="Right Finger 3"
-                                                                                data-map='foot-right-finger3' shape="poly"
-                                                                                coords="507,796,508,775,494,767,475,758,469,788,461,814,458,843,462,857,475,860,487,856,498,843" />
-                                                                            <area alt="" title="Right Finger 4"
-                                                                                data-map='foot-right-finger4' shape="poly"
-                                                                                coords="439,703,458,732,472,754,469,775,462,810,453,829,436,829,427,816,422,797" />
-                                                                            <area alt="" title="Right Finger 5"
-                                                                                data-map='foot-right-finger5' shape="poly"
-                                                                                coords="430,697,431,744,424,773,420,781,406,781,400,763,399,708,397,674,399,674" />
-                                                                        </map>
-                                                                    </div>
-                                                                    <div class="parts female-foot-left">
-                                                                        <h4>Foot Left</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/female/front/left-foot-01.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="foot-left"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Left Finger 1"
-                                                                                data-map='foot-left-finger1' shape="poly"
-                                                                                coords="413,761,468,764,483,801,495,833,499,863,489,883,481,897,462,904,444,907,431,898,422,883,411,850,415,790" />
-                                                                            <area alt="" title="Left Finger 2"
-                                                                                data-map='foot-left-finger2' shape="poly"
-                                                                                coords="469,765,523,777,527,795,533,808,540,830,543,845,545,851,546,858,546,870,543,885,529,887,517,885,503,869,488,820" />
-                                                                            <area alt="" title="Left Finger 3"
-                                                                                data-map='foot-left-finger3' shape="poly"
-                                                                                coords="532,777,534,799,538,825,546,853,561,862,571,858,582,849,582,823,580,797,567,756" />
-                                                                            <area alt="" title="Left Finger 4"
-                                                                                data-map='foot-left-finger4' shape="poly"
-                                                                                coords="569,754,599,706,613,770,617,802,610,823,600,829,583,828" />
-                                                                            <area alt="" title="Left Finger 5"
-                                                                                data-map='foot-left-finger5' shape="poly"
-                                                                                coords="611,701,612,744,619,780,637,777,643,763,644,720,645,669" />
-                                                                        </map>
-                                                                    </div>
-                                                                    <div class="parts female-hand-right">
-                                                                        <h4>Right Hand</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/female/front/female-right-hand-01.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="hand-right"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Right Palm"
-                                                                                data-map='hand-right-palm' shape="poly"
-                                                                                coords="348,136,348,92,349,29,347,21,291,14,231,18,235,52,232,91,225,116,210,141,189,160,175,175,196,232,203,239,214,250,222,275,226,299,224,317,249,319,285,325,308,326,351,305,374,292,370,228,362,174" />
-                                                                            <area alt="" title="Right Thumb Finger"
-                                                                                data-map='hand-right-thumb' shape="poly"
-                                                                                coords="177,175,193,231,181,243,170,254,155,273,127,287,111,285,107,277,124,260" />
-                                                                            <area alt="" title="Right Index Finger"
-                                                                                data-map='hand-right-index' shape="poly"
-                                                                                coords="246,456,251,419,257,379,256,348,260,324,224,318,220,380,221,425,221,439,219,453,233,461" />
-                                                                            <area alt="" title="Right Middle Finger"
-                                                                                data-map='hand-right-middle' shape="poly"
-                                                                                coords="264,322,272,412,271,433,272,456,272,473,277,482,284,485,295,482,300,471,303,439,303,363,303,331,305,325" />
-                                                                            <area alt="" title="Right Ring Finger"
-                                                                                data-map='hand-right-ring' shape="poly"
-                                                                                coords="308,324,344,310,347,345,348,395,348,433,346,453,342,461,330,463,320,449,321,410" />
-                                                                            <area alt="" title="Right Little Finger"
-                                                                                data-map='hand-right-little' shape="poly"
-                                                                                coords="364,365,370,395,381,404,389,406,392,395,394,377,392,363,388,341,384,315,376,289,347,308" />
-
-                                                                        </map>
-                                                                    </div>
-                                                                    <div class="parts female-hand-left">
-                                                                        <h4>Left Hand</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/female/front/female-left-hand-01.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="hand-left"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Left Palm"
-                                                                                data-map='hand-left-palm' shape="poly"
-                                                                                coords="152,20,177,14,209,13,230,13,250,16,268,18,267,36,266,54,267,68,267,79,269,94,274,106,278,120,284,133,294,144,305,152,314,162,322,173,316,198,309,221,304,235,291,243,283,258,280,272,277,286,276,295,277,315,267,318,239,326,221,326,201,326,194,325,173,317,159,310,148,302,124,289,126,262,128,242,132,210,138,187,142,158,146,151,150,134,153,106" />
-                                                                            <area alt="" title="Left Thumb Finger"
-                                                                                data-map='hand-left-thumb' shape="poly"
-                                                                                coords="364,237,372,253,378,261,388,269,394,275,391,283,384,287,366,283,350,275,335,263,319,243,312,236,304,234,311,211,320,185,325,174" />
-                                                                            <area alt="" title="Left Index Finger"
-                                                                                data-map='hand-left-index' shape="poly"
-                                                                                coords="269,461,277,455,280,450,282,421,279,364,275,316,262,320,249,323,240,324,243,360,245,398,251,440,258,459" />
-                                                                            <area alt="" title="Left Middle Finger"
-                                                                                data-map='hand-left-middle' shape="poly"
-                                                                                coords="193,325,214,326,236,324,235,327,234,340,233,361,232,388,231,409,228,422,228,448,226,478,218,488,204,484,197,461,198,335" />
-                                                                            <area alt="" title="Left Ring Finger"
-                                                                                data-map='hand-left-ring' shape="poly"
-                                                                                coords="155,308,172,317,189,324,190,339,186,371,181,400,180,423,176,451,171,462,164,463,153,456,151,422,151,374" />
-                                                                            <area alt="" title="Left Little Finger"
-                                                                                data-map='hand-left-little' shape="poly"
-                                                                                coords="105,389,106,398,111,407,120,406,123,401,130,392,133,379,138,356,143,339,146,324,149,317,151,307,144,302,137,295,125,289,117,312" />
-
-                                                                        </map>
-                                                                    </div>
-                                                                    <div class="parts female-face">
-                                                                        <h4>Head</h4>
-                                                                        <img src="{{ asset('assets/images/human_body_parts/female/front/female-face.png') }}"
-                                                                            usemap='#imgmap_css_container_imgmap201293016112'
-                                                                            class='imgmap_css_container'
-                                                                            title='imgmap201293016112'
-                                                                            alt='imgmap201293016112'
-                                                                            id='img-imgmap201293016112' />
-                                                                        <map id='imgmap201293016112' data-map="head"
-                                                                            name='imgmap_css_container_imgmap201293016112'>
-                                                                            <area alt="" title="Right skull"
-                                                                                data-map='A' shape="poly"
-                                                                                coords="250,16,250,82,124,82,130,67,137,60,149,49,159,41,171,36,177,29,193,24,216,18" />
-
-                                                                            <area alt="" title="Left Skull"
-                                                                                data-map='B' shape="poly"
-                                                                                coords="379,82,249,83,249,16,264,16,284,20,301,24,313,29,325,33,342,40,354,51,365,61,376,73" />
-
-                                                                            <area alt="" title="Right Forehead"
-                                                                                data-map='C' shape="poly"
-                                                                                coords="107,134,249,132,250,83,121,82,115,97,109,112,105,124" />
-
-                                                                            <area alt="" title="Left Forehead"
-                                                                                data-map='D' shape="poly"
-                                                                                coords="397,133,250,133,251,82,380,81,387,91,393,111,395,123" />
-
-                                                                            <area alt="" title="Bridge of Nose"
-                                                                                data-map='E' shape="poly"
-                                                                                coords="250,191,198,306,306,305" />
-
-                                                                            <area alt="" title="Left Eyebrow"
-                                                                                data-map='F' shape="poly"
-                                                                                coords="250,194,395,193,396,181,398,162,398,146,397,133,250,133" />
-
-                                                                            <area alt="" title="Right Eyebrow"
-                                                                                data-map='G' shape="poly"
-                                                                                coords="105,193,249,194,250,134,106,135,104,152,105,163,106,174,106,187" />
-
-                                                                            <area alt="" id="test"
-                                                                                title="Left Eye" data-map='H'
-                                                                                shape="poly"
-                                                                                coords="250,193,295,283,398,283,401,274,402,252,400,231,399,213,396,192" />
-
-                                                                            <area alt="" title="Right Eye"
-                                                                                data-map='I' shape="poly"
-                                                                                coords="102,285,209,282,251,195,250,192,104,192,104,203,102,218,101,229,99,240,99,254,102,276" />
-
-                                                                            <area alt="" title="Nose"
-                                                                                data-map='J' shape="poly"
-                                                                                coords="199,305,304,306,326,351,175,351" />
-
-                                                                            <area alt="" title="Mouth"
-                                                                                data-map='K' shape="poly"
-                                                                                coords="174,353,174,429,327,427,327,354" />
-
-                                                                            <area alt="" title="Left Cheeks"
-                                                                                data-map='L' shape="poly"
-                                                                                coords="397,286,294,285,326,353,327,382,326,430,347,431,358,416,372,396,380,377,383,359,387,341" />
-
-                                                                            <area alt="" title="Right Cheeks"
-                                                                                data-map='M' shape="poly"
-                                                                                coords="102,285,210,283,175,352,174,429,156,429,146,419,137,407,126,390,122,372,118,356,118,338,112,320" />
-
-                                                                            <area alt="" title="Left Ear"
-                                                                                data-map='N' shape="poly"
-                                                                                coords="398,208,400,223,402,237,402,255,400,274,395,295,393,310,393,313,398,317,405,320,414,321,418,313,419,306,420,297,421,287,420,276,420,265,424,253,424,243,426,235,428,220,426,207,422,201,418,196,413,195,405,199,399,205" />
-
-                                                                            <area alt="" title="Right Ear"
-                                                                                data-map='O' shape="poly"
-                                                                                coords="106,206,100,235,99,250,101,263,102,277,103,288,107,298,109,308,112,314,104,316,95,322,87,320,83,314,78,305,79,293,81,282,80,273,79,266,79,258,78,251,76,245,73,235,72,225,74,214,75,206,78,198,86,194,94,198" />
-
-                                                                            <area alt="" title="Left Jaw"
-                                                                                data-map='P' shape="poly"
-                                                                                coords="320,452,252,450,254,427,347,430,334,441,327,450" />
-
-                                                                            <area alt="" title="Right Jaw"
-                                                                                data-map='Q' shape="poly"
-                                                                                coords="182,452,254,453,254,430,158,429,161,439,174,447,181,452" />
-
-                                                                            <area alt="" title="Chin"
-                                                                                data-map='R' shape="poly"
-                                                                                coords="181,451,320,452,302,465,290,475,277,483,252,480,240,483,222,479,200,469" />
-
-                                                                        </map>
-                                                                    </div>
-
-                                                                    <!--/Female other parts-->
                                                                 </div>
+                                                                <canvas id='image2_canvas'></canvas><!-- green-->
+                                                                <canvas id='image2_canvas_marked'></canvas><!-- red-->
                                                             </div>
-                                                            <canvas id='image2_canvas'></canvas><!-- green-->
-                                                            <canvas id='image2_canvas_marked'></canvas><!-- red-->
-                                                        </div>
-                                                        @if ($is_ready_only != 1)
-                                                        <div class="img-desc_new">
-                                                            <b>{{ 'Description' }}:
-                                                                <span class="float-right">
-                                                                    <div class="btn btn-warning btn-sm addbodyparts">
-                                                                        {{ 'Add' }}
-                                                                    </div>
-                                                                </span>
-                                                            </b> <label id='des_injury1_label'></label>
-                                                        </div>
-                                                        @endif
-                                                        <div class="img-desc col-lg-4 col-md-4 col-sm-4"
-                                                            style="float: right;">
+                                                            @if ($is_ready_only != 1)
+                                                                <div class="img-desc_new">
+                                                                    <b>{{ 'Description' }}:
+                                                                        <span class="float-right">
+                                                                            <div
+                                                                                class="btn btn-warning btn-sm addbodyparts">
+                                                                                {{ 'Add' }}
+                                                                            </div>
+                                                                        </span>
+                                                                    </b> <label id='des_injury1_label'></label>
+                                                                </div>
+                                                            @endif
+                                                            <div class="img-desc col-lg-4 col-md-4 col-sm-4"
+                                                                style="float: right;">
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                            <!-- /.box-body -->
                                         </div>
-                                        <!-- /.box-body -->
+                                        <input type="hidden" name="injuredPerson" id="injuredPerson"
+                                            value="">
+
+                                        @if ($is_ready_only != 1)
+                                            <div class="savesubmit text-center">
+                                                <div class="">
+                                                    <button name="save_inj"
+                                                        style="background-color: #086ca6 !important;border-color: #086ca6 !important;"
+                                                        type="submit" id="button" value="Save & Submit"
+                                                        class="btn btn-secondary save_inj">{{ 'Save' }}</button>
+
+                                                    <button type="button"
+                                                        style="background-color: #fd3550;border-color: #fd3550;"
+                                                        class="btn btn-secondary btn-warnings injcancel center"
+                                                        data-bs-dismiss="modal">{{ 'Cancel' }}</button>
+                                                    <!--
+                                                            <button type="button" style="background-color: #ffc107;border-color: #ffc107;" class="btn btn-secondary btn-warnings clearbodyparts" data-bs-dismiss="modal">Clear</button> -->
+
+                                                </div>
+                                            </div>
+                                        @endif
                                     </div>
-                                    <input type="hidden" name="injuredPerson" id="injuredPerson" value="">
 
-                                    @if ($is_ready_only != 1)
-                                    <div class="savesubmit text-center">
-                                        <div class="">
-                                            <button name="save_inj"
-                                                style="background-color: #086ca6 !important;border-color: #086ca6 !important;"
-                                                type="submit" id="button" value="Save & Submit"
-                                                class="btn btn-secondary save_inj">{{ 'Save' }}</button>
-
-                                            <button type="button"
-                                                style="background-color: #fd3550;border-color: #fd3550;"
-                                                class="btn btn-secondary btn-warnings injcancel center"
-                                                data-bs-dismiss="modal">{{ 'Cancel' }}</button>
-                                            <!--
-                                                    <button type="button" style="background-color: #ffc107;border-color: #ffc107;" class="btn btn-secondary btn-warnings clearbodyparts" data-bs-dismiss="modal">Clear</button> -->
-
-                                        </div>
-                                    </div>
-                                    @endif
+                                    <!-- /.box-body -->
                                 </div>
-
-                                <!-- /.box-body -->
-                            </div>
-                            <!-- invetigation form end-->
-                        </form>
+                                <!-- invetigation form end-->
+                            </form>
+                        </div>
+                        <!--<div class="modal-footer">
+                                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>                                                                                           </div>-->
                     </div>
-                    <!--<div class="modal-footer">
-                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>                                                                                           </div>-->
                 </div>
             </div>
         </div>
-        </div>
-        </div>
-        @stop
+    </div>
+@stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
-         CKEDITOR.config.versionCheck = false;
+        CKEDITOR.config.versionCheck = false;
 
         CKEDITOR.replace('innvesticationSum', {
             toolbar: [{
@@ -3184,14 +3278,14 @@
                 }
             ]
         })
+        CKEDITOR.on('instanceReady', function(ev) {
+            ev.editor.on('change', function() {
+                ev.editor.updateElement();
+            });
+        });
         $('.clockpicker').clockpicker({
             autoclose: true
         });
-        // $(".select3").select2();
-        // $(".select4").select2();
-        // $(".select5").select2();
-        // $(".select6").select2();
-        // $(".select7").select2();
 
         $(document).ready(function() {
             var initialCompanyId = $('#cont_company').val();
@@ -3378,7 +3472,7 @@
         $(function() {
             var scntDiv = $('.personInterTable1 tbody'); // Target tbody specifically
             @php
-            $totalRows = $details['superiorAllDetails']->isNotEmpty() ? count($details['superiorAllDetails']) : 1; // because default row already exists
+                $totalRows = $details['superiorAllDetails']->isNotEmpty() ? count($details['superiorAllDetails']) : 1; // because default row already exists
             @endphp
             var i = {{ $totalRows }};
             // Function to add new row
@@ -3527,16 +3621,14 @@
         $(function() {
             var scntDiv = $('.personInterTable3 tbody'); // Target tbody specifically
             @php
-                $totalRows = $details['personInterviewd']->isNotEmpty()
-                ? count($details['personInterviewd'])
-                : 1; // because default row already exists
+                $totalRows = $details['personInterviewd']->isNotEmpty() ? count($details['personInterviewd']) : 1; // because default row already exists
             @endphp
             var i = {{ $totalRows }};
 
             // Function to add new row
             $(document).on('click', '.addPersonInterview', function() {
                 if (i < 10) {
-                    
+
                     let html = `
                 <tr id="RowInterView${i}">
                     <td>
@@ -3603,9 +3695,7 @@
         });
         $(document).ready(function() {
             @php
-            $totalRows = $details['personconInterviewd']->isNotEmpty()
-                ? count($details['personconInterviewd'])
-                : 1; // because default row already exists
+                $totalRows = $details['personconInterviewd']->isNotEmpty() ? count($details['personconInterviewd']) : 1; // because default row already exists
             @endphp
             let i = {{ $totalRows }};
             const maxRows = 10;
@@ -3673,7 +3763,7 @@
             }
         });
         $(document).ready(function() {
-          
+
             $('input[name="assetDetails"]').change(function() {
                 if ($(this).val() === 'Y') {
                     $('.AssetDetailsHide').removeClass('d-none');
@@ -3682,15 +3772,14 @@
                 }
             });
 
-            let assetIndex = {{ $details['AssetAllDetails']->isNotEmpty() 
-                ? count($details['AssetAllDetails']) 
-                : 1 }};
+            let assetIndex =
+                {{ $details['AssetAllDetails']->isNotEmpty() ? count($details['AssetAllDetails']) : 1 }};
             const maxAssetRows = 10;
 
             $(document).on('click', '.addAssetDet', function() {
                 if (assetIndex >= maxAssetRows) return;
-                    const isFirstAsset = $('.AssetTable tbody').length === 0;
-                    const asterisk = isFirstAsset ? '<span class="text-danger">*</span>' : '';
+                const isFirstAsset = $('.AssetTable tbody').length === 0;
+                const asterisk = isFirstAsset ? '<span class="text-danger">*</span>' : '';
                 const row = `
                     <tbody id="uniqAsstId${assetIndex}">
                         <tr id="RowAsset${assetIndex}">
@@ -3751,9 +3840,7 @@
         $(function() {
             var scntDiv = $('.circumstanceTable');
             @php
-            $totalRows = $details['circumstanceDetails']->isNotEmpty()
-                ? count($details['circumstanceDetails'])
-                : 1; // because default row already exists
+                $totalRows = $details['circumstanceDetails']->isNotEmpty() ? count($details['circumstanceDetails']) : 1; // because default row already exists
             @endphp
             var i = {{ $totalRows }};
             $(document).on('click', '.addCircumstance', function() {
@@ -3815,24 +3902,22 @@
             });
         });
 
-      $(document).ready(function() {
-        @php
-        $totalRows = $details['activePlanAllDetails']->isNotEmpty()
-            ? count($details['activePlanAllDetails'])
-            : 1; // because default row already exists
-        @endphp
-    let rowCount = {{ $totalRows }};
-    $('.datepick').datepicker({
-        format: 'dd-mm-yyyy',
-        autoclose: true
-    });
+        $(document).ready(function() {
+            @php
+                $totalRows = $details['activePlanAllDetails']->isNotEmpty() ? count($details['activePlanAllDetails']) : 1; // because default row already exists
+            @endphp
+            let rowCount = {{ $totalRows }};
+            $('.datepick').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            });
 
-    $(document).on('click', '.addActionPlanDet', function() {
-        if (rowCount < 10) { 
-            const isFirstRow = $('.ActivePlanTable tbody tr').length === 0;
-            const asterisk = isFirstRow ? '<span class="text-danger">*</span>' : '';
-            
-            const newRow = `
+            $(document).on('click', '.addActionPlanDet', function() {
+                if (rowCount < 10) {
+                    const isFirstRow = $('.ActivePlanTable tbody tr').length === 0;
+                    const asterisk = isFirstRow ? '<span class="text-danger">*</span>' : '';
+
+                    const newRow = `
             <tr id="RowActionPlan${rowCount}">
                 <td>
                     <label>Corrective / Preventive ${asterisk}</label>
@@ -3876,34 +3961,34 @@
             </tr>
             `;
 
-            $('.ActivePlanTable tbody').append(newRow);
+                    $('.ActivePlanTable tbody').append(newRow);
 
-            // Initialize plugins for new row
-            $('#RowActionPlan' + rowCount + ' .datepick').datepicker({
-                format: 'dd-mm-yyyy',
-                autoclose: true
+                    // Initialize plugins for new row
+                    $('#RowActionPlan' + rowCount + ' .datepick').datepicker({
+                        format: 'dd-mm-yyyy',
+                        autoclose: true
+                    });
+                    $('.select2').select2({
+                        width: '100%'
+                    });
+
+                    rowCount++;
+                } else {
+                    alert('Maximum 10 action plans allowed');
+                }
             });
-            $('.select2').select2({
-                width: '100%'
+
+            // Delete row
+            $(document).on('click', '.delete-row', function() {
+                if ($('.ActivePlanTable tbody tr').length > 1) {
+                    $(this).closest('tr').remove();
+                } else {
+                    // If it's the last row, just clear the values
+                    $('#RowActionPlan0 textarea, #RowActionPlan0 input[type="text"]').val('');
+                    $('#RowActionPlan0 select').val('').trigger('change');
+                }
             });
-
-            rowCount++;
-        } else {
-            alert('Maximum 10 action plans allowed');
-        }
-    });
-
-    // Delete row
-    $(document).on('click', '.delete-row', function() {
-        if ($('.ActivePlanTable tbody tr').length > 1) {
-            $(this).closest('tr').remove();
-        } else {
-            // If it's the last row, just clear the values
-            $('#RowActionPlan0 textarea, #RowActionPlan0 input[type="text"]').val('');
-            $('#RowActionPlan0 select').val('').trigger('change');
-        }
-    });
-});
+        });
         $(document).on('click', '.AtarPageInsert', function() {
             $('.test').removeClass('d-none');
 
@@ -3911,8 +3996,8 @@
 
             var investId = '{{ $incident_id }}';
             var activePreventive = $('#activePreventive' + rowId).val();
-            var attr_r = ''; 
-            var attr_oldcapa = ''; 
+            var attr_r = '';
+            var attr_oldcapa = '';
 
             $("#AtarPageInsertId" + rowId).val(1);
 
@@ -3980,17 +4065,15 @@
 
         $(document).ready(function() {
             @php
-            $attachmentCount = $details['attachAllDetail']->isNotEmpty()
-                ? count($details['attachAllDetail'])
-                : 1; // default row already exists
+                $attachmentCount = $details['attachAllDetail']->isNotEmpty() ? count($details['attachAllDetail']) : 1; // default row already exists
             @endphp
 
             let attachmentCount = {{ $attachmentCount }};
 
             // Add new attachment row
             $(document).on('click', '.addAttachDetails', function() {
-                if (attachmentCount < 10) { 
-                     const asterisk = (attachmentCount === 0) ? '<span class="text-danger">*</span>' : '';
+                if (attachmentCount < 10) {
+                    const asterisk = (attachmentCount === 0) ? '<span class="text-danger">*</span>' : '';
                     const newRow = `
                     <tr id="RowAttach${attachmentCount}">
                         <td width="40%">
@@ -4069,6 +4152,17 @@
         // $('#RowInterView' + rowId).remove();
 
         $(document).on('click', '.recordDelete', function() {
+
+            var totalRows = $('.personInterTable1 tbody tr').length;
+            if (totalRows <= 1) {
+                Swal.fire({
+                    title: "Not Allowed!",
+                    text: "At least one Supervisor record must be present.",
+                    icon: "warning",
+                    confirmButtonColor: "#dc3545"
+                });
+                return;
+            }
             var deleteBtn = $(this);
             var id = deleteBtn.data('id');
             var rowId = deleteBtn.data('row'); // Use the correct reference
@@ -4116,6 +4210,17 @@
             });
         });
         $(document).on('click', '.recordDelete_inv', function() {
+            var totalRows = $('.InvpersonInterTable2 tbody tr').length;
+            if (totalRows <= 1) {
+                Swal.fire({
+                    title: "Not Allowed!",
+                    text: "At least one Investigation Team member must be present.",
+                    icon: "warning",
+                    confirmButtonColor: "#dc3545"
+                });
+                return;
+            }
+
             var deleteBtn = $(this);
             var id = deleteBtn.data('id');
             var rowId = deleteBtn.data('row'); // Use the correct reference
@@ -4148,7 +4253,7 @@
                                 icon: "success",
                                 confirmButtonColor: "#007bff"
                             }).then(() => {
-                                $('#RowInterView' + rowId).remove();
+                                $('#RowInvView' + rowId).remove();
                             });
                         },
                         error: function(xhr) {
@@ -4164,56 +4269,68 @@
         });
         $(document).on('click', '.recordDelete_ass', function() {
 
-    let totalRows = $('.AssetTable tbody').length;
+            let totalRows = $('.AssetTable tbody').length;
 
-    if (totalRows <= 1) {
-        Swal.fire({
-            title: "Not Allowed!",
-            text: "At least one asset row must be present.",
-            icon: "warning",
-            confirmButtonColor: "#dc3545"
-        });
-        return;
-    }
+            if (totalRows <= 1) {
+                Swal.fire({
+                    title: "Not Allowed!",
+                    text: "At least one asset row must be present.",
+                    icon: "warning",
+                    confirmButtonColor: "#dc3545"
+                });
+                return;
+            }
 
-    var deleteBtn = $(this);
-    var id = deleteBtn.data('id');
-    var rowId = deleteBtn.data('row');
+            var deleteBtn = $(this);
+            var id = deleteBtn.data('id');
+            var rowId = deleteBtn.data('row');
 
-    Swal.fire({
-        title: "Are you sure?",
-        text: "You want to delete this entry?",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Yes, delete it!",
-        cancelButtonText: "No, cancel!",
-        confirmButtonColor: "#28a745",
-        cancelButtonColor: "#dc3545"
-    }).then((result) => {
-        if (result.isConfirmed) {
-            $.ajax({
-                url: "{{ admin_url('incident/investigation/ass_deleteone') }}",
-                method: "POST",
-                headers: {
-                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
-                },
-                data: { id: id },
+            Swal.fire({
+                title: "Are you sure?",
+                text: "You want to delete this entry?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Yes, delete it!",
+                cancelButtonText: "No, cancel!",
+                confirmButtonColor: "#28a745",
+                cancelButtonColor: "#dc3545"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: "{{ admin_url('incident/investigation/ass_deleteone') }}",
+                        method: "POST",
+                        headers: {
+                            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
+                        },
+                        data: {
+                            id: id
+                        },
 
-                success: function(response) {
-                    Swal.fire({
-                        title: "Deleted!",
-                        text: "Record deleted successfully.",
-                        icon: "success"
-                    }).then(() => {
-                        $('#uniqAsstId' + rowId).remove();
+                        success: function(response) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Record deleted successfully.",
+                                icon: "success"
+                            }).then(() => {
+                                $('#uniqAsstId' + rowId).remove();
+                            });
+                        }
                     });
                 }
             });
-        }
-    });
 
-});
+        });
         $(document).on('click', '.recordDelete_per_emp', function() {
+            var totalRows = $('.personInterTable3 tbody tr').length;
+            if (totalRows <= 1) {
+                Swal.fire({
+                    title: "Not Allowed!",
+                    text: "At least one Interviewed Employee must be present.",
+                    icon: "warning",
+                    confirmButtonColor: "#dc3545"
+                });
+                return;
+            }
             var deleteBtn = $(this);
             var id = deleteBtn.data('id');
             var rowId = deleteBtn.data('row'); // Use the correct reference
@@ -4261,6 +4378,16 @@
             });
         });
         $(document).on('click', '.recordDelete_per_con', function() {
+            var totalRows = $('#contractorTable tbody tr').length;
+            if (totalRows <= 1) {
+                Swal.fire({
+                    title: "Not Allowed!",
+                    text: "At least one Contractor record must be present.",
+                    icon: "warning",
+                    confirmButtonColor: "#dc3545"
+                });
+                return;
+            }
             var deleteBtn = $(this);
             var id = deleteBtn.data('id');
             var rowId = deleteBtn.data('row'); // Use the correct reference
@@ -4308,6 +4435,16 @@
             });
         });
         $(document).on('click', '.recordDelete_cir', function() {
+            var totalRows = $('.circumstanceTable tr').length;
+            if (totalRows <= 1) {
+                Swal.fire({
+                    title: "Not Allowed!",
+                    text: "At least one Circumstance record must be present.",
+                    icon: "warning",
+                    confirmButtonColor: "#dc3545"
+                });
+                return;
+            }
             var deleteBtn = $(this);
             var id = deleteBtn.data('id');
             var rowId = deleteBtn.data('row'); // Use the correct reference
@@ -4362,10 +4499,10 @@
 
             if (totalRows <= 1) {
                 Swal.fire({
-                    icon: 'warning',
-                    title: 'Warning',
-                    text: 'At least one Action Plan is required.',
-                    confirmButtonColor: '#dc3545'
+                    title: "Not Allowed!",
+                    text: "At least one Circumstance record must be present.",
+                    icon: "warning",
+                    confirmButtonColor: "#dc3545"
                 });
                 return;
             }
@@ -4412,6 +4549,16 @@
             });
         });
         $(document).on('click', '.recordDelete_attach', function() {
+            var totalRows = $('.AttachTable tbody tr').length;
+            if (totalRows <= 1) {
+                Swal.fire({
+                    title: "Not Allowed!",
+                    text: "At least one Attachment must be present.",
+                    icon: "warning",
+                    confirmButtonColor: "#dc3545"
+                });
+                return;
+            }
             var deleteBtn = $(this);
             var id = deleteBtn.data('id');
             var rowId = deleteBtn.data('row'); // Use the correct reference
@@ -4458,508 +4605,535 @@
                 }
             });
         });
-// Prevent spaces-only input in remark fields
-$(document).on('input', '#reviewdBy, #verifiedBy, #approvedBy', function() {
-    const raw = $(this).val();
-    // If entire content is whitespace, clear it
-    if (raw.length > 0 && raw.trim() === '') {
-        $(this).val('');
-    }
-});
+        // Prevent spaces-only input in remark fields
+        $(document).on('input', '#reviewdBy, #verifiedBy, #approvedBy', function() {
+            const raw = $(this).val();
+            // If entire content is whitespace, clear it
+            if (raw.length > 0 && raw.trim() === '') {
+                $(this).val('');
+            }
+        });
 
-// Prevent space as first character
-$(document).on('keydown', '#reviewdBy, #verifiedBy, #approvedBy', function(e) {
-    if (e.which === 32 && $(this).val().trim() === '') {
-        e.preventDefault();
-    }
-});
+        // Prevent space as first character
+        $(document).on('keydown', '#reviewdBy, #verifiedBy, #approvedBy', function(e) {
+            if (e.which === 32 && $(this).val().trim() === '') {
+                e.preventDefault();
+            }
+        });
 
         $(document).ready(function() {
             if ($("#atarview").data('validator')) {
                 $("#atarview").validate().destroy();
             }
-            
+
             $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
             $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
-            
-          function validateAtarviewForm() {
-    let isValid = true;
-    
-    $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
-    $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
-    $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
-    
-    if ($(".reviewed").is(":visible")) {
-        const reviewRemark = $('#reviewdBy').val().trim(); // trim spaces
-        const reviewRadio = $('input[name="ReviewAcpRej"]:checked').val();
-        
-        if (reviewRemark === '') {
-            $('#reviewdBy').after('<span class="text-danger">Review remark is required</span>');
-            $('#reviewdBy').addClass('is-invalid');
-            isValid = false;
-        } else if (reviewRemark.length < 3) {
-            $('#reviewdBy').after('<span class="text-danger">Review remark must be at least 3 characters</span>');
-            $('#reviewdBy').addClass('is-invalid');
-            isValid = false;
-        }
-        
-        if (!reviewRadio) {
-            $('.eventReviewAcceptError').html('<span class="text-danger">Please select Accept or Reject</span>');
-            isValid = false;
-        }
-    }
-    
-    if ($(".verified").is(":visible")) {
-        const verificationRemark = $('#verifiedBy').val().trim(); // trim spaces
-        const verificationRadio = $('input[name="VerifiedAcpRej"]:checked').val();
-        
-        if (verificationRemark === '') {
-            $('#verifiedBy').after('<span class="text-danger">Verification remark is required</span>');
-            $('#verifiedBy').addClass('is-invalid');
-            isValid = false;
-        } else if (verificationRemark.length < 3) {
-            $('#verifiedBy').after('<span class="text-danger">Verification remark must be at least 3 characters</span>');
-            $('#verifiedBy').addClass('is-invalid');
-            isValid = false;
-        }
-        
-        if (!verificationRadio) {
-            $('.eventVerifiedAcceptError').html('<span class="text-danger">Please select Verify or Revert</span>');
-            isValid = false;
-        }
-    }
-    
-    if ($(".approved").is(":visible")) {
-        const approvalRemark = $('#approvedBy').val().trim(); // trim spaces
-        const approvalRadio = $('input[name="ApprovedAcpRej"]:checked').val();
-        
-        if (approvalRemark === '') {
-            $('#approvedBy').after('<span class="text-danger">Approval remark is required</span>');
-            $('#approvedBy').addClass('is-invalid');
-            isValid = false;
-        } else if (approvalRemark.length < 3) {
-            $('#approvedBy').after('<span class="text-danger">Approval remark must be at least 3 characters</span>');
-            $('#approvedBy').addClass('is-invalid');
-            isValid = false;
-        }
-        
-        if (!approvalRadio) {
-            $('.evenApprovedAcceptError').html('<span class="text-danger">Please select Approve or Revert</span>');
-            isValid = false;
-        }
-    }
-    
-    return isValid;
-}
+
+            function validateAtarviewForm() {
+                let isValid = true;
+
+                $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
+                $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
+                $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
+
+                if ($(".reviewed").is(":visible")) {
+                    const reviewRemark = $('#reviewdBy').val().trim(); // trim spaces
+                    const reviewRadio = $('input[name="ReviewAcpRej"]:checked').val();
+
+                    if (reviewRemark === '') {
+                        $('#reviewdBy').after('<span class="text-danger">Review remark is required</span>');
+                        $('#reviewdBy').addClass('is-invalid');
+                        isValid = false;
+                    } else if (reviewRemark.length < 3) {
+                        $('#reviewdBy').after(
+                            '<span class="text-danger">Review remark must be at least 3 characters</span>');
+                        $('#reviewdBy').addClass('is-invalid');
+                        isValid = false;
+                    }
+
+                    if (!reviewRadio) {
+                        $('.eventReviewAcceptError').html(
+                            '<span class="text-danger">Please select Accept or Reject</span>');
+                        isValid = false;
+                    }
+                }
+
+                if ($(".verified").is(":visible")) {
+                    const verificationRemark = $('#verifiedBy').val().trim(); // trim spaces
+                    const verificationRadio = $('input[name="VerifiedAcpRej"]:checked').val();
+
+                    if (verificationRemark === '') {
+                        $('#verifiedBy').after('<span class="text-danger">Verification remark is required</span>');
+                        $('#verifiedBy').addClass('is-invalid');
+                        isValid = false;
+                    } else if (verificationRemark.length < 3) {
+                        $('#verifiedBy').after(
+                            '<span class="text-danger">Verification remark must be at least 3 characters</span>'
+                        );
+                        $('#verifiedBy').addClass('is-invalid');
+                        isValid = false;
+                    }
+
+                    if (!verificationRadio) {
+                        $('.eventVerifiedAcceptError').html(
+                            '<span class="text-danger">Please select Verify or Revert</span>');
+                        isValid = false;
+                    }
+                }
+
+                if ($(".approved").is(":visible")) {
+                    const approvalRemark = $('#approvedBy').val().trim(); // trim spaces
+                    const approvalRadio = $('input[name="ApprovedAcpRej"]:checked').val();
+
+                    if (approvalRemark === '') {
+                        $('#approvedBy').after('<span class="text-danger">Approval remark is required</span>');
+                        $('#approvedBy').addClass('is-invalid');
+                        isValid = false;
+                    } else if (approvalRemark.length < 3) {
+                        $('#approvedBy').after(
+                            '<span class="text-danger">Approval remark must be at least 3 characters</span>');
+                        $('#approvedBy').addClass('is-invalid');
+                        isValid = false;
+                    }
+
+                    if (!approvalRadio) {
+                        $('.evenApprovedAcceptError').html(
+                            '<span class="text-danger">Please select Approve or Revert</span>');
+                        isValid = false;
+                    }
+                }
+
+                return isValid;
+            }
             $('#verifiedBy').on('input', function() {
-    if ($(this).val().trim().length >= 3) {
-        $(this).nextAll('.text-danger').remove();
-        $(this).removeClass('is-invalid');
-    }
-});
+                if ($(this).val().trim().length >= 3) {
+                    $(this).nextAll('.text-danger').remove();
+                    $(this).removeClass('is-invalid');
+                }
+            });
 
-$('#reviewdBy').on('input', function() {
-    if ($(this).val().trim().length >= 3) {
-        $(this).nextAll('.text-danger').remove();
-        $(this).removeClass('is-invalid');
-    }
-});
+            $('#reviewdBy').on('input', function() {
+                if ($(this).val().trim().length >= 3) {
+                    $(this).nextAll('.text-danger').remove();
+                    $(this).removeClass('is-invalid');
+                }
+            });
 
-$('#approvedBy').on('input', function() {
-    if ($(this).val().trim().length >= 3) {
-        $(this).nextAll('.text-danger').remove();
-        $(this).removeClass('is-invalid');
-    }
-});
+            $('#approvedBy').on('input', function() {
+                if ($(this).val().trim().length >= 3) {
+                    $(this).nextAll('.text-danger').remove();
+                    $(this).removeClass('is-invalid');
+                }
+            });
             $('#verifiedBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('#reviewdBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('#approvedBy').on('input', function() {
                 $(this).nextAll('.text-danger').remove();
                 $(this).removeClass('is-invalid');
             });
-            
+
             $('input[name="VerifiedAcpRej"]').on('change', function() {
                 $('.eventVerifiedAcceptError').empty();
             });
-            
+
             $('input[name="ReviewAcpRej"]').on('change', function() {
                 $('.eventReviewAcceptError').empty();
             });
-            
+
             $('input[name="ApprovedAcpRej"]').on('change', function() {
                 $('.evenApprovedAcceptError').empty();
             });
-            
+
             $("#review_save").off('click').on("click", function(e) {
                 e.preventDefault();
-                
+
                 $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();
                 $('#verifiedBy, #reviewdBy, #approvedBy').nextAll('.text-danger').remove();
                 $('#verifiedBy, #reviewdBy, #approvedBy').removeClass('is-invalid');
-                
+
                 if (validateAtarviewForm()) {
-                    $(this).prop('disabled', true);
-                    $("#atarview").submit();
+                    Swal.fire({
+                        title: "Are you sure?",
+                        text: "Do you want to submit?",
+                        icon: "question",
+                        showCancelButton: true,
+                        confirmButtonColor: '#0cac1a',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Yes',
+                        cancelButtonText: 'No'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // ✅ FIX 1: removed form[0].submit() — form variable was undefined
+                            // ✅ FIX 2: disabled button only after confirmed to prevent double submit
+                            $("#review_save").prop('disabled', true);
+                            $("#atarview").submit();
+                        }
+                    });
                 }
             });
         });
-        // $("#drafted").on("click", function(e) {
-        //     e.preventDefault();
-        //     $("#SUMBIT_PROCESS").val(0);
-        //     $('#STATUS_PROCESS').val('5');
-        //     var validator = $("#incident_report_edit").validate();
-        //     validator.destroy();
-        //     $("#incident_report_edit").submit();
-        // });
-
-        // $(".submit-buttons").on("click", function(e) {
-        //     e.preventDefault();
-        //     $("#SUMBIT_PROCESS").val(1);
-        //     $('#STATUS_PROCESS').val('13');
-        //     var form = $("#incident_report_edit");
-        //     if (form.valid()) {
-        //         form.submit();
-        //     }
-        // });
 
         $(document).off("click", ".submit-buttons");
 
-            $(document).on("click", ".submit-buttons", function(e) {
+        $(document).on("click", ".submit-buttons", function(e) {
 
-                e.preventDefault();
+            e.preventDefault();
 
-                let btn = $(this);
+            let btn = $(this);
+            let isDraft = btn.val() == "0";
 
-                let isDraft = btn.val() == "0";
-
-                if (isDraft) {
-                    $("#SUMBIT_PROCESS").val(0);
-                    $('#STATUS_PROCESS').val('5');
-                    var form = $("#incident_report_edit");
-                    form.validate().settings.ignore = "*";
-                } else {
-                    $("#SUMBIT_PROCESS").val(1);
-                    $('#STATUS_PROCESS').val('13');
-                    var form = $("#incident_report_edit");
-                    form.validate().settings.ignore = [];
-                    let isValid = form.valid();
-                    if (!isValid) {
-                        e.stopImmediatePropagation();
-                        return;
-                    }
+            // ✅ ADDED: Force CKEditor to sync content into textareas before validation
+            if (typeof CKEDITOR !== 'undefined') {
+                for (var instanceName in CKEDITOR.instances) {
+                    CKEDITOR.instances[instanceName].updateElement();
                 }
+            }
 
-                Swal.fire({
-                    title: "Are you sure?",
-                    text: isDraft ? "Save as Draft?" : "Do you want to submit?",
-                    icon: "question",
-                    showCancelButton: true,
-                    confirmButtonColor: '#0cac1a',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes',
-                    cancelButtonText: 'No'
-                }).then((result) => {
+            if (isDraft) {
+                $("#SUMBIT_PROCESS").val(0);
+                $('#STATUS_PROCESS').val('5');
+                var form = $("#incident_report_edit");
+                form.validate().settings.ignore = "*";
+            } else {
+                $("#SUMBIT_PROCESS").val(1);
+                $('#STATUS_PROCESS').val('13');
+                var form = $("#incident_report_edit");
+                form.validate().settings.ignore = [];
+                let isValid = form.valid();
+                // ✅ REMOVED: alert(isValid) — was just a debug line, not needed
+                if (!isValid) {
+                    e.stopImmediatePropagation();
+                    return;
+                }
+            }
 
-                    if (result.isConfirmed) {
-
-                        form[0].submit();
-                    }
-                });
+            Swal.fire({
+                title: "Are you sure?",
+                text: isDraft ? "Save as Draft?" : "Do you want to submit?",
+                icon: "question",
+                showCancelButton: true,
+                confirmButtonColor: '#0cac1a',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form[0].submit();
+                }
             });
+        });
         $(document).on('change', 'input[type="file"]', function() {
             $(this).closest('.fileinput').find('.invalid-feedback').not(':first').remove();
         });
         $(function() {
             $('#incident_report_edit').validate({
                 rules: {
-                        activity: {
-                            required: true,
-                            normalizer: function(value) {
-                                return $.trim(value);
-                            }
-                        },
-                        'superiorDatas[0][supEmployeeName]': {
-                            required: true
-                        },
-                        'superiorDatas[0][present]': {
-                            required: true
-                        },
-                        'personDatas[0][perEmployeeName]': {
-                            required: true
-                        },
-                        immuediateCause: {
-                            required: function() {
-                                return validateCKEditor('immuediateCause');
-                            }
-                        },
-                        possibleCause: {
-                            required: function() {
-                                return validateCKEditor('possibleCause');
-                            }
-                        },
-                        contributingCause: {
-                            required: function() {
-                                return validateCKEditor('contributingCause');
-                            }
-                        },
-                        userfile: {
-                            required: function() {
-                                return validateCKEditor('userfile');
-                            }
-                        },
-                        recommendation: {
-                            required: function() {
-                                return validateCKEditor('recommendation');
-                            }
-                        },
-                        'activePlanDatas[0][activePreventive]': {
-                            required: true
-                        },
-                        'activePlanDatas[0][activeResponName]': {
-                            required: true
-                        },
-                        'activePlanDatas[0][activeDate]': {
-                            required: true
-                        },
-                        // Replace the attachments[0][file] rule with:
-                        'attachments[0][file]': {
-                            required: function(element) {
-                                // Only required if no existing file is already saved
-                                var existingFile = $('input[name="attachments[0][file_name]"]').val();
-                                return !existingFile || existingFile === '';
-                            },
-                            extension: "jpg|jpeg|png|pdf",
-                            filesize: 2097152
-                        },
-                        'attachments[0][description]': {
-                            required: true
-                        },
-                        assetDetails: {
-                            required: true
-                        },
-                        "assetDatas[0][assetEstimate]": {
-                            required: function() {
-                                return $("#idassetDetailsY").is(":checked");
-                            }
-                        },
-                        "assetDatas[0][assetNameOfOperator]": {
-                            required: function() {
-                                return $("#idassetDetailsY").is(":checked");
-                            }
-                        },
-                        "assetDatas[0][assetPhone]": {
-                            required: function() {
-                                return $("#idassetDetailsY").is(":checked");
-                            },
-                            minlength: 10,
-                            maxlength: 16
-                        },
-                        "assetDatas[0][assetOwner]": {
-                            required: function() {
-                                return $("#idassetDetailsY").is(":checked");
-                            }
-                        },
-                        "assetDatas[0][assetPlate]": {
-                            required: function() {
-                                return $("#idassetDetailsY").is(":checked");
-                            }
-                        },
-                        "assetDatas[0][assetDescription]": {
-                            required: function() {
-                                return $("#idassetDetailsY").is(":checked");
-                            }
+                    activity: {
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
                         }
                     },
-                    messages: {
-                        activity: {
-                            required: "Activity description is required"
-                        },
-                        'superiorDatas[0][supEmployeeName]': {
-                            required: "Supervisor name is required"
-                        },
-                        'superiorDatas[0][present]': {
-                            required: "Please specify if supervisor was present"
-                        },
-                        'personDatas[0][perEmployeeName]': {
-                            required: "Interviewed employee name is required"
-                        },
-                        immuediateCause: {
-                            required: "Immediate causes are required"
-                        },
-                        possibleCause: {
-                            required: "Possible root causes are required"
-                        },
-                        contributingCause: {
-                            required: "Contributing causal factors are required"
-                        },
-                        userfile: {
-                            required: "Root cause analysis is required"
-                        },
-                        recommendation: {
-                            required: "Recommendations are required"
-                        },
-                        'activePlanDatas[0][activePreventive]': {
-                            required: "Corrective/preventive action is required"
-                        },
-                        'activePlanDatas[0][activeResponName]': {
-                            required: "Responsible person is required"
-                        },
-                        'activePlanDatas[0][activeDate]': {
-                            required: "Completion date is required"
-                        },
-                        'attachments[0][file]': {
-                            required: "Please upload a file",
-                            extension: "Only JPG, PNG or PDF files are allowed",
-                            filesize: "File size must be less than 2MB"
-                        },
-                        'attachments[0][description]': {
-                            required: "File description is required"
-                        },
-                        "assetDatas[0][assetEstimate]": {
-                            required: "Estimated cost is required when assets are involved"
-                        },
-                        "assetDatas[0][assetNameOfOperator]": {
-                            required: "Operator name is required when assets are involved"
-                        },
-                        "assetDatas[0][assetPhone]": {
-                            required: "Phone number is required when assets are involved",
-                            minlength: "Phone number must be at least 10 characters",
-                            maxlength: "Phone number cannot exceed 16 characters"
-                        },
-                        "assetDatas[0][assetOwner]": {
-                            required: "Owner name is required when assets are involved"
-                        },
-                        "assetDatas[0][assetPlate]": {
-                            required: "Plate number is required when assets are involved"
-                        },
-                        "assetDatas[0][assetDescription]": {
-                            required: "Description is required when assets are involved"
+                    'superiorDatas[0][supEmployeeName]': {
+                        required: true
+                    },
+                    'invesEmployeeInform[0][employeeInvesName]': {
+                        required: true
+                    },
+                    'superiorDatas[0][present]': {
+                        required: true
+                    },
+                    'personDatas[0][perEmployeeName]': {
+                        required: true
+                    },
+                    immuediateCause: {
+                        required: function() {
+                            return validateCKEditor('immuediateCause');
                         }
                     },
+                    possibleCause: {
+                        required: function() {
+                            return validateCKEditor('possibleCause');
+                        }
+                    },
+                    contributingCause: {
+                        required: function() {
+                            return validateCKEditor('contributingCause');
+                        }
+                    },
+                    userfile: {
+                        required: function() {
+                            return validateCKEditor('userfile');
+                        }
+                    },
+                    recommendation: {
+                        required: function() {
+                            return validateCKEditor('recommendation');
+                        }
+                    },
+                    'activePlanDatas[0][activePreventive]': {
+                        required: true
+                    },
+                    'activePlanDatas[0][activeResponName]': {
+                        required: true
+                    },
+                    'activePlanDatas[0][activeDate]': {
+                        required: true
+                    },
+                    // Replace the attachments[0][file] rule with:
+                    'attachments[0][file]': {
+                        required: function(element) {
+                            // Only required if no existing file is already saved
+                            var existingFile = $('input[name="attachments[0][file_name]"]').val();
+                            return !existingFile || existingFile === '';
+                        },
+                        extension: "jpg|jpeg|png|pdf",
+                        filesize: 2097152
+                    },
+                    'attachments[0][description]': {
+                        required: true
+                    },
+                    assetDetails: {
+                        required: true
+                    },
+                    "assetDatas[0][assetEstimate]": {
+                        required: function() {
+                            return $("#idassetDetailsY").is(":checked");
+                        }
+                    },
+                    "assetDatas[0][assetNameOfOperator]": {
+                        required: function() {
+                            return $("#idassetDetailsY").is(":checked");
+                        }
+                    },
+                    "assetDatas[0][assetPhone]": {
+                        required: function() {
+                            return $("#idassetDetailsY").is(":checked");
+                        },
+                        minlength: 10,
+                        maxlength: 16
+                    },
+                    "assetDatas[0][assetOwner]": {
+                        required: function() {
+                            return $("#idassetDetailsY").is(":checked");
+                        }
+                    },
+                    "assetDatas[0][assetPlate]": {
+                        required: function() {
+                            return $("#idassetDetailsY").is(":checked");
+                        }
+                    },
+                    "assetDatas[0][assetDescription]": {
+                        required: function() {
+                            return $("#idassetDetailsY").is(":checked");
+                        }
+                    }
+                },
+                messages: {
+                    activity: {
+                        required: "Activity description is required"
+                    },
+                    'superiorDatas[0][supEmployeeName]': {
+                        required: "Supervisor name is required"
+                    },
+                    'invesEmployeeInform[0][employeeInvesName]': {
+                        required: "Investigation team member is required"
+                    },
+                    'superiorDatas[0][present]': {
+                        required: "Please specify if supervisor was present"
+                    },
+                    'personDatas[0][perEmployeeName]': {
+                        required: "Interviewed employee name is required"
+                    },
+                    immuediateCause: {
+                        required: "Immediate causes are required"
+                    },
+                    possibleCause: {
+                        required: "Possible root causes are required"
+                    },
+                    contributingCause: {
+                        required: "Contributing causal factors are required"
+                    },
+                    userfile: {
+                        required: "Root cause analysis is required"
+                    },
+                    recommendation: {
+                        required: "Recommendations are required"
+                    },
+                    'activePlanDatas[0][activePreventive]': {
+                        required: "Corrective/preventive action is required"
+                    },
+                    'activePlanDatas[0][activeResponName]': {
+                        required: "Responsible person is required"
+                    },
+                    'activePlanDatas[0][activeDate]': {
+                        required: "Completion date is required"
+                    },
+                    'attachments[0][file]': {
+                        required: "Please upload a file",
+                        extension: "Only JPG, PNG or PDF files are allowed",
+                        filesize: "File size must be less than 2MB"
+                    },
+                    'attachments[0][description]': {
+                        required: "File description is required"
+                    },
+                    "assetDatas[0][assetEstimate]": {
+                        required: "Estimated cost is required when assets are involved"
+                    },
+                    "assetDatas[0][assetNameOfOperator]": {
+                        required: "Operator name is required when assets are involved"
+                    },
+                    "assetDatas[0][assetPhone]": {
+                        required: "Phone number is required when assets are involved",
+                        minlength: "Phone number must be at least 10 characters",
+                        maxlength: "Phone number cannot exceed 16 characters"
+                    },
+                    "assetDatas[0][assetOwner]": {
+                        required: "Owner name is required when assets are involved"
+                    },
+                    "assetDatas[0][assetPlate]": {
+                        required: "Plate number is required when assets are involved"
+                    },
+                    "assetDatas[0][assetDescription]": {
+                        required: "Description is required when assets are involved"
+                    }
+                },
                 groups: {
                     supervisorPresent: "superiorDatas[0][present]"
                 },
                 errorPlacement: function(error, element) {
-                error.addClass('invalid-feedback text-danger');
-                error.css({
-                    'display': 'block',
-                    'margin-top': '4px',
-                    'font-size': '12px',
-                    'color': '#dc3545'
-                });
+                    error.addClass('invalid-feedback text-danger');
+                    error.css({
+                        'display': 'block',
+                        'margin-top': '4px',
+                        'font-size': '12px',
+                        'color': '#dc3545'
+                    });
 
-                // Section 3: Supervisor present radio buttons
-                if (element.attr('name') === 'superiorDatas[0][present]') {
-                    // Remove any existing error for this field
-                    element.closest('td').find('.invalid-feedback').remove();
-                    // Place error AFTER the last radio button div
-                    element.closest('td').find('.form-check-inline:last').after(error);
-                    return;
-                }
+                    // Section 3: Supervisor present radio buttons
+                    if (element.attr('name') === 'superiorDatas[0][present]') {
+                        // Remove any existing error for this field
+                        element.closest('td').find('.invalid-feedback').remove();
+                        // Place error AFTER the last radio button div
+                        element.closest('td').find('.form-check-inline:last').after(error);
+                        return;
+                    }
 
-            // Section 9a: Persons Interviewed employee select
-            if (element.attr('name') && element.attr('name').includes('perEmployeeName')) {
-                element.closest('div').find('.invalid-feedback').remove();
-                // Place error AFTER the select2 container
-                var select2Container = element.next('.select2-container');
-                if (select2Container.length) {
-                    select2Container.after(error);
-                } else {
-                    element.after(error);
-                }
-                return;
-            }
+                    // Section 9a: Persons Interviewed employee select
+                    if (element.attr('name') && element.attr('name').includes('perEmployeeName')) {
+                        element.closest('div').find('.invalid-feedback').remove();
+                        // Place error AFTER the select2 container
+                        var select2Container = element.next('.select2-container');
+                        if (select2Container.length) {
+                            select2Container.after(error);
+                        } else {
+                            element.after(error);
+                        }
+                        return;
+                    }
 
-            // Supervisor employee name select (Section 3)
-            if (element.attr('name') && element.attr('name').includes('supEmployeeName')) {
-                element.closest('div').find('.invalid-feedback').remove();
-                var select2Container = element.next('.select2-container');
-                if (select2Container.length) {
-                    select2Container.after(error);
-                } else {
-                    element.after(error);
-                }
-                return;
-            }
+                    // Supervisor employee name select (Section 3)
+                    if (element.attr('name') && element.attr('name').includes('supEmployeeName')) {
+                        element.closest('div').find('.invalid-feedback').remove();
+                        var select2Container = element.next('.select2-container');
+                        if (select2Container.length) {
+                            select2Container.after(error);
+                        } else {
+                            element.after(error);
+                        }
+                        return;
+                    }
 
-            // Section 16: Action Plan fields
-            if (element.attr('name') && element.attr('name').includes('activePreventive')) {
-                element.closest('td').find('.invalid-feedback').remove();
-                element.after(error);
-                return;
-            }
+                    if (element.attr('name') && element.attr('name').includes('employeeInvesName')) {
+                        element.closest('td').find('.invalid-feedback').remove();
+                        var select2Container = element.next('.select2-container');
+                        if (select2Container.length) {
+                            select2Container.after(error);
+                        } else {
+                            element.after(error);
+                        }
+                        return;
+                    }
 
-            if (element.attr('name') && element.attr('name').includes('activeResponName')) {
-                element.closest('td').find('.invalid-feedback').remove();
-                var select2Container = element.next('.select2-container');
-                if (select2Container.length) {
-                    select2Container.after(error);
-                } else {
-                    element.after(error);
-                }
-                return;
-            }
+                    // Section 16: Action Plan fields
+                    if (element.attr('name') && element.attr('name').includes('activePreventive')) {
+                        element.closest('td').find('.invalid-feedback').remove();
+                        element.after(error);
+                        return;
+                    }
 
-            if (element.attr('name') && element.attr('name').includes('activeDate')) {
-                element.closest('td').find('.invalid-feedback').remove();
-                element.after(error);
-                return;
-            }
+                    if (element.attr('name') && element.attr('name').includes('activeResponName')) {
+                        element.closest('td').find('.invalid-feedback').remove();
+                        var select2Container = element.next('.select2-container');
+                        if (select2Container.length) {
+                            select2Container.after(error);
+                        } else {
+                            element.after(error);
+                        }
+                        return;
+                    }
 
-        // Section 17: Attachments - file upload
-        if (element.attr('name') && element.attr('name').includes('[file]')) {
-            // Remove ALL existing errors for this element
-            element.closest('.fileinput').find('.invalid-feedback').remove();
-            element.closest('.fileinput').find('.fileuploaderror').html(''); // clear span too
-            element.closest('td').find('.invalid-feedback').remove();
-            
-            // Place ONE error after the small allowed types text
-            element.closest('.fileinput').find('small.form-text').after(error);
-            return;
-        }
-    // Section 17: Attachment description
-    if (element.attr('name') && element.attr('name').includes('[description]')) {
-        element.closest('td').find('.invalid-feedback').remove();
-        element.after(error);
-        return;
-    }
+                    if (element.attr('name') && element.attr('name').includes('activeDate')) {
+                        element.closest('td').find('.invalid-feedback').remove();
+                        element.after(error);
+                        return;
+                    }
 
-    // CKEditor fields
-    if (element.attr('name') === 'immuediateCause' ||
-        element.attr('name') === 'possibleCause' ||
-        element.attr('name') === 'contributingCause' ||
-        element.attr('name') === 'userfile' ||
-        element.attr('name') === 'recommendation' ||
-        element.attr('name') === 'innvesticationSum') {
-        element.closest('.col-md-12').find('.invalid-feedback').remove();
-        element.closest('.col-md-12').append(error);
-        return;
-    }
+                    // Section 17: Attachments - file upload
+                    if (element.attr('name') && element.attr('name').includes('[file]')) {
+                        // Remove ALL existing errors for this element
+                        element.closest('.fileinput').find('.invalid-feedback').remove();
+                        element.closest('.fileinput').find('.fileuploaderror').html(
+                            ''); // clear span too
+                        element.closest('td').find('.invalid-feedback').remove();
 
-    // Asset detail fields
-    if (element.attr('name') && element.attr('name').includes('assetDatas')) {
-        element.closest('td').find('.invalid-feedback').remove();
-        element.after(error);
-        return;
-    }
+                        // Place ONE error after the small allowed types text
+                        element.closest('.fileinput').find('small.form-text').after(error);
+                        return;
+                    }
+                    // Section 17: Attachment description
+                    if (element.attr('name') && element.attr('name').includes('[description]')) {
+                        element.closest('td').find('.invalid-feedback').remove();
+                        element.after(error);
+                        return;
+                    }
 
-    // Default: place error directly after element
-    if (element.closest('.form-input').length) {
-        element.closest('.form-input').find('.invalid-feedback').remove();
-        element.closest('.form-input').append(error);
-    } else {
-        element.parent().find('.invalid-feedback:not(:first)').remove();
-        element.after(error);
-    }
-},
+                    // CKEditor fields
+                    if (element.attr('name') === 'immuediateCause' ||
+                        element.attr('name') === 'possibleCause' ||
+                        element.attr('name') === 'contributingCause' ||
+                        element.attr('name') === 'userfile' ||
+                        element.attr('name') === 'recommendation' ||
+                        element.attr('name') === 'innvesticationSum') {
+                        element.closest('.col-md-12').find('.invalid-feedback').remove();
+                        element.closest('.col-md-12').append(error);
+                        return;
+                    }
+
+                    // Asset detail fields
+                    if (element.attr('name') && element.attr('name').includes('assetDatas')) {
+                        element.closest('td').find('.invalid-feedback').remove();
+                        element.after(error);
+                        return;
+                    }
+
+                    // Default: place error directly after element
+                    if (element.closest('.form-input').length) {
+                        element.closest('.form-input').find('.invalid-feedback').remove();
+                        element.closest('.form-input').append(error);
+                    } else {
+                        element.parent().find('.invalid-feedback:not(:first)').remove();
+                        element.after(error);
+                    }
+                },
                 highlight: function(element, errorClass, validClass) {
                     $(element).addClass('is-invalid');
                 },
@@ -4998,21 +5172,30 @@ $('#approvedBy').on('input', function() {
                 }
             });
 
-             function validateCKEditor(editorId) {
-                    if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances[editorId]) {
-                        const data = CKEDITOR.instances[editorId].getData();
-                        // Strip HTML tags, &nbsp;, and whitespace
-                        const plainText = data
-                            .replace(/<[^>]*>/g, '')
-                            .replace(/&nbsp;/gi, '')
-                            .replace(/\s+/g, '')
-                            .trim();
-                        return plainText.length === 0;
-                    }
-                    return true;
+            function validateCKEditor(editorId) {
+                if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances[editorId]) {
+                    const data = CKEDITOR.instances[editorId].getData();
+                    const plainText = data
+                        .replace(/<[^>]*>/g, '')
+                        .replace(/&nbsp;/gi, '')
+                        .replace(/\s+/g, '')
+                        .trim();
+                    return plainText.length === 0;
                 }
+                // ✅ CHANGED: fallback to raw textarea value instead of blindly returning true
+                const textareaVal = $('#' + editorId).val();
+                if (textareaVal) {
+                    const plainText = textareaVal
+                        .replace(/<[^>]*>/g, '')
+                        .replace(/&nbsp;/gi, '')
+                        .replace(/\s+/g, '')
+                        .trim();
+                    return plainText.length === 0;
+                }
+                return true;
+            }
 
-            
+
 
             $("input[name='assetDetails']").change(function() {
                 if ($("#idassetDetailsY").is(":checked")) {
@@ -5050,27 +5233,20 @@ $('#approvedBy').on('input', function() {
                 return true;
             });
 
-           
+
             $('input, select, textarea').on('change blur', function() {
-                    $('#incident_report_edit').validate().element(this);
-                });
+                $('#incident_report_edit').validate().element(this);
+            });
 
-                $('[name="attachments[0][file]"]').on('change', function() {
-                    $('#incident_report_edit').validate().element(this);
-                });
+            $('[name="attachments[0][file]"]').on('change', function() {
+                $('#incident_report_edit').validate().element(this);
+            });
 
-                $('[name="superiorDatas[0][present]"]').on('change', function() {
-                    $('#incident_report_edit').validate().element(
-                        '[name="superiorDatas[0][present]"]');
-                });
+            $('[name="superiorDatas[0][present]"]').on('change', function() {
+                $('#incident_report_edit').validate().element(
+                    '[name="superiorDatas[0][present]"]');
+            });
 
-            // $("#drafted").on("click", function(e) {
-            //     e.preventDefault();
-            //     $("#SUMBIT_PROCESS").val(0);
-            //     $('#STATUS_PROCESS').val('5');
-            //     $("#incident_report_edit").validate().cancelSubmit = true;
-            //     $("#incident_report_edit").submit();
-            // });
         });
 
         $(document).ready(function() {
@@ -5097,8 +5273,8 @@ $('#approvedBy').on('input', function() {
 
                 $('.addPersonInjured, .addInvPer, .addPersonInterview, .addPersonconInter, .addCircumstance, .addActionPlanDet, .addAttachDetails')
                     .hide();
-                    $('.addAssetDet').hide();
-                    $('#incident_report_edit a').addClass('disabled-link');
+                $('.addAssetDet').hide();
+                $('#incident_report_edit a').addClass('disabled-link');
                 $('input[type="file"]').prop('disabled', true);
 
                 $('#incident_report_edit button').prop('disabled', true);
@@ -5116,7 +5292,7 @@ $('#approvedBy').on('input', function() {
                 $(document).on(
                     'click',
                     '.injury-btn, .contractor-injury-btn, .removeContractorInter, .removePersonInter, .recordDelete, .recordDelete_inv, .recordDelete_act',
-                    function (e) {
+                    function(e) {
                         e.preventDefault();
                         e.stopImmediatePropagation();
                         return false;
@@ -5134,15 +5310,17 @@ $('#approvedBy').on('input', function() {
                 /* ===============================
                 HANDLE DYNAMICALLY ADDED ROWS
                 =============================== */
-                const observer = new MutationObserver(function () {
+                const observer = new MutationObserver(function() {
                     $('.injury-btn').addClass('readonly-action');
                     $('.contractor-injury-btn, .removeContractorInter, .removePersonInter, .recordDelete, .recordDelete_inv, .recordDelete_act')
                         .prop('disabled', true)
                         .addClass('readonly-action');
                 });
 
-                observer.observe(document.body, { childList: true, subtree: true });
-
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
             @endif
         });
 
