@@ -394,12 +394,11 @@ class Audit_Atar_Controller extends Controller
               }
           }
             $notifyto=$this->audit_plan->find( $request->main_id);
-            $plant_id= $notifyto->audit_loc_id;
-            $plant_head_role=ROLE_PLANTHEAD;
-            $plantheads = getPlantHead($plant_id, $plant_head_role);
+            $approver_role=ROLE_APPROVAL;
+            $approver = getApprovers($approver_role);
             $ids = array_map(function ($item) {
                 return $item->user_id;
-            }, $plantheads);
+            }, $approver);
             $notid = $request['ca_id'];
             $message = 'Waiting for Plant Head Approval, details are as follows :';
             $assigned_user = implode(',', $ids);

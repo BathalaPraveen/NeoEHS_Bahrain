@@ -98,9 +98,8 @@ class Audit_CA_Model extends Model
             $query->where(AUD_CA . '.auditplan_status', '1');
         } elseif (in_array($user_type, $AuditPermission['view_ad'])) {
             $query->where(AUD_CA . '.auditplan_status', '1');
-        } elseif (in_array($user_type, $AuditPermission['plant_head'])) {
+        } elseif (in_array($user_type, $AuditPermission['approve'])) {
             $query->where(AUD_CA . '.auditplan_status', '1');
-            $query->where(AUD_MAIN_FLOW . '.audit_com_id', $user_clid);
         } else {
             $query->where(AUD_CA . '.auditplan_status', '1')
                 ->where(AUD_CA . '.action_by', $userid);
