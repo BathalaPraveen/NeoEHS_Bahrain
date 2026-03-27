@@ -590,7 +590,13 @@
                                                     </table>
                                                 </div>
                                             </div>
-                                            @if ($NotificationDetails->ins_app_status == '1')
+                                            @if (
+                                                    $NotificationDetails->ins_app_status == '1' &&
+                                                    (
+                                                        in_array((int) $user->id, $DeptHeadIds) ||
+                                                        in_array((int) $user_type, $IncidentPermission['view_supadmin'])
+                                                    )
+                                                )
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
                                                         <h5>Action</h5>

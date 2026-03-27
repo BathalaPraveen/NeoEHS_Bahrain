@@ -2108,7 +2108,7 @@
                                 <div class="form-group m-t-10 mb-2" style="text-align: center; d-none">
                                     <div class=" Approvesubmit">
                                         <button type="submit" id="review_save" attr_sub="1"
-                                            class="btn btn-primary">Submit</button>
+                                            class="btn btn-primary submit-buttons">Submit</button>
                                     </div>
                                 </div>
                                 @endif

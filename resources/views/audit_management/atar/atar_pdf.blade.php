@@ -283,7 +283,7 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Plant Head Approve Details
+                        Approver Approval Details
                     </td>
                 </tr>
                 @foreach ($PlantApprovalDetails as $Plantdata)

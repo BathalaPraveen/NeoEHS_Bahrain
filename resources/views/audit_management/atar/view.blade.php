@@ -473,7 +473,7 @@
                                                     @if ($PlantApprovalDetails->count() > 0)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body p-0 ">
                                                                 @foreach ($PlantApprovalDetails as $Plantdata)
@@ -661,12 +661,12 @@
                                                         </div>
                                                     @endif
                                                     @if (
-                                                        (in_array((int) $user_id, $Plant_head_ids) ||
+                                                        (in_array((int) $user_id, $approver_ids) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
                                                             $AatarCaData->audit_app_status == 2)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">

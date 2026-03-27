@@ -574,7 +574,7 @@
                                         </div>
                                         @endif
                                         @if (
-                                        (in_array((int) $user_type, $atarPermission['plant_head']) ||
+                                        (in_array((int) $user_type, $atarPermission['approve']) ||
                                         in_array((int) $user_type, $atarPermission['view_supadmin'])) &&
                                         $Task_data->task_status == 5)
                                         <div class="card p-3">
@@ -681,6 +681,9 @@
                                                                         value="{{ $Task_data->task_description }}">
                                                                 </div>
                                                             </div>
+                                                             @php
+                                                                $teamMembers = explode(',', $Project_data->team_members ?? '');
+                                                            @endphp
                                                             <div class="col-md-3">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label require">Assigned
@@ -690,11 +693,11 @@
                                                                         style="width: 100%">
                                                                         <option value="">Select Employee
                                                                         </option>
-                                                                        @foreach ($allemployee as $key => $value)
-                                                                        <option value="{{ $value->user_id }}"
-                                                                            {{ $Task_data->assigned_to == $value->user_id ? 'selected' : '' }}>
-                                                                            {{ $value->emp_name }}
-                                                                        </option>
+                                                                      
+                                                                        @foreach ($allemployee->whereIn('user_id', $teamMembers) as $value)
+                                                                            <option value="{{ $value->user_id }}" selected>
+                                                                                {{ $value->emp_name }}
+                                                                            </option>
                                                                         @endforeach
                                                                     </select>
                                                                     <span class="text-danger cont_company_error"
@@ -715,7 +718,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="submit-button" style="text-align: right;">
+                                        <div class="submit-button" style="text-align: center;">
                                             <x-button-submit class="submit"></x-button-submit>
                                         </div>
                                         @endif

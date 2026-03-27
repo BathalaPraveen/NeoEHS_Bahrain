@@ -722,7 +722,17 @@ class Hira_atar_flow extends Model
             ];
         }
 
-
+   public function cronstatus($taskDetails)
+    {
+        $currentDate = todayDbdate();
+        $caid = $taskDetails['atar_auto_id'];
+        $status_log = [
+            "audit_app_status" => '8',
+            'cron_sent_data' => $currentDate,
+            'updated_by' => Auth::id()
+        ];
+        return $this->where('nc_id', $caid)->update($status_log);
+    }
 
 
     protected static function booted()

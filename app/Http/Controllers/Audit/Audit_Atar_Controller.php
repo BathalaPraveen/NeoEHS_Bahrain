@@ -312,6 +312,7 @@ class Audit_Atar_Controller extends Controller
         try {
             $ca_id = decryptId($request->nc_id);
             // dd( $ca_id);
+            $Permission=PERMIS;
             $AatarCaData = $this->atar->find($ca_id);
             $Auditfkid = $AatarCaData->audit_plan_id;
             $AuditMainData= $this->audit_plan->getplandata($Auditfkid);
@@ -323,12 +324,14 @@ class Audit_Atar_Controller extends Controller
 
             $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
             $employee  =  $this->employee->getEmployeesByRole();
-            $plant_head_role = ROLE_PLANTHEAD;
-            $plant_id = $AuditMainData->audit_loc_id;
-            $plantheads = getPlantHead($plant_id, $plant_head_role);
-            $Plant_head_ids = array_map(function ($item) {
-                    return $item->user_id;
-                }, $plantheads);
+
+
+            $approverrole = $Permission['approve'];
+            $approvers = getApprovers($approverrole);
+            $approver_ids = array_map(function ($approvers) {
+                return $approvers->user_id;
+            }, $approvers);
+
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
@@ -346,7 +349,7 @@ class Audit_Atar_Controller extends Controller
                 'log_data' => $log_data,
                 'image' => $image,
                 'user_type' => $user_type,
-                'Plant_head_ids' => $Plant_head_ids,
+                'approver_ids' => $approver_ids,
                 'PlantApprovalDetails' => $PlantApprovalDetails,
             );
             return view('audit_management.atar.view', $data);
@@ -369,6 +372,7 @@ class Audit_Atar_Controller extends Controller
           if ($validator->fails()) {
               return redirect()->back()->withErrors($validator)->withInput();
           }
+            $Permission=PERMIS;
           $data = $this->atar_act_log->CaActionSave();
 
           $ca_statusupd = $this->atar->actstatusupdate();
@@ -394,15 +398,16 @@ class Audit_Atar_Controller extends Controller
               }
           }
             $notifyto=$this->audit_plan->find( $request->main_id);
-            $plant_id= $notifyto->audit_loc_id;
-            $plant_head_role=ROLE_PLANTHEAD;
-            $plantheads = getPlantHead($plant_id, $plant_head_role);
-            $ids = array_map(function ($item) {
-                return $item->user_id;
-            }, $plantheads);
+
+            $approverrole = $Permission['approve'];
+            $approvers = getApprovers($approverrole);
+            $approver_ids = array_map(function ($approvers) {
+                    return $approvers->user_id;
+            }, $approvers);
+
             $notid = $request['ca_id'];
-            $message = 'Waiting for Plant Head Approval, details are as follows :';
-            $assigned_user = implode(',', $ids);
+            $message = 'Waiting for Approver Approval, details are as follows :';
+            $assigned_user = implode(',', $approver_ids);
             $details = [
                 'fk_audit_assigner_login_id' => $data['fk_audit_assigner_login_id'],
                 'fk_audit_assigner_des_id' => $data['fk_audit_assigner_des_id'],
@@ -412,7 +417,7 @@ class Audit_Atar_Controller extends Controller
             $officer_email = getUseremail([$assigned_user]);
             Mail::to($officer_email)->queue(new ATARCAEmail($details));
             $img = asset('assets/images/notifcation.png');
-            $notificationMessage = 'Waiting for Plant Head Approval';
+            $notificationMessage = 'Waiting for Approver Approval';
             $notificationData = [
                 'notification_type' => 1,
                 'module_type' => 6,
@@ -459,10 +464,10 @@ class Audit_Atar_Controller extends Controller
           $getCaData= $this->atar->find($id);
           $notid = $id;
           if ($request->approve == "Approve") {
-              $message = 'Plant Head Approved And Closed, details are as follows:';
+              $message = 'Approver Approved And Closed, details are as follows:';
                 $assigned_user = $getCaData['nc_created_by'];
           } else {
-              $message = 'Plant Head rejected. Details are as follows:';
+              $message = 'Approver rejected. Details are as follows:';
               $assigned_user = $getCaData['action_by'];
           }
 

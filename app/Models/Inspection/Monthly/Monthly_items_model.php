@@ -109,9 +109,12 @@ class Monthly_items_model extends Model
             $query->where(INS_MON_ITEMS . '.insp_status', '1');
         } elseif (in_array($user_type, $inspPermission['approve_final'])) {
             $query->where(INS_MON_ITEMS . '.insp_status', '1');
-        } else {
+        }  else {
             $query->where(INS_MON_ITEMS . '.insp_status', '1')
-                ->where(INS_MON_ITEMS . '.insp_reporter_id', $userid);
+                 ->where(function ($q) use ($userid) {
+            $q->where(INS_MON_ITEMS . '.insp_reporter_id', $userid)
+              ->orWhere(INS_MON_ITEMS . '.insp_assigner_id', $userid);
+            });
         }
 
         $query->where(INS_MON_ITEMS . '.insp_app_status', '!=', '0');
@@ -420,9 +423,12 @@ class Monthly_items_model extends Model
             $query->where(INS_MON_ITEMS . '.insp_status', '1');
         } elseif (in_array($user_type, $inspPermission['approve_final'])) {
             $query->where(INS_MON_ITEMS . '.insp_status', '1');
-        } else {
+        }  else {
             $query->where(INS_MON_ITEMS . '.insp_status', '1')
-                ->where(INS_MON_ITEMS . '.insp_reporter_id', $userid);
+                 ->where(function ($q) use ($userid) {
+            $q->where(INS_MON_ITEMS . '.insp_reporter_id', $userid)
+              ->orWhere(INS_MON_ITEMS . '.insp_assigner_id', $userid);
+            });
         }
         $query->where(INS_MON_ITEMS . '.insp_app_status', '!=', '0');
         $query->where(INS_MON_ITEMS . '.send_to_atar', '1');

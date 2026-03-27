@@ -605,7 +605,7 @@
                                                     @if (!empty($DeptapprovalDetails) && count($DeptapprovalDetails) > 0)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>HOD Approve Details</b>
+                                                                <b>Verifier Approve Details</b>
                                                             </div>
                                                             <div class="card-body p-0 ">
                                                                 @foreach ($DeptapprovalDetails as $Deptdata)
@@ -1133,14 +1133,16 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if (
-                                                        ((in_array((int) $user_id, $Department_head_ids) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 8) ||
-                                                            $AuditReportData->audit_plan_app_status == 12)
+                                                   @if (
+                                                            (
+                                                                in_array((int) $user_id, $verifier_ids) ||
+                                                                in_array((int) $user_type, $AuditPermission['view_supadmin'])
+                                                            ) &&
+                                                            in_array($AuditReportData->audit_plan_app_status, [8, 12])
+                                                        )
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Department Head Approve Details</b>
+                                                                <b>Verifier Approve Details</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -1223,10 +1225,10 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if ((in_array((int) $user_id, $Plant_head_ids) || in_array((int) $user_type, $AuditPermission['view_ad']) || in_array((int) $user_type, $AuditPermission['view_supadmin'])) && $AuditReportData->audit_plan_app_status == 9)
+                                                    @if ((in_array((int) $user_id, $approver_ids) || in_array((int) $user_type, $AuditPermission['view_ad']) || in_array((int) $user_type, $AuditPermission['view_supadmin'])) && $AuditReportData->audit_plan_app_status == 9)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">

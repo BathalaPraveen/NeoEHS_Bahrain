@@ -400,6 +400,8 @@ class Incident_Reporting extends Controller
     {
         try {
             $user = Auth::user();
+            $DeptHeadRole=ROLE_DEPT_HEAD;
+            $IncidentPermission = INCPERM;
             $user_type = $user->role;
             $notif_main_id = decryptId($request->incident_id);
             $NotificationDetails = $this->inc_notif->find($notif_main_id);
@@ -410,6 +412,9 @@ class Incident_Reporting extends Controller
             $Empdepthead  = $this->employee->emp_depthead();
             $Empdetailswithdept = $this->employee->emp_with_dept();
             $NotReqEmpDetails = $this->inc_emp_details->getempdetails($notif_main_id);
+            $DeptHead = getDeptHead($NotificationDetails->dept_id, $DeptHeadRole);
+            $DeptHeadIds = array_column($DeptHead, 'user_id');
+
             $data = array(
                 'NotificationDetails' => $NotificationDetails,
                 'EmployeeDetails' => $EmployeeDetails,
@@ -419,7 +424,11 @@ class Incident_Reporting extends Controller
                 'Empdepthead' => $Empdepthead,
                 'Empdetailswithdept' => $Empdetailswithdept,
                 'NotReqEmpDetails' => $NotReqEmpDetails,
-                'user_type' => $user_type
+                'user_type' => $user_type,
+                'DeptHeadIds' => $DeptHeadIds,
+                'IncidentPermission' => $IncidentPermission,
+                'user' => $user,
+
             );
             // dd($data);
             return view('admin.incident.reporting.view', $data);
