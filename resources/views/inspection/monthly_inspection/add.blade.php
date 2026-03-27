@@ -56,7 +56,8 @@
         line-height: 28px;
         text-align: center;
         cursor: pointer;
-        margin-left: 10px; /* gap from title */
+        margin-left: 10px;
+        /* gap from title */
     }
 
     .btn-close-custom:hover {
@@ -72,7 +73,8 @@
         display: flex;
         flex-direction: column;
         width: 100%;
-        padding-top: 15px; /* adjust as needed */
+        padding-top: 15px;
+        /* adjust as needed */
     }
 
     .evidence-card:hover {
@@ -136,7 +138,8 @@
     .modal-title {
         color: #fff !important;
         font-weight: 600;
-        margin: 0; /* VERY IMPORTANT */
+        margin: 0;
+        /* VERY IMPORTANT */
     }
 
 
@@ -366,7 +369,7 @@
                                         <input type="hidden" name="action_type" id="action_type" value="1">
                                         <x-button-submit class="submit" attr_sub="1"></x-button-submit>
                                         <button type="button" id="drafted" attr_drft="0"
-                                            class="btn btn-info">{{ __('common.draft') }}</button>
+                                            class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                     </div>
                                 </div>
                             </form>
@@ -498,6 +501,7 @@
         ignore: []
     });
     $(document).ready(function() {
+
         function validateFieldGroup(selector, errorMessage) {
             let isValid = true;
             $(selector).each(function() {
@@ -515,7 +519,62 @@
             return isValid;
         }
 
-        function initializeValidation(isDraft) {
+        let isDraftMode = false;
+
+        initializeValidation();
+
+        $("#drafted").on("click", function(e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            isDraftMode = true;
+            $("#action_type").val(0);
+
+            if ($("#inspectionadd").valid()) {
+                showSwal(this, document.getElementById("inspectionadd"));
+            }
+        });
+
+        $(".submit-buttons").not("#drafted").on("click", function(e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            isDraftMode = false;
+            $("#action_type").val(1);
+
+            let isValid = true;
+
+            $('#subcategory_table tr').each(function() {
+                const $row = $(this);
+                const dropdown = $row.find('select[name^="item[outcome]"]');
+                const notesInput = $row.find('textarea[name^="item[notes]"]');
+                const isChecked = $row.find('input[name^="item[is_checked]"]').prop('checked');
+                const errorMessage = $row.find('.error-message');
+                const outcomeValue = dropdown.val();
+
+                errorMessage.hide();
+
+                if (
+                    (isChecked && notesInput.val().trim() === '') ||
+                    (!isChecked && (outcomeValue === '2' || outcomeValue === '1') && notesInput.val().trim() === '')
+                ) {
+                    isValid = false;
+                    errorMessage.show();
+
+                    $('html, body').animate({
+                        scrollTop: $row.offset().top - 100
+                    }, 500);
+
+                    return false;
+                }
+            });
+
+            if (isValid && $("#inspectionadd").valid()) {
+                showSwal(this, document.getElementById("inspectionadd"));
+            }
+        });
+
+        function initializeValidation() {
             $('#inspectionadd').validate({
                 ignore: [],
                 rules: {
@@ -532,20 +591,26 @@
                         required: true
                     },
                     ins_project_id: {
-                        required: !isDraft
+                        required: true
+
                     },
                     ins_cat_id: {
-                        required: !isDraft
+                        required: true
+
                     },
                     ins_date: {
-                        required: !isDraft
+                        required: function() {
+                            return !isDraftMode;
+                        }
                     },
                     ins_desc: {
                         required: function() {
-                            if (isDraft) return false;
+                            if (isDraftMode) return false;
                             return CKEDITOR.instances['ins_desc'].getData().trim() === '';
                         },
-                        minlength: isDraft ? 0 : 5,
+                        minlength: function() {
+                            return isDraftMode ? 0 : 5;
+                        },
                         maxlength: 600,
                     },
                 },
@@ -589,69 +654,15 @@
                     $(element).removeClass('is-invalid');
                 },
                 invalidHandler: function() {
-                    validateFieldGroup('.useeafterfix',
-                        'Image is required'
-                    ); // Ensure image validation runs even if other fields fail
+                    if (!isDraftMode) {
+                        validateFieldGroup('.useeafterfix', 'Image is required');
+                    }
                 },
                 submitHandler: function(form) {
-                    let fileValid = validateFieldGroup('.useeafterfix', 'Image is required');
-                    if (!fileValid) return false;
-                    form.submit();
+                    return false; // ✅ prevent direct form submit
                 },
             });
-
         }
-        initializeValidation(false);
-        $("#drafted, .submit").on("click", function(e) {
-            e.preventDefault();
-            let actionType = $(this).attr("id") === "drafted" ? 0 : 1;
-            $("#action_type").val(actionType);
-            if ($("#inspectionadd").valid() & validateFieldGroup('.useeafterfix',
-                    'Image is required')) {
-                $("#inspectionadd").submit();
-            }
-        });
-
-
-
-       $(".submit-buttons").on("click", function(e) {
-
-            e.preventDefault();
-
-            let isValid = true;
-
-            $('#subcategory_table tr').each(function() {
-
-                const $row = $(this);
-                const dropdown = $row.find('select[name^="item[outcome]"]');
-                const notesInput = $row.find('textarea[name^="item[notes]"]');
-                const isChecked = $row.find('input[name^="item[is_checked]"]').prop('checked');
-                const errorMessage = notesInput.siblings('.error-message');
-                const outcomeValue = dropdown.val();
-
-                errorMessage.hide();
-
-                if ((isChecked && notesInput.val().trim() === '') ||
-                    (!isChecked && (outcomeValue === '2' || outcomeValue === '1') &&
-                    notesInput.val().trim() === '')) {
-
-                    isValid = false;
-                    errorMessage.show();
-
-                    $('html, body').animate({
-                        scrollTop: $row.offset().top - 100
-                    }, 500);
-                }
-            });
-
-            if (isValid) {
-                $(this).off("click");
-                this.click();
-            }
-
-        });
-
-
 
         var categoryId = $('#ins_cat_id').val();
         var isEditForm = categoryId !== "";

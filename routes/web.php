@@ -60,6 +60,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
 use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController};
 use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller,Carbon_SubCategory_Data_Controller,Carbon_Production_Controller};
+use App\Http\Controllers\Carbon_Emission\MonthlyReport\{Montly_Report_Controller};
 
 
 
@@ -2033,15 +2034,9 @@ Route::middleware(['securityheader'])->group(function () {
 
                 Route::get('monthly/report/scope1/list', [Montly_Report_Controller::class, 'index']);
                 Route::post('monthly/report/scope1/list', [Montly_Report_Controller::class, 'index']);
-                Route::get('particulars/add', [Carbon_Particulars_Controller::class, 'add']);
-                Route::get('/getsubcatdata/{subcategoryId}', [Carbon_Particulars_Controller::class, 'getSubcategoriesdata']);
-                Route::get('/getstatelocation/{country}', [Carbon_Particulars_Controller::class, 'getstatelocation']);
-                Route::post('/particulars/add/submit', [Carbon_Particulars_Controller::class, 'Store']);
-                Route::get('/particulars/edit/{id}', [Carbon_Particulars_Controller::class, 'edit']);
-                Route::post('/particulars/update/', [Carbon_Particulars_Controller::class, 'Update']);
-                Route::post('/particulars/delete/', [Carbon_Particulars_Controller::class, 'Delete']);
-                Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
-                Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
+                Route::get('/monthly/getstatelocation/{country}', [Montly_Report_Controller::class, 'getstatelocation']);
+                Route::get('/monthly/getscope1data', [Montly_Report_Controller::class, 'getscope1data']);
+               
             });
         });
     });

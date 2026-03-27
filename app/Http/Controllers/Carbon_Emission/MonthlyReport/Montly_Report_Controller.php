@@ -113,54 +113,12 @@ class Montly_Report_Controller extends Controller
         }
     }
 
-    public function getSubcategories($category_id): JsonResponse
-    {
-        try {
-            $id = ($category_id);
-            $subcategoryList = $this->Carbon_Subcat
-                ->select('id', 'subcategory')
-                ->where('subcategory_status', '1')
-                ->where('fk_cat_id', $id)
-                ->get();
-            return response()->json([
-                'status' => true,
-                'subcategoryList' => $subcategoryList
-            ]);
-        } catch (Exception $error) {
-            dd($error);
-            report($error);
-            return response()->json([
-                'status' => false,
-                'message' => 'Something went wrong while fetching subcategories.'
-            ], 500);
-        }
-    }
-    public function getSubcategoriesdata($subcategoryId): JsonResponse
-    {
-        try {
-            $id = $subcategoryId;
-            $subcategorydataList = $this->carbon_subcatdata
-                ->select('id', 'subcategorydata')
-                ->where('subcategorydata_status', '1')
-                ->where('fk_subcategory_id', $id)
-                ->get();
-            return response()->json([
-                'status' => true,
-                'subcategorydataList' => $subcategorydataList
-            ]);
-        } catch (Exception $error) {
-            dd($error);
-            report($error);
-            return response()->json([
-                'status' => false,
-                'message' => 'Something went wrong while fetching subcategories data.'
-            ], 500);
-        }
-    }
+
     public function getstatelocation($country): JsonResponse
     {
         try {
             $id = $country;
+            // dd($id);
             $countryList = $this->carbon_location
                 ->select('id', 'location')
                 ->where('status', '1')
@@ -179,6 +137,32 @@ class Montly_Report_Controller extends Controller
             ], 500);
         }
     }
+    public function getscope1data(Request $request): JsonResponse
+    {
+        try {
+            $start_date = $request->start_date;
+            $country_id = $request->country;
+            $location_id = $request->location;
+            // dd($id);
+            $countryList = $this->carbon_location
+                ->select('id', 'location')
+                ->where('status', '1')
+                ->where('fk_country_id', $id)
+                ->get();
+            return response()->json([
+                'status' => true,
+                'countryList' => $countryList
+            ]);
+        } catch (Exception $error) {
+            dd($error);
+            report($error);
+            return response()->json([
+                'status' => false,
+                'message' => 'Something went wrong while fetching Location.'
+            ], 500);
+        }
+    }
+
 
     public function Store(Request $request)
     {

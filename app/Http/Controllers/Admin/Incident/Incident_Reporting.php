@@ -75,8 +75,6 @@ class Incident_Reporting extends Controller
         $this->inc_inv_team = new Incident_Investigation_Team();
         $this->inc_investigation = new Incident_Investigation();
         $this->inc_cont_details = new Incident_Contractor_Details();
-
-
     }
     public function index(Request $request)
     {
@@ -102,12 +100,12 @@ class Incident_Reporting extends Controller
                                 $btn .= '<a href="' . admin_url('incident/reporting/edit/' . encryptId($row->incident_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             // if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('incident/reporting/view/' . encryptId($row->incident_id)) . '" class="" title="View">
+                            $btn .= ' <a href="' . admin_url('incident/reporting/view/' . encryptId($row->incident_id)) . '" class="" title="View">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             // }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= ' <a href="' . admin_url('incident/reporting/pdf/' . encryptId($row->incident_id)) . '" class="" title="PDF">
+                            $btn .= ' <a href="' . admin_url('incident/reporting/pdf/' . encryptId($row->incident_id)) . '" class="" title="PDF">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
@@ -117,7 +115,7 @@ class Incident_Reporting extends Controller
 
                             return $btn;
                         })
-                        ->rawColumns(['action', 'created_date','status_text','event_datetime'])
+                        ->rawColumns(['action', 'created_date', 'status_text', 'event_datetime'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -134,13 +132,13 @@ class Incident_Reporting extends Controller
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $incidenttype  = $this->event_type->select('event_type_id', 'event_type_name')->where('event_type_status', '1')->get();
         $incidentStatus  = $this->inc_status
-        ->select('inc_notify_status_id', 'inc_form_status_name')
-        ->where('status', '1')
-        ->get()
-        ->map(function ($item) {
-            $item->inc_form_status_name = strip_tags($item->inc_form_status_name);
-            return $item;
-        });
+            ->select('inc_notify_status_id', 'inc_form_status_name')
+            ->where('status', '1')
+            ->get()
+            ->map(function ($item) {
+                $item->inc_form_status_name = strip_tags($item->inc_form_status_name);
+                return $item;
+            });
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -158,7 +156,7 @@ class Incident_Reporting extends Controller
             'event_type' => $request->get('event_type'),
             'delete_url' => admin_url('incident/reporting/delete'),
         );
-        return view('admin.incident.reporting.list',$data);
+        return view('admin.incident.reporting.list', $data);
     }
     public function add(Request $request)
     {
@@ -194,7 +192,6 @@ class Incident_Reporting extends Controller
         } catch (Exception $ex) {
             report($ex);
         }
-
     }
 
     public function getEmployees()
@@ -224,9 +221,9 @@ class Incident_Reporting extends Controller
     {
         try {
             $incdata = $this->inc_notif->store($request);
-            $employee = $this->inc_notf_person->store($request,$incdata);
-            $contractor = $this->inc_notf_contr->storeContractorData($request,$incdata);
-            $photos = $this->inc_notf_attach->storeIncidentPhotos($request,$incdata);
+            $employee = $this->inc_notf_person->store($request, $incdata);
+            $contractor = $this->inc_notf_contr->storeContractorData($request, $incdata);
+            $photos = $this->inc_notf_attach->storeIncidentPhotos($request, $incdata);
             if ($request->action_type != 0) {
                 $details = [
                     'incident_id' => $incdata->incident_id,
@@ -249,7 +246,7 @@ class Incident_Reporting extends Controller
                     return is_object($head) ? $head->email : $head;
                 }, $heads);
                 $dept_heads = array_merge($dept_heads, $head_ids);
-                $head_emails = array_merge( $head_emails);
+                $head_emails = array_merge($head_emails);
                 Mail::to($head_emails)->queue(new IncReportEmail($details));
                 // Notification
                 $notfid = $details['incident_id'];
@@ -261,7 +258,7 @@ class Incident_Reporting extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['event_reported_by']) . ' has created a New Incident Report ' ,
+                        'message' => getUsername($details['event_reported_by']) . ' has created a New Incident Report ',
                         'icon' => $img,
                         'module' => 8,
                         'style' => 'font-size: 1rem;'
@@ -279,7 +276,6 @@ class Incident_Reporting extends Controller
             Session::flash('error', 'Something went wrong, Please try again later!');
             return redirect(admin_url('incident/reporting/list'));
         }
-
     }
     public function Delete(Request $request)
     {
@@ -335,15 +331,14 @@ class Incident_Reporting extends Controller
         } catch (Exception $ex) {
             report($ex);
         }
-
     }
     public function update(Request $request)
     {
         try {
             $incdata = $this->inc_notif->ins_rep_update($request);
-            $employee = $this->inc_notf_person->inc_emp_update($request,$incdata);
-            $contractor = $this->inc_notf_contr->UpdateContractorData($request,$incdata);
-            $photos = $this->inc_notf_attach->updateIncidentPhotos($request,$incdata);
+            $employee = $this->inc_notf_person->inc_emp_update($request, $incdata);
+            $contractor = $this->inc_notf_contr->UpdateContractorData($request, $incdata);
+            $photos = $this->inc_notf_attach->updateIncidentPhotos($request, $incdata);
             if ($request->action_type != 0) {
                 $details = [
                     'incident_id' => $incdata['incId'],
@@ -364,7 +359,7 @@ class Incident_Reporting extends Controller
                     return is_object($head) ? $head->email : $head;
                 }, $heads);
                 $dept_heads = array_merge($dept_heads, $head_ids);
-                $head_emails = array_merge( $head_emails);
+                $head_emails = array_merge($head_emails);
                 Mail::to($head_emails)->queue(new IncReportUpdateEmail($details));
                 $notfid = $details['incident_id'];
                 $message = 'Incident Reporting has been updated';
@@ -375,7 +370,7 @@ class Incident_Reporting extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['event_reported_by']) . ' has updated a Incident Report ' ,
+                        'message' => getUsername($details['event_reported_by']) . ' has updated a Incident Report ',
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -394,7 +389,6 @@ class Incident_Reporting extends Controller
             Session::flash('error', 'Something went wrong, Please try again later!');
             return redirect(admin_url('incident/reporting/list'));
         }
-
     }
     public function view(Request $request)
     {
@@ -405,7 +399,7 @@ class Incident_Reporting extends Controller
             $NotificationDetails = $this->inc_notif->find($notif_main_id);
             $EmployeeDetails = $this->inc_notf_person->getpersondetails($notif_main_id);
             $ContractorDetails = $this->inc_notf_contr->getcontdetails($notif_main_id);
-            $Attachments=$this->inc_notf_attach->getattachments($notif_main_id);
+            $Attachments = $this->inc_notf_attach->getattachments($notif_main_id);
             $employee  = $this->employee->emp_with_des($NotificationDetails->company_id);
             $Empdepthead  = $this->employee->emp_depthead();
             $Empdetailswithdept = $this->employee->emp_with_dept();
@@ -434,7 +428,7 @@ class Incident_Reporting extends Controller
             $getEmpdetails = $this->inc_body_parts->getEmpdetails();
             return $getEmpdetails;
         } catch (Exception $ex) {
-            dd( $ex);
+            dd($ex);
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -444,7 +438,7 @@ class Incident_Reporting extends Controller
             $addInjury = $this->inc_body_parts->addInjury();
             return $addInjury;
         } catch (Exception $ex) {
-            dd( $ex);
+            dd($ex);
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -453,9 +447,9 @@ class Incident_Reporting extends Controller
         try {
             if ($request->detail_investigation == 'required') {
                 $incdata = $this->inc_inv_team->store($request);
-                $mainstatus=$this->inc_notif->reqstatus_update($request);
-                $investigation=$this->inc_investigation->invstore($request);
-                $getinvestigation=$this->inc_notif->getinvdetails( $investigation['incident_notify_id']);
+                $mainstatus = $this->inc_notif->reqstatus_update($request);
+                $investigation = $this->inc_investigation->invstore($request);
+                $getinvestigation = $this->inc_notif->getinvdetails($investigation['incident_notify_id']);
                 $getinvestigation = $getinvestigation->first();
                 $details = [
                     'incident_id' => $getinvestigation->incident_id,
@@ -478,13 +472,13 @@ class Incident_Reporting extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => 'Incident Report Id ' . $details['incident_notify_id'] . ' has Requested for Investigation ' ,
+                        'message' => 'Incident Report Id ' . $details['incident_notify_id'] . ' has Requested for Investigation ',
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('incident/investigation/investigate/' . encryptId($notfid)),
-                    'assigned_user' =>$details['lead_investigator_id'],
+                    'assigned_user' => $details['lead_investigator_id'],
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -492,7 +486,7 @@ class Incident_Reporting extends Controller
             if ($request->detail_investigation == 'not_required') {
                 $employee = $this->inc_emp_details->store();
                 $contractor = $this->inc_cont_details->store();
-                $notreqstatus=$this->inc_notif->notreqstatus_update( $request);
+                $notreqstatus = $this->inc_notif->notreqstatus_update($request);
             }
             Session::flash('success', 'Your Incident Report has been Created successfully!');
             return redirect(admin_url('incident/investigation/list'));
@@ -502,7 +496,6 @@ class Incident_Reporting extends Controller
             Session::flash('error', 'Something went wrong, Please try again later!');
             return redirect(admin_url('incident/reporting/list'));
         }
-
     }
     public function Pdf(Request $request)
     {
@@ -511,7 +504,7 @@ class Incident_Reporting extends Controller
             $NotificationDetails = $this->inc_notif->find($notif_main_id);
             $EmployeeDetails = $this->inc_notf_person->getpersondetails($notif_main_id);
             $ContractorDetails = $this->inc_notf_contr->getcontdetails($notif_main_id);
-            $Attachments=$this->inc_notf_attach->getattachments($notif_main_id);
+            $Attachments = $this->inc_notf_attach->getattachments($notif_main_id);
             $data = array(
                 'NotificationDetails' => $NotificationDetails,
                 'EmployeeDetails' => $EmployeeDetails,
@@ -548,7 +541,7 @@ class Incident_Reporting extends Controller
             $header = [
                 __("common.sno"),
                 'Incident ID',
-               __('common.company_name'),
+                __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
@@ -570,7 +563,7 @@ class Incident_Reporting extends Controller
                 $export[] =  $data->event_type_names;
                 $export[] =  Displaydatetimeformat($eventDateTime);
                 $export[] =  $data->event_report_name;
-                $export[] = strip_tags( $data->inc_form_status_name);
+                $export[] = strip_tags(getIncRepStatus($data->ins_app_status));
                 $exportData[] = $export;
                 $i++;
             }
@@ -629,5 +622,4 @@ class Incident_Reporting extends Controller
             dd($ex);
         }
     }
-
 }

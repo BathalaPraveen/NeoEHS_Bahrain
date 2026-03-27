@@ -174,7 +174,7 @@ class Inspection_Model extends Model
         if ($request->has('dashboard_dept') && $request->dashboard_dept) {
             $query = $query->where(INS_MON_FLO . '.ins_dept_id', decryptId($request->dashboard_dept));
         }
-         if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
+        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
             $startDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
@@ -187,7 +187,7 @@ class Inspection_Model extends Model
                 ->format('Y-m-d H:i:s');
             $query->where(INS_MON_FLO . '.created_at', '<=', $endDate);
         }
-       if ($request->has('dashboard_is_closed') && $request->dashboard_is_closed !== null) {
+        if ($request->has('dashboard_is_closed') && $request->dashboard_is_closed !== null) {
             $query->where(INS_MON_FLO . '.is_closed', $request->dashboard_is_closed);
         }
         if ($request->has('dashboard_month') && $request->dashboard_month) {
@@ -233,7 +233,6 @@ class Inspection_Model extends Model
     public function store()
     {
         $request = request();
-        // dd(decryptId($request->ins_project_id));
         $projNameThreeLetters = 'INS-';
         $areaShortName = getLocationname(decryptId($request->cont_location));
         $areaShortTwoLetters = strtoupper(substr($areaShortName, 0, 2));
@@ -282,7 +281,7 @@ class Inspection_Model extends Model
             $query->where(INS_MON_FLO . '.ins_dept_id', decryptId($department_id));
         }
 
-          // Location Filter
+        // Location Filter
         if (!empty($location_id)) {
             $query->where(INS_MON_FLO . '.ins_area_id', decryptId($location_id));
         }
@@ -331,7 +330,7 @@ class Inspection_Model extends Model
         ];
     }
 
-    public function Inspectionmonthwise($company_id = null, $location_id =null , $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
+    public function Inspectionmonthwise($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $currentYear = Carbon::now()->year;
 
@@ -350,7 +349,7 @@ class Inspection_Model extends Model
             $query->where(INS_MON_FLO . '.ins_dept_id', decryptId($department_id));
         }
 
-           // Location Filter
+        // Location Filter
         if (!empty($location_id)) {
             $query->where(INS_MON_FLO . '.ins_area_id', decryptId($location_id));
         }
@@ -394,7 +393,7 @@ class Inspection_Model extends Model
             'ins_reporter_id' => $request->ins_reporter_id,
             'ins_reporter_desg_id' => $request->ins_reporter_desg_id,
             'ins_report_datetime' => DBdatetimeformat($request->ins_report_datetime),
-            'ins_date' => DBdateformat($request->ins_date),
+            'ins_date' => !empty($request->ins_date) ? DBdateformat($request->ins_date) : null,
             'ins_app_status' => $request->action_type,
         );
         return $this->where('ins_auto_id', $id)->update($update_array);
@@ -658,7 +657,7 @@ class Inspection_Model extends Model
             $query->where(INS_MON_FLO . '.ins_dept_id', decryptId($department_id));
         }
 
-           // Location Filter
+        // Location Filter
         if (!empty($location_id)) {
             $query->where(INS_MON_FLO . '.ins_area_id', decryptId($location_id));
         }
@@ -705,9 +704,6 @@ class Inspection_Model extends Model
             ]
         ];
     }
-
-
-
 
 
     public function monthlyStatusCounts()

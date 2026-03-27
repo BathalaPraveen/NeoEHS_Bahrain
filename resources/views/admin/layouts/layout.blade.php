@@ -447,8 +447,7 @@
         .swal2-popup.swal2-toast .swal2-close {
             margin-left: auto !important;
         }
-
-        /* GLOBAL TABLE SCROLL FIX */
+                /* GLOBAL TABLE SCROLL FIX */
 .table-responsive {
     overflow-x: auto;
     scrollbar-width: thick; /* Firefox */
@@ -1333,122 +1332,102 @@
     </script>
 
 
-<script>
-    // document.addEventListener('click', function(e) {
-    //     const submitBtn = e.target.closest('.submit-buttons');
-    //     if (!submitBtn) return;
-    //     const form = submitBtn.closest('form');
-    //     if (!form) return;
-    //     e.preventDefault();
-    //     if (typeof $ !== 'undefined' && $(form).data('validator')) {
-    //         const validator = $(form).data('validator');
+    <script>
+        
+        // document.addEventListener('click', function(e) {
+        //     const submitBtn = e.target.closest('.submit-buttons');
+        //     if (!submitBtn) return;
+        //     const form = submitBtn.closest('form');
+        //     if (!form) return;
+        //     e.preventDefault();
+        //     if (typeof $ !== 'undefined' && $(form).data('validator')) {
+        //         const validator = $(form).data('validator');
 
-    //         if (!validator.form()) {
-    //             return;
-    //         }
+        //         if (!validator.form()) {
+        //             return;
+        //         }
 
-    //         if (validator.pendingRequest > 0) {
+        //         if (validator.pendingRequest > 0) {
 
-    //             const wait = setInterval(function() {
+        //             const wait = setInterval(function() {
 
-    //                 if (validator.pendingRequest === 0) {
+        //                 if (validator.pendingRequest === 0) {
 
-    //                     clearInterval(wait);
+        //                     clearInterval(wait);
 
-    //                     if (validator.form()) {
-    //                         showSwal(submitBtn, form);
-    //                     }
+        //                     if (validator.form()) {
+        //                         showSwal(submitBtn, form);
+        //                     }
 
-    //                 }
+        //                 }
 
-    //             }, 100);
+        //             }, 100);
 
-    //             return;
-    //         }
+        //             return;
+        //         }
 
-    //     }
+        //     }
 
-    //     showSwal(submitBtn, form);
+        //     showSwal(submitBtn, form);
 
-    // });
-
+        // });
         document.addEventListener('click', function(e) {
 
-            const submitBtn = e.target.closest('.submit-buttons');
-            if (!submitBtn) return;
+    const submitBtn = e.target.closest('.submit-buttons');
+    if (!submitBtn) return;
 
-            const form = submitBtn.closest('form');
-            if (!form) return;
+    const form = submitBtn.closest('form');
+    if (!form) return;
 
-            e.preventDefault();
+    e.preventDefault();
 
-            // ✅ ADD THIS BLOCK (SAFE FOR ALL PAGES)
-            const name = submitBtn.getAttribute('name');
-            const value = submitBtn.value;
+    // ✅ ADD THIS BLOCK (SAFE FOR ALL PAGES)
+    const name = submitBtn.getAttribute('name');
+    const value = submitBtn.value;
 
-            if (name) {
-                // remove old temp inputs
-                form.querySelectorAll('input[data-temp-btn]').forEach(el => el.remove());
+    if (name) {
+        // remove old temp inputs
+        form.querySelectorAll('input[data-temp-btn]').forEach(el => el.remove());
 
-                const hidden = document.createElement('input');
-                hidden.type = 'hidden';
-                hidden.name = name;
-                hidden.value = value;
-                hidden.setAttribute('data-temp-btn', 'true');
+        const hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = name;
+        hidden.value = value;
+        hidden.setAttribute('data-temp-btn', 'true');
 
-                form.appendChild(hidden);
-            }
+        form.appendChild(hidden);
+    }
 
-            if (typeof $ !== 'undefined' && $(form).data('validator')) {
+    if (typeof $ !== 'undefined' && $(form).data('validator')) {
 
-                const validator = $(form).data('validator');
+        const validator = $(form).data('validator');
 
-                if (!validator.form()) {
-                    return;
+        if (!validator.form()) {
+            return;
+        }
+
+        if (validator.pendingRequest > 0) {
+
+            const wait = setInterval(function() {
+
+                if (validator.pendingRequest === 0) {
+
+                    clearInterval(wait);
+
+                    if (validator.form()) {
+                        showSwal(submitBtn, form);
+                    }
+
                 }
 
-                if (validator.pendingRequest > 0) {
+            }, 100);
 
-                    const wait = setInterval(function() {
+            return;
+        }
+    }
 
-                        if (validator.pendingRequest === 0) {
-
-                            clearInterval(wait);
-
-                            if (validator.form()) {
-                                showSwal(submitBtn, form);
-                            }
-
-                        }
-
-                    }, 100);
-
-                    return;
-                }
-            }
-
-            showSwal(submitBtn, form);
-        });
-
-    function showSwal(submitBtn, form) {
-
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "Do you want to submit?",
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#0cac1a',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes',
-            cancelButtonText: 'No'
-        }).then((result) => {
-
-            if (result.isConfirmed) {
-                submitBtn.disabled = true;
-                form.submit();
-            }
-
-        });
+    showSwal(submitBtn, form);
+});
 
         function showSwal(submitBtn, form) {
 

@@ -171,10 +171,10 @@ class TrainingController extends Controller
 
 
                             if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/training/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="assignview">
+                                $btn .= ' <a href="' . admin_url('trng/training/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="Assignview">
                                     <i class="fas fa-user text-info"></i>
                                     </a>';
-                                $btn .= ' <a href="' . admin_url('trng/training/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="otheremployee assignview">
+                                $btn .= ' <a href="' . admin_url('trng/training/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="OtherEmployee Assignview">
                                     <i class="fas fa-users text-info"></i>
                                     </a>';
                                 $btn .= ' <a href="' . admin_url('trng/training/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="PDF">

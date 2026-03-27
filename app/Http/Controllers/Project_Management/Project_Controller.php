@@ -475,7 +475,7 @@ class Project_Controller extends Controller
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
-                'SL.No.',
+                'S No.',
                 'Project ID',
                 'Company Name',
                 'Location Name',

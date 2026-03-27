@@ -269,7 +269,6 @@ class Monthly_Controller extends Controller
             $action_type = $request->input('action_type');
             $itemsChecked = $request->input('item');
             $is_checked = data_get($itemsChecked, 'is_checked', []);
-            // dd($action_type);
             if ($action_type == 0) {
                 $is_closed = 2;
             } elseif (empty($is_checked)) {
@@ -282,10 +281,14 @@ class Monthly_Controller extends Controller
                 'cont_location' => 'required|string|max:255',
                 'cont_unit' => 'required|string|max:255',
                 'cont_dept' => 'required|string|max:255',
-                'ins_project_id' => 'required|string|max:255',
-                'ins_cat_id' => 'required|string|max:255',
-                'ins_date' => 'required|date',
             ];
+
+            if ($action_type != 0) {
+                $rules['ins_project_id'] = 'required|string|max:255';
+                $rules['ins_cat_id'] = 'required|string|max:255';
+                $rules['ins_date'] = 'required|date';
+            }
+
             $messages = [
                 'cont_company.required' => 'Company Name is required.',
                 'cont_location.required' => 'Location Name is required.',
@@ -295,15 +298,15 @@ class Monthly_Controller extends Controller
                 'ins_cat_id.required' => 'HSE Category is required.',
                 'ins_date.required' => 'Date of Inspection is required.',
                 'ins_type_id.required' => 'Inspection Type is required.',
-
             ];
+
             $validator = Validator::make($request->all(), $rules, $messages);
+
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
 
             $inspection = $this->inspection->store();
-            // Insert / Update Inspection Items
             $subCatDataIds = $request->input('item.sub_cat_data_id', []);
             $subCatIds = $request->input('item.ins_sub_id') ?? [];
             $selections = $request->input('item.selection', []);
@@ -1033,7 +1036,7 @@ class Monthly_Controller extends Controller
             ->where('fk_insp_main_id', $insId)
             ->where('insp_file_type', '1')
             ->where('insp_attach_status', 'Y');
-            // dd($evidenceQuery);
+        // dd($evidenceQuery);
         $evidenceImages = $evidenceQuery->get();
         $formattedData = [];
         foreach ($evidenceImages as $image) {
@@ -1089,7 +1092,7 @@ class Monthly_Controller extends Controller
                             //     $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>-</span>";
                             // }
                             // return $text;
-                          return $text;
+                            return $text;
                         })
                         ->addColumn('insp_report_datetime', function ($row) {
                             return Displaydatetimeformat($row->insp_report_datetime);

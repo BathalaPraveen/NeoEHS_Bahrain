@@ -141,7 +141,7 @@ class VisitorController extends Controller
                                 <i class="fas fa-file-pdf text-info"></i>
                                 </a>';
 
-                            $btn .= ' <a href="' . admin_url('trng/visitor/assignview/' . encryptId($row->vst_auto_id)) . '" class="" title="assignview">
+                            $btn .= ' <a href="' . admin_url('trng/visitor/assignview/' . encryptId($row->vst_auto_id)) . '" class="" title="AssignView">
                                 <i class="fas fa-user text-info"></i>
                                 </a>';
                             return $btn;

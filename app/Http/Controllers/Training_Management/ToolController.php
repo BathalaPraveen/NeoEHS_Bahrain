@@ -172,10 +172,10 @@ class ToolController extends Controller
                                      </a>';
                             }
                             if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/tool/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="assignview">
+                                $btn .= ' <a href="' . admin_url('trng/tool/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="AssignView">
                                     <i class="fas fa-user text-info"></i>
                                     </a>';
-                                $btn .= ' <a href="' . admin_url('trng/tool/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="otheremployee assignview">
+                                $btn .= ' <a href="' . admin_url('trng/tool/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="OtherEmployee AssignView">
                                     <i class="fas fa-users text-info"></i>
                                     </a>';;
                             }
