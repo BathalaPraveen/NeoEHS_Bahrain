@@ -518,18 +518,44 @@ class Audit_Atar_Controller extends Controller
   }
 
     public function overdue_update(Request $request)
-    {
-        try {
-            $this->atar->overdue_update($request);
-            Session::flash('success', 'Your data has been Updated successfully!');
-            return redirect(admin_url('audit/atar/list'));
-        }
-        catch (Exception $error) {
-            dd($error);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('audit/atar/list'));
-        }
+{
+    try {
+        $ca_id = $request->nc_id;
+        $action_by = decryptId($request->action_by);
+
+        $this->atar->overdue_update($request);
+
+        $img = asset('assets/images/notifcation.png');
+        $targetDate = Displaydateformat($request->target_date);
+        $message = 'ATAR has been assigned';
+        $notificationMessage = getUsername(Auth::id()) . ' has assigned ATAR with target date ' . $targetDate;
+        $notificationData = [
+            'notification_type' => 1,
+            'module_type' => 6,
+            'notification_message' => $message,
+            'mobile_notification' => json_encode([
+                'title' => $message,
+                'message' => $notificationMessage,
+                'icon' => $img,
+                'module' => 1,
+                'style' => 'font-size: 1rem;',
+            ]),
+            'web_link' => admin_url('audit/atar/report/' . encryptId($ca_id)),
+            'assigned_user' => $action_by,
+            'updated_by' => Auth::id(),
+        ];
+
+        notificationSave($notificationData);
+
+        Session::flash('success', 'Your data has been Updated successfully!');
+        return redirect(admin_url('audit/atar/list'));
+
+    } catch (Exception $error) {
+        dd($error);
+        Session::flash('error', 'Something went wrong, Please try after sometimes!');
+        return redirect(admin_url('audit/atar/list'));
     }
+}
 
 
 

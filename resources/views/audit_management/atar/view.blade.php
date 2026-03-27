@@ -743,7 +743,7 @@
                                                     @endif
 
                                                     @if (
-                                                        (in_array((int) $user_type, $AuditPermission['plant_head']) ||
+                                                        (in_array((int) $user_type, $AuditPermission['view_ad']) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
                                                             $AatarCaData->audit_app_status == 5)
                                                         <div class="card p-3">
@@ -821,9 +821,9 @@
                                                                                         </option>
                                                                                         @foreach ($employee as $emp_name)
                                                                                             <option
-                                                                                                value="{{ encryptId($emp_name->id) }}"
+                                                                                                value="{{ encryptId($emp_name->user_id) }}"
                                                                                                 data-name="{{ $emp_name->emp_name }}"
-                                                                                                {{ $emp_name->id == $AatarCaData->action_by ? 'selected' : '' }}>
+                                                                                                {{ $emp_name->user_id == $AatarCaData->action_by ? 'selected' : '' }}>
                                                                                                 {{ $emp_name->emp_name }}
                                                                                             </option>
                                                                                         @endforeach
