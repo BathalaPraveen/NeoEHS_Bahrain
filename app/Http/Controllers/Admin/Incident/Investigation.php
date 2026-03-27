@@ -606,7 +606,6 @@ class Investigation extends Controller
     public function investSave(Request $request)
     {
         try {
-
             $incident_id = $request->input('incident_id');
             $result = array();
             $result['inc_authority_involved'] = $request->input('authorityInvol') ?? null;
@@ -1060,6 +1059,7 @@ class Investigation extends Controller
     public function investUpdate(Request $request)
     {
         try {
+            // dd($request->input('SUMBIT_PROCESS'));
             $incident_id = $request->input('incident_id');
             $result = array();
             $result['inc_authority_involved'] = $request->input('authorityInvol') ?? null;

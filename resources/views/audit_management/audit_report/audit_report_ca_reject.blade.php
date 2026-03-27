@@ -1167,13 +1167,10 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="submit-button" style="text-align: right;">
-                                                            <input type="hidden" name="action_type" id="action_type"
-                                                                value="1">
-                                                            <x-button-submit class="submit"
-                                                                attr_sub="1"></x-button-submit>
-                                                            <button type="button" id="drafted" attr_drft="0"
-                                                                class="btn btn-info">{{ __('common.draft') }}</button>
+                                                        <div class="submit-button text-center">
+                                                            <input type="hidden" name="action_type" id="action_type" value="1">
+                                                            <x-button-submit class="submit submit-buttons" value="2"></x-button-submit>
+                                                            <button type="button" id="drafted" value="1" class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                                         </div>
                                                     </form>
                                                 </div>
@@ -1764,21 +1761,50 @@
                 if (!isValid) scrollToFirstError();
                 return isValid;
             }
-           $(".submit-buttons").on("click", function(e) {
+
+            $(document).off("click", ".submit-buttons");
+
+            $(document).on("click", ".submit-buttons", function(e) {
+
                 e.preventDefault();
-                e.stopImmediatePropagation();
-                if (validateForm(false)) {
-                    $("#action_type").val(2);
-                    $(this).off("click");
-                    this.click();
-                }
-            });
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
-                if (validateForm(true)) {
+
+                let btn = $(this);
+
+                clearErrors();
+
+                let isDraft = btn.val() == "1";
+
+                let isValid;
+
+                if (isDraft) {
+                    isValid = validateForm(true);
                     $("#action_type").val(1);
-                    $("#observationadd").submit();
+                } else {
+                    isValid = validateForm(false);
+                    $("#action_type").val(2);
                 }
+
+                if (!isValid) {
+                    e.stopImmediatePropagation();
+                    return;
+                }
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: isDraft ? "Save as Draft?" : "Do you want to submit?",
+                    icon: "question",
+                    showCancelButton: true,
+                    confirmButtonColor: '#0cac1a',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No'
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+
+                        $("#observationadd")[0].submit();
+                    }
+                });
             });
 
         });
