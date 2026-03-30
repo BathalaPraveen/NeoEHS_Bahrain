@@ -291,8 +291,6 @@
                                                 <label class="form-label require">Approved By</label>
                                                 <select name="approved_by[]" id="approved_by"
                                                     class="form-control select2" multiple style="width: 100%">
-                                                    <option value="">{{ __('common.select_emp') }}
-                                                    </option>
                                                 </select>
                                                 <span class="text-danger approved_by_error"
                                                     style="font-size: 12px;"></span>

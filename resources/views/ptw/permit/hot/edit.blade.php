@@ -312,8 +312,6 @@
                                                 <label class="form-label require">Approved By</label>
                                                 <select name="approved_by[]" id="approved_by"
                                                     class="form-control select2" multiple style="width: 100%">
-                                                    <option value="">{{ __('common.select_emp') }}
-                                                    </option>
                                                 </select>
                                                 <span class="text-danger approved_by_error"
                                                     style="font-size: 12px;"></span>
@@ -1024,8 +1022,7 @@
 
                 $('#cont_company').on('change', function() {
                     if (!isInitialLoad) {
-                        $('#approved_by').empty().append(
-                            '<option value="">Select Employee</option>');
+                        $('#approved_by').empty().append();
                     }
 
                     var cont_company = $(this).val();
@@ -1039,8 +1036,7 @@
 
                 $('#cont_location').on('change', function() {
                     if (!isInitialLoad) {
-                        $('#approved_by').empty().append(
-                            '<option value="">Select Employee</option>');
+                        $('#approved_by').empty().append();
                     }
 
                     var cont_location = $(this).val();
@@ -1054,8 +1050,7 @@
 
                 $('#cont_unit').on('change', function() {
                     if (!isInitialLoad) {
-                        $('#approved_by').empty().append(
-                            '<option value="">Select Employee</option>');
+                        $('#approved_by').empty().append();
                     }
 
                     var cont_unit = $(this).val();
