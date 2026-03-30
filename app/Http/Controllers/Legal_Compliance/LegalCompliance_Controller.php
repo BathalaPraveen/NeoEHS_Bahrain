@@ -661,7 +661,7 @@ class   LegalCompliance_Controller extends Controller
                 'atar_assigner_id' => $legalcompliancedata->atar_assign_hod_id,
                 'atar_assigner_desc' => $legalcompliancedata->atar_assigner_desc,
             ];
-            $planthead = getMulEmpIds($Permission['plant_head']);
+            $planthead = getMulEmpIds($Permission['approve']);
             $sup_admin = getMulEmpIds($Permission['view_supadmin']);
             $admin = getMulEmpIds($Permission['view_ad']);
             $assignedUsers = array_unique(

@@ -175,6 +175,8 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <input type="hidden" name="docautoid" id="docautoid"
+                                                value="{{ encryptId($manage_document->document_auto_id) }}">
                                             <div>
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"

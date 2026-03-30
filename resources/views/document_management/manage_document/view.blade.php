@@ -313,7 +313,7 @@
                                                     @if (
                                                         ((in_array($userRoleId, DOCPERM['view_supadmin']) ||
                                                             in_array($userRoleId, DOCPERM['view_ad']) ||
-                                                            in_array($userRoleId, DOCPERM['plant_head'])) &&
+                                                            in_array($userRoleId, DOCPERM['approve'])) &&
                                                             ($documentData->document_appr_status = 1)) ||
                                                             ($documentData->document_appr_status != 0 && $documentData->document_appr_status != 2))
                                                         <!-- Status Details -->

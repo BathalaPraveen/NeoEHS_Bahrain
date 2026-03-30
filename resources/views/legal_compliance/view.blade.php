@@ -896,7 +896,7 @@
                                                         </div>
                                                     @endif
                                                     @if (
-                                                        ($LegalComplianceData->atar_app_status == 5 && array_intersect($userRoleId, $Permission['plant_head'])) ||
+                                                        ($LegalComplianceData->atar_app_status == 5 && array_intersect($userRoleId, $Permission['approve'])) ||
                                                             ($LegalComplianceData->atar_app_status == 5 && $user_id == 1))
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
