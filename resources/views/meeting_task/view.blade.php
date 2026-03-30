@@ -499,7 +499,7 @@
                                             @csrf
                                             @if (
                                                 ($taskData->task_status == 4 || $taskData->task_status == 7) &&
-                                                    (in_array((int) $user_type, $atarPermission['view_supadmin']) || $taskData->assigned_to == $employeeId))
+                                                    (in_array((int) $user_type, $atarPermission['approve']) || $taskData->assigned_to == $employeeId))
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
                                                         <h5>Action Taken</h5>
@@ -590,7 +590,7 @@
                                                 $user_id = Auth::id();
                                                 $userRoleId = getUserRoleId($user_id);
                                             @endphp
-                                            @if ((array_intersect($userRoleId, $atarPermission['plant_head']) ||
+                                            @if ((array_intersect($userRoleId, $atarPermission['approve']) ||
                                                     array_intersect($userRoleId, $atarPermission['view_supadmin'])) && $taskData->task_status == 5)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">

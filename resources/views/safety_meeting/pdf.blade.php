@@ -186,12 +186,12 @@
             </tr>
 
             <tr>
-                <td class="label-cell">{{ __('common.start_time') }}</td>
+                <td class="label-cell">Start Time</td>
                 <td class="value-cell">
                     {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                 </td>
 
-                <td class="label-cell">{{ __('common.end_time') }}</td>
+                <td class="label-cell">End Time</td>
                 <td class="value-cell">
                     {{ Displaytimeformat($MeetingData->meetingendtime) }}
                 </td>

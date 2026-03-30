@@ -938,15 +938,14 @@ class Meeting_Controller extends Controller
                         'target_date' => $taskCaData['target_date'],
                         'assigned_to' => $taskCaData['assigned_to'],
             ];
-            $plant_id= $taskCaData->task_loc_id;
-            $plant_head_role=ROLE_PLANTHEAD;
-            $plantheads = getPlantHead($plant_id, $plant_head_role);
+            $approver_role=ROLE_APPROVAL;
+            $approver = getApprovers($approver_role);
             $ids = array_map(function ($item) {
                 return $item->user_id;
-            }, $plantheads);
+            }, $approver);
             $notfid = $taskCaData['task_id'];
             $assigned_user = implode(',', $ids);
-            $message = 'Waiting for Meeting Plant Head Approval, details are as follows :';
+            $message = 'Waiting for Approval, details are as follows :';
             $img = asset('assets/images/notifcation.png');
             $assignedUsers = array_unique(array_merge($ids));
             $officer_email = getUseremail($assignedUsers);
@@ -964,7 +963,7 @@ class Meeting_Controller extends Controller
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
                     'message' => getUsername($taskCaData['task_reporter_id']) . ' has been assigned CA to ' . getEmpUsername($taskCaData['assigned_to']) . ' and Target Date to complete CA ' .
-                        Displaydatetimeformat($taskCaData['target_date']) . ' Waiting for Plant Head Approval',
+                        Displaydatetimeformat($taskCaData['target_date']) . ' Waiting for Approval',
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'

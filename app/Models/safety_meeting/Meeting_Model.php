@@ -81,12 +81,14 @@ class Meeting_Model extends Model
         } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
             $query->where( 's.status', '1');
             $query->where('s.company_id', $user_clid);
-        } elseif (in_array($user_type, $MeetingPermission['plant_head'])) {
+        } elseif (in_array($user_type, $MeetingPermission['approve'])) {
             $query->where('s.status', '1');
-            $query->where('s.plant_id', $user_unit);
-        }else {
+        } else {
             $query->where('s.status', '1')
-                ->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid]);
+                ->where(function($q) use ($userid) {
+                    $q->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid])
+                        ->orWhere('s.created_by', $userid);
+                });
         }
 
         if (!empty($request->cont_company)) {
@@ -394,12 +396,14 @@ class Meeting_Model extends Model
             } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
                 $query->where( 's.status', '1');
                 $query->where('s.company_id', $user_clid);
-            } elseif (in_array($user_type, $MeetingPermission['plant_head'])) {
+            } elseif (in_array($user_type, $MeetingPermission['approve'])) {
                 $query->where('s.status', '1');
-                $query->where('s.plant_id', $user_unit);
-            }else {
+            } else {
                 $query->where('s.status', '1')
-                    ->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid]);
+                    ->where(function($q) use ($userid) {
+                        $q->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid])
+                            ->orWhere('s.created_by', $userid);
+                    });
             }
             if (!empty($request->cont_company)) {
                 $query->where('s.company_id', decryptId($request->cont_company));
