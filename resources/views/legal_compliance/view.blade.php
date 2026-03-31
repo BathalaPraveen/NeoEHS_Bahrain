@@ -87,14 +87,10 @@
                                             if (isset($LegalComplianceData)) {
                                                 if (
                                                     $LegalComplianceData->atar_app_status == 1 ||
-                                                    $LegalComplianceData->atar_app_status == 8
-                                                ) {
-                                                    $url = 'legal_compliance/add/saveStatus';
-                                                } elseif (
-                                                    $LegalComplianceData->atar_app_status == 4 ||
+                                                    $LegalComplianceData->atar_app_status == 8 ||
                                                     $LegalComplianceData->atar_app_status == 7
                                                 ) {
-                                                    $url = 'legal_compliance/add/action';
+                                                    $url = 'legal_compliance/add/saveStatus';
                                                 } elseif (
                                                     $LegalComplianceData->atar_app_status == 5 ||
                                                     $LegalComplianceData->atar_app_status == 10
@@ -181,7 +177,7 @@
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
-                                                                                {{ getLocationname(isset($LegalComplianceData->atar_loc_id) ? $LegalComplianceData->atar_loc_id : '-') }}
+                                                                                {{ getLocationname(isset($LegalComplianceData->atar_spec_loc_id) ? $LegalComplianceData->atar_spec_loc_id : '-') }}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -191,7 +187,7 @@
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
-                                                                                {{ getUnitname(isset($LegalComplianceData->atar_spec_loc_id) ? $LegalComplianceData->atar_spec_loc_id : '-') }}
+                                                                                {{ getUnitname(isset($LegalComplianceData->atar_loc_id) ? $LegalComplianceData->atar_loc_id : '-') }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
                                                                                 <b>{{ __('common.dept_name') }}</b>
@@ -711,7 +707,7 @@
                                                         $userRoleId = getUserRoleId($user_id);
                                                     @endphp
                                                     @if (
-                                                        ($LegalComplianceData->atar_app_status == 1 || $LegalComplianceData->atar_app_status == 8) &&
+                                                        ($LegalComplianceData->atar_app_status == 1 || $LegalComplianceData->atar_app_status == 8 || $LegalComplianceData->atar_app_status == 7) &&
                                                             ($user_id == 1 || array_intersect($userRoleId, $Permission['view_ad'])))
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
@@ -728,165 +724,70 @@
                                                                     <input type="hidden" id="reporter_role_id"
                                                                         name="reporter_role_id"
                                                                         value="{{ $userrole }}">
-                                                                    @php
-                                                                        $disabled = '';
-                                                                        $atar_app_status_data = '';
-                                                                        if (
-                                                                            $LegalComplianceData->atar_app_status != 1
-                                                                        ) {
-                                                                            if (
-                                                                                $LegalComplianceData->atar_app_status ==
-                                                                                8
-                                                                            ) {
-                                                                                $atar_app_status_data = 4;
-                                                                            }
-                                                                            $disabled =
-                                                                                $atar_app_status_data != 1
-                                                                                    ? 'disabled'
-                                                                                    : '';
-                                                                        }
-                                                                    @endphp
+
                                                                     <div class="col-md-4">
                                                                         <label
                                                                             class="form-label require">{{ __('common.status') }}</label>
                                                                         <select class="form-control select2"
                                                                             checkSelect="select2" name="atar_app_statusS"
-                                                                            id="atar_app_statusS" {{ $disabled }}
+                                                                            id="atar_app_statusS"
                                                                             style="width: 100%">
                                                                             <option value="">Select Status</option>
-                                                                            <option value="4"
-                                                                                {{ $atar_app_status_data == '4' ? 'selected' : '' }}>
+                                                                            <option value="5"
+                                                                                {{ $LegalComplianceData->approval_status == '5' ? 'selected' : '' }}>
                                                                                 Accept</option>
                                                                             <option value="9"
-                                                                                {{ $atar_app_status_data == '9' ? 'selected' : '' }}>
-                                                                                Close</option>
-                                                                            <option value="2"
-                                                                                {{ $atar_app_status_data == '2' ? 'selected' : '' }}>
-                                                                                Irrelevant</option>
+                                                                                {{ $LegalComplianceData->approval_status == '9' ? 'selected' : '' }}>
+                                                                                Reject</option>
                                                                         </select>
                                                                     </div>
-                                                                    @if ($LegalComplianceData->atar_app_status == 8)
-                                                                        <input type="hidden" name="atar_app_statusS"
-                                                                            value="{{ $atar_app_status_data }}">
+                                                                    @if ($LegalComplianceData->atar_app_status == 8 || $LegalComplianceData->atar_app_status == 7)
+                                                                        <input type="hidden" name="atar_app_status_data"
+                                                                            value="{{ $LegalComplianceData->atar_app_status_data }}">
                                                                     @endif
-                                                                    <div class="col-md-4  status_post">
-                                                                        <div class="form-group form-input">
-                                                                            <label class="form-label require">Department
-                                                                                Head</label>
-                                                                            <select class="form-control specificdh select2"
-                                                                                checkSelect="select2"
-                                                                                name="atar_assign_unit_id"
-                                                                                id="atar_assign_unit_id"
-                                                                                style="width: 100%">
-                                                                                <option value="">Select Department
-                                                                                    Head</option>
-                                                                            </select>
+                                                                    <div class="row status_post">
+                                                                        <div class="col-md-4 mt-3">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                                                                <select name="department[]" id="department"
+                                                                                    class="form-control select2" multiple style="width: 100%">
+                                                                                    <option value="">{{ __('common.select_dept') }}
+                                                                                    </option>
+                                                                                </select>
+                                                                                <span class="text-danger department_error"
+                                                                                    style="font-size: 12px;"></span>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="col-md-4 status_post">
-                                                                        <div class="form-group form-input">
-                                                                            <label class="form-label require">Target
-                                                                                Date</label>
-                                                                            <input type="text"
-                                                                                name="atar_assigner_target_date"
-                                                                                id="atar_assigner_target_date"
-                                                                                class="form-control datepicker">
-                                                                            <input type="hidden" name="atar_hsse_date"
-                                                                                id="atar_assigner_target_date_hidden">
+
+                                                                        <div class="col-md-4 mt-3">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label require">Employee</label>
+                                                                                <select name="employee[]" id="employee"
+                                                                                    class="form-control select2" multiple style="width: 100%">
+                                                                                </select>
+                                                                                <span class="text-danger employee_error" style="font-size: 12px;"></span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-4 mt-3">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label require">Target
+                                                                                    Date</label>
+                                                                                <input type="text" name="atar_assigner_target_date"
+                                                                                    class="form-control datepicker">
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-md-12 mt-2">
                                                                     <div class="form-group form-input">
                                                                         <label class="form-label require">Remarks</label>
-                                                                        <textarea id="assigner_desc" class="form-control" name='assigner_desc' rows="4" cols="4"></textarea>
+                                                                       <textarea id="assigner_desc" 
+                                                                            class="form-control" 
+                                                                            name="assigner_desc" 
+                                                                            rows="4" cols="4">{{ $LegalComplianceData->atar_hsse_descr ?? '' }}</textarea>
                                                                         <span
                                                                             class="text-danger other_cert_start_date_error"
                                                                             style="font-size: 12px;"></span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="submit-button" style="text-align: right;">
-                                                                <x-button-submit class="submit"></x-button-submit>
-                                                            </div>
-                                                        </div>
-                                                    @endif
-                                                    @if (
-                                                        ($LegalComplianceData->atar_app_status == 4 || $LegalComplianceData->atar_app_status == 7) &&
-                                                            (array_intersect($userRoleId, $Permission['view_supadmin']) ||
-                                                                $user_id == $LegalComplianceData->atar_assign_hod_id))
-                                                        <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>Action Taken</b>
-                                                            </div>
-                                                            <div class="card-body">
-                                                                <div class="row">
-                                                                    <div class="col-md-12">
-                                                                        <input type="hidden" id="atar_auto_id"
-                                                                            name="atar_auto_id"
-                                                                            value="{{ $LegalComplianceData->atar_auto_id }}">
-                                                                        <input type="hidden" id="atar_reporter_id"
-                                                                            name="atar_reporter_id"
-                                                                            value="{{ $user_id }}">
-                                                                        <input type="hidden" id="atar_reporter_role_id"
-                                                                            name="atar_reporter_role_id"
-                                                                            value="{{ $user->role }}">
-                                                                        <input type="hidden" id="atar_reporter_des_id"
-                                                                            name="atar_reporter_des_id"
-                                                                            value="{{ $user->designation_id }}">
-                                                                        <div class="form-group form-input">
-                                                                            <label
-                                                                                class="form-label require">Description</label>
-                                                                            <textarea id="atar_assigner_desc" class="form-control" placeholder="Enter Description" name='atar_assigner_desc'
-                                                                                rows="4" cols="4"></textarea>
-                                                                            <span
-                                                                                class="text-danger other_cert_start_date_error"
-                                                                                style="font-size: 12px;"></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-12 mt-2 float-end">
-                                                                        <span
-                                                                            class="btn btn-xs btn-success float-end addMorcerti"><i
-                                                                                class="fa fa-plus-square"></i> Add
-                                                                            More</span>
-                                                                    </div>
-                                                                    <div class="col-md-12 competency-details">
-                                                                        <div class="row">
-                                                                            <div class="col-md-4 mt-2">
-                                                                                <label class="mb-2">Upload</label>
-                                                                                <div class="form-group form-input">
-                                                                                    <div class="fileinput fileinput-new"
-                                                                                        data-provides="fileinput">
-                                                                                        <div class="fileinput-preview img-thumbnail"
-                                                                                            data-trigger="fileinput"
-                                                                                            style="width: 200px; height: 150px;">
-                                                                                            <img
-                                                                                                src="{{ asset('assets/images/photo.png') }}" />
-                                                                                        </div>
-                                                                                        <div style="margin-right: 5px;">
-                                                                                            <span class="btn-file"
-                                                                                                style="display: inline-block;">
-                                                                                                <span
-                                                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                                    attachment</span>
-                                                                                                <span
-                                                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                                                                                <input type="file"
-                                                                                                    name="useeafterfix[]"
-                                                                                                    class="form-control other_competency_certi"
-                                                                                                    accept="image/*,application/pdf"><br>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <p class="mini-txt">Accepts only PDF,
-                                                                                        DOC,
-                                                                                        DOCX, XLS, XLSX, JPG, JPEG, PNG
-                                                                                        files
-                                                                                    </p>
-                                                                                    <span
-                                                                                        class="error fileuploaderror"></span>
-                                                                                </div><br>
-                                                                            </div>
-                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -993,37 +894,11 @@
 @stop
 @push('script')
     <script type="text/javascript">
-        var eventDept = '{{ $LegalComplianceData->atar_dept_id }}';
-        if (eventDept != '') {
-            getdhDetails(eventDept);
-        }
-
-        function getdhDetails(eventDept) {
-            if (eventDept) {
-                $.ajax({
-                    url: "{{ admin_url('employee/getDeptHead') }}/" + eventDept,
-                    type: 'GET',
-                    dataType: 'json',
-                    success: function(data) {
-                        $('#atar_assign_unit_id').empty().append(
-                            '<option value="">Select Department Head</option>');
-                        $.each(data, function(key, value) {
-                            // console.log(JSON.stringify(value.id));
-                            $('#atar_assign_unit_id').append('<option value="' + value.user_id + '">' +
-                                value
-                                .emp_name + '</option>');
-                        });
-                        $('#atar_assign_unit_id').trigger('change.');
-                    },
-                    error: function(xhr) {
-                        alert('Error fetching Department Head. Please try again.');
-                    }
-                });
-            } else {
-                $('#atar_assign_unit_id').empty().append('<option value="">Select Department Head</option>');
-                $('#atar_assign_unit_id').trigger('change.');
-            }
-        }
+        getmultidept("{{encryptId($LegalComplianceData->atar_loc_id)}}");
+        let editEmpIds = "{{ $LegalComplianceData->mul_emp }}" 
+            ? "{{ $LegalComplianceData->mul_emp }}".split(',')
+            : [];
+        let editDate = "{{ $LegalComplianceData->atar_final_tar_date_time }}";
 
         function dateData() {
             $(".datepicker").datepicker({
@@ -1066,7 +941,7 @@
             $(".status_post").hide();
             $('#atar_app_statusS').on('change', function() {
                 //  alert(this.value);
-                if (this.value == 4) {
+                if (this.value == 5) {
                     $(".status_post").show();
                     dateData();
                 } else {
@@ -1103,7 +978,13 @@
                             return $.trim(value);
                         }
                     },
-                    atar_assign_unit_id: {
+                    'department[]': {
+                        required: function() {
+                            return $("#atar_app_statusS").val() != 9 && $("#atar_app_statusS").val() !=
+                                2;
+                        }
+                    },
+                    'employee[]': {
                         required: function() {
                             return $("#atar_app_statusS").val() != 9 && $("#atar_app_statusS").val() !=
                                 2;
@@ -1152,8 +1033,11 @@
                         minlength: "{{ __('Remarks must be at least 3 characters') }}",
                         maxlength: "{{ __('Remarks must not exceed 255 characters') }}"
                     },
-                    atar_assign_unit_id: {
-                        required: "{{ __('Select Department Head') }}"
+                    'department[]': {
+                        required: "{{ __('Select Department') }}"
+                    },
+                    'employee[]': {
+                        required: "{{ __('Select Employee') }}"
                     },
                     atar_assigner_target_date: {
                         required: "{{ __('Select Target Date') }}"
@@ -1214,6 +1098,104 @@
                     form.submit();
                 },
             });
+        });
+
+        $('#department').on('change', function() {
+            var selected = $(this).val(); // already array
+
+            getEmployee(selected);
+        });
+
+        function getmultidept(cont_unit) {
+            if (cont_unit) {
+                $.ajax({
+                    url: "{{ admin_url('department/ajax-list') }}/" + cont_unit + "/0",
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        var selectedDepartments = @json($selectedDepartment);
+                        console.log('Preselected Departments:', selectedDepartments);
+
+                        var $department = $('#department').empty();
+                        $.each(data, function(index, dept) {
+                            var isSelected = selectedDepartments.includes(dept
+                                .id.toString());
+                            $department.append($('<option>', {
+                                value: dept.id,
+                                text: dept.name,
+                                selected: isSelected
+                            }));
+                        });
+                        $department.trigger('change');
+                    },
+                    error: function() {
+                        alert('Error fetching departments. Please try again.');
+                    }
+                });
+            } else {
+                $('#department').empty().append('<option value="">Select Department</option>')
+                    .trigger('change');
+            }
+        }
+        
+        function getEmployee(deptIds) {
+            $.ajax({
+                type: 'GET',
+                url: "{{ route('project_management.getmultemp') }}",
+                data: {
+                    'empIds[]': deptIds,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+
+                    var selectedEmployees = editEmpIds; // ✅ FIX
+
+                    var $employeeSelect = $('#employee');
+                    $employeeSelect.empty();
+
+                    $.each(response.result, function(index, employee) {
+
+                        var isSelected = selectedEmployees.includes(employee.user_id.toString());
+
+                        $employeeSelect.append($('<option>', {
+                            value: employee.user_id,
+                            text: employee.emp_name,
+                            selected: isSelected
+                        }));
+                    });
+
+                    $employeeSelect.trigger('change.select2'); // 🔥 important
+                }
+            });
+        }
+        $(document).ready(function() {
+
+            if (editDate) {
+                let d = new Date(editDate);
+                let formatted =
+                    ("0" + d.getDate()).slice(-2) + "-" +
+                    ("0" + (d.getMonth() + 1)).slice(-2) + "-" +
+                    d.getFullYear();
+
+                $('.datepicker').val(formatted);
+            }
+        });
+        $('#employee').on('change', function() {
+            var selected = $(this).val();
+
+            if (selected && selected.includes('all')) {
+
+                // Select all employee IDs except 'all'
+                var allValues = [];
+
+                $('#employee option').each(function() {
+                    if ($(this).val() !== 'all') {
+                        allValues.push($(this).val());
+                    }
+                });
+
+                $('#employee').val(allValues);
+            }
         });
     </script>
 @endpush

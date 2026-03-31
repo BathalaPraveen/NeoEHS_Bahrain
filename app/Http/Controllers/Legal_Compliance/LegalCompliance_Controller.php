@@ -408,7 +408,10 @@ class   LegalCompliance_Controller extends Controller
         try {
             $atar_auto_id = decryptId($request->atar_auto_id);
             $LegalComplianceData = $this->legal_compliance->find($atar_auto_id);
-
+            $selectedDepartment = !empty($LegalComplianceData->mul_dep)
+                ? explode(',', $LegalComplianceData->mul_dep)
+                : [];
+            $decryptedDepartments = array_map('encryptId', $selectedDepartment);
             $image = $this->Legal_compliance_images->view($atar_auto_id);
             $employeeList  =  $this->employee->getEmployeesByRole();
             $atarlogstatus = $this->LegalEscalation_log->selectOne($atar_auto_id);
@@ -420,9 +423,9 @@ class   LegalCompliance_Controller extends Controller
             $user = Auth::user();
             $userrole=  $user->role;
             $Designation = getUserdesignation($user->designation_id);
-            // dd($atarlogstatus);
             $data = array(
                 'LegalComplianceData' => $LegalComplianceData,
+                'selectedDepartment' => $decryptedDepartments,
                 'user_id' => $user_id,
                 'userrole' => $userrole,
                 'Designation' => $Designation,
@@ -554,6 +557,7 @@ class   LegalCompliance_Controller extends Controller
     public function saveStatus(Request $request)
     {
         $id = $request->atar_auto_id;
+        $Permission = PERMIS;
         try {
             $rules = [
                 'assigner_desc' => 'required|string|max:255',
@@ -566,7 +570,7 @@ class   LegalCompliance_Controller extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                 $data = $this->legal_compliance->legalstatus($id);
+                $data = $this->legal_compliance->legalstatus($id);
                 $details = $this->LegalEscalation_log->legalstatus($id);
                 $legalcompliancedata = $this->legal_compliance->find($id);
 
@@ -583,11 +587,26 @@ class   LegalCompliance_Controller extends Controller
                     'atar_loc_id' => $legalcompliancedata->atar_loc_id,
                     'atar_dept_id' => $legalcompliancedata->atar_dept_id,
                 ];
-                $officer_email = getUseremail([$details['atar_reporter_id'], $details['atar_assign_unit_id']]);
+                if ($request->atar_app_statusS == 5) {
+                    $approver_role = $Permission['approve'];
+                    $approver = getApprovers($approver_role);
+                    $notyids = array_map(function ($item) {
+                        return $item->user_id;
+                    }, $approver);
+                    $officer_email = getUseremail($notyids);
+                    $message = 'Legal Compliance has been Assigned To Employees';
+                    $messageline = 'Legal Compliance has been Assigned To Employees and Renewel Date has been given as ' .Displaydateformat($legalcompliancedata->atar_hsse_date);
+                    $details['APPorREJ'] = '1';
+                } else {
+                    $notyids = $details['atar_reporter_id'];
+                    $officer_email = getUseremail([$details['atar_reporter_id']]);
+                    $message = 'Legal Compliance has been Rejected';
+                    $messageline = 'Legal Compliance has been "Rejected" Please Edit';
+                    $details['APPorREJ'] = '2';
+                }
                 Mail::to($officer_email)->queue(new LegalCaAssignEmail($details));
                 // Notification
                 $notfid = $id;
-                $message = 'Activity of the CA has been assigned';
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -595,15 +614,13 @@ class   LegalCompliance_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['atar_reporter_id']) . ' has been assigned CA to ' . getUsername($details['atar_assign_unit_id']) . ' and
-                        Target Date to complete CA' .
-                            Displaydatetimeformat($details['atar_assign_target_date']),
+                        'message' => $messageline,
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('legal_compliance/view/' . encryptId($notfid)),
-                    'assigned_user' => $legalcompliancedata->atar_assign_unit_id,
+                    'assigned_user' => is_array($notyids) ? implode(',', $notyids) : $notyids,
                     'updated_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
