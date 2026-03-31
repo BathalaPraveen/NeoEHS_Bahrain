@@ -79,21 +79,13 @@ class AppServiceProvider extends ServiceProvider
 
         //Permissions
         defined('ROLE_SUPERADMIN') or define('ROLE_SUPERADMIN', 1);
-        defined('ROLE_PLANTHEAD') or define('ROLE_PLANTHEAD', 2);
-        defined('ROLE_NORMALUSER') or define('ROLE_NORMALUSER', 3);
-        defined('ROLE_HOD') or define('ROLE_HOD', 4);
-        defined('ROLE_SUPERVISOR') or define('ROLE_SUPERVISOR', 5);
-        defined('ROLE_VERIFIER') or define('ROLE_VERIFIER', 6);
-        defined('ROLE_ADMIN') or define('ROLE_ADMIN', 7);
-        defined('ROLE_APPROVAL') or define('ROLE_APPROVAL', 8);
-        defined('ROLE_USER') or define('ROLE_USER', 9);
-        defined('ROLE_EHS_OFFICE') or define('ROLE_EHS_OFFICE', 10);
-        defined('ROLE_STOREMANAGER') or define('ROLE_STOREMANAGER', 11);
-        defined('ROLE_EHS_HEAD') or define('ROLE_EHS_HEAD', 12);
-        defined('ROLE_TRAINER') or define('ROLE_TRAINER', 13);
-        defined('ROLE_DEPT_HEAD') or define('ROLE_DEPT_HEAD', 14);
-        defined('ROLE_REVIEWER') or define('ROLE_REVIEWER', 15);
-        defined('ROLE_CONTRACTOR') or define('ROLE_CONTRACTOR', 16);
+        defined('ROLE_NORMALUSER') or define('ROLE_NORMALUSER', 1);
+        defined('ROLE_VERIFIER') or define('ROLE_VERIFIER', 3);
+        defined('ROLE_ADMIN') or define('ROLE_ADMIN', 4);
+        defined('ROLE_APPROVAL') or define('ROLE_APPROVAL', 5);
+        defined('ROLE_DEPT_HEAD') or define('ROLE_DEPT_HEAD', 6);
+        defined('ROLE_REVIEWER') or define('ROLE_REVIEWER', 7);
+        defined('ROLE_CONTRACTOR') or define('ROLE_CONTRACTOR', 8);
 
         defined('COMP') or define('COMP', 'company_management');
         defined('LOC') or define('LOC', 'masters_location');
@@ -119,80 +111,78 @@ class AppServiceProvider extends ServiceProvider
 
 
         $Permission = [
-            'view_supadmin' => [1, 7],//sup,admin
-            'view_ad' => [7], // admin
+            'view_supadmin' => [1, 4],//sup,admin
+            'view_ad' => [4], // admin
             'view_assigner' => [5, 4, 1], //auditee,auditor
-            'dept_head' => [14], // Department Head
-            'plant_head' => [2], // plant_head
-            'listadd' => [2, 5, 6, 8, 9, 11],
-            'view_filter' => [2, 6, 7, 8, 9, 10, 11],
-            'approve_final' => [8],
+            'dept_head' => [6], // Department Head
+            'listadd' =>[1,2,3, 4, 5, 7],
+            'view_filter' => [1,2,3, 4, 5, 7],
+            'approve_final' => [5],
 
-            'fix' => [3], // Normal User
-            'verifier' => [6], // Verifier
-            'approve' => [8], //approver
-            'reviewer' => [15], //Reviewer
+            'fix' => [2], // Normal User
+            'verifier' => [3], // Verifier
+            'approve' => [5], //approver
+            'reviewer' => [7], //Reviewer
 
             //Log
-            'view_approval_log' => [2, 6, 7, 8],
-            'view_approve_final_log' =>  [2, 6, 7, 8],
-            'view_action_log' =>  [2, 6, 7, 8],
+            'view_approval_log' => [3, 4, 5, 7],
+            'view_approve_final_log' =>  [3, 4, 5, 7],
+            'view_action_log' =>  [3, 4, 5, 7],
 
         ];
         defined('PERMIS') or define('PERMIS', $Permission);
 
 
         $PTWMasterPermission = [
-            'view_supadmin' => [1, 7],
-            'view_ad' => [7],
+            'view_supadmin' =>[1, 4],
+            'view_ad' => [4],
             'view_assigner' => [5, 4, 1], //auditee,auditor
-            'dept_head' => [14],
-            'plant_head' => [2],
-            'listadd' => [2, 5, 6, 8, 9, 11],
-            'view_filter' => [2, 6, 7, 8, 9, 10, 11],
+            'dept_head' => [6],
+            'listadd' =>[1,2,3, 4, 5, 7],
+            'view_filter' => [1,2,3, 4, 5, 7],
 
             'fix' => [3],
-            'approve' => [6],
-            'approve_final' => [8],
+            'approve' => [3],
+            'approve_final' => [5],
 
             //Log
-            'view_approval_log' => [2, 6, 7, 8],
-            'view_approve_final_log' =>  [2, 6, 7, 8],
-            'view_action_log' =>  [2, 6, 7, 8],
-            'reviewer' => [15],
+            'view_approval_log' => [3, 4, 5, 7],
+            'view_approve_final_log' =>  [3, 4, 5, 7],
+            'view_action_log' =>  [3, 4, 5, 7],
+
+            'reviewer' => [7],
 
         ];
         defined('PTWMASTPERMIS') or define('PTWMASTPERMIS', $PTWMasterPermission);
         $IncidentPermission = [
             'view_supadmin' => [1],
-            'view_ad' => [7],
-            'view_assigner' => [5, 4, 1],
-            'dept_head' => [14],
-            'plant_head' => [2],
-            'listadd' => [2, 5, 6, 8, 9, 11],
-            'view_filter' => [2, 6, 7, 8, 9, 10, 11],
+            'view_ad' => [4],
+            'view_assigner' => [2, 4, 1],
+            'dept_head' => [6],
+            'listadd' =>[1,2,3, 4, 5, 7],
+            'view_filter' => [1,2,3, 4, 5, 7],
+
             'fix' => [3],
-            'approve' => [8], //approver
-            'verifier' => [6], //verifier
+            'approve' => [5], //approver
+            'verifier' => [3], //verifier
             'approve_final' => [8], //EPC E&S Manager
 
             //Log
             'view_approval_log' => [2, 6, 7, 8],
             'view_approve_final_log' =>  [2, 6, 7, 8],
             'view_action_log' =>  [2, 6, 7, 8],
-            'reviewer' =>  [15],
+            'reviewer' =>  [7],
 
         ];
 
         $DocumentPermission = [
             'view_supadmin' => [1],
-            'view_ad' => [7],
-            'plant_head' => [2],
-            'listadd' => [2, 5, 6, 8, 9, 11],
-            'view_filter' => [2, 6, 7, 8, 9, 10, 11],
-            'verifier' => [6], // Verifier
-            'approve' => [8], //approver
-            'reviewer' => [15], //Reviewer
+            'view_ad' => [4],
+            'listadd' =>[1,2,3, 4, 5, 7],
+            'view_filter' => [1,2,3, 4, 5, 7],
+            'verifier' => [3], // Verifier
+            'approve' => [5], //approver
+            'reviewer' => [7], //Reviewer
         ];
 
         defined('DOCPERM') or define('DOCPERM', $DocumentPermission);
@@ -503,23 +493,23 @@ class AppServiceProvider extends ServiceProvider
         defined('ALL_PERMIT_DROP') or define('ALL_PERMIT_DROP', $allpermit);
 
         $AuditPermission = [
-            'view_supadmin' => [1],
-            'view_ad' => [7],
+            'view_supadmin' => [1, 4],//sup,admin
+            'view_ad' => [4], // admin
             'view_assigner' => [5, 4, 1], //auditee,auditor
-            'dept_head' => [14],
-            'plant_head' => [2],
-            'listadd' => [2, 5, 6, 8, 9, 11],
-            'view_filter' => [2, 6, 7, 8, 9, 10, 11],
+            'dept_head' => [6], // Department Head
+            'listadd' =>[1,2,3, 4, 5, 7],
+            'view_filter' => [1,2,3, 4, 5, 7],
+            'approve_final' => [5],
 
-            'fix' => [3], // Normal User
-            'verifier' => [6], // Verifier
-            'approve' => [8], //approver
-            'reviewer' => [15], //Reviewer
+            'fix' => [2], // Normal User
+            'verifier' => [3], // Verifier
+            'approve' => [5], //approver
+            'reviewer' => [7], //Reviewer
 
             //Log
-            'view_approval_log' => [2, 6, 7, 8],
-            'view_approve_final_log' =>  [2, 6, 7, 8],
-            'view_action_log' =>  [2, 6, 7, 8],
+            'view_approval_log' => [3, 4, 5, 7],
+            'view_approve_final_log' =>  [3, 4, 5, 7],
+            'view_action_log' =>  [3, 4, 5, 7],
 
         ];
 
@@ -652,14 +642,16 @@ class AppServiceProvider extends ServiceProvider
 
         $hir_permission = [
             'listadd' => [2, 7],
-            'approve' => [9],
-            'review' => [6],
-            'verify' => [8],
+            'approve' => [5],
+            'review' => [7],
+            'verify' => [3],
             'view_supadmin' => [1],
-            'view_ad' => [7],
+            'view_ad' => [4],
             'view_hr' => [3],
-            'view_filter' => [2, 3, 7, 9],
+            'view_filter' => [1,2,3, 4, 5, 7],
         ];
+
+       
         defined('HIRA_PER') or define('HIRA_PER', $hir_permission);
 
 
