@@ -2,38 +2,38 @@
 
 namespace App\Http\Controllers\Legal_Compliance;
 
-use Illuminate\Support\Facades\Session;
-use Exception;
-use DataTables;
-use App\Models\Admin\Master\Unit;
-use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use App\Models\Admin\Master\Location;
-use App\Models\Admin\Master\Company;
-use App\Models\Admin\EmployeeManagement\EmployeeType;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
-use App\Models\Legal_Compliance\Legal_Compliance_Model;
-use App\Models\Legal_Compliance\Legal_Compliance_Master_Model;
-use Illuminate\Support\Facades\Validator;
-use Spatie\SimpleExcel\SimpleExcelWriter;
-use App\Models\Legal_Compliance\Legal_compliance_images;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
-use App\Models\Legal_Compliance\LegalEscalation_log;
-use App\Models\Legal_Compliance\LegalAction_log;
-use App\Models\Legal_Compliance\LegalApproval_log;
-use App\Models\Admin\EmployeeManagement\Employee;
-
-use App\Models\Legal_Compliance\StatusMain;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
+use App\Mail\Legal\CronLegalEmail;
+use App\Mail\Legal\LegalCaAssignEmail;
 use App\Mail\Legal\LegalCaEmail;
 use App\Mail\Legal\LegalComplianceApproval;
-use App\Mail\Legal\CronLegalEmail;
 use App\Mail\Legal\LegalComplianceEmail;
 use App\Mail\Legal\LegalComplianceUpdateEmail;
-use App\Mail\Legal\LegalCaAssignEmail;
+use App\Models\Admin\EmployeeManagement\Employee;
+use App\Models\Admin\EmployeeManagement\EmployeeType;
+use App\Models\Admin\Master\Company;
+use App\Models\Admin\Master\Location;
+use App\Models\Admin\Master\Unit;
+use App\Models\Legal_Compliance\Legal_compliance_images;
+use App\Models\Legal_Compliance\Legal_Compliance_Master_Model;
+use App\Models\Legal_Compliance\Legal_Compliance_Model;
+use App\Models\Legal_Compliance\LegalAction_log;
+use App\Models\Legal_Compliance\LegalApproval_log;
+use App\Models\Legal_Compliance\LegalEscalation_log;
+use App\Models\Legal_Compliance\StatusMain;
+use DataTables;
+use Exception;
+use Illuminate\Http\Request;
+
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Spatie\SimpleExcel\SimpleExcelWriter;
 
 
 class   LegalCompliance_Controller extends Controller
@@ -716,6 +716,7 @@ class   LegalCompliance_Controller extends Controller
     public function saveFinalApproveDetails(Request $request)
     {
         $id = $request->atar_auto_id;
+        $Permission = PERMIS;
         try {
             $rules = [
                 'atar_assign_hsse_desc' => 'required',
@@ -731,6 +732,7 @@ class   LegalCompliance_Controller extends Controller
                 $data = $this->legal_compliance->legalcompliancefinalapprove($id);
                 $ca_log_id = $this->LegalApproval_log->legalcompliancefinalapprove($id);
                 $legalcompliancedata = $this->legal_compliance->find($id);
+                // dd($legalcompliancedata);
                 $details = [
                     'atar_id' => $legalcompliancedata->atar_id,
                     'atar_reporter_id' => $legalcompliancedata->atar_reporter_id,
@@ -748,20 +750,41 @@ class   LegalCompliance_Controller extends Controller
                 // Notification
                 $approvaldata = $this->LegalApproval_log->find($ca_log_id);
                 $notfid = $id;
+
                 if ($details['atar_app_status'] == 3) {
-                    $assignedUsers = array($details['atar_reporter_id']);
-                    $message = '"Approved" the action item and "Closed" the Legal Compliance';
+
+                    // APPROVED  send to Employees
+                    $mulEmp = $legalcompliancedata->mul_emp ?? '';
+                    $assignedUsers = !empty($mulEmp) ? explode(',', $mulEmp) : [];
+
+                    $message = 'Legal Compliance has been "Approved"';
+
                 } else {
-                    $assignedUsers = array($legalcompliancedata->atar_assign_unit_id);
-                    $message = '"Legal Compliance Has Rejected"';
+                    //rejected send to Admin,Superadmin
+                    $superAdmins = getMulEmpIds($Permission['view_supadmin']);
+                    $ads = getMulEmpIds($Permission['view_ad']);
+
+                    $assignedUsers = array_unique(array_merge(
+                        is_array($superAdmins) ? $superAdmins : [$superAdmins],
+                        is_array($ads) ? $ads : [$ads]
+                    ));
+
+                    $message = 'Legal Compliance has been "Rejected"';
                 }
                 $img = asset('assets/images/notifcation.png');
                 if ($details['atar_app_status'] == 3) {
-                    $notificationMessage = getUsername($approvaldata->fk_uh_login_id) . ' has been Approved Legal Compliance and Approved Date and Time :' .
-                        Displaydatetimeformat($approvaldata->created_at);
+                    $notificationMessage = getUsername($approvaldata->fk_uh_login_id) .
+                        ' has Approved Legal Compliance on ' .
+                        Displaydatetimeformat($approvaldata->created_at) .
+                        ' | Renewal Date: ' .
+                        Displaydateformat($legalcompliancedata->atar_hsse_date);
+
                 } else {
-                    $notificationMessage = getUsername($approvaldata->fk_uh_login_id) . ' has been Rejected Legal Compliance and Rejected Date and Time :' .
-                        Displaydatetimeformat($approvaldata->created_at);
+                    $notificationMessage = getUsername($approvaldata->fk_uh_login_id) .
+                        ' has Rejected Legal Compliance on ' .
+                        Displaydatetimeformat($approvaldata->created_at) .
+                        ' | Renewal Date: ' .
+                        Displaydateformat($legalcompliancedata->atar_hsse_date);
                 }
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new LegalComplianceApproval($details));
@@ -835,6 +858,7 @@ class   LegalCompliance_Controller extends Controller
 public function task_overdue_status_update()
 {
     try {
+        $Permission = PERMIS;
         $currentDate = todayDbdate();
         $task_data = $this->legal_compliance
             ->where('atar_hsse_date', '<',  $currentDate)
@@ -857,11 +881,19 @@ public function task_overdue_status_update()
                     'atar_hsse_date' => $task->atar_hsse_date,
                     'atar_assign_hod_id' => $task->atar_assign_hod_id,//assign
                 ];
-                $officer_email = getsingleUseremail($taskDetails['atar_hsse_id']);
+                $superAdmins = getMulEmpIds($Permission['view_supadmin']);
+                $ads = getMulEmpIds($Permission['view_ad']);
+                $allUsers = array_unique(array_merge(
+                    is_array($superAdmins) ? $superAdmins : [$superAdmins],
+                    is_array($ads) ? $ads : [$ads]
+                ));
+                $assignedUser = implode(',', $allUsers);
+                $officer_email = getUseremail($allUsers);
+
                 // Send email
                 Mail::to($officer_email)->queue(new CronLegalEmail($taskDetails));
                 // Send notification
-                $message = 'The Legal Compliance is overdue. Please update the target date.';
+                $message = 'The Legal Compliance is overdue. Please update the Renewel date.';
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = [
                     'notification_type' => 1,
@@ -869,13 +901,13 @@ public function task_overdue_status_update()
                     'notification_message' => $message,
                     'mobile_notification' => json_encode([
                         'title' => $message,
-                        'message' => 'An overdue Legal Compliance reported by ' . getUsername($task['atar_hsse_id']) . ' was assigned to ' . getUsername($task['atar_assign_hod_id']) . '. The previous target date was ' . Displaydatetimeformat($task['atar_hsse_date']) . '. Please update the target date and reassign the HOD.',
+                        'message' => 'An overdue Legal Compliance reported by ' . getUsername($task['atar_hsse_id']) . ' was assigned to ' . getUsername($task['atar_assign_hod_id']) . '. The previous Renewel date was ' . Displaydatetimeformat($task['atar_hsse_date']) . '. Please update the Renewel date or Reassign the Employees.',
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
                     ]),
                     'web_link' => admin_url('legal_compliance/view/' . encryptId($task->atar_auto_id)),
-                    'assigned_user' => $task['atar_hsse_id'],
+                    'assigned_user' => $assignedUser,
                     'created_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
