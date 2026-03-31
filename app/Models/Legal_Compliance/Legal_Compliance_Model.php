@@ -43,6 +43,9 @@ class Legal_Compliance_Model extends Model
         'atar_assign_hod_id',
         'atar_assign_hod_desc',
         'atar_assign_hod_date',
+        'approval_status',
+        'mul_dep',
+        'mul_emp',
         'atar_assign_target_date',
         'atar_set_gl_date_time',
         'cron_sent_status',
@@ -485,61 +488,109 @@ class Legal_Compliance_Model extends Model
     }
 
 
- public function legalstatus($id)
- {
-    $request = request();
-    $user_id = Auth::id();
-    $atar_hsse_type_id = getUserRoleId($user_id)[0] ?? null;
-    $atar_hsse_id      = $user_id;
-    $unitDatasId       = $request->atar_assign_unit_id;
-    $hodDatasGroupId   = getUserRoleId($unitDatasId)[0] ?? null;
-    $givenDate   = date("Y-m-d", strtotime($request->atar_assigner_target_date));
-    $currenttime = date("H:i:s");
+//  public function legalstatus($id)
+//  {
+//     $request = request();
+//     $user_id = Auth::id();
+//     $atar_hsse_type_id = getUserRoleId($user_id)[0] ?? null;
+//     $atar_hsse_id      = $user_id;
+//     $unitDatasId       = $request->atar_assign_unit_id;
+//     $hodDatasGroupId   = getUserRoleId($unitDatasId)[0] ?? null;
+//     $givenDate   = date("Y-m-d", strtotime($request->atar_assigner_target_date));
+//     $currenttime = date("H:i:s");
 
-    $finalTargetDateTime = null; // default
+//     $finalTargetDateTime = null; // default
 
-    if (!empty($givenDate)) {
+//     if (!empty($givenDate)) {
 
-        $timestamp1 = strtotime($givenDate);
-        $timestamp2 = strtotime(date("Y-m-d"));
+//         $timestamp1 = strtotime($givenDate);
+//         $timestamp2 = strtotime(date("Y-m-d"));
 
-        if ($timestamp1 === $timestamp2) {
-            $finalTargetDateTime = $givenDate . " 23:59:00";
-        } else {
-            $finalTargetDateTime = $givenDate . " " . $currenttime;
+//         if ($timestamp1 === $timestamp2) {
+//             $finalTargetDateTime = $givenDate . " 23:59:00";
+//         } else {
+//             $finalTargetDateTime = $givenDate . " " . $currenttime;
+//         }
+//     }
+//     $id=$request->atar_auto_id;
+//     $cronSentData    = DB::table(LEG_MAIN_FLOW)->select('cron_sent_times')->where('atar_auto_id', $id)->first();
+//     $cron_sent_times = $cronSentData?->cron_sent_times ?? 0;
+
+//     if ($cron_sent_times < cronTo_PlantHead_Escalation_Times) {
+//         $sentCnt = $cron_sent_times + 1;
+//     } else {
+//         $sentCnt = $cron_sent_times;
+//     }
+
+//     if ($sentCnt == 1) {
+//         $stat = $request->atar_app_statusS;
+//     } else {
+//         $stat = '4';
+//     }
+
+//     $update_array = array(
+//         'atar_hsse_type_id'         => $atar_hsse_type_id ?? null,
+//         'atar_hsse_id'              => $atar_hsse_id ?? null,
+//         'atar_hsse_descr'           => $request->assigner_desc ?? null,
+//         'atar_hsse_date'            => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
+//         'atar_app_status'           => $stat ?? null,
+//         'atar_assign_hod_type_id'   => $hodDatasGroupId ?? null,
+//         'atar_assign_hod_id'        => $unitDatasId ?? null,
+//         'atar_assign_unit_id'       => $unitDatasId ?? null,
+//         'atar_final_tar_date_time' => $finalTargetDateTime ?? null,
+//         'updated_by'                => Auth::id()
+//     );
+
+//         return $this->where('atar_auto_id', $id)->update($update_array);
+// }
+
+    public function legalstatus($id)
+    {
+        $request = request();
+        $user_id = Auth::id();
+        $atar_hsse_type_id = getUserRoleId($user_id)[0] ?? null;
+        $atar_hsse_id      = $user_id;
+        $givenDate   = date("Y-m-d", strtotime($request->atar_assigner_target_date));
+        $currenttime = date("H:i:s");
+
+        $employeeList = $request->employee;
+        $employeeString = implode(',', $employeeList);
+        $departmentList = $request->department;
+        $decryptedIds = array_map('decryptId', $departmentList);
+        $departmentString = implode(',', $decryptedIds);
+
+        $finalTargetDateTime = null;
+
+        if (!empty($givenDate)) {
+
+            $timestamp1 = strtotime($givenDate);
+            $timestamp2 = strtotime(date("Y-m-d"));
+
+            if ($timestamp1 === $timestamp2) {
+                $finalTargetDateTime = $givenDate . " 23:59:00";
+            } else {
+                $finalTargetDateTime = $givenDate . " " . $currenttime;
+            }
         }
-    }
-    $id=$request->atar_auto_id;
-    $cronSentData    = DB::table(LEG_MAIN_FLOW)->select('cron_sent_times')->where('atar_auto_id', $id)->first();
-    $cron_sent_times = $cronSentData?->cron_sent_times ?? 0;
 
-    if ($cron_sent_times < cronTo_PlantHead_Escalation_Times) {
-        $sentCnt = $cron_sent_times + 1;
-    } else {
-        $sentCnt = $cron_sent_times;
-    }
-
-    if ($sentCnt == 1) {
+        $id=$request->atar_auto_id;
         $stat = $request->atar_app_statusS;
-    } else {
-        $stat = '4';
-    }
-
-    $update_array = array(
-        'atar_hsse_type_id'         => $atar_hsse_type_id ?? null,
-        'atar_hsse_id'              => $atar_hsse_id ?? null,
-        'atar_hsse_descr'           => $request->assigner_desc ?? null,
-        'atar_hsse_date'            => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
-        'atar_app_status'           => $stat ?? null,
-        'atar_assign_hod_type_id'   => $hodDatasGroupId ?? null,
-        'atar_assign_hod_id'        => $unitDatasId ?? null,
-        'atar_assign_unit_id'       => $unitDatasId ?? null,
-        'atar_final_tar_date_time' => $finalTargetDateTime ?? null,
-        'updated_by'                => Auth::id()
-    );
+        $update_array = array(
+            'atar_hsse_type_id'         => $atar_hsse_type_id ?? null,
+            'atar_hsse_id'              => $atar_hsse_id ?? null,
+            'atar_hsse_descr'           => $request->assigner_desc ?? null,
+            'atar_hsse_date'            => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
+            'atar_app_status'           => $stat ?? null,
+            'approval_status'           => $stat ?? null,
+            'mul_emp'                   => $employeeString ?? null,
+            'mul_dep'                   => $departmentString ?? null,
+            'atar_final_tar_date_time'  => $finalTargetDateTime ?? null,
+            'updated_by'                => Auth::id()
+        );
 
         return $this->where('atar_auto_id', $id)->update($update_array);
     }
+
     public function legalaction($id)
     {
         $request = request();

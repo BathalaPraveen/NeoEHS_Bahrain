@@ -24,9 +24,9 @@ class LegalEscalation_log extends Model
         'fk_atar_hsse_assigner_desc',
         'fk_new_assigner_id',
         'fk_atar_man_new_target_datetime',
-        'fk_new_hod_unithead_man_logid',
+        'mul_emp',
         'fk_atar_new_target_date',
-        'fk_new_assign_hod_id',
+        'mul_dep',
         'cron_notify_login_id',
         'cron_notify_email_id',
         'log_created_date',
@@ -52,6 +52,11 @@ class LegalEscalation_log extends Model
         ? date("Y-m-d", strtotime($request->atar_hsse_date))
         : null;
 
+        $employeeList = $request->employee;
+        $employeeString = implode(',', $employeeList);
+        $departmentList = $request->department;
+        $decryptedIds = array_map('decryptId', $departmentList);
+        $departmentString = implode(',', $decryptedIds);
         $currenttime = date("H:i:s");
 
         $finalTargetDateTime = null; // default
@@ -67,11 +72,11 @@ class LegalEscalation_log extends Model
                 $finalTargetDateTime = $givenDate . " " . $currenttime;
             }
         }
-        $prevStatus = $request->atar_app_statusS;
-        if ($prevStatus == 8) {
-            $atar_assigned_type_id = 2;
-        } else {
+        $prevStatus = $request->atar_app_status_data;
+        if ($request->atar_app_statusS == 5) {
             $atar_assigned_type_id = 1;
+        } else {
+            $atar_assigned_type_id = 2;
         }
        $insert_array = [
             "fk_atar_auto_main_id"              => $request->atar_auto_id ?? null,
@@ -81,8 +86,8 @@ class LegalEscalation_log extends Model
             "fk_atar_hsse_assigner_role_id"     => $request->reporter_role_id ?? null,
             "fk_atar_hsse_assigner_des_id"      => $designation_id ?? null,
             "fk_atar_hsse_assigner_desc"        => $request->assigner_desc ?? null,
-            "fk_new_assign_hod_id"              => $unitDatasId ?? null,
-            "fk_new_hod_unithead_man_logid"     => $unitDatasId ?? null,
+            "mul_dep"                           => $departmentString ?? null,
+            "mul_emp"                           => $employeeString ?? null,
             "fk_atar_new_target_date"           => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
             "fk_atar_man_new_target_datetime"   => $finalTargetDateTime ?? null,
             "atar_assigned_type_id"             => $atar_assigned_type_id ?? null,

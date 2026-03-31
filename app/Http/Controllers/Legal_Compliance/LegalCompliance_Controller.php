@@ -408,7 +408,10 @@ class   LegalCompliance_Controller extends Controller
         try {
             $atar_auto_id = decryptId($request->atar_auto_id);
             $LegalComplianceData = $this->legal_compliance->find($atar_auto_id);
-
+            $selectedDepartment = !empty($LegalComplianceData->mul_dep)
+                ? explode(',', $LegalComplianceData->mul_dep)
+                : [];
+            $decryptedDepartments = array_map('encryptId', $selectedDepartment);
             $image = $this->Legal_compliance_images->view($atar_auto_id);
             $employeeList  =  $this->employee->getEmployeesByRole();
             $atarlogstatus = $this->LegalEscalation_log->selectOne($atar_auto_id);
@@ -420,9 +423,9 @@ class   LegalCompliance_Controller extends Controller
             $user = Auth::user();
             $userrole=  $user->role;
             $Designation = getUserdesignation($user->designation_id);
-            // dd($atarlogstatus);
             $data = array(
                 'LegalComplianceData' => $LegalComplianceData,
+                'selectedDepartment' => $decryptedDepartments,
                 'user_id' => $user_id,
                 'userrole' => $userrole,
                 'Designation' => $Designation,
