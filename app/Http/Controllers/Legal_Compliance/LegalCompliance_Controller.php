@@ -226,9 +226,14 @@ class   LegalCompliance_Controller extends Controller
                 ];
                 if ($request->action_type == "1") {
                     // Notification
-                    $admin = getMulEmpIds($Permission['view_ad']);
-                    $assignedUser = is_array($admin) ? implode(',', $admin) : $admin;
-                    $officer_email = getUseremail($admin);
+                    $superAdmins = getMulEmpIds($Permission['view_supadmin']);
+                    $ads = getMulEmpIds($Permission['view_ad']);
+                    $allUsers = array_unique(array_merge(
+                        is_array($superAdmins) ? $superAdmins : [$superAdmins],
+                        is_array($ads) ? $ads : [$ads]
+                    ));
+                    $assignedUser = implode(',', $allUsers);
+                    $officer_email = getUseremail($allUsers);
                     // dd( $officer_email);
                     Mail::to($officer_email)->queue(new LegalComplianceEmail($details));
                     $notfid = $id['atar_auto_id'];
@@ -359,9 +364,14 @@ class   LegalCompliance_Controller extends Controller
             if ($request->action_type == "1") {
                 // Notification
                 $notfid = $id;
-                $admin = getMulEmpIds($Permission['view_ad']);
-                $assignedUser = is_array($admin) ? implode(',', $admin) : $admin;
-                $officer_email = getUseremail($admin);
+                $superAdmins = getMulEmpIds($Permission['view_supadmin']);
+                    $ads = getMulEmpIds($Permission['view_ad']);
+                    $allUsers = array_unique(array_merge(
+                        is_array($superAdmins) ? $superAdmins : [$superAdmins],
+                        is_array($ads) ? $ads : [$ads]
+                    ));
+                $assignedUser = implode(',', $allUsers);
+                $officer_email = getUseremail($allUsers);
                 Mail::to($officer_email)->queue(new LegalComplianceUpdateEmail($details));
                 $message = 'Legal Compliance has been updated';
                 $img = asset('assets/images/notifcation.png');

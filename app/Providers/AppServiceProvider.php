@@ -119,7 +119,7 @@ class AppServiceProvider extends ServiceProvider
 
 
         $Permission = [
-            'view_supadmin' => [1, 7],
+            'view_supadmin' => [1, 7],//sup,admin
             'view_ad' => [7], // admin
             'view_assigner' => [5, 4, 1], //auditee,auditor
             'dept_head' => [14], // Department Head
@@ -144,7 +144,7 @@ class AppServiceProvider extends ServiceProvider
 
         $PTWMasterPermission = [
             'view_supadmin' => [1, 7],
-            'view_ad' => [2],
+            'view_ad' => [7],
             'view_assigner' => [5, 4, 1], //auditee,auditor
             'dept_head' => [14],
             'plant_head' => [2],
