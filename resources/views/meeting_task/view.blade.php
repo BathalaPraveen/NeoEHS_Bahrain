@@ -693,6 +693,9 @@
                                                                                         value="{{ $task->task_description }}">
                                                                                 </div>
                                                                             </div>
+                                                                             @php
+                                                                                $teamMembers = explode(',', $MeetingData->emplist ?? '');
+                                                                            @endphp
                                                                             <div class="col-md-3">
                                                                                 <div class="form-group form-input">
                                                                                     <label
@@ -700,14 +703,12 @@
                                                                                         To</label>
                                                                                     <select
                                                                                         name="assigned_to[{{ $index + 1 }}]"
-                                                                                        class="form-control single-select assigned_to"
+                                                                                        class="form-control select2 assigned_to"
                                                                                         style="width: 100%">
                                                                                         <option value="">Select
                                                                                             Employee</option>
-                                                                                        @foreach ($allemployee as $key => $value)
-                                                                                            <option
-                                                                                                value="{{ $value->id }}"
-                                                                                                {{ $task->assigned_to == $value->id ? 'selected' : '' }}>
+                                                                                        @foreach ($allemployee->whereIn('user_id', $teamMembers) as $value)
+                                                                                            <option value="{{ $value->user_id }}" selected>
                                                                                                 {{ $value->emp_name }}
                                                                                             </option>
                                                                                         @endforeach
