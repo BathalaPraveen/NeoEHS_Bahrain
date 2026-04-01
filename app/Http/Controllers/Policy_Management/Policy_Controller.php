@@ -120,7 +120,7 @@ class Policy_Controller extends Controller
             $machineuniq = getsequence('policy');
             $user_id = Auth::id();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $data = array(
                 'companyList' => $companyList,
                 'machineuniq' => $machineuniq,
@@ -302,7 +302,7 @@ class Policy_Controller extends Controller
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $user_id = Auth::id();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $data = array(
                 'PolicyData' => $PolicyData,
                 'PolicyCat' => $PolicyCat,

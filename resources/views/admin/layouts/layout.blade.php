@@ -1334,43 +1334,6 @@
 
 
 <script>
-    // document.addEventListener('click', function(e) {
-    //     const submitBtn = e.target.closest('.submit-buttons');
-    //     if (!submitBtn) return;
-    //     const form = submitBtn.closest('form');
-    //     if (!form) return;
-    //     e.preventDefault();
-    //     if (typeof $ !== 'undefined' && $(form).data('validator')) {
-    //         const validator = $(form).data('validator');
-
-    //         if (!validator.form()) {
-    //             return;
-    //         }
-
-    //         if (validator.pendingRequest > 0) {
-
-    //             const wait = setInterval(function() {
-
-    //                 if (validator.pendingRequest === 0) {
-
-    //                     clearInterval(wait);
-
-    //                     if (validator.form()) {
-    //                         showSwal(submitBtn, form);
-    //                     }
-
-    //                 }
-
-    //             }, 100);
-
-    //             return;
-    //         }
-
-    //     }
-
-    //     showSwal(submitBtn, form);
-
-    // });
 
         document.addEventListener('click', function(e) {
 
@@ -1451,7 +1414,7 @@
         });
 
         }
-    }
+    
     </script>
 
 

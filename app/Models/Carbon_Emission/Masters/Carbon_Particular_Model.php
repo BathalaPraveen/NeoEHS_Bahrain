@@ -62,7 +62,7 @@ class Carbon_Particular_Model extends Model
             ->where('a.status', '!=', '0')
             ->orderBy('a.id', 'DESC');
 
-        
+
 
         $data = $query->get();
 
@@ -87,7 +87,7 @@ class Carbon_Particular_Model extends Model
             'state_id'           => $request->location,
 
             'particular'            => $request->particular,
-            'uom'                => decryptId($request->uom),
+            'uom'                 => decryptId($request->uom),
 
             'ef_value'              => $request->ef_value,
             'ch_ef_value'           => $request->ch_ef_value,

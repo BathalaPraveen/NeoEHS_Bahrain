@@ -233,7 +233,13 @@ class ProductController extends Controller
             report($ex);
         }
     }
-
+  public function list(Request $request, $uomId)
+    {
+        $uomId = decryptId($uomId);
+        $id = decryptId($request->id);
+        $product = $this->product->ajaxList($uomId, $id);
+        return response()->json($product);
+    }
 
     public function Uniquecheck(Request $request)
     {
