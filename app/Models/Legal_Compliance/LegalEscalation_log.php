@@ -50,11 +50,6 @@ class LegalEscalation_log extends Model
         ? date("Y-m-d", strtotime($request->atar_hsse_date))
         : null;
 
-        $employeeList = $request->employee;
-        $employeeString = implode(',', $employeeList);
-        $departmentList = $request->department;
-        $decryptedIds = array_map('decryptId', $departmentList);
-        $departmentString = implode(',', $decryptedIds);
         $currenttime = date("H:i:s");
 
         $finalTargetDateTime = null; // default
@@ -72,11 +67,16 @@ class LegalEscalation_log extends Model
         }
         $prevStatus = $request->atar_app_status_data;
         if ($request->atar_app_statusS == 5) {
+            $employeeList = $request->employee;
+            $employeeString = implode(',', $employeeList);
+            $departmentList = $request->department;
+            $decryptedIds = array_map('decryptId', $departmentList);
+            $departmentString = implode(',', $decryptedIds);
             $atar_assigned_type_id = 1;
             $insert_array = [
                 "fk_atar_auto_main_id"              => $request->atar_auto_id ?? null,
                 "fk_atar_main_stat"                 => $prevStatus ?? null,
-                "fk_atar_hsse_assigner_login_id"    => $request->atar_reporter_id ?? null,
+                "fk_atar_hsse_assigner_login_id"    => $assigned_user_id ?? null,
                 "fk_atar_hsse_assigned_login_id"    => $assigned_user_id ?? null,
                 "fk_atar_hsse_assigner_role_id"     => $request->reporter_role_id ?? null,
                 "fk_atar_hsse_assigner_des_id"      => $designation_id ?? null,
@@ -92,7 +92,7 @@ class LegalEscalation_log extends Model
             $insert_array = [
                 "fk_atar_auto_main_id"              => $request->atar_auto_id ?? null,
                 "fk_atar_main_stat"                 => $prevStatus ?? null,
-                "fk_atar_hsse_assigner_login_id"    => $request->atar_reporter_id ?? null,
+                "fk_atar_hsse_assigner_login_id"    => $assigned_user_id ?? null,
                 "fk_atar_hsse_assigner_role_id"     => $request->reporter_role_id ?? null,
                 "fk_atar_hsse_assigner_des_id"      => $designation_id ?? null,
                 "fk_atar_hsse_assigner_desc"        => $request->assigner_desc ?? null,

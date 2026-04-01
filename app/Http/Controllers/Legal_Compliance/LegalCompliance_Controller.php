@@ -147,7 +147,7 @@ class   LegalCompliance_Controller extends Controller
             $employeetype  = $this->EmployeeType->select('id', 'employee_type')->where('status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUserName($user_id);
            $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $complianceType  = $this->typeof_compliance->select('haz_type_auto_id', 'haz_type_name')->where('haz_type_status', '1')->get();
@@ -284,7 +284,7 @@ class   LegalCompliance_Controller extends Controller
                 ->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUserName($user_id);
             $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $data = array(

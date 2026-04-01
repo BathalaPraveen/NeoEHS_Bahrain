@@ -69,7 +69,6 @@ class Legal_Compliance_Model extends Model
         // dd( $request);
         $user = Auth::user();
         $user_type = $user->role;
-        $user_clid = $user->company_id;
         $search = '';
         $userid =   $user->id;
         $Permission = PERMIS;
@@ -94,12 +93,8 @@ class Legal_Compliance_Model extends Model
             $query->where(LEG_MAIN_FLOW . '.atar_status', '1');
         } elseif (in_array($user_type, $Permission['view_ad'])) {
             $query->where(LEG_MAIN_FLOW . '.atar_status', '1');
-        } elseif (in_array($user_type, $Permission['dept_head'])) {
-            $query->where(LEG_MAIN_FLOW . '.atar_status', '1')
-                ->where(LEG_MAIN_FLOW . '.atar_assign_hod_id', $userid);
-        } elseif (in_array($user_type, $Permission['plant_head'])) {
-            $query->where(LEG_MAIN_FLOW . '.atar_status', '1')
-                ->where(LEG_MAIN_FLOW . '.atar_comp_id', $user_clid);
+        } elseif (in_array($user_type, $Permission['approve'])) {
+            $query->where(LEG_MAIN_FLOW . '.atar_status', '1');
         } else {
             $query->where(LEG_MAIN_FLOW . '.atar_status', '1')
                 ->where(LEG_MAIN_FLOW . '.atar_reporter_id', $userid);
@@ -318,7 +313,6 @@ class Legal_Compliance_Model extends Model
         $request = request();
         $user = Auth::user();
         $user_type = $user->role;
-        $user_clid = $user->company_id;
         $search = '';
         $userid =   $user->id;
         $Permission = PERMIS;
@@ -342,16 +336,13 @@ class Legal_Compliance_Model extends Model
             $query->where(LEG_MAIN_FLOW . '.atar_status', '1');
         } elseif (in_array($user_type, $Permission['view_ad'])) {
             $query->where(LEG_MAIN_FLOW . '.atar_status', '1');
-        } elseif (in_array($user_type, $Permission['dept_head'])) {
-            $query->where(LEG_MAIN_FLOW . '.atar_status', '1')
-                ->where(LEG_MAIN_FLOW . '.atar_assign_hod_id', $userid);
-        } elseif (in_array($user_type, $Permission['plant_head'])) {
-            $query->where(LEG_MAIN_FLOW . '.atar_status', '1')
-                ->where(LEG_MAIN_FLOW . '.atar_comp_id', $user_clid);
+        } elseif (in_array($user_type, $Permission['approve'])) {
+            $query->where(LEG_MAIN_FLOW . '.atar_status', '1');
         } else {
             $query->where(LEG_MAIN_FLOW . '.atar_status', '1')
                 ->where(LEG_MAIN_FLOW . '.atar_reporter_id', $userid);
         }
+
         // Search
         if (!empty($request->search)) {
             $search = $request->search;
@@ -483,12 +474,6 @@ class Legal_Compliance_Model extends Model
         $givenDate   = date("Y-m-d", strtotime($request->atar_assigner_target_date));
         $currenttime = date("H:i:s");
 
-        $employeeList = $request->employee;
-        $employeeString = implode(',', $employeeList);
-        $departmentList = $request->department;
-        $decryptedIds = array_map('decryptId', $departmentList);
-        $departmentString = implode(',', $decryptedIds);
-
         $finalTargetDateTime = null;
 
         if (!empty($givenDate)) {
@@ -506,6 +491,11 @@ class Legal_Compliance_Model extends Model
         $id = $request->atar_auto_id;
         $stat = $request->atar_app_statusS;
         if ($stat == 5) {
+            $employeeList = $request->employee;
+            $employeeString = implode(',', $employeeList);
+            $departmentList = $request->department;
+            $decryptedIds = array_map('decryptId', $departmentList);
+            $departmentString = implode(',', $decryptedIds);
             $update_array = array(
                 'atar_hsse_type_id'         => Auth::user()->role,
                 'atar_hsse_id'              => $atar_hsse_id ?? null,

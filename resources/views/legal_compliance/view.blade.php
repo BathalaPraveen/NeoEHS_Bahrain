@@ -564,7 +564,7 @@
                                                         $userRoleId = getUserRoleId($user_id);
                                                     @endphp
                                                     @if (
-                                                        ($LegalComplianceData->atar_app_status == 1 || $LegalComplianceData->atar_app_status == 8 || $LegalComplianceData->atar_app_status == 7) &&
+                                                        ($LegalComplianceData->atar_app_status == 8 || $LegalComplianceData->atar_app_status == 7) &&
                                                             ($user_id == 1 || array_intersect($userRoleId, $Permission['view_ad'])))
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
@@ -652,6 +652,91 @@
                                                                 <x-button-submit class="submit"></x-button-submit>
                                                             </div>
                                                         </div>
+                                                    @elseif($LegalComplianceData->atar_app_status == 1 && ($user_id == 1 || array_intersect($userRoleId, $Permission['view_ad'])))
+                                                        <div class="card p-3">
+                                                            <div class="container-bg p-9">
+                                                                <b>Status Details</b>
+                                                            </div>
+                                                            <div class="card-body">
+                                                                <div class="row">
+                                                                    <input type="hidden" id="atar_auto_id"
+                                                                        name="atar_auto_id"
+                                                                        value="{{ $LegalComplianceData->atar_auto_id }}">
+                                                                    <input type="hidden" id="atar_reporter_id"
+                                                                        name="atar_reporter_id"
+                                                                        value="{{ $LegalComplianceData->atar_reporter_id }}">
+                                                                    <input type="hidden" id="reporter_role_id"
+                                                                        name="reporter_role_id"
+                                                                        value="{{ $userrole }}">
+
+                                                                    <div class="col-md-4">
+                                                                        <label
+                                                                            class="form-label require">{{ __('common.status') }}</label>
+                                                                        <select class="form-control select2"
+                                                                            checkSelect="select2" name="atar_app_statusS"
+                                                                            id="atar_app_statusS"
+                                                                            style="width: 100%">
+                                                                            <option value="">Select Status</option>
+                                                                            <option value="5">
+                                                                                Accept</option>
+                                                                            <option value="9">
+                                                                                Reject</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    @if ($LegalComplianceData->atar_app_status == 8 || $LegalComplianceData->atar_app_status == 7)
+                                                                        <input type="hidden" name="atar_app_status_data"
+                                                                            value="{{ $LegalComplianceData->atar_app_status_data }}">
+                                                                    @endif
+                                                                    <div class="row status_post">
+                                                                        <div class="col-md-4 mt-3">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                                                                <select name="department[]" id="department"
+                                                                                    class="form-control select2" multiple style="width: 100%">
+                                                                                    <option value="">{{ __('common.select_dept') }}
+                                                                                    </option>
+                                                                                </select>
+                                                                                <span class="text-danger department_error"
+                                                                                    style="font-size: 12px;"></span>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-md-4 mt-3">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label require">Employee</label>
+                                                                                <select name="employee[]" id="employee"
+                                                                                    class="form-control select2" multiple style="width: 100%">
+                                                                                </select>
+                                                                                <span class="text-danger employee_error" style="font-size: 12px;"></span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-4 mt-3">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label require">Renewel
+                                                                                    Date</label>
+                                                                                <input type="text" name="atar_assigner_target_date"
+                                                                                    class="form-control datepicker">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2">
+                                                                    <div class="form-group form-input">
+                                                                        <label class="form-label require">Remarks</label>
+                                                                       <textarea id="assigner_desc" 
+                                                                            class="form-control" 
+                                                                            name="assigner_desc" 
+                                                                            rows="4" cols="4"></textarea>
+                                                                        <span
+                                                                            class="text-danger other_cert_start_date_error"
+                                                                            style="font-size: 12px;"></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="submit-button text-center">
+                                                                <x-button-submit class="submit"></x-button-submit>
+                                                            </div>
+                                                        </div>
                                                     @endif
                                                     @if (
                                                         ($LegalComplianceData->atar_app_status == 5 && array_intersect($userRoleId, $Permission['approve'])) ||
@@ -667,7 +752,7 @@
                                                                             <label class="form-label">Name</label>
                                                                             <input type="text" readonly name="so_name"
                                                                                 id='so_name' class="form-control"
-                                                                                value="{{ getUsername($LegalComplianceData->atar_reporter_id) }}">
+                                                                                value="{{ getUsername($user_id) }}">
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-md-4">
@@ -752,10 +837,15 @@
 @push('script')
     <script type="text/javascript">
         getmultidept("{{encryptId($LegalComplianceData->atar_loc_id)}}");
-        let editEmpIds = "{{ $LegalComplianceData->mul_emp }}" 
+        let status = "{{ $LegalComplianceData->atar_app_status }}";
+
+        let editEmpIds = (status != 1 && "{{ $LegalComplianceData->mul_emp }}") 
             ? "{{ $LegalComplianceData->mul_emp }}".split(',')
             : [];
-        let editDate = "{{ $LegalComplianceData->atar_final_tar_date_time }}";
+
+        let editDate = (status != 1) 
+            ? "{{ $LegalComplianceData->atar_final_tar_date_time }}" 
+            : "";
 
         function dateData() {
             $(".datepicker").datepicker({
@@ -1019,7 +1109,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        var selectedDepartments = @json($selectedDepartment);
+                        var selectedDepartments = (status != 1) ? @json($selectedDepartment) : [];
                         console.log('Preselected Departments:', selectedDepartments);
 
                         var $department = $('#department').empty();
@@ -1059,7 +1149,7 @@
                 },
                 success: function(response) {
 
-                    var selectedEmployees = editEmpIds;
+                    var selectedEmployees = (status != 1) ? editEmpIds : [];
                     var $employeeSelect = $('#employee');
                     $employeeSelect.empty();
                     $.each(response.result, function(index, employee) {
@@ -1091,6 +1181,8 @@
                     d.getFullYear();
 
                 $('.datepicker').val(formatted);
+            } else {
+                $('.datepicker').val('');
             }
         });
         $('#employee').on('change', function() {
