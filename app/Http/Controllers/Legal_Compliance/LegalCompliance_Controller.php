@@ -17,7 +17,6 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Legal_Compliance\Legal_compliance_images;
 use App\Models\Legal_Compliance\Legal_Compliance_Master_Model;
 use App\Models\Legal_Compliance\Legal_Compliance_Model;
-use App\Models\Legal_Compliance\LegalAction_log;
 use App\Models\Legal_Compliance\LegalApproval_log;
 use App\Models\Legal_Compliance\LegalEscalation_log;
 use App\Models\Legal_Compliance\StatusMain;
@@ -47,7 +46,6 @@ class   LegalCompliance_Controller extends Controller
     private $Legal_compliance_images;
     private $employee;
     private $LegalEscalation_log;
-    private $LegalAction_log;
     private $LegalApproval_log;
     private $StatusMain;
 
@@ -65,7 +63,6 @@ class   LegalCompliance_Controller extends Controller
         $this->employee = new Employee();
 
         $this->LegalEscalation_log = new LegalEscalation_log();
-        $this->LegalAction_log = new LegalAction_log();
         $this->LegalApproval_log = new LegalApproval_log();
         $this->StatusMain = new StatusMain();
     }
@@ -93,7 +90,7 @@ class   LegalCompliance_Controller extends Controller
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-                            if (CheckUserPermission('edit') && ($row->atar_app_status == 1 || $row->atar_app_status == 0)) {
+                            if (CheckUserPermission('edit')) {
                                 $btn .= '<a href="' . admin_url('legal_compliance/edit/' . encryptId($row->atar_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
@@ -150,7 +147,7 @@ class   LegalCompliance_Controller extends Controller
             $employeetype  = $this->EmployeeType->select('id', 'employee_type')->where('status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUserName($user_id);
            $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $complianceType  = $this->typeof_compliance->select('haz_type_auto_id', 'haz_type_name')->where('haz_type_status', '1')->get();
@@ -287,7 +284,7 @@ class   LegalCompliance_Controller extends Controller
                 ->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUserName($user_id);
             $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $data = array(
@@ -415,7 +412,6 @@ class   LegalCompliance_Controller extends Controller
             $image = $this->Legal_compliance_images->view($atar_auto_id);
             $employeeList  =  $this->employee->getEmployeesByRole();
             $atarlogstatus = $this->LegalEscalation_log->selectOne($atar_auto_id);
-            $Legalcastatus = $this->LegalAction_log->selectOne($atar_auto_id);
             $actionimage = $this->Legal_compliance_images->actionimg($atar_auto_id);
             $getLegalApproval = $this->LegalApproval_log->actionviewdata($atar_auto_id);
             $getLegalfinalApproval = $this->LegalApproval_log->finalactionviewdata($atar_auto_id);
@@ -435,7 +431,6 @@ class   LegalCompliance_Controller extends Controller
                 'atarlogstatus' => $atarlogstatus,
                 'actionimage' => $actionimage,
                 'getLegalApproval' => $getLegalApproval,
-                'atarcastatus' => $Legalcastatus,
                 'getLegalfinalApproval' => $getLegalfinalApproval,
             );
             return view('legal_compliance.view', $data);
@@ -470,8 +465,7 @@ class   LegalCompliance_Controller extends Controller
                 __('common.dept_name'),
                 "Legal Compliance Type",
                 "Compliance Details",
-                "Responsible Person Name",
-                "Target Date",
+                "Renewel Date",
                 "Reported Date & Time ",
                 __('common.status'),
             ];
@@ -486,7 +480,6 @@ class   LegalCompliance_Controller extends Controller
                 $export[] =  $data->department_name;
                 $export[] =  $data->legal_compliance_typename;
                 $export[] =  $data->atar_proj_name;
-                $export[] =  $data->reported_person_name;
                 $export[] =  Displaydateformat ($data->atar_hsse_date);
                 $export[] =  Displaydatetimeformat($data->atar_report_datetime);
                 $export[] =  strip_tags($data->status_text);
@@ -504,7 +497,6 @@ class   LegalCompliance_Controller extends Controller
         }
     }
 
-
     public function exportPdf(Request $request)
     {
         try {
@@ -521,8 +513,7 @@ class   LegalCompliance_Controller extends Controller
                 __('common.dept_name'),
                 "Legal Compliance Type",
                 "Compliance Details",
-                "Responsible Person Name",
-                "Target Date",
+                "Renewel Date",
                 "Reported Date & Time",
                 __('common.status'),
             ];
@@ -552,7 +543,6 @@ class   LegalCompliance_Controller extends Controller
             report($ex);
         }
     }
-
 
     public function saveStatus(Request $request)
     {
@@ -636,96 +626,6 @@ class   LegalCompliance_Controller extends Controller
             return redirect(admin_url('legal_compliance/list'));
         }
     }
-
-    public function saveCADetails(Request $request)
-    {
-        $Permission = PERMIS;
-        $id = $request->atar_auto_id;
-        try {
-            $rules = [
-                'atar_assigner_desc' => 'required',
-            ];
-            $messages = [
-                'atar_assigner_desc.required' => 'Description is required.',
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-
-            $data = $this->legal_compliance->legalaction($id);
-            $ca_log_id = $this->LegalAction_log->legalstatus($id);
-            $files = $request->file('useeafterfix');
-            if (!empty($files)) {
-                $destinationPath = storage_path('app/public/legal_compliance/');
-                if (!File::exists($destinationPath)) {
-                    File::makeDirectory($destinationPath, 0777, true, true);
-                }
-                if (is_array($files)) {
-                    foreach ($files as $file) {
-                        $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
-                        $fileExt = $file->getClientOriginalExtension();
-                        $fileSize = $file->getSize();
-                        $fileType = $file->getMimeType();
-                        $file->move($destinationPath, $fileName);
-                        $filePath = 'storage/legal_compliance/' . $fileName;
-                        $this->Legal_compliance_images->store_action($id, $ca_log_id, $fileName, $fileExt, $fileSize, $filePath, $fileType);
-                    }
-                }
-            }
-            $legalcompliancedata = $this->legal_compliance->find($id);
-            $details = [
-                'atar_id' => $legalcompliancedata->atar_id,
-                'atar_reporter_id' => $legalcompliancedata->atar_reporter_id,
-                'atar_loc_id' => $legalcompliancedata->atar_loc_id,
-                'atar_comp_id' => $legalcompliancedata->atar_comp_id,
-                'atar_spec_loc_id' => $legalcompliancedata->atar_spec_loc_id,
-                'atar_final_tar_date_time'  => $legalcompliancedata->atar_final_tar_date_time,
-                'atar_reporter_desg_id' => $legalcompliancedata->atar_reporter_desg_id,
-                'atar_report_datetime' => $legalcompliancedata->atar_report_datetime,
-                'atar_dept_id' => $legalcompliancedata->atar_dept_id,
-                'atar_assign_hod_desc'=> $legalcompliancedata->atar_assign_hod_desc,
-                'atar_assigner_id' => $legalcompliancedata->atar_assign_hod_id,
-                'atar_assigner_desc' => $legalcompliancedata->atar_assigner_desc,
-            ];
-            $planthead = getMulEmpIds($Permission['approve']);
-            $sup_admin = getMulEmpIds($Permission['view_supadmin']);
-            $admin = getMulEmpIds($Permission['view_ad']);
-            $assignedUsers = array_unique(
-                array_merge($planthead,$sup_admin,$admin)
-            );
-            $officer_email = getUseremail($assignedUsers);
-            Mail::to($officer_email)->queue(new LegalCaEmail($details));
-            $notfid = $id;
-            $message = 'Approval has been Pending';
-            $img = asset('assets/images/notifcation.png');
-            $notificationData = array(
-                'notification_type' => 1,
-                'module_type' => 3,
-                'notification_message' => $message,
-                'mobile_notification' => json_encode(value: array(
-                    'title' => $message,
-                    'message' => getUsername($details['atar_reporter_id']) . ' has been assigned CA to ' . getUsername($details['atar_assigner_id']) . ' and
-                        Target Date to complete CA' .
-                        Displaydatetimeformat($details['atar_final_tar_date_time']) . 'Waiting for approve',
-                    'icon' => $img,
-                    'module' => 1,
-                    'style' => 'font-size: 1rem;'
-                )),
-                'web_link' => admin_url('legal_compliance/view/' . encryptId($notfid)),
-                'assigned_user' => implode(',',$assignedUsers),
-                'updated_by' => Auth::id(),
-            );
-            notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('legal_compliance/list'));
-        } catch (Exception $ex) {
-            Log::error('Error in saveCADetails: ' . $ex->getMessage());
-            Session::flash('error', 'Something went wrong, Please try again later!');
-            return redirect(admin_url('legal_compliance/list'));
-        }
-    }
-
 
     public function saveFinalApproveDetails(Request $request)
     {
@@ -830,6 +730,7 @@ class   LegalCompliance_Controller extends Controller
             return redirect(admin_url('legal_compliance/list'));
         }
     }
+
     public function Pdf(Request $request)
     {
         try {
@@ -837,7 +738,6 @@ class   LegalCompliance_Controller extends Controller
             $legalcomplianceData = $this->legal_compliance->find($atar_auto_id);
             $image = $this->Legal_compliance_images->view($atar_auto_id);
             $atarlogstatus = $this->LegalEscalation_log->selectOne($atar_auto_id);
-            $atarcastatus = $this->LegalAction_log->selectOne($atar_auto_id);
             $actionimage = $this->Legal_compliance_images->actionimg($atar_auto_id);
             $getatarfinalApproval = $this->LegalApproval_log->finalactionviewdata($atar_auto_id);
             $data = array(
@@ -845,7 +745,6 @@ class   LegalCompliance_Controller extends Controller
                 'image' => $image,
                 'atarlogstatus' => $atarlogstatus,
                 'actionimage' => $actionimage,
-                'atarcastatus' => $atarcastatus,
                 'getLegalfinalApproval' => $getatarfinalApproval,
                 'pagetitle' => "Legal Compliance Report",
             );
@@ -869,8 +768,8 @@ class   LegalCompliance_Controller extends Controller
         }
     }
 
-public function task_overdue_status_update()
-{
+    public function task_overdue_status_update()
+    {
     try {
         $Permission = PERMIS;
         $currentDate = todayDbdate();
@@ -938,5 +837,5 @@ public function task_overdue_status_update()
         Session::flash('error', 'Something went wrong. Please try again.');
     }
     return redirect(admin_url('legal_compliance/view'));
-}
+    }
 }
