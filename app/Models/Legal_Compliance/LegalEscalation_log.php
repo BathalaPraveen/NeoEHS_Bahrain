@@ -45,9 +45,7 @@ class LegalEscalation_log extends Model
         $request = request();
         $user_id = $request->atar_assign_unit_id;
         $assigned_user_id =Auth::id();
-        $atar_hsse_type_id = getUserRoleId($user_id)[0] ?? null;
-        $unitDatasId       = $request->atar_assign_unit_id;
-        $designation_id  = getEmployeedesignationid($user_id)[0] ?? null;
+        $designation_id  = Auth::user()->designation_id;
         $givenDate = !empty($request->atar_hsse_date)
         ? date("Y-m-d", strtotime($request->atar_hsse_date))
         : null;
@@ -75,23 +73,32 @@ class LegalEscalation_log extends Model
         $prevStatus = $request->atar_app_status_data;
         if ($request->atar_app_statusS == 5) {
             $atar_assigned_type_id = 1;
+            $insert_array = [
+                "fk_atar_auto_main_id"              => $request->atar_auto_id ?? null,
+                "fk_atar_main_stat"                 => $prevStatus ?? null,
+                "fk_atar_hsse_assigner_login_id"    => $request->atar_reporter_id ?? null,
+                "fk_atar_hsse_assigned_login_id"    => $assigned_user_id ?? null,
+                "fk_atar_hsse_assigner_role_id"     => $request->reporter_role_id ?? null,
+                "fk_atar_hsse_assigner_des_id"      => $designation_id ?? null,
+                "fk_atar_hsse_assigner_desc"        => $request->assigner_desc ?? null,
+                "mul_dep"                           => $departmentString ?? null,
+                "mul_emp"                           => $employeeString ?? null,
+                "fk_atar_new_target_date"           => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
+                "fk_atar_man_new_target_datetime"   => $finalTargetDateTime ?? null,
+                "atar_assigned_type_id"             => $atar_assigned_type_id ?? null,
+            ];
         } else {
             $atar_assigned_type_id = 2;
+            $insert_array = [
+                "fk_atar_auto_main_id"              => $request->atar_auto_id ?? null,
+                "fk_atar_main_stat"                 => $prevStatus ?? null,
+                "fk_atar_hsse_assigner_login_id"    => $request->atar_reporter_id ?? null,
+                "fk_atar_hsse_assigner_role_id"     => $request->reporter_role_id ?? null,
+                "fk_atar_hsse_assigner_des_id"      => $designation_id ?? null,
+                "fk_atar_hsse_assigner_desc"        => $request->assigner_desc ?? null,
+                "atar_assigned_type_id"             => $atar_assigned_type_id ?? null,
+            ];
         }
-       $insert_array = [
-            "fk_atar_auto_main_id"              => $request->atar_auto_id ?? null,
-            "fk_atar_main_stat"                 => $prevStatus ?? null,
-            "fk_atar_hsse_assigner_login_id"    => $request->atar_reporter_id ?? null,
-            "fk_atar_hsse_assigned_login_id"    => $assigned_user_id ?? null,
-            "fk_atar_hsse_assigner_role_id"     => $request->reporter_role_id ?? null,
-            "fk_atar_hsse_assigner_des_id"      => $designation_id ?? null,
-            "fk_atar_hsse_assigner_desc"        => $request->assigner_desc ?? null,
-            "mul_dep"                           => $departmentString ?? null,
-            "mul_emp"                           => $employeeString ?? null,
-            "fk_atar_new_target_date"           => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
-            "fk_atar_man_new_target_datetime"   => $finalTargetDateTime ?? null,
-            "atar_assigned_type_id"             => $atar_assigned_type_id ?? null,
-        ];
 
         return $this->create($insert_array);
        }
