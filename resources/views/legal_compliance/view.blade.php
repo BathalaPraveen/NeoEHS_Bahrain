@@ -770,7 +770,7 @@
                                                                         </div>
                                                                         <div class="col-md-4 mt-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Target
+                                                                                <label class="form-label require">Renewel
                                                                                     Date</label>
                                                                                 <input type="text" name="atar_assigner_target_date"
                                                                                     class="form-control datepicker">
@@ -791,7 +791,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="submit-button" style="text-align: right;">
+                                                            <div class="submit-button text-center">
                                                                 <x-button-submit class="submit"></x-button-submit>
                                                             </div>
                                                         </div>
@@ -1101,9 +1101,24 @@
         });
 
         $('#department').on('change', function() {
-            var selected = $(this).val(); // already array
+            var selected = $(this).val(); 
 
-            getEmployee(selected);
+            if (selected && selected.includes('all')) {
+
+                var allValues = [];
+
+                $('#department option').each(function() {
+                    if ($(this).val() !== 'all') {
+                        allValues.push($(this).val());
+                    }
+                });
+
+                $('#department').val(allValues).trigger('change');
+            }
+
+            var filtered = selected ? selected.filter(v => v !== 'all') : [];
+
+            getEmployee(filtered);
         });
 
         function getmultidept(cont_unit) {
@@ -1125,7 +1140,12 @@
                                 text: dept.name,
                                 selected: isSelected
                             }));
+                            
                         });
+                        $department.append($('<option>', {
+                            value: 'all',
+                            text: 'Select All'
+                        }));
                         $department.trigger('change');
                     },
                     error: function() {
@@ -1148,11 +1168,9 @@
                 },
                 success: function(response) {
 
-                    var selectedEmployees = editEmpIds; // ✅ FIX
-
+                    var selectedEmployees = editEmpIds;
                     var $employeeSelect = $('#employee');
                     $employeeSelect.empty();
-
                     $.each(response.result, function(index, employee) {
 
                         var isSelected = selectedEmployees.includes(employee.user_id.toString());
@@ -1163,6 +1181,10 @@
                             selected: isSelected
                         }));
                     });
+                    $employeeSelect.append($('<option>', {
+                        value: 'all',
+                        text: 'Select All'
+                    }));
 
                     $employeeSelect.trigger('change.select2'); // 🔥 important
                 }
@@ -1185,7 +1207,6 @@
 
             if (selected && selected.includes('all')) {
 
-                // Select all employee IDs except 'all'
                 var allValues = [];
 
                 $('#employee option').each(function() {
@@ -1194,7 +1215,7 @@
                     }
                 });
 
-                $('#employee').val(allValues);
+                $('#employee').val(allValues).trigger('change.select2');
             }
         });
     </script>
