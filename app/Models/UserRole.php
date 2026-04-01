@@ -91,14 +91,12 @@ class UserRole extends Model
     {
 
         $request = request();
-
         $insert_array = array(
             'role_id' => $request->role_id,
             'role_name' => $request->role_name,
             'role_permission' => $request->role_permission,
             'created_by' => Auth::id()
         );
-
         return $this->create($insert_array);
     }
 
@@ -211,7 +209,7 @@ class UserRole extends Model
 
         static::created(function ($model) {
 
-            $uniqueId = 'ROL-' . str_pad($model->id, 5, '0', STR_PAD_LEFT);
+            $uniqueId = 'ROLE-' . str_pad($model->id, 5, '0', STR_PAD_LEFT);
             $model->update(['role_id' => $uniqueId]);
         });
     }
