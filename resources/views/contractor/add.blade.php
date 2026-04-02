@@ -373,10 +373,10 @@
 
                                         </div>
                                         <div class="row card-bottom d-flex">
-                                            <div class="col-12 mt-2 mb-3 text-end">
+                                            <div class="col-12 mt-2 mb-3 text-center">
                                                 <hr>
-                                                <x-button-reset class=""></x-button-reset>
                                                 <x-button-submit></x-button-submit>
+                                                <x-button-reset class=""></x-button-reset>
                                             </div>
                                         </div>
                                         <hr>
@@ -399,7 +399,7 @@
 @push('script')
 <script type="text/javascript" nonce="projectcab">
     $(document).on('click', '#contractoradd .submit-buttons', function(e) {
-        e.stopImmediatePropagation(); 
+        e.stopImmediatePropagation();
     });
     $.validator.addMethod(
         "pattern",
@@ -941,7 +941,7 @@
             if (!contIdValid || !emailValid) {
                 valid = false;
             }
-           if (valid) {
+            if (valid) {
                 Swal.fire({
                     title: 'Are you sure?',
                     text: "Do you want to submit?",
@@ -962,7 +962,7 @@
             } else {
                 console.log("Form validation failed.");
             }
-
+ 
         });
     });
 </script>
