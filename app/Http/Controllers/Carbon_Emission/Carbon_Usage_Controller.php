@@ -4,6 +4,7 @@ use Illuminate\Support\Carbon;
 use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Location_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Production_Model;
+use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -20,11 +21,13 @@ class Carbon_Usage_Controller extends Controller
     private $carbon_country;
     private $carbon_location;
     private $carbon_production;
+    private $carbon_cat;
     public function __construct()
     {
         $this->carbon_country = new Carbon_Country_Model;
         $this->carbon_location = new Carbon_Location_Model;
         $this->carbon_production = new Carbon_Production_Model;
+        $this->carbon_cat = new Carbon_Category_Master;
     }
     public function index(Request $request)
     {
@@ -74,11 +77,13 @@ class Carbon_Usage_Controller extends Controller
             $user_id = Auth::id();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $username = getUsername($user_id);
+            $categoryList  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
             $data = array(
                 'country' => $country,
                 'currentDateTime' => $currentDateTime,
                 'username' => $username,
                 'user_id' => $user_id,
+                'categoryList' => $categoryList,
             );
             return view('carbon_emission.usage.add', $data);
         } catch (Exception $ex) {

@@ -97,6 +97,89 @@
 
                                         </div>
                                     </div>
+
+
+
+
+
+                                    <div>
+                                        <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                            <label for="" class="fw-bold p-2 bg-primary"
+                                                style="color:white; font-size:18px;" id="card-header-box">Usage
+                                                Details</label>
+
+                                     <div class="col-md-4 mb-3">
+                                        <div class="form-group form-input">
+                                            <label
+                                                class="form-label require">Category</label>
+                                            <select name="category" id="category"
+                                                class=" form-control select2" style="width: 100%">
+                                                <option value="">Select Category
+                                                </option>
+                                                @foreach ($categoryList as $category)
+                                                <option value="{{($category->id) }}">
+                                                    {{ $category->category }}
+                                                </option>
+                                                @endforeach
+                                            </select>
+                                            <span class="text-danger category_error"
+                                                style="font-size: 12px;"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="form-group form-input">
+                                            <label
+                                                class="form-label require">Sub Category</label>
+                                            <select name="subcategory" id="subcategory"
+                                                class=" form-control select2" style="width: 100%">
+                                                <option value="">Select Sub Category
+                                                </option>
+
+                                            </select>
+                                            <span class="text-danger subcategory_error"
+                                                style="font-size: 12px;"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="form-group form-input">
+                                            <label
+                                                class="form-label require">Sub Category Data</label>
+                                            <select name="subcategorydata" id="subcategorydata"
+                                                class=" form-control select2" style="width: 100%">
+                                                <option value="">Select Sub Category
+                                                </option>
+
+                                            </select>
+                                            <span class="text-danger subcategorydata_error" style="font-size: 12px;"></span>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <div class="form-group form-input">
+                                            <label class="form-label require">Country</label>
+                                            <select name="country" id="country" class=" form-control select2"
+                                                style="width: 100%">
+                                                <option value="">Select Country</option>
+                                                @foreach ($country as $cou)
+                                                    <option value="{{ encryptId($cou->id) }}">
+                                                        {{ $cou->country }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <div class="form-group form-input">
+                                            <label class="form-label require">{{ __('common.loc_name') }}</label>
+                                            <select name="carbon_location" id="carbon_location"
+                                                class=" form-control select2" style="width: 100%">
+                                                <option value="">Select Location</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+
+
+                                    </div>
                                     <div class="row card-bottom d-flex">
                                             <div class="col-12 mt-2 mb-3 text-center">
                                                 <hr>
@@ -124,18 +207,67 @@
             });
         });
         $(document).ready(function () {
+            const today = new Date();
+            $('#monthPicker').datepicker({
+                format: "MM yyyy",
+                viewMode: "months",
+                minViewMode: "months",
+                endDate: today, // 🔥 This disables future months
+                autoclose: true
+            });
+        });
 
-    const today = new Date();
-
-    $('#monthPicker').datepicker({
-        format: "MM yyyy",
-        viewMode: "months",
-        minViewMode: "months",
-        endDate: today, // 🔥 This disables future months
-        autoclose: true
+    $(document).on('change', '#category', function() {
+        var categoryId = $(this).val();
+        if (categoryId) {
+            $.ajax({
+                url: "{{ admin_url('carbon/ajax-list') }}/" + categoryId,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#subcategory').empty().append(
+                        '<option value="">Select Sub Category</option>');
+                    $.each(data.subcategoryList, function(key, value) {
+                        $('#subcategory').append('<option value="' + value.id + '">' + value
+                            .subcategory + '</option>');
+                    });
+                    $('#subcategory').trigger('change');
+                },
+                error: function(xhr) {
+                    alert('Error fetching subcategories. Please try again.');
+                }
+            });
+        } else {
+            $('#subcategory').empty().append('<option value="">Select Sub Category</option>');
+            $('#subcategory').trigger('change');
+        }
     });
 
-});
+    $(document).on('change', '#subcategory', function() {
+        var subcategoryId = $(this).val();
+        if (subcategoryId) {
+            $.ajax({
+                url: "{{ admin_url('carbon/getsubcatdata') }}/" + subcategoryId,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#subcategorydata').empty().append(
+                        '<option value="">Select Sub Category Data</option>');
+                    $.each(data.subcategorydataList, function(key, value) {
+                        $('#subcategorydata').append('<option value="' + value.id + '">' + value
+                            .subcategorydata + '</option>');
+                    });
+                    $('#subcategorydata').trigger('change');
+                },
+                error: function(xhr) {
+                    alert('Error fetching subcategories. Please try again.');
+                }
+            });
+        } else {
+            $('#subcategorydata').empty().append('<option value="">Select Sub Category Data</option>');
+            $('#subcategorydata').trigger('change');
+        }
+    });
         $(document).on('change', '#country', function() {
             var country_id = $(this).val();
             if (country_id) {
