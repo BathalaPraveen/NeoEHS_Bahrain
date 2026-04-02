@@ -996,7 +996,6 @@ class Montly_Report_Controller extends Controller
         }
     }
 
-
     public function scope3MonthlyPdf(Request $request)
     {
         try {
