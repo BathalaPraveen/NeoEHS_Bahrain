@@ -45,7 +45,6 @@
                                         <th>{{ __('common.sno') }}</th>
                                         <th>Induction ID</th>
                                         <th>Employee Name</th>
-                                        <th>Passport Number</th>
                                         <th>Unit</th>
                                         <th>Designation</th>
                                         <th>Attendance</th>
@@ -131,10 +130,10 @@
                     data: 'employee_name',
                     name: 'employee_name',
                 },
-                {
-                    data: 'passport_number',
-                    name: 'passport_number',
-                },
+                // {
+                //     data: 'passport_number',
+                //     name: 'passport_number',
+                // },
                 {
                     data: 'unit_name',
                     name: 'unit_name',

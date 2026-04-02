@@ -161,7 +161,7 @@ class HSEInductionController extends Controller
                                     <i class="fas fa-file-pdf text-info"></i>
                                     </a>';
                             if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/hse/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="assignview">
+                                $btn .= ' <a href="' . admin_url('trng/hse/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="AssignView">
                                     <i class="fas fa-user text-info"></i>
                                     </a>';
                             }

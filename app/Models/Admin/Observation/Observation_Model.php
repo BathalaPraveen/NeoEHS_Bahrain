@@ -330,7 +330,7 @@ class Observation_Model extends Model
         $update_array = array(
             'obs_risk_id' => $request->obs_risk_id,
             'obs_supervisor_id' =>  $request->supperviser_reporter_id,
-            'obs_supervisor_type_id' => $request->obs_reporter_id,
+            'obs_supervisor_type_id' => $request->supperviser_role_id,
             'obs_supervisor_risk_id' => $request->obs_risk_id,
             'obs_supervisor_desc' => $request->assigner_desc,
             'obs_supervisor_date' => $currentdate,

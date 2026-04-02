@@ -1131,7 +1131,7 @@ class Ptw_Night_Permit extends Controller
                 'Permit ID',
                 'Project',
                 'Applied By',
-                'Applied Date $ Time',
+                'Applied Date & Time',
                 'Reviewed By',
                 'Reviewed Date & Time',
                 'Reviewed By',
@@ -1145,11 +1145,11 @@ class Ptw_Night_Permit extends Controller
                 $export[] =  $data->ptw_unique_id;
                 $export[] =  $data->project_name;
                 $export[] =  $data->applied_by;
-                $export[] =  $data->ptw_report_datetime;
+                $export[] =  Displaydatetimeformat($data->ptw_report_datetime);
                 $export[] =  $data->reviewed_by;
                 $export[] =  $data->ptw_review_datetime;
                 $export[] =  $data->approved_by;
-                $export[] =  $data->ptw_approve_datetime;
+                $export[] = Displaydatetimeformat($data->ptw_approve_datetime);
                 $export[] =  strip_tags($PTW_STATUS[$data->ptw_app_status]);
                 $exportData[] = $export;
                 $i++;
@@ -1178,7 +1178,7 @@ class Ptw_Night_Permit extends Controller
                 'Permit ID',
                 'Project',
                 'Applied By',
-                'Applied Date $ Time',
+                'Applied Date & Time',
                 'Reviewed By',
                 'Reviewed Date & Time',
                 'Approved By',

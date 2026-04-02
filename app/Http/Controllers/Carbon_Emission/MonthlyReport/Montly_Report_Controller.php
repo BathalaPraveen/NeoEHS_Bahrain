@@ -15,6 +15,9 @@ use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Location_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Uom_Model;
 use Illuminate\Http\JsonResponse;
+use Shuchkin\SimpleXLSXGen;
+use Illuminate\Support\Facades\DB;
+
 
 
 
@@ -52,111 +55,14 @@ class Montly_Report_Controller extends Controller
     }
     public function index(Request $request)
     {
-        if (Auth::check()) {
-            if ($request->ajax()) {
-                try {
-                    $data =  $this->particular->list();
-                    $datatables = Datatables::of($data['data'])
-                        ->addIndexColumn()
-                        ->addColumn('created_at', function ($row) {
-                            return Displaydateformat($row->created_at);
-                        })
-                        ->addColumn('action', function ($row) {
-                            $btn = '';
-                            if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('carbon/particulars/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
-                            }
-                            if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
-                                        <i class="fa-solid fa-trash text-danger"></i>
-                                     </a>';
-                            }
-                            return $btn;
-                        })
-                        ->rawColumns(['action', 'created_date'])
-                        ->setFilteredRecords($data['total_records'])
-                        ->setTotalRecords($data['total_records'])
-                        ->skipPaging()
-                        ->make(true);
-                    return $datatables;
-                } catch (Exception $ex) {
-                    dd($ex);
-
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
-                }
-            }
-        }
-
         $countryList  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
-
         $data = array(
-            'delete_url' => admin_url('carbon/mont/delete'),
             'countryList' => $countryList,
         );
         return view('carbon_emission.monthly.list', $data);
     }
-    public function Add()
-    {
-        try {
-            $categoryList  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
-            $countryList  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
-            $uomList  = $this->carbon_uom->select('id', 'uom')->where('status', '1')->get();
-            $data = array(
-                'categoryList' => $categoryList,
-                'countryList' => $countryList,
-                'uomList' => $uomList,
-            );
-            return view('carbon_emission.master.particular.add', $data);
-        } catch (Exception $ex) {
-            dd($ex);
-            report($ex);
-        }
-    }
 
-    public function getSubcategories($category_id): JsonResponse
-    {
-        try {
-            $id = ($category_id);
-            $subcategoryList = $this->Carbon_Subcat
-                ->select('id', 'subcategory')
-                ->where('subcategory_status', '1')
-                ->where('fk_cat_id', $id)
-                ->get();
-            return response()->json([
-                'status' => true,
-                'subcategoryList' => $subcategoryList
-            ]);
-        } catch (Exception $error) {
-            dd($error);
-            report($error);
-            return response()->json([
-                'status' => false,
-                'message' => 'Something went wrong while fetching subcategories.'
-            ], 500);
-        }
-    }
-    public function getSubcategoriesdata($subcategoryId): JsonResponse
-    {
-        try {
-            $id = $subcategoryId;
-            $subcategorydataList = $this->carbon_subcatdata
-                ->select('id', 'subcategorydata')
-                ->where('subcategorydata_status', '1')
-                ->where('fk_subcategory_id', $id)
-                ->get();
-            return response()->json([
-                'status' => true,
-                'subcategorydataList' => $subcategorydataList
-            ]);
-        } catch (Exception $error) {
-            dd($error);
-            report($error);
-            return response()->json([
-                'status' => false,
-                'message' => 'Something went wrong while fetching subcategories data.'
-            ], 500);
-        }
-    }
+
     public function getstatelocation($country): JsonResponse
     {
         try {
@@ -179,227 +85,1018 @@ class Montly_Report_Controller extends Controller
             ], 500);
         }
     }
-
-    public function Store(Request $request)
+    public function getscope1data(Request $request)
     {
         try {
-            $rules = [
-                'category' => 'required',
-                'subcategory' => 'required',
-                'subcategorydata' => 'required',
-                'country' => 'required',
-                'location' => 'required',
-                'particular' => 'required|min:3|max:50',
-                'uom' => 'required',
-                'ef_value' => 'required',
-                'ch_ef_value' => 'required',
-                'n_ef_value' => 'required',
-                'db_value' => 'required',
-                'activity_value' => 'required',
-                'description' => 'required'
-            ];
-
-            $messages = [
-                'category.required' => 'Please Select Category',
-                'subcategory.required' => 'Please Select Sub Category',
-                'subcategorydata.required' => 'Please Select Sub Category Data',
-                'country.required' => 'Please Select Country',
-                'location.required' => 'Please Select Location',
-                'particular.required' => 'Please Enter Particular',
-                'particular.min' => 'Minimum 3 characters required',
-                'particular.max' => 'Maximum 50 characters allowed',
-            ];
-
-            $validator = Validator::make($request->all(), $rules, $messages);
-
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-
-            try {
-                $this->particular->store();
-                Session::flash('success', 'Your data has been created successfully!');
-            } catch (Exception $ex) {
-                dd($ex);
-                report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometime!');
-            }
-
-            return redirect(admin_url('carbon/particulars/list'));
-        } catch (Exception $ex) {
-            report($ex);
-            Session::flash('error', 'Something went wrong!');
-            return redirect(admin_url('carbon/particulars/list'));
-        }
-    }
-    public function Update(Request $request)
-    {
-        try {
-            $rules = [
-                'category' => 'required',
-                'subcategory' => 'required',
-                'subcategorydata' => 'required',
-                'country' => 'required',
-                'location' => 'required',
-                'particular' => 'required|min:3|max:50',
-                'uom' => 'required',
-                'ef_value' => 'required',
-                'ch_ef_value' => 'required',
-                'n_ef_value' => 'required',
-                'db_value' => 'required',
-                'activity_value' => 'required',
-                'description' => 'required'
-            ];
-
-            $messages = [
-                'category.required' => 'Please Select Category',
-                'subcategory.required' => 'Please Select Sub Category',
-                'subcategorydata.required' => 'Please Select Sub Category Data',
-                'country.required' => 'Please Select Country',
-                'location.required' => 'Please Select Location',
-                'particular.required' => 'Please Enter Particular',
-                'particular.min' => 'Minimum 3 characters required',
-                'particular.max' => 'Maximum 50 characters allowed',
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-
-            try {
-                $this->particular->updates();
-                Session::flash('success', 'Your data has been Updated successfully!');
-            } catch (Exception $ex) {
-                dd($ex);
-                report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometime!');
-            }
-            return redirect(admin_url('carbon/particulars/list'));
-        } catch (Exception $ex) {
-            dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('carbon/particulars/list'));
+            $scope1data = $this->particular->getscope1data();
+            return view('carbon_emission.monthly.scope1_report_data', compact('scope1data'))->render();
+        } catch (\Exception $error) {
+            report($error);
+            return response()->json([
+                'status' => false,
+                'message' => 'Something went wrong while fetching data.'
+            ], 500);
         }
     }
 
-
-    public function Edit(Request $request)
+    public function generate_report(Request $request)
     {
+
         try {
-            $id = decryptId($request->id);
-            $particulardatas = $this->particular->find($id);
-            $categoryList  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
-            $countryList  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
-            $uomList  = $this->carbon_uom->select('id', 'uom')->where('status', '1')->get();
-            $data = array(
-                'categoryList' => $categoryList,
-                'countryList' => $countryList,
-                'uomList' => $uomList,
-                'particulardatas' => $particulardatas,
-            );
-            return view('carbon_emission.master.particular.edit', $data);
-        } catch (Exception $error) {
-            dd($error);
-            report($error->getMessage());
+            $title = 'Scope 1 Monthly Report';
+            $country_id = $request->country;
+            $location = $request->location;
+            $start_date = $request->start_date;
+            $scope1data = $this->particular->generate_report();
+            $filters = [
+                'country'   => '',
+                'location'  => '',
+                'fromdate'  => '',
+                'enddate'   => '',
+                'year'      => $start_date,
+                'is_exist'  => false,
+            ];
+
+            $country = null;
+
+            if (!empty($country_id)) {
+                $country = DB::table(CAR_CONTR_MAS)->where('id', $country_id)->first();
+                if ($country) {
+                    $filters['country'] = $country->country;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if ($location == '' || $location == 'all') {
+
+                $filters['location'] = 'Overall Location';
+                $filters['is_exist'] = true;
+            } elseif (!empty($location) && $location !== 'none') {
+                $loc = DB::table(CAR_LOC_MAS)->where('id', $location)->first();
+                if ($loc) {
+                    $filters['location'] = $loc->location;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if (!empty($start_date) && $start_date != '1') {
+                $end_date = $start_date + 1;
+                $filters['fromdate'] = '01-04-' . $start_date;
+                $filters['enddate'] = '31-03-' . $end_date;
+                $filters['is_exist'] = true;
+            }
+
+            $excelData = [];
+
+            $excelData[] = [
+                '<style bgcolor="#BDD7EE">' . $title . '</style>',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                ''
+            ];
+
+            if ($filters['is_exist']) {
+                $excelData[] = ['Filter By:'];
+
+                if (!empty($filters['country'])) {
+                    $excelData[] = ['Country : ' . $filters['country']];
+                }
+
+                if (!empty($filters['location'])) {
+                    $excelData[] = ['Location : ' . $filters['location']];
+                }
+
+                if (!empty($filters['fromdate'])) {
+                    $excelData[] = ['Start Date : ' . $filters['fromdate']];
+                }
+
+                if (!empty($filters['enddate'])) {
+                    $excelData[] = ['End Date : ' . $filters['enddate']];
+                }
+            }
+
+            $excelData[] = [' '];
+
+            if (!empty($filters['year']) && ($filters['year'] < 2024)) {
+                $excelData[] = ['Note * : Annual Report'];
+                $excelData[] = [' '];
+            }
+
+            $monthlyTotals = array_fill(1, 12, 0);
+
+            $excelData[] = [
+                'PARTICULARS (tCO₂e)',
+                'APR',
+                'MAY',
+                'JUN',
+                'JUL',
+                'AUG',
+                'SEP',
+                'OCT',
+                'NOV',
+                'DEC',
+                'JAN',
+                'FEB',
+                'MAR'
+            ];
+
+            if (!empty($scope1data)) {
+                foreach ($scope1data as $category => $subcategoryGroup) {
+
+                    $excelData[] = [
+                        '<style bgcolor="#BDD7EE">' . $category . '</style>',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        ''
+                    ];
+
+                    foreach ($subcategoryGroup as $subcategory => $subcategoryDataGroup) {
+
+                        $excelData[] = [
+                            '<style bgcolor="#ED7D31">' . $subcategory . '</style>',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            ''
+                        ];
+
+                        foreach ($subcategoryDataGroup as $subcategorydata => $particulars) {
+
+                            $excelData[] = [
+                                '<style bgcolor="#FCE4D6">' . $subcategorydata . '</style>',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                ''
+                            ];
+
+                            foreach ($particulars as $particular => $monthsData) {
+                                $row = [$particular];
+
+                                for ($month = 4; $month <= 12; $month++) {
+                                    $value = $monthsData[$month] ?? 0;
+                                    $row[] = round($value, 2);
+                                    $monthlyTotals[$month] += $value;
+                                }
+
+                                for ($month = 1; $month <= 3; $month++) {
+                                    $value = $monthsData[$month] ?? 0;
+                                    $row[] = round($value, 2);
+                                    $monthlyTotals[$month] += $value;
+                                }
+
+                                $excelData[] = $row;
+                            }
+                        }
+                    }
+                }
+
+                $totalRow = ['<style bgcolor="#BDD7EE">Total</style>'];
+
+                for ($month = 4; $month <= 12; $month++) {
+                    $totalRow[] = '<style bgcolor="#BDD7EE">' . round($monthlyTotals[$month], 2) . '</style>';
+                }
+
+                for ($month = 1; $month <= 3; $month++) {
+                    $totalRow[] = '<style bgcolor="#BDD7EE">' . round($monthlyTotals[$month], 2) . '</style>';
+                }
+
+                $excelData[] = $totalRow;
+            } else {
+                $excelData[] = ['No Data Found', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'];
+            }
+
+            $currentDateTime = now()->format('Y-m-d_H-i-s');
+            $filename = "scope1_report_{$currentDateTime}.xlsx";
+
+            return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 500);
         }
     }
 
-
-    public function Delete(Request $request)
+    public function scope1MonthlyPdf(Request $request)
     {
         try {
-            $id = decryptId($request->id);
-            $this->particular->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Particulars deleted successfully'], 200);
-        } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
-        }
-    }
+            $title = 'Scope 1 Monthly Report';
 
-    public function exportPdf(Request $request)
-    {
-        try {
-            $allData = $this->particular->exportdata();
-            if ($allData->isEmpty()) {
+            $country_id = $request->country;
+            $location   = $request->location;
+            $start_date = $request->start_date;
+
+            $scope1data = $this->particular->generate_report();
+
+            if (empty($scope1data)) {
                 return redirect()->back()->with('error', 'No data found');
             }
-            $header = [
-                __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Sub Category Data',
-                'Particular',
-                'Country',
-                'Location',
-                'Emission Factor',
-                'DB Details',
+
+            $filters = [
+                'country'   => '',
+                'location'  => '',
+                'fromdate'  => '',
+                'enddate'   => '',
+                'year'      => $start_date,
+                'is_exist'  => false,
             ];
-            $data = array(
-                'header' => $header,
-                'content' => $allData,
-                'pagetitle' => "Particulars Details",
-            );
+
+            if (!empty($country_id)) {
+                $country = DB::table(CAR_CONTR_MAS)->where('id', $country_id)->first();
+                if ($country) {
+                    $filters['country'] = $country->country;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if ($location == '' || $location == 'all') {
+                $filters['location'] = 'Overall Location';
+                $filters['is_exist'] = true;
+            } elseif (!empty($location) && $location !== 'none') {
+                $loc = DB::table(CAR_LOC_MAS)->where('id', $location)->first();
+                if ($loc) {
+                    $filters['location'] = $loc->location;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if (!empty($start_date) && $start_date != '1') {
+                $end_date = $start_date + 1;
+                $filters['fromdate'] = '01-04-' . $start_date;
+                $filters['enddate']  = '31-03-' . $end_date;
+                $filters['is_exist'] = true;
+            }
+
+            $monthlyTotals = array_fill(1, 12, 0);
+
+            if (!empty($scope1data)) {
+                foreach ($scope1data as $category => $subcategoryGroup) {
+                    foreach ($subcategoryGroup as $subcategory => $subcategoryDataGroup) {
+                        foreach ($subcategoryDataGroup as $subcategorydata => $particulars) {
+                            foreach ($particulars as $particular => $monthsData) {
+                                for ($month = 1; $month <= 12; $month++) {
+                                    $monthlyTotals[$month] += $monthsData[$month] ?? 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            $data = [
+                'title'         => $title,
+                'scope1data'    => $scope1data,
+                'filters'       => $filters,
+                'monthlyTotals' => $monthlyTotals,
+            ];
+
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4-L',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
+                'margin_bottom' => 10,
             ];
+
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
-            $view = view('carbon_emission.master.particular.pdf', $data);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2);
+            $mpdf->showWatermarkText = true;
+
+            $view = view('carbon_emission.monthly.scope1_monthly_pdf', $data);
             $html = $view->render();
+
             $mpdf->WriteHTML($html);
-            $filename = "Particulars.pdf";
-            $mpdf->Output($filename, 'D');
-        } catch (Exception $ex) {
-            dd($ex);
+
+            $filename = "Scope1_Monthly_Report_" . now()->format('Ymd_His') . ".pdf";
+            return response($mpdf->Output($filename, 'S'))
+                ->header('Content-Type', 'application/pdf')
+                ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        } catch (\Exception $ex) {
             report($ex);
+            return redirect()->back()->with('error', $ex->getMessage());
         }
     }
 
-    public function ExportExcel(Request $request)
+    // scope2
+
+    public function scope2list(Request $request)
+    {
+        $countryList  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
+
+        $data = array(
+            'countryList' => $countryList,
+        );
+        return view('carbon_emission.monthly.scope2_list', $data);
+    }
+
+    public function getscope2data(Request $request)
     {
         try {
-            $allData = $this->particular->exportdata();
-            if ($allData->isEmpty()) {
+            $scope2data = $this->particular->getscope2data();
+            return view('carbon_emission.monthly.scope2_report_data', compact('scope2data'))->render();
+        } catch (\Exception $error) {
+            report($error);
+            dd($error);
+            return response()->json([
+                'status' => false,
+                'message' => 'Something went wrong while fetching data.'
+            ], 500);
+        }
+    }
+
+    public function scope2_generate_report(Request $request)
+    {
+
+        try {
+            $title = 'Scope 2 Monthly Report';
+            $country_id = $request->country;
+            $location = $request->location;
+            $start_date = $request->start_date;
+            $scope1data = $this->particular->scope2_generate_report();
+            $filters = [
+                'country'   => '',
+                'location'  => '',
+                'fromdate'  => '',
+                'enddate'   => '',
+                'year'      => $start_date,
+                'is_exist'  => false,
+            ];
+
+            $country = null;
+
+            if (!empty($country_id)) {
+                $country = DB::table(CAR_CONTR_MAS)->where('id', $country_id)->first();
+                if ($country) {
+                    $filters['country'] = $country->country;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if ($location == '' || $location == 'all') {
+
+                $filters['location'] = 'Overall Location';
+                $filters['is_exist'] = true;
+            } elseif (!empty($location) && $location !== 'none') {
+                $loc = DB::table(CAR_LOC_MAS)->where('id', $location)->first();
+                if ($loc) {
+                    $filters['location'] = $loc->location;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if (!empty($start_date) && $start_date != '1') {
+                $end_date = $start_date + 1;
+                $filters['fromdate'] = '01-04-' . $start_date;
+                $filters['enddate'] = '31-03-' . $end_date;
+                $filters['is_exist'] = true;
+            }
+
+            $excelData = [];
+
+            $excelData[] = [
+                '<style bgcolor="#BDD7EE">' . $title . '</style>',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                ''
+            ];
+
+            if ($filters['is_exist']) {
+                $excelData[] = ['Filter By:'];
+
+                if (!empty($filters['country'])) {
+                    $excelData[] = ['Country : ' . $filters['country']];
+                }
+
+                if (!empty($filters['location'])) {
+                    $excelData[] = ['Location : ' . $filters['location']];
+                }
+
+                if (!empty($filters['fromdate'])) {
+                    $excelData[] = ['Start Date : ' . $filters['fromdate']];
+                }
+
+                if (!empty($filters['enddate'])) {
+                    $excelData[] = ['End Date : ' . $filters['enddate']];
+                }
+            }
+
+            $excelData[] = [' '];
+
+            if (!empty($filters['year']) && ($filters['year'] < 2024)) {
+                $excelData[] = ['Note * : Annual Report'];
+                $excelData[] = [' '];
+            }
+
+            $monthlyTotals = array_fill(1, 12, 0);
+
+            $excelData[] = [
+                'PARTICULARS (tCO₂e)',
+                'APR',
+                'MAY',
+                'JUN',
+                'JUL',
+                'AUG',
+                'SEP',
+                'OCT',
+                'NOV',
+                'DEC',
+                'JAN',
+                'FEB',
+                'MAR'
+            ];
+
+            if (!empty($scope1data)) {
+                foreach ($scope1data as $category => $subcategoryGroup) {
+
+                    $excelData[] = [
+                        '<style bgcolor="#BDD7EE">' . $category . '</style>',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        ''
+                    ];
+
+                    foreach ($subcategoryGroup as $subcategory => $subcategoryDataGroup) {
+
+                        $excelData[] = [
+                            '<style bgcolor="#ED7D31">' . $subcategory . '</style>',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            ''
+                        ];
+
+                        foreach ($subcategoryDataGroup as $subcategorydata => $particulars) {
+
+                            $excelData[] = [
+                                '<style bgcolor="#FCE4D6">' . $subcategorydata . '</style>',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                ''
+                            ];
+
+                            foreach ($particulars as $particular => $monthsData) {
+                                $row = [$particular];
+
+                                for ($month = 4; $month <= 12; $month++) {
+                                    $value = $monthsData[$month] ?? 0;
+                                    $row[] = round($value, 2);
+                                    $monthlyTotals[$month] += $value;
+                                }
+
+                                for ($month = 1; $month <= 3; $month++) {
+                                    $value = $monthsData[$month] ?? 0;
+                                    $row[] = round($value, 2);
+                                    $monthlyTotals[$month] += $value;
+                                }
+
+                                $excelData[] = $row;
+                            }
+                        }
+                    }
+                }
+
+                $totalRow = ['<style bgcolor="#BDD7EE">Total</style>'];
+
+                for ($month = 4; $month <= 12; $month++) {
+                    $totalRow[] = '<style bgcolor="#BDD7EE">' . round($monthlyTotals[$month], 2) . '</style>';
+                }
+
+                for ($month = 1; $month <= 3; $month++) {
+                    $totalRow[] = '<style bgcolor="#BDD7EE">' . round($monthlyTotals[$month], 2) . '</style>';
+                }
+
+                $excelData[] = $totalRow;
+            } else {
+                $excelData[] = ['No Data Found', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'];
+            }
+
+            $currentDateTime = now()->format('Y-m-d_H-i-s');
+            $filename = "scope2_report_{$currentDateTime}.xlsx";
+
+            return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function scope2MonthlyPdf(Request $request)
+    {
+        try {
+            $title = 'Scope 2 Monthly Report';
+
+            $country_id = $request->country;
+            $location   = $request->location;
+            $start_date = $request->start_date;
+
+            $scope1data = $this->particular->scope2_generate_report();
+
+            if (empty($scope1data)) {
                 return redirect()->back()->with('error', 'No data found');
             }
-            $header = [
-                __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Sub Category Data',
-                'Particular',
-                'Country',
-                'Location',
-                'Emission Factor',
-                'DB Details',
+
+            $filters = [
+                'country'   => '',
+                'location'  => '',
+                'fromdate'  => '',
+                'enddate'   => '',
+                'year'      => $start_date,
+                'is_exist'  => false,
             ];
-            $i = 1;
-            foreach ($allData as $data) {
-                $export = [];
-                $export[] =  $i;
-                $export[] =  $data->category;
-                $export[] =  $data->subcategory;
-                $export[] =  $data->subcategorydata;
-                $export[] =  $data->particular;
-                $export[] =  $data->country;
-                $export[] =  $data->location;
-                $export[] =  $data->ef_value;
-                $export[] =  $data->db_value;
-                $exportData[] = $export;
-                $i++;
+
+            if (!empty($country_id)) {
+                $country = DB::table(CAR_CONTR_MAS)->where('id', $country_id)->first();
+                if ($country) {
+                    $filters['country'] = $country->country;
+                    $filters['is_exist'] = true;
+                }
             }
-            $writer = SimpleExcelWriter::streamDownload('Particulars.xlsx')
-                ->addHeader($header)
-                ->addRows(
-                    $exportData
-                );
-        } catch (Exception $ex) {
+
+            if ($location == '' || $location == 'all') {
+                $filters['location'] = 'Overall Location';
+                $filters['is_exist'] = true;
+            } elseif (!empty($location) && $location !== 'none') {
+                $loc = DB::table(CAR_LOC_MAS)->where('id', $location)->first();
+                if ($loc) {
+                    $filters['location'] = $loc->location;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if (!empty($start_date) && $start_date != '1') {
+                $end_date = $start_date + 1;
+                $filters['fromdate'] = '01-04-' . $start_date;
+                $filters['enddate']  = '31-03-' . $end_date;
+                $filters['is_exist'] = true;
+            }
+
+            $monthlyTotals = array_fill(1, 12, 0);
+
+            if (!empty($scope1data)) {
+                foreach ($scope1data as $category => $subcategoryGroup) {
+                    foreach ($subcategoryGroup as $subcategory => $subcategoryDataGroup) {
+                        foreach ($subcategoryDataGroup as $subcategorydata => $particulars) {
+                            foreach ($particulars as $particular => $monthsData) {
+                                for ($month = 1; $month <= 12; $month++) {
+                                    $monthlyTotals[$month] += $monthsData[$month] ?? 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            $data = [
+                'title'         => $title,
+                'scope1data'    => $scope1data,
+                'filters'       => $filters,
+                'monthlyTotals' => $monthlyTotals,
+            ];
+
+            $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4-L',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+                'margin_bottom' => 10,
+            ];
+
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.2);
+            $mpdf->showWatermarkText = true;
+
+            $view = view('carbon_emission.monthly.scope2_monthly_pdf', $data);
+            $html = $view->render();
+
+            $mpdf->WriteHTML($html);
+
+            $filename = "Scope2_Monthly_Report_" . now()->format('Ymd_His') . ".pdf";
+            return response($mpdf->Output($filename, 'S'))
+                ->header('Content-Type', 'application/pdf')
+                ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        } catch (\Exception $ex) {
             report($ex);
+            return redirect()->back()->with('error', $ex->getMessage());
+        }
+    }
+
+
+    // scope3
+
+    public function scope3list(Request $request)
+    {
+        $countryList  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
+
+        $data = array(
+            'countryList' => $countryList,
+        );
+        return view('carbon_emission.monthly.scope3_list', $data);
+    }
+
+    public function getscope3data(Request $request)
+    {
+        try {
+            $scope3data = $this->particular->getscope3data();
+            return view('carbon_emission.monthly.scope3_report_data', compact('scope3data'))->render();
+        } catch (\Exception $error) {
+            report($error);
+            dd($error);
+            return response()->json([
+                'status' => false,
+                'message' => 'Something went wrong while fetching data.'
+            ], 500);
+        }
+    }
+
+    public function scope3_generate_report(Request $request)
+    {
+
+        try {
+            $title = 'Scope 3 Monthly Report';
+            $country_id = $request->country;
+            $location = $request->location;
+            $start_date = $request->start_date;
+            $scope1data = $this->particular->scope3_generate_report();
+            $filters = [
+                'country'   => '',
+                'location'  => '',
+                'fromdate'  => '',
+                'enddate'   => '',
+                'year'      => $start_date,
+                'is_exist'  => false,
+            ];
+
+            $country = null;
+
+            if (!empty($country_id)) {
+                $country = DB::table(CAR_CONTR_MAS)->where('id', $country_id)->first();
+                if ($country) {
+                    $filters['country'] = $country->country;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if ($location == '' || $location == 'all') {
+
+                $filters['location'] = 'Overall Location';
+                $filters['is_exist'] = true;
+            } elseif (!empty($location) && $location !== 'none') {
+                $loc = DB::table(CAR_LOC_MAS)->where('id', $location)->first();
+                if ($loc) {
+                    $filters['location'] = $loc->location;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if (!empty($start_date) && $start_date != '1') {
+                $end_date = $start_date + 1;
+                $filters['fromdate'] = '01-04-' . $start_date;
+                $filters['enddate'] = '31-03-' . $end_date;
+                $filters['is_exist'] = true;
+            }
+
+            $excelData = [];
+
+            $excelData[] = [
+                '<style bgcolor="#BDD7EE">' . $title . '</style>',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                ''
+            ];
+
+            if ($filters['is_exist']) {
+                $excelData[] = ['Filter By:'];
+
+                if (!empty($filters['country'])) {
+                    $excelData[] = ['Country : ' . $filters['country']];
+                }
+
+                if (!empty($filters['location'])) {
+                    $excelData[] = ['Location : ' . $filters['location']];
+                }
+
+                if (!empty($filters['fromdate'])) {
+                    $excelData[] = ['Start Date : ' . $filters['fromdate']];
+                }
+
+                if (!empty($filters['enddate'])) {
+                    $excelData[] = ['End Date : ' . $filters['enddate']];
+                }
+            }
+
+            $excelData[] = [' '];
+
+            if (!empty($filters['year']) && ($filters['year'] < 2024)) {
+                $excelData[] = ['Note * : Annual Report'];
+                $excelData[] = [' '];
+            }
+
+            $monthlyTotals = array_fill(1, 12, 0);
+
+            $excelData[] = [
+                'PARTICULARS (tCO₂e)',
+                'APR',
+                'MAY',
+                'JUN',
+                'JUL',
+                'AUG',
+                'SEP',
+                'OCT',
+                'NOV',
+                'DEC',
+                'JAN',
+                'FEB',
+                'MAR'
+            ];
+
+            if (!empty($scope1data)) {
+                foreach ($scope1data as $category => $subcategoryGroup) {
+
+                    $excelData[] = [
+                        '<style bgcolor="#BDD7EE">' . $category . '</style>',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        '',
+                        ''
+                    ];
+
+                    foreach ($subcategoryGroup as $subcategory => $subcategoryDataGroup) {
+
+                        $excelData[] = [
+                            '<style bgcolor="#ED7D31">' . $subcategory . '</style>',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            '',
+                            ''
+                        ];
+
+                        foreach ($subcategoryDataGroup as $subcategorydata => $particulars) {
+
+                            $excelData[] = [
+                                '<style bgcolor="#FCE4D6">' . $subcategorydata . '</style>',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                '',
+                                ''
+                            ];
+
+                            foreach ($particulars as $particular => $monthsData) {
+                                $row = [$particular];
+
+                                for ($month = 4; $month <= 12; $month++) {
+                                    $value = $monthsData[$month] ?? 0;
+                                    $row[] = round($value, 2);
+                                    $monthlyTotals[$month] += $value;
+                                }
+
+                                for ($month = 1; $month <= 3; $month++) {
+                                    $value = $monthsData[$month] ?? 0;
+                                    $row[] = round($value, 2);
+                                    $monthlyTotals[$month] += $value;
+                                }
+
+                                $excelData[] = $row;
+                            }
+                        }
+                    }
+                }
+
+                $totalRow = ['<style bgcolor="#BDD7EE">Total</style>'];
+
+                for ($month = 4; $month <= 12; $month++) {
+                    $totalRow[] = '<style bgcolor="#BDD7EE">' . round($monthlyTotals[$month], 2) . '</style>';
+                }
+
+                for ($month = 1; $month <= 3; $month++) {
+                    $totalRow[] = '<style bgcolor="#BDD7EE">' . round($monthlyTotals[$month], 2) . '</style>';
+                }
+
+                $excelData[] = $totalRow;
+            } else {
+                $excelData[] = ['No Data Found', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'];
+            }
+
+            $currentDateTime = now()->format('Y-m-d_H-i-s');
+            $filename = "scope3_report_{$currentDateTime}.xlsx";
+
+            return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+
+    public function scope3MonthlyPdf(Request $request)
+    {
+        try {
+            $title = 'Scope 3 Monthly Report';
+
+            $country_id = $request->country;
+            $location   = $request->location;
+            $start_date = $request->start_date;
+
+            $scope1data = $this->particular->scope3_generate_report();
+
+            if (empty($scope1data)) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+
+            $filters = [
+                'country'   => '',
+                'location'  => '',
+                'fromdate'  => '',
+                'enddate'   => '',
+                'year'      => $start_date,
+                'is_exist'  => false,
+            ];
+
+            if (!empty($country_id)) {
+                $country = DB::table(CAR_CONTR_MAS)->where('id', $country_id)->first();
+                if ($country) {
+                    $filters['country'] = $country->country;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if ($location == '' || $location == 'all') {
+                $filters['location'] = 'Overall Location';
+                $filters['is_exist'] = true;
+            } elseif (!empty($location) && $location !== 'none') {
+                $loc = DB::table(CAR_LOC_MAS)->where('id', $location)->first();
+                if ($loc) {
+                    $filters['location'] = $loc->location;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if (!empty($start_date) && $start_date != '1') {
+                $end_date = $start_date + 1;
+                $filters['fromdate'] = '01-04-' . $start_date;
+                $filters['enddate']  = '31-03-' . $end_date;
+                $filters['is_exist'] = true;
+            }
+
+            $monthlyTotals = array_fill(1, 12, 0);
+
+            if (!empty($scope1data)) {
+                foreach ($scope1data as $category => $subcategoryGroup) {
+                    foreach ($subcategoryGroup as $subcategory => $subcategoryDataGroup) {
+                        foreach ($subcategoryDataGroup as $subcategorydata => $particulars) {
+                            foreach ($particulars as $particular => $monthsData) {
+                                for ($month = 1; $month <= 12; $month++) {
+                                    $monthlyTotals[$month] += $monthsData[$month] ?? 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            $data = [
+                'title'         => $title,
+                'scope1data'    => $scope1data,
+                'filters'       => $filters,
+                'monthlyTotals' => $monthlyTotals,
+            ];
+
+            $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4-L',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+                'margin_bottom' => 10,
+            ];
+
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.2);
+            $mpdf->showWatermarkText = true;
+
+            $view = view('carbon_emission.monthly.scope3_monthly_pdf', $data);
+            $html = $view->render();
+
+            $mpdf->WriteHTML($html);
+
+            $filename = "Scope3_Monthly_Report_" . now()->format('Ymd_His') . ".pdf";
+            return response($mpdf->Output($filename, 'S'))
+                ->header('Content-Type', 'application/pdf')
+                ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        } catch (\Exception $ex) {
+            report($ex);
+            return redirect()->back()->with('error', $ex->getMessage());
         }
     }
 }

@@ -58,9 +58,10 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
-use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController};
+use App\Http\Controllers\Carbon_Emission\MonthlyReport\{Montly_Report_Controller};
+use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController,LCA_Report_Controller};
 use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller,Carbon_SubCategory_Data_Controller,Carbon_Production_Controller};
-
+use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
 
 
 Route::get('cache', function () {
@@ -1995,7 +1996,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/production/export/pdf', [Carbon_Production_Controller::class, 'Production_ExportPdf']);
                 Route::get('/production/export/excel', [Carbon_Production_Controller::class, 'Production_ExportExcel']);
 
-                   //LCA
+                //LCA
                 Route::get('/lca/uom/list', [Carbon_LcaUom_Controller::class, 'index']);
                 Route::post('/lca/uom/list', [Carbon_LcaUom_Controller::class, 'index']);
                 Route::post('/lca/uom/add/submit', [Carbon_LcaUom_Controller::class, 'Store']);
@@ -2006,8 +2007,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/lca/uom/export/excel', [Carbon_LcaUom_Controller::class, 'ExportExcel']);
                 Route::post('/lca/uom/unique', [Carbon_LcaUom_Controller::class, 'Uniquecheck']);
 
-                Route::get('/lca/product/list', [ProductController::class, 'index'])->middleware('role:location,view');
-                Route::post('/lca/product/list', [ProductController::class, 'index'])->middleware('role:location,view');
+                Route::get('/lca/product/list', [ProductController::class, 'index']);
+                Route::post('/lca/product/list', [ProductController::class, 'index']);
                 Route::get('/lca/product/add', [ProductController::class, 'add'])->middleware('role:location,add');
                 Route::post('/lca/product/add/submit',  [ProductController::class, 'store']);
                 Route::get('/lca/product/edit/{id}',  [ProductController::class, 'edit'])->middleware('role:location,edit');
@@ -2016,6 +2017,22 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/lca/product/delete',  [ProductController::class, 'delete'])->middleware('role:location,delete');
                 Route::get('/lca/product/export/excel', [ProductController::class, 'exportExcel']);
                 Route::get('/lca/product/export/pdf', [ProductController::class, 'exportPdf']);
+                Route::get('/lca/product/ajax-list/{uomId}/{id}', [ProductController::class, 'list']);
+
+
+                Route::get('/lca/report/list', [LCA_Report_Controller::class, 'index']);
+                Route::post('/lca/report/list', [LCA_Report_Controller::class, 'index']);
+                Route::get('lca/report/pdf/{id}', [LCA_Report_Controller::class, 'Pdf']);
+                Route::post('/lca/report/delete',  [LCA_Report_Controller::class, 'delete']);
+                Route::get('/lca/report/export/excel', [LCA_Report_Controller::class, 'exportExcel']);
+                Route::get('/lca/report/export/pdf', [LCA_Report_Controller::class, 'exportPdf']);
+                Route::get('/lca/report/add', [LCA_Report_Controller::class, 'add']);
+                Route::post('/lca/report/add/submit',  [LCA_Report_Controller::class, 'store']);
+                Route::get('/lca/report/edit/{id}',  [LCA_Report_Controller::class, 'edit']);
+                Route::post('/lca/report/edit/submit', [LCA_Report_Controller::class, 'update']);
+
+
+
 
                 // particulars
                 Route::get('/particulars/list', [Carbon_Particulars_Controller::class, 'index']);
@@ -2030,18 +2047,35 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
                 Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
 
+                Route::get('/usage/list', [Carbon_Usage_Controller::class, 'index']);
+                Route::post('/usage/list', [Carbon_Usage_Controller::class, 'index']);
+                Route::get('/usage/add', [Carbon_Usage_Controller::class, 'add']);
+                Route::post('/usage/add/submit',  [LCA_Report_Controller::class, 'store']);
+
+
+
 
                 Route::get('monthly/report/scope1/list', [Montly_Report_Controller::class, 'index']);
                 Route::post('monthly/report/scope1/list', [Montly_Report_Controller::class, 'index']);
-                Route::get('particulars/add', [Carbon_Particulars_Controller::class, 'add']);
-                Route::get('/getsubcatdata/{subcategoryId}', [Carbon_Particulars_Controller::class, 'getSubcategoriesdata']);
-                Route::get('/getstatelocation/{country}', [Carbon_Particulars_Controller::class, 'getstatelocation']);
-                Route::post('/particulars/add/submit', [Carbon_Particulars_Controller::class, 'Store']);
-                Route::get('/particulars/edit/{id}', [Carbon_Particulars_Controller::class, 'edit']);
-                Route::post('/particulars/update/', [Carbon_Particulars_Controller::class, 'Update']);
-                Route::post('/particulars/delete/', [Carbon_Particulars_Controller::class, 'Delete']);
-                Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
-                Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
+                Route::get('/monthly/getstatelocation/{country}', [Montly_Report_Controller::class, 'getstatelocation']);
+                Route::get('/monthly/getscope1data', [Montly_Report_Controller::class, 'getscope1data']);
+                Route::post('/monthly/scope1_generate_report', [Montly_Report_Controller::class, 'generate_report']);
+                Route::post('/monthly/scope1printPdf', [Montly_Report_Controller::class, 'scope1MonthlyPdf']);
+
+                Route::get('monthly/report/scope2/list', [Montly_Report_Controller::class, 'scope2list']);
+                Route::post('monthly/report/scope2/list', [Montly_Report_Controller::class, 'scope2list']);
+                Route::get('/monthly/getscope2data', [Montly_Report_Controller::class, 'getscope2data']);
+                Route::post('/monthly/scope2_generate_report', [Montly_Report_Controller::class, 'scope2_generate_report']);
+                Route::post('/monthly/scope2printPdf', [Montly_Report_Controller::class, 'scope2MonthlyPdf']);
+
+                // scope 3
+
+
+                Route::get('monthly/report/scope3/list', [Montly_Report_Controller::class, 'scope3list']);
+                Route::post('monthly/report/scope3/list', [Montly_Report_Controller::class, 'scope3list']);
+                Route::get('/monthly/getscope3data', [Montly_Report_Controller::class, 'getscope3data']);
+                Route::post('/monthly/scope3_generate_report', [Montly_Report_Controller::class, 'scope3_generate_report']);
+                Route::post('/monthly/scope3printPdf', [Montly_Report_Controller::class, 'scope3MonthlyPdf']);
             });
         });
     });

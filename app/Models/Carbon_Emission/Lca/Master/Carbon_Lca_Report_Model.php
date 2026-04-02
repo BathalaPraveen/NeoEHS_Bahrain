@@ -36,63 +36,52 @@ class Carbon_Lca_Report_Model extends Model
         'trash' => 'NO',
     ];
 
-    public function list()
+ public function list()
     {
         $request = request();
         $search = '';
         $query = $this->select(
-            CAR_LCA_REP. '.*',
-            DB::raw("CASE WHEN " .CAR_LCA_UOM_MAS.".status = '0' THEN NULL ELSE ".CAR_LCA_UOM_MAS.".uom END AS uom"),
-            DB::raw("CASE WHEN " .CAR_LCA_PRO_MAS.".status = '0' THEN NULL ELSE ".CAR_LCA_PRO_MAS.".product END AS product")
+            CAR_LCA_REP . '.*',
+            DB::raw("CASE WHEN " . CAR_LCA_PRO_MAS . ".status = '0' THEN NULL ELSE " . CAR_LCA_PRO_MAS . ".product END AS product"),
+            DB::raw("CASE WHEN " . CAR_LCA_UOM_MAS . ".status = '0' THEN NULL ELSE " . CAR_LCA_UOM_MAS . ".uom END AS uom"),
         );
-        $query = $query->leftJoin(CAR_LCA_UOM_MAS, CAR_LCA_REP.'.uom', '=', CAR_LCA_UOM_MAS .'.id')
-                ->leftJoin(CAR_LCA_PRO_MAS, CAR_LCA_REP.'.product', '=', CAR_LCA_PRO_MAS .'.id');
-        $org_total =  $query;
-        $org_total_counts = $org_total->count();
+        $query = $query->leftJoin(CAR_LCA_PRO_MAS, CAR_LCA_REP . '.product', '=', CAR_LCA_PRO_MAS . '.id');
+        $query = $query->leftJoin(CAR_LCA_UOM_MAS, CAR_LCA_REP . '.uom', '=', CAR_LCA_UOM_MAS . '.id');
+        // Search
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
-                $query
-                    ->orWhere('product', 'LIKE', '%' . $search . '%')
-                    ->orWhere(CAR_LCA_UOM_MAS . '.uom', 'LIKE', '%' . $search . '%');
+                $query->orWhere(CAR_LCA_PRO_MAS . '.product', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_LCA_UOM_MAS . '.uom', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_LCA_REP . '.footprint', 'LIKE', '%' . $search . '%')
+                   ->orWhere(CAR_LCA_REP . '.year', (int) filter_var($search, FILTER_SANITIZE_NUMBER_INT));
             });
+            $query->orWhereDate(CAR_LCA_REP . '.created_at', DBdatetimeformat($search));
         }
-        if ($request->has('uom_id') && $request->uom_id) {
-            $query = $query->where(CAR_LCA_REP . '.uom_id', decryptId($request->uom_id));
-        }
-
-        $data_count = $query;
-        $total_records = $data_count->count();
-        $query->orderBy('id', 'DESC');
+        $org_total_counts = $query->count();
+        $query->orderBy(CAR_LCA_REP . '.id', 'DESC');
         if ($request->length != -1) {
             $query->offset($request->start)->limit($request->length);
         }
         $data = $query->get();
-        $datas = array(
+        return [
             'data' => $data,
             'total_records' => $org_total_counts,
-            'filter_records' => $total_records,
-        );
-        return $datas;
-    }
-    public function UniqueCheck($product, $uom_id)
-    {
-        return $this->where('product',  $product)->where('uom_id', $uom_id)->get();
+            'filter_records' => $org_total_counts,
+        ];
     }
 
-    public function ExistuniqueCheck($product, $uom_id, $id)
-    {
-         return $this->where('product', $product)
-            ->where('uom_id', $uom_id)
-            ->where('id','!=', $id)
-            ->get();
-    }
     public function store()
     {
         $request = request();
         $insert_array = array(
-            'uom_id' => decryptId($request->uom_id),
-            'product' => $request->product,
+            'uom' => decryptId($request->uom),
+            'product' =>decryptId($request->product),
+            'revision' =>$request->revision,
+            'footprint' =>$request->footprint,
+            'year' =>$request->year,
+            'date' =>DBdatetimeformat($request->reported_date),
+            'reported' =>$request->reported_id,
             'created_by' => Auth::id()
         );
         return $this->create($insert_array);
@@ -102,8 +91,13 @@ class Carbon_Lca_Report_Model extends Model
     {
         $request = request();
         $update_array = array(
-            'uom_id' => decryptId($request->uom_id),
-            'product' => $request->product,
+            'uom' => decryptId($request->uom),
+            'product' =>decryptId($request->product),
+            'revision' =>$request->revision,
+            'footprint' =>$request->footprint,
+            'year' =>$request->year,
+            'date' =>DBdatetimeformat($request->reported_date),
+            'reported' =>$request->reported_id,
             'updated_by' => Auth::id()
         );
         return $this->where('id', $id)->update($update_array);
@@ -121,23 +115,23 @@ class Carbon_Lca_Report_Model extends Model
     {
         $request = request();
         $search = '';
-        $query = $this->select(
-            CAR_LCA_REP. '.*',
-            DB::raw("CASE WHEN " .CAR_LCA_UOM_MAS.".status = '0' THEN NULL ELSE ".CAR_LCA_UOM_MAS.".uom END AS uom")
+         $query = $this->select(
+            CAR_LCA_REP . '.*',
+            DB::raw("CASE WHEN " . CAR_LCA_PRO_MAS . ".status = '0' THEN NULL ELSE " . CAR_LCA_PRO_MAS . ".product END AS product"),
+            DB::raw("CASE WHEN " . CAR_LCA_UOM_MAS . ".status = '0' THEN NULL ELSE " . CAR_LCA_UOM_MAS . ".uom END AS uom"),
         );
-         $query = $query->leftJoin(CAR_LCA_UOM_MAS, CAR_LCA_REP.'.uom_id', '=', CAR_LCA_UOM_MAS .'.id');
+        $query = $query->leftJoin(CAR_LCA_PRO_MAS, CAR_LCA_REP . '.product', '=', CAR_LCA_PRO_MAS . '.id');
+        $query = $query->leftJoin(CAR_LCA_UOM_MAS, CAR_LCA_REP . '.uom', '=', CAR_LCA_UOM_MAS . '.id');
         if ($request->search != null || $request->search != '') {
             $search = $request->search;
             $query->where(function ($query) use ($search) {
-                $query
-                   ->orWhere('product', 'LIKE', '%' . $search . '%')
-                    ->orWhere(CAR_LCA_UOM_MAS . '.uom', 'LIKE', '%' . $search . '%');
+              $query->orWhere(CAR_LCA_PRO_MAS . '.product', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_LCA_UOM_MAS . '.uom', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_LCA_REP . '.footprint', 'LIKE', '%' . $search . '%')
+                   ->orWhere(CAR_LCA_REP . '.year', (int) filter_var($search, FILTER_SANITIZE_NUMBER_INT));
             });
+            $query->orWhereDate(CAR_LCA_REP . '.created_at', DBdatetimeformat($search));
         }
-        if ($request->has('uom_id') && $request->uom_id) {
-            $query = $query->where(CAR_LCA_REP . '.uom_id', decryptId($request->uom_id));
-        }
-
         $query->orderBy('id', 'DESC');
         return  $query->get();
     }

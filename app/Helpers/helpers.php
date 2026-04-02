@@ -5741,5 +5741,44 @@ if (!function_exists('getLastQuery')) {
         return $fullSql;
     }
 }
+if (!function_exists('getLCAProductname')) {
+
+    function getLCAProductname($userid)
+    {
+
+        $product_name = DB::table(CAR_LCA_PRO_MAS)->select('product')->where('id', $userid)->where('trash', 'NO')->first();
+
+        if ($product_name == null) {
+            return '';
+        } else {
+            return $product_name->product;
+        }
+    }
+}
+if (!function_exists('getLCAUomname')) {
+
+    function getLCAUomname($userid)
+    {
+
+        $uom_name = DB::table(CAR_LCA_UOM_MAS)->select('uom')->where('id', $userid)->where('trash', 'NO')->first();
+
+        if ($uom_name == null) {
+            return '';
+        } else {
+            return $uom_name->uom;
+        }
+    }
+}
+if (!function_exists('getFinancialYear')) {
+    function getFinancialYear($year)
+    {
+        if (!$year) return '';
+
+        $startYear = (int) $year;
+        $endYear = substr($startYear + 1, -2);
+
+        return 'FY ' . $startYear . '-' . $endYear;
+    }
+}
 }
 

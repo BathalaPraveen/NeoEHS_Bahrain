@@ -1,0 +1,265 @@
+<?php
+namespace App\Http\Controllers\Carbon_Emission;
+use Illuminate\Support\Carbon;
+use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
+use App\Models\Carbon_Emission\Masters\Carbon_Location_Model;
+use App\Models\Carbon_Emission\Masters\Carbon_Production_Model;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Spatie\SimpleExcel\SimpleExcelWriter;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Session;
+use Exception;
+use DataTables;
+use Response;
+class Carbon_Usage_Controller extends Controller
+{
+    private $carbon_country;
+    private $carbon_location;
+    private $carbon_production;
+    public function __construct()
+    {
+        $this->carbon_country = new Carbon_Country_Model;
+        $this->carbon_location = new Carbon_Location_Model;
+        $this->carbon_production = new Carbon_Production_Model;
+    }
+    public function index(Request $request)
+    {
+        if (Auth::check()) {
+            if ($request->ajax()) {
+                try {
+                    $data = $this->carbon_production->list();
+                    $datatables = Datatables::of($data['data'])
+                       ->addIndexColumn()
+                        ->addColumn('created_date', function ($row) {
+                            return Displaydateformat($row->created_at);
+                        })
+                        ->addColumn('action', function ($row) {
+                            $btn = '';
+                            if (CheckUserPermission('edit')) {
+                                $btn .= '<a href="' . admin_url('carbon/production/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                            }
+                            if (CheckUserPermission('delete')) {
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                            }
+                            return $btn;
+                        })
+                        ->rawColumns(['action', 'created_date'])
+                        ->setFilteredRecords($data['total_records'])
+                        ->setTotalRecords($data['total_records'])
+                        ->skipPaging()
+                        ->make(true);
+                    return $datatables;
+                } catch (Exception $ex) {
+                    dd($ex);
+                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                }
+            }
+            $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
+            $data = array(
+                'delete_url' =>  admin_url('carbon/production/delete'),
+                'countries' =>  $country,
+            );
+        }
+        return view('carbon_emission.usage.list', $data);
+    }
+
+    public function Add()
+    {
+        try {
+            $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
+            $user_id = Auth::id();
+            $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
+            $username = getUsername($user_id);
+            $data = array(
+                'country' => $country,
+                'currentDateTime' => $currentDateTime,
+                'username' => $username,
+                'user_id' => $user_id,
+            );
+            return view('carbon_emission.usage.add', $data);
+        } catch (Exception $ex) {
+            report($ex);
+        }
+    }
+
+
+    public function Production_Store(Request $request)
+    {
+        try {
+            $rules = [
+                'country' => 'required',
+                'carbon_location' => 'required',
+                'year' => 'required',
+                'production' => 'required',
+            ];
+            $messages = [
+                'country' => 'Please enter the Country',
+                'carbon_location' => 'Please enter the Location',
+                'year' => 'Please enter the Year',
+                'production' => 'Please enter the Production'
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            try {
+                $this->carbon_production->store();
+                Session::flash('success', 'Your data has been created successfully!');
+            } catch (Exception $ex) {
+                dd($ex);
+                report($ex);
+                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            }
+            return redirect(admin_url('carbon/production/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('carbon/production/list'));
+        }
+    }
+
+    public function Production_Edit(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
+            $production_data  = $this->carbon_production->find($id);
+            $data = array(
+                'country' => $country,
+                'production_data' => $production_data,
+            );
+            return view('carbon_emission.master.production.edit', $data);
+        } catch (Exception $error) {
+            dd($error);
+            report($error->getMessage());
+        }
+    }
+
+    public function Production_Update(Request $request)
+    {
+        try {
+            $rules = [
+                'country' => 'required',
+                'carbon_location' => 'required',
+                'year' => 'required',
+                'production' => 'required',
+            ];
+            $messages = [
+                'country' => 'Please enter the Country',
+                'carbon_location' => 'Please enter the Location',
+                'year' => 'Please enter the Year',
+                'production' => 'Please enter the Production'
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            try {
+                $this->carbon_production->updates();
+                Session::flash('success', 'Your data has been updated successfully!');
+            } catch (Exception $ex) {
+                dd($ex);
+                report($ex);
+                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            }
+            return redirect(admin_url('carbon/production/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('carbon/production/list'));
+        }
+    }
+
+    public function Production_Delete(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $this->carbon_production->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => 'Production deleted successfully'], 200);
+        } catch (Exception $ex) {
+            dd($ex);
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
+
+    public function Production_ExportPdf(Request $request)
+    {
+        try {
+            $allData = $this->carbon_production->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'Country',
+                'Location',
+                'Year',
+                'Total Production',
+                __("common.created_date"),
+            ];
+            $data = array(
+                'header' => $header,
+                'content' => $allData,
+                'pagetitle' => "Carbon Production Details",
+            );
+            $property = [
+                'tempDir' => 'public/pdf/temp/',
+                'mode' => 'c',
+                'margin_left' => 10,
+                'margin_right' => 10,
+                'margin_top' => 10,
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $view = view('carbon_emission.master.production.export_pdf', $data);
+            $html = $view->render();
+            $mpdf->WriteHTML($html);
+            $filename = "Carbon Production.pdf";
+            $mpdf->Output($filename, 'D');
+        } catch (Exception $ex) {
+            dd($ex);
+            report($ex);
+        }
+    }
+    public function Production_ExportExcel(Request $request)
+    {
+        try {
+            $allData = $this->carbon_production->exportdata();
+            if ($allData->isEmpty()) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+            $header = [
+                __("common.sno"),
+                'Country',
+                'Location',
+                'Year',
+                'Total Production',
+                __("common.created_date")
+            ];
+            $i = 1;
+            foreach ($allData as $data) {
+                $export = [];
+                $export[] =  $i;
+                $export[] =  $data->country;
+                $export[] =  $data->location;
+                $export[] =  $data->year;
+                $export[] =  $data->production;
+                $export[] =  Displaydateformat($data->created_at);
+                $exportData[] = $export;
+                $i++;
+            }
+            $writer = SimpleExcelWriter::streamDownload('Carbon Production.xlsx')
+                ->addHeader($header)
+                ->addRows(
+                    $exportData
+                );
+        } catch (Exception $ex) {
+            dd($ex);
+            report($ex);
+        }
+    }
+}

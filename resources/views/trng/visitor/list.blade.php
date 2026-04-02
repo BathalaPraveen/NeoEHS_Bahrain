@@ -123,7 +123,7 @@
 
 
 
-                                            <div class="col-md-3 mt-3 mb-3 d-flex align-items-end gap-2">
+                                            <div class="col-md-12 mt-2">
                                                 <x-button-search class="me-2"></x-button-search>
                                                 <x-button-reset class=""></x-button-reset>
                                             </div>

@@ -354,11 +354,11 @@
                                     <div class="log-section">
                                         <div class="row g-3">
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assignee Name</label>
+                                                <label class="form-label">Assigned To</label>
                                                 <div class="view-data">{{ getUsername($status->fk_obs_assigner_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assignee Role</label>
+                                                <label class="form-label">Assigned Role</label>
                                                 <div class="view-data">{{ getRoleName($status->fk_obs_assigner_role_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
@@ -686,9 +686,9 @@
                                     <div class="btn-submit-section text-center">
                                         <input type="hidden" name="editobtype" value="{{ $observationData->obs_type_id}}" />
 
-                                        <input type="submit" class="btn btn-success me-2" name="approve" value="Approve" />
+                                        <input type="submit" class="btn btn-success me-2 submit-buttons" name="approve" value="Approve" />
 
-                                        <input type="submit" class="btn btn-danger" name="reject" value="Reject" />
+                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
                                     </div>
                                 </div>
                                 @endif
@@ -733,8 +733,8 @@
 
                                     <div class="btn-submit-section text-center">
                                         <input type="hidden" name="editobtype" value="{{ $observationData->obs_type_id}}" />
-                                        <input type="submit" class="btn btn-success" name="approve" value="Approve" />
-                                        <input type="submit" class="btn btn-danger" name="reject" value="Reject" />
+                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
+                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
                                     </div>
                                 </div>
                                 @endif
