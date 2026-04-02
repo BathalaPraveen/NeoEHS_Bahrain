@@ -1186,13 +1186,15 @@
             $('.select2').select2();
             $('.single-select').select2({
                 theme: 'bootstrap4',
-                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style',
+                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' :
+                    'style',
                 placeholder: $(this).data('placeholder'),
                 allowClear: Boolean($(this).data('allow-clear')),
             });
             $('.multiple-select').select2({
                 theme: 'bootstrap4',
-                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style',
+                width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' :
+                    'style',
                 placeholder: $(this).data('placeholder'),
                 allowClear: Boolean($(this).data('allow-clear')),
             });
@@ -1315,21 +1317,21 @@
                     toast.addEventListener('mouseleave', Swal.resumeTimer)
                 }
             });
-            @if($message = Session::get('success'))
-            toastMixin.fire({
-                icon: 'success',
-                animation: true,
-                title: '{{ $message }}',
-                showCloseButton: true,
-            });
+            @if ($message = Session::get('success'))
+                toastMixin.fire({
+                    icon: 'success',
+                    animation: true,
+                    title: '{{ $message }}',
+                    showCloseButton: true,
+                });
             @endif
-            @if($message = Session::get('error'))
-            toastMixin.fire({
-                icon: 'error',
-                animation: true,
-                title: '{{ $message }}',
-                showCloseButton: true,
-            });
+            @if ($message = Session::get('error'))
+                toastMixin.fire({
+                    icon: 'error',
+                    animation: true,
+                    title: '{{ $message }}',
+                    showCloseButton: true,
+                });
             @endif
         });
     </script>
@@ -1393,6 +1395,26 @@
 
             showSwal(submitBtn, form);
         });
+
+        function showSwal(submitBtn, form) {
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to submit?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0cac1a',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No'
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+                    submitBtn.disabled = true;
+                    form.submit();
+                }
+
+            });
 
         }
     </script>
