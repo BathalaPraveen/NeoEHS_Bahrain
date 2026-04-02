@@ -62,6 +62,7 @@ use App\Http\Controllers\Carbon_Emission\MonthlyReport\{Montly_Report_Controller
 use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController,LCA_Report_Controller};
 use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller,Carbon_SubCategory_Data_Controller,Carbon_Production_Controller};
 use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
+use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1};
 
 
 Route::get('cache', function () {
@@ -2076,6 +2077,10 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/monthly/getscope3data', [Montly_Report_Controller::class, 'getscope3data']);
                 Route::post('/monthly/scope3_generate_report', [Montly_Report_Controller::class, 'scope3_generate_report']);
                 Route::post('/monthly/scope3printPdf', [Montly_Report_Controller::class, 'scope3MonthlyPdf']);
+            
+                //Emission
+                Route::get('emission/scope1/list', [EmissionScope1::class, 'index']);
+                Route::get('emission/getScope1EmissionIntensityData', [EmissionScope1::class, 'getScope1EmissionIntensityData']);
             });
         });
     });
