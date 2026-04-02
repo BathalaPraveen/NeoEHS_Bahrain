@@ -88,12 +88,16 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
+                                            <th>Category</th>
+                                            <th>Sub Category</th>
+                                            <th>Sub Category Data</th>
                                             <th>Country</th>
                                             <th>Location</th>
-                                            <th>Year</th>
-                                            <th>Total Production</th>
+                                            <th>Particular</th>
+                                            <th>Usage Quantity</th>
+                                            <th>Emission  Factor</th>
                                             <th>{{ __('common.created_date') }}</th>
-                                            <th>{{ __('common.action') }}</th>
+                                           
                                         </tr>
                                     </thead>
                                 </table>
@@ -185,7 +189,7 @@
                     bottom2End: 'paging'
                 },
                 ajax: {
-                    url: "{{ admin_url('carbon/production/list') }}",
+                    url: "{{ admin_url('carbon/usage/list') }}",
                     type: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
@@ -203,6 +207,18 @@
                         searchable: true,
                     },
                     {
+                        data: 'category',
+                        name: 'category',
+                    },
+                    {
+                        data: 'subcategory',
+                        name: 'subcategory',
+                    },
+                    {
+                        data: 'subcategorydata',
+                        name: 'subcategorydata',
+                    },
+                    {
                         data: 'country',
                         name: 'country',
                     },
@@ -211,21 +227,23 @@
                         name: 'location',
                     },
                     {
-                        data: 'year',
-                        name: 'year',
+                        data: 'particular',
+                        name: 'particular',
+                    },
+
+                    {
+                        data: 'usage_number',
+                        name: 'usage_number',
                     },
                     {
-                        data: 'production',
-                        name: 'production',
+                        data: 'ef_value',
+                        name: 'ef_value',
                     },
                     {
                         data: 'created_date',
                         name: 'created_date',
                     },
-                    {
-                        data: 'action',
-                        name: 'action',
-                    },
+
                 ],
                 language: {
                     paginate: {

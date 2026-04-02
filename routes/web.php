@@ -1973,7 +1973,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/location/export/pdf', [Carbon_Location_Controller::class, 'Location_ExportPdf']);
                 Route::get('/location/export/excel', [Carbon_Location_Controller::class, 'Location_ExportExcel']);
                 Route::post('/location/unique', [Carbon_Location_Controller::class, 'SubuniqueCheck']);
-
+                Route::get('location/getparticulardata/{carbonlocationId}/{subcategorydataId}', [Carbon_Particulars_Controller::class, 'getparticulardata']);
                 //uom
                 Route::get('/uom/list', [Carbon_Uom_Controller::class, 'index']);
                 Route::post('/uom/list', [Carbon_Uom_Controller::class, 'index']);
@@ -2046,11 +2046,12 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/particulars/delete/', [Carbon_Particulars_Controller::class, 'Delete']);
                 Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
                 Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
+                Route::get('/getparticulardetails/{id}',[Carbon_Particulars_Controller::class, 'getparticulardetails']);
 
                 Route::get('/usage/list', [Carbon_Usage_Controller::class, 'index']);
                 Route::post('/usage/list', [Carbon_Usage_Controller::class, 'index']);
                 Route::get('/usage/add', [Carbon_Usage_Controller::class, 'add']);
-                Route::post('/usage/add/submit',  [LCA_Report_Controller::class, 'store']);
+                Route::post('/usage/add/submit',  [Carbon_Usage_Controller::class, 'store']);
 
 
 

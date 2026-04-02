@@ -453,6 +453,7 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_LCA_REP') or define('CAR_LCA_REP', 'tialoc_lca_footprint');
         defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
         defined('USAGE') or define('USAGE', 'carbon_usage');
+        defined('CAR_USA_MAIN') or define('CAR_USA_MAIN', 'carbon_usage_master');
 
 
 
@@ -652,7 +653,7 @@ class AppServiceProvider extends ServiceProvider
             'view_filter' => [1,2,3, 4, 5, 7],
         ];
 
-       
+
         defined('HIRA_PER') or define('HIRA_PER', $hir_permission);
 
 
