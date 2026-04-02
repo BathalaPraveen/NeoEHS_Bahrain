@@ -155,6 +155,30 @@
 
                                         </div>
                                     </div>
+                                    <div class="col-md-4 mb-3 mt-gj-field" style="display:none;">
+                                        <div class="form-group form-input">
+                                            <label class="form-label require">MT Conversion Factor</label>
+                                            <input type="Number" name="mt_value" id="mt_value"
+                                                class="form-control" placeholder="">
+                                            <span class="invalid-feedback" id="mt_value_error"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3 mt-gj-field" style="display:none;">
+                                        <div class="form-group form-input">
+                                            <label class="form-label require">GJ Conversion Factor</label>
+                                            <input type="Number" name="gj_value" id="gj_value"
+                                                class="form-control" placeholder="">
+                                            <span class="invalid-feedback" id="gj_value_error"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3 usd-field" style="display:none;">
+                                        <div class="form-group form-input">
+                                            <label class="form-label require">USD Conversion Factor</label>
+                                            <input type="Number" name="usd_value" id="usd_value"
+                                                class="form-control" placeholder="">
+                                            <span class="invalid-feedback" id="usd_value_error"></span>
+                                        </div>
+                                    </div>
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">Emission Factor (CO<sub>2</sub>)<span class="error"></span></label>
@@ -231,6 +255,57 @@
         $('#resetform').on('click', function(e) {
             e.preventDefault();
             location.reload();
+        });
+
+        function toggleFields() {
+            var uomValue = $('#uom').val();
+
+            $('.mt-gj-field').hide();
+            $('.usd-field').hide();
+
+            // $('#mt_value').rules('remove', 'required');
+            // $('#gj_value').rules('remove', 'required');
+            // $('#usd_value').rules('remove', 'required');
+
+            if (uomValue == '9') {
+                $('.mt-gj-field').show();
+                $('.usd-field').hide();
+
+                // $('#mt_value').rules('add', {
+                // 	required: true,
+                // 	messages: {
+                // 		required: 'MT Conversion Factor is required',
+                // 	},
+                // });
+
+                // $('#gj_value').rules('add', {
+                // 	required: true,
+                // 	messages: {
+                // 		required: 'GJ Conversion Factor is required',
+                // 	},
+                // });
+
+            } else if (uomValue == '5') {
+                $('.usd-field').show();
+                $('.mt-gj-field').hide();
+
+                // $('#usd_value').rules('add', {
+                // 	required: true,
+                // 	messages: {
+                // 		required: 'USD Conversion Factor is required',
+                // 	},
+                // });
+
+            } else {
+                $('.mt-gj-field').hide();
+                $('.usd-field').hide();
+            }
+        }
+
+        toggleFields();
+
+        $('#uom').change(function() {
+            toggleFields();
         });
     });
     $(document).ready(function() {

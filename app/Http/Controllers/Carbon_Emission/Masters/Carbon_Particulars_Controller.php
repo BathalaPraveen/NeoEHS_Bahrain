@@ -156,7 +156,7 @@ class Carbon_Particulars_Controller extends Controller
     public function getstatelocation($country): JsonResponse
     {
         try {
-            $id = $country;
+            $id = decryptId($country);
             $countryList = $this->carbon_location
                 ->select('id', 'location')
                 ->where('status', '1')
@@ -166,9 +166,8 @@ class Carbon_Particulars_Controller extends Controller
                 'status' => true,
                 'countryList' => $countryList
             ]);
-        } catch (Exception $error) {
-            dd($error);
-            report($error);
+        } catch (Exception $ex) {
+            report($ex);
             return response()->json([
                 'status' => false,
                 'message' => 'Something went wrong while fetching Location.'
@@ -228,7 +227,7 @@ class Carbon_Particulars_Controller extends Controller
             return redirect(admin_url('carbon/particulars/list'));
         }
     }
-      public function Update(Request $request)
+    public function Update(Request $request)
     {
         try {
             $rules = [
@@ -261,7 +260,7 @@ class Carbon_Particulars_Controller extends Controller
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-           
+
             try {
                 $this->particular->updates();
                 Session::flash('success', 'Your data has been Updated successfully!');
@@ -363,7 +362,7 @@ class Carbon_Particulars_Controller extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
-             $header = [
+            $header = [
                 __("common.sno"),
                 'Category',
                 'Sub Category',

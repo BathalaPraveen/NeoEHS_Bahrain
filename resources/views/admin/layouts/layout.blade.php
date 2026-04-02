@@ -449,29 +449,31 @@
         }
 
         /* GLOBAL TABLE SCROLL FIX */
-.table-responsive {
-    overflow-x: auto;
-    scrollbar-width: thick; /* Firefox */
-    scrollbar-color: #888 #f1f1f1;
-}
+        .table-responsive {
+            overflow-x: auto;
+            scrollbar-width: thick;
+            /* Firefox */
+            scrollbar-color: #888 #f1f1f1;
+        }
 
-/* Chrome, Edge, Safari */
-.table-responsive::-webkit-scrollbar {
-    height: 12px; /* 🔥 bigger horizontal scroll */
-}
+        /* Chrome, Edge, Safari */
+        .table-responsive::-webkit-scrollbar {
+            height: 12px;
+            /* 🔥 bigger horizontal scroll */
+        }
 
-.table-responsive::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
+        .table-responsive::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
 
-.table-responsive::-webkit-scrollbar-thumb {
-    background-color: #888;
-    border-radius: 6px;
-}
+        .table-responsive::-webkit-scrollbar-thumb {
+            background-color: #888;
+            border-radius: 6px;
+        }
 
-.table-responsive::-webkit-scrollbar-thumb:hover {
-    background-color: #555;
-}
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background-color: #555;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/admin/css/custom-style.css') }}">
     @stack('styless')
@@ -1008,7 +1010,7 @@
         </div>
     </div>
     <!-- Popper JS -->
-     <script src="{{ asset('assets/admin/libs/@popperjs/core/umd/popper.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/libs/@popperjs/core/umd/popper.min.js') }}"></script>
     <!-- Bootstrap JS -->
     <script src="{{ asset('assets/plugins/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
@@ -1333,8 +1335,7 @@
     </script>
 
 
-<script>
-
+    <script>
         document.addEventListener('click', function(e) {
 
             const submitBtn = e.target.closest('.submit-buttons');
@@ -1393,28 +1394,7 @@
             showSwal(submitBtn, form);
         });
 
-    function showSwal(submitBtn, form) {
-
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "Do you want to submit?",
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#0cac1a',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes',
-            cancelButtonText: 'No'
-        }).then((result) => {
-
-            if (result.isConfirmed) {
-                submitBtn.disabled = true;
-                form.submit();
-            }
-
-        });
-
         }
-    
     </script>
 
 

@@ -172,7 +172,7 @@
                                                                 </select>
                                                             </div>
                                                         </div>
-                                                        <div class="col-md-3 mt-3">
+                                                        <div class="col-md-12">
                                                             <x-button-search></x-button-search>
                                                             <x-button-reset></x-button-reset>
                                                         </div>

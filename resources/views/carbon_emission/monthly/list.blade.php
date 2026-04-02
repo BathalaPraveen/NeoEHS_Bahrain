@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Scope 1 Monthly Report')
-@section('pageurl', admin_url('carbon/monthly/scope1/list'))
+@section('pageurl', admin_url('carbon/monthly/report/scope1/list'))
 @section('content')
 
 <div class="main-content app-content">
@@ -20,6 +20,7 @@
             </div>
         </div>
 
+
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
@@ -28,118 +29,310 @@
                             <div class="position-relative">
                                 <h5 class="card-title">Scope 1 Monthly Report</h5>
                             </div>
-                          
+
+                        </div>
+                    </div>
+
+                    <div class="form-check col-md-5 d-flex" id="export-buttons">
+                        <div class="filter_button_top" style="margin-top:38px;">
+                            <button type="button" class="btn btn-success saveBtn d-none" style="margin-left: 10px" id="btnExport">
+                                Excel
+                            </button>
+                        </div>
+
+                        <div class="filter_button_top" style="margin-top:38px;">
+                            <button type="button" class="btn btn-danger savepdgBtn d-none" style="margin-left: 10px" id="pdfExport">
+                                PDF
+                            </button>
                         </div>
                     </div>
                     <div class="card-body">
-                            <form action="" id="formsearch">
-                                <div class="card-body">
-                                    <div class="col-md-12">
-                                        <div class="row">
-
-                                            <div class="col-md-3 form-input">
-                                                <label class="form-label">Select Country</label>
-                                                <select name="country" id="country" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">Select Country</option>
-                                                    @foreach ($countryList as $country)
-                                                    <option value="{{ encryptId($country->id) }}">
-                                                        {{ $country->country }}
-                                                    </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-
-
-                                            <div class="col-md-3 form-input">
-                                                <label class="form-label">{{ __('common.loc_name') }}</label>
-                                                <select name="cont_location" id="cont_location" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">{{ __('common.select_loc') }}</option>
-
-                                                </select>
-                                            </div>
-
-
-
-                                            <div class="col-md-3 form-input">
-                                                <label class="form-label">{{ __('common.unit_name') }}</label>
-                                                <select name="cont_unit" id="cont_unit" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">{{ __('common.select_unit') }}</option>
-
-                                                </select>
-                                            </div>
-
-
-
-                                            <div class="col-md-3 form-input">
-                                                <label class="form-label">{{ __('common.dept_name') }}</label>
-                                                <select name="cont_dept" id="cont_dept" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">{{ __('common.select_dept') }}</option>
-
-                                                </select>
-                                            </div>
-
-                                            <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label">{{ __('common.start_date') }}</label>
-                                                <input type="text" name="start_date" id="start_date"
-                                                    class="form-control start_date">
-                                            </div>
-
-
-                                            <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label">{{ __('common.end_date') }}</label>
-                                                <input type="text" name="end_date" id="end_date"
-                                                    class="form-control end_date">
-                                            </div>
-
-                                            <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label">{{ __('common.status') }}</label>
-                                                <select name="tr_app_status" id="tr_app_status"
-                                                    class="form-control select2" style="width: 100%">
-
-                                                    <option value="">Select Status</option>
-
-                                                    @php
-                                                    $trng_status_label = config('trng_status_label');
-                                                    @endphp
-
-                                                    @foreach ($trng_status_label as $key => $value)
-                                                    @if(!in_array($key, [2, 8]))
-                                                    <option value="{{ $key }}">
-                                                        {{ strip_tags($value) }}
-                                                    </option>
-                                                    @endif
-                                                    @endforeach
-
-                                                </select>
-                                            </div>
-
-
-
-
-
-
-
-                                            <div class="col-md-3 mt-3 mb-3 d-flex align-items-end gap-2">
-                                                <x-button-search class="me-2"></x-button-search>
-                                                <x-button-reset class=""></x-button-reset>
-                                            </div>
-
+                        <form action="" id="formsearch">
+                            <div class="card-body">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-3 form-input">
+                                            <label class="form-label">Select Country</label>
+                                            <select name="country" id="country" class=" form-control select2"
+                                                style="width: 100%">
+                                                <option value="">Select Country</option>
+                                                @foreach ($countryList as $country)
+                                                <option value="{{ ($country->id) }}">
+                                                    {{ $country->country }}
+                                                </option>
+                                                @endforeach
+                                            </select>
                                         </div>
+
+
+                                        <div class="col-md-3 form-input">
+                                            <label class="form-label">{{ __('common.loc_name') }}</label>
+                                            <select name="location" id="location" class=" form-control select2"
+                                                style="width: 100%">
+                                                <option value="none">{{ __('common.select_loc') }}</option>
+                                                <option value=''>Overall Location</option>
+
+
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 form-input">
+                                            <label class="form-label">Select Year</label>
+                                            <select name="start_date" id="start_date" class=" form-control select2"
+                                                style="width: 100%">
+                                                <option value="1">Select Year</option>
+
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-12 mt-3 mb-3 d-flex align-items-end gap-2">
+                                            <button type="submit" class="btn search-btn" id="searchBtn">
+                                                Search
+                                            </button> <x-button-reset class=""></x-button-reset>
+                                        </div>
+
                                     </div>
                                 </div>
-                            </form>
-                            <hr>
+                            </div>
+                        </form>
+                        <hr>
+
+                        <div class="col-md-12 d-none" id="scope1">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="row">
+            <div class="col-md-12 d-none" id="note">
+                <div style="text-align: center;"><b>Note <span class="error"> *</span> : Annual Report </b></div>
+            </div>
+
+        </div>
     </div>
 </div>
-
-
+</div>
 @stop
+
+@push('script')
+
+
+<script>
+    $(document).ready(function() {
+        const startYear = 2024;
+        const currentYear = new Date().getFullYear();
+        const dropdown = document.getElementById('start_date');
+
+        for (let year = startYear; year <= currentYear; year++) {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = `FY ${year} - ${year + 1}`;
+            dropdown.appendChild(option);
+        }
+
+        getstateDetailss(1);
+    });
+
+    $(document).on('change', '#country', function() {
+        var country_id = $(this).val();
+        getstateDetailss(country_id);
+    });
+
+    $('#formsearch').submit(function(e) {
+        e.preventDefault();
+        filterDashboard();
+    });
+
+
+    $(document).on('click', '#resetform', function() {
+        $('#country').val('').trigger('change');
+        $('#location').val('none').trigger('change');
+        $('#start_date').val('1').trigger('change');
+
+        filterDashboard();
+    });
+
+    function filterDashboard() {
+        let country = $("#country").val();
+        let location = $("#location").val();
+        let start_date = $('#start_date').val();
+
+        if (start_date != '1' && location != 'none') {
+            $('#scope1').removeClass('d-none');
+            $('#btnExport').removeClass('d-none');
+            $('#pdfExport').removeClass('d-none');
+        } else {
+            $('#scope1').addClass('d-none');
+            $('#btnExport').addClass('d-none');
+            $('#pdfExport').addClass('d-none');
+        }
+
+        if ((start_date < 2024) && (start_date != '') && (start_date != '1')) {
+            $('#note').removeClass('d-none');
+        } else {
+            $('#note').addClass('d-none');
+        }
+
+        loadhsebreakdown(country, location, start_date);
+    }
+
+    function downloadExcel() {
+        var country = $('#country').val();
+        var location = $('#location').val();
+        var start_date = $('#start_date').val();
+
+        $('#btnExport').prop('disabled', true).text('Generating...');
+
+        var form = $('<form>', {
+            action: "{{ admin_url('carbon/monthly/scope1_generate_report') }}",
+            method: 'POST',
+            target: '_blank'
+        });
+
+        form.append($('<input>', {
+            name: '_token',
+            value: '{{ csrf_token() }}',
+            type: 'hidden'
+        }));
+
+        form.append($('<input>', {
+            name: 'country',
+            value: country,
+            type: 'hidden'
+        }));
+
+        form.append($('<input>', {
+            name: 'location',
+            value: location,
+            type: 'hidden'
+        }));
+
+        form.append($('<input>', {
+            name: 'start_date',
+            value: start_date,
+            type: 'hidden'
+        }));
+
+        $('body').append(form);
+        form.submit();
+
+        setTimeout(function() {
+            form.remove();
+            $('#btnExport').prop('disabled', false).text('Excel');
+        }, 2000);
+    }
+
+    function getstateDetailss(country_id) {
+        var country = country_id;
+
+        if (country) {
+            $.ajax({
+                url: "{{ admin_url('carbon/monthly/getstatelocation') }}/" + country,
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    console.log(data);
+
+                    $('#location').empty().append(
+                        '<option value="none">Select Location</option>' +
+                        '<option value="">Overall Location</option>'
+                    );
+
+                    $.each(data.countryList, function(key, value) {
+                        $('#location').append(
+                            '<option value="' + value.id + '">' + value.location + '</option>'
+                        );
+                    });
+
+                    $('#location').trigger('change');
+                },
+                error: function(xhr) {
+                    alert('Error fetching Location. Please try again.');
+                }
+            });
+        } else {
+            $('#location').empty().append(
+                '<option value="none">Select Location</option>' +
+                '<option value="">Overall Location</option>'
+            );
+            $('#location').trigger('change');
+        }
+    }
+
+    function loadhsebreakdown(country = '', location = '', start_date = '') {
+        var data = {
+            country: country,
+            location: location,
+            start_date: start_date
+        };
+
+        $('#scope1').html('');
+
+        $.ajax({
+            type: 'get',
+            url: "{{ admin_url('carbon/monthly/getscope1data') }}",
+            data: data,
+            cache: false,
+            success: function(dataAjx) {
+                $('#scope1').html(dataAjx);
+            }
+        });
+    }
+
+    $(document).on('click', '#btnExport', function(e) {
+        e.preventDefault();
+        downloadExcel();
+    });
+
+    $('#pdfExport').click(function(e) {
+        e.preventDefault();
+        downloadPDF();
+    });
+
+    function downloadPDF() {
+        var country = $('#country').val();
+        var location = $('#location').val();
+        var start_date = $('#start_date').val();
+
+        $('#btnExport').prop('disabled', true).text('Generating...');
+
+        var form = $('<form>', {
+            action: "{{ admin_url('carbon/monthly/scope1printPdf') }}",
+            method: 'POST',
+            target: '_blank'
+        });
+
+        form.append($('<input>', {
+            name: '_token',
+            value: '{{ csrf_token() }}',
+            type: 'hidden'
+        }));
+
+        form.append($('<input>', {
+            name: 'country',
+            value: country,
+            type: 'hidden'
+        }));
+
+        form.append($('<input>', {
+            name: 'location',
+            value: location,
+            type: 'hidden'
+        }));
+
+        form.append($('<input>', {
+            name: 'start_date',
+            value: start_date,
+            type: 'hidden'
+        }));
+
+        $('body').append(form);
+        form.submit();
+
+        setTimeout(function() {
+            form.remove();
+            $('#btnExport').prop('disabled', false).text('Excel');
+        }, 2000);
+    }
+</script>
+@endpush

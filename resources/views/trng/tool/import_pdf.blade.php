@@ -21,22 +21,24 @@
                 @php
                
                 $trng_status_label = config('trng_status_label');
+
                 $current_date = now()->toDateString();
-                $start_date = $value->tr_start_date;
-                $end_date = $value->tr_end_date;
+                $start_date   = $value->tr_start_date;
+                $end_date     = $value->tr_end_date;
+
                 $stat = $value->tr_app_status;
 
                 if ($stat == 0) {
-                $status = $trng_status_label[0];
-                } elseif ($start_date > $current_date) {
-                $status = $trng_status_label[1];
-                } elseif ($current_date >= $start_date && $current_date <= $end_date) {
-                    $status=$trng_status_label[4];
-                    }elseif ($current_date > $end_date && !empty($attendance)) {
-                    $status = $trng_status_label[3];
-                    } else {
-                    $status = $trng_status_label[2];
-                    }
+                    $status = $trng_status_label[0]; // Drafted
+                } elseif ($start_date && $start_date > $current_date) {
+                    $status = $trng_status_label[1]; // Scheduled
+                } elseif ($start_date && $end_date && $current_date >= $start_date && $current_date <= $end_date) {
+                    $status = $trng_status_label[4]; // In Progress
+                } elseif ($end_date && $current_date > $end_date) {
+                    $status = $trng_status_label[3]; // Completed
+                } else {
+                    $status = $trng_status_label[2]; // Irrelevant
+                }
                     @endphp
 
                     <td style='padding: 7px;border: 0.5px solid;text-align:center'>

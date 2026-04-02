@@ -3,17 +3,17 @@
 @endphp
 
 <html>
-
 <head>
+    <meta charset="utf-8">
+    <title>@yield('title') | {{ env('APP_NAME') }}</title>
+
     <style>
         @page {
             size: auto;
-            /* margin-header: 0mm; */
-            /* margin-footer: 3mm; */
             odd-header-name: html_myHeader1;
-            even-header-name: html_myHeader2;
+            even-header-name: html_myHeader1;
             odd-footer-name: html_myFooter1;
-            even-footer-name: html_myFooter2;
+            even-footer-name: html_myFooter1;
         }
 
         @page noheader {
@@ -23,18 +23,16 @@
             even-footer-name: _blank;
         }
 
-
-        .table {
-            width: 100%;
-        }
-
         body {
-
             font-size: 13px;
-            font-family: 'Calibri', 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif
+            font-family: 'Calibri', 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
         }
 
         table {
+            width: 100%;
+        }
+
+        .table {
             width: 100%;
         }
 
@@ -51,7 +49,7 @@
         }
 
         .view-border td,
-        th {
+        .view-border th {
             border: 1px solid #9a9a9a1d !important;
         }
 
@@ -60,7 +58,7 @@
         }
 
         .view-border-black td,
-        th {
+        .view-border-black th {
             border: 1px solid #000 !important;
         }
 
@@ -81,15 +79,15 @@
         }
 
         .bg-gray {
-            background-color: #d2d2d245
+            background-color: #d2d2d245;
         }
 
         .bg-gray-2 {
-            background-color: #a7a5a56a
+            background-color: #a7a5a56a;
         }
 
         .bg-gray-3 {
-            background-color: #7978786a
+            background-color: #7978786a;
         }
 
         .dark-bg {
@@ -125,7 +123,7 @@
         }
 
         .gray-shade th {
-            background-color: #d2d2d245
+            background-color: #d2d2d245;
         }
 
         .flex-center {
@@ -153,7 +151,7 @@
         .double-underline {
             text-decoration: underline;
             text-decoration-style: double;
-            color: #000
+            color: #000;
         }
 
         .mb-2 {
@@ -181,36 +179,33 @@
         }
     </style>
 
-    <title>@yield('title') | {{ env('APP_NAME') }}</title>
-
+    @yield('styles')
 </head>
 
 <body>
+
     <htmlpageheader name="myHeader1" style="display:block;">
-        <table border="0" style="width:100%;border:0;border-bottom: 4px solid #000;background-color: #FFF;">
-            <tr style="">
-
-                <td border="0" style="width:50%;float:left;text-align:left;">{!! $logo !!}</td>
-            </tr>
-             <td border="0"
-                    style="width:50%;float:right;text-align:right;font-size: 24px;font-weight:bold;font-family: Georgia, serif;">
-                    {{ $pagetitle }}
+        <table border="0" style="width:100%; border:0; border-bottom:4px solid #000; background-color:#FFF;">
+            <tr>
+                <td border="0" style="width:50%; text-align:left;">
+                    {!! $logo !!}
                 </td>
-
+                <td border="0"
+                    style="width:50%; text-align:right; font-size:24px; font-weight:bold; font-family:Georgia, serif;">
+                    {{ $pagetitle ?? '' }}
+                </td>
+            </tr>
         </table>
-
-
     </htmlpageheader>
 
-    <htmlpagefooter name="myFooter1" style="display:none">
+    <htmlpagefooter name="myFooter1" style="display:block;">
         <table width="100%"
-            style="width:100%;border:0;background-color: #FFF;border-top: 4px solid #000;padding-top:10px;padding-bottom:10px;">
+            style="width:100%; border:0; background-color:#FFF; border-top:4px solid #000; padding-top:10px; padding-bottom:10px;">
             <tr>
                 <td width="33%">
                     <span style="font-style: italic;">{DATE d-m-Y}</span>
                 </td>
                 <td width="33%" align="center" style="font-weight: bold; font-style: italic;">
-
                 </td>
                 <td width="33%" style="text-align: right;">
                     {PAGENO}/{nbpg}
@@ -219,8 +214,7 @@
         </table>
     </htmlpagefooter>
 
-
     @yield('pdf')
-</body>
 
-</html>
+</body>
+</html> 

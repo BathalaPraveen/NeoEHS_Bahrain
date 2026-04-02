@@ -35,7 +35,7 @@
         "resend/resend-php": "^0.16.0",
         "rexlabs/enum": "^2.4",
         "shuchkin/simplexlsx": "^1.1",
-        "shuchkin/simplexlsxgen": "^1.4",
+        "shuchkin/simplexlsxgen": "^1.5",
         "simplesoftwareio/simple-qrcode": "^4.2",
         "socialiteproviders/keycloak": "^5.3",
         "spatie/calendar-links": "^1.11",
