@@ -452,7 +452,6 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_LCA_PRO_MAS') or define('CAR_LCA_PRO_MAS', 'carbon_lca_product');
         defined('CAR_LCA_REP') or define('CAR_LCA_REP', 'tialoc_lca_footprint');
         defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
-        defined('USAGE') or define('USAGE', 'carbon_usage');
         defined('CAR_USA_MAIN') or define('CAR_USA_MAIN', 'carbon_usage_master');
 
 

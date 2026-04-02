@@ -2,14 +2,13 @@
 
 namespace App\Models\Carbon_Emission\Masters;
 
-use App\Scopes\TrashScope;
-use Exception;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
+use App\Scopes\TrashScope;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Log;
+use Exception;
+use Illuminate\Support\Facades\DB;
 
 
 class Carbon_Particular_Model extends Model
@@ -1046,148 +1045,5 @@ class Carbon_Particular_Model extends Model
         }
     }
 
-
-    public function getOverallEmissionReport($request)
-    {
-        try {
-
-            // 🔹 Inputs
-            $category_id        = $request->category_id;
-            $subcategory_id     = $request->subcategory_id;
-            $subcategorydata_id = $request->subcategorydata_id;
-            $particular_id      = $request->particular_id;
-            $country_id         = $request->country_id;
-            $state_value        = $request->state_id;
-            $year               = $request->year;
-
-            // 🔹 State handling
-            $state_id = ($state_value == 'all') ? null : $state_value;
-
-            // 🔹 Financial Year Dates
-            $from_date_sql = null;
-            $to_date_sql   = null;
-
-            if (!empty($year)) {
-                $from_date_sql = Carbon::createFromFormat('Y', $year)->setMonth(4)->setDay(1)->format('Y-m-d');
-                $to_date_sql   = Carbon::createFromFormat('Y', $year + 1)->setMonth(3)->setDay(31)->format('Y-m-d');
-            }
-
-            // 🔹 Query (USAGE table)
-            $query = $this->setTable(USAGE)
-                ->from(USAGE . ' as a')
-                ->selectRaw("
-                    CASE 
-                        WHEN MONTH(STR_TO_DATE(SUBSTRING_INDEX(a.from_date, ' to ', 1), '%d-%m-%Y')) >= 4 
-                        THEN CONCAT(
-                            YEAR(STR_TO_DATE(SUBSTRING_INDEX(a.from_date, ' to ', 1), '%d-%m-%Y')),
-                            '-', 
-                            YEAR(STR_TO_DATE(SUBSTRING_INDEX(a.from_date, ' to ', 1), '%d-%m-%Y')) + 1
-                        )
-                        ELSE CONCAT(
-                            YEAR(STR_TO_DATE(SUBSTRING_INDEX(a.from_date, ' to ', 1), '%d-%m-%Y')) - 1,
-                            '-', 
-                            YEAR(STR_TO_DATE(SUBSTRING_INDEX(a.from_date, ' to ', 1), '%d-%m-%Y'))
-                        )
-                    END AS fiscal_year,
-                    SUM(a.usage_number) as total_usage,
-                    SUM(a.overall_result) as total_result
-                ");
-
-            // 🔹 Filters
-            if (!empty($category_id)) {
-                is_array($category_id)
-                    ? $query->whereIn('a.category_id', $category_id)
-                    : $query->where('a.category_id', $category_id);
-            }
-
-            if (!empty($subcategory_id)) {
-                $query->where('a.subcategory_id', $subcategory_id);
-            }
-
-            if (!empty($subcategorydata_id)) {
-                $query->where('a.subcategorydata_id', $subcategorydata_id);
-            }
-
-            if (!empty($particular_id)) {
-                $query->where('a.particular', $particular_id);
-            }
-
-            if (!empty($country_id)) {
-                $query->where('a.country_id', $country_id);
-            }
-
-            if (!empty($state_id)) {
-                $query->where('a.state_id', $state_id);
-            }
-
-            // 🔹 Date Filters
-            if (!empty($from_date_sql)) {
-                $query->whereRaw(
-                    'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%d-%m-%Y") >= ?',
-                    [$from_date_sql]
-                );
-            }
-
-            if (!empty($to_date_sql)) {
-                $query->whereRaw(
-                    'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%d-%m-%Y") <= ?',
-                    [$to_date_sql]
-                );
-            }
-
-            // 🔹 Status
-            $query->where('a.status', 1);
-
-            // 🔹 Execute
-            $usageData = $query
-                ->groupBy('fiscal_year')
-                ->orderBy('fiscal_year', 'ASC')
-                ->get();
-
-            // =========================================
-            // 🔥 Production Query (NO DB::table)
-            // =========================================
-
-            $productionQuery = $this->newQuery()->setTable(CAR_PAT_MAS);
-
-            if ($state_value == 'all') {
-
-                if ((is_array($category_id) && in_array(3, $category_id)) || $category_id == 3) {
-
-                    $production = $productionQuery
-                        ->selectRaw('SUM(total_production) as total_production')
-                        ->where('year', $year)
-                        ->where('state_id', '!=', 3)
-                        ->first();
-
-                } else {
-
-                    $production = $productionQuery
-                        ->selectRaw('SUM(total_production) as total_production')
-                        ->where('year', $year)
-                        ->whereIn('state_id', [1, 2])
-                        ->first();
-                }
-
-            } else {
-
-                $production = $productionQuery
-                    ->select('total_production')
-                    ->where('year', $year)
-                    ->where('state_id', $state_value)
-                    ->first();
-            }
-
-            // 🔹 Final Output
-            return [
-                'usage'        => $usageData,
-                'production'   => $production,
-                'net_emission' => null
-            ];
-
-        } catch (\Exception $e) {
-            \Log::error('Error in getOverallEmissionReport: ' . $e->getMessage());
-            return [];
-        }
-    }
+    
 }

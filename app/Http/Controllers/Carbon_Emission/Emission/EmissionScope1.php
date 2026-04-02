@@ -14,6 +14,7 @@ use App\Models\Carbon_Emission\Masters\Carbon_Particular_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Location_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Uom_Model;
+use App\Models\Carbon_Emission\Carbon_Usage_Model;
 use Illuminate\Http\JsonResponse;
 use Shuchkin\SimpleXLSXGen;
 use Illuminate\Support\Facades\DB;
@@ -34,6 +35,7 @@ class EmissionScope1 extends Controller
     private $carbon_country;
     private $carbon_location;
     private $carbon_uom;
+    private $carbon_usage;
 
 
     public function __construct(
@@ -52,6 +54,7 @@ class EmissionScope1 extends Controller
         $this->carbon_country = $carbon_country;
         $this->carbon_location = $carbon_location;
         $this->carbon_uom = $carbon_uom;
+        $this->carbon_usage = new Carbon_Usage_Model;
     }
     public function index(Request $request)
     {
@@ -64,8 +67,7 @@ class EmissionScope1 extends Controller
     public function getScope1EmissionIntensityData(Request $request)
     {
         try {
-            $reportData = $this->particular->getOverallEmissionReport($request);
-
+            $reportData = $this->carbon_usage->getOverallEmissionReport($request);
             return view(
                 'carbon_emission.emission.scope1_report_data',
                 compact('reportData')
