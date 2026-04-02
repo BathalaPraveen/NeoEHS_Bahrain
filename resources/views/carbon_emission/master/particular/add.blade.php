@@ -267,7 +267,7 @@
             // $('#gj_value').rules('remove', 'required');
             // $('#usd_value').rules('remove', 'required');
 
-            if (uomValue == '7') {
+            if (uomValue == '6') {
                 $('.mt-gj-field').show();
                 $('.usd-field').hide();
 
