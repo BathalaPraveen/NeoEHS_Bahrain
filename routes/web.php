@@ -60,7 +60,7 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
 use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController,LCA_Report_Controller};
 use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller,Carbon_SubCategory_Data_Controller,Carbon_Production_Controller};
-
+use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
 
 
 Route::get('cache', function () {
@@ -2045,6 +2045,13 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/particulars/delete/', [Carbon_Particulars_Controller::class, 'Delete']);
                 Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
                 Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
+
+                Route::get('/usage/list', [Carbon_Usage_Controller::class, 'index']);
+                Route::post('/usage/list', [Carbon_Usage_Controller::class, 'index']);
+                Route::get('/usage/add', [Carbon_Usage_Controller::class, 'add']);
+                Route::post('/usage/add/submit',  [LCA_Report_Controller::class, 'store']);
+
+
 
 
                 Route::get('monthly/report/scope1/list', [Montly_Report_Controller::class, 'index']);
