@@ -95,63 +95,70 @@
         </td>
     </tr>
 </table>
-@if ($LegalComplianceData->atar_app_status > 2 && $LegalComplianceData->atar_app_status != 9)
-   @foreach ($atarlogstatus as $lgesc)
-<table class="info-table">
-    <tr><td colspan="4" class="section-header">Assign Details</td></tr>
-    <tr>
-        <td class="label-cell">Assigned By</td>
-        <td class="value-cell"> {{ getUsername($lgesc->fk_atar_hsse_assigner_login_id) }}</td>
-        <td class="label-cell">Assigned Person's Role</td>
-        <td class="value-cell">  {{ getUserrole($lgesc->fk_atar_hsse_assigner_role_id) }}</td>
-    </tr>
-       <tr>
-        <td class="label-cell">Assigned Person's Designation</td>
-        <td class="value-cell"> {{ getDesignationname($lgesc->fk_atar_hsse_assigner_des_id) }}</td>
-        <td class="label-cell">Assigned Date & Time</td>
-        <td class="value-cell"> {{ Displaydatetimeformat($lgesc->created_at) }}</td>
-    </tr>
-    <tr>
-        <td class="label-cell">Assigned To</td>
-        <td class="value-cell"> {{ getUsername($lgesc->fk_new_assign_hod_id) }}</td>
-        <td class="label-cell">Target Date & Time</td>
-        <td class="value-cell"> {{ Displaydateformat($lgesc->fk_atar_new_target_date) }}</td>
-    </tr>
-    <tr>
-        <td class="label-cell">Reason for Assign</td>
-        <td class="full-value-cell" colspan="3"> {{ strip_tags($lgesc->fk_atar_hsse_assigner_desc) }}</td>
-    </tr>
-</table>
- @endforeach
+@if($atarlogstatus->isNotEmpty())
+   
+    <table class="info-table">
+        <tr><td colspan="4" class="section-header">Approval Details</td></tr>
+        @foreach ($atarlogstatus as $lgesc)
+        <tr>
+            <td class="label-cell">Assigned By</td>
+            <td class="value-cell"> {{ getUsername($lgesc->fk_atar_hsse_assigner_login_id) }}</td>
+            <td class="label-cell">Assigned Person's Role</td>
+            <td class="value-cell">  {{ getUserrole($lgesc->fk_atar_hsse_assigner_role_id) }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Assigned Person's Designation</td>
+            <td class="value-cell"> {{ getDesignationname($lgesc->fk_atar_hsse_assigner_des_id) }}</td>
+            <td class="label-cell">Assigned Date & Time</td>
+            <td class="value-cell"> {{ Displaydatetimeformat($lgesc->created_at) }}</td>
+        </tr>
+        @if($lgesc->atar_assigned_type_id == 1)
+            <tr>
+                <td class="label-cell">Department List</td>
+                <td class="value-cell">{{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $lgesc->mul_dep))) }}</td>
+                <td class="label-cell">Assigned Employees</td>
+                <td class="value-cell">{{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $lgesc->mul_emp))) }}</td>
+            </tr>
+        @endif
+        @if($lgesc->atar_assigned_type_id == 1)
+            <tr>
+                <td class="label-cell">Renewel Date</td>
+                <td class="value-cell"> {{ Displaydateformat($lgesc->fk_atar_new_target_date) }}</td>
+                <td class="label-cell">Approval Status</td>
+                <td class="value-cell"> 
+                    @if ($lgesc->atar_assigned_type_id == 1)
+                        <span style="color:green;">Approved</span>
+                    @elseif($lgesc->atar_assigned_type_id == 2)
+                        <span style="color:red;">Rejected</span>
+                    @else
+                        <span style="color:red;">Overdue</span>
+                    @endif
+                </td>
+            </tr>
+        @else
+        <tr>
+            <td class="label-cell">Approval Status</td>
+            <td class="value-cell" colspan="4"> 
+                @if ($lgesc->atar_assigned_type_id == 1)
+                    <span style="color:green;">Approved</span>
+                @elseif($lgesc->atar_assigned_type_id == 2)
+                    <span style="color:red;">Rejected</span>
+                @else
+                    <span style="color:red;">Overdue</span>
+                @endif
+            </td>
+        </tr>
+        @endif
+        <tr>
+            <td class="label-cell">Reason for Assign</td>
+            <td class="full-value-cell" colspan="3"> {{ strip_tags($lgesc->fk_atar_hsse_assigner_desc) }}</td>
+        </tr>
+         @endforeach
+    </table>
 @endif
-@if (($LegalComplianceData->atar_app_status >= 5 || $LegalComplianceData->atar_app_status == 3)
-    && $LegalComplianceData->atar_app_status != 9
-    && $LegalComplianceData->atar_app_status != 10)
+@if($getLegalfinalApproval->isNotEmpty())
 <table class="info-table">
-    <tr><td colspan="4" class="section-header">Action Taken Log Details</td></tr>
-    @foreach ($atarcastatus as $status)
-        <tr>
-            <td class="label-cell">Assignee Name</td>
-            <td class="value-cell">{{ getUsername($status->fk_atar_assigner_login_id) }}</td>
-            <td class="label-cell">Assignee Role</td>
-            <td class="value-cell">{{ getUsername($status->fk_atar_assigner_role_id) }}</td>
-        </tr>
-        <tr>
-            <td class="label-cell">Submitted Date</td>
-            <td class="value-cell">{{ Displaydateformat($status->fk_atar_ca_datetime) }}</td>
-            <td class="label-cell">Unit Name</td>
-            <td class="value-cell">{{ getDepartment($LegalComplianceData->atar_dept_id ?? '-') }}</td>
-        </tr>
-        <tr>
-            <td class="label-cell">Description</td>
-            <td class="full-value-cell" colspan="3">{{ $status->fk_atar_ca_desc }}</td>
-        </tr>
-    @endforeach
-</table>
-@endif
-@if ($LegalComplianceData->atar_app_status == 3 || $LegalComplianceData->atar_app_status == 7)
-<table class="info-table">
-    <tr><td colspan="4" class="section-header">Approval Log Details</td></tr>
+    <tr><td colspan="4" class="section-header">Approval - Approver Details</td></tr>
    @foreach ($getLegalfinalApproval as $approval)
     <tr>
         <td class="label-cell">Status</td>
@@ -168,8 +175,8 @@
     <tr>
         <td class="label-cell">Approved / Rejected By</td>
         <td class="value-cell">{{ getUsername($approval->exec_login_id) }}</td>
-        <td class="label-cell">CA Completed By</td>
-        <td class="value-cell">{{ getUsername($approval->fk_uh_login_id) }}</td>
+        <td class="label-cell">Approver/Rejecter Designation</td>
+        <td class="value-cell">{{ getDesignationname($approval->fk_uh_des_id) }}</td>
     </tr>
     @if ($approval->approval_type_id == 2)
     <tr>

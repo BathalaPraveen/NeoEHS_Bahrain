@@ -246,9 +246,9 @@ class Document_Manage_Controller extends Controller
                         'document_doc_type' => $document_type->doc_document_type,
                         'created_at' => $document_type->created_at,
                     ];
-                    $planthead = getMulEmpIds($Permission['plant_head']);
-                    $assignedUser = is_array($planthead) ? implode(',', $planthead) : $planthead;
-                    $officer_email = getUseremail( $planthead);
+                    $approver = getMulEmpIds($Permission['approve']);
+                    $assignedUser = is_array($approver) ? implode(',', $approver) : $approver;
+                    $officer_email = getUseremail( $approver);
 
                     Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
                     // Notification
@@ -262,7 +262,7 @@ class Document_Manage_Controller extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => getUsername($details['document_reporter_id']) . ' has created a New Document on ' . displaydateformat($details['created_at']) . ' and
-                            Reported Date & Time' .
+                                Reported Date & Time' .
                                 Displaydatetimeformat($details['document_report_datetime']),
                             'icon' => $img,
                             'module' => 1,
@@ -318,7 +318,7 @@ class Document_Manage_Controller extends Controller
             report($error->getMessage());
         }
     }
-    public function Update(Request $request)
+     public function Update(Request $request)
     {
         $Permission = DOCPERM;
         try {
@@ -374,9 +374,9 @@ class Document_Manage_Controller extends Controller
                     'document_doc_type' => $document_type->doc_document_type,
                     'updated_at' => $observationdata->updated_at,
                 ];
-                $planthead = getMulEmpIds($Permission['plant_head']);
-                $assignedUser = is_array($planthead) ? implode(',', $planthead) : $planthead;
-                $officer_email = getUseremail( $planthead);
+                $approver = getMulEmpIds($Permission['approve']);
+                $assignedUser = is_array($approver) ? implode(',', $approver) : $approver;
+                $officer_email = getUseremail( $approver);
                 // dd($officer_email);
                 Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
                 $notfid = $id;
@@ -523,7 +523,7 @@ class Document_Manage_Controller extends Controller
             report($ex);
         }
     }
-    public function saveApproveStatus(Request $request)
+     public function saveApproveStatus(Request $request)
     {
         $Permission = DOCPERM;
         $id = $request->document_auto_id;
@@ -558,19 +558,21 @@ class Document_Manage_Controller extends Controller
                     'doc_appr_desc' => $Approvaldata->doc_appr_desc,
                     'approval_type_id' => $Approvaldata->approval_type_id,
                 ];
-                $planthead = getMulEmpIds($Permission['plant_head']);
-                $assignedPlanthead = array_unique(
-                    array_merge($planthead)
-                );
+                // $planthead = getMulEmpIds($Permission['plant_head']);
+                // $assignedPlanthead = array_unique(
+                //     array_merge($planthead)
+                // );
                 // Notification
                 $notfid = $id;
                 if ($details['document_appr_status'] == 2) {
-                    $assignedUsers = $assignedPlanthead;
+                       $assignedUsers = array($details['document_reporter_id']);
                     $message = 'Document Management has been "Approved" and "Closed" the Document';
+                       $webLink = admin_url('manage_document/view/' . encryptId($notfid));
                 } else {
 
-                    $assignedUsers = array($details['document_reporter_id']);
+                     $assignedUsers = array($details['document_reporter_id']);
                     $message = 'Document Management has been "Rejected"';
+                      $webLink = admin_url('manage_document/edit/' . encryptId($notfid));
                 }
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new ManagedocApprovemail($details));
@@ -587,11 +589,10 @@ class Document_Manage_Controller extends Controller
                         'module' => 1,
                         'style' => 'font-size: 1rem;',
                     ]),
-                    'web_link' => admin_url('manage_document/view/' . encryptId($notfid)),
+                    'web_link' => $webLink,
                     'assigned_user' =>implode(',',$assignedUsers),
                     'updated_by' => Auth::id(),
                 ];
-                // dd($notificationData );
                 notificationSave($notificationData);
                 Session::flash('success', 'Your data has been Updated successfully!');
             } catch (Exception $ex) {

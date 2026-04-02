@@ -134,6 +134,27 @@ class Carbon_Lca_Product_Model extends Model
         $query->orderBy('id', 'DESC');
         return  $query->get();
     }
+       public function ajaxList($uomId = '', $typeid)
+    {
+        $query = $this->select('id', 'product')->where('status', 1);
+        if ($uomId != '') {
+            $query->where('uom_id', $uomId);
+        }
+        if (!empty($uomId) && !empty($typeid)) {
+            $query = $query->where('uom_id', $uomId)->where('status', 1)->orWhere(function ($query) use ($typeid, $uomId) {
+                $query->where('uom_id', $uomId)->where('id', $typeid);
+            });
+        }
+        $datas = $query->get();
+        $list = [];
+        foreach ($datas as $data) {
+            $listvalue = [];
+            $listvalue['id'] = encryptId($data->id);
+            $listvalue['name'] = $data->product;
+            $list[] = $listvalue;
+        }
+        return $list;
+    }
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(CAR_LCA_PRO_MAS));

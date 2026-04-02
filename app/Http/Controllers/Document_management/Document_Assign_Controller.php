@@ -388,7 +388,7 @@ class Document_Assign_Controller extends Controller
             $document_type = $this->document_type->find($asigndocdata->doc_assign_doctype_id);
             $document_name = $this->manage_document->find($asigndocdata->doc_assign_docname_id);
             $employee_ids = explode(',', $asigndocdata->doc_assign_emp_id);
-            $employees = $this->employee->whereIn('id', $employee_ids)->get();
+            $employees = $this->employee->whereIn('user_id', $employee_ids)->get();
             $data = array(
                 'asigndocdata' => $asigndocdata,
                 'document_type' => $document_type ? $document_type->doc_document_type : null,

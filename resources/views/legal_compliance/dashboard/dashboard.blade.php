@@ -419,12 +419,11 @@
                         'Pending': 1,
                         'Irrelevant': 2,
                         'Approved & Closed': 3,
-                        'CA Pending': 4,
                         'Waiting For Approval': 5,
                         'Approved': 6,
-                        'Rejected': 7,
+                        'Rejected - Approver': 7,
                         'Overdue': 8,
-                        'Closed': 9
+                        'Rejected': 9
                     };
                     legalpiechart = new ApexCharts(
                         document.querySelector("#legalpiechart"), {

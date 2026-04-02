@@ -499,7 +499,7 @@
                                             @csrf
                                             @if (
                                                 ($taskData->task_status == 4 || $taskData->task_status == 7) &&
-                                                    (in_array((int) $user_type, $atarPermission['view_supadmin']) || $taskData->assigned_to == $employeeId))
+                                                    (in_array((int) $user_type, $atarPermission['approve']) || $taskData->assigned_to == $employeeId))
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
                                                         <h5>Action Taken</h5>
@@ -590,7 +590,7 @@
                                                 $user_id = Auth::id();
                                                 $userRoleId = getUserRoleId($user_id);
                                             @endphp
-                                            @if ((array_intersect($userRoleId, $atarPermission['plant_head']) ||
+                                            @if ((array_intersect($userRoleId, $atarPermission['approve']) ||
                                                     array_intersect($userRoleId, $atarPermission['view_supadmin'])) && $taskData->task_status == 5)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
@@ -693,6 +693,9 @@
                                                                                         value="{{ $task->task_description }}">
                                                                                 </div>
                                                                             </div>
+                                                                             @php
+                                                                                $teamMembers = explode(',', $MeetingData->emplist ?? '');
+                                                                            @endphp
                                                                             <div class="col-md-3">
                                                                                 <div class="form-group form-input">
                                                                                     <label
@@ -700,14 +703,12 @@
                                                                                         To</label>
                                                                                     <select
                                                                                         name="assigned_to[{{ $index + 1 }}]"
-                                                                                        class="form-control single-select assigned_to"
+                                                                                        class="form-control select2 assigned_to"
                                                                                         style="width: 100%">
                                                                                         <option value="">Select
                                                                                             Employee</option>
-                                                                                        @foreach ($allemployee as $key => $value)
-                                                                                            <option
-                                                                                                value="{{ $value->id }}"
-                                                                                                {{ $task->assigned_to == $value->id ? 'selected' : '' }}>
+                                                                                        @foreach ($allemployee->whereIn('user_id', $teamMembers) as $value)
+                                                                                            <option value="{{ $value->user_id }}" selected>
                                                                                                 {{ $value->emp_name }}
                                                                                             </option>
                                                                                         @endforeach

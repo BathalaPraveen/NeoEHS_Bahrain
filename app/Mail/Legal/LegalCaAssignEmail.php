@@ -28,13 +28,15 @@ class LegalCaAssignEmail extends Mailable implements ShouldQueue
     /**
      * Get the message envelope.
      */
+
     public function envelope(): Envelope
     {
-        return new Envelope(
-            subject: ('Activity of the CA has been assigned, details are as follows :'),
-        );
-    }
+        $subject = ($this->details['APPorREJ'] == 1)
+            ? 'Legal Compliance has been Assigned To Employees'
+            : 'Legal Compliance has been Rejected';
 
+        return new Envelope(subject: $subject);
+    }
     /**
      * Get the message content definition.
      */

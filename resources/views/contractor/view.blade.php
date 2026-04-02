@@ -216,7 +216,7 @@
 
 
                                                                         @else
-                                                                        <img src="{{ asset('public/assets/images/photo.png') }}"
+                                                                        <img src="{{ asset('assets/images/photo.png') }}"
                                                                             alt="No file selected"
                                                                             style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
                                                                         @endif

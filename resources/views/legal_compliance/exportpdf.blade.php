@@ -43,9 +43,6 @@
                             {{ $value->atar_proj_name }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{ $value->reported_person_name}}
-                        </td>
-                        <td style='padding: 7px;border: 0.5px solid'>
                             {{ Displaydateformat($value->atar_hsse_date) }}
                         </td>
                          <td style='padding: 7px;border: 0.5px solid'>
