@@ -459,6 +459,7 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_LCA_PRO_MAS') or define('CAR_LCA_PRO_MAS', 'carbon_lca_product');
         defined('CAR_LCA_REP') or define('CAR_LCA_REP', 'tialoc_lca_footprint');
         defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
+        defined('USAGE') or define('USAGE', 'carbon_usage');
 
 
 
@@ -507,6 +508,7 @@ class AppServiceProvider extends ServiceProvider
             'plant_head' => [2],
             'listadd' => [2, 5, 6, 8, 9, 11],
             'view_filter' => [2, 6, 7, 8, 9, 10, 11],
+            'supervisor' => [5], 
 
             'fix' => [3], // Normal User
             'verifier' => [6], // Verifier

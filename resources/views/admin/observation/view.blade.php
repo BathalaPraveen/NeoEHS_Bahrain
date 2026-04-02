@@ -354,11 +354,11 @@
                                     <div class="log-section">
                                         <div class="row g-3">
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assignee Name</label>
+                                                <label class="form-label">Assigned To</label>
                                                 <div class="view-data">{{ getUsername($status->fk_obs_assigner_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assignee Role</label>
+                                                <label class="form-label">Assigned Role</label>
                                                 <div class="view-data">{{ getRoleName($status->fk_obs_assigner_role_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
