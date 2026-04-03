@@ -2,60 +2,25 @@
 
 namespace App\Http\Controllers\Carbon_Emission\Emission;
 
-use App\Models\Carbon_Emission\Masters\Carbon_Sub_Category_Data;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Spatie\SimpleExcel\SimpleExcelWriter;
-use Illuminate\Support\Facades\Auth;
-use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
-use App\Models\Carbon_Emission\Masters\Carbon_Subcat_Model;
-use App\Models\Carbon_Emission\Masters\Carbon_Particular_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
-use App\Models\Carbon_Emission\Masters\Carbon_Location_Model;
-use App\Models\Carbon_Emission\Masters\Carbon_Uom_Model;
 use App\Models\Carbon_Emission\Carbon_Usage_Model;
-use Illuminate\Http\JsonResponse;
 use Shuchkin\SimpleXLSXGen;
 use Illuminate\Support\Facades\DB;
-
-
-
-
-use Illuminate\Support\Facades\Session;
 use Exception;
-use DataTables;
 
 class EmissionScope1 extends Controller
 {
-    private $carbon_subcatdata;
-    private $carbon_cat;
-    private $Carbon_Subcat;
-    private $particular;
     private $carbon_country;
-    private $carbon_location;
-    private $carbon_uom;
     private $carbon_usage;
 
-
-    public function __construct(
-        Carbon_Sub_Category_Data $carbon_subcatdata,
-        Carbon_Category_Master $carbon_cat,
-        Carbon_Subcat_Model $Carbon_Subcat,
-        Carbon_Particular_Model $particular,
-        Carbon_Country_Model $carbon_country,
-        Carbon_Location_Model $carbon_location,
-        Carbon_Uom_Model $carbon_uom
-    ) {
-        $this->carbon_subcatdata = $carbon_subcatdata;
-        $this->carbon_cat = $carbon_cat;
-        $this->Carbon_Subcat = $Carbon_Subcat;
-        $this->particular = $particular;
-        $this->carbon_country = $carbon_country;
-        $this->carbon_location = $carbon_location;
-        $this->carbon_uom = $carbon_uom;
+    public function __construct()
+    {
+        $this->carbon_country = new Carbon_Country_Model;
         $this->carbon_usage = new Carbon_Usage_Model;
     }
+
     public function index(Request $request)
     {
         $countryList  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
@@ -64,20 +29,222 @@ class EmissionScope1 extends Controller
         );
         return view('carbon_emission.emission.scope1_list', $data);
     }
+
     public function getScope1EmissionIntensityData(Request $request)
     {
         try {
-            $reportData = $this->carbon_usage->getOverallEmissionReport($request);
+            $reportData = $this->carbon_usage->getScope1EmissionReport($request);
             return view(
                 'carbon_emission.emission.scope1_report_data',
                 compact('reportData')
             )->render();
-
         } catch (\Exception $error) {
             report($error);
             return response()->json([
                 'status' => false,
                 'message' => 'Something went wrong while fetching data.'
+            ], 500);
+        }
+    }
+
+    public function getScope1EmissionIntensityPdf(Request $request)
+    {
+        try {
+            $title = 'Scope 1 Emission Intensity Report';
+
+            $reportData = $this->carbon_usage->getOverallEmissionReport($request);
+
+            if (
+                empty($reportData) ||
+                (
+                    $reportData['net_emission'] == 0 &&
+                    $reportData['total_production'] == 0 &&
+                    $reportData['intensity'] == 0
+                )
+            ) {
+                return redirect()->back()->with('error', 'No data found ');
+            }
+
+            $year = $request->start_date;
+
+            $filters = [
+                'country'   => '',
+                'location'  => '',
+                'fromdate'  => '',
+                'enddate'   => '',
+                'is_exist'  => false,
+            ];
+
+            if (!empty($request->country)) {
+                $country = DB::table(CAR_CONTR_MAS)->where('id', $request->country)->first();
+                if ($country) {
+                    $filters['country'] = $country->country;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if ($request->location == '' || $request->location == 'all') {
+                $filters['location'] = 'Overall Location';
+                $filters['is_exist'] = true;
+            } elseif (!empty($request->location)) {
+                $loc = DB::table(CAR_LOC_MAS)->where('id', $request->location)->first();
+                if ($loc) {
+                    $filters['location'] = $loc->location;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if (!empty($year) && $year != '1') {
+                $filters['fromdate'] = '01-04-' . $year;
+                $filters['enddate']  = '31-03-' . ($year + 1);
+                $filters['is_exist'] = true;
+            }
+
+            $data = [
+                'title'      => $title,
+                'reportData' => $reportData,
+                'filters'    => $filters,
+                'year'       => $year,
+            ];
+
+            $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'margin_left' => 5,
+                'margin_right' => 5,
+                'margin_top' => 5,
+                'margin_bottom' => 5,
+            ];
+
+            $mpdf = new \Mpdf\Mpdf($property);
+
+            $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.1);
+            $mpdf->showWatermarkText = true;
+
+            $view = view('carbon_emission.emission.scope1_pdf', $data);
+            $html = $view->render();
+
+            $mpdf->WriteHTML($html);
+
+            $filename = "Scope1 Emission Intensity Report.pdf";
+            return response($mpdf->Output($filename, 'S'))
+                ->header('Content-Type', 'application/pdf')
+                ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        } catch (\Exception $error) {
+            report($error);
+            return redirect()->back()->with('error', $error->getMessage());
+        }
+    }
+
+    public function getScope1EmissionIntensityExcel(Request $request)
+    {
+        try {
+            $title = 'Scope 1 Emission Intensity Report';
+
+            $reportData = $this->carbon_usage->getOverallEmissionReport($request);
+
+            if (
+                empty($reportData) ||
+                (
+                    $reportData['net_emission'] == 0 &&
+                    $reportData['total_production'] == 0 &&
+                    $reportData['intensity'] == 0
+                )
+            ) {
+                return redirect()->back()->with('error', 'No data found');
+            }
+
+            $year = $request->start_date;
+
+            $filters = [
+                'country'   => '',
+                'location'  => '',
+                'fromdate'  => '',
+                'enddate'   => '',
+                'is_exist'  => false,
+            ];
+
+            if (!empty($request->country)) {
+                $country = DB::table(CAR_CONTR_MAS)->where('id', $request->country)->first();
+                if ($country) {
+                    $filters['country'] = $country->country;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if ($request->location == '' || $request->location == 'all') {
+                $filters['location'] = 'Overall Location';
+                $filters['is_exist'] = true;
+            } elseif (!empty($request->location)) {
+                $loc = DB::table(CAR_LOC_MAS)->where('id', $request->location)->first();
+                if ($loc) {
+                    $filters['location'] = $loc->location;
+                    $filters['is_exist'] = true;
+                }
+            }
+
+            if (!empty($year) && $year != '1') {
+                $filters['fromdate'] = '01-04-' . $year;
+                $filters['enddate']  = '31-03-' . ($year + 1);
+                $filters['is_exist'] = true;
+            }
+
+            $excelData = [];
+
+            $excelData[] = ['<style bgcolor="#BDD7EE">' . $title . '</style>'];
+
+            $excelData[] = [' '];
+
+            if ($filters['is_exist']) {
+                $excelData[] = ['Filter By:'];
+
+                if ($filters['country']) {
+                    $excelData[] = ['Country : ' . $filters['country']];
+                }
+
+                if ($filters['location']) {
+                    $excelData[] = ['Location : ' . $filters['location']];
+                }
+
+                if ($filters['fromdate']) {
+                    $excelData[] = ['Start Date : ' . $filters['fromdate']];
+                }
+
+                if ($filters['enddate']) {
+                    $excelData[] = ['End Date : ' . $filters['enddate']];
+                }
+            }
+
+            $excelData[] = [' '];
+
+            $excelData[] = [
+                '<style bgcolor="#BDD7EE">Data</style>',
+                '<style bgcolor="#BDD7EE">FY ' . $year . ' - ' . ($year + 1) . '</style>'
+            ];
+
+            $excelData[] = [
+                'Net Emission (t CO₂e)',
+                round($reportData['net_emission'], 0)
+            ];
+
+            $excelData[] = [
+                'Total Production (Units)',
+                round($reportData['total_production'], 0)
+            ];
+
+            $excelData[] = [
+                'Emission Intensity (t CO₂e / unit)',
+                round($reportData['intensity'], 2)
+            ];
+
+            $filename = "Scope1 Emission Intensity Report.xlsx";
+
+            return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => $e->getMessage()
             ], 500);
         }
     }

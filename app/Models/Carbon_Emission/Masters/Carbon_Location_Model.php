@@ -162,12 +162,12 @@ class Carbon_Location_Model extends Model
                     ->where('status', '1');
 
         if (!empty($country_id)) {
-            $query->where('fk_country_id', $country_id);
+            $query->where('fk_country_id', decryptId($country_id));
         }
 
         if (!empty($country_id) && !empty($locationId)) {
             $query->orWhere(function ($q) use ($locationId, $country_id) {
-                $q->where('fk_country_id', $country_id)
+                $q->where('fk_country_id', decryptId($country_id))
                 ->where('id', $locationId);
             });
         }
@@ -176,7 +176,7 @@ class Carbon_Location_Model extends Model
         $list = [];
         foreach ($datas as $data) {
             $list[] = [
-                'id' => encryptId($data->id),
+                'id' => $data->id,
                 'name' => $data->location
             ];
         }

@@ -70,9 +70,6 @@
                                             <select name="location" id="location" class=" form-control select2"
                                                 style="width: 100%">
                                                 <option value="none">{{ __('common.select_loc') }}</option>
-                                                <option value=''>Overall Location</option>
-
-
                                             </select>
                                         </div>
                                         <div class="col-md-3 form-input">
@@ -123,12 +120,31 @@
             dropdown.appendChild(option);
         }
 
-        getstateDetailss(1);
     });
 
     $(document).on('change', '#country', function() {
         var country_id = $(this).val();
-        getstateDetailss(country_id);
+        if (country_id) {
+            $.ajax({
+                url: "{{ admin_url('carbon/location/ajax-list') }}/" + country_id + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    $('#location').empty().append('<option value="">Select Location</option>');
+                    $.each(data, function(key, value) {
+                        $('#location').append('<option value="' + value.id + '">' +value
+                            .name + '</option>');
+                    });
+                    $('#location').trigger('change.');
+                },
+                error: function(xhr) {
+                    alert('Error fetching locations. Please try again.');
+                }
+            });
+        } else {
+            $('#location').empty().append('<option value="">Select Location</option>');
+            $('#location').trigger('change.');
+        }
     });
 
     $('#formsearch').submit(function(e) {
@@ -138,11 +154,18 @@
 
 
     $(document).on('click', '#resetform', function() {
+
         $('#country').val('').trigger('change');
-        $('#location').val('none').trigger('change');
+
+        $('#location').html('<option value="">Select Location</option>');
+        $('#location').val('').trigger('change');
+
         $('#start_date').val('1').trigger('change');
 
-        filterDashboard();
+        $('#scope1').addClass('d-none');
+        $('#btnExport').addClass('d-none');
+        $('#pdfExport').addClass('d-none');
+
     });
 
     function filterDashboard() {
@@ -150,7 +173,7 @@
         let location = $("#location").val();
         let start_date = $('#start_date').val();
 
-        if (start_date != '1' && location != 'none') {
+        if (start_date != '1' && location != '') {
             $('#scope1').removeClass('d-none');
             $('#btnExport').removeClass('d-none');
             $('#pdfExport').removeClass('d-none');
@@ -169,6 +192,36 @@
         loadhsebreakdown(country, location, start_date);
     }
 
+    function loadhsebreakdown(country = '', location = '', start_date = '') {
+        var data = {
+            country: country,
+            location: location,
+            start_date: start_date
+        };
+
+        $('#scope1').html('');
+
+        $.ajax({
+            type: 'get',
+            url: "{{ admin_url('carbon/emission/getScope1EmissionIntensityData') }}",
+            data: data,
+            cache: false,
+            success: function(dataAjx) {
+                $('#scope1').html(dataAjx);
+            }
+        });
+    }
+
+    $(document).on('click', '#btnExport', function(e) {
+        e.preventDefault();
+        downloadExcel();
+    });
+
+    $('#pdfExport').click(function(e) {
+        e.preventDefault();
+        downloadPDF();
+    });
+
     function downloadExcel() {
         var country = $('#country').val();
         var location = $('#location').val();
@@ -177,7 +230,7 @@
         $('#btnExport').prop('disabled', true).text('Generating...');
 
         var form = $('<form>', {
-            action: "{{ admin_url('carbon/monthly/scope1_generate_report') }}",
+            action: "{{ admin_url('carbon/emission/getScope1EmissionIntensityExcel') }}",
             method: 'POST',
             target: '_blank'
         });
@@ -215,73 +268,6 @@
         }, 2000);
     }
 
-    function getstateDetailss(country_id) {
-        var country = country_id;
-
-        if (country) {
-            $.ajax({
-                url: "{{ admin_url('carbon/monthly/getstatelocation') }}/" + country,
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    console.log(data);
-
-                    $('#location').empty().append(
-                        '<option value="none">Select Location</option>' +
-                        '<option value="">Overall Location</option>'
-                    );
-
-                    $.each(data.countryList, function(key, value) {
-                        $('#location').append(
-                            '<option value="' + value.id + '">' + value.location + '</option>'
-                        );
-                    });
-
-                    $('#location').trigger('change');
-                },
-                error: function(xhr) {
-                    alert('Error fetching Location. Please try again.');
-                }
-            });
-        } else {
-            $('#location').empty().append(
-                '<option value="none">Select Location</option>' +
-                '<option value="">Overall Location</option>'
-            );
-            $('#location').trigger('change');
-        }
-    }
-
-    function loadhsebreakdown(country = '', location = '', start_date = '') {
-        var data = {
-            country: country,
-            location: location,
-            start_date: start_date
-        };
-
-        $('#scope1').html('');
-
-        $.ajax({
-            type: 'get',
-            url: "{{ admin_url('carbon/emission/getScope1EmissionIntensityData') }}",
-            data: data,
-            cache: false,
-            success: function(dataAjx) {
-                $('#scope1').html(dataAjx);
-            }
-        });
-    }
-
-    $(document).on('click', '#btnExport', function(e) {
-        e.preventDefault();
-        downloadExcel();
-    });
-
-    $('#pdfExport').click(function(e) {
-        e.preventDefault();
-        downloadPDF();
-    });
-
     function downloadPDF() {
         var country = $('#country').val();
         var location = $('#location').val();
@@ -290,7 +276,7 @@
         $('#btnExport').prop('disabled', true).text('Generating...');
 
         var form = $('<form>', {
-            action: "{{ admin_url('carbon/monthly/scope1printPdf') }}",
+            action: "{{ admin_url('carbon/emission/getScope1EmissionIntensityPDF') }}",
             method: 'POST',
             target: '_blank'
         });
