@@ -95,16 +95,13 @@
                                                         class="form-control" placeholder="Select Month" readonly>
                                                 </div>
                                             </div>
-
                                         </div>
                                     </div>
-
                                     <div>
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
                                                 style="color:white; font-size:18px;" id="card-header-box">Usage
                                                 Details</label>
-
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">Category</label>

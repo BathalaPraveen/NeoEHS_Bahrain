@@ -56,6 +56,8 @@ class Carbon_Usage_Controller extends Controller
             $data = array(
                 'country' =>  $country,
                 'categoryList' =>  $categoryList,
+                'dashboardyear' => $request->get('year'),
+                'dashboardcategory' => $request->get('category_id'),
             );
         }
         return view('carbon_emission.usage.list', $data);

@@ -100,6 +100,15 @@ class Carbon_Usage_Model extends Model
         if (!empty($request->subcategorydata)) {
             $query->where(CAR_USA_MAIN . '.subcategorydata_id', decryptId($request->subcategorydata));
         }
+        if (!empty($request->dashboard_year)) {
+            $query->whereRaw("SUBSTRING_INDEX(month, ' ', -1) = ?", [$request->dashboard_year]);
+        }
+        if (!empty($request->dashboard_category)) {
+            $query->where(CAR_USA_MAIN . '.category_id', $request->dashboard_category);
+        }
+
+
+
         $org_total_counts = $query->count();
         $query->orderBy(CAR_USA_MAIN . '.id', 'DESC');
         if ($request->length != -1) {
@@ -206,6 +215,12 @@ class Carbon_Usage_Model extends Model
               if (!empty($request->subcategorydata)) {
                 $query->where('subcategorydata_id', decryptId($request->subcategorydata));
             }
+            if (!empty($request->dashboard_year)) {
+                $query->whereRaw("SUBSTRING_INDEX(month, ' ', -1) = ?", [$request->dashboard_year]);
+            }
+            if (!empty($request->dashboard_category)) {
+                $query->where(CAR_USA_MAIN . '.category_id', $request->dashboard_category);
+            }
             $query->orderBy(CAR_USA_MAIN . '.id', 'DESC');
             return $query->get();
         } catch (Exception $e) {
@@ -213,6 +228,143 @@ class Carbon_Usage_Model extends Model
             return collect([]);
         }
     }
+public function getEmissionYearwise($year = null)
+{
+    $query = self::query()
+        ->where('status', '1')
+        ->where('trash', 'NO');
+
+    if (!empty($year)) {
+        $query->whereRaw("SUBSTRING_INDEX(month, ' ', -1) = ?", [$year]);
+    }
+
+    return $query->select(
+            DB::raw("SUBSTRING_INDEX(month, ' ', -1) as year"),
+            DB::raw('SUM(overall_result) as total')
+        )
+        ->groupBy(DB::raw("SUBSTRING_INDEX(month, ' ', -1)"))
+        ->orderBy(DB::raw("SUBSTRING_INDEX(month, ' ', -1)"))
+        ->get();
+}
+
+public function getEmissionCategorywise($year = null)
+{
+    $table = self::getTable(); // carbon_usage_master
+
+    $query = self::query()
+        ->leftJoin(CAR_CAT_MAS, CAR_CAT_MAS . '.id', '=', $table . '.category_id')
+        ->where($table . '.status', '1')
+        ->where($table . '.trash', 'NO');
+
+    // 👉 Filter by year from "March 2026"
+    if (!empty($year)) {
+        $query->whereRaw("SUBSTRING_INDEX($table.month, ' ', -1) = ?", [$year]);
+    }
+
+    return $query->select(
+            CAR_CAT_MAS . '.id as category_id',
+            CAR_CAT_MAS . '.category as category_name',
+            DB::raw("SUM($table.overall_result) as total")
+        )
+        ->groupBy(CAR_CAT_MAS . '.id', CAR_CAT_MAS . '.category')
+        ->orderBy(CAR_CAT_MAS . '.category')
+        ->get();
+}
+
+
+public function getGHGTable($year = null)
+{
+    $table = self::getTable();
+
+    $query = self::query()
+        ->leftJoin(CAR_CAT_MAS, CAR_CAT_MAS . '.id', '=', $table . '.category_id')
+        ->leftJoin(CAR_LOC_MAS, CAR_LOC_MAS . '.id', '=', $table . '.state_id')
+        ->where($table . '.status', '1')
+        ->where($table . '.trash', 'NO');
+
+    // 👉 Year filter
+    if (!empty($year)) {
+        $query->whereRaw("SUBSTRING_INDEX($table.month, ' ', -1) = ?", [$year]);
+    }
+
+    return $query->select(
+            CAR_CAT_MAS . '.category as category_name',
+            CAR_LOC_MAS . '.location',
+            DB::raw("SUM($table.overall_result) as total")
+        )
+        ->groupBy(CAR_CAT_MAS . '.category', CAR_LOC_MAS . '.location')
+        ->orderBy(CAR_CAT_MAS . '.category')
+        ->get();
+}
+
+
+public function getScopeWiseBreakdown($year = null)
+{
+    $table = self::getTable(); // carbon_usage_master
+
+    $query = self::query()
+        ->leftJoin(CAR_CAT_MAS, CAR_CAT_MAS . '.id', '=', $table . '.category_id')
+        ->leftJoin(CAR_PAT_MAS, CAR_PAT_MAS . '.id', '=', $table . '.particular') // ✅ correct join
+        ->where($table . '.status', '1')
+        ->where($table . '.trash', 'NO');
+
+    // 👉 Year filter from "March 2026"
+    if (!empty($year)) {
+        $query->whereRaw("SUBSTRING_INDEX($table.month, ' ', -1) = ?", [$year]);
+    }
+
+    return $query->select(
+            CAR_CAT_MAS . '.category as scope',           // Scope 1,2,3
+            CAR_PAT_MAS . '.particular as emission_source',     // ✅ Particular name
+            DB::raw("'tCO2e' as unit"),
+            DB::raw("SUM($table.overall_result) as total")
+        )
+        ->groupBy(
+            CAR_CAT_MAS . '.category',
+            CAR_PAT_MAS . '.particular'
+        )
+        ->orderBy(CAR_CAT_MAS . '.category')
+        ->get();
+}
+
+
+
+public function getEmissionIntensity($year = null)
+{
+    $table = self::getTable();
+
+    $query = self::query()
+        ->leftJoin(CAR_LOC_MAS, CAR_LOC_MAS . '.id', '=', $table . '.state_id')
+        ->leftJoin(CAR_PRO_MAS, CAR_PRO_MAS . '.location_id', '=', $table . '.state_id')
+        ->where($table . '.status', '1')
+        ->where($table . '.trash', 'NO')
+        ->where(CAR_PRO_MAS . '.status', '1')
+        ->where(CAR_PRO_MAS . '.trash', 'NO');
+
+    // 👉 Year filter
+    if (!empty($year)) {
+        $query->whereRaw("SUBSTRING_INDEX($table.month, ' ', -1) = ?", [$year]);
+        $query->where(CAR_PRO_MAS . '.year', $year);
+    }
+
+    return $query->select(
+            CAR_LOC_MAS . '.location',
+
+            // Scope 1 + 2
+            DB::raw("SUM(CASE WHEN category_id IN (1,2) THEN $table.overall_result ELSE 0 END) as scope12"),
+
+            // Scope 3
+            DB::raw("SUM(CASE WHEN category_id = 3 THEN $table.overall_result ELSE 0 END) as scope3"),
+
+            // Total emission
+            DB::raw("SUM($table.overall_result) as total_emission"),
+
+            // Production
+            DB::raw("MAX(" . CAR_PRO_MAS . ".total_production) as production")
+        )
+        ->groupBy(CAR_LOC_MAS . '.location')
+        ->get();
+}
 
     protected static function booted()
     {

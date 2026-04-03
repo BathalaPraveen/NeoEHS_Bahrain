@@ -62,6 +62,7 @@ use App\Http\Controllers\Carbon_Emission\MonthlyReport\{Montly_Report_Controller
 use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController,LCA_Report_Controller};
 use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller,Carbon_SubCategory_Data_Controller,Carbon_Production_Controller};
 use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
+use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 
 
 Route::get('cache', function () {
@@ -2079,6 +2080,16 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/monthly/getscope3data', [Montly_Report_Controller::class, 'getscope3data']);
                 Route::post('/monthly/scope3_generate_report', [Montly_Report_Controller::class, 'scope3_generate_report']);
                 Route::post('/monthly/scope3printPdf', [Montly_Report_Controller::class, 'scope3MonthlyPdf']);
+
+
+                Route::get('/dashboard', [Carbon_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
+                Route::get('/dashboard/CarbonDisplayCardDashboard', [Carbon_Dashboard_Controller::class, 'carbonDisplayCardDashboard']);
+                Route::get('/dashboard/ProductYearBarchat', [Carbon_Dashboard_Controller::class, 'ProductYearchart']);
+                Route::get('/dashboard/EmissionYearBarchat', [Carbon_Dashboard_Controller::class, 'EmissionYearchart']);
+                Route::get('/dashboard/EmissionCategoryChart', [Carbon_Dashboard_Controller::class, 'EmissionCategoryChart']);
+                Route::get('/dashboard/GHGTable', [Carbon_Dashboard_Controller::class, 'GHGTable']);
+                Route::get('/dashboard/ScopeBreakdownTable', [Carbon_Dashboard_Controller::class, 'ScopeBreakdownTable']);
+                Route::get('/dashboard/EmissionIntensityTable', [Carbon_Dashboard_Controller::class, 'EmissionIntensityTable']);
             });
         });
     });

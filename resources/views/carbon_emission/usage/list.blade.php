@@ -35,6 +35,10 @@
                             </div>
                         </div>
                     </div>
+                     <input type="hidden" class="" name="dashboard_year" id="dashboard_year"
+                                value="{{ $dashboardyear }}">
+                    <input type="hidden" class="" name="dashboard_category" id="dashboard_category"
+                                value="{{ $dashboardcategory }}">
                     <div class="card">
                         <div id="search" class="collapse">
                             <form action="" id="formsearch" class="filter_form">
@@ -271,6 +275,8 @@
                         d.subcategorydata = $('#subcategorydata').val();
                         d.country = $('#country').val();
                         d.carbon_location = $('#carbon_location').val();
+                        d.dashboard_year = $('#dashboard_year').val();
+                        d.dashboard_category = $('#dashboard_category').val();
                     }
                 },
                 columns: [{
@@ -345,6 +351,8 @@
                                     var category = $('#category').val();
                                     var subcategory = $('#subcategory').val();
                                     var subcategorydata = $('#subcategorydata').val();
+                                    var dashboard_year = $('#dashboard_year').val();
+                                    var dashboard_category = $('#dashboard_category').val();
 
 
                                     $(".dt-button").removeClass('processing');
@@ -356,6 +364,8 @@
                                         '&carbon_location=' + encodeURIComponent(carbon_location) +
                                         '&category=' + encodeURIComponent(category) +
                                         '&subcategory=' + encodeURIComponent(subcategory) +
+                                        '&dashboard_year=' + encodeURIComponent(dashboard_year) +
+                                        '&dashboard_category=' + encodeURIComponent(dashboard_category) +
                                         '&subcategorydata=' + encodeURIComponent(subcategorydata);
                                 }
                             },
@@ -369,6 +379,8 @@
                                     var category = $('#category').val();
                                     var subcategory = $('#subcategory').val();
                                     var subcategorydata = $('#subcategorydata').val();
+                                    var dashboard_year = $('#dashboard_year').val();
+                                    var dashboard_category = $('#dashboard_category').val();
                                     $('body').click();
                                     window.location.href =
                                         "{{ admin_url('carbon/usage/export/excel') }}" +
@@ -377,6 +389,8 @@
                                         '&carbon_location=' + encodeURIComponent(carbon_location) +
                                         '&category=' + encodeURIComponent(category) +
                                         '&subcategory=' + encodeURIComponent(subcategory) +
+                                        '&dashboard_year=' + encodeURIComponent(dashboard_year) +
+                                        '&dashboard_category=' + encodeURIComponent(dashboard_category) +
                                         '&subcategorydata=' + encodeURIComponent(subcategorydata);
 
                                 }

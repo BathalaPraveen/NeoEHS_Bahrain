@@ -62,6 +62,7 @@ class Carbon_Production_Controller extends Controller
             $data = array(
                 'delete_url' =>  admin_url('carbon/production/delete'),
                 'countries' =>  $country,
+                'dashboardyear' => $request->get('year'),
             );
         }
         return view('carbon_emission.master.production.list', $data);
