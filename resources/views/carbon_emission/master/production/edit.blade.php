@@ -129,51 +129,74 @@
         $(document).ready(function() {
             $('#resetform').on('click', function(e) {
                 e.preventDefault();
-                production.reload();
+                location.reload();
             });
         });
         $(document).ready(function() {
-                var initialCountryId = $('#country').val();
-                var preselectedLocationId = "{{ encryptId($production_data->location_id) ?? '0' }}";
-                if (initialCountryId) {
-                    fetchLocations(initialCountryId, preselectedLocationId, function() {
-                        var carbon_location = preselectedLocationId;
-                    });
-                }
-                $('#country').on('change', function() {
-                    var country = $(this).val();
-                    if (country) {
-                        fetchLocations(country, preselectedLocationId, function() {
-                            $('#carbon_location').trigger('change');
-                        });
-                    }
-                });
-                function fetchLocations(country, preselectedLocationId, callback) {
-                    if (country) {
-                        $.ajax({
-                            url: "{{ admin_url('carbon/location/ajax-list/') }}" + country + '/' +
-                                preselectedLocationId,
-                            type: 'GET',
-                            dataType: 'json',
-                            success: function(data) {
-                                $('#carbon_location').empty().append(
-                                    '<option value="">Select Location</option>');
-                                $.each(data, function(key, value) {
-                                    var selected = (value.id == preselectedLocationId) ?
-                                        'selected' : '';
-                                    $('#carbon_location').append('<option value="' + value
-                                        .id + '" ' + selected + '>' + value.name +
-                                        '</option>');
-                                });
-                                $('#carbon_location').val(preselectedLocationId).trigger(
-                                'change');
-                            }
-                        });
-                    } else {
-                        $('#carbon_location').empty().append('<option value="">Select Location</option>');
-                    }
+            var initialCountryId = $('#country').val();
+            var preselectedLocationId = "{{ $production_data->location_id ?? '0' }}";
+
+            if (initialCountryId) {
+                $('#carbon_location').empty()
+                    .append('<option value="">Select Location</option>')
+                    .trigger('change')
+                    .prop('disabled', true);
+
+                fetchLocations(initialCountryId, preselectedLocationId);
+            }
+
+            $('#country').on('change', function() {
+                var country = $(this).val();
+
+                $('#carbon_location').empty()
+                    .append('<option value="">Select Location</option>')
+                    .trigger('change');
+
+                if (country) {
+                    $('#carbon_location').empty()
+                        .append('<option value="">Select Location</option>')
+                        .trigger('change')
+                        .prop('disabled', true);
+
+                    fetchLocations(country, '0');
                 }
             });
+
+            function fetchLocations(country, selectedId) {
+                if (!country) return;
+
+                $.ajax({
+                    url: "{{ admin_url('carbon/location/ajax-list/') }}" + country + '/' + selectedId,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#carbon_location').empty()
+                            .append('<option value="">Select Location</option>');
+
+                        $.each(data, function(key, value) {
+                            var isSelected = (selectedId && selectedId != '0' && value.id == selectedId) ? 'selected' : '';
+                            $('#carbon_location').append(
+                                '<option value="' + value.id + '" ' + isSelected + '>' + value.name + '</option>'
+                            );
+                        });
+
+                        if (selectedId && selectedId != '0') {
+                            $('#carbon_location').val(selectedId);
+                        } else {
+                            $('#carbon_location').val('');
+                        }
+
+                        $('#carbon_location').prop('disabled', false).trigger('change');
+                    },
+                    error: function() {
+                        $('#carbon_location').empty()
+                            .append('<option value="">Select Location</option>')
+                            .prop('disabled', false)
+                            .trigger('change');
+                    }
+                });
+            }
+        });
 
         var selectedyear = "{{ $production_data->year ?? '' }}";
 
@@ -208,6 +231,25 @@
                     },
                     year: {
                         required: true,
+                        remote: {
+                            url: "{{ admin_url('carbon/production/check-unique') }}",
+                            type: "post",
+                            data: {
+                                country: function() {
+                                    return $('#country').val();
+                                },
+                                carbon_location: function() {
+                                    return $('#carbon_location').val();
+                                },
+                                year: function() {
+                                    return $('#year').val();
+                                },
+                                id: function() {
+                                    return $('#production_id').val(); // hidden input for edit
+                                },
+                                _token: "{{ csrf_token() }}"
+                            }
+                        }
                     },
                     production: {
                         required: true,
@@ -222,6 +264,7 @@
                     },
                     year: {
                         required: "Year is required",
+                        remote: "This record already exists for selected Country, Location and Year"
                     },
                     production: {
                         required: "Production is required",
@@ -257,7 +300,9 @@
                     }
                 }
             });
-
+            $('#country, #carbon_location, #year').on('change', function () {
+                $('#year').valid();
+            });
         });
     </script>
 @endpush

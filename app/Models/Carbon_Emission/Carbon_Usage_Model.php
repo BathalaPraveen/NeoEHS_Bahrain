@@ -366,6 +366,390 @@ public function getEmissionIntensity($year = null)
         ->get();
 }
 
+    public function getsubcatdata($subcat_id)
+    {
+        $subcatid = is_array($subcat_id) ? $subcat_id : [$subcat_id];
+        return $this->whereIn('id', $subcatid)
+                ->pluck('subcategory')
+                ->unique()
+                ->implode(', ');
+    }
+
+    public function getScope1EmissionReport($request)
+    {
+        try {
+
+            $country_id  = $request->country;
+            $state_value = $request->location;
+            $year        = $request->start_date;
+
+            $state_id = (empty($state_value) || $state_value == 'all') ? null : $state_value;
+
+            $from_date_sql = null;
+            $to_date_sql   = null;
+
+            if (!empty($year) && $year != '1') {
+                $from_date_sql = Carbon::createFromFormat('Y', $year)->setMonth(4)->setDay(1)->format('Y-m-d');
+                $to_date_sql   = Carbon::createFromFormat('Y', $year + 1)->setMonth(3)->setDay(31)->format('Y-m-d');
+            }
+
+            $emissionQuery = $this->selectRaw('SUM(overall_result) as total_emission')
+                ->where('status', '1')
+                ->where('category_id', '1');
+
+            if (!empty($country_id)) {
+                $emissionQuery->where('country_id', $country_id);
+            }
+
+            if (!empty($state_id)) {
+                $emissionQuery->where('state_id', $state_id);
+            }
+
+            if (!empty($from_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", 1), "%d-%m-%Y") >= ?',
+                    [$from_date_sql]
+                );
+            }
+
+            if (!empty($to_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", -1), "%d-%m-%Y") <= ?',
+                    [$to_date_sql]
+                );
+            }
+
+            $totalEmission = $emissionQuery->value('total_emission') ?? 0;
+
+            $productionQuery = DB::table(CAR_PRO_MAS)
+                ->selectRaw('SUM(total_production) as total_production')
+                ->where('year', $year)
+                ->where('status', '1');
+
+            if (!empty($country_id)) {
+                $productionQuery->where('country_id', $country_id);
+            }
+            if (!empty($state_id)) {
+                $productionQuery->where('location_id', $state_id);
+            }
+            $totalProduction = $productionQuery->value('total_production') ?? 0;
+
+            $intensity = ($totalProduction > 0)
+                ? round($totalEmission / $totalProduction, 2)
+                : 0;
+
+            return [
+                'net_emission'      => round($totalEmission, 0),
+                'total_production'  => round($totalProduction, 0),
+                'intensity'         => $intensity
+            ];
+
+        } catch (\Exception $e) {
+            dd($e);
+            \Log::error('Error in getOverallEmissionReport: ' . $e->getMessage());
+            return [];
+        }
+    }
+    public function getScope2EmissionReport($request)
+    {
+        try {
+
+            $country_id  = $request->country;
+            $state_value = $request->location;
+            $year        = $request->start_date;
+
+            $state_id = (empty($state_value) || $state_value == 'all') ? null : $state_value;
+
+            $from_date_sql = null;
+            $to_date_sql   = null;
+
+            if (!empty($year) && $year != '1') {
+                $from_date_sql = Carbon::createFromFormat('Y', $year)->setMonth(4)->setDay(1)->format('Y-m-d');
+                $to_date_sql   = Carbon::createFromFormat('Y', $year + 1)->setMonth(3)->setDay(31)->format('Y-m-d');
+            }
+
+            $emissionQuery = $this->selectRaw('SUM(overall_result) as total_emission')
+                ->where('status', '1')
+                ->where('category_id', '2');
+
+            if (!empty($country_id)) {
+                $emissionQuery->where('country_id', $country_id);
+            }
+
+            if (!empty($state_id)) {
+                $emissionQuery->where('state_id', $state_id);
+            }
+
+            if (!empty($from_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", 1), "%d-%m-%Y") >= ?',
+                    [$from_date_sql]
+                );
+            }
+
+            if (!empty($to_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", -1), "%d-%m-%Y") <= ?',
+                    [$to_date_sql]
+                );
+            }
+
+            $totalEmission = $emissionQuery->value('total_emission') ?? 0;
+
+            $productionQuery = DB::table(CAR_PRO_MAS)
+                ->selectRaw('SUM(total_production) as total_production')
+                ->where('year', $year)
+                ->where('status', '1');
+
+            if (!empty($country_id)) {
+                $productionQuery->where('country_id', $country_id);
+            }
+            if (!empty($state_id)) {
+                $productionQuery->where('location_id', $state_id);
+            }
+            $totalProduction = $productionQuery->value('total_production') ?? 0;
+
+            $intensity = ($totalProduction > 0)
+                ? round($totalEmission / $totalProduction, 2)
+                : 0;
+
+            return [
+                'net_emission'      => round($totalEmission, 0),
+                'total_production'  => round($totalProduction, 0),
+                'intensity'         => $intensity
+            ];
+
+        } catch (\Exception $e) {
+            dd($e);
+            \Log::error('Error in getOverallEmissionReport: ' . $e->getMessage());
+            return [];
+        }
+    }
+    public function getScope3EmissionReport($request)
+    {
+        try {
+
+            $country_id  = $request->country;
+            $state_value = $request->location;
+            $year        = $request->start_date;
+
+            $state_id = (empty($state_value) || $state_value == 'all') ? null : $state_value;
+
+            $from_date_sql = null;
+            $to_date_sql   = null;
+
+            if (!empty($year) && $year != '1') {
+                $from_date_sql = Carbon::createFromFormat('Y', $year)->setMonth(4)->setDay(1)->format('Y-m-d');
+                $to_date_sql   = Carbon::createFromFormat('Y', $year + 1)->setMonth(3)->setDay(31)->format('Y-m-d');
+            }
+
+            $emissionQuery = $this->selectRaw('SUM(overall_result) as total_emission')
+                ->where('status', '1')
+                ->where('category_id', '3');
+
+            if (!empty($country_id)) {
+                $emissionQuery->where('country_id', $country_id);
+            }
+
+            if (!empty($state_id)) {
+                $emissionQuery->where('state_id', $state_id);
+            }
+
+            if (!empty($from_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", 1), "%d-%m-%Y") >= ?',
+                    [$from_date_sql]
+                );
+            }
+
+            if (!empty($to_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", -1), "%d-%m-%Y") <= ?',
+                    [$to_date_sql]
+                );
+            }
+
+            $totalEmission = $emissionQuery->value('total_emission') ?? 0;
+
+            $productionQuery = DB::table(CAR_PRO_MAS)
+                ->selectRaw('SUM(total_production) as total_production')
+                ->where('year', $year)
+                ->where('status', '1');
+
+            if (!empty($country_id)) {
+                $productionQuery->where('country_id', $country_id);
+            }
+            if (!empty($state_id)) {
+                $productionQuery->where('location_id', $state_id);
+            }
+            $totalProduction = $productionQuery->value('total_production') ?? 0;
+
+            $intensity = ($totalProduction > 0)
+                ? round($totalEmission / $totalProduction, 2)
+                : 0;
+
+            return [
+                'net_emission'      => round($totalEmission, 0),
+                'total_production'  => round($totalProduction, 0),
+                'intensity'         => $intensity
+            ];
+
+        } catch (\Exception $e) {
+            dd($e);
+            \Log::error('Error in getOverallEmissionReport: ' . $e->getMessage());
+            return [];
+        }
+    }
+    public function getScope1and2EmissionReport($request)
+    {
+        try {
+
+            $country_id  = $request->country;
+            $state_value = $request->location;
+            $year        = $request->start_date;
+
+            $state_id = (empty($state_value) || $state_value == 'all') ? null : $state_value;
+
+            $from_date_sql = null;
+            $to_date_sql   = null;
+
+            if (!empty($year) && $year != '1') {
+                $from_date_sql = Carbon::createFromFormat('Y', $year)->setMonth(4)->setDay(1)->format('Y-m-d');
+                $to_date_sql   = Carbon::createFromFormat('Y', $year + 1)->setMonth(3)->setDay(31)->format('Y-m-d');
+            }
+
+            $emissionQuery = $this->selectRaw('SUM(overall_result) as total_emission')
+                ->where('status', '1')
+                ->whereIn('category_id', [1, 2]);
+
+            if (!empty($country_id)) {
+                $emissionQuery->where('country_id', $country_id);
+            }
+
+            if (!empty($state_id)) {
+                $emissionQuery->where('state_id', $state_id);
+            }
+
+            if (!empty($from_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", 1), "%d-%m-%Y") >= ?',
+                    [$from_date_sql]
+                );
+            }
+
+            if (!empty($to_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", -1), "%d-%m-%Y") <= ?',
+                    [$to_date_sql]
+                );
+            }
+
+            $totalEmission = $emissionQuery->value('total_emission') ?? 0;
+
+            $productionQuery = DB::table(CAR_PRO_MAS)
+                ->selectRaw('SUM(total_production) as total_production')
+                ->where('year', $year)
+                ->where('status', '1');
+
+            if (!empty($country_id)) {
+                $productionQuery->where('country_id', $country_id);
+            }
+            if (!empty($state_id)) {
+                $productionQuery->where('location_id', $state_id);
+            }
+            $totalProduction = $productionQuery->value('total_production') ?? 0;
+
+            $intensity = ($totalProduction > 0)
+                ? round($totalEmission / $totalProduction, 2)
+                : 0;
+
+            return [
+                'net_emission'      => round($totalEmission, 0),
+                'total_production'  => round($totalProduction, 0),
+                'intensity'         => $intensity
+            ];
+
+        } catch (\Exception $e) {
+            dd($e);
+            \Log::error('Error in getOverallEmissionReport: ' . $e->getMessage());
+            return [];
+        }
+    }
+    public function getScope1and2and3EmissionReport($request)
+    {
+        try {
+
+            $country_id  = $request->country;
+            $state_value = $request->location;
+            $year        = $request->start_date;
+
+            $state_id = (empty($state_value) || $state_value == 'all') ? null : $state_value;
+
+            $from_date_sql = null;
+            $to_date_sql   = null;
+
+            if (!empty($year) && $year != '1') {
+                $from_date_sql = Carbon::createFromFormat('Y', $year)->setMonth(4)->setDay(1)->format('Y-m-d');
+                $to_date_sql   = Carbon::createFromFormat('Y', $year + 1)->setMonth(3)->setDay(31)->format('Y-m-d');
+            }
+
+            $emissionQuery = $this->selectRaw('SUM(overall_result) as total_emission')
+                ->where('status', '1')
+                ->whereIn('category_id', [1, 2, 3]);
+
+            if (!empty($country_id)) {
+                $emissionQuery->where('country_id', $country_id);
+            }
+
+            if (!empty($state_id)) {
+                $emissionQuery->where('state_id', $state_id);
+            }
+
+            if (!empty($from_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", 1), "%d-%m-%Y") >= ?',
+                    [$from_date_sql]
+                );
+            }
+
+            if (!empty($to_date_sql)) {
+                $emissionQuery->whereRaw(
+                    'STR_TO_DATE(SUBSTRING_INDEX(from_date, " to ", -1), "%d-%m-%Y") <= ?',
+                    [$to_date_sql]
+                );
+            }
+
+            $totalEmission = $emissionQuery->value('total_emission') ?? 0;
+
+            $productionQuery = DB::table(CAR_PRO_MAS)
+                ->selectRaw('SUM(total_production) as total_production')
+                ->where('year', $year)
+                ->where('status', '1');
+
+            if (!empty($country_id)) {
+                $productionQuery->where('country_id', $country_id);
+            }
+            if (!empty($state_id)) {
+                $productionQuery->where('location_id', $state_id);
+            }
+            $totalProduction = $productionQuery->value('total_production') ?? 0;
+
+            $intensity = ($totalProduction > 0)
+                ? round($totalEmission / $totalProduction, 2)
+                : 0;
+
+            return [
+                'net_emission'      => round($totalEmission, 0),
+                'total_production'  => round($totalProduction, 0),
+                'intensity'         => $intensity
+            ];
+
+        } catch (\Exception $e) {
+            dd($e);
+            \Log::error('Error in getOverallEmissionReport: ' . $e->getMessage());
+            return [];
+        }
+    }
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(CAR_USA_MAIN));

@@ -1044,4 +1044,6 @@ class Carbon_Particular_Model extends Model
             return [];
         }
     }
+
+    
 }

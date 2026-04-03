@@ -63,6 +63,8 @@ use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,Pr
 use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller,Carbon_SubCategory_Data_Controller,Carbon_Production_Controller};
 use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
+use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
+
 
 
 Route::get('cache', function () {
@@ -1996,6 +1998,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/production/delete',  [Carbon_Production_Controller::class, 'Production_Delete']);
                 Route::get('/production/export/pdf', [Carbon_Production_Controller::class, 'Production_ExportPdf']);
                 Route::get('/production/export/excel', [Carbon_Production_Controller::class, 'Production_ExportExcel']);
+                Route::post('production/check-unique', [Carbon_Production_Controller::class, 'checkProductionUnique']);
 
                 //LCA
                 Route::get('/lca/uom/list', [Carbon_LcaUom_Controller::class, 'index']);
@@ -2090,6 +2093,35 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/dashboard/GHGTable', [Carbon_Dashboard_Controller::class, 'GHGTable']);
                 Route::get('/dashboard/ScopeBreakdownTable', [Carbon_Dashboard_Controller::class, 'ScopeBreakdownTable']);
                 Route::get('/dashboard/EmissionIntensityTable', [Carbon_Dashboard_Controller::class, 'EmissionIntensityTable']);
+
+                //Emission
+                //Scope1
+                Route::get('emission/scope1/list', [EmissionScope1::class, 'index']);
+                Route::get('emission/getScope1EmissionIntensityData', [EmissionScope1::class, 'getScope1EmissionIntensityData']);
+                Route::post('emission/getScope1EmissionIntensityPDF', [EmissionScope1::class, 'getScope1EmissionIntensityPDF']);
+                Route::post('emission/getScope1EmissionIntensityExcel', [EmissionScope1::class, 'getScope1EmissionIntensityExcel']);
+                //Scope2
+                Route::get('emission/scope2/list', [EmissionScope2::class, 'index']);
+                Route::get('emission/getScope2EmissionIntensityData', [EmissionScope2::class, 'getScope2EmissionIntensityData']);
+                Route::post('emission/getScope2EmissionIntensityPDF', [EmissionScope2::class, 'getScope2EmissionIntensityPDF']);
+                Route::post('emission/getScope2EmissionIntensityExcel', [EmissionScope2::class, 'getScope2EmissionIntensityExcel']);
+                //Scope3
+                Route::get('emission/scope3/list', [EmissionScope3::class, 'index']);
+                Route::get('emission/getScope3EmissionIntensityData', [EmissionScope3::class, 'getScope3EmissionIntensityData']);
+                Route::post('emission/getScope3EmissionIntensityPDF', [EmissionScope3::class, 'getScope3EmissionIntensityPDF']);
+                Route::post('emission/getScope3EmissionIntensityExcel', [EmissionScope3::class, 'getScope3EmissionIntensityExcel']);
+                //Scope1and2
+                Route::get('emission/scope1and2/list', [EmissionScope1and2::class, 'index']);
+                Route::get('emission/getScope1and2EmissionIntensityData', [EmissionScope1and2::class, 'getScope1and2EmissionIntensityData']);
+                Route::post('emission/getScope1and2EmissionIntensityPDF', [EmissionScope1and2::class, 'getScope1and2EmissionIntensityPDF']);
+                Route::post('emission/getScope1and2EmissionIntensityExcel', [EmissionScope1and2::class, 'getScope1and2EmissionIntensityExcel']);
+                //Scope1and2and3
+                Route::get('emission/scope1and2and3/list', [EmissionScope1and2and3::class, 'index']);
+                Route::get('emission/getScope1and2and3EmissionIntensityData', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityData']);
+                Route::post('emission/getScope1and2and3EmissionIntensityPDF', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityPDF']);
+                Route::post('emission/getScope1and2and3EmissionIntensityExcel', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityExcel']);
+
+
             });
         });
     });
