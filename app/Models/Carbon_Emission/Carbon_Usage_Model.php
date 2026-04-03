@@ -74,12 +74,31 @@ class Carbon_Usage_Model extends Model
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
-                // $query->orWhere(CAR_LCA_PRO_MAS . '.product', 'LIKE', '%' . $search . '%')
-                //     ->orWhere(CAR_LCA_UOM_MAS . '.uom', 'LIKE', '%' . $search . '%')
-                //     ->orWhere(CAR_LCA_REP . '.footprint', 'LIKE', '%' . $search . '%')
-                //    ->orWhere(CAR_LCA_REP . '.year', (int) filter_var($search, FILTER_SANITIZE_NUMBER_INT));
+                $query->orWhere(CAR_CAT_MAS . '.category', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_SUBCAT_MAS . '.subcategory', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_SUBDATA_MAS . '.subcategorydata', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_CONTR_MAS . '.country', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_LOC_MAS . '.location', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_PAT_MAS . '.particular', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_USA_MAIN . '.usage_number', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_USA_MAIN . '.ef_value', 'LIKE', '%' . $search . '%');
             });
             $query->orWhereDate(CAR_USA_MAIN . '.created_at', DBdatetimeformat($search));
+        }
+        if (!empty($request->country)) {
+            $query->where(CAR_USA_MAIN . '.country_id', decryptId($request->country));
+        }
+        if (!empty($request->carbon_location)) {
+            $query->where(CAR_USA_MAIN . '.state_id', decryptId($request->carbon_location));
+        }
+        if (!empty($request->category)) {
+            $query->where(CAR_USA_MAIN . '.category_id', decryptId($request->category));
+        }
+        if (!empty($request->subcategory)) {
+            $query->where(CAR_USA_MAIN . '.subcategory_id', decryptId($request->subcategory));
+        }
+        if (!empty($request->subcategorydata)) {
+            $query->where(CAR_USA_MAIN . '.subcategorydata_id', decryptId($request->subcategorydata));
         }
         $org_total_counts = $query->count();
         $query->orderBy(CAR_USA_MAIN . '.id', 'DESC');
@@ -135,101 +154,66 @@ class Carbon_Usage_Model extends Model
         ];
         $this->create($insert_array);
     }
-    // public function updates()
-    // {
-    //     $request = request();
-    //     $country = decryptId($request->country);
-    //     $location = decryptId($request->carbon_location);
-    //     $production_id = $request->production_id;
-    //     if (!empty($production_id)) {
-    //         $insert_array = [
-    //             'country_id'   => $country,
-    //             'location_id' => $location,
-    //             'year' => $request->year,
-    //             'total_production' => $request->production,
-    //             'created_by'  => Auth::id(),
-    //         ];
-    //         $this->where('id', $production_id)->update($insert_array);
-    //     }
-    //     return response()->json(['status' => 'success']);
-    // }
 
-    public function deleterecord($id)
-    {
-        $update_data = array(
-            'status' => '0',
-            'trash' => 'YES',
-        );
-        return $this->where('id', $id)->update($update_data);
-    }
-    public function deletee($id)
-    {
-        $update_data = array(
-            'status' => '0',
-            'trash' => 'YES',
-        );
-        return $this->where('id', $id)->update($update_data);
-    }
+
     public function exportdata()
     {
         try {
             $request = request();
             $search = '';
-            $query = DB::table(CAR_PRO_MAS)
-                ->leftJoin(CAR_CONTR_MAS, CAR_PRO_MAS.'.country_id', '=', CAR_CONTR_MAS.'.id')
-                ->leftJoin(CAR_LOC_MAS, CAR_PRO_MAS.'.location_id', '=', CAR_LOC_MAS.'.id')
-                ->where(CAR_PRO_MAS.'.status', '1')
-                ->select(
-                    CAR_PRO_MAS.'.year as year',
-                    CAR_PRO_MAS.'.total_production as production',
-
-                    DB::raw("
-                        CASE
-                            WHEN ".CAR_CONTR_MAS.".status = '1'
-                            THEN ".CAR_CONTR_MAS.".country
-                            ELSE ''
-                        END as country
-                    "),
-
-                    DB::raw("
-                        CASE
-                            WHEN ".CAR_LOC_MAS.".status = '1'
-                            THEN ".CAR_LOC_MAS.".location
-                            ELSE ''
-                        END as location
-                    "),
-
-                    CAR_PRO_MAS.'.created_at',
-                    CAR_PRO_MAS.'.id'
-                )
-                ->orderBy(CAR_PRO_MAS.'.id', 'DESC');
+            $query = $this->select(
+                CAR_USA_MAIN . '.*',
+                DB::raw("CASE WHEN " . CAR_CAT_MAS . ".status = '0' THEN NULL ELSE " . CAR_CAT_MAS . ".category END AS category"),
+                DB::raw("CASE WHEN " . CAR_SUBCAT_MAS . ".subcategory_status = '0' THEN NULL ELSE " . CAR_SUBCAT_MAS . ".subcategory END AS subcategory"),
+                DB::raw("CASE WHEN " . CAR_SUBDATA_MAS . ".subcategorydata_status = '0' THEN NULL ELSE " . CAR_SUBDATA_MAS . ".subcategorydata END AS subcategorydata"),
+                DB::raw("CASE WHEN " . CAR_CONTR_MAS . ".status = '0' THEN NULL ELSE " . CAR_CONTR_MAS . ".country END AS country"),
+                DB::raw("CASE WHEN " . CAR_LOC_MAS . ".status = '0' THEN NULL ELSE " . CAR_LOC_MAS . ".location END AS location"),
+                DB::raw("CASE WHEN " . CAR_PAT_MAS . ".status = '0' THEN NULL ELSE " . CAR_PAT_MAS . ".particular END AS particular"),
+            );
+            $query = $query->leftJoin(CAR_CAT_MAS, CAR_USA_MAIN . '.category_id', '=', CAR_CAT_MAS . '.id');
+            $query = $query->leftJoin(CAR_SUBCAT_MAS, CAR_USA_MAIN . '.subcategory_id', '=', CAR_SUBCAT_MAS . '.id');
+            $query = $query->leftJoin(CAR_SUBDATA_MAS, CAR_USA_MAIN . '.subcategorydata_id', '=', CAR_SUBDATA_MAS . '.id');
+            $query = $query->leftJoin(CAR_CONTR_MAS, CAR_USA_MAIN . '.country_id', '=', CAR_CONTR_MAS . '.id');
+            $query = $query->leftJoin(CAR_LOC_MAS, CAR_USA_MAIN . '.state_id', '=', CAR_LOC_MAS . '.id');
+            $query = $query->leftJoin(CAR_PAT_MAS, CAR_USA_MAIN . '.particular', '=', CAR_PAT_MAS . '.id');
             if (!empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($query) use ($search) {
-                    $query
-                        ->orWhere(CAR_CONTR_MAS . '.country', 'LIKE', '%' . $search . '%')
-                        ->orWhere(CAR_LOC_MAS . '.location', 'LIKE', '%' . $search . '%')
-                        ->orWhere(CAR_PRO_MAS . '.year', 'LIKE', '%' . $search . '%')
-                        ->orWhere(CAR_PRO_MAS . '.total_production', 'LIKE', '%' . $search . '%');
+                        $query->orWhere(CAR_CAT_MAS . '.category', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_SUBCAT_MAS . '.subcategory', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_SUBDATA_MAS . '.subcategorydata', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_CONTR_MAS . '.country', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_LOC_MAS . '.location', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_PAT_MAS . '.particular', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_USA_MAIN . '.usage_number', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_USA_MAIN . '.ef_value', 'LIKE', '%' . $search . '%');
                 });
+                  $query->orWhereDate(CAR_USA_MAIN . '.created_at', DBdatetimeformat($search));
             }
             //FILTERS
             if (!empty($request->country)) {
                 $query->where('country_id', decryptId($request->country));
             }
             if (!empty($request->carbon_location)) {
-                $query->where('location_id', decryptId($request->carbon_location));
+                $query->where('state_id', decryptId($request->carbon_location));
             }
-            if (!empty($request->year)) {
-                $query->where('year', decryptId($request->year));
+            if (!empty($request->category)) {
+                $query->where('category_id', decryptId($request->category));
             }
-
+             if (!empty($request->subcategory)) {
+                $query->where('subcategory_id', decryptId($request->subcategory));
+            }
+              if (!empty($request->subcategorydata)) {
+                $query->where('subcategorydata_id', decryptId($request->subcategorydata));
+            }
+            $query->orderBy(CAR_USA_MAIN . '.id', 'DESC');
             return $query->get();
         } catch (Exception $e) {
             Log::error('Error in exportdata method: ' . $e->getMessage());
             return collect([]);
         }
     }
+    
     public function getsubcatdata($subcat_id)
     {
         $subcatid = is_array($subcat_id) ? $subcat_id : [$subcat_id];

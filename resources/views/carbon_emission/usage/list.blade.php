@@ -41,33 +41,70 @@
                                 <div class="card-body">
                                     <div class="col-md-12">
                                         <div class="row">
-                                            <div class="col-md-4 mb-3 form-input">
-                                                <label for="country"
-                                                    class="form-label ">Country</label>
-                                                <select name="country" id="country"
-                                                    class=" form-control select2" style="width: 100%">
-                                                    <option value="">Select Country</option>
-                                                    @foreach ($countries as $country)
-                                                        <option value="{{ encryptId($country->id) }}">
-                                                            {{ $country->country }}</option>
-                                                    @endforeach
-                                                </select>
+                                            <div class="col-md-4 mb-3">
+                                                <div class="form-group form-input">
+                                                    <label class="form-label ">Category</label>
+                                                    <select name="category" id="category" class=" form-control select2"
+                                                        style="width: 100%">
+                                                        <option value="">Select Category
+                                                        </option>
+                                                        @foreach ($categoryList as $category)
+                                                            <option value="{{ $category->id }}">
+                                                                {{ $category->category }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                    <span class="text-danger category_error"
+                                                        style="font-size: 12px;"></span>
+                                                </div>
                                             </div>
-                                            <div class="col-md-4 mb-3 form-input">
-                                                <label for="carbon_location"
-                                                    class="form-label ">{{ __('common.loc_name') }}</label>
-                                                <select name="carbon_location" id="carbon_location"
-                                                    class=" form-control select2" style="width: 100%">
-                                                    <option value="">Select Location</option>
-                                                </select>
+                                            <div class="col-md-4 mb-3">
+                                                <div class="form-group form-input">
+                                                    <label class="form-label ">Sub Category</label>
+                                                    <select name="subcategory" id="subcategory"
+                                                        class=" form-control select2" style="width: 100%">
+                                                        <option value="">Select Sub Category
+                                                        </option>
+
+                                                    </select>
+                                                    <span class="text-danger subcategory_error"
+                                                        style="font-size: 12px;"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <div class="form-group form-input">
+                                                    <label class="form-label ">Sub Category Data</label>
+                                                    <select name="subcategorydata" id="subcategorydata"
+                                                        class=" form-control select2" style="width: 100%">
+                                                        <option value="">Select Sub Category
+                                                        </option>
+
+                                                    </select>
+                                                    <span class="text-danger subcategorydata_error"
+                                                        style="font-size: 12px;"></span>
+
+                                                </div>
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                <label class="form-label">Select Year</label>
-                                                    <select class="form-control select2" id="year" name="year">
-                                                        <option value="" selected>Select Year</option>
+                                                    <label class="form-label ">Country</label>
+                                                    <select name="country" id="country" class=" form-control select2"
+                                                        style="width: 100%">
+                                                        <option value="">Select Country</option>
+                                                        @foreach ($country as $cou)
+                                                            <option value="{{ encryptId($cou->id) }}">
+                                                                {{ $cou->country }}</option>
+                                                        @endforeach
                                                     </select>
-                                                    <span id="year_error" class="error-message"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 mb-2">
+                                                <div class="form-group form-input">
+                                                    <label class="form-label">{{ __('common.loc_name') }}</label>
+                                                    <select name="carbon_location" id="carbon_location"
+                                                        class=" form-control select2" style="width: 100%">
+                                                        <option value="">Select Location</option>
+                                                    </select>
                                                 </div>
                                             </div>
                                             <div class="col-md-3 mt-3">
@@ -97,7 +134,7 @@
                                             <th>Usage Quantity</th>
                                             <th>Emission  Factor</th>
                                             <th>{{ __('common.created_date') }}</th>
-                                           
+
                                         </tr>
                                     </thead>
                                 </table>
@@ -118,6 +155,58 @@
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
+        $(document).on('change', '#category', function() {
+            var categoryId = $(this).val();
+            if (categoryId) {
+                $.ajax({
+                    url: "{{ admin_url('carbon/ajax-list') }}/" + categoryId,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#subcategory').empty().append(
+                            '<option value="">Select Sub Category</option>');
+                        $.each(data.subcategoryList, function(key, value) {
+                            $('#subcategory').append('<option value="' + value.id + '">' + value
+                                .subcategory + '</option>');
+                        });
+                        $('#subcategory').trigger('change');
+                    },
+                    error: function(xhr) {
+                        alert('Error fetching subcategories. Please try again.');
+                    }
+                });
+            } else {
+                $('#subcategory').empty().append('<option value="">Select Sub Category</option>');
+                $('#subcategory').trigger('change');
+            }
+        });
+
+        $(document).on('change', '#subcategory', function() {
+            var subcategoryId = $(this).val();
+            if (subcategoryId) {
+                $.ajax({
+                    url: "{{ admin_url('carbon/getsubcatdata') }}/" + subcategoryId,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#subcategorydata').empty().append(
+                            '<option value="">Select Sub Category Data</option>');
+                        $.each(data.subcategorydataList, function(key, value) {
+                            $('#subcategorydata').append('<option value="' + value.id + '">' +
+                                value
+                                .subcategorydata + '</option>');
+                        });
+                        $('#subcategorydata').trigger('change');
+                    },
+                    error: function(xhr) {
+                        alert('Error fetching subcategories. Please try again.');
+                    }
+                });
+            } else {
+                $('#subcategorydata').empty().append('<option value="">Select Sub Category Data</option>');
+                $('#subcategorydata').trigger('change');
+            }
+        });
         $(document).on('change', '#country', function() {
             var country_id = $(this).val();
             if (country_id) {
@@ -126,7 +215,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#carbon_location').empty().append('<option value="">Select Location</option>');
+                        $('#carbon_location').empty().append(
+                            '<option value="">Select Location</option>');
                         $.each(data, function(key, value) {
                             $('#carbon_location').append('<option value="' + value.id + '">' +
                                 value
@@ -143,26 +233,6 @@
                 $('#carbon_location').trigger('change.');
             }
         });
-        var selectedyear = "{{ $production->year ?? '' }}";
-
-        const startYear = 2017;
-        const currentYear = new Date().getFullYear();
-        const dropdown = document.getElementById('year');
-
-        // Clear existing options except first
-        dropdown.innerHTML = '<option value="" selected>Select Year</option>';
-
-        for (let year = startYear; year <= currentYear; year++) {
-            const option = document.createElement('option');
-            option.value = year;
-            option.textContent = `FY ${year} - ${year + 1}`;
-
-            if (selectedyear && selectedyear == year) {
-                option.selected = true;
-            }
-
-            dropdown.appendChild(option);
-        }
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -196,9 +266,11 @@
                             .attr('content')
                     },
                     data: function(d) {
+                        d.category = $('#category').val();
+                        d.subcategory = $('#subcategory').val();
+                        d.subcategorydata = $('#subcategorydata').val();
                         d.country = $('#country').val();
                         d.carbon_location = $('#carbon_location').val();
-                        d.year = $('#year').val();
                     }
                 },
                 columns: [{
@@ -270,16 +342,21 @@
                                     var searchValue = $('#datatable-list_filter input').val();
                                     var country = $('#country').val();
                                     var carbon_location = $('#carbon_location').val();
-                                    var year = $('#year').val();
+                                    var category = $('#category').val();
+                                    var subcategory = $('#subcategory').val();
+                                    var subcategorydata = $('#subcategorydata').val();
+
 
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
-                                        "{{ admin_url('carbon/production/export/pdf') }}" +
+                                        "{{ admin_url('carbon/usage/export/pdf') }}" +
                                         '?search=' + encodeURIComponent(searchValue) +
                                         '&country=' + encodeURIComponent(country) +
                                         '&carbon_location=' + encodeURIComponent(carbon_location) +
-                                        '&year=' + encodeURIComponent(year);
+                                        '&category=' + encodeURIComponent(category) +
+                                        '&subcategory=' + encodeURIComponent(subcategory) +
+                                        '&subcategorydata=' + encodeURIComponent(subcategorydata);
                                 }
                             },
                             {
@@ -289,15 +366,18 @@
                                     var searchValue = $('#datatable-list_filter input').val();
                                     var country = $('#country').val();
                                     var carbon_location = $('#carbon_location').val();
-                                    var year = $('#year').val();
-
+                                    var category = $('#category').val();
+                                    var subcategory = $('#subcategory').val();
+                                    var subcategorydata = $('#subcategorydata').val();
                                     $('body').click();
                                     window.location.href =
-                                        "{{ admin_url('carbon/production/export/excel') }}" +
+                                        "{{ admin_url('carbon/usage/export/excel') }}" +
                                         '?search=' + encodeURIComponent(searchValue) +
                                         '&country=' + encodeURIComponent(country) +
                                         '&carbon_location=' + encodeURIComponent(carbon_location) +
-                                        '&year=' + encodeURIComponent(year);
+                                        '&category=' + encodeURIComponent(category) +
+                                        '&subcategory=' + encodeURIComponent(subcategory) +
+                                        '&subcategorydata=' + encodeURIComponent(subcategorydata);
 
                                 }
                             },

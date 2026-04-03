@@ -279,7 +279,6 @@
                                                 <input type="hidden" name="action_type" id="action_type"
                                                     value="1">
                                                 <x-button-submit></x-button-submit>
-                                                <x-button-reset class=""></x-button-reset>
                                             </div>
                                         </div>
                                 </form>

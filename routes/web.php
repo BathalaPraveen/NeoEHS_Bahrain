@@ -2055,6 +2055,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/usage/list', [Carbon_Usage_Controller::class, 'index']);
                 Route::get('/usage/add', [Carbon_Usage_Controller::class, 'add']);
                 Route::post('/usage/add/submit',  [Carbon_Usage_Controller::class, 'store']);
+                Route::get('/usage/export/excel', [Carbon_Usage_Controller::class, 'ExportExcel']);
+                Route::get('/usage/export/pdf', [Carbon_Usage_Controller::class, 'exportPdf']);
 
 
 

@@ -2,7 +2,6 @@
 namespace App\Http\Controllers\Carbon_Emission;
 use Illuminate\Support\Carbon;
 use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
-use App\Models\Carbon_Emission\Masters\Carbon_Location_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Production_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
 use App\Models\Carbon_Emission\Carbon_Usage_Model;
@@ -20,14 +19,12 @@ use Response;
 class Carbon_Usage_Controller extends Controller
 {
     private $carbon_country;
-    private $carbon_location;
     private $carbon_production;
     private $carbon_cat;
     private $carbon_usage;
     public function __construct()
     {
         $this->carbon_country = new Carbon_Country_Model;
-        $this->carbon_location = new Carbon_Location_Model;
         $this->carbon_production = new Carbon_Production_Model;
         $this->carbon_cat = new Carbon_Category_Master;
         $this->carbon_usage = new Carbon_Usage_Model;
@@ -38,21 +35,10 @@ class Carbon_Usage_Controller extends Controller
             if ($request->ajax()) {
                 try {
                     $data = $this->carbon_usage->list();
-                    // dd( $data );
                     $datatables = Datatables::of($data['data'])
                        ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
                             return Displaydateformat($row->created_at);
-                        })
-                        ->addColumn('action', function ($row) {
-                            $btn = '';
-                            if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('carbon/production/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
-                            }
-                            if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
-                            }
-                            return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
                         ->setFilteredRecords($data['total_records'])
@@ -66,9 +52,10 @@ class Carbon_Usage_Controller extends Controller
                 }
             }
             $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
+            $categoryList  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
             $data = array(
-                'delete_url' =>  admin_url('carbon/production/delete'),
-                'countries' =>  $country,
+                'country' =>  $country,
+                'categoryList' =>  $categoryList,
             );
         }
         return view('carbon_emission.usage.list', $data);
@@ -148,89 +135,29 @@ class Carbon_Usage_Controller extends Controller
         }
     }
 
-    public function Production_Edit(Request $request)
+    public function ExportPdf(Request $request)
     {
         try {
-            $id = decryptId($request->id);
-            $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
-            $production_data  = $this->carbon_production->find($id);
-            $data = array(
-                'country' => $country,
-                'production_data' => $production_data,
-            );
-            return view('carbon_emission.master.production.edit', $data);
-        } catch (Exception $error) {
-            dd($error);
-            report($error->getMessage());
-        }
-    }
-
-    public function Production_Update(Request $request)
-    {
-        try {
-            $rules = [
-                'country' => 'required',
-                'carbon_location' => 'required',
-                'year' => 'required',
-                'production' => 'required',
-            ];
-            $messages = [
-                'country' => 'Please enter the Country',
-                'carbon_location' => 'Please enter the Location',
-                'year' => 'Please enter the Year',
-                'production' => 'Please enter the Production'
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-            try {
-                $this->carbon_production->updates();
-                Session::flash('success', 'Your data has been updated successfully!');
-            } catch (Exception $ex) {
-                dd($ex);
-                report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            }
-            return redirect(admin_url('carbon/production/list'));
-        } catch (Exception $ex) {
-            dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('carbon/production/list'));
-        }
-    }
-
-    public function Production_Delete(Request $request)
-    {
-        try {
-            $id = decryptId($request->id);
-            $this->carbon_production->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Production deleted successfully'], 200);
-        } catch (Exception $ex) {
-            dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
-        }
-    }
-
-    public function Production_ExportPdf(Request $request)
-    {
-        try {
-            $allData = $this->carbon_production->exportdata();
+            $allData = $this->carbon_usage->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
+                'Category',
+                'Sub Category',
+                'Sub Category Data',
                 'Country',
                 'Location',
-                'Year',
-                'Total Production',
+                'Particular',
+                'Usage Quantity',
+                'Emission  Factor',
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Carbon Production Details",
+                'pagetitle' => "Carbon Usage Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -241,44 +168,52 @@ class Carbon_Usage_Controller extends Controller
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $view = view('carbon_emission.master.production.export_pdf', $data);
+            $view = view('carbon_emission.usage.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Carbon Production.pdf";
+            $filename = "Carbon Usage.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
         }
     }
-    public function Production_ExportExcel(Request $request)
+    public function ExportExcel(Request $request)
     {
         try {
-            $allData = $this->carbon_production->exportdata();
+            $allData = $this->carbon_usage->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
-                __("common.sno"),
+                 __("common.sno"),
+                'Category',
+                'Sub Category',
+                'Sub Category Data',
                 'Country',
                 'Location',
-                'Year',
-                'Total Production',
-                __("common.created_date")
+                'Particular',
+                'Usage Quantity',
+                'Emission  Factor',
+                __("common.created_date"),
             ];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
+                $export[] =  $data->category;
+                $export[] =  $data->subcategory;
+                $export[] =  $data->subcategorydata;
                 $export[] =  $data->country;
                 $export[] =  $data->location;
-                $export[] =  $data->year;
-                $export[] =  $data->production;
+                $export[] =  $data->particular;
+                $export[] =  $data->usage_number;
+                $export[] =  $data->ef_value;
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Carbon Production.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Carbon Usage.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
