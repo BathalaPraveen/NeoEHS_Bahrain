@@ -27,31 +27,21 @@ use DataTables;
 
 class Montly_Report_Controller extends Controller
 {
-    private $carbon_subcatdata;
-    private $carbon_cat;
-    private $Carbon_Subcat;
+
     private $particular;
     private $carbon_country;
     private $carbon_location;
-    private $carbon_uom;
 
 
     public function __construct(
-        Carbon_Sub_Category_Data $carbon_subcatdata,
-        Carbon_Category_Master $carbon_cat,
-        Carbon_Subcat_Model $Carbon_Subcat,
         Carbon_Particular_Model $particular,
         Carbon_Country_Model $carbon_country,
         Carbon_Location_Model $carbon_location,
-        Carbon_Uom_Model $carbon_uom
     ) {
-        $this->carbon_subcatdata = $carbon_subcatdata;
-        $this->carbon_cat = $carbon_cat;
-        $this->Carbon_Subcat = $Carbon_Subcat;
+     
         $this->particular = $particular;
         $this->carbon_country = $carbon_country;
         $this->carbon_location = $carbon_location;
-        $this->carbon_uom = $carbon_uom;
     }
     public function index(Request $request)
     {
@@ -63,28 +53,7 @@ class Montly_Report_Controller extends Controller
     }
 
 
-    public function getstatelocation($country): JsonResponse
-    {
-        try {
-            $id = $country;
-            $countryList = $this->carbon_location
-                ->select('id', 'location')
-                ->where('status', '1')
-                ->where('fk_country_id', $id)
-                ->get();
-            return response()->json([
-                'status' => true,
-                'countryList' => $countryList
-            ]);
-        } catch (Exception $error) {
-            dd($error);
-            report($error);
-            return response()->json([
-                'status' => false,
-                'message' => 'Something went wrong while fetching Location.'
-            ], 500);
-        }
-    }
+    
     public function getscope1data(Request $request)
     {
         try {

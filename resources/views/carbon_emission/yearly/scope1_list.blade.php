@@ -14,7 +14,7 @@
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Carbon Emisssion</li>
-                        <li class="breadcrumb-item active" aria-current="page">Scope 1 Monthly Report</li>
+                        <li class="breadcrumb-item active" aria-current="page">Scope 1 Yearly Report</li>
                     </ol>
                 </nav>
             </div>
@@ -27,7 +27,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Scope 1 Monthly Report</h5>
+                                <h5 class="card-title">Scope 1 Yearly Report</h5>
                             </div>
 
                         </div>
@@ -119,7 +119,7 @@
 
 <script>
     $(document).ready(function() {
-        const startYear = 2024;
+        const startYear = 2017;
         const currentYear = new Date().getFullYear();
         const dropdown = document.getElementById('start_date');
 
@@ -130,7 +130,6 @@
             dropdown.appendChild(option);
         }
 
-        getstateDetailss(1);
     });
 
     $(document).on('change', '#country', function() {
@@ -184,7 +183,7 @@
         $('#btnExport').prop('disabled', true).text('Generating...');
 
         var form = $('<form>', {
-            action: "{{ admin_url('carbon/monthly/scope1_generate_report') }}",
+            action: "{{ admin_url('carbon/yearly/scope1_generate_report') }}",
             method: 'POST',
             target: '_blank'
         });
@@ -227,7 +226,7 @@
 
         if (country) {
             $.ajax({
-                url: "{{ admin_url('carbon/monthly/getstatelocation') }}/" + country,
+                url: "{{ admin_url('carbon/location/ajax-list') }}/" + country + "/0",
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
@@ -270,7 +269,7 @@
 
         $.ajax({
             type: 'get',
-            url: "{{ admin_url('carbon/monthly/getscope1data') }}",
+            url: "{{ admin_url('carbon/yearly/getscope1data') }}",
             data: data,
             cache: false,
             success: function(dataAjx) {
@@ -297,7 +296,7 @@
         $('#btnExport').prop('disabled', true).text('Generating...');
 
         var form = $('<form>', {
-            action: "{{ admin_url('carbon/monthly/scope1printPdf') }}",
+            action: "{{ admin_url('carbon/yearly/scope1printPdf') }}",
             method: 'POST',
             target: '_blank'
         });

@@ -130,7 +130,6 @@
             dropdown.appendChild(option);
         }
 
-        getstateDetailss(1);
     });
 
     $(document).on('change', '#country', function() {
@@ -227,7 +226,7 @@
 
         if (country) {
             $.ajax({
-                url: "{{ admin_url('carbon/monthly/getstatelocation') }}/" + country,
+                url: "{{ admin_url('ccarbon/location/ajax-list') }}/" + country + "/0",
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {

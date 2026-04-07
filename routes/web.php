@@ -59,10 +59,12 @@ use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
 use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
 use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
 use App\Http\Controllers\Carbon_Emission\MonthlyReport\{Montly_Report_Controller};
-use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller,ProductController,LCA_Report_Controller};
-use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller,Carbon_SubCategory_Data_Controller,Carbon_Production_Controller};
+use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller, ProductController, LCA_Report_Controller};
+use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller, Carbon_SubCategory_Data_Controller, Carbon_Production_Controller};
 use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
-
+use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
+use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
+use Mpdf\Tag\Summary;
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -2053,29 +2055,48 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/usage/add/submit',  [LCA_Report_Controller::class, 'store']);
 
 
-
+                // monthly report
 
                 Route::get('monthly/report/scope1/list', [Montly_Report_Controller::class, 'index']);
-                Route::post('monthly/report/scope1/list', [Montly_Report_Controller::class, 'index']);
-                Route::get('/monthly/getstatelocation/{country}', [Montly_Report_Controller::class, 'getstatelocation']);
                 Route::get('/monthly/getscope1data', [Montly_Report_Controller::class, 'getscope1data']);
                 Route::post('/monthly/scope1_generate_report', [Montly_Report_Controller::class, 'generate_report']);
                 Route::post('/monthly/scope1printPdf', [Montly_Report_Controller::class, 'scope1MonthlyPdf']);
 
                 Route::get('monthly/report/scope2/list', [Montly_Report_Controller::class, 'scope2list']);
-                Route::post('monthly/report/scope2/list', [Montly_Report_Controller::class, 'scope2list']);
                 Route::get('/monthly/getscope2data', [Montly_Report_Controller::class, 'getscope2data']);
                 Route::post('/monthly/scope2_generate_report', [Montly_Report_Controller::class, 'scope2_generate_report']);
                 Route::post('/monthly/scope2printPdf', [Montly_Report_Controller::class, 'scope2MonthlyPdf']);
 
                 // scope 3
-
-
                 Route::get('monthly/report/scope3/list', [Montly_Report_Controller::class, 'scope3list']);
-                Route::post('monthly/report/scope3/list', [Montly_Report_Controller::class, 'scope3list']);
                 Route::get('/monthly/getscope3data', [Montly_Report_Controller::class, 'getscope3data']);
                 Route::post('/monthly/scope3_generate_report', [Montly_Report_Controller::class, 'scope3_generate_report']);
                 Route::post('/monthly/scope3printPdf', [Montly_Report_Controller::class, 'scope3MonthlyPdf']);
+
+
+                // Yearly Report
+                // scope1
+                Route::get('yearly/report/scope1/list', [Yearly_Report_Controller::class, 'index']);
+                Route::get('/yearly/getscope1data', [Yearly_Report_Controller::class, 'getscope1data']);
+                Route::post('/yearly/scope1_generate_report', [Yearly_Report_Controller::class, 'generate_report']);
+                Route::post('/yearly/scope1printPdf', [Yearly_Report_Controller::class, 'scope1YearlyPdf']);
+
+                // scope 2
+                Route::get('yearly/report/scope2/list', [Yearly_Report_Controller::class, 'scope2list']);
+                Route::get('/yearly/getscope2data', [Yearly_Report_Controller::class, 'getscope2data']);
+                Route::post('/yearly/scope2_generate_report', [Yearly_Report_Controller::class, 'scope2_generate_report']);
+                Route::post('/yearly/scope2printPdf', [Yearly_Report_Controller::class, 'scope2YearlyPdf']);
+
+                // scope3
+
+                Route::get('yearly/report/scope3/list', [Yearly_Report_Controller::class, 'scope3list']);
+                Route::get('/yearly/getscope3data', [Yearly_Report_Controller::class, 'getscope3data']);
+                Route::post('/yearly/scope3_generate_report', [Yearly_Report_Controller::class, 'scope3_generate_report']);
+                Route::post('/yearly/scope3printPdf', [Yearly_Report_Controller::class, 'scope3YearlyPdf']);
+
+
+                // summary
+                Route::get('summary/list', [SummaryController::class, 'list']);
             });
         });
     });
