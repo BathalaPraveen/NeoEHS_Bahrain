@@ -473,6 +473,8 @@ class ContractorController extends Controller
     {
         try {
             $id = decryptId($request->id);
+            $Contractor=$this->contractor->find($id);
+            $this->User->ContractorDeActivate($Contractor->user_id);
             $this->contractor->deleteallrecord($id);
             $this->competency->deleteallrecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);

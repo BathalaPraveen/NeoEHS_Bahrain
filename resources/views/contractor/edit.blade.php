@@ -236,12 +236,23 @@
                                                                 Indian
                                                             </option>
                                                             <option value="Other"
-                                                                {{ $contractor->cont_nationality === 'Other' ? 'selected' : '' }}>
+                                                                {{ $contractor->cont_nationality !== 'Indian' ? 'selected' : '' }}>
                                                                 Other
                                                             </option>
                                                         </select>
                                                         <span class="text-danger cont_nationality_error"
                                                             style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 {{ $contractor->cont_nationality !== 'Indian' ? '' : 'd-none' }}" id="other_nationality_div">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label require">Enter Nationality</label>
+                                                        <input type="text" name="other_nationality" id="other_nationality"
+                                                            class="form-control"
+                                                            value="{{ $contractor->cont_nationality !== 'Indian' ? $contractor->cont_nationality : '' }}"
+                                                            data-original="{{ $contractor->cont_nationality }}"
+                                                            placeholder="Enter Nationality">
+                                                        <span class="text-danger other_nationality_error" style="font-size: 12px;"></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -633,6 +644,23 @@
 @endsection
 @push('script')
     <script type="text/javascript" nonce="projectcab">
+
+    $(document).on('change', '#cont_nationality', function () {
+        let value = $(this).val();
+
+        if (value === 'Other') {
+            $('#other_nationality_div').removeClass('d-none');
+
+            if ($('#other_nationality').data('original') === 'Indian') {
+                $('#other_nationality').val('');
+            }
+
+            $('#other_nationality').focus();
+        } else {
+            $('#other_nationality_div').addClass('d-none');
+            $('#other_nationality').val('');
+        }
+    });
         document.addEventListener('click', function(e) {
             const submitBtn = e.target.closest('.submit-buttons');
             if (!submitBtn) return;
@@ -1335,7 +1363,14 @@
                     message: 'Status is required'
                 }
             ];
-
+            if ($('#cont_nationality').val() === 'Other') {
+                fields.push({
+                    id: '#other_nationality',
+                    errorClass: '.other_nationality_error',
+                    message: 'Nationality is required',
+                    minLength: 2
+                });
+            }
             if (!validateFields(fields)) valid = false;
             if (!validateFieldGroup('.cert_start_date', 'Start Date is required')) valid = false;
             if (!validateFieldGroup('.cert_end_date', 'End Date is required')) valid = false;

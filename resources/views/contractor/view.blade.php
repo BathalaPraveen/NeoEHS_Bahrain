@@ -208,17 +208,28 @@
                                                                 <td style="width: 25%; text-align: left;" colspan="4">
                                                                     <div class="fileinput-preview img-thumbnail"
                                                                         style="width: 200px; height: 150px; text-align: center;">
-                                                                        @if(isset($competencyCertificates) &&
-                                                                        $competencyCertificates->first()->cert_path)
-                                                                        <img src="{{ asset($competencyCertificates->first()->cert_path) }}"
-                                                                            alt="Competency Certificate"
-                                                                            style="max-width:100%; max-height:100%; border-radius:5px;" />
 
 
+                                                                        @php
+                                                                            $certPath = $competencyCertificates->first()->cert_path ?? null;
+                                                                        @endphp
+
+                                                                        @if($certPath)
+                                                                            @php $ext = strtolower(pathinfo($certPath, PATHINFO_EXTENSION)); @endphp
+
+                                                                            @if($ext === 'pdf')
+                                                                                <a href="{{ asset($certPath) }}" target="_blank" class="btn btn-sm btn-info mt-2">
+                                                                                    <i class="bx bx-file"></i> View PDF
+                                                                                </a>
+                                                                            @else
+                                                                                <img src="{{ asset($certPath) }}"
+                                                                                    alt="Competency Certificate"
+                                                                                    style="max-width:100%; max-height:100%; border-radius:5px;" />
+                                                                            @endif
                                                                         @else
-                                                                        <img src="{{ asset('assets/images/photo.png') }}"
-                                                                            alt="No file selected"
-                                                                            style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
+                                                                            <img src="{{ asset('assets/images/photo.png') }}"
+                                                                                alt="No file selected"
+                                                                                style="max-width:100%; max-height:100%; border-radius:5px;" />
                                                                         @endif
                                                                     </div>
                                                                 </td>
@@ -258,15 +269,15 @@
                                                                     <td>
                                                                         <div class="fileinput-preview img-thumbnail"
                                                                             style="width: 200px; height: 150px; text-align: center;">
-                                                                            @if(isset($certificate) &&
-                                                                            $certificate->cert_path)
-                                                                            <img src="{{ asset($certificate->cert_path) }}"
-                                                                                alt="Competency Certificate"
-                                                                                style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
+                                                                           @php $ext = strtolower(pathinfo($certificate->cert_path, PATHINFO_EXTENSION)); @endphp
+
+                                                                            @if($ext === 'pdf')
+                                                                                <a href="{{ asset($certificate->cert_path) }}" target="_blank" class="btn btn-sm btn-info">
+                                                                                    <i class="bx bx-file"></i> View PDF
+                                                                                </a>
                                                                             @else
-                                                                            <img src="{{ asset('public/assets/images/photo.png') }}"
-                                                                                alt="No file selected"
-                                                                                style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
+                                                                                <img src="{{ asset($certificate->cert_path) }}"
+                                                                                    style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
                                                                             @endif
                                                                         </div>
                                                                     </td>
