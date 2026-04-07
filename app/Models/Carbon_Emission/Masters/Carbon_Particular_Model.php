@@ -244,7 +244,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as month
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 1)
                         ->where('a.trash', '=', 'NO')
@@ -387,7 +387,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as month
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 1)
                         ->where('a.trash', '=', 'NO')
@@ -525,7 +525,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as month
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 2)
                         ->where('a.trash', '=', 'NO')
@@ -668,7 +668,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as month
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 2)
                         ->where('a.trash', '=', 'NO')
@@ -806,7 +806,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as month
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 3)
                         ->where('a.trash', '=', 'NO')
@@ -949,7 +949,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as month
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 3)
                         ->where('a.trash', '=', 'NO')
@@ -1101,7 +1101,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as financial_year
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 1)
                         ->where('a.trash', '=', 'NO')
@@ -1268,7 +1268,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as financial_year
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 1)
                         ->where('a.trash', '=', 'NO')
@@ -1435,7 +1435,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as financial_year
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 2)
                         ->where('a.trash', '=', 'NO')
@@ -1602,7 +1602,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as financial_year
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 2)
                         ->where('a.trash', '=', 'NO')
@@ -1769,7 +1769,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as financial_year
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 3)
                         ->where('a.trash', '=', 'NO')
@@ -1936,7 +1936,7 @@ class Carbon_Particular_Model extends Model
                     ELSE NULL
                 END as financial_year
             ')
-                ->leftJoin(USAGE . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
+                ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) use ($country_id, $state_id, $from_date_sql, $to_date_sql) {
                     $join->on('p.id', '=', 'a.particular')
                         ->where('a.category_id', '=', 3)
                         ->where('a.trash', '=', 'NO')
@@ -2071,7 +2071,7 @@ class Carbon_Particular_Model extends Model
                 'e.country',
                 'f.location',
             ])
-            ->leftJoin(USAGE . ' as a', function ($join) {
+            ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) {
                 $join->on('a.particular', '=', 'p.id')
                     ->where('a.category_id', 1)
                     ->where('a.status', 1);
@@ -2237,7 +2237,7 @@ class Carbon_Particular_Model extends Model
                 'e.country',
                 'f.location',
             ])
-            ->leftJoin(USAGE . ' as a', function ($join) {
+            ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) {
                 $join->on('a.particular', '=', 'p.id')
                     ->where('a.category_id', 2)
                     ->where('a.status', 1);
@@ -2400,7 +2400,7 @@ class Carbon_Particular_Model extends Model
                 'e.country',
                 'f.location',
             ])
-            ->leftJoin(USAGE . ' as a', function ($join) {
+            ->leftJoin(CAR_USA_MAIN . ' as a', function ($join) {
                 $join->on('a.particular', '=', 'p.id')
                     ->where('a.category_id', 3)
                     ->where('a.status', 1);
