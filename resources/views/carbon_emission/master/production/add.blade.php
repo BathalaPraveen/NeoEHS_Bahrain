@@ -129,7 +129,7 @@
         $(document).ready(function() {
             $('#resetform').on('click', function(e) {
                 e.preventDefault();
-                production.reload();
+                location.reload();
             });
         });
         $(document).on('change', '#country', function() {
@@ -179,8 +179,6 @@
         }
 
         $(document).ready(function() {
-
-
             $('#productiondata').validate({
                 rules: {
                     country: {
@@ -191,6 +189,22 @@
                     },
                     year: {
                         required: true,
+                        remote: {
+                            url: "{{ admin_url('carbon/production/check-unique') }}",
+                            type: "post",
+                            data: {
+                                country: function() {
+                                    return $('#country').val();
+                                },
+                                carbon_location: function() {
+                                    return $('#carbon_location').val();
+                                },
+                                year: function() {
+                                    return $('#year').val();
+                                },
+                                _token: "{{ csrf_token() }}"
+                            }
+                        }
                     },
                     production: {
                         required: true,
@@ -205,6 +219,7 @@
                     },
                     year: {
                         required: "Year is required",
+                        remote: "This record already exists for selected Country, Location and Year"
                     },
                     production: {
                         required: "Production is required",
@@ -240,7 +255,9 @@
                     }
                 }
             });
-
+            $('#year').on('change', function () {
+                $('#year').valid();
+            });
         });
     </script>
 @endpush

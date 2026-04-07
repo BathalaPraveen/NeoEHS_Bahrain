@@ -2773,4 +2773,5 @@ class Carbon_Particular_Model extends Model
             'emission_intensity_ratio' => $emission_intensity_ratio,
         ];
     }
+    
 }

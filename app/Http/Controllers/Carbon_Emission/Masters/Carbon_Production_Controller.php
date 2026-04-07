@@ -62,6 +62,7 @@ class Carbon_Production_Controller extends Controller
             $data = array(
                 'delete_url' =>  admin_url('carbon/production/delete'),
                 'countries' =>  $country,
+                'dashboardyear' => $request->get('year'),
             );
         }
         return view('carbon_emission.master.production.list', $data);
@@ -254,6 +255,35 @@ class Carbon_Production_Controller extends Controller
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
+        }
+    }
+
+    public function checkProductionUnique(Request $request)
+    {
+        if ($request->ajax()) {
+            $country   = decryptId($request->country);
+            $location  = $request->carbon_location;
+            $year      = $request->year;
+            $id        = $request->id ?? null;
+            if (!$id) {
+                $exists = $this->carbon_production
+                    ->where('country_id', $country)
+                    ->where('location_id', $location)
+                    ->where('year', $year)
+                    ->where('status', '1')
+                    ->exists();
+
+            } else {
+                $exists = $this->carbon_production
+                    ->where('country_id', $country)
+                    ->where('location_id', $location)
+                    ->where('year', $year)
+                    ->where('status', '1')
+                    ->where('id', '!=', $id)
+                    ->exists();
+            }
+
+            return response()->json(!$exists);
         }
     }
 }

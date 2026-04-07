@@ -153,6 +153,54 @@ class Carbon_Particulars_Controller extends Controller
             ], 500);
         }
     }
+    public function getparticulardata($carbonlocationId, $subcategorydataId): JsonResponse
+{
+    try {
+        $locationId = decryptId($carbonlocationId);
+
+        $carbon_particularList = $this->particular
+            ->select('id', 'particular')
+            ->where('status', '1')
+            ->where('state_id', $locationId)
+            ->where('subcategorydata_id', $subcategorydataId)
+            ->get();
+
+
+        return response()->json([
+            'status' => true,
+            'carbon_particularList' => $carbon_particularList
+        ]);
+
+    } catch (Exception $error) {
+        report($error);
+        return response()->json([
+            'status' => false,
+            'message' => 'Something went wrong'
+        ], 500);
+    }
+}
+
+
+public function getparticulardetails($id): JsonResponse
+{
+    try {
+        $data = $this->particular
+            ->where('id', $id)
+            ->where('status', '1')
+            ->first();
+        if ($data) {
+            $data->uom_id = $data->uom;
+            $data->uom_name = getCarbonUomname($data->uom);
+        }
+        return response()->json([
+            'status' => true,
+            'data' => $data
+        ]);
+
+    } catch (Exception $e) {
+        return response()->json(['status' => false], 500);
+    }
+}
     public function getstatelocation($country): JsonResponse
     {
         try {

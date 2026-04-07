@@ -34,6 +34,7 @@ class Carbon_Production_Model extends Model
     public function list()
     {
         $request = request();
+        // dd( $request);
 
         $query = DB::table(CAR_PRO_MAS)
             ->leftJoin(CAR_CONTR_MAS, CAR_PRO_MAS.'.country_id', '=', CAR_CONTR_MAS.'.id')
@@ -84,7 +85,10 @@ class Carbon_Production_Model extends Model
             $query->where('location_id', decryptId($request->carbon_location));
         }
         if (!empty($request->year)) {
-            $query->where('year', decryptId($request->year));
+            $query->where('year', $request->year);
+        }
+         if (!empty($request->dashboard_year)) {
+            $query->where('year', $request->dashboard_year);
         }
         $total_records = $query->count();
 
@@ -200,9 +204,11 @@ class Carbon_Production_Model extends Model
                 $query->where('location_id', decryptId($request->carbon_location));
             }
             if (!empty($request->year)) {
-                $query->where('year', decryptId($request->year));
+                $query->where('year', $request->year);
             }
-
+            if (!empty($request->dashboard_year)) {
+                $query->where('year', $request->dashboard_year);
+            }
             return $query->get();
         } catch (Exception $e) {
             Log::error('Error in exportdata method: ' . $e->getMessage());
@@ -217,6 +223,42 @@ class Carbon_Production_Model extends Model
                 ->unique()
                 ->implode(', ');
     }
+
+       public static function getProductCardStatus($year = null)
+    {
+        $query = self::query();
+        if (!empty($year)) {
+            $query->where(CAR_PRO_MAS . '.year', $year);
+        }
+
+        $baseQuery = (clone $query)
+            ->where(CAR_PRO_MAS . '.status', '1');
+
+        $ProductTotal = (clone $baseQuery)->sum('total_production');
+
+        return [
+            'product_total' => $ProductTotal,
+        ];
+    }
+   public function getProductYearwise($year = null)
+{
+    $query = self::query()
+        ->where('status', '1')
+        ->where('trash', 'NO');
+
+    // 👉 Apply filter only if year is selected
+    if (!empty($year)) {
+        $query->where('year', $year);
+    }
+
+    return $query->select(
+            'year',
+            DB::raw('SUM(total_production) as total')
+        )
+        ->groupBy('year')
+        ->orderBy('year')
+        ->get();
+}
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(CAR_PRO_MAS));

@@ -65,6 +65,10 @@ use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
 use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
 use Mpdf\Tag\Summary;
+use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
+use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
+
+
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -1975,7 +1979,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/location/export/pdf', [Carbon_Location_Controller::class, 'Location_ExportPdf']);
                 Route::get('/location/export/excel', [Carbon_Location_Controller::class, 'Location_ExportExcel']);
                 Route::post('/location/unique', [Carbon_Location_Controller::class, 'SubuniqueCheck']);
-
+                Route::get('location/getparticulardata/{carbonlocationId}/{subcategorydataId}', [Carbon_Particulars_Controller::class, 'getparticulardata']);
                 //uom
                 Route::get('/uom/list', [Carbon_Uom_Controller::class, 'index']);
                 Route::post('/uom/list', [Carbon_Uom_Controller::class, 'index']);
@@ -1997,6 +2001,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/production/delete',  [Carbon_Production_Controller::class, 'Production_Delete']);
                 Route::get('/production/export/pdf', [Carbon_Production_Controller::class, 'Production_ExportPdf']);
                 Route::get('/production/export/excel', [Carbon_Production_Controller::class, 'Production_ExportExcel']);
+                Route::post('production/check-unique', [Carbon_Production_Controller::class, 'checkProductionUnique']);
 
                 //LCA
                 Route::get('/lca/uom/list', [Carbon_LcaUom_Controller::class, 'index']);
@@ -2048,12 +2053,18 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/particulars/delete/', [Carbon_Particulars_Controller::class, 'Delete']);
                 Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
                 Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
+                Route::get('/getparticulardetails/{id}',[Carbon_Particulars_Controller::class, 'getparticulardetails']);
 
                 Route::get('/usage/list', [Carbon_Usage_Controller::class, 'index']);
                 Route::post('/usage/list', [Carbon_Usage_Controller::class, 'index']);
                 Route::get('/usage/add', [Carbon_Usage_Controller::class, 'add']);
-                Route::post('/usage/add/submit',  [LCA_Report_Controller::class, 'store']);
-
+                Route::post('/usage/add/submit',  [Carbon_Usage_Controller::class, 'store']);
+                Route::get('/usage/edit/{id}', [Carbon_Usage_Controller::class, 'edit']);
+                Route::post('/usage/update/', [Carbon_Usage_Controller::class, 'Update']);
+                Route::get('/usage/view/{id}', [Carbon_Usage_Controller::class, 'view']);
+                Route::get('/usage/export/excel', [Carbon_Usage_Controller::class, 'ExportExcel']);
+                Route::get('/usage/export/pdf', [Carbon_Usage_Controller::class, 'exportPdf']);
+                Route::post('/usage/delete/', [Carbon_Usage_Controller::class, 'Delete']);
 
                 // monthly report
 
@@ -2097,6 +2108,45 @@ Route::middleware(['securityheader'])->group(function () {
 
                 // summary
                 Route::get('summary/list', [SummaryController::class, 'list']);
+                Route::get('/dashboard', [Carbon_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
+                Route::get('/dashboard/CarbonDisplayCardDashboard', [Carbon_Dashboard_Controller::class, 'carbonDisplayCardDashboard']);
+                Route::get('/dashboard/ProductYearBarchat', [Carbon_Dashboard_Controller::class, 'ProductYearchart']);
+                Route::get('/dashboard/EmissionYearBarchat', [Carbon_Dashboard_Controller::class, 'EmissionYearchart']);
+                Route::get('/dashboard/EmissionCategoryChart', [Carbon_Dashboard_Controller::class, 'EmissionCategoryChart']);
+                Route::get('/dashboard/GHGTable', [Carbon_Dashboard_Controller::class, 'GHGTable']);
+                Route::get('/dashboard/ScopeBreakdownTable', [Carbon_Dashboard_Controller::class, 'ScopeBreakdownTable']);
+                Route::get('/dashboard/EmissionIntensityTable', [Carbon_Dashboard_Controller::class, 'EmissionIntensityTable']);
+                Route::get('/dashboard/LocationCategoryChart', [Carbon_Dashboard_Controller::class, 'LocationCategoryChart']);
+                Route::get('/dashboard/EmissionVsProductionChart', [Carbon_Dashboard_Controller::class, 'EmissionVsProductionChart']);
+                Route::get('/dashboard/EmissionIntensityChart', [Carbon_Dashboard_Controller::class, 'EmissionIntensityChart']);
+
+                //Emission
+                //Scope1
+                Route::get('emission/scope1/list', [EmissionScope1::class, 'index']);
+                Route::get('emission/getScope1EmissionIntensityData', [EmissionScope1::class, 'getScope1EmissionIntensityData']);
+                Route::post('emission/getScope1EmissionIntensityPDF', [EmissionScope1::class, 'getScope1EmissionIntensityPDF']);
+                Route::post('emission/getScope1EmissionIntensityExcel', [EmissionScope1::class, 'getScope1EmissionIntensityExcel']);
+                //Scope2
+                Route::get('emission/scope2/list', [EmissionScope2::class, 'index']);
+                Route::get('emission/getScope2EmissionIntensityData', [EmissionScope2::class, 'getScope2EmissionIntensityData']);
+                Route::post('emission/getScope2EmissionIntensityPDF', [EmissionScope2::class, 'getScope2EmissionIntensityPDF']);
+                Route::post('emission/getScope2EmissionIntensityExcel', [EmissionScope2::class, 'getScope2EmissionIntensityExcel']);
+                //Scope3
+                Route::get('emission/scope3/list', [EmissionScope3::class, 'index']);
+                Route::get('emission/getScope3EmissionIntensityData', [EmissionScope3::class, 'getScope3EmissionIntensityData']);
+                Route::post('emission/getScope3EmissionIntensityPDF', [EmissionScope3::class, 'getScope3EmissionIntensityPDF']);
+                Route::post('emission/getScope3EmissionIntensityExcel', [EmissionScope3::class, 'getScope3EmissionIntensityExcel']);
+                //Scope1and2
+                Route::get('emission/scope1and2/list', [EmissionScope1and2::class, 'index']);
+                Route::get('emission/getScope1and2EmissionIntensityData', [EmissionScope1and2::class, 'getScope1and2EmissionIntensityData']);
+                Route::post('emission/getScope1and2EmissionIntensityPDF', [EmissionScope1and2::class, 'getScope1and2EmissionIntensityPDF']);
+                Route::post('emission/getScope1and2EmissionIntensityExcel', [EmissionScope1and2::class, 'getScope1and2EmissionIntensityExcel']);
+                //Scope1and2and3
+                Route::get('emission/scope1and2and3/list', [EmissionScope1and2and3::class, 'index']);
+                Route::get('emission/getScope1and2and3EmissionIntensityData', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityData']);
+                Route::post('emission/getScope1and2and3EmissionIntensityPDF', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityPDF']);
+                Route::post('emission/getScope1and2and3EmissionIntensityExcel', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityExcel']);
+
             });
         });
     });

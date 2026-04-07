@@ -21,7 +21,15 @@
                         <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                             {{ $i }}
                         </td>
-
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->category }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->subcategory }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->subcategorydata }}
+                        </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->country }}
                         </td>
@@ -29,10 +37,22 @@
                             {{ $value->location }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{ $value->year }}
+                            {{ $value->particular }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{ $value->production }}
+                            {{ $value->usage_number }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->ef_value }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->overall_result }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->month }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{getUsername ($value->reported )}}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ Displaydateformat($value->created_at) }}

@@ -5769,6 +5769,21 @@ if (!function_exists('getLCAUomname')) {
         }
     }
 }
+
+if (!function_exists('getCarbonUomname')) {
+
+    function getCarbonUomname($userid)
+    {
+
+        $uom_name = DB::table(CAR_UOM_MAS)->select('uom')->where('id', $userid)->where('trash', 'NO')->first();
+
+        if ($uom_name == null) {
+            return '';
+        } else {
+            return $uom_name->uom;
+        }
+    }
+}
 if (!function_exists('getFinancialYear')) {
     function getFinancialYear($year)
     {
@@ -5780,5 +5795,6 @@ if (!function_exists('getFinancialYear')) {
         return 'FY ' . $startYear . '-' . $endYear;
     }
 }
+
 }
 

@@ -35,6 +35,8 @@
                             </div>
                         </div>
                     </div>
+                      <input type="hidden" class="" name="dashboard_year" id="dashboard_year"
+                                value="{{ $dashboardyear }}">
                     <div class="card">
                         <div id="search" class="collapse">
                             <form action="" id="formsearch" class="filter_form">
@@ -195,6 +197,7 @@
                         d.country = $('#country').val();
                         d.carbon_location = $('#carbon_location').val();
                         d.year = $('#year').val();
+                        d.dashboard_year = $('#dashboard_year').val();
                     }
                 },
                 columns: [{
@@ -253,6 +256,7 @@
                                     var country = $('#country').val();
                                     var carbon_location = $('#carbon_location').val();
                                     var year = $('#year').val();
+                                    var dashboard_year = $('#dashboard_year').val();
 
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
@@ -261,6 +265,7 @@
                                         '?search=' + encodeURIComponent(searchValue) +
                                         '&country=' + encodeURIComponent(country) +
                                         '&carbon_location=' + encodeURIComponent(carbon_location) +
+                                        '&dashboard_year=' + encodeURIComponent(dashboard_year) +
                                         '&year=' + encodeURIComponent(year);
                                 }
                             },
@@ -272,13 +277,14 @@
                                     var country = $('#country').val();
                                     var carbon_location = $('#carbon_location').val();
                                     var year = $('#year').val();
-
+                                    var dashboard_year = $('#dashboard_year').val();
                                     $('body').click();
                                     window.location.href =
                                         "{{ admin_url('carbon/production/export/excel') }}" +
                                         '?search=' + encodeURIComponent(searchValue) +
                                         '&country=' + encodeURIComponent(country) +
                                         '&carbon_location=' + encodeURIComponent(carbon_location) +
+                                        '&dashboard_year=' + encodeURIComponent(dashboard_year) +
                                         '&year=' + encodeURIComponent(year);
 
                                 }
