@@ -205,6 +205,14 @@
                                                     <span class="text-danger cont_nationality_error" style="font-size: 12px;"></span>
                                                 </div>
                                             </div>
+                                            <div class="col-md-4 d-none" id="other_nationality_div">
+                                                <div class="form-group form-input">
+                                                    <label class="form-label require">Enter Nationality</label>
+                                                    <input type="text" name="other_nationality" id="other_nationality"
+                                                        class="form-control" placeholder="Enter Nationality">
+                                                    <span class="text-danger other_nationality_error" style="font-size: 12px;"></span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div>
@@ -422,7 +430,16 @@
         });
     });
 
+$(document).on('change', '#cont_nationality', function () {
+    let value = $(this).val();
 
+    if (value === 'Other') {
+        $('#other_nationality_div').removeClass('d-none');
+    } else {
+        $('#other_nationality_div').addClass('d-none');
+        $('#other_nationality').val(''); // reset
+    }
+});
     $(document).on('change', '#cont_company', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -893,8 +910,16 @@
                 message: 'Certificate is required',
                 minLength: 3
             }
-        ];
 
+        ];
+        if ($('#cont_nationality').val() === 'Other') {
+            fields.push({
+                id: '#other_nationality',
+                errorClass: '.other_nationality_error',
+                message: 'Nationality is required',
+                minLength: 2
+            });
+        }
         if (!validateFields(fields)) valid = false;
         if (!validateFieldGroup('.cert_start_date', 'Start Date is required')) valid = false;
         if (!validateFieldGroup('.cert_end_date', 'End Date is required')) valid = false;
@@ -962,7 +987,7 @@
             } else {
                 console.log("Form validation failed.");
             }
- 
+
         });
     });
 </script>

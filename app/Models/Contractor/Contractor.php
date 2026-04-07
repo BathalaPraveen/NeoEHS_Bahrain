@@ -149,6 +149,10 @@ class Contractor extends Model
     public function store( $id)
     {
         $request = request();
+
+        $nationality = $request->cont_nationality == 'Other'
+            ? $request->other_nationality
+            : $request->cont_nationality;
         $insert_array = array(
             'cont_id' => $request->cont_id,
             'user_id' => $id,
@@ -165,7 +169,7 @@ class Contractor extends Model
             'cont_city' => $request->cont_city,
             'cont_country' => $request->cont_country,
             'cont_postal_code' => $request->cont_postal_code,
-            'cont_nationality' => $request->cont_nationality,
+            'cont_nationality' =>  $nationality,
             'cont_company' => decryptId($request->cont_company),
             'cont_location' => decryptId($request->cont_location),
             'cont_unit' => decryptId($request->cont_unit),
@@ -198,6 +202,9 @@ class Contractor extends Model
     public function updatecontractor($id)
     {
         $request = request();
+        $nationality = $request->cont_nationality == 'Other'
+            ? $request->other_nationality
+            : $request->cont_nationality;
         $update_array = [
             'cont_id' => $request->cont_id,
             'cont_name' => $request->cont_name,
@@ -213,7 +220,7 @@ class Contractor extends Model
             'cont_city' => $request->cont_city,
             'cont_country' => $request->cont_country,
             'cont_postal_code' => $request->cont_postal_code,
-            'cont_nationality' => $request->cont_nationality,
+            'cont_nationality' => $nationality,
             'cont_company' => decryptId($request->cont_company),
             'cont_location' => decryptId($request->cont_location),
             'cont_unit' => decryptId($request->cont_unit),
