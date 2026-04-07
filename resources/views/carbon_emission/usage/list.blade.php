@@ -39,6 +39,8 @@
                                 value="{{ $dashboardyear }}">
                     <input type="hidden" class="" name="dashboard_category" id="dashboard_category"
                                 value="{{ $dashboardcategory }}">
+                    <input type="hidden" class="" name="dashboard_location" id="dashboard_location"
+                                value="{{ $dashboardlocation }}">
                     <div class="card">
                         <div id="search" class="collapse">
                             <form action="" id="formsearch" class="filter_form">
@@ -137,8 +139,11 @@
                                             <th>Particular</th>
                                             <th>Usage Quantity</th>
                                             <th>Emission  Factor</th>
+                                            <th>Overall Result</th>
+                                            <th>Year</th>
+                                            <th>Reported By</th>
                                             <th>{{ __('common.created_date') }}</th>
-
+                                            <th>{{ __('common.action') }}</th>
                                         </tr>
                                     </thead>
                                 </table>
@@ -277,6 +282,7 @@
                         d.carbon_location = $('#carbon_location').val();
                         d.dashboard_year = $('#dashboard_year').val();
                         d.dashboard_category = $('#dashboard_category').val();
+                        d.dashboard_location = $('#dashboard_location').val();
                     }
                 },
                 columns: [{
@@ -318,8 +324,25 @@
                         name: 'ef_value',
                     },
                     {
+                        data: 'overall_result',
+                        name: 'overall_result',
+                    },
+                     {
+                        data: 'month',
+                        name: 'month',
+                    },
+                     {
+                        data: 'reported_by',
+                        name: 'reported_by',
+                    },
+                    {
                         data: 'created_date',
                         name: 'created_date',
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
                     },
 
                 ],
@@ -353,6 +376,7 @@
                                     var subcategorydata = $('#subcategorydata').val();
                                     var dashboard_year = $('#dashboard_year').val();
                                     var dashboard_category = $('#dashboard_category').val();
+                                    var dashboard_location = $('#dashboard_location').val();
 
 
                                     $(".dt-button").removeClass('processing');
@@ -366,6 +390,7 @@
                                         '&subcategory=' + encodeURIComponent(subcategory) +
                                         '&dashboard_year=' + encodeURIComponent(dashboard_year) +
                                         '&dashboard_category=' + encodeURIComponent(dashboard_category) +
+                                        '&dashboard_location=' + encodeURIComponent(dashboard_location) +
                                         '&subcategorydata=' + encodeURIComponent(subcategorydata);
                                 }
                             },
@@ -381,6 +406,7 @@
                                     var subcategorydata = $('#subcategorydata').val();
                                     var dashboard_year = $('#dashboard_year').val();
                                     var dashboard_category = $('#dashboard_category').val();
+                                    var dashboard_location = $('#dashboard_location').val();
                                     $('body').click();
                                     window.location.href =
                                         "{{ admin_url('carbon/usage/export/excel') }}" +
@@ -391,6 +417,7 @@
                                         '&subcategory=' + encodeURIComponent(subcategory) +
                                         '&dashboard_year=' + encodeURIComponent(dashboard_year) +
                                         '&dashboard_category=' + encodeURIComponent(dashboard_category) +
+                                        '&dashboard_location=' + encodeURIComponent(dashboard_location) +
                                         '&subcategorydata=' + encodeURIComponent(subcategorydata);
 
                                 }

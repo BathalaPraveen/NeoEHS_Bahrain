@@ -184,56 +184,64 @@
                                                 <!-- UOM -->
                                                 <div class="col-md-4">
                                                     <label class="form-label">UOM</label>
-                                                    <input type="text" id="uom_display" name="uom_display"  class="form-control" readonly>
+                                                    <input type="text" id="uom_display" name="uom_display"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- MT -->
                                                 <div class="col-md-4" id="mtField" style="display:none;">
                                                     <label class="form-label">MT Conversion</label>
-                                                    <input type="text" id="mt_value" name="mt_value" class="form-control" readonly>
+                                                    <input type="text" id="mt_value" name="mt_value"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- GJ -->
                                                 <div class="col-md-4" id="gjField" style="display:none;">
                                                     <label class="form-label">GJ Conversion</label>
-                                                    <input type="text" id="gj_value"name="gj_value" class="form-control" readonly>
+                                                    <input type="text" id="gj_value"name="gj_value"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- USD -->
                                                 <div class="col-md-4" id="usdField" style="display:none;">
                                                     <label class="form-label">USD Conversion</label>
-                                                    <input type="text" id="usd_value"name="usd_value" class="form-control" readonly>
+                                                    <input type="text" id="usd_value"name="usd_value"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- EF CO2 -->
                                                 <div class="col-md-4">
                                                     <label class="form-label">Emission Factor (CO2)</label>
-                                                    <input type="text" id="ef_value"name="ef_value" class="form-control" readonly>
+                                                    <input type="text" id="ef_value"name="ef_value"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- EF CH4 -->
                                                 <div class="col-md-4">
                                                     <label class="form-label">Emission Factor (CH4)</label>
-                                                    <input type="text" id="ch_ef_value"name="ch_ef_value" class="form-control" readonly>
+                                                    <input type="text" id="ch_ef_value"name="ch_ef_value"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- EF N2O -->
                                                 <div class="col-md-4">
                                                     <label class="form-label">Emission Factor (N2O)</label>
-                                                    <input type="text" id="n_ef_value"name="n_ef_value" class="form-control" readonly>
+                                                    <input type="text" id="n_ef_value"name="n_ef_value"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- Database -->
                                                 <div class="col-md-6">
                                                     <label class="form-label">Database Details</label>
-                                                    <input type="text" id="db_value"name="db_value" class="form-control" readonly>
+                                                    <input type="text" id="db_value"name="db_value"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- Activity -->
                                                 <div class="col-md-6">
                                                     <label class="form-label">Activity Details</label>
-                                                    <input type="text" id="activity_value"name="activity_value" class="form-control"
-                                                        readonly>
+                                                    <input type="text" id="activity_value"name="activity_value"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <!-- Note -->
@@ -248,24 +256,27 @@
                                                         class="form-control">
                                                 </div>
                                                 <div class="col-md-4">
-                                                    <label>tCO₂ / GJ</label>
-                                                    <input type="text" id="co2_result"name="co2_result" class="form-control" readonly>
+                                                    <label id="co2_label">tCO₂ / GJ</label>
+                                                    <input type="text" id="co2_result"name="co2_result"
+                                                        class="form-control" readonly>
                                                 </div>
 
-                                                <div class="col-md-4">
+                                                <div class="col-md-4" id="ch4_block">
                                                     <label>CH₄</label>
-                                                    <input type="text" id="ch4_result"name="ch4_result" class="form-control" readonly>
+                                                    <input type="text" id="ch4_result" name="ch4_result"
+                                                        class="form-control" readonly>
                                                 </div>
 
-                                                <div class="col-md-4">
+                                                <div class="col-md-4" id="n2o_block">
                                                     <label>N₂O</label>
-                                                    <input type="text" id="n2o_result"name="n2o_result" class="form-control" readonly>
+                                                    <input type="text" id="n2o_result" name="n2o_result"
+                                                        class="form-control" readonly>
                                                 </div>
 
                                                 <div class="col-md-4">
                                                     <label>Total Emission</label>
-                                                    <input type="text" id="total_emission"name="total_emission" class="form-control"
-                                                        readonly>
+                                                    <input type="text" id="total_emission"name="total_emission"
+                                                        class="form-control" readonly>
                                                 </div>
                                             </div>
 
@@ -450,21 +461,19 @@
 
                         $('#dynamicFields').show();
 
-                        // Fill fields
+                        $('#uom').val(data.uom_id);
+                        $('#uom_display').val(data.uom_name);
 
-                        $('#uom').val(data.uom_id);          // ✅ store ID
-                        $('#uom_display').val(data.uom_name); // ✅ show name
                         $('#ef_value').val(data.ef_value);
                         $('#ch_ef_value').val(data.ch_ef_value);
                         $('#n_ef_value').val(data.n_ef_value);
+
                         $('#db_value').val(data.db_value);
                         $('#activity_value').val(data.activity_value);
                         $('#description').val(data.description);
 
-                        // Hide all dynamic first
                         $('#usdField, #mtField, #gjField').hide();
 
-                        // 🔥 Dynamic logic based on UOM
                         if (data.uom_name == 'INR') {
                             $('#usdField').show();
                             $('#usd_value').val(data.usd_value);
@@ -476,12 +485,25 @@
                             $('#gj_value').val(data.gj_value);
                         }
 
+                        // 🔥🔥🔥 MOST IMPORTANT FIX
+                        setTimeout(() => {
+                            calculateEmission();
+                        }, 200);
                     }
                 });
 
             } else {
                 $('#dynamicFields').hide();
             }
+        });
+
+    
+
+
+        $(document).on('change', '#carbon_particular', function() {
+            setTimeout(() => {
+                calculateEmission(); // updates label also
+            }, 300);
         });
 
         function calculateEmission() {
@@ -496,50 +518,95 @@
             let gj = parseFloat($('#gj_value').val()) || 0;
             let usd = parseFloat($('#usd_value').val()) || 0;
 
-            let uom = $('#uom_display').val();
+            // 🔥 IMPORTANT FIX
+            let uom = ($('#uom_display').val() || '').toUpperCase().trim();
+
+            console.log("UOM:", uom); // DEBUG
 
             let co2 = 0,
                 ch4 = 0,
-                n2o = 0,
-                total = 0;
+                n2o = 0;
 
-            // 🔥 KL
+            // ================= LABEL FIX =================
+            let labelMap = {
+                KL: "tCO₂ / GJ",
+                INR: "tCO₂ / INR",
+                KWH: "tCO₂ / kWh",
+                KG: "tCO₂ / KG",
+                KM: "tCO₂ / KM",
+                MT: "tCO₂ / MT"
+            };
+
+            $('#co2_label').text(labelMap[uom] || "tCO₂");
+            // ============================================
+
+            // ================= CALCULATION =================
+
             if (uom === 'KL') {
                 co2 = mt * gj * ef_co2 * qty;
                 ch4 = mt * gj * ef_ch4 * qty;
                 n2o = mt * gj * ef_n2o * qty;
-            }
 
-            // 🔥 INR
-            else if (uom === 'INR') {
+                // 🔥 ALWAYS RESET FIRST
+                $('#ch4_block').hide();
+                $('#n2o_block').hide();
+
+                if (uom === 'KL') {
+                    $('#ch4_block').show();
+                    $('#n2o_block').show();
+                }
+            } else if (uom === 'INR') {
                 co2 = usd * ef_co2 * qty;
-                ch4 = usd * ef_ch4 * qty;
-                n2o = usd * ef_n2o * qty;
-            }
 
-            // 🔥 kWh
-            else if (uom === 'kWh') {
+                ch4 = 0;
+                n2o = 0;
+
+                // 🔥 ALWAYS RESET FIRST
+                $('#ch4_block').hide();
+                $('#n2o_block').hide();
+
+                if (uom === 'KL') {
+                    $('#ch4_block').show();
+                    $('#n2o_block').show();
+                }
+            } else if (uom === 'KWH') {
                 co2 = (ef_co2 * qty) / 1000;
-                ch4 = (ef_ch4 * qty) / 1000;
-                n2o = (ef_n2o * qty) / 1000;
-            }
 
-            // 🔥 Kg / KM / MT
-            else {
+                ch4 = 0;
+                n2o = 0;
+
+                // 🔥 ALWAYS RESET FIRST
+                $('#ch4_block').hide();
+                $('#n2o_block').hide();
+
+                if (uom === 'KL') {
+                    $('#ch4_block').show();
+                    $('#n2o_block').show();
+                }
+            } else {
                 co2 = ef_co2 * qty;
-                ch4 = ef_ch4 * qty;
-                n2o = ef_n2o * qty;
+
+                ch4 = 0;
+                n2o = 0;
+
+                // KL → show all
+                // 🔥 ALWAYS RESET FIRST
+                $('#ch4_block').hide();
+                $('#n2o_block').hide();
+
+                if (uom === 'KL') {
+                    $('#ch4_block').show();
+                    $('#n2o_block').show();
+                }
             }
 
-            total = co2 + ch4 + n2o;
+            let total = co2 + ch4 + n2o;
 
-            // ✅ Set values
             $('#co2_result').val(co2.toFixed(4));
             $('#ch4_result').val(ch4.toFixed(6));
             $('#n2o_result').val(n2o.toFixed(6));
             $('#total_emission').val(total.toFixed(4));
         }
-
         // When quantity changes
         $(document).on('input', '#usage_qty', function() {
             calculateEmission();

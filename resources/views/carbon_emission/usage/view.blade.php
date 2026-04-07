@@ -1,0 +1,222 @@
+@extends('admin.layouts.layout')
+@section('title', 'View Usage Details')
+@section('pageurl', admin_url('carbon/usage/list'))
+
+@push('style')
+    <style>
+        .table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+
+            word-break: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+
+        .long-text {
+            word-break: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+            max-width: 500px;
+        }
+    </style>
+@endpush
+
+@section('content')
+    <div class="main-content app-content">
+        <div class="container-fluid">
+            <!--breadcrumb-->
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <div class="">
+                    <nav aria-label="breadcrumb">
+                       <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item">Carbon Emission</li>
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('carbon/usage/list') }}">Usage List</a>
+                        </li>
+                        <li class="breadcrumb-item active">View Usage</li>
+                    </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="card mainCard">
+                        <div class="card border-top border-0 border-4 border-primary">
+                            <div class="card-body">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="card-title mb-0">View Usage Details</h5>
+                                        <x-button-back href="{{ admin_url('carbon/usage/list') }}"></x-button-back>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body ">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="card p-3">
+                                                <div class="container-bg p-9">
+                                                    <b>Basic Details</b>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td width="20%"><b>Reported By</b></td>
+                                                                <td width="5%">:</td>
+                                                                <td width="25%">
+                                                                    {{ getUsername($carbonusagedatas->reported) }}
+                                                                </td>
+
+                                                                <td width="20%"><b>Reported Date & Time</b></td>
+                                                                <td width="5%">:</td>
+                                                                <td width="25%">
+                                                                    {{ Displaydatetimeformat($carbonusagedatas->date) ?: '-' }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Month</b></td>
+                                                                <td>:</td>
+                                                                <td colspan="4">
+                                                                    {{ $carbonusagedatas->month ?: '-' }}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                            <!-- USAGE DETAILS -->
+                                            <div class="card p-3">
+                                                <div class="container-bg p-9">
+                                                    <b>Usage Details</b>
+                                                </div>
+                                                <div class="table-responsive">
+                                                    <table class="table">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><b>Category</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->category }}</td>
+
+                                                                <td><b>Sub Category</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->subcategory ?: '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Sub Category Data</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->subcategorydata ?: '-' }}</td>
+
+                                                                <td><b>Country</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->country ?: '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Location Name</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->location ?: '-' }}</td>
+
+                                                                <td><b>Particular</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->particular ?: '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>UOM</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->uom_name ?: '-' }}</td>
+
+                                                                <td><b>Emission Factor (CO2)</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->ef_value ?: '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>USD Conversion</b></td>
+                                                                <td>:</td>
+                                                                <td colspan="4">
+                                                                    {{ $carbonusagedatas->usd_value ?: '-' }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>MT Conversion</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->mt_value ?: '-' }}</td>
+
+                                                                <td><b>GJ Conversion</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->gj_value ?: '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Emission Factor (CH4)</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->ch_ef_value ?: '-' }}</td>
+
+                                                                <td><b>Emission Factor (N2O)</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->n_ef_value ?: '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Database Details</b></td>
+                                                                <td>:</td>
+                                                                <td colspan="4" class="long-text">
+                                                                    {{ $carbonusagedatas->db_value ?: '-' }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Activity Details</b></td>
+                                                                <td>:</td>
+                                                                <td colspan="4" class="long-text">
+                                                                    {{ $carbonusagedatas->activity_value ?: '-' }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Note</b></td>
+                                                                <td>:</td>
+                                                                <td colspan="4" class="long-text">
+                                                                    {{ $carbonusagedatas->description ?: '-' }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Usage Quantity</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->usage_number ?: '-' }}</td>
+
+                                                                <td><b>tCO₂ / GJ</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->co2_result ?: '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>CH₄</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->ch4_result ?: '-' }}</td>
+
+                                                                <td><b>N₂O</b></td>
+                                                                <td>:</td>
+                                                                <td>{{ $carbonusagedatas->n2o_result ?: '-' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><b>Total Emission</b></td>
+                                                                <td>:</td>
+                                                                <td colspan="4">
+                                                                    {{ $carbonusagedatas->overall_result ?: '-' }}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

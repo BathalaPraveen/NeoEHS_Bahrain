@@ -40,7 +40,25 @@ class Carbon_Usage_Controller extends Controller
                         ->addColumn('created_date', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
-                        ->rawColumns(['action', 'created_date'])
+                        ->addColumn('reported_by', function ($row) {
+                            return getUsername($row->reported);
+                        })
+                         ->addColumn('action', function ($row) {
+                            $btn = '';
+                            if (CheckUserPermission('edit')) {
+                                $btn .= '<a href="' . admin_url('carbon/usage/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                            }
+                            if (CheckUserPermission('view')) {
+                                $btn .= '<a href="' . admin_url('carbon/usage/view/' . encryptId($row->id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
+                            }
+                            if (CheckUserPermission('delete')) {
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                        <i class="fa-solid fa-trash text-danger"></i>
+                                     </a>';
+                            }
+                            return $btn;
+                        })
+                        ->rawColumns(['action', 'created_date','reported_by'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -58,6 +76,8 @@ class Carbon_Usage_Controller extends Controller
                 'categoryList' =>  $categoryList,
                 'dashboardyear' => $request->get('year'),
                 'dashboardcategory' => $request->get('category_id'),
+                'dashboardlocation' => $request->get('state_id'),
+                'delete_url' => admin_url('carbon/usage/delete'),
             );
         }
         return view('carbon_emission.usage.list', $data);
@@ -136,7 +156,108 @@ class Carbon_Usage_Controller extends Controller
             return redirect(admin_url('carbon/usage/list'));
         }
     }
+  public function Edit(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $carbonusagedatas = $this->carbon_usage->find($id);
+            $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
+            $user_id = Auth::id();
+            $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
+            $username = getUsername($user_id);
+            $categoryList  = $this->carbon_cat->select('id', 'category')->where('status', '1')->get();
+            $data = array(
+               'country' => $country,
+                'currentDateTime' => $currentDateTime,
+                'username' => $username,
+                'user_id' => $user_id,
+                'categoryList' => $categoryList,
+                'carbonusagedatas' => $carbonusagedatas,
+            );
+            return view('carbon_emission.usage.edit', $data);
+        } catch (Exception $error) {
+            dd($error);
+            report($error->getMessage());
+        }
+    }
 
+       public function Update(Request $request)
+    {
+        // dd( $request);
+        try {
+           $rules = [
+                'monthPicker' => 'required',
+                'category' => 'required',
+                'subcategory' => 'required',
+                'subcategorydata' => 'required',
+                'country' => 'required',
+                'carbon_location' => 'required',
+                'carbon_particular' => 'required',
+                'usage_qty' => 'required|numeric|min:0',
+                'ef_value' => 'nullable|numeric',
+                'ch_ef_value' => 'nullable|numeric',
+                'n_ef_value' => 'nullable|numeric',
+                'mt_value' => 'nullable|numeric',
+                'gj_value' => 'nullable|numeric',
+                'usd_value' => 'nullable|numeric',
+            ];
+            $messages = [
+                'monthPicker.required' => 'Month is required',
+                'category.required' => 'Category is required',
+                'subcategory.required' => 'Sub Category is required',
+                'subcategorydata.required' => 'Sub Category Data is required',
+                'country.required' => 'Country is required',
+                'carbon_location.required' => 'Location is required',
+                'carbon_particular.required' => 'Particular is required',
+                'usage_qty.required' => 'Usage Quantity is required',
+                'usage_qty.numeric' => 'Usage Quantity must be a number',
+                'usage_qty.min' => 'Usage Quantity cannot be negative',
+
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            try {
+                $this->carbon_usage->updates();
+                Session::flash('success', 'Your data has been Updated successfully!');
+            } catch (Exception $ex) {
+                dd($ex);
+                report($ex);
+                Session::flash('error', 'Something went wrong, Please try after sometime!');
+            }
+            return redirect(admin_url('carbon/usage/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            return redirect(admin_url('carbon/usage/list'));
+        }
+    }
+     public function view(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $carbonusagedatas = $this->carbon_usage->usagedata($id);
+            $data = array(
+                'carbonusagedatas' => $carbonusagedatas,
+            );
+            return view('carbon_emission.usage.view', $data);
+        } catch (Exception $error) {
+            dd($error);
+            report($error->getMessage());
+        }
+    }
+   public function Delete(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $this->carbon_usage->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => 'Usage deleted successfully'], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+        }
+    }
     public function ExportPdf(Request $request)
     {
         try {
@@ -154,6 +275,9 @@ class Carbon_Usage_Controller extends Controller
                 'Particular',
                 'Usage Quantity',
                 'Emission  Factor',
+                'Overall Result',
+                'Year',
+                'Reported By',
                 __("common.created_date"),
             ];
             $data = array(
@@ -197,6 +321,9 @@ class Carbon_Usage_Controller extends Controller
                 'Particular',
                 'Usage Quantity',
                 'Emission  Factor',
+                'Overall Result',
+                'Year',
+                'Reported By',
                 __("common.created_date"),
             ];
             $i = 1;
@@ -211,6 +338,9 @@ class Carbon_Usage_Controller extends Controller
                 $export[] =  $data->particular;
                 $export[] =  $data->usage_number;
                 $export[] =  $data->ef_value;
+                $export[] =  $data->overall_result;
+                $export[] =  $data->month;
+                $export[] = getUsername($data->reported);
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;

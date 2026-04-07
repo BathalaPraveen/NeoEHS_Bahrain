@@ -2056,9 +2056,12 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/usage/list', [Carbon_Usage_Controller::class, 'index']);
                 Route::get('/usage/add', [Carbon_Usage_Controller::class, 'add']);
                 Route::post('/usage/add/submit',  [Carbon_Usage_Controller::class, 'store']);
+                Route::get('/usage/edit/{id}', [Carbon_Usage_Controller::class, 'edit']);
+                Route::post('/usage/update/', [Carbon_Usage_Controller::class, 'Update']);
+                Route::get('/usage/view/{id}', [Carbon_Usage_Controller::class, 'view']);
                 Route::get('/usage/export/excel', [Carbon_Usage_Controller::class, 'ExportExcel']);
                 Route::get('/usage/export/pdf', [Carbon_Usage_Controller::class, 'exportPdf']);
-
+                Route::post('/usage/delete/', [Carbon_Usage_Controller::class, 'Delete']);
 
 
 
@@ -2093,6 +2096,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/dashboard/GHGTable', [Carbon_Dashboard_Controller::class, 'GHGTable']);
                 Route::get('/dashboard/ScopeBreakdownTable', [Carbon_Dashboard_Controller::class, 'ScopeBreakdownTable']);
                 Route::get('/dashboard/EmissionIntensityTable', [Carbon_Dashboard_Controller::class, 'EmissionIntensityTable']);
+                Route::get('/dashboard/LocationCategoryChart', [Carbon_Dashboard_Controller::class, 'LocationCategoryChart']);
+                Route::get('/dashboard/EmissionVsProductionChart', [Carbon_Dashboard_Controller::class, 'EmissionVsProductionChart']);
+                Route::get('/dashboard/EmissionIntensityChart', [Carbon_Dashboard_Controller::class, 'EmissionIntensityChart']);
 
                 //Emission
                 //Scope1
@@ -2120,7 +2126,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('emission/getScope1and2and3EmissionIntensityData', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityData']);
                 Route::post('emission/getScope1and2and3EmissionIntensityPDF', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityPDF']);
                 Route::post('emission/getScope1and2and3EmissionIntensityExcel', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityExcel']);
-
 
             });
         });

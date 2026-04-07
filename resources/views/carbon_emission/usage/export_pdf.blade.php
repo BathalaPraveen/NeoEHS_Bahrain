@@ -46,6 +46,15 @@
                             {{ $value->ef_value }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->overall_result }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->month }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{getUsername ($value->reported )}}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
                             {{ Displaydateformat($value->created_at) }}
                         </td>
                     </tr>

@@ -152,39 +152,6 @@
                         <div class="card-body">
                             <div class="col-md-12">
                                 <div class="row location-group-data">
-                                    {{-- <div class="col-md-3 mb-3 form-input">
-                                        <label for="company_id" class="form-label ">Company Name</label>
-                                        <select name="company_id" id="company_id" class=" form-control select2"
-                                            style="width: 100%">
-                                            <option value="">Select Company Name</option>
-                                            @foreach ($companyList as $company)
-                                                <option value="{{ encryptId($company->id) }}">
-                                                    {{ $company->company_name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3 mb-3 form-input">
-                                        <label for="location_id" class="form-label ">Location Name </label>
-                                        <select name="location_id" id="location_id" class=" form-control select2"
-                                            style="width: 100%">
-                                            <option value="">Select Location Name</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3 mb-3 form-input">
-                                        <label for="unit_id" class="form-label ">Unit Name </label>
-                                        <select name="unit_id" id="unit_id" class=" form-control select2"
-                                            style="width: 100%">
-                                            <option value="">Select Unit Name</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3 mb-3 form-input">
-                                        <label for="department_id" class="form-label ">Department Name </label>
-                                        <select name="department_id" id="department_id" class=" form-control select2"
-                                            style="width: 100%">
-                                            <option value="">Select Department Name</option>
-                                        </select>
-                                    </div> --}}
                                    <div class="col-md-4 mb-2">
                                         <div class="form-group form-input">
                                             <label class="form-label require">Select Year</label>
@@ -234,7 +201,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -249,16 +215,7 @@
                         <div class="card-body" id="totalproductionbar"></div>
                     </div>
                 </div>
-
             </div>
-             {{-- <div class="col-md-4 mb-3">
-                    <div class="card radius-10 card-8-gradient">
-                        <div class="card-header">
-                            <h5 class="card-title">Policy - Based on Status</h5>
-                        </div>
-                        <div class="card-body" id="policypiechart"></div>
-                    </div>
-                </div> --}}
             <div class="row align-items-stretch">
                 <div class="col-lg-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
@@ -278,7 +235,22 @@
                     </div>
                 </div>
             </div>
-
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Absolute CO2 Emissions Compared with Production</h5>
+                    </div>
+                    <div class="card-body" id="emissionVsProductionChart"></div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">CO2 Emission Projection  (TON CO2/ TON OF PRODUCTS)</h5>
+                    </div>
+                    <div class="card-body" id="emissionIntensityChart"></div>
+                </div>
+            </div>
              <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
@@ -287,8 +259,16 @@
                     <div class="card-body" id="ghgtable"></div>
                 </div>
             </div>
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
 
-              <div class="col-md-12 mb-3">
+                        <h5 class="card-title">Location Wise Emissions Breakdown(tCo2e)</h5>
+                    </div>
+                    <div class="card-body" id="locationCategoryChart"></div>
+                </div>
+            </div>
+            <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
                         <h5 class="card-title">Emission Intensities (tCO2e/MT)</h5>
@@ -296,7 +276,7 @@
                     <div class="card-body" id="intensityTable"></div>
                 </div>
             </div>
-             <div class="col-md-12 mb-3">
+            <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
                         <h5 class="card-title">Breakdown of GHG Emission Results (Scope Wise)</h5>
@@ -304,40 +284,13 @@
                     <div class="card-body" id="scopeTable"></div>
                 </div>
             </div>
-
-        </div>
         </div>
     </div>
 @stop
 @push('script')
     <script type="text/javascript">
-        // $('#start_date').datepicker({
-        //     autoclose: true,
-        //     format: 'dd-mm-yyyy',
-        //     todayHighlight: true
-        // });
-        // $('#end_date').datepicker({
-        //     autoclose: true,
-        //     format: 'dd-mm-yyyy',
-        //     todayHighlight: true
-        // });
-        // $(document).ready(function() {
-        //     $('.start_date').datepicker({
-        //         format: 'dd-mm-yyyy',
-        //         autoclose: true,
-        //         todayHighlight: true
-        //     }).on('changeDate', function(e) {
-        //         $('.end_date').datepicker('setStartDate', e.date);
-        //     });
-        //     $('.end_date').datepicker({
-        //         format: 'dd-mm-yyyy',
-        //         autoclose: true,
-        //         todayHighlight: true
-        //     }).on('changeDate', function(e) {
-        //         $('.start_date').datepicker('setEndDate', e.date);
-        //     });
-        // });
-         var selectedyear = "{{ $production->year ?? '' }}";
+
+        var selectedyear = "{{ $production->year ?? '' }}";
 
         const startYear = 2017;
         const currentYear = new Date().getFullYear();
@@ -362,7 +315,10 @@
             DisplayProductionYearlyCount();
             DisplayEmissionYearlyCount();
             DisplayEmissionCategory();
+            DisplayEmissionVsProductionChart();
+            DisplayEmissionIntensityChart();
             DisplayGHGTable();
+            DisplayLocationCategoryChart();
             DisplayScopeBreakdown();
             DisplayEmissionIntensity();
         });
@@ -589,8 +545,6 @@
                             chart: {
                                 type: 'bar',
                                 height: 320,
-
-                                // ✅ Toolbar MUST be inside chart
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -607,7 +561,6 @@
                                     }
                                 },
 
-                                // ✅ Event handler (KEEPED & FIXED)
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
 
@@ -649,16 +602,13 @@
                                     }
                                 }
                             },
-
                             plotOptions: {
                                 bar: {
                                     borderRadius: 4,
                                     horizontal: false
                                 }
                             },
-
                             colors: ['#ff6b6b'],
-
                             dataLabels: {
                                 enabled: true,
                                 formatter: function(val) {
@@ -671,7 +621,6 @@
                                     colors: ['#000']
                                 }
                             },
-
                             tooltip: {
                                 y: {
                                     formatter: function(val) {
@@ -800,309 +749,720 @@
             });
         }
 
-        function DisplayGHGTable(year = "") {
-            var url = "{{ admin_url('carbon/dashboard/GHGTable') }}";
-            $('#ghgtable').html('');
-            $.ajax({
-                type: 'GET',
-                url: url,
-                data: { year: year },
-                success: function(res) {
 
-                    if (!res || res.categories.length === 0) {
-                        $('#ghgtable').html("<div class='text-danger text-center fw-bold'>No Data Found</div>");
-                        return;
+        //category vs production bar
+
+    var EmissionVsProductionChart = null;
+
+    function DisplayEmissionVsProductionChart(year = "") {
+
+        var url = "{{ admin_url('carbon/dashboard/EmissionVsProductionChart') }}";
+
+        $('#emissionVsProductionChart').html('');
+
+        if (EmissionVsProductionChart) {
+            EmissionVsProductionChart.destroy();
+            EmissionVsProductionChart = null;
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: { year: year },
+
+            success: function(data) {
+
+                // ✅ NO DATA CHECK
+                if (
+                    !data ||
+                    !data.series ||
+                    data.series.length === 0 ||
+                    data.series.every(s => s.data.every(v => v === 0))
+                ) {
+                    $('#emissionVsProductionChart').html(`
+                        <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                            No Data Found
+                        </div>
+                    `);
+                    return;
+                }
+
+                EmissionVsProductionChart = new ApexCharts(
+                    document.querySelector("#emissionVsProductionChart"), {
+
+                        chart: {
+                            type: 'bar',
+                            height: 350,
+
+                            // ✅ KEEP DOWNLOAD OPTIONS
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Emission_vs_Production",
+                                        headerCategory: "Year",
+                                        headerValue: "Value"
+                                    },
+                                    svg: {
+                                        filename: "Emission_vs_Production"
+                                    },
+                                    png: {
+                                        filename: "Emission_vs_Production"
+                                    }
+                                }
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    let seriesIndex = config.seriesIndex;
+                                    if (index < 0) return;
+                                    let yearLabel = chartContext.w.globals.labels[index];
+                                    if (!yearLabel) return;
+                                    let year = yearLabel.split('-')[0];
+                                    let seriesName = chartContext.w.globals.seriesNames[seriesIndex];
+                                    let url = "";
+                                    if (seriesName.includes("Production")) {
+                                        url = "{{ admin_url('carbon/production/list') }}";
+                                    } else {
+                                        url = "{{ admin_url('carbon/usage/list') }}";
+                                    }
+                                    let params = new URLSearchParams({
+                                        year: year
+                                    });
+                                    window.location.href = url + "?" + params.toString();
+                                }
+                            }
+                        },
+
+                        series: data.series,
+
+                        xaxis: {
+                            categories: data.categories,
+                            title: { text: "Financial Year" }
+                        },
+
+                        yaxis: {
+                            title: { text: "Value" },
+                            labels: {
+                                formatter: val => Math.round(val)
+                            }
+                        },
+
+                        plotOptions: {
+                            bar: {
+                                columnWidth: '40%',
+                                borderRadius: 4
+                            }
+                        },
+
+                        colors: ['#3b82f6', '#f97316'], // emission, production
+
+                        dataLabels: {
+                            enabled: true,
+                            formatter: val => Math.round(val).toLocaleString('en-IN'),
+                            offsetY: -10
+                        },
+
+                        tooltip: {
+                            y: {
+                                formatter: val => val.toLocaleString('en-IN')
+                            }
+                        },
+
+                        legend: {
+                            position: 'bottom'
+                        }
                     }
+                );
 
-                    let locationTotals = {};
-                    let grandTotal = 0;
-                    let maxVal = 0;
-                    res.categories.forEach(cat => {
-                        res.locations.forEach(loc => {
-                            let val = res.data[cat]?.[loc] || 0;
-                            if (val > maxVal) maxVal = val;
-                        });
+                EmissionVsProductionChart.render();
+            },
+
+            error: function() {
+                $('#emissionVsProductionChart').html(`
+                    <div class="text-danger fw-bold text-center">
+                        Failed to load data
+                    </div>
+                `);
+            }
+        });
+    }
+
+    //CO2 Emission Projection
+    var EmissionIntensityChart = null;
+
+    function DisplayEmissionIntensityChart(year = "") {
+
+        var url = "{{ admin_url('carbon/dashboard/EmissionIntensityChart') }}";
+
+        $('#emissionIntensityChart').html('');
+
+        if (EmissionIntensityChart) {
+            EmissionIntensityChart.destroy();
+            EmissionIntensityChart = null;
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: { year: year },
+
+            success: function(data) {
+
+                if (
+                    !data ||
+                    !data.series ||
+                    data.series[0].data.every(v => v === 0)
+                ) {
+                    $('#emissionIntensityChart').html(`
+                        <div class="text-danger text-center fw-bold">
+                            No Data Found
+                        </div>
+                    `);
+                    return;
+                }
+
+                EmissionIntensityChart = new ApexCharts(
+                    document.querySelector("#emissionIntensityChart"), {
+
+                        chart: {
+                            height: 350,
+                            type: 'line',
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true,
+                                    selection: false,
+                                    zoom: false,
+                                    zoomin: false,
+                                    zoomout: false,
+                                    pan: false,
+                                    reset: false
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "CO2_Emission_Projection",
+                                        headerCategory: "Financial Year",
+                                        headerValue: "tCO2e/Ton"
+                                    },
+                                    svg: {
+                                        filename: "CO2_Emission_Projection"
+                                    },
+                                    png: {
+                                        filename: "CO2_Emission_Projection"
+                                    }
+                                }
+                            }
+                        },
+
+                        series: [
+                            {
+                                name: "Bar CO2 Emission",
+                                type: 'column',
+                                data: data.series[0].data
+                            },
+                            {
+                                name: "Line CO2 Emission",
+                                type: 'line',
+                                data: data.series[0].data
+                            }
+                        ],
+
+                        xaxis: {
+                            categories: data.categories,
+                            title: { text: "Financial Year" }
+                        },
+
+                        yaxis: {
+                            title: { text: "tCO₂e / Ton" },
+                            labels: {
+                                formatter: val => val.toFixed(2)
+                            }
+                        },
+
+                        colors: ['#f97316', '#16a34a'],
+
+                        stroke: {
+                            width: [0, 3],
+                            curve: 'smooth'
+                        },
+
+                        dataLabels: {
+                            enabled: true,
+                            formatter: val => val.toFixed(2)
+                        },
+
+                        markers: {
+                            size: 5
+                        },
+
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                );
+
+                EmissionIntensityChart.render();
+            },
+
+            error: function() {
+                $('#emissionIntensityChart').html(`
+                    <div class="text-danger text-center fw-bold">
+                        Failed to load data
+                    </div>
+                `);
+            }
+        });
+    }
+
+
+
+
+    function DisplayGHGTable(year = "") {
+        var url = "{{ admin_url('carbon/dashboard/GHGTable') }}";
+        $('#ghgtable').html('');
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: { year: year },
+            success: function(res) {
+
+                if (!res || res.categories.length === 0) {
+                    $('#ghgtable').html("<div class='text-danger text-center fw-bold'>No Data Found</div>");
+                    return;
+                }
+
+                let locationTotals = {};
+                let grandTotal = 0;
+                let maxVal = 0;
+                res.categories.forEach(cat => {
+                    res.locations.forEach(loc => {
+                        let val = res.data[cat]?.[loc] || 0;
+                        if (val > maxVal) maxVal = val;
                     });
+                });
 
-                    let html = `
-                    <div class="table-responsive">
-                    <table class="table heatmap-table text-center align-middle">
-                        <thead>
-                            <tr>
-                                <th class="text-start">Category</th>`;
+                let html = `
+                <div class="table-responsive">
+                <table class="table heatmap-table text-center align-middle">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Category</th>`;
+
+                res.locations.forEach(loc => {
+                    locationTotals[loc] = 0;
+                    html += `<th>${loc}</th>`;
+                });
+
+                html += `<th>Total</th></tr></thead><tbody>`;
+
+                res.categories.forEach(cat => {
+
+                    let rowTotal = 0;
+
+                    html += `<tr>
+                        <td class="text-start fw-semibold">${cat}</td>`;
 
                     res.locations.forEach(loc => {
-                        locationTotals[loc] = 0;
-                        html += `<th>${loc}</th>`;
-                    });
 
-                    html += `<th>Total</th></tr></thead><tbody>`;
+                        let val = res.data[cat]?.[loc] || 0;
+                        rowTotal += val;
+                        locationTotals[loc] += val;
 
-                    res.categories.forEach(cat => {
+                        // 🔥 Heatmap color logic
+                        let intensity = maxVal > 0 ? val / maxVal : 0;
+                        let bgColor = `rgba(239, 68, 68, ${intensity})`; // red scale
 
-                        let rowTotal = 0;
-
-                        html += `<tr>
-                            <td class="text-start fw-semibold">${cat}</td>`;
-
-                        res.locations.forEach(loc => {
-
-                            let val = res.data[cat]?.[loc] || 0;
-                            rowTotal += val;
-                            locationTotals[loc] += val;
-
-                            // 🔥 Heatmap color logic
-                            let intensity = maxVal > 0 ? val / maxVal : 0;
-                            let bgColor = `rgba(239, 68, 68, ${intensity})`; // red scale
-
-                            html += `<td style="background:${bgColor}; color:${intensity > 0.5 ? '#fff' : '#000'}">
-                                ${val.toLocaleString('en-IN')}
-                            </td>`;
-                        });
-
-                        grandTotal += rowTotal;
-
-                        html += `<td class="fw-bold total-cell">
-                            ${rowTotal.toLocaleString('en-IN')}
-                        </td></tr>`;
-                    });
-
-                    // 👉 TOTAL ROW
-                    html += `<tr class="total-row">
-                        <td class="text-start fw-bold">Total</td>`;
-
-                    res.locations.forEach(loc => {
-                        html += `<td class="fw-bold">
-                            ${locationTotals[loc].toLocaleString('en-IN')}
+                        html += `<td style="background:${bgColor}; color:${intensity > 0.5 ? '#fff' : '#000'}">
+                            ${val.toLocaleString('en-IN')}
                         </td>`;
                     });
 
-                    html += `<td class="fw-bold grand-total">
-                        ${grandTotal.toLocaleString('en-IN')}
+                    grandTotal += rowTotal;
+
+                    html += `<td class="fw-bold total-cell">
+                        ${rowTotal.toLocaleString('en-IN')}
                     </td></tr>`;
+                });
 
-                    html += `</tbody></table></div>`;
+                // 👉 TOTAL ROW
+                html += `<tr class="total-row">
+                    <td class="text-start fw-bold">Total</td>`;
 
-                    $('#ghgtable').html(html);
-                }
-            });
+                res.locations.forEach(loc => {
+                    html += `<td class="fw-bold">
+                        ${locationTotals[loc].toLocaleString('en-IN')}
+                    </td>`;
+                });
+
+                html += `<td class="fw-bold grand-total">
+                    ${grandTotal.toLocaleString('en-IN')}
+                </td></tr>`;
+
+                html += `</tbody></table></div>`;
+
+                $('#ghgtable').html(html);
+            }
+        });
+    }
+    //Location Wise Emissions Breakdown(tCo2e)
+    var LocationCategoryChart = null;
+
+    function DisplayLocationCategoryChart(year = "") {
+
+        var url = "{{ admin_url('carbon/dashboard/LocationCategoryChart') }}";
+
+        $('#locationCategoryChart').html('');
+
+        if (LocationCategoryChart) {
+            LocationCategoryChart.destroy();
+            LocationCategoryChart = null;
         }
 
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: { year: year },
 
+            success: function(data) {
 
-        function DisplayScopeBreakdown(year = "") {
+                if (!data || data.series.length === 0) {
+                    $('#locationCategoryChart').html("<div class='text-danger text-center'>No Data</div>");
+                    return;
+                }
 
-    var url = "{{ admin_url('carbon/dashboard/ScopeBreakdownTable') }}";
+                LocationCategoryChart = new ApexCharts(
+                    document.querySelector("#locationCategoryChart"), {
 
-    $('#scopeTable').html('');
+                        chart: {
+                            type: 'bar',
+                            height: 350,
+                            stacked: true,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Location Wise Emissions Breakdown",
+                                        headerCategory: "Year",
+                                        headerValue: "Emission"
+                                    },
+                                    svg: { filename: "Location Wise Emissions Breakdown" },
+                                    png: { filename: "Location Wise Emissions Breakdown" }
+                                }
+                            },
+                        events: {
+                                dataPointSelection: function(event, chartContext, config) {
 
-    $.ajax({
-        type: 'GET',
-        url: url,
-        data: { year: year },
+                                    let index = config.dataPointIndex;
+                                    let seriesIndex = config.seriesIndex;
 
-        success: function(data) {
+                                    if (index < 0) return;
 
-            if (!data || data.length === 0) {
-                $('#scopeTable').html("<div class='text-danger text-center fw-bold'>No Data Found</div>");
-                return;
+                                    // ✅ GET STATE ID FROM BACKEND DATA
+                                    let state_id = data.state_ids[index];
+
+                                    // 👉 Get category (Scope 1/2/3)
+                                    let categoryName = chartContext.w.globals.seriesNames[seriesIndex];
+
+                                    let categoryMap = {
+                                        "Scope 1": 1,
+                                        "Scope 2": 2,
+                                        "Scope 3": 3
+                                    };
+
+                                    let category_id = categoryMap[categoryName] ?? '';
+
+                                    let params = new URLSearchParams({
+                                        year: year,
+                                        category_id: category_id,
+                                        state_id: state_id // ✅ FIXED
+                                    });
+
+                                    window.location.href =
+                                        "{{ admin_url('carbon/usage/list') }}?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+
+                        series: data.series,
+
+                        xaxis: {
+                            categories: data.categories,
+                            title: { text: "Location" }
+                        },
+
+                        yaxis: {
+                            title: { text: "Emission (tCO₂e)" },
+                            labels: {
+                                formatter: val => Math.round(val)
+                            }
+                        },
+
+                        colors: ['#6b7280', '#ef4444', '#fca5a5'],
+
+                        // ✅ SHOW VALUES ON BARS
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function(val) {
+                                return Math.round(val).toLocaleString('en-IN');
+                            },
+                            style: {
+                                fontSize: '11px',
+                                fontWeight: 'bold',
+                                colors: ['#000']
+                            }
+                        },
+
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false,
+                                dataLabels: {
+                                    position: 'top' // 👈 top of bar
+                                }
+                            }
+                        },
+
+                        tooltip: {
+                            y: {
+                                formatter: val => val.toLocaleString('en-IN') + " tCO₂e"
+                            }
+                        },
+
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                );
+
+                LocationCategoryChart.render();
             }
+        });
+    }
 
-            let html = `
-            <div class="table-responsive">
-            <table class="table scope-table align-middle">
-                <thead>
-                    <tr>
-                        <th>Scope</th>
-                        <th>Emission Source</th>
-                        <th>Unit</th>
-                        <th>Total Emission</th>
-                    </tr>
-                </thead>
-                <tbody>`;
+    function DisplayScopeBreakdown(year = "") {
 
-            let currentScope = '';
-            let scopeTotal = 0;
-            let grandTotal = 0;
+        var url = "{{ admin_url('carbon/dashboard/ScopeBreakdownTable') }}";
 
-            data.forEach((row, index) => {
+        $('#scopeTable').html('');
 
-                // 👉 When scope changes → print total row
-                if (currentScope !== '' && currentScope !== row.scope) {
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: { year: year },
+
+            success: function(data) {
+
+                if (!data || data.length === 0) {
+                    $('#scopeTable').html("<div class='text-danger text-center fw-bold'>No Data Found</div>");
+                    return;
+                }
+
+                let html = `
+                <div class="table-responsive">
+                <table class="table scope-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Scope</th>
+                            <th>Emission Source</th>
+                            <th>Unit</th>
+                            <th>Total Emission</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+
+                let currentScope = '';
+                let scopeTotal = 0;
+                let grandTotal = 0;
+
+                data.forEach((row, index) => {
+
+                    // 👉 When scope changes → print total row
+                    if (currentScope !== '' && currentScope !== row.scope) {
+                        html += `
+                        <tr class="scope-total">
+                            <td colspan="3" class="text-end fw-bold">Total (${currentScope})</td>
+                            <td class="fw-bold text-primary">
+                                ${scopeTotal.toLocaleString('en-IN')}
+                            </td>
+                        </tr>`;
+                        scopeTotal = 0;
+                    }
+
+                    currentScope = row.scope;
+
+                    let val = parseFloat(row.total || 0);
+                    scopeTotal += val;
+                    grandTotal += val;
+
                     html += `
-                    <tr class="scope-total">
-                        <td colspan="3" class="text-end fw-bold">Total (${currentScope})</td>
-                        <td class="fw-bold text-primary">
-                            ${scopeTotal.toLocaleString('en-IN')}
+                    <tr>
+                        <td class="fw-bold text-danger">${row.scope}</td>
+                        <td>${row.emission_source ?? '-'}</td>
+                        <td>${row.unit}</td>
+                        <td class="fw-bold">
+                            ${val.toLocaleString('en-IN')}
                         </td>
                     </tr>`;
-                    scopeTotal = 0;
-                }
+                });
 
-                currentScope = row.scope;
-
-                let val = parseFloat(row.total || 0);
-                scopeTotal += val;
-                grandTotal += val;
-
+                // 👉 Last scope total
                 html += `
-                <tr>
-                    <td class="fw-bold text-danger">${row.scope}</td>
-                    <td>${row.emission_source ?? '-'}</td>
-                    <td>${row.unit}</td>
-                    <td class="fw-bold">
-                        ${val.toLocaleString('en-IN')}
+                <tr class="scope-total">
+                    <td colspan="3" class="text-end fw-bold">Total (${currentScope})</td>
+                    <td class="fw-bold text-primary">
+                        ${scopeTotal.toLocaleString('en-IN')}
                     </td>
                 </tr>`;
-            });
 
-            // 👉 Last scope total
-            html += `
-            <tr class="scope-total">
-                <td colspan="3" class="text-end fw-bold">Total (${currentScope})</td>
-                <td class="fw-bold text-primary">
-                    ${scopeTotal.toLocaleString('en-IN')}
-                </td>
-            </tr>`;
-
-            // 👉 Grand total
-            html += `
-            <tr class="grand-total">
-                <td colspan="3" class="text-end fw-bold">Grand Total</td>
-                <td class="fw-bold text-success">
-                    ${grandTotal.toLocaleString('en-IN')}
-                </td>
-            </tr>`;
-
-            html += `</tbody></table></div>`;
-
-            $('#scopeTable').html(html);
-        }
-    });
-}
-
-
-//Emission Intensities of Locations
-
-function DisplayEmissionIntensity(year = "") {
-
-    var url = "{{ admin_url('carbon/dashboard/EmissionIntensityTable') }}";
-
-    $('#intensityTable').html('');
-
-    $.ajax({
-        type: 'GET',
-        url: url,
-        data: { year: year },
-
-        success: function(data) {
-
-            if (!data || data.length === 0) {
-                $('#intensityTable').html("<div class='text-danger text-center'>No Data</div>");
-                return;
-            }
-
-            let totalScope12 = 0, totalScope3 = 0, totalOverall = 0;
-
-            let html = `
-            <div class="table-responsive">
-            <table class="premium-table">
-                <thead>
-                    <tr>
-                        <th class="text-start">Location</th>
-                        <th>Scope 1 & 2</th>
-                        <th>Scope 3</th>
-                        <th>Overall</th>
-                    </tr>
-                </thead>
-                <tbody>`;
-
-            data.forEach(row => {
-
-                totalScope12 += row.scope12;
-                totalScope3 += row.scope3;
-                totalOverall += row.overall;
-
+                // 👉 Grand total
                 html += `
-                <tr>
-                    <td class="location">${row.location}</td>
-                    <td>${row.scope12.toFixed(2)}</td>
-                    <td>${row.scope3.toFixed(2)}</td>
-                    <td class="overall">${row.overall.toFixed(2)}</td>
+                <tr class="grand-total">
+                    <td colspan="3" class="text-end fw-bold">Grand Total</td>
+                    <td class="fw-bold text-success">
+                        ${grandTotal.toLocaleString('en-IN')}
+                    </td>
                 </tr>`;
-            });
 
-            html += `
-            <tr class="total-row">
-                <td>Total</td>
-                <td>${totalScope12.toFixed(2)}</td>
-                <td>${totalScope3.toFixed(2)}</td>
-                <td>${totalOverall.toFixed(2)}</td>
-            </tr>`;
+                html += `</tbody></table></div>`;
 
-            html += `</tbody></table></div>`;
-
-            $('#intensityTable').html(html);
-        }
-    });
-}
-        // filter dashboard
-        function filterDashboard() {
-            let company_id = $("#company_id").val();
-            let location_id = $("#location_id").val();
-            let unit_id = $('#unit_id').val();
-            let department_id = $('#department_id').val();
-            let start_date = $('#start_date').val();
-            let end_date = $('#end_date').val();
-            let year = $('#year').val();
-            // Policy cards
-            ProductDisplayDashboardCards(year);
-            DisplayProductionYearlyCount(year);
-            DisplayEmissionYearlyCount(year);
-            DisplayEmissionCategory(year);
-            DisplayGHGTable(year);
-            DisplayScopeBreakdown(year);
-            DisplayEmissionIntensity(year);
-        }
-        $('#formsearch').submit(function(e) {
-            e.preventDefault();
-            filterDashboard();
-            searchApplied = true;
+                $('#scopeTable').html(html);
+            }
         });
-        $(document).on('click', '#resetform', function() {
-            $('#formsearch .select2').val(null).trigger('change');
-            $('#formsearch .date-reset').val('').trigger('change');
-            $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
-            $('#formsearch .dates').val('');
-            $('#formsearch .dates').trigger('change');
-            searchApplied = false;
-            filterDashboard();
-        });
-        let searchApplied = false;
-        function cardRedirectUrl(url) {
-            let form = $('<form>', {
-                method: 'POST',
-                action: url
-            });
-            form.append($('<input>', {
-                type: 'hidden',
-                name: '_token',
-                value: "{{ csrf_token() }}"
-            }));
-            if (searchApplied) {
-                let year = $('#year').val();
+    }
 
-                if (year) {
-                    form.append('<input type="hidden" name="year" value="' + year + '">');
+
+    //Emission Intensities of Locations
+
+    function DisplayEmissionIntensity(year = "") {
+
+        var url = "{{ admin_url('carbon/dashboard/EmissionIntensityTable') }}";
+
+        $('#intensityTable').html('');
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: { year: year },
+
+            success: function(data) {
+
+                if (!data || data.length === 0) {
+                    $('#intensityTable').html("<div class='text-danger text-center'>No Data</div>");
+                    return;
                 }
 
+                let totalScope12 = 0, totalScope3 = 0, totalOverall = 0;
+
+                let html = `
+                <div class="table-responsive">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Location</th>
+                            <th>Scope 1 & 2</th>
+                            <th>Scope 3</th>
+                            <th>Overall</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+
+                data.forEach(row => {
+
+                    totalScope12 += row.scope12;
+                    totalScope3 += row.scope3;
+                    totalOverall += row.overall;
+
+                    html += `
+                    <tr>
+                        <td class="location">${row.location}</td>
+                        <td>${row.scope12.toFixed(2)}</td>
+                        <td>${row.scope3.toFixed(2)}</td>
+                        <td class="overall">${row.overall.toFixed(2)}</td>
+                    </tr>`;
+                });
+
+                html += `
+                <tr class="total-row">
+                    <td>Total</td>
+                    <td>${totalScope12.toFixed(2)}</td>
+                    <td>${totalScope3.toFixed(2)}</td>
+                    <td>${totalOverall.toFixed(2)}</td>
+                </tr>`;
+
+                html += `</tbody></table></div>`;
+
+                $('#intensityTable').html(html);
             }
-            $('body').append(form);
-            form.submit();
-        }
-        $('.productcard').on('click', function() {
-            cardRedirectUrl("{{ admin_url('carbon/production/list') }}");
         });
+    }
+    // filter dashboard
+    function filterDashboard() {
+        let company_id = $("#company_id").val();
+        let location_id = $("#location_id").val();
+        let unit_id = $('#unit_id').val();
+        let department_id = $('#department_id').val();
+        let start_date = $('#start_date').val();
+        let end_date = $('#end_date').val();
+        let year = $('#year').val();
+        // Policy cards
+        ProductDisplayDashboardCards(year);
+        DisplayProductionYearlyCount(year);
+        DisplayEmissionYearlyCount(year);
+        DisplayEmissionCategory(year);
+        DisplayEmissionVsProductionChart(year);
+        DisplayEmissionIntensityChart(year);
+        DisplayGHGTable(year);
+        DisplayLocationCategoryChart(year);
+        DisplayScopeBreakdown(year);
+        DisplayEmissionIntensity(year);
+    }
+    $('#formsearch').submit(function(e) {
+        e.preventDefault();
+        filterDashboard();
+        searchApplied = true;
+    });
+    $(document).on('click', '#resetform', function() {
+        $('#formsearch .select2').val(null).trigger('change');
+        $('#formsearch .date-reset').val('').trigger('change');
+        $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
+        $('#formsearch .dates').val('');
+        $('#formsearch .dates').trigger('change');
+        searchApplied = false;
+        filterDashboard();
+    });
+    let searchApplied = false;
+    function cardRedirectUrl(url) {
+        let form = $('<form>', {
+            method: 'POST',
+            action: url
+        });
+        form.append($('<input>', {
+            type: 'hidden',
+            name: '_token',
+            value: "{{ csrf_token() }}"
+        }));
+        if (searchApplied) {
+            let year = $('#year').val();
+
+            if (year) {
+                form.append('<input type="hidden" name="year" value="' + year + '">');
+            }
+
+        }
+        $('body').append(form);
+        form.submit();
+    }
+    $('.productcard').on('click', function() {
+        cardRedirectUrl("{{ admin_url('carbon/production/list') }}");
+    });
 
     </script>
 @endpush

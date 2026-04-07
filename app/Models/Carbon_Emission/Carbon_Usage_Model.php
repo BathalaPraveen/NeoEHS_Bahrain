@@ -63,6 +63,7 @@ class Carbon_Usage_Model extends Model
             DB::raw("CASE WHEN " . CAR_CONTR_MAS . ".status = '0' THEN NULL ELSE " . CAR_CONTR_MAS . ".country END AS country"),
             DB::raw("CASE WHEN " . CAR_LOC_MAS . ".status = '0' THEN NULL ELSE " . CAR_LOC_MAS . ".location END AS location"),
             DB::raw("CASE WHEN " . CAR_PAT_MAS . ".status = '0' THEN NULL ELSE " . CAR_PAT_MAS . ".particular END AS particular"),
+            DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE  " . MAS_EMP . ".emp_name END AS emp_name"),
         );
         $query = $query->leftJoin(CAR_CAT_MAS, CAR_USA_MAIN . '.category_id', '=', CAR_CAT_MAS . '.id');
         $query = $query->leftJoin(CAR_SUBCAT_MAS, CAR_USA_MAIN . '.subcategory_id', '=', CAR_SUBCAT_MAS . '.id');
@@ -70,6 +71,7 @@ class Carbon_Usage_Model extends Model
         $query = $query->leftJoin(CAR_CONTR_MAS, CAR_USA_MAIN . '.country_id', '=', CAR_CONTR_MAS . '.id');
         $query = $query->leftJoin(CAR_LOC_MAS, CAR_USA_MAIN . '.state_id', '=', CAR_LOC_MAS . '.id');
         $query = $query->leftJoin(CAR_PAT_MAS, CAR_USA_MAIN . '.particular', '=', CAR_PAT_MAS . '.id');
+        $query = $query->leftJoin(MAS_EMP, CAR_USA_MAIN . '.reported', '=', MAS_EMP . '.user_id');
         // Search
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
@@ -81,7 +83,10 @@ class Carbon_Usage_Model extends Model
                     ->orWhere(CAR_LOC_MAS . '.location', 'LIKE', '%' . $search . '%')
                     ->orWhere(CAR_PAT_MAS . '.particular', 'LIKE', '%' . $search . '%')
                     ->orWhere(CAR_USA_MAIN . '.usage_number', 'LIKE', '%' . $search . '%')
-                    ->orWhere(CAR_USA_MAIN . '.ef_value', 'LIKE', '%' . $search . '%');
+                    ->orWhere(CAR_USA_MAIN . '.ef_value', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_USA_MAIN . '.overall_result', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_USA_MAIN . '.month', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MAS_EMP . '.emp_name', 'LIKE', '%' . $search . '%');
             });
             $query->orWhereDate(CAR_USA_MAIN . '.created_at', DBdatetimeformat($search));
         }
@@ -105,6 +110,9 @@ class Carbon_Usage_Model extends Model
         }
         if (!empty($request->dashboard_category)) {
             $query->where(CAR_USA_MAIN . '.category_id', $request->dashboard_category);
+        }
+        if (!empty($request->dashboard_location)) {
+            $query->where(CAR_USA_MAIN . '.state_id', $request->dashboard_location);
         }
 
 
@@ -163,7 +171,58 @@ class Carbon_Usage_Model extends Model
         ];
         $this->create($insert_array);
     }
+      public function updates()
+    {
+        $request = request();
+        $monthYear = $request->monthPicker;
+        $date = Carbon::createFromFormat('F Y', $monthYear);
+        // Format both dates
+        $from_date = $date->copy()->startOfMonth()->format('d-m-Y');
+        $to_date = $date->copy()->endOfMonth()->format('d-m-Y');
+        $from_to = $from_date . ' to ' . $to_date;
+        $id = decryptId($request->id);
+        $update_array = [
+           'date'   => DBdatetimeformat($request->reported_date),
+            'reported' => $request->reported_id,
+            'reported' => $request->reported_id,
+            'category_id' =>decryptId( $request->category),
+            'subcategory_id' => $request->subcategory,
+            'subcategorydata_id' => $request->subcategorydata,
+            'country_id' => decryptId($request->country),
+            'state_id' => decryptId($request->carbon_location),
+            'particular' => $request->carbon_particular,
+            'uom' => $request->uom,
+            'mt_value' => $request->mt_value,
+            'gj_value' => $request->gj_value,
+            'usd_value' => $request->usd_value,
+            'ef_value' => $request->ef_value,
+            'ch_ef_value' => $request->ch_ef_value,
+            'n_ef_value' => $request->n_ef_value,
+            'db_value' => $request->db_value,
+            'activity_value' => $request->activity_value,
+            'description' => $request->description,
+            'usage_number' => $request->usage_qty,
+            'co2_result' => $request->co2_result,
+            'ch4_result' => $request->ch4_result,
+            'n2o_result' => $request->n2o_result,
+            'overall_result' => $request->total_emission,
+            'month' => $request->monthPicker,
+            'from_date' => $from_to,
 
+            'updated_by'            => Auth::id(),
+        ];
+        $data = $this->where('id', $id)->update($update_array);
+        return $data;
+    }
+
+    public function deleterecord($id)
+    {
+        $update_data = array(
+            'status' => '0',
+            'trash' => 'YES',
+        );
+        return $this->where('id', $id)->update($update_data);
+    }
 
     public function exportdata()
     {
@@ -178,6 +237,7 @@ class Carbon_Usage_Model extends Model
                 DB::raw("CASE WHEN " . CAR_CONTR_MAS . ".status = '0' THEN NULL ELSE " . CAR_CONTR_MAS . ".country END AS country"),
                 DB::raw("CASE WHEN " . CAR_LOC_MAS . ".status = '0' THEN NULL ELSE " . CAR_LOC_MAS . ".location END AS location"),
                 DB::raw("CASE WHEN " . CAR_PAT_MAS . ".status = '0' THEN NULL ELSE " . CAR_PAT_MAS . ".particular END AS particular"),
+                DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE  " . MAS_EMP . ".emp_name END AS emp_name"),
             );
             $query = $query->leftJoin(CAR_CAT_MAS, CAR_USA_MAIN . '.category_id', '=', CAR_CAT_MAS . '.id');
             $query = $query->leftJoin(CAR_SUBCAT_MAS, CAR_USA_MAIN . '.subcategory_id', '=', CAR_SUBCAT_MAS . '.id');
@@ -185,17 +245,21 @@ class Carbon_Usage_Model extends Model
             $query = $query->leftJoin(CAR_CONTR_MAS, CAR_USA_MAIN . '.country_id', '=', CAR_CONTR_MAS . '.id');
             $query = $query->leftJoin(CAR_LOC_MAS, CAR_USA_MAIN . '.state_id', '=', CAR_LOC_MAS . '.id');
             $query = $query->leftJoin(CAR_PAT_MAS, CAR_USA_MAIN . '.particular', '=', CAR_PAT_MAS . '.id');
+            $query = $query->leftJoin(MAS_EMP, CAR_USA_MAIN . '.reported', '=', MAS_EMP . '.user_id');
             if (!empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($query) use ($search) {
-                        $query->orWhere(CAR_CAT_MAS . '.category', 'LIKE', '%' . $search . '%')
+                    $query->orWhere(CAR_CAT_MAS . '.category', 'LIKE', '%' . $search . '%')
                     ->orWhere(CAR_SUBCAT_MAS . '.subcategory', 'LIKE', '%' . $search . '%')
                     ->orWhere(CAR_SUBDATA_MAS . '.subcategorydata', 'LIKE', '%' . $search . '%')
                     ->orWhere(CAR_CONTR_MAS . '.country', 'LIKE', '%' . $search . '%')
                     ->orWhere(CAR_LOC_MAS . '.location', 'LIKE', '%' . $search . '%')
                     ->orWhere(CAR_PAT_MAS . '.particular', 'LIKE', '%' . $search . '%')
                     ->orWhere(CAR_USA_MAIN . '.usage_number', 'LIKE', '%' . $search . '%')
-                    ->orWhere(CAR_USA_MAIN . '.ef_value', 'LIKE', '%' . $search . '%');
+                    ->orWhere(CAR_USA_MAIN . '.ef_value', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_USA_MAIN . '.overall_result', 'LIKE', '%' . $search . '%')
+                    ->orWhere(CAR_USA_MAIN . '.month', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MAS_EMP . '.emp_name', 'LIKE', '%' . $search . '%');
                 });
                   $query->orWhereDate(CAR_USA_MAIN . '.created_at', DBdatetimeformat($search));
             }
@@ -221,6 +285,9 @@ class Carbon_Usage_Model extends Model
             if (!empty($request->dashboard_category)) {
                 $query->where(CAR_USA_MAIN . '.category_id', $request->dashboard_category);
             }
+            if (!empty($request->dashboard_location)) {
+                $query->where(CAR_USA_MAIN . '.state_id', $request->dashboard_location);
+            }
             $query->orderBy(CAR_USA_MAIN . '.id', 'DESC');
             return $query->get();
         } catch (Exception $e) {
@@ -228,6 +295,30 @@ class Carbon_Usage_Model extends Model
             return collect([]);
         }
     }
+public function usagedata($id)
+{
+    $query = $this->select(
+        CAR_USA_MAIN . '.*',
+        DB::raw("CASE WHEN " . CAR_CAT_MAS . ".status = '0' THEN NULL ELSE " . CAR_CAT_MAS . ".category END AS category"),
+        DB::raw("CASE WHEN " . CAR_SUBCAT_MAS . ".subcategory_status = '0' THEN NULL ELSE " . CAR_SUBCAT_MAS . ".subcategory END AS subcategory"),
+        DB::raw("CASE WHEN " . CAR_SUBDATA_MAS . ".subcategorydata_status = '0' THEN NULL ELSE " . CAR_SUBDATA_MAS . ".subcategorydata END AS subcategorydata"),
+        DB::raw("CASE WHEN " . CAR_CONTR_MAS . ".status = '0' THEN NULL ELSE " . CAR_CONTR_MAS . ".country END AS country"),
+        DB::raw("CASE WHEN " . CAR_LOC_MAS . ".status = '0' THEN NULL ELSE " . CAR_LOC_MAS . ".location END AS location"),
+        DB::raw("CASE WHEN " . CAR_PAT_MAS . ".status = '0' THEN NULL ELSE " . CAR_PAT_MAS . ".particular END AS particular"),
+        DB::raw("CASE WHEN " . CAR_UOM_MAS . ".status = '0' THEN NULL ELSE " . CAR_UOM_MAS . ".uom END AS uom_name")
+    );
+
+    $query->leftJoin(CAR_CAT_MAS, CAR_USA_MAIN . '.category_id', '=', CAR_CAT_MAS . '.id');
+    $query->leftJoin(CAR_SUBCAT_MAS, CAR_USA_MAIN . '.subcategory_id', '=', CAR_SUBCAT_MAS . '.id');
+    $query->leftJoin(CAR_SUBDATA_MAS, CAR_USA_MAIN . '.subcategorydata_id', '=', CAR_SUBDATA_MAS . '.id');
+    $query->leftJoin(CAR_CONTR_MAS, CAR_USA_MAIN . '.country_id', '=', CAR_CONTR_MAS . '.id');
+    $query->leftJoin(CAR_LOC_MAS, CAR_USA_MAIN . '.state_id', '=', CAR_LOC_MAS . '.id');
+    $query->leftJoin(CAR_PAT_MAS, CAR_USA_MAIN . '.particular', '=', CAR_PAT_MAS . '.id');
+    $query->leftJoin(CAR_UOM_MAS, CAR_USA_MAIN . '.uom', '=', CAR_UOM_MAS . '.id');
+
+    $query->where(CAR_USA_MAIN . '.id', $id);
+    return $query->first();
+}
 public function getEmissionYearwise($year = null)
 {
     $query = self::query()
@@ -246,6 +337,8 @@ public function getEmissionYearwise($year = null)
         ->orderBy(DB::raw("SUBSTRING_INDEX(month, ' ', -1)"))
         ->get();
 }
+
+
 
 public function getEmissionCategorywise($year = null)
 {
@@ -329,6 +422,47 @@ public function getScopeWiseBreakdown($year = null)
 
 
 
+public function getEmissionIntensitybargarph($year = null)
+{
+    $usageTable = self::getTable();
+
+    $query = self::query()
+        ->leftJoin(
+            CAR_PRO_MAS,
+            CAR_PRO_MAS . '.year',
+            '=',
+            DB::raw("SUBSTRING_INDEX($usageTable.month, ' ', -1)")
+        )
+        ->where($usageTable . '.status', '1')
+        ->where($usageTable . '.trash', 'NO')
+        ->where(CAR_PRO_MAS . '.status', '1')
+        ->where(CAR_PRO_MAS . '.trash', 'NO');
+
+
+    if (!empty($year)) {
+        $query->whereRaw("SUBSTRING_INDEX($usageTable.month, ' ', -1) = ?", [$year])
+              ->where(CAR_PRO_MAS . '.year', $year);
+    }
+
+    return $query->select(
+            DB::raw("SUBSTRING_INDEX($usageTable.month, ' ', -1) as year"),
+
+            DB::raw("SUM($usageTable.overall_result) as total_emission"),
+            DB::raw("MAX(" . CAR_PRO_MAS . ".total_production) as production"),
+
+            DB::raw("
+                CASE
+                    WHEN MAX(" . CAR_PRO_MAS . ".total_production) > 0
+                    THEN SUM($usageTable.overall_result) / MAX(" . CAR_PRO_MAS . ".total_production)
+                    ELSE 0
+                END as intensity
+            ")
+        )
+        ->groupBy(DB::raw("SUBSTRING_INDEX($usageTable.month, ' ', -1)"))
+        ->orderBy('year')
+        ->get();
+}
+
 public function getEmissionIntensity($year = null)
 {
     $table = self::getTable();
@@ -365,6 +499,66 @@ public function getEmissionIntensity($year = null)
         ->groupBy(CAR_LOC_MAS . '.location')
         ->get();
 }
+
+
+public function getLocationCategoryChart($year = null)
+{
+    $table = self::getTable();
+
+    $query = self::query()
+        ->leftJoin(CAR_LOC_MAS, CAR_LOC_MAS . '.id', '=', $table . '.state_id')
+        ->where($table . '.status', '1')
+        ->where($table . '.trash', 'NO');
+
+    if (!empty($year)) {
+        $query->whereRaw("SUBSTRING_INDEX($table.month, ' ', -1) = ?", [$year]);
+    }
+
+    return $query->select(
+            $table . '.state_id as state_id',
+            CAR_LOC_MAS . '.location',
+
+            DB::raw("SUM(CASE WHEN category_id = 1 THEN $table.overall_result ELSE 0 END) as scope1"),
+            DB::raw("SUM(CASE WHEN category_id = 2 THEN $table.overall_result ELSE 0 END) as scope2"),
+            DB::raw("SUM(CASE WHEN category_id = 3 THEN $table.overall_result ELSE 0 END) as scope3")
+        )
+        ->groupBy($table . '.state_id', CAR_LOC_MAS . '.location')
+        ->orderBy(CAR_LOC_MAS . '.location')
+        ->get();
+}
+public function getEmissionVsProduction($year = null)
+{
+    $table = self::getTable();
+
+    $query = self::query()
+        ->leftJoin(
+            CAR_PRO_MAS,
+            CAR_PRO_MAS . '.year',
+            '=',
+            DB::raw("SUBSTRING_INDEX($table.month, ' ', -1)")
+        )
+        ->where($table . '.status', '1')
+        ->where($table . '.trash', 'NO')
+        ->where(CAR_PRO_MAS . '.status', '1')
+        ->where(CAR_PRO_MAS . '.trash', 'NO');
+
+    if (!empty($year)) {
+        $query->whereRaw("SUBSTRING_INDEX($table.month, ' ', -1) = ?", [$year])
+              ->where(CAR_PRO_MAS . '.year', $year);
+    }
+
+    return $query->select(
+            DB::raw("SUBSTRING_INDEX($table.month, ' ', -1) as year"),
+
+            DB::raw("SUM($table.overall_result) as total_emission"),
+
+            DB::raw("MAX(" . CAR_PRO_MAS . ".total_production) as production")
+        )
+        ->groupBy(DB::raw("SUBSTRING_INDEX($table.month, ' ', -1)"))
+        ->orderBy('year')
+        ->get();
+}
+
 
     public function getsubcatdata($subcat_id)
     {

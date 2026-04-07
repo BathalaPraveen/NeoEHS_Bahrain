@@ -83,23 +83,11 @@ class Carbon_Dashboard_Controller extends Controller
         try {
 
             $year    = $request->input('year');
-            // dd($request);
-            // $location_id   = $request->input('location_id');
-            // $unit_id       = $request->input('unit_id');
-            // $department_id = $request->input('department_id');
-            // $start_date = $request->input('start_date');
-            // $end_date = $request->input('end_date');
             $ProductCard = $this->carbonproduction->getProductCardStatus(
                 $year
             );
-            // dd( $year);
-            // $AssignPolicyCard = $this->assignpolicy->getAssignPolicyCardStatus(
-            //     $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
-            // );
-
             return response()->json([
                 'ProductCard' => $ProductCard,
-                // 'AssignPolicyCard' => $AssignPolicyCard,
             ]);
         } catch (\Exception $ex) {
             report($ex);
@@ -116,7 +104,7 @@ class Carbon_Dashboard_Controller extends Controller
         $data = [];
 
         foreach ($rows as $row) {
-            $categories[] = $row->year . '-' . ($row->year + 1); // 👈 updated
+            $categories[] = $row->year . '-' . ($row->year + 1);
             $data[] = (float) $row->total;
         }
 
@@ -138,17 +126,13 @@ public function EmissionYearchart(Request $request)
 {
     try {
         $year = $request->year;
-
         $rows = $this->usage->getEmissionYearwise($year);
-
         $categories = [];
         $data = [];
-
         foreach ($rows as $row) {
             $categories[] = $row->year . '-' . ($row->year + 1);
             $data[] = (float) $row->total;
         }
-
         return response()->json([
             'categories' => $categories,
             'series' => [
@@ -169,9 +153,7 @@ public function EmissionCategoryChart(Request $request)
 {
     try {
         $year = $request->year;
-
         $rows = $this->usage->getEmissionCategorywise($year);
-
         $labels = [];
         $data = [];
         $ids = [];
@@ -180,7 +162,6 @@ public function EmissionCategoryChart(Request $request)
             $data[] = (float) $row->total;
             $ids[] = $row->category_id;
         }
-
         return response()->json([
             'labels' => $labels,
             'series' => $data,
@@ -197,23 +178,17 @@ public function EmissionCategoryChart(Request $request)
 public function GHGTable(Request $request)
 {
     $year = $request->year;
-
     $rows = $this->usage->getGHGTable($year);
-
     $categories = [];
     $locations = [];
     $data = [];
-
     foreach ($rows as $row) {
         $cat = $row->category_name ?? 'Unknown';
         $loc = $row->location?? 'Unknown';
-
         $categories[$cat] = $cat;
         $locations[$loc] = $loc;
-
         $data[$cat][$loc] = (float) $row->total;
     }
-
     return response()->json([
         'categories' => array_values($categories),
         'locations' => array_values($locations),
@@ -225,11 +200,8 @@ public function ScopeBreakdownTable(Request $request)
 {
     try {
         $year = $request->year;
-
         $rows = $this->usage->getScopeWiseBreakdown($year);
-
         return response()->json($rows);
-
     } catch (\Exception $ex) {
         report($ex);
         return response()->json(['error' => 'Something went wrong'], 500);
@@ -239,19 +211,13 @@ public function ScopeBreakdownTable(Request $request)
 public function EmissionIntensityTable(Request $request)
 {
     $year = $request->year;
-
     $rows = $this->usage->getEmissionIntensity($year);
-
     $result = [];
-
     foreach ($rows as $row) {
-
         $production = (float) $row->production;
-
         $scope12 = $production > 0 ? $row->scope12 / $production : 0;
         $scope3  = $production > 0 ? $row->scope3 / $production : 0;
         $overall = $production > 0 ? $row->total_emission / $production : 0;
-
         $result[] = [
             'location' => $row->location,
             'scope12' => round($scope12, 2),
@@ -259,106 +225,85 @@ public function EmissionIntensityTable(Request $request)
             'overall' => round($overall, 2),
         ];
     }
-
     return response()->json($result);
 }
-// public function PolicyStatus(Request $request)
-//     {
-//         try {
-//             $company_id    = $request->company_id;
-//             $location_id   = $request->location_id;
-//             $unit_id       = $request->unit_id;
-//             $department_id = $request->department_id;
-//             $start_date       = $request->start_date;
-//             $end_date       = $request->end_date;
 
-//             $statusData = $this->policy->getPolicyStatusCount(
-//                 $company_id,
-//                 $location_id,
-//                 $unit_id,
-//                 $department_id,$start_date, $end_date
-//             );
-
-//             return response()->json([
-//                 'status_data' => $statusData
-//             ]);
-
-//         } catch (\Exception $ex) {
-//             report($ex);
-//             return response()->json([
-//                 'error' => 'Something went wrong'
-//             ], 500);
-//         }
-//     }
-  public function AssignMonthCount(Request $request)
-    {
-        try {
-            $company_id    = $request->company_id;
-            $location_id   = $request->location_id;
-            $unit_id       = $request->unit_id;
-            $department_id = $request->department_id;
-            $start_date       = $request->start_date;
-            $end_date       = $request->end_date;
-
-
-            $rows = $this->assignpolicy
-                ->getassignpolicyByMonth($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date  )
-                ->keyBy('month');
-
-            $categories = [];
-            $data = [];
-            $months = [];
-
-            for ($m = 1; $m <= 12; $m++) {
-                $categories[] = Carbon::create()->month($m)->format('F');
-                $months[] = $m;
-                $data[] = isset($rows[$m]) ? (int)$rows[$m]->count : 0;
-            }
-
-            return response()->json([
-                'categories' => $categories,
-                'series' => [
-                    [
-                        'name' => 'Assign Policy',
-                        'data' => $data
-                    ]
-                ],
-                'months' => $months
-            ]);
-        } catch (\Exception $e) {
-            report($e);
-            return response()->json(['error' => 'Something went wrong'], 500);
+public function LocationCategoryChart(Request $request)
+{
+    try {
+        $year = $request->year;
+        $rows = $this->usage->getLocationCategoryChart($year);
+        $categories = [];
+        $state_ids = [];
+        $scope1 = [];
+        $scope2 = [];
+        $scope3 = [];
+        foreach ($rows as $row) {
+            $categories[] = $row->location;
+            $state_ids[] = $row->state_id;
+            $scope1[] = (float) $row->scope1;
+            $scope2[] = (float) $row->scope2;
+            $scope3[] = (float) $row->scope3;
         }
+        return response()->json([
+            'categories' => $categories,
+            'state_ids' => $state_ids,
+            'series' => [
+                ['name' => 'Scope 1', 'data' => $scope1],
+                ['name' => 'Scope 2', 'data' => $scope2],
+                ['name' => 'Scope 3', 'data' => $scope3]
+            ]
+        ]);
+    } catch (\Exception $ex) {
+        report($ex);
+        return response()->json(['error' => 'Something went wrong'], 500);
     }
-
-
-   public function AssignStatus(Request $request)
-    {
-        try {
-            $company_id    = $request->company_id;
-            $location_id   = $request->location_id;
-            $unit_id       = $request->unit_id;
-            $department_id = $request->department_id;
-            $start_date       = $request->start_date;
-            $end_date       = $request->end_date;
-
-            $statusData = $this->assignpolicy->getAssignStatusCount(
-                $company_id,
-                $location_id,
-                $unit_id,
-                $department_id,$start_date, $end_date
-            );
-
-            return response()->json([
-                'status_data' => $statusData
-            ]);
-
-        } catch (\Exception $ex) {
-            report($ex);
-            return response()->json([
-                'error' => 'Something went wrong'
-            ], 500);
-        }
+}
+public function EmissionVsProductionChart(Request $request)
+{
+    $year = $request->year;
+    $rows = $this->usage->getEmissionVsProduction($year);
+    $categories = [];
+    $emission = [];
+    $production = [];
+    foreach ($rows as $row) {
+        $categories[] = $row->year . '-' . ($row->year + 1);
+        $emission[] = (float) $row->total_emission;
+        $production[] = (float) $row->production;
     }
+    return response()->json([
+        'categories' => $categories,
+        'series' => [
+            [
+                'name' => 'Total Emission (tCO₂e)',
+                'data' => $emission
+            ],
+            [
+                'name' => 'Production (Tons)',
+                'data' => $production
+            ]
+        ]
+    ]);
+}
 
+public function EmissionIntensityChart(Request $request)
+{
+    $year = $request->year;
+    $rows = $this->usage->getEmissionIntensitybargarph( $year);
+    $categories = [];
+    $intensity = [];
+    foreach ($rows as $row) {
+        $categories[] = $row->year . '-' . ($row->year + 1);
+        $intensity[] = round((float)$row->intensity, 2);
+    }
+    return response()->json([
+        'categories' => $categories,
+        'series' => [
+            [
+                'name' => 'Emission Intensity (tCO₂e / Ton)',
+                'data' => $intensity
+            ]
+        ]
+    ]);
+}
 }
