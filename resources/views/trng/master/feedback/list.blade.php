@@ -89,7 +89,7 @@
                                     placeholder="Enter Question">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                             <!-- <x-button-reset class=""></x-button-reset> -->
                         </div>
@@ -115,7 +115,7 @@
                             <label class="form-label require">Question</label>
                             <input type="text" name="fed" id="editfed" class="form-control" required>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>

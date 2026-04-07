@@ -262,7 +262,6 @@
 
     $(document).ready(function() {
 
-
         function toggleFields() {
             var uomValue = $('#uom').val();
 
@@ -273,7 +272,7 @@
             // $('#gj_value').rules('remove', 'required');
             // $('#usd_value').rules('remove', 'required');
 
-            if (uomValue == '9') {
+            if (uomValue == '6') {
                 $('.mt-gj-field').show();
                 $('.usd-field').hide();
 
@@ -291,7 +290,7 @@
                 // 	},
                 // });
 
-            } else if (uomValue == '5') {
+            } else if (uomValue == '4') {
                 $('.usd-field').show();
                 $('.mt-gj-field').hide();
 

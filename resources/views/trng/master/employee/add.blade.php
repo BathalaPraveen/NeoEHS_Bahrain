@@ -168,23 +168,25 @@
                                         </div>
 
                                     </div>
-                                    <div class="row card-bottom d-flex">
-                                        <div class="col-12 mb-3 text-end">
-                                            <hr>
-                                            <x-button-reset class=""></x-button-reset>
-                                            <x-button-submit></x-button-submit>
-                                        </div>
+
+                                </div>
+                                <div class="row card-bottom d-flex">
+                                    <div class="col-12 mb-3 text-center">
+                                        <hr>
+                                        <x-button-submit></x-button-submit>
+                                        <x-button-reset class=""></x-button-reset>
+
                                     </div>
-
-
+                                </div>
                             </form>
+
+
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 </div>
 
 
@@ -235,25 +237,25 @@
                 employee_name: {
                     required: true,
                     minlength: 3,
-                        remote: {
-                    url: "{{ admin_url('trng/emp/unique') }}",
-                    type: "post",
-                    data: {
-                        employee_name: function () {
-                            return $('#employee_name').val();
-                        },
-                        unit_id: function () {
-                            return $('#unit_id').val();
-                        },
-                        desid_id: function () {
-                            return $('#desid_id').val();
-                        },
-                        id: function () {
-                            return $('#id').val();
-                        },
-                        _token: "{{ csrf_token() }}"
+                    remote: {
+                        url: "{{ admin_url('trng/emp/unique') }}",
+                        type: "post",
+                        data: {
+                            employee_name: function() {
+                                return $('#employee_name').val();
+                            },
+                            unit_id: function() {
+                                return $('#unit_id').val();
+                            },
+                            desid_id: function() {
+                                return $('#desid_id').val();
+                            },
+                            id: function() {
+                                return $('#id').val();
+                            },
+                            _token: "{{ csrf_token() }}"
+                        }
                     }
-                }
                 },
                 unit_id: {
                     required: true
@@ -263,7 +265,7 @@
                 },
                 passport_number: {
                     required: true,
-                    number:true
+                    number: true
                 },
                 passport_expiry_date: {
                     required: true
@@ -286,7 +288,7 @@
                 desid_id: {
                     required: "Select Designation"
                 },
-                 passport_number: {
+                passport_number: {
                     required: "Passport Number is Required"
                 },
                 passport_expiry_date: {

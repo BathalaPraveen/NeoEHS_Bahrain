@@ -2,11 +2,31 @@
 @section('title', 'Add Particulars')
 @section('pageurl', admin_url('carbon/particulars/list'))
 @section('content')
-<style>
-    .invalid-input {
-        border: 1px solid red;
-    }
-</style>
+   <style>
+        .invalid-input {
+            border: 1px solid red;
+        }
+
+        span#useeafterfix\[\]-error {
+            padding: 86px;
+        }
+
+        .btn-info {
+            border-radius: 7px;
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
+
+        .btn-info:hover {
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
+
+        .btn-info:focus {
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
+    </style>
 <div class="main-content app-content">
     <div class="container-fluid">
         <!--breadcrumb-->
@@ -237,6 +257,7 @@
                                         <x-button-reset class=""></x-button-reset>
                                     </div>
                                 </div>
+                                
                             </form>
                         </div>
                     </div>

@@ -111,9 +111,9 @@ class Observation_Controller extends Controller
                         ->addColumn('obs_risk_id', function ($row) {
                             $text = '';
                             if ($row->obs_risk_id == 1) {
-                                $text = "<span style='color:black;background-color:yellow;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>Low</span>";
+                                $text = "<span style='color:black;background-color:green;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>Low</span>";
                             } else if ($row->obs_risk_id == 2) {
-                                $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>Medium</span>";
+                                $text = "<span style='color:white;background-color:yellow;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>Medium</span>";
                             } else if ($row->obs_risk_id == 3) {
                                 $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>High</span>";
                             } else {
@@ -355,7 +355,7 @@ class Observation_Controller extends Controller
                         'web_link' => admin_url('observation/view/' . encryptId($notfid)),
 
                     ];
-                    $employeeData = getMulEmpIds($Permission['supervisor']);
+                    $employeeData = getMulEmpIds($Permission['view_ad']);
 
                     $employeeIds = $employeeData;
                     $assignedUsers = array_unique(
@@ -520,16 +520,13 @@ class Observation_Controller extends Controller
                     'obs_risk_id' => $obs_risk_id,
                     'updated_at' => $observation_category->updated_at,
                 ];
-                $employeeData = getMulEmpIds($Permission['view_assigner']);
+                $employeeData = getMulEmpIds($Permission['view_ad']);
                 // $sup_admin = getMulEmpIds($Permission['view_supadmin']);
 
                 $employeeIds = $employeeData;
                 $assignedUsers = array_unique(
-                    array_merge(
-                        [(string)$details['obs_reporter_id']],
-                        $employeeIds
-
-                    )
+                   
+                    $employeeIds
                 );
                 $officer_email = getUseremail($assignedUsers);
                 // Mail::to($officer_email)->queue(new ObservationUpdateEmail($details));

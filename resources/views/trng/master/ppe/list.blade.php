@@ -89,7 +89,7 @@
                                     placeholder="Enter PPE">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align:center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -114,7 +114,7 @@
                             <label class="form-label require">PPE</label>
                             <input type="text" name="ppe" id="editppe" class="form-control" required>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>

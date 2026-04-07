@@ -103,12 +103,12 @@
             </div>
         </div>
 
-        <div class="row">
+        <!-- <div class="row">
             <div class="col-md-12 d-none" id="note">
                 <div style="text-align: center;"><b>Note <span class="error"> *</span> : Annual Report </b></div>
             </div>
 
-        </div>
+        </div> -->
     </div>
 </div>
 </div>
@@ -119,7 +119,7 @@
 
 <script>
     $(document).ready(function() {
-        const startYear = 2024;
+        const startYear = 2017;
         const currentYear = new Date().getFullYear();
         const dropdown = document.getElementById('start_date');
 
