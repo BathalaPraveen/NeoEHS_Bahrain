@@ -64,11 +64,8 @@ use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Ca
 use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
 use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
-use Mpdf\Tag\Summary;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
-
-
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -1911,8 +1908,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/night/night_delete/', [Ptw_Night_Permit::class, 'night_delete']);
             });
 
-
-
             /**
              * Carbon Emission
              */
@@ -2026,7 +2021,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/lca/product/export/pdf', [ProductController::class, 'exportPdf']);
                 Route::get('/lca/product/ajax-list/{uomId}/{id}', [ProductController::class, 'list']);
 
-
                 Route::get('/lca/report/list', [LCA_Report_Controller::class, 'index']);
                 Route::post('/lca/report/list', [LCA_Report_Controller::class, 'index']);
                 Route::get('lca/report/pdf/{id}', [LCA_Report_Controller::class, 'Pdf']);
@@ -2037,9 +2031,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/lca/report/add/submit',  [LCA_Report_Controller::class, 'store']);
                 Route::get('/lca/report/edit/{id}',  [LCA_Report_Controller::class, 'edit']);
                 Route::post('/lca/report/edit/submit', [LCA_Report_Controller::class, 'update']);
-
-
-
 
                 // particulars
                 Route::get('/particulars/list', [Carbon_Particulars_Controller::class, 'index']);
