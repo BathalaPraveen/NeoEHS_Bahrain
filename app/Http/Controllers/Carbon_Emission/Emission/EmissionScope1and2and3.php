@@ -101,7 +101,7 @@ class EmissionScope1and2and3 extends Controller
             }
 
             $data = [
-                'title'      => $title,
+                'pagetitle'      => $title,
                 'reportData' => $reportData,
                 'filters'    => $filters,
                 'year'       => $year,
