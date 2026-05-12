@@ -425,7 +425,7 @@
                                 </div>
                                 @endif
 
-                               
+
                                 <!-- EPC E&S Manager Approval Log Details -->
                                 @if ($getObsApproval->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
@@ -477,7 +477,7 @@
 
                                  <!-- Status Details Section (For Assigners/Super Admins) -->
                                 @if (
-                                (in_array((int) $user_type, $obsPermission['supervisor']) ||
+                                (in_array((int) $user_type, $obsPermission['view_assigner']) ||
                                 in_array((int) $user_type, $obsPermission['view_supadmin'])) &&
                                 ($observationData->obs_app_status == 1 || $observationData->obs_app_status == 8))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
@@ -884,7 +884,7 @@
                             <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*,application/pdf">
                         </span>
                     </div>
-                 
+
                 </div>
                 <span class="error fileuploaderror text-danger" style="font-size: 12px;"></span>
             </div>

@@ -239,15 +239,7 @@ class Observation_Model extends Model
         if ($request->length != -1) {
             $query->offset($request->start)->limit($request->length);
         }
-
-        // \DB::enableQueryLog();
-
         $data = $query->get();
-
-        // $queries = \DB::getQueryLog();
-        // dd($queries);
-
-
         foreach ($data as $row) {
             $row->status_text = getObsStatus($row->obs_app_status);
         }
@@ -255,6 +247,39 @@ class Observation_Model extends Model
             'data' => $data,
             'total_records' => $org_total_counts,
             'filter_records' => $org_total_counts,
+        ];
+    }
+
+    public function apilist()
+    {
+        $request = request();
+        $query = $this->select(
+            OBS_MAIN . '.*',
+            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
+            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
+            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+            DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name"),
+            DB::raw("CASE WHEN " . MAS_HSE_CAT . ".hse_status = '0' THEN NULL ELSE " . MAS_HSE_CAT . ".hse_cat END AS hse_cat"),
+            DB::raw("CASE WHEN " . MAS_HSE . ".hse_type_status = '0' THEN NULL ELSE " . MAS_HSE . ".hse_type END AS hse_type")
+        );
+        $query = $query->leftJoin(COMP, OBS_MAIN . '.obs_comp_id', '=', COMP . '.id');
+        $query = $query->leftJoin(LOC, OBS_MAIN . '.obs_area_id', '=', LOC . '.id');
+        $query = $query->leftJoin(DEPT, OBS_MAIN . '.obs_dept_id', '=', DEPT . '.id');
+        $query = $query->leftJoin(UNT, OBS_MAIN . '.obs_building_id', '=', UNT . '.id');
+        $query = $query->leftJoin(PRO, OBS_MAIN . '.obs_project_id', '=', PRO . '.id');
+        $query = $query->leftJoin(MAS_HSE_CAT, OBS_MAIN . '.obs_cat_id', '=',  MAS_HSE_CAT . '.hse_id');
+        $query = $query->leftJoin(MAS_HSE, OBS_MAIN . '.obs_type_id', '=',  MAS_HSE . '.hse_id');
+
+        $query->orderBy(OBS_MAIN . '.obs_auto_id', 'DESC');
+        $data = $query->get();
+        foreach ($data as $row) {
+            $row->status_text = getObsStatus($row->obs_app_status);
+        }
+        return [
+            'status' => true,
+            'message' => 'Observation List',
+            'data' => $data
         ];
     }
 

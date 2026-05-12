@@ -194,33 +194,12 @@ class ObservationApiController extends Controller
 
 public function store(Request $request)
 {
-    DB::beginTransaction();
 
     try {
-
-        /*
-        |--------------------------------------------------------------------------
-        | MAIN OBSERVATION STORE
-        |--------------------------------------------------------------------------
-        */
-
         $obsData = $this->observation->store();
-
-        /*
-        |--------------------------------------------------------------------------
-        | RISK STORE
-        |--------------------------------------------------------------------------
-        */
-
         $this->ObsRisk_log->store(
             $obsData->obs_auto_id
         );
-
-        /*
-        |--------------------------------------------------------------------------
-        | IMAGE STORE
-        |--------------------------------------------------------------------------
-        */
 
         if ($request->hasFile('useeafterfix')) {
 
@@ -263,12 +242,6 @@ public function store(Request $request)
             }
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | MAIL & NOTIFICATION
-        |--------------------------------------------------------------------------
-        */
-
         if ($request->action_type != 0) {
 
             $observation_category =
@@ -288,47 +261,33 @@ public function store(Request $request)
             //     );
 
             $notfid = $obsData->obs_auto_id;
-
             $details = [
-
                 'obs_id' => $obsData->obs_id,
-
                 'obs_reporter_id' =>
                     $obsData->obs_reporter_id,
-
                 'obs_reporter_desg_id' =>
                     $obsData->obs_reporter_desg_id,
-
                 'obs_report_datetime' =>
                     $obsData->obs_report_datetime,
-
                 'obs_comp_id' =>
                     $obsData->obs_comp_id,
-
                 'obs_area_id' =>
                     $obsData->obs_area_id,
-
                 'obs_building_id' =>
                     $obsData->obs_building_id,
-
                 'obs_dept_id' =>
                     $obsData->obs_dept_id,
-
                 'obs_project_id' =>
                     $obsData->obs_project_id,
-
                 'obs_cat_id' =>
                     $observation_category->hse_cat,
-
                 // 'obs_type_id' =>
                 //     $hse_type,
 
                 // 'obs_risk_id' =>
                 //     $obs_risk_id,
-
                 'created_at' =>
                     $obsData->created_at,
-
                 'web_link' =>
                     admin_url(
                         'observation/view/' .
@@ -336,34 +295,18 @@ public function store(Request $request)
                     ),
             ];
 
-            /*
-            |--------------------------------------------------------------------------
-            | ASSIGNED USERS
-            |--------------------------------------------------------------------------
-            */
 
             $Permission =PERMIS;
-              
-
             $employeeData =
                 getMulEmpIds(
                     $Permission['view_ad']
                 );
-
             $assignedUsers =
                 array_unique($employeeData);
-
-            /*
-            |--------------------------------------------------------------------------
-            | MAIL
-            |--------------------------------------------------------------------------
-            */
-
             $officer_email =
                 getUseremail(
                     $assignedUsers
                 );
-
             Mail::to($officer_email)
                 ->queue(
                     new ObservationEmail(
@@ -386,9 +329,7 @@ public function store(Request $request)
                 );
 
             $mobileData = [
-
                 'title' => $message,
-
                 'message' =>
                     getUsername(
                         $details['obs_reporter_id']
@@ -401,50 +342,36 @@ public function store(Request $request)
                     Displaydatetimeformat(
                         $details['obs_report_datetime']
                     ),
-
                 'icon' => $img,
-
                 'module' => 1,
-
                 'style' => 'font-size: 1rem;'
             ];
-
             /*
             |--------------------------------------------------------------------------
             | SAVE NOTIFICATION
             |--------------------------------------------------------------------------
             */
-
             $notificationData = [
-
                 'notification_type' => 1,
-
                 'module_type' => 1,
-
                 'notification_message' =>
                     $message,
-
                 'mobile_notification' =>
                     json_encode($mobileData),
-
                 'web_link' =>
                     'observation/view/' .
                     encryptId($notfid),
-
                 'assigned_user' =>
                     implode(
                         ',',
                         $assignedUsers
                     ),
-
                 'created_by' =>
                     Auth::id(),
             ];
-
             notificationSave(
                 $notificationData
             );
-
             /*
             |--------------------------------------------------------------------------
             | MOBILE PUSH NOTIFICATION
@@ -499,6 +426,178 @@ public function store(Request $request)
                 $ex->getFile()
 
         ], 500);
+    }
+}
+
+
+public function observationList(Request $request)
+{
+    try {
+        $user = Auth::guard('api')->user();
+        if (!$user) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Unauthenticated'
+            ], 401);
+        }
+        $observationList =
+            $this->observation
+                ->apilist();
+        return response()->json([
+            'status' => true,
+            'message' => 'Observation List',
+            'count' => count($observationList),
+            'data' => $observationList
+        ], 200);
+
+    } catch (\Exception $ex) {
+        return response()->json([
+            'status' => false,
+            'message' => $ex->getMessage(),
+            'line' => $ex->getLine(),
+            'file' => $ex->getFile()
+        ], 500);
+    }
+}
+
+public function deleteObservation(Request $request)
+{
+    try {
+        $user = Auth::guard('api')->user();
+        if (!$user) {
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Unauthenticated'
+            ], 401);
+        }
+        if (empty($request->id)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Observation ID is required'
+            ], 400);
+
+        }
+        $id = $request->id;
+        $delete = $this->observation->deleterecord($id);
+        if ($delete) {
+            return response()->json([
+                'status' => true,
+                'message' => 'Observation deleted successfully'
+            ], 200);
+        }
+        return response()->json([
+            'status' => false,
+            'message' => 'Observation not found'
+        ], 404);
+
+    } catch (\Exception $ex) {
+        return response()->json([
+            'status' => false,
+            'message' => $ex->getMessage(),
+            'line' => $ex->getLine()
+        ], 500);
+
+    }
+}
+public function viewObservation($id)
+{
+    try {
+
+        $user = Auth::guard('api')->user();
+
+        if (!$user) {
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Unauthenticated'
+            ], 401);
+
+        }
+
+        $obs_auto_id = $id;
+
+        $observationData = $this->observation->find($obs_auto_id);
+
+        if (!$observationData) {
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Observation not found'
+            ], 404);
+
+        }
+
+        $observation_category = $this->observation_category
+            ->find($observationData->obs_cat_id);
+
+        $hse_type = $this->observation_activities
+            ->where('hse_id', $observationData->obs_type_id)
+            ->pluck('hse_type')
+            ->first();
+
+        $image = $this->Obs_images->view($obs_auto_id);
+
+        $risk_rating = [
+            '1' => 'Low',
+            '2' => 'Medium',
+            '3' => 'High',
+            '' => ''
+        ];
+
+        $risk_name = $risk_rating[$observationData->obs_risk_id] ?? 'Unknown';
+
+        $employeeList = $this->employee->getEmployeesByRole();
+
+        $obslogstatus = $this->ObsEscalation_log
+            ->selectData($obs_auto_id);
+
+        $obscastatus = $this->ObsAction_log
+            ->selectOne($obs_auto_id);
+
+        $actionimage = $this->Obs_images
+            ->actionimg($obs_auto_id);
+
+        $getObsApproval = $this->ObsApproval_log
+            ->actionviewdata($obs_auto_id);
+
+        $getObsfinalApproval = $this->ObsApproval_log
+            ->finalactionviewdata($obs_auto_id);
+
+        return response()->json([
+
+            'status' => true,
+            'message' => 'Observation View',
+
+            'data' => [
+
+                'observationData' => $observationData,
+                'risk_rating' => $risk_name,
+                'observationtype' => $hse_type,
+                'image' => $image,
+                'observationcat' => $observation_category->hse_cat ?? '',
+                'employeeList' => $employeeList,
+                'obslogstatus' => $obslogstatus,
+                'actionimage' => $actionimage,
+                'getObsApproval' => $getObsApproval,
+                'obscastatus' => $obscastatus,
+                'getObsfinalApproval' => $getObsfinalApproval,
+                'user_type' => $user->role,
+                'user_id' => $user->id,
+                'obsPermission' => PERMIS,
+
+            ]
+
+        ], 200);
+
+    } catch (\Exception $error) {
+
+        return response()->json([
+            'status' => false,
+            'message' => $error->getMessage(),
+            'line' => $error->getLine()
+        ], 500);
+
     }
 }
 }

@@ -16,5 +16,7 @@ Route::middleware('auth:api')->prefix('v1')->group(function () {
     Route::post('/login', [LoginController::class, 'login']);
     Route::get('/observation/add-data', [ObservationApiController::class, 'add']);
     Route::post('/observation/store', [ObservationApiController::class, 'store']);
-
+    Route::get('/observation/list',[ObservationApiController::class, 'observationList']);
+    Route::post('observation/delete', [ObservationApiController::class, 'deleteObservation']);
+    Route::get('observation/view/{id}', [ObservationApiController::class, 'viewObservation']);
 });
