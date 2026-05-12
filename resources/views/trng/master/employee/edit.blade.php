@@ -220,26 +220,26 @@
             rules: {
                 employee_name: {
                     required: true,
-                    minlength: 3,
-                     remote: {
-                url: "{{ admin_url('trng/emp/unique') }}",
-                type: "post",
-                data: {
-                    employee_name: function () {
-                        return $('#employee_name').val();
-                    },
-                    unit_id: function () {
-                        return $('#unit_id').val();
-                    },
-                    desid_id: function () {
-                        return $('#desid_id').val();
-                    },
-                    id: function () {
-                        return $('#id').val();
-                    },
-                    _token: "{{ csrf_token() }}"
-                }
-            }
+                    minlength: 3 ,
+                      remote: {
+                        url: "{{ admin_url('trng/emp/unique') }}",
+                        type: "post",
+                        data: {
+                            employee_name: function () {
+                                return $('#employee_name').val();
+                            },
+                            unit_id: function () {
+                                return $('#unit_id').val();
+                            },
+                            desid_id: function () {
+                                return $('#desid_id').val();
+                            },
+                            id: function () {
+                                return $('#id').val();
+                            },
+                            _token: "{{ csrf_token() }}"
+                        }
+                    }
                 },
                 unit_id: {
                     required: true
@@ -266,7 +266,7 @@
                 },
                 useeafterfix: {
                     required: "Upload Signature"
-                },
+                }
             },
             highlight: function(element) {
                 $(element).addClass('is-invalid');

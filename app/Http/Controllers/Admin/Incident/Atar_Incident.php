@@ -117,7 +117,7 @@ class Atar_Incident extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-        $employeeList  = $this->employee->getEmployeesByRole();
+        $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
         $AtarStatus  = $this->Atar_Inc_Status
             ->select('status_id', 'status_text')
             ->where('status', '1')
@@ -158,7 +158,7 @@ class Atar_Incident extends Controller
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
             $Empdepthead  = $this->employee->emp_depthead();
-
+            // dd(  $Empdepthead);
             $details['activePlanAllDetails'] = $this->ins_act_pla->getiactdetails($atar_auto_id);
 
             $employee  = $this->employee->emp_with_des();
@@ -178,6 +178,8 @@ class Atar_Incident extends Controller
                 'employee' => $employee,
 
             );
+            
+
             return view('admin.incident.atar.view', $data);
         } catch (Exception $error) {
             dd($error);
@@ -198,6 +200,7 @@ class Atar_Incident extends Controller
             $user_type = $user->role;
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
+            $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
             $data = array(
                 'AtarIncdata' => $AtarIncdata,
                 'esc_log_data' => $esc_log_data,
@@ -207,6 +210,7 @@ class Atar_Incident extends Controller
                 'username' => $username,
                 'Designation' => $Designation,
                 'user_type' => $user_type,
+                'employeeList' => $employeeList,
                 'actiontaken_log_data' => $actiontaken_log_data,
                 'image' => $image,
                 'pagetitle' => "Incident [ATAR REPORT]",
@@ -268,7 +272,7 @@ class Atar_Incident extends Controller
                 // dd([$details['atar_reporter_id']]);
                 $officer_email = getUseremail([$details['atar_reporter_id'],  $assign_unit_id]);
                 Mail::to($officer_email)->queue(new ATARAssignEmail($details));
-                $message = 'Department Head has been assigned To Complete CA';
+                $message = 'Incident ATAR - Department Head has been assigned To Complete CA';
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = [
                     'notification_type' => 1,
@@ -335,12 +339,10 @@ class Atar_Incident extends Controller
             }
               $atar_data=$this->atar_incident->find($id);
               $plant_id= $atar_data->atar_loc_id;
-              $plant_head_role=ROLE_ADMIN;
+              $plant_head_role=ROLE_PLANTHEAD;
               $plantheads = getPlantHead($plant_id, $plant_head_role);
-
-
               $ids = array_map(function ($item) {
-                  return $item->id;
+                  return $item->user_id;
               }, $plantheads);
             $details = [
                 'atar_id' => $atar_data->atar_id,
@@ -356,10 +358,10 @@ class Atar_Incident extends Controller
             $officer_email = getUseremail($ids);
             // dd($officer_email);
             Mail::to($officer_email)->queue(new ATARCaEmail($details));
-              $message = 'Waiting for Plant Head Approval, details are as follows :';
+              $message = 'Incident ATAR - Waiting for Plant Head Approval, details are as follows :';
               $assigned_user = implode(',', $ids);
                 $img = asset('assets/images/notifcation.png');
-              $notificationMessage = 'Waiting for Plant Head Approval';
+              $notificationMessage = 'For the Incident ATAR ID ' . $atar_data->atar_id . ', ' . ' Waiting for Plant Head Approval ';
               $notificationData = [
                   'notification_type' => 1,
                   'module_type' => 8,
@@ -403,7 +405,6 @@ class Atar_Incident extends Controller
             $dataReport = $this->atar_incident->DeptHeadappr_rejstatus($id);
             $data = $this->atar_inc_approval_log->DeptHeadapproval($id);
             $atar_data = $this->atar_incident->find($id);
-            // dd( $atar_data);
             $details = [
                 'fk_uh_login_id' => $data->fk_uh_login_id,
                 'fk_uh_app_desc' => $data->fk_uh_app_desc,
@@ -413,16 +414,17 @@ class Atar_Incident extends Controller
                 'atar_loc_id' => $atar_data->atar_loc_id,
                 'atar_dept_id' => $atar_data->atar_dept_id,
                 'approval_type_id' => $data->approval_type_id,
-                'depthead' => $request->atar_assign_hod_id,
+               
+
             ];
             if ($request->approve == "Approve") {
-                $message = 'CA Closed, details are as follows';
+                $message = 'Incident ATAR - CA Closed, details are as follows';
                 $assignedUsers = array($atar_data['atar_reporter_id']);
-                $notificationMessage = getUsername($request['user_id']) . ' Was Closed CA. Details are as follows:' ;
+                $notificationMessage = 'For the ATAR ID ' . $atar_data->atar_id . ', ' . getUsername($request->user_id) . ' closed CA. Details are as follows:';
             } else {
-                $message = 'CA rejected. Details are as follows:';
-                $assignedUsers = array($atar_data['depthead']);
-                $notificationMessage = getUsername($request['user_id']) . ' Rejected CA. Details are as follows:' ;
+                $message = 'Incident ATAR - CA rejected. Details are as follows:';
+                $assignedUsers = (array) $request->dept_head;
+                $notificationMessage = 'For the ATAR ID ' . $atar_data->atar_id . ' ' . getUsername($request->user_id) . ' Rejected CA. Details are as follows:';
             }
             $img = asset('assets/images/notifcation.png');
             $notificationData = [
@@ -481,7 +483,7 @@ class Atar_Incident extends Controller
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->atar_id;
-                $export[] =  $data->in_uni_id;
+                $export[] =  $data->inc_uni_id;
                 $export[] =  $data->company_name;
                 $export[] =  $data->location_name;
                 $export[] =  $data->unit_name;

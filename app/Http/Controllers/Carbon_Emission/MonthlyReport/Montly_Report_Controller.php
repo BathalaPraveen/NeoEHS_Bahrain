@@ -38,7 +38,7 @@ class Montly_Report_Controller extends Controller
         Carbon_Country_Model $carbon_country,
         Carbon_Location_Model $carbon_location,
     ) {
-     
+
         $this->particular = $particular;
         $this->carbon_country = $carbon_country;
         $this->carbon_location = $carbon_location;
@@ -53,11 +53,12 @@ class Montly_Report_Controller extends Controller
     }
 
 
-    
+
     public function getscope1data(Request $request)
     {
         try {
             $scope1data = $this->particular->getscope1data();
+            // dd($scope1data);
             return view('carbon_emission.monthly.scope1_report_data', compact('scope1data'))->render();
         } catch (\Exception $error) {
             report($error);
@@ -351,6 +352,8 @@ class Montly_Report_Controller extends Controller
                 'scope1data'    => $scope1data,
                 'filters'       => $filters,
                 'monthlyTotals' => $monthlyTotals,
+                'pagetitle' => "Monthly Report",
+
             ];
 
             $property = [

@@ -441,7 +441,7 @@ class Project_Task_Model extends Model
             $query->where('s.assigned_to', $userid);
         }
 
-         if (!empty($request->search)) {
+        if (!empty($request->search)) {
                 $search = $request->search;
             $query->where(function ($query) use ($search) {
                 $query->where('s.task_id', 'LIKE', "%{$search}%")

@@ -232,8 +232,7 @@ class Machinery_Master_Controller extends Controller
             report($ex);
         }
     }
-
-   public function MachineryUniquecheck(Request $request)
+    public function MachineryUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $maintenance_type = $request->maintenance_type;
@@ -250,6 +249,7 @@ class Machinery_Master_Controller extends Controller
             return Response::json(true);
         }
     }
+
     // Spare Parts Master start here
 
     public function spare_parts_list(Request $request)
@@ -442,7 +442,7 @@ class Machinery_Master_Controller extends Controller
         }
     }
 
-    public function Spare_PartsUniquecheck(Request $request)
+  public function Spare_PartsUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $sparepart_name = $request->sparepart_name;
@@ -459,6 +459,7 @@ class Machinery_Master_Controller extends Controller
             return Response::json(true);
         }
     }
+
 
     // supplier
     public function supplier_list(Request $request)
@@ -684,6 +685,7 @@ class Machinery_Master_Controller extends Controller
             report($ex);
         }
     }
+
  public function SupplierUniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -701,7 +703,6 @@ class Machinery_Master_Controller extends Controller
             return Response::json(true);
         }
     }
-
 
 //Machine Master
  public function machine_list(Request $request)

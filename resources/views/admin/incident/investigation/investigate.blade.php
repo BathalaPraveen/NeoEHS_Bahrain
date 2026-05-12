@@ -3369,7 +3369,7 @@
                 });
             });
 
-            $(document).off("click", ".submit-buttons");
+        $(document).off("click", ".submit-buttons");
 
             $(document).on("click", ".submit-buttons", function(e) {
 

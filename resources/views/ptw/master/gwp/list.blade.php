@@ -35,7 +35,7 @@
                 <div class="card-header d-flex align-items-center">
                     <h5 class="card-title">GWP - Risk Control Measures List</h5>
                     <div class="ms-auto">
-
+                     
                             <!-- <button class="btn custom-add-btn" data-bs-toggle="modal" data-bs-target="#add">
                                 Add
                             </button> -->
@@ -43,7 +43,7 @@
                             <x-button-add dataId="" class="btn custom-add-btn"
                                                     href="{{ admin_url('ptw/gwt_add') }}" style="margin-left: 2px;">Add
                                                 </x-button-add>
-
+                      
                     </div>
                 </div>
 

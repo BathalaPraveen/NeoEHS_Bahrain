@@ -62,7 +62,7 @@
             <td colspan="4" class="section-header">Reporter Details</td>
         </tr>
 
-        <tr>
+         <tr>
             <td class="label-cell">Reporter</td>
             <td class="value-cell">{{ getUsername($trData->tr_reporter_id) }}</td>
 
@@ -75,8 +75,6 @@
             <td colspan="3">{{ Displaydatetimeformat($trData->tr_report_datetime) }}</td>
         </tr>
     </table>
-
-   
 
     {{-- ================= OPERATING MANAGEMENT DETAILS ================= --}}
     <table class="info-table">

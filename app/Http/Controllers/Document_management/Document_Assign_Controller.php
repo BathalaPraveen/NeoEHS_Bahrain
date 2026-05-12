@@ -232,9 +232,8 @@ class Document_Assign_Controller extends Controller
                     $officer_email = getUseremail([$details['doc_assign_reporter_id'], $details['doc_assign_emp_id']]);
                     Mail::to($officer_email)->queue(new AssignDocumentEmail($details));
 
-                    $notfid = $id['doc_assign_auto_id'];
+                    $notfid = $id['doc_assign_docname_id'];
                     $message = 'Document has been Assigned';
-
                     $img = asset('assets/images/notifcation.png');
 
                     $notificationData = array(
@@ -249,8 +248,8 @@ class Document_Assign_Controller extends Controller
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
                         )),
-                        'web_link' => admin_url('assign_document/view/' . encryptId($notfid)),
-                        'assigned_user' => implode(',', [$details['doc_assign_reporter_id'], $details['doc_assign_emp_id']]),
+                        'web_link' => admin_url('manage_document/view/' . encryptId($notfid)),
+                        'assigned_user' => implode(',', [ $details['doc_assign_emp_id']]),
                         'created_by' => Auth::id(),
                     );
                     // dd($notificationData);
@@ -310,7 +309,9 @@ class Document_Assign_Controller extends Controller
     public function Update(Request $request)
     {
         try {
+            // dd( $request);
             $id = decryptId($request->id);
+            $employees = $request->employee ?? [];
             $rules = [
                 'cont_company' => 'required',
                 'cont_location' => 'required',
@@ -344,32 +345,35 @@ class Document_Assign_Controller extends Controller
                     'doc_assign_docname_id' => $manage_document->document_doc_name ?? '',
                     'updated_at' => $document_type->updated_at ?? '',
                 ];
-                $officer_email = getsingleUseremail($details['doc_assign_reporter_id']);
+                $officer_email = getMultiUseremail( $employees);
                 Mail::to($officer_email)->queue(new AssignDocUpdateEmail($details));
 
                 // Notification
                 $notfid = $id;
                 $message = 'Assign Document has been updated';
                 $img = asset('assets/images/notifcation.png');
-                $notificationData = array(
-                    'notification_type' => 1,
-                    'module_type' => 4,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode(value: array(
-                        'title' => $message,
-                        'message' => getUsername($details['doc_assign_reporter_id']) . ' has updated a Document on ' . displaydateformat($details['updated_at']) . ' and
-                        Reported Date & Time' .
-                            Displaydatetimeformat($details['doc_assign_report_datetime']),
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;'
-                    )),
-                    'web_link' => admin_url('assign_document/edit/' . encryptId($notfid)),
-                    'assigned_user' =>  Auth::id(),
-                    'updated_by' => Auth::id(),
-                );
+                foreach ($employees as $empId) {
+                    $notificationData = array(
+                        'notification_type' => 1,
+                        'module_type' => 4,
+                        'notification_message' => 'Assign Document has been updated',
+                        'mobile_notification' => json_encode([
+                            'title' => 'Assign Document Updated',
+                            'message' => getUsername(Auth::id()) . ' has updated a Document on ' 
+                                . displaydateformat($details['updated_at']) .
+                                ' Reported Date & Time ' .
+                                Displaydatetimeformat($details['doc_assign_report_datetime']),
+                            'icon' => asset('assets/images/notifcation.png'),
+                            'module' => 1,
+                            'style' => 'font-size: 1rem;'
+                        ]),
+                        'web_link' => admin_url('manage_document/list/'),
+                        'assigned_user' =>implode(',', $employees),
+                        'updated_by' => Auth::id(),
+                    );
 
-                notificationSave($notificationData);
+                    notificationSave($notificationData);
+                }
             }
             Session::flash('success', 'Your data has been updated successfully!');
             return redirect(admin_url('assign_document/list'));

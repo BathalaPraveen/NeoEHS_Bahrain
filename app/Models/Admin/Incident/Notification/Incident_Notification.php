@@ -78,7 +78,6 @@ class Incident_Notification extends Model
     public function list()
     {
         $request = request();
-        // dd($request);
         $user = Auth::user();
         $user_type = $user->role;
         $userRoles  = array_map('intval', explode(',', $user_type));
@@ -104,10 +103,13 @@ class Incident_Notification extends Model
         // Permission-based filters
 
         if (!empty(array_intersect($userRoles, $IncidentPermission['view_supadmin']))) {
+
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_ad']))) {
+
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['dept_head']))) {
+
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(MAIN_INS_NOTIF . '.dept_id', $user_clid);
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_assigner']))) {
@@ -117,6 +119,7 @@ class Incident_Notification extends Model
 
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_filter']))) {
+
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(function ($q) use ($userid) {
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
@@ -127,7 +130,7 @@ class Incident_Notification extends Model
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
                 });
         } else {
-            $query->where(MAIN_INS_NOTIF . '.status', 1)
+             $query->where(MAIN_INS_NOTIF . '.status', 1)
             ->where(function ($q) use ($userid) {
                 $q->where(MAIN_INS_NOTIF . '.lead_investigator_id', $userid)
                     ->orWhere(MAIN_INS_NOTIF . '.created_by', $userid);
@@ -614,9 +617,9 @@ class Incident_Notification extends Model
 
     public function store(Request $request)
     {
+        $user = Auth::user();
         $prefix = 'NOI-' . date('Y');
         $notifyId = $this->generateUniqueNotifyId($prefix);
-        $user = Auth::user();
         $data = array(
             'incident_notify_id' => $notifyId,
             'event_date' => $request->filled('eventDate') ? date('Y-m-d', strtotime($request->eventDate)) : '0000-00-00',

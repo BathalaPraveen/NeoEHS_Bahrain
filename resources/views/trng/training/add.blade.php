@@ -391,9 +391,8 @@
             e.preventDefault();
             location.reload();
         });
-
-       
     });
+  
     $(document).ready(function() {
 
         $('.clockpicker').clockpicker({
@@ -506,11 +505,10 @@
                             return $.trim(value);
                         },            messages: {
                 required: "Enter Employee Name",
-                minlength: "Minimum 3 characters"
+                minlength: "Minimum 3 characters",
             }
         });
     }
-
     $(document).on('click', '.addPersonInter', function() {
 
         window.rowCount = window.rowCount ?? 0;
@@ -639,7 +637,6 @@
             if ($('#trainingadd').data('validator')) {
                 $('#trainingadd').validate().destroy();
             }
-
 
             var validator = $('#trainingadd').validate({
                 ignore: [],
@@ -791,7 +788,7 @@
                             return $.trim(value);
                         },                        messages: {
                             required: "Enter Employee Name",
-                            minlength: "Minimum 3 characters"
+                            minlength: "Minimum 3 characters",
                         }
                     });
                 });
@@ -813,6 +810,7 @@
         $(".submit-buttons").on("click", function(e) {
             e.preventDefault();
             initializeValidation(false);
+
 
             if ($("#trainingadd").valid()) {
                 $("#action_type").val(1);

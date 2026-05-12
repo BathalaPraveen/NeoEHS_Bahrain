@@ -137,7 +137,12 @@
 <script type="text/javascript">
 
 $(document).ready(function () {
-
+    $(document).ready(function() {
+        $('#resetform').on('click', function(e) {
+            e.preventDefault();
+            location.reload();
+        });
+    });
     /* ================================
        FORM VALIDATION INIT
     ================================== */

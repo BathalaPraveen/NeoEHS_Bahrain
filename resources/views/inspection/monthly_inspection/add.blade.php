@@ -56,8 +56,7 @@
         line-height: 28px;
         text-align: center;
         cursor: pointer;
-        margin-left: 10px;
-        /* gap from title */
+        margin-left: 10px; /* gap from title */
     }
 
     .btn-close-custom:hover {
@@ -73,8 +72,7 @@
         display: flex;
         flex-direction: column;
         width: 100%;
-        padding-top: 15px;
-        /* adjust as needed */
+        padding-top: 15px; /* adjust as needed */
     }
 
     .evidence-card:hover {
@@ -138,8 +136,7 @@
     .modal-title {
         color: #fff !important;
         font-weight: 600;
-        margin: 0;
-        /* VERY IMPORTANT */
+        margin: 0; /* VERY IMPORTANT */
     }
 
 
@@ -301,7 +298,7 @@
                                             <label class="form-label require">Project </label>
                                             <select name="ins_project_id" id="ins_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Project</option>
+                                                <option value="">Select Project</option> 
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
@@ -369,7 +366,7 @@
                                         <input type="hidden" name="action_type" id="action_type" value="1">
                                         <x-button-submit class="submit" attr_sub="1"></x-button-submit>
                                         <button type="button" id="drafted" attr_drft="0"
-                                            class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
+                                            class="btn btn-info">{{ __('common.draft') }}</button>
                                     </div>
                                 </div>
                             </form>

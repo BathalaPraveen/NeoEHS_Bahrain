@@ -1220,7 +1220,7 @@ class Ptw_Excavation_Permit extends Controller
                 $export[] =  $data->ptw_unique_id;
                 $export[] =  $data->project_name;
                 $export[] =  $data->applied_by;
-                $export[] =  Displaydatetimeformat($data->ptw_report_datetime);
+                $export[] =  $data->ptw_report_datetime;
                 $export[] =  $data->reviewed_by;
                 $export[] =  $data->ptw_review_datetime;
                 $export[] =  $data->approved_by;

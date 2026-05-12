@@ -208,9 +208,7 @@
                                                                 <td style="width: 25%; text-align: left;" colspan="4">
                                                                     <div class="fileinput-preview img-thumbnail"
                                                                         style="width: 200px; height: 150px; text-align: center;">
-
-
-                                                                        @php
+                                                                         @php
                                                                             $certPath = $competencyCertificates->first()->cert_path ?? null;
                                                                         @endphp
 
@@ -269,7 +267,7 @@
                                                                     <td>
                                                                         <div class="fileinput-preview img-thumbnail"
                                                                             style="width: 200px; height: 150px; text-align: center;">
-                                                                           @php $ext = strtolower(pathinfo($certificate->cert_path, PATHINFO_EXTENSION)); @endphp
+                                                                            @php $ext = strtolower(pathinfo($certificate->cert_path, PATHINFO_EXTENSION)); @endphp
 
                                                                             @if($ext === 'pdf')
                                                                                 <a href="{{ asset($certificate->cert_path) }}" target="_blank" class="btn btn-sm btn-info">

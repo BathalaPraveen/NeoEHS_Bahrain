@@ -67,7 +67,7 @@
                                                             Sub Category
                                                             <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                 id="">
-                                                                <i class="fa fa-plus-square"> Add More</i>
+                                                                <i class="fa fa-plus-square"> </i> Add More
                                                             </span>
                                                         </label>
                                                         @php $count = 1; @endphp

@@ -710,11 +710,12 @@
                                                             </div>
                                                         </div>
                                                     @endif
+
                                                     @if (!empty($PlantapprovalDetails) && count($PlantapprovalDetails) > 0)
 
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body p-0 ">
                                                                 @foreach ($PlantapprovalDetails as $Plantdata)
@@ -1124,7 +1125,7 @@
                                                                 </div>
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
-                                                                <div class="col-sm-offset-2 col-sm-12 submit-button">
+                                                                <div class="col-sm-offset-2 col-sm-12 submit-button ">
                                                                     <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="audit[reschedule]" value="Reschedule" />
                                                                     <input type="submit" class="btn btn-danger submit-buttons"

@@ -539,7 +539,7 @@
                     table.draw();
                 }, 150);
             });
-
+           
         });
     </script>
 @endpush

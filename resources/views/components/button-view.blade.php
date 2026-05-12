@@ -23,6 +23,6 @@
 </style>
 <a href="{{ $href }}">
 <button {{ $attributes->merge(['class' => 'btn btn-matching ms-1 ' . ($class ?? '')]) }} type="button">
-    View Stock
+       View Stock
 </button></a>
 

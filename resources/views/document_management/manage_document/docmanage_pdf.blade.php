@@ -132,7 +132,7 @@
             </tr>
             <tr>
                 <td class="label-cell">Document Description</td>
-                <td class="full-value-cell" colspan="4">{{ trim(html_entity_decode(strip_tags($documentData->document_desc))) }}</td>
+                <td class="full-value-cell" colspan="4"> {{ trim(html_entity_decode(strip_tags($documentData->document_desc))) }}</td>
             </tr>
             <tr>
                 <td class="label-cell">Create New Document</td>

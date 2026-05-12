@@ -2,608 +2,608 @@
 @section('title', 'Add Incident Reporting')
 @section('pageurl', admin_url('incident/reporting/list'))
 @section('content')
-    <style>
-        .invalid-input {
-            border: 1px solid red;
-        }
+<style>
+    .invalid-input {
+        border: 1px solid red;
+    }
 
-        span#useeafterfix\[\]-error {
-            padding: 86px;
-        }
+    span#useeafterfix\[\]-error {
+        padding: 86px;
+    }
 
-        .btn-info {
-            border-radius: 7px;
-            color: white;
-            background-color: rgb(10, 108, 255);
-        }
+    .btn-info {
+        border-radius: 7px;
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
 
-        .btn-info:hover {
-            color: white;
-            background-color: rgb(10, 108, 255);
-        }
+    .btn-info:hover {
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
 
-        .btn-info:focus {
-            color: white;
-            background-color: rgb(10, 108, 255);
-        }
-    </style>
-    <style>
-        .newhr {
-            margin-top: 15px;
-            margin-bottom: 15px;
-            border-color: white;
-        }
+    .btn-info:focus {
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
+</style>
+<style>
+    .newhr {
+        margin-top: 15px;
+        margin-bottom: 15px;
+        border-color: white;
+    }
 
-        /*.card-header{
+    /*.card-header{
                                                             color: #fff;
                                                             background-color: ##203669;
                                                         }*/
-        .card-header {
-            background-color: #203669 !important;
-        }
+    .card-header {
+        background-color: #203669 !important;
+    }
 
-        .card-link {
-            color: #fff;
-        }
+    .card-link {
+        color: #fff;
+    }
 
-        .card-header a:hover {
-            color: #fff;
-        }
+    .card-header a:hover {
+        color: #fff;
+    }
 
-        .red {
-            color: red;
-        }
+    .red {
+        color: red;
+    }
 
-        .rootUps {
-            width: 220%;
-            height: 100%;
-        }
+    .rootUps {
+        width: 220%;
+        height: 100%;
+    }
 
-        .sizeChnRq {
-            font-size: 15.5px;
-        }
+    .sizeChnRq {
+        font-size: 15.5px;
+    }
 
-        .sizeChnRqq {
-            font-size: 15px;
-        }
+    .sizeChnRqq {
+        font-size: 15px;
+    }
 
-        .select2-container {
-            width: 100% !important;
-        }
-    </style>
-    <div class="main-content app-content">
-        <div class="container-fluid">
-            <!--breadcrumb-->
-            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-                <div class="">
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb mb-0 p-0">
-                            <li class="breadcrumb-item">
-                                <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                            </li>
-                            <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</li></a>
-                            <li class="breadcrumb-item active" aria-current="page">Incident Reporting Add</li>
-                        </ol>
-                    </nav>
-                </div>
-
+    .select2-container {
+        width: 100% !important;
+    }
+</style>
+<div class="main-content app-content">
+    <div class="container-fluid">
+        <!--breadcrumb-->
+        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+            <div class="">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">Incident</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Incident Reporting Add</li>
+                    </ol>
+                </nav>
             </div>
-            <!--end breadcrumb-->
-            <div class="row">
-                <div class="col">
-                    <div class="card mainCard">
-                        <div class="card border-top border-0 border-4 border-primary">
 
-                                <div class="card-body">
-                                <div class="card-header">
-                                    <div class="d-lg-flex align-items-center gap-3">
+        </div>
+        <!--end breadcrumb-->
+        <div class="row">
+            <div class="col">
+                <div class="card mainCard">
+                    <div class="card border-top border-0 border-4 border-primary">
 
-                                        <div class="position-relative">
-                                            <h5 class="card-title">Incident Reporting Add</h5>
+                        <div class="card-body">
+                            <div class="card-header">
+                                <div class="d-lg-flex align-items-center gap-3">
+
+                                    <div class="position-relative">
+                                        <h5 class="card-title">Incident Reporting Add</h5>
+                                    </div>
+                                    <div class="ms-auto">
+                                        <x-button-back
+                                            href="{{ admin_url('incident/reporting/list') }}"></x-button-back>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                            <form id="incident_report_add" novalidate method="POST"
+                                action="{{ admin_url('incident/reporting/add/submit') }}" autocomplete="off"
+                                enctype="multipart/form-data" novalidate>
+                                @csrf
+                                <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                    <div class="container-bg p-9">
+                                        <h5>Basic Details</h5>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-input">
+                                            <label class="form-label require">Event Date</label>
+                                            <input type="date" id="eventDate" name="eventDate" class="form-control">
+                                            <span class="text-danger cert_start_date_error"
+                                                style="font-size: 12px;"></span>
                                         </div>
-                                        <div class="ms-auto">
-                                            <x-button-back
-                                                href="{{ admin_url('incident/reporting/list') }}"></x-button-back>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group clockpicker" data-autoclose="true">
+                                            <label class="form-label require">Event Time</label>
+                                            <input type="text" class="form-control" id="eventTime" name="eventTime">
+                                            {{-- <span class="text-danger cert_end_date_error"
+                                                                style="font-size: 12px;"></span> --}}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 form-input">
+                                        <label class="form-label require">{{ __('common.company_name') }}</label>
+                                        <select name="cont_company" id="cont_company" class=" form-control select2"
+                                            style="width: 100%">
+                                            <option value="">{{ __('common.select_comp') }}
+                                            </option>
+                                            @foreach ($companyList as $company)
+                                            <option value="{{ encryptId($company->id) }}">
+                                                {{ $company->company_name }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                        <span class="text-danger cont_company_error" style="font-size: 12px;"></span>
+                                    </div>
+
+
+                                    <div class="col-md-3 form-input">
+                                        <label class="form-label require">{{ __('common.loc_name') }}</label>
+                                        <select name="cont_location" id="cont_location" class=" form-control select2"
+                                            style="width: 100%">
+                                            <option value="">{{ __('common.select_loc') }}
+                                            </option>
+                                        </select>
+                                        <span class="text-danger cont_location_error" style="font-size: 12px;"></span>
+                                    </div>
+
+
+                                    <div class="col-md-3 form-input">
+                                        <label class="form-label require">{{ __('common.unit_name') }}</label>
+                                        <select name="cont_unit" id="cont_unit" class=" form-control select2"
+                                            style="width: 100%">
+                                            <option value="">{{ __('common.select_unit') }}
+                                            </option>
+                                        </select>
+                                        <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
+                                    </div>
+
+
+                                    <div class="col-md-3 form-input">
+                                        <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                        <select name="cont_dept" id="cont_dept" class=" form-control select2"
+                                            style="width: 100%">
+                                            <option value="">{{ __('common.select_dept') }}
+                                            </option>
+                                        </select>
+                                        <span class="text-danger cont_dept_error" style="font-size: 12px;"></span>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group form-input">
+                                            <label class="form-label">Exact Location</label>
+                                            <input type="text" name="exactlocation" id='exactlocation'
+                                                class="form-control" placeholder="Enter Exact Location">
+                                            <span class="text-danger exactlocation_error"
+                                                style="font-size: 12px;"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label class="form-label require">Event Related to</label>
+                                        <span class="add popupwindow btn custom-btn p-0" data-bs-toggle="modal"
+                                            data-bs-target="#eventrelatedmodal"><i
+                                                class="fa fa-arrow-down text-primary"></i></span><br>
+                                        @foreach ($event_related as $key => $value)
+                                        @php
+                                        $listID = $value->incident_event_id ?? '';
+                                        $listName = $value->incident_event_name ?? '';
+                                        $checked = in_array($listID, $eventRelatedList ?? [])
+                                        ? 'checked'
+                                        : '';
+                                        @endphp
+
+                                        <div class="form-check-inline mt-1">
+                                            <input class="form-check-input" type="checkbox"
+                                                value="{{ $listID }}" name="eventRelatedTo[]"
+                                                id="eventRelatedCheck{{ $listID }}" {{ $checked }}>
+                                            <label class="form-check-label"
+                                                for="eventRelatedCheck{{ $listID }}">
+                                                {{ $listName }}
+                                            </label>
+                                        </div>
+                                        @endforeach
+                                        <span class="error eventrelateError"></span>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class=" form-group col-md-12">
+                                            <label class="form-label require">Event Type</label><br>
+                                            <span class="error eventtypeError" style="display: none;"></span>
+                                            @foreach ($event_type as $event)
+                                            @php
+                                            $id = $event->event_type_id;
+                                            $name = $event->event_type_name;
+                                            $checked = in_array($id, $eventTypeList ?? []) ? 'checked' : '';
+                                            @endphp
+
+                                            <div class="form-check-inline mt-1">
+                                                <input class="form-check-input" type="checkbox"
+                                                    value="{{ $id }}" name="eventType[]"
+                                                    id="eventTypeCheck{{ $id }}" {{ $checked }}>
+                                                <label class="form-check-label"
+                                                    for="eventTypeCheck{{ $id }}">
+                                                    {{ $name }}
+                                                </label>
+                                            </div>
+                                            @endforeach
+
+                                            <span class="error eventtypeError"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 m-b-5">
+                                        <label class="form-label require">Event Description</label>
+                                        <textarea cols="5" rows="2" class="form-control comment" name="description" id="description"></textarea>
+                                    </div>
+                                    <div class="col-md-12 competency-details">
+                                        <div class="row">
+                                            <div class="col-md-4 mt-2">
+                                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                                    <label class="mb-0 require">Uploads</label>
+                                                    <span class="btn btn-xs btn-success addMorcerti ml-2">
+                                                        <i class="fa fa-plus-square"></i> Add More
+                                                    </span>
+                                                </div>
+                                                <div class="form-group form-input">
+                                                    <div class="fileinput fileinput-new mb-0"
+                                                        data-provides="fileinput">
+                                                        <div class="fileinput-preview img-thumbnail"
+                                                            data-trigger="fileinput"
+                                                            style="width: 200px; height: 150px;">
+                                                            <img src="{{ asset('assets/images/photo.png') }}" />
+                                                        </div>
+                                                        <div style="margin-right: 5px;">
+                                                            <span class="btn-file" style="display: inline-block;">
+                                                                <span
+                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
+                                                                    attachment</span>
+                                                                <span
+                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                <input type="file" name="photos[]" id="photos"
+                                                                    class="form-control other_competency_certi"
+                                                                    accept="image/*,application/pdf"><br>
+                                                                <p class="mini-txt">Accepts only PDF, DOC,
+                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                </p>
+                                                                <span class="error fileuploaderror"
+                                                                    style="display: none;"></span>
+                                                        </div>
+                                                    </div>
+                                                    <span class="error fileuploaderror"></span>
+                                                </div><br>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 m-b-5 mt-0">
+                                        <label class="form-label">Immediate Action Taken</label>
+                                        <textarea cols="5" rows="2" class="form-control comment" name="immediateAction" id="immediateAction"></textarea>
+                                    </div>
+                                </div>
+                                <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                    <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
+                                        id="card-header-box">
+                                        <h5>Person(s) Involved - Employee</h5>
+                                        <button type="button"
+                                            class="btn btn-warning btn-sm addPersonInter text-black">
+                                            Add
+                                        </button>
+                                    </div>
+                                    <div class="row personInfo table-responsive">
+                                        <table class="table table-bordered personInterTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Employee Name</th>
+                                                    <th>Employee ID</th>
+                                                    <th>Designation</th>
+                                                    <th>Phone Number</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody> <!-- Added tbody element -->
+                                                <tr id="RowInterView0">
+                                                    <td>
+                                                        <div>
+                                                            <select class="form-control select2 invesPersonName"
+                                                                name="personDatas[0][perEmployeeName]" id="empSelect0"
+                                                                data-index="0">
+                                                                <option value="">Select - Emp
+                                                                </option>
+                                                               
+                                                            </select>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" name="personDatas[0][perEmployeeId]"
+                                                            class="form-control personEmpIds" id="personEmpIds0"
+                                                            readonly>
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" name="personDatas[0][personJobTitle]"
+                                                            class="form-control perJobTitle" id="perJobTitle0"
+                                                            readonly>
+                                                        <input type="hidden" name="personDatas[0][personJobTitleId]"
+                                                            id="personJobTitleId0">
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" name="personDatas[0][personMobile]"
+                                                            class="form-control perMobile" id="perMobile0" readonly>
+                                                    </td>
+                                                    <td></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                    <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
+                                        id="card-header-box">
+
+                                        <h5>Person(s) Involved - Contractor</h5>
+
+                                        <button type="button"
+                                            class="btn btn-warning btn-sm addPersonconInter text-black">
+                                            Add
+                                        </button>
+                                    </div>
+                                    <div class="row personInfo">
+                                        <div class="col-md-12">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered personconInterTable"
+                                                    id="contractorTable">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Contractor Name</th>
+                                                            <th>Designation</th>
+                                                            <th>Phone Number</th>
+                                                            <th>Remarks</th>
+                                                            <th>Actions</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr id="RowInterView0">
+                                                            <td>
+                                                                <input type="text"
+                                                                    name="personconDatas[0][con_name]"
+                                                                    class="form-control con_name" id="con_name0"
+                                                                    data-index="0">
+                                                            </td>
+                                                            <td>
+                                                                <input type="text"
+                                                                    name="personconDatas[0][DESIGNATION_NAME]"
+                                                                    class="form-control DESIGNATION_NAME"
+                                                                    id="DESIGNATION_NAME0">
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" maxlength="16" minlength="10"
+                                                                    name="personconDatas[0][personMobile]"
+                                                                    class="form-control perMobile" id="perMobile0">
+                                                            </td>
+                                                            <td>
+                                                                <input type="text"
+                                                                    name="personconDatas[0][remarks]"
+                                                                    class="form-control remarks" id="remarks0"
+                                                                    data-index="0">
+                                                            </td>
+                                                            <td></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <hr />
-                                <form id="incident_report_add" novalidate method="POST"
-                                    action="{{ admin_url('incident/reporting/add/submit') }}" autocomplete="off"
-                                    enctype="multipart/form-data" novalidate>
-                                    @csrf
-                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg p-9">
-                                            <h5>Basic Details</h5>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group form-input">
-                                                <label class="form-label require">Event Date</label>
-                                                <input type="date" id="eventDate" name="eventDate" class="form-control">
-                                                <span class="text-danger cert_start_date_error"
-                                                    style="font-size: 12px;"></span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group clockpicker" data-autoclose="true">
-                                                <label class="form-label require">Event Time</label>
-                                                <input type="text" class="form-control" id="eventTime" name="eventTime">
-                                                {{-- <span class="text-danger cert_end_date_error"
-                                                                style="font-size: 12px;"></span> --}}
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3 form-input">
-                                            <label class="form-label require">{{ __('common.company_name') }}</label>
-                                            <select name="cont_company" id="cont_company" class=" form-control select2"
-                                                style="width: 100%">
-                                                <option value="">{{ __('common.select_comp') }}
-                                                </option>
-                                                @foreach ($companyList as $company)
-                                                    <option value="{{ encryptId($company->id) }}">
-                                                        {{ $company->company_name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                            <span class="text-danger cont_company_error" style="font-size: 12px;"></span>
-                                        </div>
-
-
-                                        <div class="col-md-3 form-input">
-                                            <label class="form-label require">{{ __('common.loc_name') }}</label>
-                                            <select name="cont_location" id="cont_location" class=" form-control select2"
-                                                style="width: 100%">
-                                                <option value="">{{ __('common.select_loc') }}
-                                                </option>
-                                            </select>
-                                            <span class="text-danger cont_location_error" style="font-size: 12px;"></span>
-                                        </div>
-
-
-                                        <div class="col-md-3 form-input">
-                                            <label class="form-label require">{{ __('common.unit_name') }}</label>
-                                            <select name="cont_unit" id="cont_unit" class=" form-control select2"
-                                                style="width: 100%">
-                                                <option value="">{{ __('common.select_unit') }}
-                                                </option>
-                                            </select>
-                                            <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
-                                        </div>
-
-
-                                        <div class="col-md-3 form-input">
-                                            <label class="form-label require">{{ __('common.dept_name') }}</label>
-                                            <select name="cont_dept" id="cont_dept" class=" form-control select2"
-                                                style="width: 100%">
-                                                <option value="">{{ __('common.select_dept') }}
-                                                </option>
-                                            </select>
-                                            <span class="text-danger cont_dept_error" style="font-size: 12px;"></span>
-                                        </div>
-
-                                        <div class="col-md-3">
-                                            <div class="form-group form-input">
-                                                <label class="form-label">Exact Location</label>
-                                                <input type="text" name="exactlocation" id='exactlocation'
-                                                    class="form-control" placeholder="Enter Exact Location">
-                                                <span class="text-danger exactlocation_error"
-                                                    style="font-size: 12px;"></span>
-                                            </div>
-                                        </div>
-                                        <div class="form-group col-md-12">
-                                            <label class="form-label require">Event Related to</label>
-                                            <span class="add popupwindow btn custom-btn p-0" data-bs-toggle="modal"
-                                                data-bs-target="#eventrelatedmodal"><i
-                                                    class="fa fa-arrow-down text-primary"></i></span><br>
-                                            @foreach ($event_related as $key => $value)
-                                                @php
-                                                    $listID = $value->incident_event_id ?? '';
-                                                    $listName = $value->incident_event_name ?? '';
-                                                    $checked = in_array($listID, $eventRelatedList ?? [])
-                                                        ? 'checked'
-                                                        : '';
-                                                @endphp
-
-                                                <div class="form-check-inline mt-1">
-                                                    <input class="form-check-input" type="checkbox"
-                                                        value="{{ $listID }}" name="eventRelatedTo[]"
-                                                        id="eventRelatedCheck{{ $listID }}" {{ $checked }}>
-                                                    <label class="form-check-label"
-                                                        for="eventRelatedCheck{{ $listID }}">
-                                                        {{ $listName }}
-                                                    </label>
-                                                </div>
-                                            @endforeach
-                                            <span class="error eventrelateError"></span>
-                                        </div>
-                                        <div class="row mt-2">
-                                            <div class=" form-group col-md-12">
-                                                <label class="form-label require">Event Type</label><br>
-                                                <span class="error eventtypeError" style="display: none;"></span>
-                                                @foreach ($event_type as $event)
-                                                    @php
-                                                        $id = $event->event_type_id;
-                                                        $name = $event->event_type_name;
-                                                        $checked = in_array($id, $eventTypeList ?? []) ? 'checked' : '';
-                                                    @endphp
-
-                                                    <div class="form-check-inline mt-1">
-                                                        <input class="form-check-input" type="checkbox"
-                                                            value="{{ $id }}" name="eventType[]"
-                                                            id="eventTypeCheck{{ $id }}" {{ $checked }}>
-                                                        <label class="form-check-label"
-                                                            for="eventTypeCheck{{ $id }}">
-                                                            {{ $name }}
-                                                        </label>
-                                                    </div>
-                                                @endforeach
-
-                                                <span class="error eventtypeError"></span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12 m-b-5">
-                                            <label class="form-label require">Event Description</label>
-                                            <textarea cols="5" rows="2" class="form-control comment" name="description" id="description"></textarea>
-                                        </div>
-                                        <div class="col-md-12 competency-details">
+                                <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                    <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
+                                        id="card-header-box">
+                                        <h5>Equipment(s) Involved</h5>
+                                    </div>
+                                    <div id="section_3" class="collapse multi-collapse show"
+                                        data-parent="#accordion">
+                                        <div class="card-body p-0">
                                             <div class="row">
-                                                <div class="col-md-4 mt-2">
-                                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                                        <label class="mb-0 require">Uploads</label>
-                                                        <span class="btn btn-xs btn-success addMorcerti ml-2">
-                                                            <i class="fa fa-plus-square"></i> Add More
-                                                        </span>
-                                                    </div>
-                                                    <div class="form-group form-input">
-                                                        <div class="fileinput fileinput-new mb-0"
-                                                            data-provides="fileinput">
-                                                            <div class="fileinput-preview img-thumbnail"
-                                                                data-trigger="fileinput"
-                                                                style="width: 200px; height: 150px;">
-                                                                <img src="{{ asset('assets/images/photo.png') }}" />
-                                                            </div>
-                                                            <div style="margin-right: 5px;">
-                                                                <span class="btn-file" style="display: inline-block;">
-                                                                    <span
-                                                                        class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                        attachment</span>
-                                                                    <span
-                                                                        class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                                                    <input type="file" name="photos[]" id="photos"
-                                                                        class="form-control other_competency_certi"
-                                                                        accept="image/*,application/pdf"><br>
-                                                                    <p class="mini-txt">Accepts only PDF, DOC,
-                                                                        DOCX, XLS, XLSX, JPG, JPEG, PNG files
-                                                                    </p>
-                                                                    <span class="error fileuploaderror"
-                                                                        style="display: none;"></span>
-                                                            </div>
-                                                        </div>
-                                                        <span class="error fileuploaderror"></span>
-                                                    </div><br>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12 m-b-5 mt-0">
-                                            <label class="form-label">Immediate Action Taken</label>
-                                            <textarea cols="5" rows="2" class="form-control comment" name="immediateAction" id="immediateAction"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
-                                            id="card-header-box">
-                                            <h5>Person(s) Involved - Employee</h5>
-                                            <button type="button"
-                                                class="btn btn-warning btn-sm addPersonInter text-black">
-                                                Add
-                                            </button>
-                                        </div>
-                                        <div class="row personInfo table-responsive">
-                                            <table class="table table-bordered personInterTable">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Employee Name</th>
-                                                        <th>Employee ID</th>
-                                                        <th>Designation</th>
-                                                        <th>Phone Number</th>
-                                                        <th>Actions</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody> <!-- Added tbody element -->
-                                                    <tr id="RowInterView0">
-                                                        <td>
-                                                            <div>
-                                                                <select class="form-control select2 invesPersonName"
-                                                                    name="personDatas[0][perEmployeeName]" id="empSelect0"
-                                                                    data-index="0">
-                                                                    <option value="">Select - Emp
-                                                                    </option>
-
-
-                                                                </select>
-                                                            </div>
-                                                        </td>
-                                                        <td>
-                                                            <input type="text" name="personDatas[0][perEmployeeId]"
-                                                                class="form-control personEmpIds" id="personEmpIds0"
-                                                                readonly>
-                                                        </td>
-                                                        <td>
-                                                            <input type="text" name="personDatas[0][personJobTitle]"
-                                                                class="form-control perJobTitle" id="perJobTitle0"
-                                                                readonly>
-                                                            <input type="hidden" name="personDatas[0][personJobTitleId]"
-                                                                id="personJobTitleId0">
-                                                        </td>
-                                                        <td>
-                                                            <input type="text" name="personDatas[0][personMobile]"
-                                                                class="form-control perMobile" id="perMobile0" readonly>
-                                                        </td>
-                                                        <td></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
-                                            id="card-header-box">
-
-                                            <h5>Person(s) Involved - Contractor</h5>
-
-                                            <button type="button"
-                                                class="btn btn-warning btn-sm addPersonconInter text-black">
-                                                Add
-                                            </button>
-                                        </div>
-                                        <div class="row personInfo">
-                                            <div class="col-md-12">
-                                                <div class="table-responsive">
-                                                    <table class="table table-bordered personconInterTable"
-                                                        id="contractorTable">
-                                                        <thead>
-                                                            <tr>
-                                                                <th>Contractor Name</th>
-                                                                <th>Designation</th>
-                                                                <th>Phone Number</th>
-                                                                <th>Remarks</th>
-                                                                <th>Actions</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr id="RowInterView0">
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="personconDatas[0][con_name]"
-                                                                        class="form-control con_name" id="con_name0"
-                                                                        data-index="0">
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="personconDatas[0][DESIGNATION_NAME]"
-                                                                        class="form-control DESIGNATION_NAME"
-                                                                        id="DESIGNATION_NAME0">
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text" maxlength="16" minlength="10"
-                                                                        name="personconDatas[0][personMobile]"
-                                                                        class="form-control perMobile" id="perMobile0">
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text"
-                                                                        name="personconDatas[0][remarks]"
-                                                                        class="form-control remarks" id="remarks0"
-                                                                        data-index="0">
-                                                                </td>
-                                                                <td></td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
+                                                <div class="col-md-12">
+                                                    <textarea name="equipmentInvolved" id="equipmentInvolved" class="form-control" rows="3"></textarea>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
-                                            id="card-header-box">
-                                            <h5>Equipment(s) Involved</h5>
+                                </div>
+                                <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                    <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
+                                        id="card-header-box">
+                                        <h5>External Agencies</h5>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-md-3">
+                                            <label>Title</label>
                                         </div>
-                                        <div id="section_3" class="collapse multi-collapse show"
-                                            data-parent="#accordion">
-                                            <div class="card-body p-0">
-                                                <div class="row">
-                                                    <div class="col-md-12">
-                                                        <textarea name="equipmentInvolved" id="equipmentInvolved" class="form-control" rows="3"></textarea>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <div class="col-md-3">
+                                            <label>Check</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label>Case No.</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label>Other Info</label>
                                         </div>
                                     </div>
-                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
-                                            id="card-header-box">
-                                            <h5>External Agencies</h5>
+                                    <div class="row mt-2">
+                                        <div class="col-md-3">
+                                            <label>Police</label>
                                         </div>
-                                        <div class="row mt-2">
-                                            <div class="col-md-3">
-                                                <label>Title</label>
+                                        <div class="col-md-3">
+                                            <div class="form-check-inline">
+                                                <input class="form-check-input" type="radio" value="Y"
+                                                    id="policecheckY" name="police_check">
+                                                <label class="form-check-label" for="policecheckY">Yes</label>
                                             </div>
-                                            <div class="col-md-3">
-                                                <label>Check</label>
+                                            <div class="form-check-inline">
+                                                <input class="form-check-input" type="radio" value="N"
+                                                    id="policecheckN" name="police_check">
+                                                <label class="form-check-label" for="policecheckN">No</label>
                                             </div>
-                                            <div class="col-md-3">
-                                                <label>Case No.</label>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <label>Other Info</label>
-                                            </div>
+                                            <span class="error idPolicecheck text-danger"></span>
                                         </div>
-                                        <div class="row mt-2">
-                                            <div class="col-md-3">
-                                                <label>Police</label>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" value="Y"
-                                                        id="policecheckY" name="police_check">
-                                                    <label class="form-check-label" for="policecheckY">Yes</label>
-                                                </div>
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" value="N"
-                                                        id="policecheckN" name="police_check">
-                                                    <label class="form-check-label" for="policecheckN">No</label>
-                                                </div>
-                                                <span class="error idPolicecheck text-danger"></span>
-                                            </div>
 
-                                            <div class="col-md-3 policedivs d-none">
-                                                <input type="text" name="police_caseno" id="police_caseno"
-                                                    class="form-control">
-                                            </div>
+                                        <div class="col-md-3 policedivs d-none">
+                                            <input type="text" name="police_caseno" id="police_caseno"
+                                                class="form-control">
+                                        </div>
 
-                                            <div class="col-md-3 policedivs d-none">
-                                                <textarea name="police_otherinifo" id="police_otherinifo" class="form-control" rows="3"></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="row mt-2">
-                                            <div class="col-md-3">
-                                                <label>Hospital</label>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" value="Y"
-                                                        id="hospitalcheckY" name="hospital_check">
-                                                    <label class="form-check-label" for="hospitalcheckY">Yes</label>
-                                                </div>
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" value="N"
-                                                        id="hospitalcheckN" name="hospital_check">
-                                                    <label class="form-check-label" for="hospitalcheckN">No</label>
-                                                </div>
-                                                <span class="error idHospitalcheck text-danger"></span>
-                                            </div>
-                                            <div class="col-md-3 hospitaldivs d-none">
-                                                <input type="text" name="hospital_caseno" id="hospital_caseno"
-                                                    class="form-control">
-                                            </div>
-                                            <div class="col-md-3 hospitaldivs d-none">
-                                                <textarea name="hospital_otherinifo" id="hospital_otherinifo" class="form-control" rows="3"></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="row mt-2">
-                                            <div class="col-md-3">
-                                                <label>Other</label>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" value="Y"
-                                                        id="othercheckY" name="other_check">
-                                                    <label class="form-check-label" for="othercheckY">Yes</label>
-                                                </div>
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" value="N"
-                                                        id="othercheckN" name="other_check">
-                                                    <label class="form-check-label" for="othercheckN">No</label>
-                                                </div>
-                                                <span class="error idOthercheck text-danger"></span>
-                                            </div>
-                                            <div class="col-md-3 otherdivs d-none">
-                                                <input type="text" name="other_caseno" id="other_caseno"
-                                                    class="form-control">
-                                            </div>
-                                            <div class="col-md-3 otherdivs d-none">
-                                                <textarea name="other_otherinifo" id="other_otherinifo" class="form-control" rows="3"></textarea>
-                                            </div>
+                                        <div class="col-md-3 policedivs d-none">
+                                            <textarea name="police_otherinifo" id="police_otherinifo" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
-                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
-                                            id="card-header-box">
-                                                <h5>Event Reported by</h5>
+                                    <div class="row mt-2">
+                                        <div class="col-md-3">
+                                            <label>Hospital</label>
                                         </div>
-                                                <div class="col-md-3">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">Reporter Name</label>
-                                                        <input type="text" readonly name="obs_reporter"
-                                                            id='obs_reporter' class="form-control"
-                                                            value="{{ $username }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-3" style="display:none;">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">Reporter ID </label>
-                                                        <input type="text" readonly name="obs_reporter_id"
-                                                            id='obs_reporter_id' class="form-control"
-                                                            value="{{ $user_id }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-3">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">Employee ID</label>
-                                                        <input type="text" readonly name="reported_icpassno"
-                                                            id='reported_icpassno' class="form-control"
-                                                            value="{{ $user->emp_id }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-3" style="display:none;">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">Role ID </label>
-                                                        <input type="text" readonly name="obs_reporter_role_id"
-                                                            id='obs_reporter_id' class="form-control"
-                                                            value="{{ $user->role }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-3">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">{{ __('common.des_name') }}</label>
-                                                        <input type="text" readonly name="DES_NAME" id='DES_NAME'
-                                                            class="form-control" value="{{ $Designation }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-3" style="display:none;">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">Position ID </label>
-                                                        <input type="text" readonly name="user_desgination_id"
-                                                            id='user_desgination_id' class="form-control"
-                                                            value="{{ $user->designation_id }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-3">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">Phone Number</label>
-                                                        <input type="text" readonly name="reported_phoneno"
-                                                            id='obs_reporter' class="form-control"
-                                                            value="{{ $user->mobile }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <div class="form-group form-input" style="display:none;">
-                                                        <label class="form-label">Reported Date and Time</label>
-                                                        <input type="text" readonly name="obs_report_datetime"
-                                                            id='obs_reporter' class="form-control"
-                                                            value="{{ $currentDateTime }}">
-                                                    </div>
-                                                </div>
+                                        <div class="col-md-3">
+                                            <div class="form-check-inline">
+                                                <input class="form-check-input" type="radio" value="Y"
+                                                    id="hospitalcheckY" name="hospital_check">
+                                                <label class="form-check-label" for="hospitalcheckY">Yes</label>
                                             </div>
-                                    <div class="row card-bottom d-flex">
-                                        <div class="col-12 mt-2 mb-3 text-center">
-                                            <hr>
-                                            <input type="hidden" name="action_type" id="action_type" value="1">
-                                            <x-button-submit></x-button-submit>
+                                            <div class="form-check-inline">
+                                                <input class="form-check-input" type="radio" value="N"
+                                                    id="hospitalcheckN" name="hospital_check">
+                                                <label class="form-check-label" for="hospitalcheckN">No</label>
+                                            </div>
+                                            <span class="error idHospitalcheck text-danger"></span>
+                                        </div>
+                                        <div class="col-md-3 hospitaldivs d-none">
+                                            <input type="text" name="hospital_caseno" id="hospital_caseno"
+                                                class="form-control">
+                                        </div>
+                                        <div class="col-md-3 hospitaldivs d-none">
+                                            <textarea name="hospital_otherinifo" id="hospital_otherinifo" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
+                                    <div class="row mt-2">
+                                        <div class="col-md-3">
+                                            <label>Other</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-check-inline">
+                                                <input class="form-check-input" type="radio" value="Y"
+                                                    id="othercheckY" name="other_check">
+                                                <label class="form-check-label" for="othercheckY">Yes</label>
+                                            </div>
+                                            <div class="form-check-inline">
+                                                <input class="form-check-input" type="radio" value="N"
+                                                    id="othercheckN" name="other_check">
+                                                <label class="form-check-label" for="othercheckN">No</label>
+                                            </div>
+                                            <span class="error idOthercheck text-danger"></span>
+                                        </div>
+                                        <div class="col-md-3 otherdivs d-none">
+                                            <input type="text" name="other_caseno" id="other_caseno"
+                                                class="form-control">
+                                        </div>
+                                        <div class="col-md-3 otherdivs d-none">
+                                            <textarea name="other_otherinifo" id="other_otherinifo" class="form-control" rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                    <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
+                                        id="card-header-box">
+                                        <h5>Event Reported by</h5>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-input">
+                                            <label class="form-label">Reporter Name</label>
+                                            <input type="text" readonly name="obs_reporter"
+                                                id='obs_reporter' class="form-control"
+                                                value="{{ $username }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" style="display:none;">
+                                        <div class="form-group form-input">
+                                            <label class="form-label">Reporter ID </label>
+                                            <input type="text" readonly name="obs_reporter_id"
+                                                id='obs_reporter_id' class="form-control"
+                                                value="{{ $user_id }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-input">
+                                            <label class="form-label">Employee ID</label>
+                                            <input type="text" readonly name="reported_icpassno"
+                                                id='reported_icpassno' class="form-control"
+                                                value="{{ $user->emp_id }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" style="display:none;">
+                                        <div class="form-group form-input">
+                                            <label class="form-label">Role ID </label>
+                                            <input type="text" readonly name="obs_reporter_role_id"
+                                                id='obs_reporter_id' class="form-control"
+                                                value="{{ $user->role }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-input">
+                                            <label class="form-label">{{ __('common.des_name') }}</label>
+                                            <input type="text" readonly name="DES_NAME" id='DES_NAME'
+                                                class="form-control" value="{{ $Designation }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" style="display:none;">
+                                        <div class="form-group form-input">
+                                            <label class="form-label">Position ID </label>
+                                            <input type="text" readonly name="user_desgination_id"
+                                                id='user_desgination_id' class="form-control"
+                                                value="{{ $user->designation_id }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group form-input">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="text" readonly name="reported_phoneno"
+                                                id='obs_reporter' class="form-control"
+                                                value="{{ $user->mobile }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group form-input" style="display:none;">
+                                            <label class="form-label">Reported Date and Time</label>
+                                            <input type="text" readonly name="obs_report_datetime"
+                                                id='obs_reporter' class="form-control"
+                                                value="{{ $currentDateTime }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row card-bottom d-flex">
+                                    <div class="col-12 mt-2 mb-3 text-center">
+                                        <hr>
+                                        <input type="hidden" name="action_type" id="action_type" value="1">
+                                        <x-button-submit></x-button-submit>
+                                    </div>
+                                </div>
 
-                                </form>
-                            </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
+            </div>
+            </div>
+            </div>
             <!--end row-->
         </div>
-        </div>
-        </div>
-    @stop
-    @push('script')
+        @stop
+        @push('script')
         <script type="text/javascript" nonce="projectcab">
             $('.clockpicker').clockpicker({
                 autoclose: true,
@@ -613,7 +613,7 @@
                 }
             });
             $(".select2").select2();
-            $(document).ready(function () {
+               $(document).ready(function () {
                 loadEmployees();
             });
             $(document).on('change', '#cont_company', function() {
@@ -708,50 +708,50 @@
                         .trigger('change'); // ✅ FIXED
                 }
             });
-function loadEmployees() {
+          function loadEmployees() {
 
-    $.ajax({
-        url: "{{ admin_url('incident/reporting/employee/ajax-list') }}",
-        type: "GET",
-        dataType: "json",
-        success: function (data) {
+            $.ajax({
+                url: "{{ admin_url('incident/reporting/employee/ajax-list') }}",
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
 
-            $('.invesPersonName').each(function(){
+                    $('.invesPersonName').each(function(){
 
-                let selectBox = $(this);
+                        let selectBox = $(this);
 
-                // if dropdown already has employees, skip it
-                if(selectBox.children('option').length > 1){
-                    return;
+                        // if dropdown already has employees, skip it
+                        if(selectBox.children('option').length > 1){
+                            return;
+                        }
+
+
+                        $.each(data, function (key, value) {
+
+                            selectBox.append(
+                                '<option value="'+value.user_id+'" '+
+                                'data-empid="'+value.emp_id+'" '+
+                                'data-role="'+value.designation_name+'" '+
+                                'data-roleid="'+value.designation_id+'" '+
+                                'data-phone="'+value.mobile_no+'">'+
+                                value.emp_name+
+                                '</option>'
+                            );
+
+                        });
+
+                    });
+
                 }
-
-
-
-                $.each(data, function (key, value) {
-
-                    selectBox.append(
-                        '<option value="'+value.user_id+'" '+
-                        'data-empid="'+value.emp_id+'" '+
-                        'data-role="'+value.designation_name+'" '+
-                        'data-roleid="'+value.designation_id+'" '+
-                        'data-phone="'+value.mobile_no+'">'+
-                        value.emp_name+
-                        '</option>'
-                    );
-
-                });
-
             });
 
         }
-    });
 
-}
             $(document).on('click', '.addMorcerti', function(e) {
                 e.preventDefault();
                 let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
+                 <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -802,10 +802,10 @@ function loadEmployees() {
                     <td>
                         <label>Employee Name <span class="text-danger">*</span></label>
                         <div>
-                           <select class="form-control invesPersonName select2"
-                            name="personDatas[${i}][perEmployeeName]"
-                            id="empSelect${i}" data-index="${i}">
-                            <option value="">Select - Emp</option>
+                            <select class="form-control invesPersonName select2"
+                                name="personDatas[${i}][perEmployeeName]"
+                                id="empSelect${i}" data-index="${i}">
+                                <option value="">Select - Emp</option>
                             </select>
                         </div>
                     </td>
@@ -831,10 +831,10 @@ function loadEmployees() {
                 </tr>`;
 
                         scntDiv.append(html);
-                        loadEmployees();
+
                         // Initialize select2 for the new dropdown
                         $('#empSelect' + i).select2();
-
+                        loadEmployees();
                         i++;
                     } else {
                         alert('Maximum 10 rows allowed');
@@ -954,6 +954,7 @@ function loadEmployees() {
                             normalizer: function(value) {
                                 return $.trim(value);
                             }
+
                         },
                         cont_unit: {
                             required: true
@@ -976,7 +977,7 @@ function loadEmployees() {
                         description: {
                             required: true,
                             maxlength: 255,
-                            pattern: /\S+/
+                            pattern: /\S+/ 
                         },
                         'photos[]': {
                             required: true
@@ -1041,13 +1042,12 @@ function loadEmployees() {
                             return;
                         }
 
-                        if (element.attr('name') === 'photos[]') {
-                            error.appendTo(element.closest('.btn-file'));
-                            return;
-                        }
-
                         if (element.hasClass('invesPersonName')) {
                             error.insertAfter(element.next('.select2')); // show below select2
+                            return;
+                        }
+                        if (element.attr('name') === 'photos[]') {
+                            error.appendTo(element.closest('.btn-file'));
                             return;
                         }
                         if (element.closest('.form-input').length) {
@@ -1076,4 +1076,4 @@ function loadEmployees() {
                 });
             });
         </script>
-    @endpush
+        @endpush

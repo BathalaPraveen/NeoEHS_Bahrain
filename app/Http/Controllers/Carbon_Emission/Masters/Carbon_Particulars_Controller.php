@@ -154,53 +154,51 @@ class Carbon_Particulars_Controller extends Controller
         }
     }
     public function getparticulardata($carbonlocationId, $subcategorydataId): JsonResponse
-{
-    try {
-        $locationId = decryptId($carbonlocationId);
+    {
+        try {
+            $locationId = decryptId($carbonlocationId);
 
-        $carbon_particularList = $this->particular
-            ->select('id', 'particular')
-            ->where('status', '1')
-            ->where('state_id', $locationId)
-            ->where('subcategorydata_id', $subcategorydataId)
-            ->get();
-
-
-        return response()->json([
-            'status' => true,
-            'carbon_particularList' => $carbon_particularList
-        ]);
-
-    } catch (Exception $error) {
-        report($error);
-        return response()->json([
-            'status' => false,
-            'message' => 'Something went wrong'
-        ], 500);
-    }
-}
+            $carbon_particularList = $this->particular
+                ->select('id', 'particular')
+                ->where('status', '1')
+                ->where('state_id', $locationId)
+                ->where('subcategorydata_id', $subcategorydataId)
+                ->get();
 
 
-public function getparticulardetails($id): JsonResponse
-{
-    try {
-        $data = $this->particular
-            ->where('id', $id)
-            ->where('status', '1')
-            ->first();
-        if ($data) {
-            $data->uom_id = $data->uom;
-            $data->uom_name = getCarbonUomname($data->uom);
+            return response()->json([
+                'status' => true,
+                'carbon_particularList' => $carbon_particularList
+            ]);
+        } catch (Exception $error) {
+            report($error);
+            return response()->json([
+                'status' => false,
+                'message' => 'Something went wrong'
+            ], 500);
         }
-        return response()->json([
-            'status' => true,
-            'data' => $data
-        ]);
-
-    } catch (Exception $e) {
-        return response()->json(['status' => false], 500);
     }
-}
+
+
+    public function getparticulardetails($id): JsonResponse
+    {
+        try {
+            $data = $this->particular
+                ->where('id', $id)
+                ->where('status', '1')
+                ->first();
+            if ($data) {
+                $data->uom_id = $data->uom;
+                $data->uom_name = getCarbonUomname($data->uom);
+            }
+            return response()->json([
+                'status' => true,
+                'data' => $data
+            ]);
+        } catch (Exception $e) {
+            return response()->json(['status' => false], 500);
+        }
+    }
     public function getstatelocation($country): JsonResponse
     {
         try {
@@ -443,6 +441,34 @@ public function getparticulardetails($id): JsonResponse
                 );
         } catch (Exception $ex) {
             report($ex);
+        }
+    }
+
+
+    public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $subcategorydata = ($request->subcategorydata);
+            $category = decryptId($request->category);
+            $subcategory = decryptId($request->subcategory);
+            $particular = decryptId($request->particular);
+            $id = $request->id ?? null;
+            if (!$id) {
+
+                $exists = $this->particular->where('particular', $particular)
+                    ->where('category_id', $category)
+                    ->where('subcategory_id', $subcategory)
+                    ->where('subcategorydata_id', $subcategorydata)
+                    ->exists();
+            } else {
+                $exists = $this->particular->where('particular', $particular)
+                    ->where('category_id', $category)
+                    ->where('subcategory_id', $subcategory)
+                    ->where('subcategorydata_id', $subcategorydata)
+                    ->where('id', '!=', decryptId($id))
+                    ->exists();
+            }
+            return response()->json(!$exists);
         }
     }
 }

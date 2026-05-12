@@ -199,8 +199,7 @@ class Audit_type extends Controller
             report($ex);
         }
     }
-
-        public function CatUniquecheck(Request $request)
+      public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $audit_type = $request->audit_type;

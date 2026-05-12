@@ -186,9 +186,8 @@ class Audit_Plan_Model extends Model
         }
 
         $countQuery = clone $query;
-        $org_total_counts = $countQuery->distinct(AUD_MAIN_FLOW.'.audit_auto_id')
-                                    ->count(AUD_MAIN_FLOW.'.audit_auto_id');
-
+$org_total_counts = $countQuery->distinct(AUD_MAIN_FLOW.'.audit_auto_id')
+                               ->count(AUD_MAIN_FLOW.'.audit_auto_id');
 
         $query->orderBy(AUD_MAIN_FLOW . '.audit_auto_id', 'DESC');
         if ($request->length != -1) {

@@ -48,10 +48,13 @@ class PTW_HIRA_Model extends Model
     {
         $request = request();
         $user = Auth::user();
+        // dd($user);
 
         $user_type = $user->role;
         $userid = $user->id;
         $Permission = PTWMASTPERMIS;
+
+    
 
         $query = $this->select('*');
 
@@ -217,6 +220,7 @@ class PTW_HIRA_Model extends Model
                 $query->where('ptw_reporter_id', $userid);
             }
 
+        
             if (!empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($q) use ($search) {

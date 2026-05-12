@@ -100,8 +100,6 @@ class Observation_Model extends Model
             $query->where(OBS_MAIN . '.obs_comp_id', $user_clid);
         } elseif (in_array($user_type, $obsPermission['view_assigner'])) {
             $query->where(OBS_MAIN . '.obs_status', '1');
-        } elseif (in_array($user_type, $obsPermission['plant_head'])) {
-            $query->where(OBS_MAIN . '.obs_status', '1');
         } elseif (in_array($user_type, $obsPermission['fix'])) {
             $query->where(OBS_MAIN . '.obs_status', '1')
                 ->where(function ($query) use ($userid) {
@@ -113,7 +111,7 @@ class Observation_Model extends Model
                 ->orWhere(OBS_MAIN . '.obs_assigner_id', $userid)->whereIn(OBS_MAIN . '.obs_app_status', [5, 9, 10, 7]);
         } elseif (in_array($user_type, $obsPermission['approve'])) {
             $query->where(OBS_MAIN . '.obs_status', 1)
-            ->orWhere(OBS_MAIN . '.obs_assigner_id', $userid)   
+                ->orWhere(OBS_MAIN . '.obs_assigner_id', $userid)
                 ->whereIn(OBS_MAIN . '.obs_app_status', [9, 10,]);
         } else {
             $query->where(OBS_MAIN . '.obs_status', '1')
@@ -316,6 +314,9 @@ class Observation_Model extends Model
     public function observationstatus($id)
     {
         $request = request();
+        // dd($request);
+        // dd($request->supperviser_reporter_id);
+
         $givenDate = DBdateformat($request->obs_assigner_target_date);
         $currenttime = currenttime();
         $currentdate = todayDbdate();
@@ -329,7 +330,7 @@ class Observation_Model extends Model
         $cronDate = todayDbdate();
         $update_array = array(
             'obs_risk_id' => $request->obs_risk_id,
-            'obs_supervisor_id' =>  $request->supperviser_reporter_id,
+            'obs_supervisor_id' => $request->supperviser_reporter_id,
             'obs_supervisor_type_id' => $request->supperviser_role_id,
             'obs_supervisor_risk_id' => $request->obs_risk_id,
             'obs_supervisor_desc' => $request->assigner_desc,

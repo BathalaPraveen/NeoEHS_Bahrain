@@ -79,7 +79,7 @@ class AppServiceProvider extends ServiceProvider
 
         //Permissions
         defined('ROLE_SUPERADMIN') or define('ROLE_SUPERADMIN', 1);
-        defined('ROLE_NORMALUSER') or define('ROLE_NORMALUSER', 1);
+        defined('ROLE_NORMALUSER') or define('ROLE_NORMALUSER', 2);
         defined('ROLE_VERIFIER') or define('ROLE_VERIFIER', 3);
         defined('ROLE_ADMIN') or define('ROLE_ADMIN', 4);
         defined('ROLE_APPROVAL') or define('ROLE_APPROVAL', 5);
@@ -110,7 +110,7 @@ class AppServiceProvider extends ServiceProvider
         defined('TABL_CANST') or define('TABL_CANST', 'template_constants');
 
 
-        $Permission = [
+          $Permission = [
             'view_supadmin' => [1, 4],//sup,admin
             'view_ad' => [4], // admin
             'view_assigner' => [5, 4, 1], //auditee,auditor
@@ -134,7 +134,7 @@ class AppServiceProvider extends ServiceProvider
 
 
         $PTWMasterPermission = [
-            'view_supadmin' =>[1, 4],
+           'view_supadmin' =>[1, 4],
             'view_ad' => [4],
             'view_assigner' => [5, 4, 1], //auditee,auditor
             'dept_head' => [6],
@@ -176,7 +176,7 @@ class AppServiceProvider extends ServiceProvider
         ];
 
         $DocumentPermission = [
-            'view_supadmin' => [1],
+           'view_supadmin' => [1],
             'view_ad' => [4],
             'listadd' =>[1,2,3, 4, 5, 7],
             'view_filter' => [1,2,3, 4, 5, 7],
@@ -453,9 +453,6 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_LCA_REP') or define('CAR_LCA_REP', 'tialoc_lca_footprint');
         defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
         defined('CAR_USA_MAIN') or define('CAR_USA_MAIN', 'carbon_usage_master');
-
-
-
         $equip_type = [
             '1' => 'Excavator',
             '2' => 'Dumber',
@@ -511,7 +508,6 @@ class AppServiceProvider extends ServiceProvider
             'view_approval_log' => [3, 4, 5, 7],
             'view_approve_final_log' =>  [3, 4, 5, 7],
             'view_action_log' =>  [3, 4, 5, 7],
-
         ];
 
         defined('AUDITPERM') or define('AUDITPERM', $AuditPermission);
@@ -609,25 +605,25 @@ class AppServiceProvider extends ServiceProvider
         defined('HIRA_HAZA_CAU') or define('HIRA_HAZA_CAU', 'hira_cause_effect');
         defined('HIRA_EXIT_RI_CN') or define('HIRA_EXIT_RI_CN', 'hira_ex_risk_control');
 
-        //   Hira Atar
+    //   Hira Atar
         defined('HIRA_ACT_LOG') or define('HIRA_ACT_LOG', 'hira_action_taken_log');
         defined('HIRA_APP_ESC_LOG') or define('HIRA_APP_ESC_LOG', 'hira_atar_approval_escalation_log');
         defined('HIRA_ESC_LOG') or define('HIRA_ESC_LOG', 'hira_atar_escalation_log');
         defined('HIRA_ATAR_IMG_SEE') or define('HIRA_ATAR_IMG_SEE', 'hira_atar_image_upload');
 
-        $hira_flow_status_label = [
-            '0' => '<label class="btn btn-xs btn-warning">Drafted</label>',
-            '1' => '<label class="btn btn-xs btn-info">Waiting to perform HIRA </label>',
-            '2' => '<label class="btn btn-xs btn-warning">Waiting for Reviewer Approval</label>',
-            '3' => '<label class="btn btn-xs btn-success">Reviewer Approved</label>',
-            '4' => '<label class="btn btn-xs btn-success">HIRA Completed</label>',
-            '-3' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
-            '-4' => '<label class="btn btn-xs btn-danger">HIRA Rejected</label>',
-        ];
+          $hira_flow_status_label = [
+        '0' => '<label class="btn btn-xs btn-warning">Drafted</label>',
+        '1' => '<label class="btn btn-xs btn-info">Waiting to perform HIRA </label>',
+        '2' => '<label class="btn btn-xs btn-warning">Waiting for Reviewer Approval</label>',
+        '3' => '<label class="btn btn-xs btn-success">Reviewer Approved</label>',
+        '4' => '<label class="btn btn-xs btn-success">HIRA Completed</label>',
+        '-3' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
+        '-4' => '<label class="btn btn-xs btn-danger">HIRA Rejected</label>',
+       ];
 
         defined('Hira_status') or define('Hira_status', $hira_flow_status_label);
 
-        $status_label_hir = [
+            $status_label_hir = [
             ''  => '<label class="btn btn-xs btn-secondary">Select Status</label>',
             '1' => '<label class="btn btn-xs btn-warning">Pending</label>',
             '2' => '<label class="btn btn-xs btn-info">Irrelevant</label>',
@@ -651,8 +647,6 @@ class AppServiceProvider extends ServiceProvider
             'view_hr' => [3],
             'view_filter' => [1,2,3, 4, 5, 7],
         ];
-
-
         defined('HIRA_PER') or define('HIRA_PER', $hir_permission);
 
 
@@ -694,7 +688,7 @@ class AppServiceProvider extends ServiceProvider
                 8 => '<label class="bg-danger p-1 small rounded">OverDue</label>',
             ]
         ]);
-
+     
 
         config([
             'visitor_allowance' => [

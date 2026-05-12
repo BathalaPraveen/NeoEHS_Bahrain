@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use App\Models\Admin\EmployeeManagement\Employee;
+use App\Models\Admin\Employee;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\TrainingEmail;
@@ -204,6 +204,9 @@ class TrainingController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+
+
+
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -1235,6 +1238,7 @@ class TrainingController extends Controller
     public function SaveFeedbackImgae(Request $request)
     {
         try {
+
             $request->validate([
                 'training_id'    => 'required',
                 'employee_id'    => 'required',
@@ -1286,7 +1290,6 @@ class TrainingController extends Controller
                 'message' => 'Feedback data saved successfully'
             ]);
         } catch (\Exception $e) {
-            dd($e);
             return response()->json([
                 'status'  => false,
                 'message' => 'Feedback data cannot be saved',
@@ -1404,7 +1407,8 @@ class TrainingController extends Controller
     }
 
 
-   
+    
+
     public function visitor_list(Request $request)
     {
         if ($request->ajax()) {
@@ -1599,7 +1603,7 @@ class TrainingController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Training Other Employee Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Other Employee Details.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1643,7 +1647,7 @@ class TrainingController extends Controller
             $view = view('trng.training.assignee_other_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Training Other Employees.pdf";
+            $filename = "Other Employees.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

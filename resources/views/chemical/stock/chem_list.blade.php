@@ -215,7 +215,7 @@
                                                     <label class="form-label">Purchase Date
                                                     </label>
                                                     <input type="text" name ="start_date" id="start_date"
-                                                        class="form-control start_date  dates">
+                                                        class="form-control start_date dates">
                                                 </div>
                                             </div>
                                             <div class="col-md-3 ">
@@ -287,19 +287,19 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
+ 
             $('.end_date').datepicker('setStartDate', e.date);
         });
-
+ 
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
+ 
             $('.start_date').datepicker('setEndDate', e.date);
         });
-
+ 
     });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();

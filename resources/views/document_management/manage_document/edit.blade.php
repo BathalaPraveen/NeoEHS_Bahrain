@@ -636,7 +636,7 @@
                         required: "Department Name is required"
                     },
                 };
-
+              
                 if (!isDraft) {
                     // 🔥 FINAL SUBMIT (strict validation)
                     Object.assign(rules, {
@@ -735,7 +735,7 @@
 
                 if (!$("#managedocedit").valid()) {
                     e.preventDefault();
-                    e.stopImmediatePropagation();
+                    e.stopImmediatePropagation(); 
                     return false;
                 }
 

@@ -257,6 +257,7 @@
                                 <div class="row card-bottom d-flex">
                                     <div class="col-12 mt-2 mb-3 text-end">
                                         <hr>
+                                     
                                         <x-button-submit></x-button-submit>
                                         <x-button-reset class=""></x-button-reset>
                                     </div>

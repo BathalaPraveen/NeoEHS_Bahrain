@@ -778,15 +778,15 @@
                 donetext: 'Done',
             });
             $('#fromtime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (to != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -795,17 +795,17 @@
                     }
                 }
             });
-
+ 
             $('#totime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (from != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -814,23 +814,23 @@
                     }
                 }
             });
-
+ 
             function convertToMinutes(time) {
                 var parts = time.split(':');
                 return parseInt(parts[0]) * 60 + parseInt(parts[1]);
             }
-
+ 
 
             $('#fromtime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (to != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -839,17 +839,17 @@
                     }
                 }
             });
-
+ 
             $('#totime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (from != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -858,12 +858,12 @@
                     }
                 }
             });
-
+ 
             function convertToMinutes(time) {
                 var parts = time.split(':');
                 return parseInt(parts[0]) * 60 + parseInt(parts[1]);
             }
-
+ 
 
             $(document).on('change', '.start_date', function() {
                 var startDate = $(this).val();

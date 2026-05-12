@@ -48,13 +48,13 @@ class Project_Controller extends Controller
         $this->project = new Project_Model();
         $this->task_project = new Project_Task_Model();
         $this->unit = new Unit();
-        $this->Project_MAS = new Project();
         $this->department = new Department();
         $this->location = new Location();
         $this->employee = new Employee();
         $this->project_employee = new Project_Employee_model();
         $this->pro_status = new Project_Status_Model();
         $this->company = new Company();
+        $this->Project_MAS = new Project();
     }
     public function index(Request $request)
     {
@@ -173,12 +173,12 @@ class Project_Controller extends Controller
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-            $projectList  = $this->Project_MAS->select('id', 'project_name')->where('status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_type);
+            $projectList  = $this->Project_MAS->select('id', 'project_name')->where('status', '1')->get();
             $data = array(
                 'companyList' => $companyList,
                 'unitList' => $unitList,
@@ -283,7 +283,7 @@ class Project_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('project_management/view/' . encryptId($notfid)),
-                     'assigned_user' => implode(',', $assignedUsers),
+                    'assigned_user' => implode(',', $assignedUsers),
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -407,7 +407,7 @@ class Project_Controller extends Controller
                     'style' => 'font-size: 1rem;'
                 )),
                 'web_link' => admin_url('project_management/view/' . encryptId($notfid)),
-                 'assigned_user' => implode(',', $assignedUsers),
+                'assigned_user' => implode(',', $assignedUsers),
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
@@ -430,7 +430,6 @@ class Project_Controller extends Controller
         ];
         return view('project_management.projectviews.view', $data);
     }
-
 
     public function pdf(Request $request)
     {
@@ -463,7 +462,11 @@ class Project_Controller extends Controller
     public function getEmployee(Request $request)
     {
         $plantId = $request->companyId;
-        $employeeList = $this->employee->getEmployeesByRole();
+        $employeeList = $this->employee
+            ->select('emp_id', 'emp_name')
+            ->where('unit', decryptId($plantId))
+            ->where('trash', 'NO')
+            ->get();
         return response()->json($employeeList);
     }
 
@@ -475,7 +478,7 @@ class Project_Controller extends Controller
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
-                'S No.',
+                'S No',
                 'Project ID',
                 'Company Name',
                 'Location Name',
@@ -560,7 +563,7 @@ class Project_Controller extends Controller
                 $export[] =  $data->location_name ?: '-';
                 $export[] =  $data->unit_name ?: '-';
                 $export[] =  $data->department_name ?: '-';
-                $export[] =  $data->project_name ?: '-';
+                $export[] =  $data->project_title ?: '-';
                 $export[] = Displaydateformat($data->sdate);
                 $export[] = Displaydateformat($data->edate);
                 $export[] =  $titileStat1;
@@ -597,8 +600,7 @@ class Project_Controller extends Controller
             $id = decryptId($request->project_id);
             $ProjectData = $this->project->find($id);
             $taskData = $this->task_project->select('*')->where('status', [1, 8])->where('fk_project_id', $id)->get();
-            $allemployee = $this->employee->getEmployeesByRole();
-            
+            $allemployee = $this->employee->select('user_id', 'emp_name')->whereIn('user_id', explode(',', $ProjectData->team_members))->where('status', 2)->get();
             $data = [
                 'ProjectData' => $ProjectData,
                 'allemployee' => $allemployee,
@@ -662,7 +664,7 @@ class Project_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('project_management/task/view/' . encryptId($notfid)),
-                     'assigned_user' => implode(',', $assignedUsers),
+                    'assigned_user' => implode(',', $assignedUsers),
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);

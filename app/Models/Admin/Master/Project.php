@@ -135,6 +135,6 @@ class Project extends Model
 
     protected static function booted()
     {
-        static::addGlobalScope(new TrashScope(PRO));
+        static::addGlobalScope(new TrashScope('masters_project'));
     }
 }

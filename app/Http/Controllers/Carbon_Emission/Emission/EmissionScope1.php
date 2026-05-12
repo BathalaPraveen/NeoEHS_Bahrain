@@ -52,7 +52,7 @@ class EmissionScope1 extends Controller
         try {
             $title = 'Scope 1 Emission Intensity Report';
 
-            $reportData = $this->carbon_usage->getOverallEmissionReport($request);
+            $reportData = $this->carbon_usage->getScope1EmissionReport($request);
 
             if (
                 empty($reportData) ||
@@ -101,7 +101,8 @@ class EmissionScope1 extends Controller
             }
 
             $data = [
-                'title'      => $title,
+
+                'pagetitle'      => $title,
                 'reportData' => $reportData,
                 'filters'    => $filters,
                 'year'       => $year,
@@ -143,7 +144,7 @@ class EmissionScope1 extends Controller
         try {
             $title = 'Scope 1 Emission Intensity Report';
 
-            $reportData = $this->carbon_usage->getOverallEmissionReport($request);
+            $reportData = $this->carbon_usage->getScope1EmissionReport($request);
 
             if (
                 empty($reportData) ||

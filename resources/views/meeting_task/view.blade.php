@@ -212,14 +212,14 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Start time</b>
+                                                                        <b>Start Time</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                                                                     </td>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>End time</b>
+                                                                        <b>End Time</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -499,7 +499,7 @@
                                             @csrf
                                             @if (
                                                 ($taskData->task_status == 4 || $taskData->task_status == 7) &&
-                                                    (in_array((int) $user_type, $atarPermission['approve']) || $taskData->assigned_to == $employeeId))
+                                                    (in_array((int) $user_type, $atarPermission['view_supadmin']) || $taskData->assigned_to == $employeeId))
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
                                                         <h5>Action Taken</h5>
@@ -644,7 +644,7 @@
                                                         </div>
 
                                                         <div class="form-group mt-10" style="text-align: center;">
-                                                            <div class="col-sm-offset-2 col-sm-12">
+                                                            <div class="col-sm-offset-2 col-sm-12 submit-button">
                                                                 <input type="submit" class="btn btn-success submit-buttons"
                                                                     name="approve" value="Approve" />
                                                                 <input type="submit" class="btn btn-danger submit-buttons"
@@ -826,32 +826,27 @@
                     <div class="form-group form-input">
                         <div class="fileinput fileinput-new" data-provides="fileinput">
                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                <img src="{{ asset('public/assets/images/photo.png') }}" />
+                                <img src="{{ asset('/assets/images/photo.png') }}" />
                             </div>
                             <div style="margin-right: 5px;">
-                                <span class="btn-file"
-                                    style="display: inline-block;">
-                                    <span
-                                        class="btn btn-sm btn-primary fileinput-new">Upload
-                                        attachment</span>
-                                    <span
-                                        class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                        <input type="file"
-                                            name="useeafterfix[]"
-                                            class="form-control other_competency_certi"
-                                            accept="
-                                                    application/pdf,
-                                                    application/msword,
-                                                    application/vnd.openxmlformats-officedocument.wordprocessingml.document,
-                                                    application/vnd.ms-excel,
-                                                    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
-                                                    image/jpeg,
-                                                    image/jpg,
-                                                    image/png
-                                                "><br>
-                                <p class="mini-txt">Accepts only PDF, DOC,
-                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
-                                </p>
+                                <span class="btn-file" style="display: inline-block;">
+                                    <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
+                                    <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                    <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="
+                                        application/pdf,
+                                        application/msword,
+                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                        application/vnd.ms-excel,
+                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                        image/jpeg,
+                                        image/jpg,
+                                        image/png
+                                    "><br>
+                                    <p class="mini-txt">Accepts only PDF, DOC,
+                                        DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                    </p>
+                                    <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
+                                </span>
                             </div>
                         </div>
                         <span class="error fileuploaderror"></span>

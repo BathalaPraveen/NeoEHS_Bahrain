@@ -101,12 +101,11 @@ use App\Models\Policy_Management\Policy\Policy_Assign_Model;
 use App\Models\Audit\Audit_Plan_Model;
 use App\Models\Audit\Audit_report\Audit_Report_Model;
 use App\Models\Audit\Audit_CA_Model;
-use App\Models\Admin\Incident\Atar\Atar_Incident_Model;
 
 use App\Models\Admin\Hira_management\Hira_Model;
 use App\Models\Admin\Hira_management\Hira_atar_flow;
 use App\Models\Contractor\Contractor;
-use App\Models\Carbon_Emission\Masters\Carbon_Production_Model;
+use App\Models\Admin\Incident\Atar\Atar_Incident_Model;
 /*
  * Menu bar start
  */
@@ -677,7 +676,6 @@ if (!function_exists('getsequence')) {
                 $count = $count + 1;
                 $sequence = 'INC-ATAR-' . getautogen($count);
                 break;
-
             default:
                 $sequence = Str::random(5);
                 break;
@@ -822,9 +820,6 @@ if (!function_exists('gettotalCount')) {
                 break;
             case 'contractor':
                 $count = Contractor::where('trash', 'NO')->count();
-                break;
-            case 'carbonproduction':
-                $count = Carbon_Production_Model::where('trash', 'NO')->sum('total_production');
                 break;
             default:
                 $count = 0;

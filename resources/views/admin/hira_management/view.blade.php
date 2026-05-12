@@ -180,7 +180,6 @@
                                 @csrf
                                 <input type="hidden" id="main_auto_id" name="main_auto_id" value="{{ $hiraData->main_auto_id }}">
                                 <input type="hidden" id="reporter_id" name="reporter_id" value="{{ $hiraData->reporter_id }}">
-
                                 <!-- Basic Details Section -->
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
@@ -483,7 +482,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="btn-submit-section  text-center">
+                                    <div class="btn-submit-section text-center">
                                         <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
                                         <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
                                     </div>

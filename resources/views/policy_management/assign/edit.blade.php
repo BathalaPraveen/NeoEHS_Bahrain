@@ -200,7 +200,7 @@
                                                                     style="font-size: 12px;"></span>
                                                             </div>
                                                         </div>
-                                                        {{-- @dd($PolicyData); --}}
+                                                        {{-- @dd($AssignPolicyData); --}}
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
                                                                 <label class="form-label require">Policy Name</label>

@@ -142,7 +142,6 @@
             </div>
         </div>
         <!--end breadcrumb-->
-
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
@@ -358,7 +357,7 @@
                                                 <div class="view-data">{{ getUsername($status->fk_obs_assigner_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assigned Role</label>
+                                                <label class="form-label">Assignee Role</label>
                                                 <div class="view-data">{{ getRoleName($status->fk_obs_assigner_role_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
@@ -426,9 +425,59 @@
                                 </div>
                                 @endif
 
-                                <!-- Status Details Section (For Assigners/Super Admins) -->
+                               
+                                <!-- EPC E&S Manager Approval Log Details -->
+                                @if ($getObsApproval->isNotEmpty())
+                                <div class="p-4 border rounded" style="margin-bottom:20px;">
+                                    <div class="container-bg" style="background:#203669;padding:10px;">
+                                        <h5 style="color:#fff;">Verifier Approval Log Details</h5>
+                                    </div>
+                                    @foreach ($getObsApproval as $approval)
+                                    <div class="log-section">
+                                        <div class="row g-3">
+                                            <div class="col-md-4 form-input">
+                                                <label class="form-label">Status</label>
+                                                <div class="view-data">
+                                                    @if ($approval->approval_type_id == 1)
+                                                    <span class="badge bg-success">Approved</span>
+                                                    @else
+                                                    <span class="badge bg-danger">Rejected</span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 form-input">
+                                                <label class="form-label">Approved/Rejected Date & Time</label>
+                                                <div class="view-data">{{ Displaydatetimeformat($approval->approver_report_dt) }}</div>
+                                            </div>
+                                            <div class="col-md-4 form-input">
+                                                <label class="form-label">Approved/Rejected By</label>
+                                                <div class="view-data">{{ getUsername($approval->approver_login_id) }}</div>
+                                            </div>
+                                            <div class="col-md-4 form-input">
+                                                <label class="form-label">CA Completed By</label>
+                                                <div class="view-data">{{ getUsername($approval->fk_assigner_login_id) }}</div>
+                                            </div>
+                                            @if ($approval->approval_type_id == 2)
+                                            <div class="col-md-12 form-input">
+                                                <label class="form-label">Rejected for Reason</label>
+                                                <div class="view-data">{{ $approval->fk_approver_rej_desc }}</div>
+                                            </div>
+                                            @endif
+                                            @if ($approval->approval_type_id == 1)
+                                            <div class="col-md-12 form-input">
+                                                <label class="form-label">Approved Reason</label>
+                                                <div class="view-data">{{ $approval->fk_approver_app_desc }}</div>
+                                            </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                                @endif
+
+                                 <!-- Status Details Section (For Assigners/Super Admins) -->
                                 @if (
-                                (in_array((int) $user_type, $obsPermission['view_assigner']) ||
+                                (in_array((int) $user_type, $obsPermission['supervisor']) ||
                                 in_array((int) $user_type, $obsPermission['view_supadmin'])) &&
                                 ($observationData->obs_app_status == 1 || $observationData->obs_app_status == 8))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
@@ -499,54 +548,6 @@
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-                                </div>
-                                @endif
-                                <!-- EPC E&S Manager Approval Log Details -->
-                                @if ($getObsApproval->isNotEmpty())
-                                <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Verifier Approval Log Details</h5>
-                                    </div>
-                                    @foreach ($getObsApproval as $approval)
-                                    <div class="log-section">
-                                        <div class="row g-3">
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">Status</label>
-                                                <div class="view-data">
-                                                    @if ($approval->approval_type_id == 1)
-                                                    <span class="badge bg-success">Approved</span>
-                                                    @else
-                                                    <span class="badge bg-danger">Rejected</span>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected Date & Time</label>
-                                                <div class="view-data">{{ Displaydatetimeformat($approval->approver_report_dt) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected By</label>
-                                                <div class="view-data">{{ getUsername($approval->approver_login_id) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">CA Completed By</label>
-                                                <div class="view-data">{{ getUsername($approval->fk_assigner_login_id) }}</div>
-                                            </div>
-                                            @if ($approval->approval_type_id == 2)
-                                            <div class="col-md-12 form-input">
-                                                <label class="form-label">Rejected for Reason</label>
-                                                <div class="view-data">{{ $approval->fk_approver_rej_desc }}</div>
-                                            </div>
-                                            @endif
-                                            @if ($approval->approval_type_id == 1)
-                                            <div class="col-md-12 form-input">
-                                                <label class="form-label">Approved Reason</label>
-                                                <div class="view-data">{{ $approval->fk_approver_app_desc }}</div>
-                                            </div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    @endforeach
                                 </div>
                                 @endif
 
@@ -685,9 +686,7 @@
 
                                     <div class="btn-submit-section text-center">
                                         <input type="hidden" name="editobtype" value="{{ $observationData->obs_type_id}}" />
-
-                                        <input type="submit" class="btn btn-success me-2 submit-buttons" name="approve" value="Approve" />
-
+                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
                                         <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
                                     </div>
                                 </div>

@@ -16,7 +16,9 @@
         opacity: 1;
     }
 
-
+    span#useeafterfix\[\]-error {
+        padding: 86px;
+    }
 
     .btn-info,
     .btn-success,
@@ -547,15 +549,15 @@
                                                                                     name="useeafterfix[]"
                                                                                     class="form-control other_competency_certi"
                                                                                     accept="
-                                                                                        application/pdf,
-                                                                                        application/msword,
-                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
-                                                                                        application/vnd.ms-excel,
-                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
-                                                                                        image/jpeg,
-                                                                                        image/jpg,
-                                                                                        image/png
-                                                                                    "><br>
+        application/pdf,
+        application/msword,
+        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+        application/vnd.ms-excel,
+        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+        image/jpeg,
+        image/jpg,
+        image/png
+    "><br>
                                                                                 <p class="mini-txt">Accepts only PDF, DOC,
                                                                                     DOCX, XLS, XLSX, JPG, JPEG, PNG files
                                                                                 </p>
@@ -681,7 +683,7 @@
                                                                         value="{{ $Task_data->task_description }}">
                                                                 </div>
                                                             </div>
-                                                             @php
+                                                            @php
                                                                 $teamMembers = explode(',', $Project_data->team_members ?? '');
                                                             @endphp
                                                             <div class="col-md-3">
@@ -693,7 +695,6 @@
                                                                         style="width: 100%">
                                                                         <option value="">Select Employee
                                                                         </option>
-                                                                      
                                                                         @foreach ($allemployee->whereIn('user_id', $teamMembers) as $value)
                                                                             <option value="{{ $value->user_id }}" selected>
                                                                                 {{ $value->emp_name }}
@@ -750,7 +751,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
+               <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -806,7 +807,7 @@
                         required: true,
                     },
 
-                    assigner_desc: {
+                     assigner_desc: {
                         required: true,
                         minlength: 3,
                         maxlength: 255,
@@ -837,7 +838,6 @@
                     target_date: {
                         required: "Target date is required",
                     },
-
                     assigner_desc: {
                         required: "Description is required",
                         minlength: "{{ __('Description must be at least 3 characters') }}",

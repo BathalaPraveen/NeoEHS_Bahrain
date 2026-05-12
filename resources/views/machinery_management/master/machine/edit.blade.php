@@ -352,7 +352,7 @@
                                                                     @endforeach
                                                                 @else
                                                                     <div class="col-md-4 mt-2">
-                                                                        <label class="mb-2">Image Upload</label>
+                                                                        <label class="mb-2">Image Uploads</label>
                                                                         <div class="form-group form-input">
                                                                             <div class="fileinput fileinput-new"
                                                                                 data-provides="fileinput">
@@ -360,7 +360,7 @@
                                                                                     data-trigger="fileinput"
                                                                                     style="width: 200px; height: 150px;">
                                                                                     <img
-                                                                                        src="{{ 'assets/images/photo.png' }}">
+                                                                                        src="{{ asset('assets/images/photo.png') }}">
                                                                                 </div>
                                                                                 <div style="margin-right: 5px;">
                                                                                     <span class="btn-file"
@@ -373,13 +373,13 @@
                                                                                         <input type="file"
                                                                                             name="useeafterfix[]"
                                                                                             class="form-control useeafterfix"
-                                                                                            accept=".jpg,.jpeg,.png,.gif,.webp"><br>
+                                                                                            accept="image/*"><br>
                                                                                         <span
                                                                                             class="text-danger useeafterfix_error"
                                                                                             style="font-size: 12px;"></span>
                                                                                 </div>
                                                                             </div>
-                                                                              <div style="font-size: 12px; color: #6c757d;">
+                                                                            <div style="font-size: 12px; color: #6c757d;">
                                                                                 Accepted formats: JPG, JPEG, PNG, GIF
                                                                             </div>
                                                                             <span class="error fileuploaderror"></span>
@@ -388,7 +388,7 @@
                                                                 @endif
                                                             </div>
                                                         </div>
-
+                                                       
                                                     </div>
                                                 </div>
                                                 <hr>
@@ -439,7 +439,7 @@
                                     <span class="btn-file" style="display: inline-block;">
                                         <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
                                         <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept=".jpg,.jpeg,.png,.gif,.webp"><br>
+                                        <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*"><br>
                                         <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                                     </span>
                                 </div>

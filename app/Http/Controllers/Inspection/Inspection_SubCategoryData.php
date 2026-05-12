@@ -255,6 +255,7 @@ class Inspection_SubCategoryData extends Controller
             report($ex);
         }
     }
+
     public function SubDataUnique(Request $request)
     {
         if ($request->ajax()) {

@@ -136,7 +136,7 @@
 
 
                                             <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label">{{ __('common.end_date') }}d</label>
+                                                <label class="form-label">{{ __('common.end_date') }}</label>
                                                 <input type="text" name="end_date" id="end_date"
                                                     class="form-control end_date">
                                             </div>
@@ -549,7 +549,7 @@
         });
     });
 
-   $(document).ready(function () {
+    $(document).ready(function () {
         $('.start_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,

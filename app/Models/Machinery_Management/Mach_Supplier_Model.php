@@ -167,7 +167,6 @@ class Mach_Supplier_Model extends Model
     }
 
 
-
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(MACH_SUP_MAS));

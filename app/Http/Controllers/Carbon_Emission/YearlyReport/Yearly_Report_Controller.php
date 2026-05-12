@@ -30,7 +30,7 @@ class Yearly_Report_Controller extends Controller
     private $carbon_location;
 
     public function __construct(
-       
+
         Carbon_Particular_Model $particular,
         Carbon_Country_Model $carbon_country,
         Carbon_Location_Model $carbon_location,
@@ -76,9 +76,16 @@ class Yearly_Report_Controller extends Controller
     {
         try {
             $scope1data = $this->particular->overallscope1data();
-            return view('carbon_emission.yearly.scope1_report_data', compact('scope1data'))->render();
+
+            $financialYearLabel = $request->start_date . '-' . ($request->start_date + 1);
+
+            return view(
+                'carbon_emission.yearly.scope1_report_data',
+                compact('scope1data', 'financialYearLabel')
+            )->render();
         } catch (\Exception $error) {
             report($error);
+
             return response()->json([
                 'status' => false,
                 'message' => 'Something went wrong while fetching data.'
@@ -188,8 +195,10 @@ class Yearly_Report_Controller extends Controller
             $excelData[] = [' '];
 
             $headerRow = ['<style bgcolor="#D9E1F2"><b>PARTICULARS (tCO₂e)</b></style>'];
+            $displayYear = $start_date . '-' . ($start_date + 1);
+
             foreach ($uniqueYears as $year) {
-                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $year . '</b></style>';
+                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $displayYear . '</b></style>';
             }
             $excelData[] = $headerRow;
 
@@ -349,7 +358,7 @@ class Yearly_Report_Controller extends Controller
             }
 
             $data = [
-                'title'        => $title,
+                'pagetitle' => "Scope 1 Yearly Report",
                 'scope1data'   => $scope1data,
                 'filters'      => $filters,
                 'uniqueYears'  => $uniqueYears,
@@ -401,8 +410,9 @@ class Yearly_Report_Controller extends Controller
     public function getscope2data(Request $request)
     {
         try {
+            $financialYearLabel = $request->start_date . '-' . ($request->start_date + 1);
             $scope2data = $this->particular->overallscope2data();
-            return view('carbon_emission.yearly.scope2_report_data', compact('scope2data'))->render();
+            return view('carbon_emission.yearly.scope2_report_data', compact('scope2data', 'financialYearLabel'))->render();
         } catch (\Exception $error) {
             report($error);
             dd($error);
@@ -516,9 +526,12 @@ class Yearly_Report_Controller extends Controller
             $excelData[] = [' '];
 
             $headerRow = ['<style bgcolor="#D9E1F2"><b>PARTICULARS (tCO₂e)</b></style>'];
+            $displayYear = $start_date . '-' . ($start_date + 1);
+
             foreach ($uniqueYears as $year) {
-                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $year . '</b></style>';
+                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $displayYear . '</b></style>';
             }
+
             $excelData[] = $headerRow;
 
             if (!empty($scope2data)) {
@@ -562,6 +575,7 @@ class Yearly_Report_Controller extends Controller
                 }
 
                 $totalRow = ['<style bgcolor="#BDD7EE"><b>Total</b></style>'];
+
                 foreach ($uniqueYears as $year) {
                     $totalRow[] = '<style bgcolor="#BDD7EE"><b>' . round($yearlyTotals[$year], 2) . '</b></style>';
                 }
@@ -678,7 +692,7 @@ class Yearly_Report_Controller extends Controller
             }
 
             $data = [
-                'title'        => $title,
+                'pagetitle' => "Scope 2 Yearly Report",
                 'scope2data'   => $scope2data,
                 'filters'      => $filters,
                 'uniqueYears'  => $uniqueYears,
@@ -732,7 +746,9 @@ class Yearly_Report_Controller extends Controller
     {
         try {
             $scope3data = $this->particular->overallscope3data();
-            return view('carbon_emission.yearly.scope3_report_data', compact('scope3data'))->render();
+            $financialYearLabel = $request->start_date . '-' . ($request->start_date + 1);
+
+            return view('carbon_emission.yearly.scope3_report_data', compact('scope3data','financialYearLabel'))->render();
         } catch (\Exception $error) {
             report($error);
             dd($error);
@@ -846,9 +862,12 @@ class Yearly_Report_Controller extends Controller
             $excelData[] = [' '];
 
             $headerRow = ['<style bgcolor="#D9E1F2"><b>PARTICULARS (tCO₂e)</b></style>'];
+            $displayYear = $start_date . '-' . ($start_date + 1);
+
             foreach ($uniqueYears as $year) {
-                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $year . '</b></style>';
+                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $displayYear . '</b></style>';
             }
+
             $excelData[] = $headerRow;
 
             if (!empty($scope3data)) {
@@ -988,7 +1007,7 @@ class Yearly_Report_Controller extends Controller
             }
 
             $data = [
-                'title'         => $title,
+                'pagetitle' => "Scope 3 Yearly Report",
                 'scope3data'    => $scope3data,
                 'filters'       => $filters,
                 'monthlyTotals' => $monthlyTotals,

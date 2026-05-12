@@ -567,8 +567,8 @@
                                                     </div>
                                                 </div>
                                             @endif
-{{-- @dd($AtarIncdata); --}}
-                                                                                    @if (
+
+                                           @if (
                                                 ($AtarIncdata->atar_app_status == 1 || $AtarIncdata->atar_app_status == 8) &&
                                                 (
                                                     in_array((int) $user_type, $atarPermission['view_ad']) ||
@@ -633,7 +633,6 @@
                                                                     <span class="text-danger">{{ $message }}</span>
                                                                 @enderror
                                                             </div>
-
                                                             <div class="col-md-4 mb-3 status_post">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label require">Department
@@ -652,10 +651,9 @@
                                                                     </select>
                                                                     <span class="text-danger"></span>
                                                                 </div>
-                                                                {{-- @dd( $employee); --}}
                                                                 <input type="hidden" id="atar_hsse_type_id"
                                                                     name="atar_hsse_type_id"
-                                                                    value="{{ $user_type }}">
+                                                                    value="{{  $user_type}}">
                                                             </div>
                                                             <div class="col-md-4 mb-3 status_post">
                                                                 <label class="form-label require">Target Date</label>
@@ -682,6 +680,7 @@
                                                     <x-button-submit class="submit"></x-button-submit>
                                                 </div>
                                             @endif
+                                            {{-- @dd( $AtarIncdata); --}}
                                             @if (
                                                 ((in_array((int) $user_type, $atarPermission['view_ad']) ||
                                                     in_array((int) $user_type, $atarPermission['view_supadmin']) ||
@@ -708,6 +707,7 @@
                                                             <input type="hidden" id="designation_id"
                                                                 name="designation_id"
                                                                 value="{{ $user->designation_id }}">
+                                                           
                                                             <input type="hidden" name="datetime"
                                                                 value="{{ Displaydatetimeformat(date: now()) }}" />
                                                             <div class="col-md-12">
@@ -798,7 +798,11 @@
                                                                 <input type="hidden" id="fk_assiner_login_id"
                                                                     name="fk_assiner_login_id"
                                                                     value="{{ $AtarIncdata->action_by }}">
+                                                                <input type="hidden" id="dept_head"
+                                                                name="dept_head"
+                                                                value="{{$AtarIncdata->atar_assign_hod_id}}">
                                                             </div>
+                                                            {{-- @dd($AtarIncdata->atar_assign_hod_id); --}}
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label">Designation</label>
@@ -865,7 +869,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
+              <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -889,57 +893,72 @@
         $(document).on('click', '.removeCertinew', function() {
             $(this).closest('.col-sm-4').remove();
         });
-        $(function() {
-            $('#incidentAtarView').validate({
-                ignore: [],
-                rules: {
-                    atar_app_statusS: {
-                        required: true
-                    },
-                    atar_hsse_descr: {
-                        required: true
-                    },
-                    assigner_desc: {
-                        required: true
-                    },
-                    atar_approve_res: {
-                        required: true
-                    },
-                },
-                messages: {
-                    atar_app_statusS: {
-                        required: "{{ __('Status is required') }}"
-                    },
-                    atar_hsse_descr: {
-                        required: "{{ __('Remarks is required') }}"
-                    },
-                    assigner_desc: {
-                        required: "{{ __('Description is required') }}"
-                    },
-                    atar_approve_res: {
-                        required: "{{ __('Reason is required') }}"
-                    },
-                },
-                errorElement: 'span',
-                errorPlacement: function(error, element) {
-                    error.addClass('invalid-feedback');
-                    element.closest('.form-input, .mb-3').append(
-                        error);
-                },
-                highlight: function(element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function(element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                },
-                submitHandler: function(form) {
-                    for (instance in CKEDITOR.instances) {
-                        CKEDITOR.instances[instance].updateElement();
-                    }
-                    form.submit();
-                }
-            });
+       $(function() {
+    $('#incidentAtarView').validate({
+        ignore: [],
+        rules: {
+            atar_app_statusS: {
+                required: true,
+                normalizer: function(value) { return $.trim(value); }
+            },
+            atar_hsse_descr: {
+                required: true,
+                normalizer: function(value) { return $.trim(value); },
+                minlength: 3,
+                maxlength: 255
+            },
+            assigner_desc: {
+                required: true,
+                normalizer: function(value) { return $.trim(value); },
+                minlength: 3,
+                maxlength: 255
+            },
+            atar_approve_res: {
+                required: true,
+                normalizer: function(value) { return $.trim(value); },
+                minlength: 3,
+                maxlength: 255
+            },
+        },
+        messages: {
+            atar_app_statusS: {
+                required: "{{ __('Status is required') }}"
+            },
+            atar_hsse_descr: {
+                required: "{{ __('Remarks is required') }}",
+                minlength: "{{ __('Remarks must be at least 3 characters') }}",
+                maxlength: "{{ __('Remarks cannot exceed 255 characters') }}"
+            },
+            assigner_desc: {
+                required: "{{ __('Description is required') }}",
+                minlength: "{{ __('Description must be at least 3 characters') }}",
+                maxlength: "{{ __('Description cannot exceed 255 characters') }}"
+            },
+            atar_approve_res: {
+                required: "{{ __('Reason is required') }}",
+                minlength: "{{ __('Reason must be at least 3 characters') }}",
+                maxlength: "{{ __('Reason cannot exceed 255 characters') }}"
+            },
+        },
+        errorElement: 'span',
+        errorPlacement: function(error, element) {
+            error.addClass('invalid-feedback');
+            element.closest('.form-input, .mb-3').append(error);
+        },
+        highlight: function(element, errorClass, validClass) {
+            $(element).addClass('is-invalid');
+        },
+        unhighlight: function(element, errorClass, validClass) {
+            $(element).removeClass('is-invalid');
+        },
+        submitHandler: function(form) {
+            for (instance in CKEDITOR.instances) {
+                CKEDITOR.instances[instance].updateElement();
+            }
+            form.submit();
+        }
         });
+    });
     </script>
     <script type="text/javascript">
         $(document).ready(function() {

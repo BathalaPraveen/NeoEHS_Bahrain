@@ -87,60 +87,52 @@ class Audit_Report_Model extends Model
         $query = $query->leftJoin(DEPT, AUD_PLAN . '.audit_dept_id', '=', DEPT . '.id');
 
         // Permission-based filters
+
         if (in_array($user_type, $AuditPermission['view_supadmin'])) {
             $query->where(AUD_PLAN . '.status', '1');
-
         } elseif (in_array($user_type, $AuditPermission['view_ad'])) {
             $query->where(AUD_PLAN . '.status', '1');
-
         } elseif (in_array($user_type, $AuditPermission['dept_head'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_dept_id', $user_clid);
-
         } elseif (in_array($user_type, $AuditPermission['listadd'])) {
             $query->where(AUD_PLAN . '.status', '1');
-
         } elseif (in_array($user_type, $AuditPermission['view_assigner'])) {
             $query->where(AUD_PLAN . '.status', '1')
-                ->where(function($query) use ($userid) {
+                ->where(function ($query) use ($userid) {
                     $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
-                            ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
+                        ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
                 });
-
         } elseif (in_array($user_type, $AuditPermission['approve'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_plan_app_status', '8');
-
         } elseif (in_array($user_type, $AuditPermission['approve_final'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_plan_app_status', '10');
-
         } else {
             $query->where(AUD_PLAN . '.status', '1')
-                ->where(function($query) use ($userid) {
+                ->where(function ($query) use ($userid) {
                     $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
-                            ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
+                        ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
                 });
         }
-
         // Search
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
                 $query->orWhere(AUD_PLAN . '.audit_plan_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(COMP .'.company_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
-                    // Date search (SAFE)
-                    try {
-                        $date = \Carbon\Carbon::parse($search)->format('Y-m-d');
-                        $query->orWhereDate(AUD_PLAN . '.start_date', $date);
-                        $query->orWhereDate(AUD_PLAN . '.end_date', $date);
-                    } catch (\Exception $e) {
-                        // Ignore if not a date
-                    }
-
+                // Date search (SAFE)
+                try {
+                    $date = \Carbon\Carbon::parse($search)->format('Y-m-d');
+                    $query->orWhereDate(AUD_PLAN . '.start_date', $date);
+                    $query->orWhereDate(AUD_PLAN . '.end_date', $date);
+                } catch (\Exception $e) {
+                    // Ignore if not a date
+                }
             });
         }
         // Filters
@@ -166,18 +158,18 @@ class Audit_Report_Model extends Model
             $query->where(AUD_PLAN . '.audit_plan_app_status', decryptId($request->audit_status));
         }
 
-         //dashboard filters
+        //dashboard filters
         if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where(AUD_MAIN_FLOW .'.audit_com_id', decryptId($request->dashboard_comp));
+            $query = $query->where(AUD_MAIN_FLOW . '.audit_com_id', decryptId($request->dashboard_comp));
         }
         if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where(AUD_MAIN_FLOW .'.audit_loc_id', decryptId($request->dashboard_unit));
+            $query = $query->where(AUD_MAIN_FLOW . '.audit_loc_id', decryptId($request->dashboard_unit));
         }
         if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where(AUD_MAIN_FLOW .'.audit_spec_loc_id', decryptId($request->dashboard_loc));
+            $query = $query->where(AUD_MAIN_FLOW . '.audit_spec_loc_id', decryptId($request->dashboard_loc));
         }
         if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(AUD_PLAN .'.audit_plan_app_status', $request->dashboard_status);
+            $query = $query->where(AUD_PLAN . '.audit_plan_app_status', $request->dashboard_status);
         }
 
         if ($request->has('dashboard_month') && $request->dashboard_month) {
@@ -188,7 +180,7 @@ class Audit_Report_Model extends Model
             );
         }
         if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
-            $startDate = Carbon::parse( $request->dashboard_start_date)
+            $startDate = Carbon::parse($request->dashboard_start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
 
@@ -196,7 +188,7 @@ class Audit_Report_Model extends Model
         }
 
         if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
-            $endDate = Carbon::parse( $request->dashboard_end_date)
+            $endDate = Carbon::parse($request->dashboard_end_date)
                 ->endOfDay()
                 ->format('Y-m-d H:i:s');
 
@@ -205,7 +197,7 @@ class Audit_Report_Model extends Model
 
         $org_total_counts = $query->count();
 
-        $query->orderBy(AUD_PLAN .'.audit_plan_auto_id', 'DESC');
+        $query->orderBy(AUD_PLAN . '.audit_plan_auto_id', 'DESC');
         if ($request->length != -1) {
             $query->offset($request->start)->limit($request->length);
         }
@@ -254,59 +246,51 @@ class Audit_Report_Model extends Model
         $query = $query->leftJoin(LOC, AUD_MAIN_FLOW . '.audit_spec_loc_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, AUD_PLAN . '.audit_dept_id', '=', DEPT . '.id');
 
-       // Permission-based filters
-       if (in_array($user_type, $AuditPermission['view_supadmin'])) {
+        // Permission-based filters
+        if (in_array($user_type, $AuditPermission['view_supadmin'])) {
             $query->where(AUD_PLAN . '.status', '1');
-
         } elseif (in_array($user_type, $AuditPermission['view_ad'])) {
             $query->where(AUD_PLAN . '.status', '1');
-
         } elseif (in_array($user_type, $AuditPermission['dept_head'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_dept_id', $user_clid);
-
         } elseif (in_array($user_type, $AuditPermission['listadd'])) {
             $query->where(AUD_PLAN . '.status', '1');
-
         } elseif (in_array($user_type, $AuditPermission['view_assigner'])) {
             $query->where(AUD_PLAN . '.status', '1')
-                ->where(function($query) use ($userid) {
+                ->where(function ($query) use ($userid) {
                     $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
-                            ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
+                        ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
                 });
-
         } elseif (in_array($user_type, $AuditPermission['approve'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_plan_app_status', '8');
-
         } elseif (in_array($user_type, $AuditPermission['approve_final'])) {
             $query->where(AUD_PLAN . '.status', '1');
             $query->where(AUD_PLAN . '.audit_plan_app_status', '10');
-
         } else {
             $query->where(AUD_PLAN . '.status', '1')
-                ->where(function($query) use ($userid) {
+                ->where(function ($query) use ($userid) {
                     $query->orWhere(AUD_PLAN . '.lead_auditee', $userid)
-                            ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
+                        ->orWhere(AUD_PLAN . '.lead_auditor', $userid);
                 });
         }
-
         if (!empty($request->search)) {
             $search = $request->search;
             $query->where(function ($query) use ($search) {
                 $query->orWhere(AUD_PLAN . '.audit_plan_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(COMP .'.company_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
-                    // Date search (SAFE)
-                    try {
-                        $date = \Carbon\Carbon::parse($search)->format('Y-m-d');
-                        $query->orWhereDate(AUD_PLAN . '.start_date', $date);
-                        $query->orWhereDate(AUD_PLAN . '.end_date', $date);
-                    } catch (\Exception $e) {
-                        // Ignore if not a date
-                    }
+                // Date search (SAFE)
+                try {
+                    $date = \Carbon\Carbon::parse($search)->format('Y-m-d');
+                    $query->orWhereDate(AUD_PLAN . '.start_date', $date);
+                    $query->orWhereDate(AUD_PLAN . '.end_date', $date);
+                } catch (\Exception $e) {
+                    // Ignore if not a date
+                }
             });
         }
         if ($request->has('cont_company') && $request->cont_company) {
@@ -331,7 +315,7 @@ class Audit_Report_Model extends Model
             $query->where(AUD_PLAN . '.audit_plan_app_status', decryptId($request->audit_status));
         }
         if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
-            $startDate = Carbon::parse( $request->dashboard_start_date)
+            $startDate = Carbon::parse($request->dashboard_start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
 
@@ -339,13 +323,13 @@ class Audit_Report_Model extends Model
         }
 
         if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
-            $endDate = Carbon::parse( $request->dashboard_end_date)
+            $endDate = Carbon::parse($request->dashboard_end_date)
                 ->endOfDay()
                 ->format('Y-m-d H:i:s');
 
             $query->where(AUD_MAIN_FLOW . '.created_at', '<=', $endDate);
         }
-        $query->orderBy(AUD_PLAN .'.audit_plan_auto_id', 'DESC');
+        $query->orderBy(AUD_PLAN . '.audit_plan_auto_id', 'DESC');
 
         $data = $query->get();
         foreach ($data as $row) {
@@ -358,7 +342,7 @@ class Audit_Report_Model extends Model
         $auditope = $this->where([
             ['audit_fk_id', '=', $id],
         ])->get();
-        return $auditope ;
+        return $auditope;
     }
 
     public function deleterecord($id)
@@ -377,84 +361,70 @@ class Audit_Report_Model extends Model
         );
         return $this->where('audit_fk_id', $id)->update($update_data);
     }
-     public function deleteonerecord($id)
+    public function deleteonerecord($id)
     {
         $update_data = array(
             'trash' => 'YES',
             'status' => '0',
         );
-       return $this->where('audit_plan_auto_id', $id)->update($update_data);
-
+        return $this->where('audit_plan_auto_id', $id)->update($update_data);
     }
     public function reportappstatus($id)
     {
         $request = request();
-            if($request->approve == "Approve")
-            {
-                $approval_log = [
-                    "audit_plan_app_status" => '3',
-                    'updated_by' => Auth::id()
-                ];
-            }
-            elseif($request->reject == "Reject")
-            {
-                $approval_log = [
-                    "audit_plan_app_status" => '2',
-                    'updated_by' => Auth::id()
-                ];
-
-            }
-            return $this->where('audit_plan_auto_id', $id)->update($approval_log);
+        if ($request->approve == "Approve") {
+            $approval_log = [
+                "audit_plan_app_status" => '3',
+                'updated_by' => Auth::id()
+            ];
+        } elseif ($request->reject == "Reject") {
+            $approval_log = [
+                "audit_plan_app_status" => '2',
+                'updated_by' => Auth::id()
+            ];
+        }
+        return $this->where('audit_plan_auto_id', $id)->update($approval_log);
     }
     public function reschedulestatus($id)
     {
         $request = request();
-            $approveAction = $request->input('audit.approve');
-            $rescheduleAction = $request->input('audit.reschedule');
-            if ($approveAction === "Approve")
-            {
-                $approval_log = [
-                    "audit_plan_app_status" => 6,
-                    'updated_by' => Auth::id()
-                ];
-            }
-            elseif($rescheduleAction === "Request Reschedule")
-            {
-                $approval_log = [
-                    "audit_plan_app_status" => 4,
-                    'updated_by' => Auth::id()
-                ];
-
-            }
-            return $this->where('audit_plan_auto_id', $id)->update($approval_log);
+        $approveAction = $request->input('audit.approve');
+        $rescheduleAction = $request->input('audit.reschedule');
+        if ($approveAction === "Approve") {
+            $approval_log = [
+                "audit_plan_app_status" => 6,
+                'updated_by' => Auth::id()
+            ];
+        } elseif ($rescheduleAction === "Request Reschedule") {
+            $approval_log = [
+                "audit_plan_app_status" => 4,
+                'updated_by' => Auth::id()
+            ];
+        }
+        return $this->where('audit_plan_auto_id', $id)->update($approval_log);
     }
     public function rescheduleupdatestatus($id)
     {
         $request = request();
         $approveAction = $request->input('audit.reject');
         $rescheduleAction = $request->input('audit.reschedule');
-        if ($approveAction === "Reject")
-            {
-                $approval_log = [
-                    "audit_plan_app_status" => 6,
-                    'updated_by' => Auth::id()
-                ];
-            }
-            elseif($rescheduleAction === "Reschedule")
-            {
-                $approval_log = [
-                    "audit_plan_app_status" => 6,
-                    'updated_by' => Auth::id()
-                ];
-
-            }
-            return $this->where('audit_plan_auto_id', $id)->update($approval_log);
+        if ($approveAction === "Reject") {
+            $approval_log = [
+                "audit_plan_app_status" => 6,
+                'updated_by' => Auth::id()
+            ];
+        } elseif ($rescheduleAction === "Reschedule") {
+            $approval_log = [
+                "audit_plan_app_status" => 6,
+                'updated_by' => Auth::id()
+            ];
+        }
+        return $this->where('audit_plan_auto_id', $id)->update($approval_log);
     }
     public function hodappr_rejstatus($id)
     {
         $request = request();
-        if($request->approve == "Approve")
-        {
+        if ($request->approve == "Approve") {
             $approval_log = [
                 "audit_plan_app_status" => '9',
                 'audit_f_appr_id' =>  $request->user_id,
@@ -462,9 +432,7 @@ class Audit_Report_Model extends Model
                 'report_appr_rej_reason' => $request->audit_hod_approve_res,
                 'updated_by' => Auth::id()
             ];
-        }
-        elseif($request->reject == "Reject")
-        {
+        } elseif ($request->reject == "Reject") {
             $approval_log = [
                 "audit_plan_app_status" => '10',
                 'audit_f_appr_id' =>  $request->user_id,
@@ -472,7 +440,6 @@ class Audit_Report_Model extends Model
                 'report_appr_rej_reason' => $request->audit_hod_approve_res,
                 'updated_by' => Auth::id()
             ];
-
         }
         return $this->where('audit_plan_auto_id', $id)->update($approval_log);
     }
@@ -481,8 +448,7 @@ class Audit_Report_Model extends Model
     {
         $request = request();
         // dd($request);
-        if($request->approve == "Approve")
-        {
+        if ($request->approve == "Approve") {
             $approval_log = [
                 "audit_plan_app_status" => '11',
                 'audit_f_appr_id' =>  $request->user_id,
@@ -490,9 +456,7 @@ class Audit_Report_Model extends Model
                 'report_appr_rej_reason' => $request->audit_plant_hd_approve_res,
                 'updated_by' => Auth::id()
             ];
-        }
-        elseif($request->reject == "Reject")
-        {
+        } elseif ($request->reject == "Reject") {
             $approval_log = [
                 "audit_plan_app_status" => '12',
                 'audit_f_appr_id' =>  $request->user_id,
@@ -500,7 +464,6 @@ class Audit_Report_Model extends Model
                 'report_appr_rej_reason' => $request->audit_plant_hd_approve_res,
                 'updated_by' => Auth::id()
             ];
-
         }
         return $this->where('audit_plan_auto_id', $id)->update($approval_log);
     }
@@ -508,11 +471,11 @@ class Audit_Report_Model extends Model
     {
         $request = request();
 
-        $audit_id= $data['audit_id'];
-        $audit_auto_id= $data['audit_auto_id'];
+        $audit_id = $data['audit_id'];
+        $audit_auto_id = $data['audit_auto_id'];
         if ($request->has('auditplans')) {
             foreach ($request->auditplans as $plan) {
-               $auditor = isset($plan['auditor']) ? implode(',', $plan['auditor']) : null;
+                $auditor = isset($plan['auditor']) ? implode(',', $plan['auditor']) : null;
                 $auditee = isset($plan['auditee']) ? implode(',', $plan['auditee']) : null;
 
                 $planData = [
@@ -538,10 +501,9 @@ class Audit_Report_Model extends Model
     }
 
 
-    public function plan_update($id,$audit_data)
+    public function plan_update($id, $audit_data)
     {
         $request = request();
-        // dd( $request);
         $data = null;
 
         if ($request->has('auditplans')) {
@@ -581,142 +543,144 @@ class Audit_Report_Model extends Model
 
         return $audit_report_data;
     }
-public function getTaskByMonth($company = null, $location = null, $unit = null, $department = null,$start_date= null,$end_date= null)
-{
-    $currentYear = Carbon::now()->year;
+    public function getTaskByMonth($company = null, $location = null, $unit = null, $department = null, $start_date = null, $end_date = null)
+    {
+        $currentYear = Carbon::now()->year;
 
-    $query = DB::table(AUD_PLAN)
-        ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
-        ->whereYear(AUD_PLAN . '.created_at', $currentYear)
-        ->where(AUD_PLAN . '.status', 1)
-        ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
+        $query = DB::table(AUD_PLAN)
+            ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
+            ->whereYear(AUD_PLAN . '.created_at', $currentYear)
+            ->where(AUD_PLAN . '.status', 1)
+            ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
 
-    if (!empty($company)) {
-        $query->where(AUD_MAIN_FLOW . '.audit_com_id', decryptId($company));
-    }
-
-    if (!empty($location)) {
-        $query->where(AUD_MAIN_FLOW . '.audit_spec_loc_id', decryptId($location));
-    }
-
-    if (!empty($unit)) {
-        $query->where(AUD_MAIN_FLOW . '.audit_loc_id', decryptId($unit));
-    }
-
-    if (!empty($department)) {
-        $query->where(AUD_PLAN . '.audit_dept_id', decryptId($department));
-    }
-    if (!empty($start_date)) {
-        $startDate = Carbon::parse($start_date)
-            ->startOfDay()
-            ->format('Y-m-d H:i:s');
-
-        $query->where(AUD_PLAN . '.created_at', '>=', $startDate);
-    }
-    if (!empty($end_date)) {
-        $endDate = Carbon::parse($end_date)
-            ->endOfDay()
-            ->format('Y-m-d H:i:s');
-
-        $query->where(AUD_PLAN . '.created_at', '<=', $endDate);
-    }
-    return $query->select(
-        DB::raw('MONTH(' . AUD_PLAN . '.created_at) as month'),
-        DB::raw('COUNT(*) as count')
-    )
-    ->groupBy(DB::raw('MONTH(' . AUD_PLAN . '.created_at)'))
-    ->orderBy(DB::raw('MONTH(' . AUD_PLAN . '.created_at)'))
-    ->get();
-}
- public function getautreportStatusCount(
-    $company_id = null,
-    $location_id = null,
-    $unit_id = null,
-    $department_id = null,$start_date= null,$end_date= null
-
-) {
-
-    $query = DB::table(AUD_PLAN)
-        ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
-        ->where(AUD_PLAN . '.status', 1)
-        ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
-
-    // Filters
-    if (!empty($company_id)) {
-        $query->where(AUD_MAIN_FLOW . '.audit_com_id', decryptId($company_id));
-    }
-
-    if (!empty($location_id)) {
-        $query->where(AUD_MAIN_FLOW . '.audit_spec_loc_id', decryptId($location_id));
-    }
-
-    if (!empty($unit_id)) {
-        $query->where(AUD_MAIN_FLOW . '.audit_loc_id', decryptId($unit_id));
-    }
-
-    if (!empty($department_id)) {
-        $query->where(AUD_PLAN . '.audit_dept_id', decryptId($department_id));
-    }
-    if (!empty($start_date)) {
-        $startDate = Carbon::parse($start_date)
-            ->startOfDay()
-            ->format('Y-m-d H:i:s');
-
-        $query->where(AUD_PLAN . '.created_at', '>=', $startDate);
-    }
-    if (!empty($end_date)) {
-        $endDate = Carbon::parse($end_date)
-            ->endOfDay()
-            ->format('Y-m-d H:i:s');
-
-        $query->where(AUD_PLAN . '.created_at', '<=', $endDate);
-    }
-    $results = $query
-        ->select(
-            AUD_PLAN . '.audit_plan_app_status',
-            DB::raw('COUNT(*) as total')
-        )
-        ->groupBy(AUD_PLAN . '.audit_plan_app_status')
-        ->pluck('total', 'audit_plan_app_status')
-        ->toArray();
-
-    $statusList = [
-        1  => 'Waiting For Audit Plan Approval',
-        2  => 'Audit Plan Rejected',
-        3  => 'Auditor Approval/Request Reschedule',
-        4  => 'Waiting For Reschedule',
-        5  => 'Waiting For Reschedule Approval',
-        6  => 'Waiting For Audit Report',
-        7  => 'Audit Report Drafted',
-        8  => 'Waiting For Department Head Approval',
-        9  => 'Waiting For Plant Head Approval',
-        10 => 'Department Head Approval Rejected',
-        11 => 'Audit Report Completed',
-        12 => 'Plant Head Approval Rejected',
-    ];
-
-    $data = [];
-
-    foreach ($statusList as $key => $label) {
-        if (!empty($results[$key])) {
-            $data[] = [
-                'status' => $label,
-                'count'  => $results[$key]
-            ];
+        if (!empty($company)) {
+            $query->where(AUD_MAIN_FLOW . '.audit_com_id', decryptId($company));
         }
+
+        if (!empty($location)) {
+            $query->where(AUD_MAIN_FLOW . '.audit_spec_loc_id', decryptId($location));
+        }
+
+        if (!empty($unit)) {
+            $query->where(AUD_MAIN_FLOW . '.audit_loc_id', decryptId($unit));
+        }
+
+        if (!empty($department)) {
+            $query->where(AUD_PLAN . '.audit_dept_id', decryptId($department));
+        }
+        if (!empty($start_date)) {
+            $startDate = Carbon::parse($start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_PLAN . '.created_at', '>=', $startDate);
+        }
+        if (!empty($end_date)) {
+            $endDate = Carbon::parse($end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_PLAN . '.created_at', '<=', $endDate);
+        }
+        return $query->select(
+            DB::raw('MONTH(' . AUD_PLAN . '.created_at) as month'),
+            DB::raw('COUNT(*) as count')
+        )
+            ->groupBy(DB::raw('MONTH(' . AUD_PLAN . '.created_at)'))
+            ->orderBy(DB::raw('MONTH(' . AUD_PLAN . '.created_at)'))
+            ->get();
+    }
+    public function getautreportStatusCount(
+        $company_id = null,
+        $location_id = null,
+        $unit_id = null,
+        $department_id = null,
+        $start_date = null,
+        $end_date = null
+
+    ) {
+
+        $query = DB::table(AUD_PLAN)
+            ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
+            ->where(AUD_PLAN . '.status', 1)
+            ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
+
+        // Filters
+        if (!empty($company_id)) {
+            $query->where(AUD_MAIN_FLOW . '.audit_com_id', decryptId($company_id));
+        }
+
+        if (!empty($location_id)) {
+            $query->where(AUD_MAIN_FLOW . '.audit_spec_loc_id', decryptId($location_id));
+        }
+
+        if (!empty($unit_id)) {
+            $query->where(AUD_MAIN_FLOW . '.audit_loc_id', decryptId($unit_id));
+        }
+
+        if (!empty($department_id)) {
+            $query->where(AUD_PLAN . '.audit_dept_id', decryptId($department_id));
+        }
+        if (!empty($start_date)) {
+            $startDate = Carbon::parse($start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_PLAN . '.created_at', '>=', $startDate);
+        }
+        if (!empty($end_date)) {
+            $endDate = Carbon::parse($end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
+
+            $query->where(AUD_PLAN . '.created_at', '<=', $endDate);
+        }
+        $results = $query
+            ->select(
+                AUD_PLAN . '.audit_plan_app_status',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy(AUD_PLAN . '.audit_plan_app_status')
+            ->pluck('total', 'audit_plan_app_status')
+            ->toArray();
+
+        $statusList = [
+            1  => 'Waiting For Audit Plan Approval',
+            2  => 'Audit Plan Rejected',
+            3  => 'Auditor Approval/Request Reschedule',
+            4  => 'Waiting For Reschedule',
+            5  => 'Waiting For Reschedule Approval',
+            6  => 'Waiting For Audit Report',
+            7  => 'Audit Report Drafted',
+            8  => 'Waiting For Department Head Approval',
+            9  => 'Waiting For Plant Head Approval',
+            10 => 'Department Head Approval Rejected',
+            11 => 'Audit Report Completed',
+            12 => 'Plant Head Approval Rejected',
+        ];
+
+        $data = [];
+
+        foreach ($statusList as $key => $label) {
+            if (!empty($results[$key])) {
+                $data[] = [
+                    'status' => $label,
+                    'count'  => $results[$key]
+                ];
+            }
+        }
+
+        return $data;
     }
 
-    return $data;
-}
 
-
-  public static function getAuditReportCardStatus($company_id = null, $location_id = null, $unit_id = null, $department_id = null,$start_date=null,$end_date=null)
+    public static function getAuditReportCardStatus($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
 
-       $query = DB::table(AUD_PLAN)
-        ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
-        ->where(AUD_PLAN . '.status', 1)
-        ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
+        $query = DB::table(AUD_PLAN)
+            ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
+            ->where(AUD_PLAN . '.status', 1)
+            ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
 
         if (!empty($company_id)) {
             $query->where(AUD_MAIN_FLOW . '.audit_com_id', decryptId($company_id));
@@ -745,27 +709,25 @@ public function getTaskByMonth($company = null, $location = null, $unit = null, 
             $query->where(AUD_PLAN . '.created_at', '<=', $endDate);
         }
 
-    $baseQuery = (clone $query)
-        ->where(AUD_PLAN . '.status', 1);
+        $baseQuery = (clone $query)
+            ->where(AUD_PLAN . '.status', 1);
 
-    $AuditReportTotal = (clone $baseQuery)->count();
-    $closingCount = (clone $baseQuery)
-        ->where(AUD_PLAN . '.audit_plan_app_status', 11)
-        ->count();
-    $closingPercentage = $AuditReportTotal > 0
-        ? round(($closingCount / $AuditReportTotal) * 100, 2)
-        : 0;
-    return [
-        'auditreport_total' => $AuditReportTotal,
-        'auditreport_closing_count' => $closingCount,
-        'auditreport_closing_percentage' => $closingPercentage
-    ];
-
+        $AuditReportTotal = (clone $baseQuery)->count();
+        $closingCount = (clone $baseQuery)
+            ->where(AUD_PLAN . '.audit_plan_app_status', 11)
+            ->count();
+        $closingPercentage = $AuditReportTotal > 0
+            ? round(($closingCount / $AuditReportTotal) * 100, 2)
+            : 0;
+        return [
+            'auditreport_total' => $AuditReportTotal,
+            'auditreport_closing_count' => $closingCount,
+            'auditreport_closing_percentage' => $closingPercentage
+        ];
     }
 
     protected static function booted()
-        {
-            static::addGlobalScope(new TrashScope(AUD_PLAN ));
-        }
+    {
+        static::addGlobalScope(new TrashScope(AUD_PLAN));
     }
-
+}

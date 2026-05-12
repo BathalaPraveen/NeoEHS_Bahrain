@@ -323,7 +323,8 @@
             //     $("#action_type").val(0);
             //     $(".attendence").submit();
             // });
-             $(document).on("click", "#drafted", function(e) {
+
+            $(document).on("click", "#drafted", function(e) {
                 $("#action_type").val(0);
                 initializeValidation(true);
                 if (!$(".attendence").valid()) {

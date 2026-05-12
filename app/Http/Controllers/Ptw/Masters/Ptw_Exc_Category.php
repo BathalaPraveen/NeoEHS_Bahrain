@@ -104,7 +104,6 @@ class Ptw_Exc_Category extends Controller
         }
     }
 
-
     public function checkUnique(Request $request)
     {
         $exists = $this->ptw_Category->checkUnique($request->ptw_cat, decryptId($request->category_id));

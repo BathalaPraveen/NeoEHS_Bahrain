@@ -125,7 +125,7 @@
                                                     </div>
                                                 </div>
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <x-button-submit class="submit"></x-button-submit>
                                                     <x-button-reset class=""></x-button-reset>
                                                 </div>
@@ -162,16 +162,17 @@
                         normalizer: function(value) {
                             return $.trim(value);
                         },
-                         remote: {
-                                url: "{{ admin_url('machinary/supplier/unique')}}",
-                                type: 'post',
-                                data: {
-                                    company_name: function() {
-                                        return $('#company_name').val();
-                                    },
-                                    _token: '{{ csrf_token() }}'
-                                }
-                            },
+                        remote: {
+                            url: "{{ admin_url('machinary/supplier/unique')}}",
+                            type: 'post',
+                            data: {
+                                company_name: function() {
+                                    return $('#company_name').val();
+                                },
+                                _token: '{{ csrf_token() }}'
+                            }
+                        },
+
 
                     },
                 },

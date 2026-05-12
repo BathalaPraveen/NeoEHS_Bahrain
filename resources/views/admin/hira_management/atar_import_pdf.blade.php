@@ -43,11 +43,11 @@
                     {{  $value->responsibe_person_name }}
                 </td>
                 <td style='padding: 7px;border: 0.5px solid'>
-                    {{ Displaydatetimeformat($value->atar_assign_hod_date) }}
+                    {{ Displaydateformat($value->atar_assign_hod_date)?? '-'  }}
                 </td>
 
                 <td style='padding: 7px;border: 0.5px solid'>
-                    {{ Displaydatetimeformat($value->atar_report_datetime) }}
+                    {{ Displaydatetimeformat($value->atar_report_datetime)?? '-'  }}
                 </td>
                 <td style='padding: 7px;border: 0.5px solid'>
 

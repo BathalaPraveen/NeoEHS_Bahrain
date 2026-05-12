@@ -31,6 +31,8 @@ class Audit_Other_Details extends Model
         'status' => '1',
         'trash' => 'NO',
     ];
+
+
     public function store($request)
     {
         $recom = $request->input("imp", []);
@@ -145,7 +147,6 @@ class Audit_Other_Details extends Model
             }
         }
     }
-
 
     public function recom_rep_getdata($audit_plan_auto_id)
     {

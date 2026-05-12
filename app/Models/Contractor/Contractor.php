@@ -149,7 +149,6 @@ class Contractor extends Model
     public function store( $id)
     {
         $request = request();
-
         $nationality = $request->cont_nationality == 'Other'
             ? $request->other_nationality
             : $request->cont_nationality;
@@ -220,7 +219,7 @@ class Contractor extends Model
             'cont_city' => $request->cont_city,
             'cont_country' => $request->cont_country,
             'cont_postal_code' => $request->cont_postal_code,
-            'cont_nationality' => $nationality,
+            'cont_nationality' =>  $nationality,
             'cont_company' => decryptId($request->cont_company),
             'cont_location' => decryptId($request->cont_location),
             'cont_unit' => decryptId($request->cont_unit),

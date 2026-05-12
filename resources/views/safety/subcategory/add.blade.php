@@ -7,7 +7,6 @@
             border: 1px solid red;
         }
 
-        
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
@@ -175,6 +174,7 @@
             }
         },
         errorElement: 'span',
+        errorElement: 'span',
          errorPlacement: function (error, element) {
             error.addClass('invalid-feedback');
             
@@ -200,8 +200,7 @@
 
         let inputName = `sub_cat[${id}]`;
 
-       // In your add more function, update the delete button HTML:
-let inputGroup = `
+        let inputGroup = `
     <div class="col-md-12 mt-3 subcat-box">
         <div class="d-flex gap-2">
             <div class="flex-grow-1">

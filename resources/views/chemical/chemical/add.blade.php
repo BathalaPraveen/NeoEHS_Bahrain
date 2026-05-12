@@ -161,7 +161,7 @@
         });
 
         $(document).ready(function() {
-
+      
             $('#chemical_data').validate({
                 rules: {
                     cat_id: {
@@ -282,7 +282,7 @@
 
 
                 $(`input[name="chemical[${id}]"]`).rules("add", {
-
+                   
                     required: true,
                     minlength: 3,
                     maxlength: 20,

@@ -789,7 +789,7 @@
 
 
         $('#fromtime').on('change', function () {
-
+ 
             var from = $('#fromtime').val();
             var to = $('#totime').val();
 
@@ -830,7 +830,7 @@
             var parts = time.split(':');
             return parseInt(parts[0]) * 60 + parseInt(parts[1]);
         }
-
+ 
 
         $(document).on('change', '.start_date', function() {
             var startDate = $(this).val();

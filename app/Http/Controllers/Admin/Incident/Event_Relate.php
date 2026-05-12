@@ -211,5 +211,5 @@ class Event_Relate extends Controller
         } else {
             return response()->json(true);
         }
-    }
+    }    
 }

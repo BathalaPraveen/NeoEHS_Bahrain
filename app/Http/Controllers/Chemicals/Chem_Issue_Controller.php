@@ -93,7 +93,7 @@ class Chem_Issue_Controller extends Controller
             $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $category = $this->category->select('id', 'category')->where('category_status', '1')->get();
-            $employeeList  = $this->employee->getEmployeesByRole();
+            $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -124,7 +124,7 @@ class Chem_Issue_Controller extends Controller
             $category = $this->category->select('id', 'category')->where('category_status', '1')->get();
             $chemical = $this->chemical->select('id', 'chemical')->where('chemical_status', '1')->get();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-            $employeeList  =  $this->employee->getEmployeesByRole();
+            $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);

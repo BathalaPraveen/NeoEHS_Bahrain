@@ -29,7 +29,7 @@ class SummaryController extends Controller
     private $carbon_location;
 
     public function __construct(
-      
+
         Carbon_Particular_Model $particular,
         Carbon_Country_Model $carbon_country,
         Carbon_Location_Model $carbon_location,
@@ -43,7 +43,7 @@ class SummaryController extends Controller
     {
         try {
             $summarydata = $this->particular->summarydata();
-
+            // dd($summarydata);
             $data = [
                 'scope1' => $summarydata['scope1'] ?? [],
                 'scope1_location_wise' => $summarydata['scope1_location_wise'] ?? [],

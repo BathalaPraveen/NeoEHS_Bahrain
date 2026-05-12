@@ -342,7 +342,6 @@ class Legal_Compliance_Model extends Model
             $query->where(LEG_MAIN_FLOW . '.atar_status', '1')
                 ->where(LEG_MAIN_FLOW . '.atar_reporter_id', $userid);
         }
-
         // Search
         if (!empty($request->search)) {
             $search = $request->search;

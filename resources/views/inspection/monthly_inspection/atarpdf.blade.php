@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Atar Inspection Report PDF')
+@section('title', 'ATAR Inspection Report PDF')
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">
@@ -14,14 +14,14 @@
             </thead>
             <tbody>
                 @php
-                $i = 1;
+                    $i = 1;
                 @endphp
                 @foreach ($content as $key => $value)
-                    <tr>
+                     <tr>
                         <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                             {{ $i }}
                         </td>
-                        <td style='padding: 7px;border: 0.5px solid'>
+                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->insp_atar_uni_id }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
@@ -54,7 +54,7 @@
                         </td>
                     </tr>
                     @php
-                    $i++;
+                        $i++;
                     @endphp
                 @endforeach
             </tbody>

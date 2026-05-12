@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Company Master Import')
-@section('pageurl', admin_url('company/import'))
+@section('pageurl', admin_url('company/list'))
 @section('content')
        <div class="main-content app-content">
         <div class="container-fluid">

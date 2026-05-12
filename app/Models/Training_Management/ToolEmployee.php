@@ -397,8 +397,7 @@ class ToolEmployee extends Model
             $query->where('tr_status', 1)
                 ->where('tr_reporter_id', $userid);
         }
-        // Search
-        if ($request->search['value'] != null || $request->search['value'] != '') {
+       if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $search = strtolower($search);
 
@@ -497,7 +496,7 @@ class ToolEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
+          $search = $request->input('search');
         if (!empty($search)) {
             $search = strtolower($search);
             $query->where(function ($query) use ($search) {
@@ -517,6 +516,7 @@ class ToolEmployee extends Model
                 }
             });
         }
+
         $query->orderBy(TRNG_TOOLBOX_EMP . '.fk_tool_auto_id', 'DESC');
         $data = $query->get();
         return $data;
@@ -578,9 +578,7 @@ class ToolEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
-
-        if (!empty($search)) {
+       if (!empty($search)) {
             $search = strtolower($search);
             $query->where(function ($query) use ($search) {
                 $query->orWhere(TRNG_TOOLBOX_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
@@ -696,8 +694,7 @@ class ToolEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-
-        $search = $request->input('search');
+         $search = $request->input('search');
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $search = strtolower($search);
@@ -791,9 +788,7 @@ class ToolEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-
-
-        $search = strtolower($request->input('search'));
+       $search = strtolower($request->input('search'));
         if (!empty($search)) {
 
 

@@ -21,6 +21,7 @@ class Observation_Activities_Controller extends Controller
     {
 
         $this->observation_activities = new Observation_Activities_Model();
+
     }
     public function index(Request $request)
     {
@@ -61,7 +62,7 @@ class Observation_Activities_Controller extends Controller
         $data = array(
             'delete_url' => admin_url('type_of_activities/delete'),
         );
-        return view('admin.observation.observation_activities.list', $data);
+        return view('admin.observation.observation_activities.list',$data);
     }
     public function Store(Request $request)
     {
@@ -203,8 +204,7 @@ class Observation_Activities_Controller extends Controller
             report($ex);
         }
     }
-
-    public function Uniquecheck(Request $request)
+ public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
 
@@ -225,4 +225,5 @@ class Observation_Activities_Controller extends Controller
             return response()->json(!$exists);
         }
     }
+
 }

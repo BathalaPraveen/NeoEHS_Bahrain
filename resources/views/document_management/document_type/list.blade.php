@@ -262,7 +262,7 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
-                            remote: {
+                             remote: {
                                 url: "{{ admin_url('document_type/unique') }}",
                                 type: 'post',
                                 data: {
@@ -270,12 +270,11 @@
                                         return $(formId).find('input[name="doc_document_type"]').val();
                                     },
                                     id: function() {
-                                        return $('#edit_id').val();
+                                        return $('#edit_id').val(); 
                                     },
                                     _token: '{{ csrf_token() }}'
                                 }
                             }
-
                         },
                     },
                     messages: {

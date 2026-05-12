@@ -16,7 +16,6 @@ use App\Models\UserRole;
 use App\Models\Contractor\Competency;
 use App\Models\Contractor\Contractor;
 use App\Models\Admin\Master\Designation;
-use App\Models\Admin\Master\Project;
 use App\Models\Admin\EmployeeManagement\EmployeeType;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -26,6 +25,7 @@ use App\Models\Inspection\Monthly\Monthly_items_model;
 use App\Models\Inspection\Monthly\Monthly_images;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
+use App\Models\Admin\Master\Project;
 use App\Models\Inspection\Inspection_Category_Model;
 use App\Models\Inspection\Inspection_SubCategory_Model;
 use App\Models\Inspection\Inspection_SubCategoryData_Model;
@@ -155,9 +155,8 @@ class Monthly_Controller extends Controller
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-        $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
         $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
-
+        $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
         $risk_rating = [
             '1' => 'Low',
             '2' => 'Medium',
@@ -209,13 +208,12 @@ class Monthly_Controller extends Controller
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $employeetype  = $this->EmployeeType->select('id', 'employee_type')->where('status', '1')->get();
             $inspection_category  = $this->inspection_category->select('id', 'category')->where('trash', 'NO')->get();
+            $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-            $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
-
             $owner_list = [
                 '' => 'Select Owner',
                 '1' => 'Owner Sana Taibah',
@@ -242,7 +240,6 @@ class Monthly_Controller extends Controller
                 'username' => $username,
                 'user_id' => $user_id,
                 'user' => $user,
-                'projectList' => $projectList,
                 'owner_list' => $owner_list,
                 'owner_engineer_list' => $owner_engineer_list,
                 'EPC_list' => $EPC_list,
@@ -250,6 +247,7 @@ class Monthly_Controller extends Controller
                 'editOwner_id' => $editOwner_id,
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
+                'projectList' => $projectList,
                 'inspection_category' => $inspection_category,
                 'getItemdatas' => '',
                 'isatar' => false,
@@ -263,6 +261,7 @@ class Monthly_Controller extends Controller
     }
 
 
+   
     public function Store(Request $request)
     {
         try {
@@ -479,7 +478,6 @@ class Monthly_Controller extends Controller
         }
         return redirect(admin_url('monthly_inspection/list'));
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -521,7 +519,6 @@ class Monthly_Controller extends Controller
             $inspection_category  = $this->inspection_category->select('id', 'category')->where('trash', 'NO')->get();
             $editOwner_id = array_key_exists('', $owner_list) ? '1' : key($owner_list);
             $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
-
             $data = array(
                 'inspectionData' => $inspectionData,
                 'companyList' => $companyList,
@@ -529,8 +526,8 @@ class Monthly_Controller extends Controller
                 'editOwner_id' => $editOwner_id,
                 'owner_engineer_list' => $owner_engineer_list,
                 'EPC_list' => $EPC_list,
-                'projectList' => $projectList,
                 'risk_rating' => $risk_rating,
+                'projectList' => $projectList,
                 'inspection_category' => $inspection_category,
                 'dropmonthlystatus' => MONTH_STATUS,
                 'getItemdatas' => $getItemdatas,
@@ -815,7 +812,7 @@ class Monthly_Controller extends Controller
             return redirect(admin_url('monthly_inspection/atar'));
         }
     }
-     public function saveCADetails(Request $request)
+    public function saveCADetails(Request $request)
     {
         $id = $request->insp_item_auto_id;
         $Permission=PERMIS;
@@ -887,7 +884,7 @@ class Monthly_Controller extends Controller
             Mail::to($officer_email)->queue(new InspectionCAemail($details));
             // Notification
             $notfid = $id;
-            $message = 'Inspector has been waiting to approve';
+            $message = 'Inspection has been waiting to approve';
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -895,13 +892,13 @@ class Monthly_Controller extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
-                                      'message' => getUsername($details['insp_assigner_id']) . ' has been Done CA  and'  . 'ATAR has been Waiting For Approver approval',
+                    'message' => getUsername($details['insp_assigner_id']) . ' has been Done CA  and '  . 'ATAR has been Waiting For Approver approval',
                     'icon' => $img,
                     'module' => 2,
                     'style' => 'font-size: 1rem;'
                 )),
                 'web_link' => admin_url('monthly_inspection/atar_view/' . encryptId($notfid)),
-                'assigned_user' =>  $assigned_user,
+                'assigned_user' =>  $assigned_user, 
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
@@ -974,7 +971,7 @@ class Monthly_Controller extends Controller
                     'insp_hsse_es_appr_rej_desc' => $inspectiondata->insp_hsse_es_appr_rej_desc,
                     'insp_app_status' => $inspectiondata->insp_app_status,
                 ];
-                $officer_email = getUseremail([$details['insp_reporter_id']]);
+                $officer_email = getUseremail([$details['insp_reporter_id'], $details['insp_assigner_id']]);
                 Mail::to($officer_email)->queue(new InspectionApprovalmail($details));
                 // Notification
                 $notfid = $id;
@@ -983,7 +980,7 @@ class Monthly_Controller extends Controller
                 } else {
                     $message = 'Inspector has been "Rejected"';
                 }
-                $notificationMessage = getUsername($inspectiondata->insp_hsse_es_id) . ' has ';
+                $notificationMessage = 'Inspection ATAR has been ';
                 if ($details['insp_app_status'] == 3) {
                     $notificationMessage .= 'Approved and Closed';
                 } else {
@@ -1002,7 +999,7 @@ class Monthly_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('monthly_inspection/atar_view/' . encryptId($notfid)),
-                    'assigned_user' =>[$details['insp_reporter_id']],
+                    'assigned_user' => implode(',', [$details['insp_reporter_id'], $details['insp_assigner_id']]),
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -1044,7 +1041,7 @@ class Monthly_Controller extends Controller
             ->where('fk_insp_main_id', $insId)
             ->where('insp_file_type', '1')
             ->where('insp_attach_status', 'Y');
-        // dd($evidenceQuery);
+            // dd($evidenceQuery);
         $evidenceImages = $evidenceQuery->get();
         $formattedData = [];
         foreach ($evidenceImages as $image) {
@@ -1100,7 +1097,7 @@ class Monthly_Controller extends Controller
                             //     $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>-</span>";
                             // }
                             // return $text;
-                            return $text;
+                          return $text;
                         })
                         ->addColumn('insp_report_datetime', function ($row) {
                             return Displaydatetimeformat($row->insp_report_datetime);
@@ -1141,8 +1138,8 @@ class Monthly_Controller extends Controller
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-        $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
         $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
+        $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
         $status_drop = [
             '' => 'Select Status',
             '1' => 'Waiting for CA Assign',
@@ -1207,12 +1204,8 @@ class Monthly_Controller extends Controller
                 '0' => 'Yes',
                 '1' => 'No',
             ];
-            // $projectList = [
-            //     '1' => '1100MWac AHK Solar PV Independent Power Plant',
-            // ];
             $risk_ratingdropdown = $risk_rating;
             $risk_name = $risk_rating[$insAtarData->insp_supervisor_risk_id] ?? '';
-            // $insAtarData->insp_project_id = isset($projectList['1']) ? $projectList['1'] : '';
             $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
             $obslogstatus = $this->MonthlyEscalation_log->selectOne($insp_item_auto_id);
             $obscastatus = $this->MonthlyAction_log->selectOne($insp_item_auto_id);
@@ -1245,8 +1238,10 @@ class Monthly_Controller extends Controller
                 'user_id' => $user_id,
                 'user_type' => $user_type,
                 'user_des' => $user_des,
+                'user' => $user,
                 'approver_ids' => $approver_ids,
             );
+            // dd($data);
             return view('inspection.monthly_inspection.atarview', $data);
         } catch (Exception $error) {
             dd($error);
@@ -1353,7 +1348,7 @@ class Monthly_Controller extends Controller
     public function exportExcel(Request $request)
     {
         try {
-            $allData = $this->inspection->master_projectexportdata();
+            $allData = $this->inspection->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -1400,7 +1395,7 @@ class Monthly_Controller extends Controller
     public function exportPdf(Request $request)
     {
         try {
-            $allData = $this->inspection->master_projectexportdata();
+            $allData = $this->inspection->exportdata();
 
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');

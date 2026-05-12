@@ -37,6 +37,9 @@ class Carbon_Production_Controller extends Controller
                         ->addColumn('created_date', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
+                        ->addColumn('year', function ($row) {
+                            return getFinancialYear($row->year);
+                        })
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
@@ -47,7 +50,7 @@ class Carbon_Production_Controller extends Controller
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'created_date'])
+                        ->rawColumns(['action', 'created_date','year'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -241,7 +244,7 @@ class Carbon_Production_Controller extends Controller
                 $export[] =  $i;
                 $export[] =  $data->country;
                 $export[] =  $data->location;
-                $export[] =  $data->year;
+                $export[] =  getFinancialYear($data->year);
                 $export[] =  $data->production;
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;

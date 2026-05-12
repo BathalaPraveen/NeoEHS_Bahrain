@@ -589,7 +589,7 @@ class Ptw_General extends Controller
                 'precaution_status_drop' => $precaution_status_drop,
 
                 'ptw_general_main' => $ptw_general_main,
-                'itemsByPrecaution'     => $items,
+                'itemsByPrecaution'     => $items,                // ✅ FIXED
                 'imagesByPrecaution'    => $ptw_gen_evidences,
                 'ptw_gen_img_work' => $ptw_gen_img_work,
                 'ptw_gen_img_oth' => $ptw_gen_img_oth,
@@ -1191,9 +1191,7 @@ class Ptw_General extends Controller
                 __('common.status'),
             ];
             $i = 1;
-            // dd($allData);
             foreach ($allData as $data) {
-                
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->ptw_unique_id;
@@ -1207,7 +1205,6 @@ class Ptw_General extends Controller
                 $export[] =  strip_tags($PTW_STATUS[$data->ptw_app_status]);
                 $exportData[] = $export;
                 $i++;
-
             }
             $writer = SimpleExcelWriter::streamDownload('PTW General List.xlsx')
                 ->addHeader($header)

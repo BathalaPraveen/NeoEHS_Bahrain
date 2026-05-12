@@ -388,13 +388,14 @@
                                                                                     Attachments</th>
                                                                             </tr>
                                                                         </thead>
+                                                              
+                                                          
                                                                         <tbody>
-                                                                            {{-- @dd($image); --}}
                                                                             @foreach ($log_data as $index => $log)
                                                                                 @php
-                                                                                    $matchingFiles = $image->where(
+                                                                                     $matchingFiles = $image->where(
                                                                                         'audit_ca_log_id',
-                                                                                        $log->ca_log_id,
+                                                                                        $log->ca_log_id
                                                                                     );
                                                                                     $rowSpan = max(
                                                                                         1,
@@ -943,7 +944,7 @@
                     }
                 },
                 messages: {
-                     assigner_desc: {
+                    assigner_desc: {
                         required: "Description is Required",
                         minlength: "Description must be at least 3 characters",
                         maxlength: "{{ __('Maximum 255 characters allowed') }}"

@@ -97,7 +97,7 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                     <label class="form-label">Month</label>
+                                                     <label class="form-label require">Month</label>
                                                     <input type="text" name="monthPicker" id="monthPicker"
                                                         class="form-control" value="{{ $carbonusagedatas->month }}"
                                                         placeholder="Select Month">

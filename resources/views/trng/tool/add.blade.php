@@ -439,7 +439,6 @@
             e.preventDefault();
             location.reload();
         });
-
     });
     $(document).ready(function() {
 
@@ -496,7 +495,6 @@
 
     });
 
-
     $(document).on('change', '.employee_name', function() {
 
         let employee = $(this).val();
@@ -523,20 +521,6 @@
             }
         });
     });
-
-    function addVisitorRowRules($row) {
-        $row.find('input[name^="vst_name"]').rules("add", {
-            required: true,
-            minlength: 3,
-            normalizer: function(value) {
-                return $.trim(value);
-            },
-            messages: {
-                required: "Enter Employee Name",
-                minlength: "Minimum 3 characters"
-            }
-        });
-    }
 
 
     $(document).on('click', '.addPersonInter', function() {
@@ -801,17 +785,9 @@
                 Object.assign(rules, {
                     tr_title: {
                         required: true,
-                        minlength: 3,
-                        normalizer: function(value) {
-                            return $.trim(value);
-                        },
                     },
                     tr_conducted_by: {
                         required: true,
-                        minlength: 3,
-                        normalizer: function(value) {
-                            return $.trim(value);
-                        },
                     },
                     start_date: {
                         required: true
@@ -825,24 +801,17 @@
                     end_time: {
                         required: true,
                         greaterThanStartTime: true
+
                     },
                     tr_venue_desc: {
                         required: true,
-                        minlength: 3,
-                      normalizer: function(value) {
-                            return $.trim(value);
-                        },                    }
+                        minlength: 5
+                    }
                 });
 
                 Object.assign(messages, {
-                    tr_title: {
-                        required: "Enter Meeting Title",
-                        minlength: "Minimum 3 characters"
-                    },
-                    tr_conducted_by: {
-                        required: "Enter Faculty Name",
-                        minlength: "Minimum 3 characters"
-                    },
+                    tr_title: "Enter Meeting Title",
+                    tr_conducted_by: "Enter Faculty Name",
                     start_date: "Select Start Date",
                     end_date: "Select End Date",
                     start_time: "Select Start Time",
@@ -850,10 +819,7 @@
                         required: "Select End Time",
                         greaterThanStartTime: "End Date/Time must be greater than Start Date/Time"
                     },
-                    tr_venue_desc: {
-                        required: "Enter Venue",
-                        minlength: "Minimum 3 characters"
-                    }
+                    tr_venue_desc: "Enter Venue"
                 });
             }
 
@@ -902,11 +868,9 @@
                 $(this).find('input[name^="vst_name"]').rules('add', {
                     required: true,
                     minlength: 3,
-                      normalizer: function(value) {
-                            return $.trim(value);
-                        },                    messages: {
+                    messages: {
                         required: "Enter Employee Name",
-                        minlength: "Minimum 3 characters",
+                        minlength: "Minimum 3 characters"
                     }
                 });
             });
@@ -934,7 +898,7 @@
 
             if ($('#trainingadd').valid()) {
                 $('#action_type').val(0);
-                showSwal(this, document.getElementById('trainingadd'));
+                $('#trainingadd').submit();
             }
         });
 

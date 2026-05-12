@@ -676,7 +676,7 @@
                 Object.assign(messages, {
                     vst_conducted_by: {
                         required: "Enter Induction Conducted By",
-                        minlength: "Minimum 3 characters",
+                        minlength: "Minimum 3 characters"
 
                     },
                     start_date: {
@@ -693,19 +693,18 @@
                     },
                     vst_venue_desc: {
                         required: "Enter Venue Description",
-                        minlength: "Minimum 3 characters",
+                        minlength: "Minimum 3 characters"
 
 
                     },
                     vst_induction_desc: {
                         required: "Enter Induction Description",
-                        minlength: "Minimum 3 characters",
+                        minlength: "Minimum 3 characters"
 
 
                     }
                 });
             }
-
             validator.settings.rules = rules;
             validator.settings.messages = messages;
 
@@ -720,10 +719,11 @@
                         },
                         messages: {
                             required: "Visitor Name is required",
-                            minlength: "Minimum 3 characters",
+                            minlength: "Minimum 3 characters"
                         }
                     });
                 });
+
                 $('input[name^="signatureUploaded"]').each(function() {
                     $(this).rules("remove");
 
@@ -767,11 +767,11 @@
                         $(this).rules("add", {
                             required: true,
                             minlength: 3,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
                             messages: {
-                                required: "Enter Remarks",
-                                normalizer: function(value) {
-                                    return $.trim(value);
-                                },
+                                required: "Enter Remarks"
                             }
                         });
                     }

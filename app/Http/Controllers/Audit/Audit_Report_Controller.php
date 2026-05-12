@@ -32,7 +32,6 @@ use App\Mail\Audit\AuditAtarEmail;
 use App\Mail\Audit\AuditHodApproval;
 use App\Mail\Audit\AuditPlantHeadApproval;
 use App\Models\Admin\Master\Company;
-use Spatie\Permission\Models\Permission;
 
 class Audit_Report_Controller extends Controller
 {
@@ -273,23 +272,26 @@ class Audit_Report_Controller extends Controller
             $Permission=PERMIS;
             $verifierrole = $Permission['verifier'];
             $verifiers = getVerifiers($verifierrole);// returns array of objects or IDs
-
-            $verifier_ids = array_map(function ($verifiers) {
-                    return is_object($verifiers) ? $verifiers->user_id : $verifiers;
-                }, $verifiers);
             $dept_head_role = ROLE_DEPT_HEAD;
             $dept_id = $AuditReportData->audit_dept_id;
             $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
             $Department_head_ids = array_map(function ($head) {
                 return is_object($head) ? $head->user_id : $head;
             }, $heads);
+            $verifier_ids = array_map(function ($verifiers) {
+                    return is_object($verifiers) ? $verifiers->user_id : $verifiers;
+                }, $verifiers);
+
             $Auditfkid = $AuditReportData->audit_fk_id;
             $AuditPlanData = $this->audit_plan->find($Auditfkid);
+
             $approverrole = $Permission['approve'];
             $approvers = getApprovers($approverrole);
             $approver_ids = array_map(function ($approvers) {
                 return $approvers->user_id;
             }, $approvers);
+
+
             $Aupprovar_type_id = $AuditPlanData->audit_reporter_type_id ?? '';
             $AuditorApprovalDetails = $this->auditapproval_log->getapprovaldata($audit_plan_auto_id);
             $CaDetails = $this->atar->getplanautodata($audit_plan_auto_id);
@@ -416,7 +418,7 @@ class Audit_Report_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
         }
     }
-    public function getAuditreport(Request $request)
+        public function getAuditreport(Request $request)
     {
         try {
             $user_id = Auth::id();
@@ -472,7 +474,7 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_role' => $user_role,
                     'updated_by' => Auth::id(),
                 ];
-
+                  
 
                     $verifierrole = $Permission['verifier'];
                     $verifiers = getVerifiers($verifierrole); // returns array of objects or IDs
@@ -554,7 +556,7 @@ class Audit_Report_Controller extends Controller
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
-     public function getAuditreport_edit(Request $request)
+    public function getAuditreport_edit(Request $request)
     {
         try {
             $req_ca = $request->input('checkaccOptin', '2');
@@ -610,8 +612,6 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_role' => $user_role,
                 ];
                 $verifierrole = $Permission['verifier'];
-                // dd($verifierrole);
-                // $dept_id = $request['audit_dept_id'];
                 $verifiers = getVerifiers($verifierrole); // returns array of objects or IDs
                 $verifier_ids = array_map(function ($verifiers) {
                     return is_object($verifiers) ? $verifiers->user_id : $verifiers;
@@ -700,7 +700,7 @@ class Audit_Report_Controller extends Controller
     public function saveStatus(Request $request)
     {
         $id = $request->audit_plan_auto_id;
-
+       
         $audit_fk_id = $request->audit_fk_id;
         try {
             $rules = [
@@ -983,10 +983,9 @@ class Audit_Report_Controller extends Controller
                     return $approvers->user_id;
                 }, $approvers);
 
-
                 $notid = $details['fk_audit_plan_id'];
                 if ($request->approve == "Approve") {
-                    $message = 'Audit plan has been Approved by the Verifier, Waiting For Approver  Approval. Details are as follows:';
+                    $message = 'Audit plan has been Approved by the Verifier, Waiting For Approver Approval. Details are as follows:';
                     $assigned_user = implode(',', $approver_ids);
                 } else {
                     $message = 'Audit Plan has been Rejected by the Verifier, Details are as follows:';
@@ -1029,7 +1028,7 @@ class Audit_Report_Controller extends Controller
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
-   public function savePlantHeadApprove(Request $request)
+    public function savePlantHeadApprove(Request $request)
     {
         $id = $request->audit_plan_auto_id;
         $audit_fk_id = $request->audit_fk_id;

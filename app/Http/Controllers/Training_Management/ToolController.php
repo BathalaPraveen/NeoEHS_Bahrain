@@ -202,6 +202,9 @@ class ToolController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+
+
+
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -341,7 +344,7 @@ class ToolController extends Controller
 
                     $message = 'New ToolBox Talk Meeting has been Updated';
 
-                    $img = url('public/assets/images/notifcation.png');
+                    $img = asset('assets/images/notifcation.png');
 
                     $notificationData = [
                         'notification_type'   => 1,
@@ -480,7 +483,7 @@ class ToolController extends Controller
 
             $data = $this->tool->where('tr_auto_id', $id)->first();
             $this->tool_employee->updateTrainingEmployees($data);
-                $notfid = $data['tr_auto_id'];
+            $notfid = $data['tr_auto_id'];
 
             if ($request->action_type != 0) {
 
@@ -1129,7 +1132,7 @@ class ToolController extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Other Employee Details",
+                'pagetitle' => "ToolBox Talk Meeting Other Employee Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -1145,7 +1148,7 @@ class ToolController extends Controller
             $view = view('trng.tool.assignee_other_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "ToolBox Talk Meeting.pdf";
+            $filename = "Other Employee Details.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

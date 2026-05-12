@@ -1134,7 +1134,7 @@ class Ptw_Night_Permit extends Controller
                 'Applied Date & Time',
                 'Reviewed By',
                 'Reviewed Date & Time',
-                'Reviewed By',
+                'Approved By',
                 "Approved Date & Time",
                 __('common.status'),
             ];
@@ -1149,7 +1149,7 @@ class Ptw_Night_Permit extends Controller
                 $export[] =  $data->reviewed_by;
                 $export[] =  $data->ptw_review_datetime;
                 $export[] =  $data->approved_by;
-                $export[] = Displaydatetimeformat($data->ptw_approve_datetime);
+                $export[] =  Displaydatetimeformat($data->ptw_approve_datetime);
                 $export[] =  strip_tags($PTW_STATUS[$data->ptw_app_status]);
                 $exportData[] = $export;
                 $i++;

@@ -287,12 +287,12 @@
                                         </div>
 
                                     </div>
-                                    <div class="row card-bottom d-flex">
-                                        <div class="col-12 mb-3 text-end text-center">
+                                    <div class="row card-bottom d-flex ">
+                                        <div class="col-12 mb-3 text-center">
                                             <hr>
+
                                             <x-button-submit></x-button-submit>
                                             <x-button-reset class=""></x-button-reset>
-
                                         </div>
                                     </div>
 

@@ -83,7 +83,7 @@
         firstTh.removeClass('sorting_asc');
     });
 
-
+   
 
     $(function() {
         var table = $('.datatable-list').DataTable({
@@ -122,9 +122,9 @@
                     d.dashboard_unit = "{{ request('unit_id') }}";
                     d.dashboard_dept = "{{ request('department_id') }}";
                     d.dashboard_start_date = "{{ request('dashboard_start_date') }}";
-                    d.dashboard_end_date = "{{ request('dashboard_end_date') }}";
+                    d.dashboard_end_date = "{{ request('dashboard_end_date') }}";    
                                          d.draft = "{{ request('draft') }}";
-
+             
 
                 }
             },
@@ -149,13 +149,13 @@
                     data: 'signature_uploaded',
                     name: 'signature_uploaded',
                 },
-
+               
                 {
                     data: 'attendence_status',
                     name: 'attendence_status',
                 },
 
-
+               
 
             ],
             language: {
@@ -190,7 +190,7 @@
                                 dashboard_end_date = "{{ request('dashboard_end_date') }}";
                                                                 draft = "{{ request('draft') }}";
 
-
+                                                            
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
                                 window.location.href =
@@ -204,7 +204,7 @@
                                                                        '&draft=' + draft +
 
                                     '&dashboard_end_date=' + dashboard_end_date;
-
+                                                                     
 
                             }
                         },
@@ -221,7 +221,7 @@
                                 dashboard_end_date = "{{ request('dashboard_end_date') }}";
                                                                 draft = "{{ request('draft') }}";
 
-
+                                                            
 
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
@@ -236,7 +236,7 @@
                                                                        '&draft=' + draft +
 
                                     '&dashboard_end_date=' + dashboard_end_date;
-
+                                                                    
                             }
                         },
                     ]

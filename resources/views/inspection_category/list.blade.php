@@ -103,7 +103,7 @@
                                accept="image/*" class="form-control">
                     </div>
 
-                    <div class="text-end">
+                    <div class="text-center">
                         <x-button-submit />
                         <!-- <x-button-reset /> -->
                     </div>
@@ -158,7 +158,7 @@
                                id="existing_image">
                     </div>
 
-                    <div class="text-end">
+                    <div class="text-center">
                         <x-button-submit />
                     </div>
                 </form>

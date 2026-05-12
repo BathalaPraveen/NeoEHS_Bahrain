@@ -24,6 +24,7 @@ class FishboneAnalysis extends Controller
  public function fishbonepage(Request $request)
     {
         try {
+           
             return view('admin.incident.fishbone.analysis');
         } catch (Exception $ex) {
             report($ex);
@@ -101,5 +102,5 @@ class FishboneAnalysis extends Controller
             return redirect(admin_url('incident/fishbone'));
         }
     }
-
+   
 }

@@ -20,7 +20,7 @@
             <tr>
                 @php
                
-                $trng_status_label = config('trng_status_label');
+               $trng_status_label = config('trng_status_label');
 
                 $current_date = now()->toDateString();
                 $start_date   = $value->tr_start_date;

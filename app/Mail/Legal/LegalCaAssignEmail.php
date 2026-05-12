@@ -28,7 +28,6 @@ class LegalCaAssignEmail extends Mailable implements ShouldQueue
     /**
      * Get the message envelope.
      */
-
     public function envelope(): Envelope
     {
         $subject = ($this->details['APPorREJ'] == 1)
@@ -37,6 +36,7 @@ class LegalCaAssignEmail extends Mailable implements ShouldQueue
 
         return new Envelope(subject: $subject);
     }
+
     /**
      * Get the message content definition.
      */

@@ -155,7 +155,7 @@ $(document).ready(function () {
         },
         errorElement: 'span',
         errorClass: 'invalid-feedback',
-         errorElement: 'span',
+        errorElement: 'span',
          errorPlacement: function (error, element) {
             error.addClass('invalid-feedback');
             
@@ -212,7 +212,7 @@ $(document).ready(function () {
 
                         <input type="hidden" name="sub_cat_id[${id}]">
                     </div>
-                      <button type="button" class="btn btn-danger delete-subcat" style="height: 38px;">
+                     <button type="button" class="btn btn-danger delete-subcat" style="height: 38px;">
                 <i class="fa fa-trash"></i>
             </button>
                 </div>

@@ -588,35 +588,6 @@ class Safety_Ppe_Master_Controller extends Controller
         return response()->json($subcategory);
     }
 
-    public function Uniquecheck(Request $request)
-    {
-        if ($request->ajax()) {
-
-            $company_name = $request->company_name;
-            $id = $request->id;
-
-            if (empty($id)) {
-
-                // Add mode
-                $exists = $this->supplier
-                    ->where('company_name', $company_name)
-                    ->exists();
-
-            } else {
-
-                // Edit mode
-                $id = decryptId($id);
-
-                $exists = $this->supplier
-                    ->where('company_name', $company_name)
-                    ->where('id', '!=', $id)
-                    ->exists();
-            }
-
-            return response()->json(!$exists);
-        }
-    }
-
     public function equipment_store(Request $request)
     {
         try {
@@ -722,6 +693,34 @@ class Safety_Ppe_Master_Controller extends Controller
         }
     }
 
+     public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $company_name = $request->company_name;
+            $id = $request->id;
+
+            if (empty($id)) {
+
+                // Add mode
+                $exists = $this->supplier
+                    ->where('company_name', $company_name)
+                    ->exists();
+
+            } else {
+
+                // Edit mode
+                $id = decryptId($id);
+
+                $exists = $this->supplier
+                    ->where('company_name', $company_name)
+                    ->where('id', '!=', $id)
+                    ->exists();
+            }
+
+            return response()->json(!$exists);
+        }
+    }
     public function update_delete(Request $request)
     {
         try {
@@ -837,7 +836,6 @@ class Safety_Ppe_Master_Controller extends Controller
     {
         try {
             $id = $request->id;
-
             $rules = [
                 'company_name' => 'required',
             ];
@@ -853,7 +851,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return redirect(admin_url('safety/ppe/supplier'));
         } catch (Exception $ex) {
             report($ex);
-            dd($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
             return redirect(admin_url('safety/ppe/supplier'));
         }
@@ -961,7 +958,7 @@ class Safety_Ppe_Master_Controller extends Controller
         }
     }
 
-    public function CatUniquecheck(Request $request)
+     public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $category = $request->category;

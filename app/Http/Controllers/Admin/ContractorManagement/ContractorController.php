@@ -85,7 +85,7 @@ class ContractorController extends Controller
                                         <i class="fa-solid fa-user-check" style="color:green;"></i>
                                         </a>';
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->user_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                                 return $btn;
                             }
 
@@ -469,7 +469,7 @@ class ContractorController extends Controller
             return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
         }
     }
-    public function deleteall(Request $request)
+   public function deleteall(Request $request)
     {
         try {
             $id = decryptId($request->id);

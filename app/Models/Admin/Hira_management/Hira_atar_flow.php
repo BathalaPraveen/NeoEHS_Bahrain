@@ -84,6 +84,7 @@ class Hira_atar_flow extends Model
             ATAR_FLOW_HIRA . '.atar_final_tar_date_time',
             ATAR_FLOW_HIRA . '.atar_app_status',
             ATAR_FLOW_HIRA . '.atar_assign_hod_date',
+            ATAR_FLOW_HIRA . '.atar_hsse_date',
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
             DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
@@ -438,6 +439,7 @@ class Hira_atar_flow extends Model
  public function hirastatus($id)
  {
     $request = request();
+    // dd(   $request );
     $user_id = Auth::id();
     $atar_hsse_type_id = getUserRoleId($user_id)[0] ?? null;
     $atar_hsse_id      = $user_id;
@@ -483,7 +485,7 @@ class Hira_atar_flow extends Model
         'atar_hsse_type_id'         => $atar_hsse_type_id ?? null,
         'atar_hsse_id'              => $atar_hsse_id ?? null,
         'atar_hsse_descr'           => $request->assigner_desc ?? null,
-        'atar_hsse_date'            => $request->atar_hsse_date ? DBdateformat($request->atar_hsse_date) : null,
+        'atar_hsse_date'            => $request->atar_assigner_target_date ? DBdateformat($request->atar_assigner_target_date) : null,
         'atar_app_status'           => $stat ?? null,
         'atar_assign_hod_type_id'   => $hodDatasGroupId ?? null,
         'atar_assign_hod_id'        => $unitDatasId ?? null,
@@ -722,7 +724,8 @@ class Hira_atar_flow extends Model
             ];
         }
 
-   public function cronstatus($taskDetails)
+
+ public function cronstatus($taskDetails)
     {
         $currentDate = todayDbdate();
         $caid = $taskDetails['atar_auto_id'];

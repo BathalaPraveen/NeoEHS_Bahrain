@@ -262,6 +262,7 @@
 
     $(document).ready(function() {
 
+
         function toggleFields() {
             var uomValue = $('#uom').val();
 
@@ -272,7 +273,7 @@
             // $('#gj_value').rules('remove', 'required');
             // $('#usd_value').rules('remove', 'required');
 
-            if (uomValue == '6') {
+            if (uomValue == '9') {
                 $('.mt-gj-field').show();
                 $('.usd-field').hide();
 
@@ -290,7 +291,7 @@
                 // 	},
                 // });
 
-            } else if (uomValue == '4') {
+            } else if (uomValue == '5') {
                 $('.usd-field').show();
                 $('.mt-gj-field').hide();
 
@@ -354,10 +355,33 @@
                 location: {
                     required: true
                 },
-                particular: {
+                 particular: {
                     required: true,
                     noInitialSpaces: true,
-                    minlength: 3
+                    remote: {
+                        url: "{{ admin_url('carbon/particular/unique') }}",
+                        type: "post",
+                        data: {
+                            subcategorydata: function() {
+                                return $('#subcategorydata').val(); // FIXED: Use specific selector instead of $(this)
+                            },
+                            category: function() {
+                                return $('#category').val();
+                            },
+                            subcategory: function() {
+                                return $('#subcategory').val();
+                            },
+                            particular: function() {
+                                return $('#particular').val();
+                            },
+                            id: function() {
+                                return $('#id').val();
+                            },
+
+
+                            _token: "{{ csrf_token() }}"
+                        }
+                    }
                 },
                 uom: {
                     required: true
@@ -411,7 +435,9 @@
                 },
                 particular: {
                     required: "Particular name is required",
-                    minlength: "Minimum 3 characters required"
+                    minlength: "Minimum 3 characters required",
+                    remote: "Particular already exists"
+
                 },
                 uom: {
                     required: "UOM is required"

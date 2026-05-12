@@ -107,7 +107,7 @@ class Ptw_Lwt extends Controller
         $this->ptw->store($data);
 
         return redirect(admin_url('ptw/lwt_list'))
-            ->with('success', 'lwt created successfully');
+            ->with('success', 'LWP created successfully');
     }
 
 
@@ -219,7 +219,7 @@ class Ptw_Lwt extends Controller
         ]);
 
         return redirect(admin_url('ptw/lwt_list'))
-            ->with('success', 'LWT updated successfully');
+            ->with('success', 'LWP updated successfully');
     }
 
     /* =========================

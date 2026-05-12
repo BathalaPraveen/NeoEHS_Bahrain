@@ -1,30 +1,38 @@
 @extends('admin.layouts.layout')
 @section('title', 'Dashboard')
 @section('pageurl', admin_url('dashboard'))
+
 @section('content')
 @push('style')
 <style>
     .page {
         min-height: 0 !important;
     }
+
     .row {
         --bs-gutter-x: 2rem !important;
     }
+
     .me-2 {
         margin-right: 1rem !important;
     }
+
     .card {
         margin-block-end: 0.5rem !important;
     }
+
     .card-dashboard .card-body {
         padding: 25px;
     }
+
     .count-value {
         font-size: 15px;
     }
+
     .mb-0 {
         font-size: 18px;
     }
+
     .widgets-icons {
         display: flex;
         align-items: center;
@@ -33,9 +41,11 @@
         height: 40px;
         border-radius: 50%;
     }
+
     .widgets-icons i {
         font-size: 40px;
     }
+
     .card-dashboard-1,
     .card-dashboard-2,
     .card-dashboard-3,
@@ -49,9 +59,11 @@
         overflow: hidden;
         background: white;
     }
+
     .custom-shadow {
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6) !important;
     }
+
     #LoadOpenCounts,
     #uaucopenclose,
     #statusplan,
@@ -75,6 +87,7 @@
 @endpush
 <div class="main-content app-content">
     <div class="container-fluid">
+
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <div class="">
                 <nav aria-label="breadcrumb">
@@ -87,14 +100,18 @@
                     </ol>
                 </nav>
             </div>
+
         </div>
+
         <div class="card mainCard border-top border-0 border-4 border-primary">
             <div class="card-header">
                 <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
                     <h5 class="card-title mb-0">Admin Dashboard</h5>
+
                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                 </div>
             </div>
+
             <div id="search" class="collapse">
                 <form action="" id="formsearch">
                     <div class="card-body">
@@ -133,12 +150,14 @@
                                         <option value="">Select Department Name</option>
                                     </select>
                                 </div>
+
                                 <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                     <button type="submit" class="btn search-btn" id="searchBtn">
                                         Search
                                     </button>
                                     <x-button-reset class="ms-1"></x-button-reset>
                                 </div>
+
                             </div>
                         </div>
                     </div>
@@ -147,10 +166,13 @@
             </div>
         </div>
     </div>
+
     <div class="col-md-12 mb-3 p-2">
         <div class="card radius-10 p-2">
             <div class="card-body">
                 <div class="row">
+
+
                     <!--Inspection-->
                     <div class="col col-md-4 observation_status" style="cursor: pointer;">
                         <div class="card card-dashboard-1 radius-10 p-2 custom-shadow">
@@ -162,6 +184,7 @@
                                         </h4>
                                         <p class="my-1 count-value text-black" id="observation_pending_count">
                                             Pending - 0</p>
+
                                     </div>
                                     <div class="widgets-icons text-white ms-auto rounded-1 d-flex align-items-center justify-content-center"
                                         style="background: #536bf5; width: 40px; height: 40px;">
@@ -175,6 +198,8 @@
             </div>
         </div>
     </div>
+
+
     <div class="card mainCard">
         <div class="card-header d-flex justify-content-between">
             <h5 class="card-title">Observation Dashboard</h5>
@@ -189,6 +214,7 @@
                 <div class="card-body" id="observationMonth"></div>
             </div>
         </div>
+
         <div class="col-md-4 mb-3">
             <div class="card radius-10 card-8-gradient">
                 <div class="card-header">
@@ -199,7 +225,11 @@
         </div>
     </div>
 </div>
+
+
+
 </div>
+
 @push('script')
 <script type="text/javascript">
     $(document).ready(function() {
@@ -207,6 +237,8 @@
         DisplayObservationMonthCount();
         DisplayObservationStatusCount();
     });
+
+
     function ObservationDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "") {
         var url = "{{ admin_url('dashboard/ObservationDisplayCardDashboard') }}";
         $('#observation_total').html('Total Reported - 0');
@@ -219,11 +251,14 @@
                 unit_id: unit_id,
                 department_id: department_id,
             },
+
             cache: false,
             success: function(response) {
                 console.log(response);
+
                 if (response.Observation_status) {
                     var StatusData = response.Observation_status;
+
                     $('#observation_total').html('Total Reported - ' + (StatusData['Observation_total'] ||
                         0));
                     $('#observation_pending_count').html('Pending - ' + (StatusData['Observation_pending_count'] || 0));
@@ -234,18 +269,24 @@
             }
         });
     }
+
     // Declare globally (outside the function)
     // Declare globally (outside the function)
     let observationMonthChart = null;
+
     function DisplayObservationMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "") {
+
         var url = "{{ admin_url('dashboard/ObservationMonthCount') }}";
+
         // Clear container
         $('#observationMonth').html('');
+
         // Destroy old chart if exists
         if (observationMonthChart) {
             observationMonthChart.destroy();
             observationMonthChart = null;
         }
+
         $.ajax({
             type: 'GET',
             url: url,
@@ -257,6 +298,7 @@
             },
             dataType: 'json',
             success: function(formattedData) {
+
                 // No data case
                 if (
                     !formattedData ||
@@ -270,6 +312,7 @@
                 `);
                     return; // Stop chart creation
                 }
+
                 // Create new chart and save to global variable
                 observationMonthChart = new ApexCharts(
                     document.querySelector("#observationMonth"), {
@@ -284,9 +327,12 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
+
                                     var months = formattedData.months || [];
                                     var counts = formattedData.series[0].data || [];
+
                                     if (!months[index] || counts[index] === 0) return;
+
                                     let params = new URLSearchParams({
                                         dashboard_month: months[index],
                                         company_id: company_id,
@@ -294,8 +340,10 @@
                                         unit_id: unit_id,
                                         department_id: department_id
                                     });
+
                                     window.location.href =
                                         "{{ admin_url('observation/list') }}?" + params.toString();
+
                                 }
                             }
                         },
@@ -324,6 +372,7 @@
                         }
                     }
                 );
+
                 observationMonthChart.render();
             },
             error: function(xhr, status, error) {
@@ -332,15 +381,21 @@
             }
         });
     }
+
     let observationStatusChart = null;
+
     function DisplayObservationStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "") {
+
         $('#ObservationStatusWise').html('');
+
         if (observationStatusChart) {
             observationStatusChart.destroy();
             observationStatusChart = null;
         }
+
         var url = "{{ admin_url('dashboard/Observationstatus') }}";
         $('#ObservationStatusWise').html('');
+
         $.ajax({
             type: 'GET',
             url: url,
@@ -372,9 +427,12 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         var index = config.dataPointIndex;
                                         if (index < 0) return;
+
                                         var statusArray = formattedData.status || [];
                                         var seriesArray = formattedData.series || [];
+
                                         if (!statusArray[index] || seriesArray[index] === 0) return;
+
                                         let params = new URLSearchParams({
                                             dashboard_obsstatus:statusArray[index],
                                             company_id: company_id,
@@ -382,8 +440,10 @@
                                             unit_id: unit_id,
                                             department_id: department_id
                                         });
+
                                         window.location.href =
                                             "{{ admin_url('observation/list') }}?" + params.toString();
+
                                     }
                                 }
                             },
@@ -419,7 +479,9 @@
                             }
                         }
                     );
+
                     observationStatusChart.render();
+
                 }
             },
             error: function(xhr, status, error) {
@@ -428,6 +490,8 @@
             }
         });
     }
+
+
     $(document).on('change', '#company_id', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -504,46 +568,64 @@
             $('#department_id').trigger('change');
         }
     });
+
     // filter dashboard
+
     function filterDashboard() {
+
         let company_id = $("#company_id").val();
         let location_id = $("#location_id").val();
         let department_id = $('#department_id').val();
         let unit_id = $('#unit_id').val();
+
         // Observation
         ObservationDisplayDashboardCount(company_id, location_id, unit_id, department_id);
         DisplayObservationMonthCount(company_id, location_id, unit_id, department_id);
         DisplayObservationStatusCount(company_id, location_id, unit_id, department_id);
+
     }
+
     $('#formsearch').submit(function(e) {
         e.preventDefault();
         filterDashboard();
     });
+
     $(document).on('click', '#resetform', function() {
+
         $('#formsearch .select2').val(null).trigger('change');
+
         $('#formsearch .date-reset').val('').trigger('change');
+
         $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
+
         filterDashboard();
     });
+
+
     function cardRedirectUrl(value) {
+
         let company_id = $('#company_id').val();
         let unit_id = $('#unit_id').val();
         let department_id = $('#department_id').val();
         let location_id = $('#location_id').val();
+
         let form = $('<form>', {
             method: 'POST',
             action: value,
         });
+
         form.append($('<input>', {
             type: 'hidden',
             name: '_token',
             value: "{{ csrf_token() }}"
         }));
+
         // form.append($('<input>', {
         //     type: 'hidden',
         //     name: chart_type,
         //     value: id
         // }));
+
         form.append($('<input>', {
             type: 'hidden',
             name: 'company_id',
@@ -564,9 +646,11 @@
             name: 'unit_id',
             value: unit_id
         }));
+
         $('body').append(form);
         form.submit();
     }
+
     function redirectchartUrl(chart_type, id, url, inspection_type = null) {
         let company_id = $('#company_id').val();
         let unit_id = $('#unit_id').val();
@@ -576,16 +660,19 @@
             method: 'POST',
             action: url,
         });
+
         form.append($('<input>', {
             type: 'hidden',
             name: '_token',
             value: "{{ csrf_token() }}"
         }));
+
         form.append($('<input>', {
             type: 'hidden',
             name: chart_type,
             value: id
         }));
+
         form.append($('<input>', {
             type: 'hidden',
             name: 'company_id',
@@ -611,9 +698,12 @@
             name: 'type_id',
             value: type_id
         }));
+
+
         $('body').append(form);
         form.submit();
     }
+
     // observation
     $('.observation_status').on('click', function() {
         var url = "{{ admin_url('observation/list') }}";
@@ -621,4 +711,5 @@
     });
 </script>
 @endpush
+
 @endsection

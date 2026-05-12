@@ -87,7 +87,7 @@
                             </div>
 
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -111,7 +111,7 @@
                             <label class="form-label require">Maintenance Type</label>
                             <input type="text" name="edit_maintenance_type" id="edit_maintenance_type" class="form-control">
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -269,14 +269,15 @@
                                     },
                                     _token: '{{ csrf_token() }}'
                                 }
-                            },
+                            }
+,
                         },
                         edit_maintenance_type: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
-                             remote: {
+                            remote: {
                                 url: "{{ admin_url('machinary/maintenance_type/unique')}}",
                                 type: 'post',
                                 data: {
@@ -288,7 +289,8 @@
                                     },
                                     _token: '{{ csrf_token() }}'
                                 }
-                            },
+                            }
+,
                         },
 
                     },

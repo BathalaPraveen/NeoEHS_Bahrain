@@ -554,19 +554,19 @@
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function (e) {
-
+    
                 $('.end_date').datepicker('setStartDate', e.date);
             });
-
+    
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function (e) {
-
+    
                 $('.start_date').datepicker('setEndDate', e.date);
             });
-
+    
         });
     </script>
 @endpush

@@ -34,7 +34,7 @@ class Spare_Parts_Model extends Model
     {
         $request = request();
         $query = $this->select('*')
-        ->where('status', 1);
+            ->where('status', 1);
         $org_total =  $query;
         $org_total_counts = $org_total->count();
         $data_count = $query;
@@ -51,7 +51,7 @@ class Spare_Parts_Model extends Model
         );
         return $datas;
     }
-      public function store()
+    public function store()
     {
         $request = request();
         $insert_array = array(
@@ -99,7 +99,7 @@ class Spare_Parts_Model extends Model
             return collect([]);
         }
     }
- public function UniqueCheck($data)
+    public function UniqueCheck($data)
     {
         return $this->where('sparepart_name',  $data)->get();
     }
@@ -110,12 +110,12 @@ class Spare_Parts_Model extends Model
             ->where('id', '!=', $id)
             ->get();
     }
- public function getcatdata($cat_id)
+    public function getcatdata($cat_id)
     {
         $issuedate = $this->where([
             ['id', '=', $cat_id],
         ])->first();
-        return $issuedate ;
+        return $issuedate;
     }
     protected static function booted()
     {

@@ -260,12 +260,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -279,7 +279,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -294,7 +294,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 1)
                 ->where('p.status', '=', 1)
@@ -309,6 +309,8 @@ class Carbon_Particular_Model extends Model
             }
 
             $data = $query->get();
+            // dd($query->toSql(), $query->getBindings());
+            // dd($data);
 
             $usageBySubcategory = $data
                 ->groupBy(function ($item) {
@@ -342,9 +344,11 @@ class Carbon_Particular_Model extends Model
                         });
                 })
                 ->toArray();
+            // dd($usageBySubcategory);
 
             return $usageBySubcategory;
         } catch (\Exception $e) {
+            dd($e);
             \Log::error('Error in getscope1data method: ' . $e->getMessage());
             return [];
         }
@@ -403,12 +407,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -422,7 +426,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -437,7 +441,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 1)
                 ->where('p.status', '=', 1)
@@ -468,7 +472,7 @@ class Carbon_Particular_Model extends Model
 
                                             foreach ($particularGroup as $item) {
                                                 if (!empty($item->month)) {
-                                                    $months[$item->month] += round($item->overall_result ?? 0);
+                                                    $months[$item->month] += round($item->overall_result ?? 0, 2);
                                                 }
                                             }
 
@@ -541,12 +545,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -560,7 +564,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -575,7 +579,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 2)
                 ->where('p.status', '=', 1)
@@ -684,12 +688,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -703,7 +707,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -718,7 +722,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 2)
                 ->where('p.status', '=', 1)
@@ -749,7 +753,7 @@ class Carbon_Particular_Model extends Model
 
                                             foreach ($particularGroup as $item) {
                                                 if (!empty($item->month)) {
-                                                    $months[$item->month] += round($item->overall_result ?? 0);
+                                                    $months[$item->month] += round($item->overall_result ?? 0,2);
                                                 }
                                             }
 
@@ -822,12 +826,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1),"%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1),"%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -841,7 +845,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -856,7 +860,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 3)
                 ->where('p.status', '=', 1)
@@ -965,12 +969,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", 1), "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(SUBSTRING_INDEX(a.from_date, " to ", -1), "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -984,7 +988,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -999,7 +1003,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 3)
                 ->where('p.status', '=', 1)
@@ -1030,7 +1034,7 @@ class Carbon_Particular_Model extends Model
 
                                             foreach ($particularGroup as $item) {
                                                 if (!empty($item->month)) {
-                                                    $months[$item->month] += round($item->overall_result ?? 0);
+                                                    $months[$item->month] += round($item->overall_result ?? 0,2);
                                                 }
                                             }
 
@@ -1117,12 +1121,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -1136,7 +1140,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -1151,7 +1155,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 1)
                 ->where('p.status', '=', 1)
@@ -1284,12 +1288,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -1303,7 +1307,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -1318,7 +1322,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 1)
                 ->where('p.status', '=', 1)
@@ -1451,12 +1455,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(a.from_date,"%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(a.from_date,"%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -1470,7 +1474,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -1485,7 +1489,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 2)
                 ->where('p.status', '=', 1)
@@ -1618,12 +1622,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -1637,7 +1641,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -1652,7 +1656,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 2)
                 ->where('p.status', '=', 1)
@@ -1785,12 +1789,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -1804,7 +1808,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -1819,7 +1823,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 3)
                 ->where('p.status', '=', 1)
@@ -1952,12 +1956,12 @@ class Carbon_Particular_Model extends Model
 
                     if (!empty($from_date_sql) && !empty($to_date_sql)) {
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") >= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") >= ?',
                             [$from_date_sql]
                         );
 
                         $join->whereRaw(
-                            'STR_TO_DATE(a.from_date, "%Y-%m-%d") <= ?',
+                            'STR_TO_DATE(a.from_date, "%d-%m-%Y") <= ?',
                             [$to_date_sql]
                         );
                     }
@@ -1971,7 +1975,7 @@ class Carbon_Particular_Model extends Model
                     $join->on('c.fk_cat_id', '=', 'p.category_id')
                         ->on('c.id', '=', 'p.subcategory_id')
                         ->where('c.trash', '=', 'NO')
-                        ->where('c.subcategory_status', '=', 1);
+                        ->where('c.subcategory_status', '=', '1');
                 })
                 ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                     $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -1986,7 +1990,7 @@ class Carbon_Particular_Model extends Model
                 ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                     $join->on('f.id', '=', 'p.state_id')
                         ->where('f.trash', '=', 'NO')
-                        ->where('f.status', '=', 1);
+                        ->where('f.status', '=', '1');
                 })
                 ->where('p.category_id', '=', 3)
                 ->where('p.status', '=', 1)
@@ -2082,7 +2086,7 @@ class Carbon_Particular_Model extends Model
             })
             ->leftJoin(CAR_SUBCAT_MAS . ' as c', function ($join) {
                 $join->on('c.id', '=', 'p.subcategory_id')
-                    ->where('c.subcategory_status', 1);
+                    ->where('c.subcategory_status', '1');
             })
             ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                 $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -2094,7 +2098,7 @@ class Carbon_Particular_Model extends Model
             })
             ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                 $join->on('f.id', '=', 'p.state_id')
-                    ->where('f.status', 1);
+                    ->where('f.status', '1');
             })
             ->where('p.status', 1)
             ->where('p.category_id', 1)
@@ -2143,7 +2147,7 @@ class Carbon_Particular_Model extends Model
         $allParticulars = DB::table(CAR_PAT_MAS . ' as p')
             ->leftJoin(CAR_SUBCAT_MAS . ' as c', function ($join) {
                 $join->on('c.id', '=', 'p.subcategory_id')
-                    ->where('c.subcategory_status', 1);
+                    ->where('c.subcategory_status', '1');
             })
             ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                 $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -2248,7 +2252,7 @@ class Carbon_Particular_Model extends Model
             })
             ->leftJoin(CAR_SUBCAT_MAS . ' as c', function ($join) {
                 $join->on('c.id', '=', 'p.subcategory_id')
-                    ->where('c.subcategory_status', 1);
+                    ->where('c.subcategory_status', '1');
             })
             ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                 $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -2260,7 +2264,7 @@ class Carbon_Particular_Model extends Model
             })
             ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                 $join->on('f.id', '=', 'p.state_id')
-                    ->where('f.status', 1);
+                    ->where('f.status', '1');
             })
             ->where('p.status', 1)
             ->where('p.category_id', 2)
@@ -2309,7 +2313,7 @@ class Carbon_Particular_Model extends Model
         $allParticulars2 = DB::table(CAR_PAT_MAS . ' as p')
             ->leftJoin(CAR_SUBCAT_MAS . ' as c', function ($join) {
                 $join->on('c.id', '=', 'p.subcategory_id')
-                    ->where('c.subcategory_status', 1);
+                    ->where('c.subcategory_status', '1');
             })
             ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                 $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -2411,7 +2415,7 @@ class Carbon_Particular_Model extends Model
             })
             ->leftJoin(CAR_SUBCAT_MAS . ' as c', function ($join) {
                 $join->on('c.id', '=', 'p.subcategory_id')
-                    ->where('c.subcategory_status', 1);
+                    ->where('c.subcategory_status', '1');
             })
             ->leftJoin(CAR_SUBDATA_MAS . ' as d', function ($join) {
                 $join->on('d.id', '=', 'p.subcategorydata_id')
@@ -2423,7 +2427,7 @@ class Carbon_Particular_Model extends Model
             })
             ->leftJoin(CAR_LOC_MAS . ' as f', function ($join) {
                 $join->on('f.id', '=', 'p.state_id')
-                    ->where('f.status', 1);
+                    ->where('f.status', '1');
             })
             ->where('p.status', 1)
             ->where('p.category_id', 3)
@@ -2468,15 +2472,15 @@ class Carbon_Particular_Model extends Model
             ->values()
             ->toArray();
 
-        if (empty($years)) {
-            $years = ['2025-2026'];
+        if (empty($scope3Years)) {
+            $scope3Years = ['2025-2026'];
         }
 
 
         $allScope3Subcategories = DB::table(CAR_PAT_MAS . ' as p')
             ->leftJoin(CAR_SUBCAT_MAS . ' as c', function ($join) {
                 $join->on('c.id', '=', 'p.subcategory_id')
-                    ->where('c.subcategory_status', 1);
+                    ->where('c.subcategory_status', '1');
             })
             ->where('p.status', 1)
             ->where('p.category_id', 3)

@@ -45,6 +45,7 @@
                                         <th>{{ __('common.sno') }}</th>
                                         <th>Induction ID</th>
                                         <th>Employee Name</th>
+                                        <!-- <th>Passport Number</th> -->
                                         <th>Unit</th>
                                         <th>Designation</th>
                                         <th>Attendance</th>

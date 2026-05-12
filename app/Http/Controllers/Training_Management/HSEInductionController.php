@@ -1102,6 +1102,7 @@ class HSEInductionController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -1218,6 +1219,7 @@ class HSEInductionController extends Controller
 
         try {
             $allData = $this->hse_employee->exportdata($id);
+            // dd($allData);
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -1249,7 +1251,7 @@ class HSEInductionController extends Controller
             $view = view('trng.induction.assignee_unique_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

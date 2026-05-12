@@ -74,10 +74,10 @@
                                                     </select>
                                                 </div>
                                             </div>
-
+                                         
                                             @php
                                                 // dd($chemical);
-
+                                                
                                             @endphp
                                             <div class="row g-3 border rounded m-1 mt-4 my-1 p-2 pb-4" id="chem_section">
                                                 <label class="fw-bold p-2"
@@ -85,7 +85,7 @@
                                                     id="card-header-box">
                                                     Chemicals
                                                     <span class="btn btn-xs btn-success float-end addMorcerti">
-                                                        <i class="fa fa-plus-square"> </i>Add More
+                                                        <i class="fa fa-plus-square"> </i> Add More
                                                     </span>
                                                 </label>
 
@@ -331,7 +331,7 @@
             $('.addMorcerti').click(function() {
                 id++;
                 let inputGroup = `
-
+             
                 <div class="col-md-12 mt-3 chem-box">
                    <div class="d-flex position-relative gap-2">
                      <div class="flex-grow-1">

@@ -280,7 +280,6 @@ class Ptw_Check_Points extends Controller
             report($ex);
         }
     }
-
     public function uniqueCheckpoint(Request $request)
     {
         if ($request->ajax()) {

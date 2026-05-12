@@ -134,31 +134,45 @@
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->ef_value ?: '-' }}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td><b>USD Conversion</b></td>
-                                                                <td>:</td>
-                                                                <td colspan="4">
-                                                                    {{ $carbonusagedatas->usd_value ?: '-' }}
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><b>MT Conversion</b></td>
-                                                                <td>:</td>
-                                                                <td>{{ $carbonusagedatas->mt_value ?: '-' }}</td>
+                                                            @if($carbonusagedatas->uom_name == 'INR')
+                                                                <tr>
+                                                                    <td><b>USD Conversion</b></td>
+                                                                    <td>:</td>
+                                                                    <td colspan="4">
+                                                                        {{ $carbonusagedatas->usd_value ?: '-' }}
+                                                                    </td>
+                                                                </tr>
+                                                            @endif
+                                                            @if($carbonusagedatas->uom_name == 'KL')
+                                                                <tr>
+                                                                    <td><b>MT Conversion</b></td>
+                                                                    <td>:</td>
+                                                                    <td>{{ $carbonusagedatas->mt_value ?: '-' }}</td>
 
-                                                                <td><b>GJ Conversion</b></td>
-                                                                <td>:</td>
-                                                                <td>{{ $carbonusagedatas->gj_value ?: '-' }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><b>Emission Factor (CH4)</b></td>
-                                                                <td>:</td>
-                                                                <td>{{ $carbonusagedatas->ch_ef_value ?: '-' }}</td>
+                                                                    <td><b>GJ Conversion</b></td>
+                                                                    <td>:</td>
+                                                                    <td>{{ $carbonusagedatas->gj_value ?: '-' }}</td>
+                                                                </tr>
+                                                            @endif
+                                                            @if($carbonusagedatas->uom_name == 'KL')
+                                                                <tr>
+                                                                    <td><b>Emission Factor (CH4)</b></td>
+                                                                    <td>:</td>
+                                                                    <td>{{ $carbonusagedatas->ch_ef_value ?: '-' }}</td>
 
-                                                                <td><b>Emission Factor (N2O)</b></td>
-                                                                <td>:</td>
-                                                                <td>{{ $carbonusagedatas->n_ef_value ?: '-' }}</td>
-                                                            </tr>
+                                                                    <td><b>Emission Factor (N2O)</b></td>
+                                                                    <td>:</td>
+                                                                    <td>{{ $carbonusagedatas->n_ef_value ?: '-' }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><b>CH₄</b></td>
+                                                                    <td>:</td>
+                                                                    <td>{{ $carbonusagedatas->ch4_result ?: '-' }}</td>
+                                                                    <td><b>N₂O</b></td>
+                                                                    <td>:</td>
+                                                                    <td>{{ $carbonusagedatas->n2o_result ?: '-' }}</td>
+                                                                </tr>
+                                                            @endif
                                                             <tr>
                                                                 <td><b>Database Details</b></td>
                                                                 <td>:</td>
@@ -184,19 +198,20 @@
                                                                 <td><b>Usage Quantity</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->usage_number ?: '-' }}</td>
-
-                                                                <td><b>tCO₂ / GJ</b></td>
+                                                                @php
+                                                                    $uom = strtoupper($carbonusagedatas->uom_name ?? '');
+                                                                    $labelMap = [
+                                                                        'KL' => 'tCO₂ / GJ',
+                                                                        'INR' => 'tCO₂ / INR',
+                                                                        'KWH' => 'tCO₂ / kWh',
+                                                                        'KG' => 'tCO₂ / KG',
+                                                                        'KM' => 'tCO₂ / KM',
+                                                                        'MT' => 'tCO₂ / MT',
+                                                                    ];
+                                                                @endphp
+                                                                <td><b>{{ $labelMap[$uom] ?? 'tCO₂' }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->co2_result ?: '-' }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><b>CH₄</b></td>
-                                                                <td>:</td>
-                                                                <td>{{ $carbonusagedatas->ch4_result ?: '-' }}</td>
-
-                                                                <td><b>N₂O</b></td>
-                                                                <td>:</td>
-                                                                <td>{{ $carbonusagedatas->n2o_result ?: '-' }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td><b>Total Emission</b></td>

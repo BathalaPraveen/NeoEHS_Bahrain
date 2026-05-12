@@ -7,22 +7,28 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
+
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
+
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
+
         }
+
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
+
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
+
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -34,6 +40,7 @@
             border-radius: 10px;
             font-size: 40px;
         }
+
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -113,12 +120,14 @@
                                                 class="form-control end_date dates">
                                         </div>
                                     </div>
+
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
                                             Search
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
@@ -265,21 +274,25 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-        $(document).ready(function () {
+             $(document).ready(function () {
         $('.start_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
+
             $('.end_date').datepicker('setStartDate', e.date);
         });
+
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
+
             $('.start_date').datepicker('setEndDate', e.date);
         });
+
     });
         $(document).ready(function() {
             StockDisplayDashboardCount();
@@ -289,10 +302,14 @@
             CategoryStatusCount();
             SubcategoryStatusCount();
             DisplayStockMonthCount();
+
         });
+
         function StockDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
+
             var url = "{{ admin_url('chemical/dashboard/StockDisplayCardDashboard') }}";
+
             // Reset UI
             $.ajax({
                 type: 'get',
@@ -307,12 +324,17 @@
                 },
                 cache: false,
                 success: function(response) {
+
                     if (response.StockStatus) {
+
                         let ps = response.StockStatus;
+
                         let stock_total = parseInt(ps.stock_total) || 0;
+
                         $('#stock_total').html(stock_total);
                     }
                 },
+
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
                 }
@@ -320,7 +342,9 @@
         }
         function IssueDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
+
             var url = "{{ admin_url('chemical/dashboard/IssueDisplayCardDashboard') }}";
+
             // Reset UI
             $.ajax({
                 type: 'get',
@@ -336,11 +360,15 @@
                 cache: false,
                 success: function(response) {
                     if (response.IssueStatus) {
+
                         let ps = response.IssueStatus;
+
                         let issue_total = parseInt(ps.issue_total) || 0;
+
                         $('#issue_total').html(issue_total);
                     }
                 },
+
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
                 }
@@ -348,7 +376,9 @@
         }
         function ReturnDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
+
             var url = "{{ admin_url('chemical/dashboard/ReturnDisplayDashboardCount') }}";
+
             // Reset UI
             $.ajax({
                 type: 'get',
@@ -363,12 +393,17 @@
                 },
                 cache: false,
                 success: function(response) {
+
                     if (response.ReturnStatus) {
+
                         let ps = response.ReturnStatus;
+
                         let return_total = parseInt(ps.return_total) || 0;
+
                         $('#return_total').html(return_total);
                     }
                 },
+
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
                 }
@@ -376,7 +411,9 @@
         }
         function UnusableDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
+
             var url = "{{ admin_url('chemical/dashboard/UnusableDisplayDashboardCount') }}";
+
             // Reset UI
             $.ajax({
                 type: 'get',
@@ -391,25 +428,33 @@
                 },
                 cache: false,
                 success: function(response) {
+
                     if (response.UnusableStatus) {
+
                         let ps = response.UnusableStatus;
+
                         let unusable_total = parseInt(ps.unusable_total) || 0;
+
                         $('#unusable_total').html(unusable_total);
                     }
                 },
+
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
                 }
             });
         }
+
         var Categorystatuschart = null;
         function CategoryStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
             var url = "{{ admin_url('chemical/dashboard/CategoryStatusCount') }}";
             $('#category_status').html("");
+
             if (Categorystatuschart) {
                 Categorystatuschart.destroy();
                 Categorystatuschart = null;
             }
+
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -422,28 +467,35 @@
                     end_date: end_date,
                 },
                 success: function(response) {
+
                     let data = response.status_data || [];
+
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#category_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
+
                     let labels = data.map(item => item.category);
                     let values = data.map(item => Number(item.total));
                     let total = values.reduce((a, b) => a + b, 0);
                     let categoryIds = data.map(item => item.category_id);
+
                     if (total === 0) {
                         $('#category_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
+
                     let container = document.querySelector("#category_status");
+
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
+
                     // 🎨 Auto generate colors (better for dynamic categories)
                     let dynamicColors = [
                         '#3498db',
@@ -456,6 +508,7 @@
                         '#d35400',
                         '#16a085'
                     ];
+
                     Categorystatuschart = new ApexCharts(container, {
                         chart: {
                             type: 'pie',
@@ -481,9 +534,11 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
+
                                     let selectedCategory =
                                         chartContext.w.globals.labels[config.dataPointIndex];
                                     let selectedCategoryId = categoryIds[config.dataPointIndex];
+
                                     let params = new URLSearchParams({
                                         category: selectedCategoryId,  //category
                                         company_id: company_id,
@@ -493,6 +548,7 @@
                                         start_date: start_date,
                                         end_date: end_date,
                                     });
+
                                     window.location.href =
                                         "{{ admin_url('chemical/chem_list') }}?" +
                                         params.toString();
@@ -506,8 +562,10 @@
                         },
                         colors: dynamicColors.slice(0, labels.length) // match count
                     });
+
                     Categorystatuschart.render();
                 },
+
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#category_status').html(
@@ -516,14 +574,17 @@
                 }
             });
         }
+
         var Subcategorystatuschart = null;
         function SubcategoryStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
             var url = "{{ admin_url('chemical/dashboard/SubcategoryStatusCount') }}";
             $('#subcategory_status').html("");
+
             if (Subcategorystatuschart) {
                 Subcategorystatuschart.destroy();
                 Subcategorystatuschart = null;
             }
+
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -536,28 +597,35 @@
                     end_date: end_date,
                 },
                 success: function(response) {
+
                     let data = response.status_data || [];
+
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#subcategory_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
+
                     let labels = data.map(item => item.subcategory);
                     let values = data.map(item => Number(item.total));
                     let total = values.reduce((a, b) => a + b, 0);
                     let subcategoryIds = data.map(item => item.subcategory_id);
+
                     if (total === 0) {
                         $('#subcategory_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
+
                     let container = document.querySelector("#subcategory_status");
+
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
+
                     // 🎨 Auto generate colors (better for dynamic categories)
                     let dynamicColors = [
                         '#3498db',
@@ -570,6 +638,7 @@
                         '#d35400',
                         '#16a085'
                     ];
+
                     Subcategorystatuschart = new ApexCharts(container, {
                         chart: {
                             type: 'donut',
@@ -595,9 +664,11 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
+
                                     let selectedSubcategory =
                                         chartContext.w.globals.labels[config.dataPointIndex];
                                     let selectedSubCategoryId = subcategoryIds[config.dataPointIndex];
+
                                     let params = new URLSearchParams({
                                         Subcategory_id: selectedSubCategoryId,  //category
                                         company_id: company_id,
@@ -607,6 +678,7 @@
                                         start_date: start_date,
                                         end_date: end_date,
                                     });
+
                                     window.location.href =
                                         "{{ admin_url('chemical/chem_list') }}?" +
                                         params.toString();
@@ -620,8 +692,10 @@
                         },
                         colors: dynamicColors.slice(0, labels.length) // match count
                     });
+
                     Subcategorystatuschart.render();
                 },
+
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#subcategory_status').html(
@@ -630,6 +704,7 @@
                 }
             });
         }
+
         var stockMonthchart = null;
         function DisplayStockMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
             var url = "{{ admin_url('chemical/dashboard/StockMonthCount') }}";
@@ -748,6 +823,7 @@
                             }
                         }
                     );
+
                     stockMonthchart.render();
                 },
                 error: function(xhr) {
@@ -758,6 +834,9 @@
                 }
             });
         }
+
+
+
         $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -834,14 +913,17 @@
                 $('#department_id').trigger('change');
             }
         });
+
         // filter dashboard
         function filterDashboard() {
+
             let company_id = $("#company_id").val();
             let location_id = $("#location_id").val();
             let unit_id = $('#unit_id').val();
             let department_id = $('#department_id').val();
             let start_date = $('#start_date').val();
             let end_date = $('#end_date').val();
+
             StockDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             IssueDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             ReturnDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
@@ -850,11 +932,14 @@
             SubcategoryStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             DisplayStockMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         }
+
+
         $('#formsearch').submit(function(e) {
             e.preventDefault();
                searchApplied = true;
             filterDashboard();
         });
+
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val(null).trigger('change');
             $('#formsearch .date-reset').val('').trigger('change');
@@ -864,17 +949,21 @@
             searchApplied = false;
             filterDashboard();
         });
-       let searchApplied = false;
+
+         let searchApplied = false;
         function cardRedirectUrl(url) {
+
             let form = $('<form>', {
                 method: 'POST',
                 action: url
             });
+
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
+
             if (searchApplied) {
                 let company_id = $('#company_id').val();
                 let location_id = $('#location_id').val();
@@ -901,9 +990,11 @@
                     form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
                 }
             }
+
             $('body').append(form);
             form.submit();
         }
+
         $('.stock_total').on('click', function() {
             cardRedirectUrl("{{ admin_url('chemical/stock') }}");
         });

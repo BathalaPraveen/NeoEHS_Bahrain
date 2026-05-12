@@ -50,7 +50,7 @@
                             {{ $value->department_name }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{ $value->project_name }}
+                            {{ $value->project_title }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ Displaydateformat($value->sdate) }}

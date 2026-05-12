@@ -524,8 +524,7 @@ class MasterController extends Controller
         }
     }
 
-
-    public function ppe_uniquecheck(Request $request)
+     public function ppe_uniquecheck(Request $request)
     {
         if ($request->ajax()) {
 
@@ -536,7 +535,7 @@ class MasterController extends Controller
             if (empty($editId)) {
                 $exists = $this->ppe->where('ppe', $ppe)->exists();
             } else {
-                $id = decryptId($editId);
+                $id = decryptId($editId); 
 
                 $exists = $this->ppe->where('ppe', $editppe)
                     ->where('id', '!=', $id)
@@ -662,6 +661,28 @@ class MasterController extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
+
+ public function des_uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $des = trim($request->des);
+            $editdes = trim($request->editdes);
+            $editId = $request->edit_id;
+
+            if (empty($editId)) {
+                $exists = $this->designation->where('designation', $des)->exists();
+            } else {
+                $id = decryptId($editId);
+
+                $exists = $this->designation->where('designation', $editdes)
+                    ->where('id', '!=', $id)
+                    ->exists();
+            }
+
+            return response()->json(!$exists);
+        }
+    }
     public function des_edit($id)
     {
         $data = $this->designation->where('id', '=', $id)->first();
@@ -752,28 +773,6 @@ class MasterController extends Controller
     }
 
 
-
-    public function des_uniquecheck(Request $request)
-    {
-        if ($request->ajax()) {
-
-            $des = trim($request->des);
-            $editdes = trim($request->editdes);
-            $editId = $request->edit_id;
-
-            if (empty($editId)) {
-                $exists = $this->designation->where('designation', $des)->exists();
-            } else {
-                $id = decryptId($editId);
-
-                $exists = $this->designation->where('designation', $editdes)
-                    ->where('id', '!=', $id)
-                    ->exists();
-            }
-
-            return response()->json(!$exists);
-        }
-    }
 
     //  employee
 
@@ -940,25 +939,6 @@ class MasterController extends Controller
         }
     }
 
-    public function emp_uniquecheck(Request $request)
-    {
-        if ($request->ajax()) {
-            $employee_name = $request->employee_name;
-            $desid_id = decryptId($request->desid_id);
-            $unit_id = decryptId($request->unit_id);
-            $id = $request->id;
-            if ($id == '') {
-                $record = $this->employee->uniqueCheck($employee_name, $desid_id, $unit_id);
-            } else {
-                $id = decryptId($id);
-                $record = $this->employee->ExistuniqueCheck($employee_name, $desid_id, $unit_id, $id);
-            }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return Response::json(true);
-        }
-    }
     public function employee_ExportPdf(Request $request)
     {
         try {
@@ -1035,6 +1015,25 @@ class MasterController extends Controller
                 );
         } catch (Exception $ex) {
             report($ex);
+        }
+    }
+    public function emp_uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $employee_name = $request->employee_name;
+            $desid_id = decryptId($request->desid_id);
+            $unit_id = decryptId($request->unit_id);
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->employee->uniqueCheck($employee_name, $desid_id, $unit_id);
+            } else {
+                $id = decryptId($id);
+                $record = $this->employee->ExistuniqueCheck($employee_name, $desid_id, $unit_id, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
         }
     }
 
@@ -1236,7 +1235,6 @@ class MasterController extends Controller
             report($ex);
         }
     }
-
     public function fed_uniquecheck(Request $request)
     {
         if ($request->ajax()) {

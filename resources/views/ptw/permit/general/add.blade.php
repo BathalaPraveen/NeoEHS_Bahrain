@@ -60,7 +60,7 @@
             color: #fff;
         } */
 
-
+            
     /* Custom close button */
     .btn-close-custom {
         border: 1px solid #ced4da;
@@ -153,7 +153,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">PTW</li>
-                            <li class="breadcrumb-item active"> <a href="{{ admin_url('ptw/general_work_permit_list') }}">General Permit List</a></li>
+                            <li class="breadcrumb-item active">General Permit List</li>
                             <li class="breadcrumb-item active" aria-current="page">Add General Work Permit</li>
                         </ol>
                     </nav>
@@ -618,15 +618,15 @@
             });
 
             $('#fromtime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (to != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -635,17 +635,17 @@
                     }
                 }
             });
-
+ 
             $('#totime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (from != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -654,12 +654,12 @@
                     }
                 }
             });
-
+ 
             function convertToMinutes(time) {
                 var parts = time.split(':');
                 return parseInt(parts[0]) * 60 + parseInt(parts[1]);
             }
-
+ 
             $(document).on('change', '.start_date', function() {
                 var startDate = $(this).val();
 
@@ -804,11 +804,11 @@
                 // Validate everything
                 validator.settings.ignore = [];
 
-
+             
 
                 // $('#General_Add').valid();
                  if ($('#General_Add').valid()) {
-
+                   
                     $('#General_Add')[0].submit();
                 }
             });
@@ -834,10 +834,10 @@
                     ':input:not([name="cont_company"]):not([name="cont_location"]):not([name="cont_unit"]):not([name="cont_dept"]):not([name="project_id"]):not([name="approved_by[]"]):not([name="specific_area"])';
 
                  // Validate only those fields
-
+                 
 
                 if ($('#General_Add').valid()) {
-
+               
                     $('#General_Add')[0].submit();
                 }
             });

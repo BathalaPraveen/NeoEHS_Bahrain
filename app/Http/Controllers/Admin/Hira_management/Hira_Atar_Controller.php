@@ -55,13 +55,6 @@ class Hira_Atar_Controller extends Controller
     private $location;
     private $project;
     private $unit;
-
-
-    private $Hira_atar_images;
-    private $Hira_risk_flow;
-    private $Hira_hazard_modal;
-    private $Hira_cause_modal;
-    private $Hira_ex_risk_modal;
     private $UserRole;
     private $Designation;
     private $EmployeeType;
@@ -115,7 +108,7 @@ class Hira_Atar_Controller extends Controller
                         ->addColumn('reported_datetime', function ($row) {
                             return Displaydatetimeformat($row->reported_datetime);
                         })
-                         ->addColumn('atar_hsse_date', function ($row) {
+                        ->addColumn('atar_hsse_date', function ($row) {
                             return Displaydateformat($row->atar_hsse_date);
                         })
 
@@ -222,7 +215,7 @@ public function view(Request $request)
             ->where('trash', 'NO')
             ->get();
 
-        $Hira_atar_status = Hira_atar_status;
+
 
         $data = array(
             'atarData' => $atarData,
@@ -239,7 +232,6 @@ public function view(Request $request)
             'gethirafinalApproval' => $gethirafinalApproval,
             'hiracastatus' => $hiracastatus,
             'gethirafinalApproval' => $gethirafinalApproval,
-            'Hira_atar_status' => $Hira_atar_status,
         );
         // dd($risks);
         return view('admin.hira_management.atar_view', $data);
@@ -549,7 +541,7 @@ public function view(Request $request)
 
             // Notification
             $message = 'Waiting for Verifier approve';
-            $img = asset('assets/images/notifcation.png');
+             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
                 'module_type' => 15,
@@ -781,7 +773,7 @@ public function view(Request $request)
     }
 
 
-    public function task_overdue_status_update()
+     public function task_overdue_status_update()
     {
         try {
             $currentDate = todayDbdate();

@@ -209,6 +209,6 @@ class Event_Type extends Controller
         } else {
             return response()->json(true);
         }
-    }
+    }    
 
 }

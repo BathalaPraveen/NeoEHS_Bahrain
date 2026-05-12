@@ -205,7 +205,7 @@
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
                                                                             colspan="4">
-                                                                            {{ strip_tags($listMachinedata->machine_desc) ?: '-' }}
+                                                                           {{ removeSpace(strip_tags($listMachinedata->machine_desc)) ?: '-' }}
                                                                     </tr>
                                                                 </tbody>
                                                             </table>

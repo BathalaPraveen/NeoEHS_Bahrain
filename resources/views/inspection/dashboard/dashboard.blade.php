@@ -1,3 +1,4 @@
+
 @extends('admin.layouts.layout')
 @section('title', 'Dashboard')
 @section('pageurl', admin_url('inspection/dashboard'))
@@ -737,7 +738,7 @@
                         height: 340,
                         toolbar: {
                             show: true,
-                             export: {
+                            export: {
                                 csv: {
                                     filename: "Inspection_ATAR_Report_Risk_Rating",
                                     headerCategory: "Status",
@@ -751,7 +752,6 @@
                                 }
                             }
                         },
-
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
 
@@ -899,7 +899,6 @@
                                 }
                             }
                         },
-
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
 

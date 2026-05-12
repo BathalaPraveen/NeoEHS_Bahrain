@@ -566,7 +566,7 @@
                                 type: 'bar',
                                 height: 350,
                                 stacked: true,
-                                 toolbar: {
+                                toolbar: {
                                 show: true,
                                 export: {
                                     csv: {

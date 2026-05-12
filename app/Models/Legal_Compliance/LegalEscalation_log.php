@@ -67,12 +67,12 @@ class LegalEscalation_log extends Model
         }
         $prevStatus = $request->atar_app_status_data;
         if ($request->atar_app_statusS == 5) {
+            $atar_assigned_type_id = 1;
             $employeeList = $request->employee;
             $employeeString = implode(',', $employeeList);
             $departmentList = $request->department;
             $decryptedIds = array_map('decryptId', $departmentList);
             $departmentString = implode(',', $decryptedIds);
-            $atar_assigned_type_id = 1;
             $insert_array = [
                 "fk_atar_auto_main_id"              => $request->atar_auto_id ?? null,
                 "fk_atar_main_stat"                 => $prevStatus ?? null,
