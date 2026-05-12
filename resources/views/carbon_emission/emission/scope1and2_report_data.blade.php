@@ -112,7 +112,6 @@
 .report-card small {
     color: #6c757d !important;
 }
-
 .report-card:hover {
     transform: translateY(-5px);
 }
