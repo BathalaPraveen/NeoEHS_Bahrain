@@ -221,6 +221,51 @@ class Inspection_Model extends Model
         );
         return $datas;
     }
+   public function apilist()
+    {
+        $request = request();
+        $insp_status = [
+            '' => 'Select Status',
+            '0' => "<label class='btn btn-xs btn-warning'>Drafted</label>",
+            '1' => "<label class='btn btn-xs btn-success'>Submitted</label>",
+        ];
+        $atar_status = [
+            '' => 'Select Status',
+            '0' => "<label class='btn btn-xs btn-danger'>Open</label>",
+            '1' => "<label class='btn btn-xs btn-success'>Closed</label>",
+            '2' => "<label class='btn btn-xs btn-warning'>Pending</label>",
+        ];
+        $query = $this->select(
+            INS_MON_FLO . '.*',
+            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
+            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
+            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+            DB::raw("CASE WHEN " . INS_CAT . ".category_status = 'N' THEN NULL ELSE " . INS_CAT . ".category END AS category"),
+            DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name"),
+
+        );
+        $query = $query->leftJoin(COMP, INS_MON_FLO . '.ins_comp_id', '=', COMP . '.id');
+        $query = $query->leftJoin(LOC,  INS_MON_FLO . '.ins_area_id', '=', LOC . '.id');
+        $query = $query->leftJoin(DEPT, INS_MON_FLO . '.ins_dept_id', '=', DEPT . '.id');
+        $query = $query->leftJoin(UNT, INS_MON_FLO . '.ins_building_id', '=', UNT . '.id');
+        $query = $query->leftJoin(INS_CAT, INS_MON_FLO . '.ins_cat_id', '=', INS_CAT . '.id');
+        $query = $query->leftJoin(PRO, INS_MON_FLO . '.ins_project_id', '=', PRO . '.id');
+
+        $query->orderBy('ins_auto_id', 'DESC');
+        $data = $query->get();
+        foreach ($data as $row) {
+            $row->status_text = $insp_status[$row->ins_app_status];
+        }
+        foreach ($data as $row) {
+            $row->atar_status_text = $atar_status[$row->is_closed];
+        }
+        return [
+            'status' => true,
+            'message' => 'Inspection List',
+            'data' => $data
+        ];
+    }
 
     public function deleterecord($id)
     {
@@ -488,7 +533,7 @@ class Inspection_Model extends Model
         if ($request->has('insp_project_id') && $request->insp_project_id) {
             $query = $query->where(INS_MON_FLO . '.ins_project_id', decryptId($request->insp_project_id));
         }
-      
+
         if ($request->has('insp_cat_id') && $request->insp_cat_id) {
             $query = $query->where(INS_MON_FLO . '.ins_cat_id', decryptId($request->insp_cat_id));
         }
@@ -705,8 +750,8 @@ class Inspection_Model extends Model
         ];
     }
 
-  
-    
+
+
 
 
     public function monthlyStatusCounts()
