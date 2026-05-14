@@ -250,6 +250,35 @@ class Incident_Notification extends Model
     }
 
 
+      public function apilist()
+    {
+        $query = $this->select(
+            MAIN_INS_NOTIF . '.*',
+            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
+            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
+            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+            DB::raw("(SELECT GROUP_CONCAT(CASE WHEN event_type_status = '0' THEN NULL ELSE event_type_name END SEPARATOR ', ')
+                      FROM " . MAS_EVN_TYP . "
+                      WHERE FIND_IN_SET(event_type_id, " . MAIN_INS_NOTIF . ".event_type_ids)) AS event_type_names")
+        );
+        $query = $query->leftJoin(COMP, MAIN_INS_NOTIF . '.company_id', '=', COMP . '.id');
+        $query = $query->leftJoin(UNT, MAIN_INS_NOTIF . '.location_id', '=', UNT . '.id');
+        $query = $query->leftJoin(LOC, MAIN_INS_NOTIF . '.specific_location_id', '=', LOC . '.id');
+        $query = $query->leftJoin(DEPT, MAIN_INS_NOTIF . '.dept_id', '=', DEPT . '.id');
+        $query->orderBy(MAIN_INS_NOTIF . '.incident_id', 'DESC');
+        $data = $query->get();
+        foreach ($data as $row) {
+            $row->status_text = getIncRepStatus($row->ins_app_status);
+        }
+        return [
+            'status' => true,
+            'message' => 'Incident List',
+            'data' => $data
+        ];
+    }
+
+
     public function incident_totalmonthwise(
         $company = null,
         $location = null,

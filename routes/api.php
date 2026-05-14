@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\Api\ObservationApiController;
 use App\Http\Controllers\Api\InspectionApiController;
+use App\Http\Controllers\Api\IncidentApiController;
 use App\Http\Controllers\Api\LoginController;
 // use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -35,4 +36,12 @@ Route::middleware('auth:api')->prefix('v1')->group(function () {
     Route::get('monthly-inspection/edit/{ins_auto_id}', [InspectionApiController::class, 'edit']);
     Route::post('monthly-inspection/update/{ins_auto_id}',[InspectionApiController::class, 'update']);
     Route::get('monthly-inspection/view/{id}', [InspectionApiController::class, 'inspectionView']);
+
+    Route::get('incident/add',[IncidentApiController::class, 'addIncident']);
+    Route::post('incident/store',[IncidentApiController::class, 'storeIncident']);
+    Route::get('/incident/list',[IncidentApiController::class, 'IncidentList']);
+    Route::get('incident/view/{id}', [IncidentApiController::class, 'incidentView']);
+    Route::post('incident/delete', [IncidentApiController::class, 'deleteIncident']);
+    Route::get('incident/edit/{id}',[IncidentApiController::class, 'editIncident']);
+    Route::post('incident/update/{id}',[IncidentApiController::class, 'updateIncident']);
 });
