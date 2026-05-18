@@ -2468,8 +2468,8 @@ class Carbon_Particular_Model extends Model
             ->values()
             ->toArray();
 
-        if (empty($years)) {
-            $years = ['2025-2026'];
+        if (empty($scope3Years)) {
+            $scope3Years = ['2025-2026'];
         }
 
 

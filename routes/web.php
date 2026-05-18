@@ -2053,7 +2053,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/particulars/delete/', [Carbon_Particulars_Controller::class, 'Delete']);
                 Route::get('/particulars/export/excel', [Carbon_Particulars_Controller::class, 'ExportExcel']);
                 Route::get('/particulars/export/pdf', [Carbon_Particulars_Controller::class, 'exportPdf']);
-                Route::get('/getparticulardetails/{id}',[Carbon_Particulars_Controller::class, 'getparticulardetails']);
+                Route::get('/getparticulardetails/{id}', [Carbon_Particulars_Controller::class, 'getparticulardetails']);
+                Route::post('/particular/unique', [Carbon_Particulars_Controller::class, 'Uniquecheck']);
+
 
                 Route::get('/usage/list', [Carbon_Usage_Controller::class, 'index']);
                 Route::post('/usage/list', [Carbon_Usage_Controller::class, 'index']);
@@ -2146,7 +2148,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('emission/getScope1and2and3EmissionIntensityData', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityData']);
                 Route::post('emission/getScope1and2and3EmissionIntensityPDF', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityPDF']);
                 Route::post('emission/getScope1and2and3EmissionIntensityExcel', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityExcel']);
-
             });
         });
     });

@@ -220,43 +220,42 @@
         }, 2000);
     }
 
-    function getstateDetailss(country_id) {
-        var country = country_id;
+   function getstateDetailss(country_id) {
+    var country = country_id;
 
-        if (country) {
-            $.ajax({
-                url: "{{ admin_url('carbon/location/ajax-list') }}/" + country + "/0",
-                type: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    console.log(data);
+    if (country) {
+        $.ajax({
+            url: "{{ admin_url('carbon/location/ajax-list') }}/" + country + "/0",
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                console.log(data);
 
-                    $('#location').empty().append(
-                        '<option value="none">Select Location</option>' +
-                        '<option value="">Overall Location</option>'
+                $('#location').empty().append(
+                    '<option value="none">Select Location</option>' +
+                    '<option value="">Overall Location</option>'
+                );
+
+                $.each(data, function(key, value) {
+                    $('#location').append(
+                        '<option value="' + value.id + '">' + value.name + '</option>'
                     );
+                });
 
-                    $.each(data.countryList, function(key, value) {
-                        $('#location').append(
-                            '<option value="' + value.id + '">' + value.location + '</option>'
-                        );
-                    });
-
-                    $('#location').trigger('change');
-                },
-                error: function(xhr) {
-                    alert('Error fetching Location. Please try again.');
-                }
-            });
-        } else {
-            $('#location').empty().append(
-                '<option value="none">Select Location</option>' +
-                '<option value="">Overall Location</option>'
-            );
-            $('#location').trigger('change');
-        }
+                $('#location').trigger('change');
+            },
+            error: function(xhr) {
+                alert('Error fetching Location. Please try again.');
+            }
+        });
+    } else {
+        $('#location').empty().append(
+            '<option value="none">Select Location</option>' +
+            '<option value="">Overall Location</option>'
+        );
+        $('#location').trigger('change');
     }
-
+}
     function loadhsebreakdown(country = '', location = '', start_date = '') {
         var data = {
             country: country,

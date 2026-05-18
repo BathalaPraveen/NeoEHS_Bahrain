@@ -3,6 +3,10 @@
 @section('title', 'Scope 1 Yearly Report')
 
 @section('styles')
+
+@endsection
+
+@section('pdf')
 <style>
     body {
         font-family: sans-serif;
@@ -56,7 +60,7 @@
     }
 
     .particular {
-        text-align:left;
+        text-align: left;
     }
 
     .total-row td {
@@ -70,114 +74,110 @@
         text-align: center;
     }
 </style>
-@endsection
+<div class="container-bg">Scope 1 Yearly Report</div>
 
-@section('pdf')
+@if($filters['is_exist'])
+<div class="filters">
+    <strong>Filter By:</strong>
 
-    <div class="container-bg">Scope 1 Yearly Report</div>
-
-    @if($filters['is_exist'])
-        <div class="filters">
-            <strong>Filter By:</strong>
-
-            @if(!empty($filters['country']))
-                <p>Country : {{ $filters['country'] }}</p>
-            @endif
-
-            @if(!empty($filters['location']))
-                <p>Location : {{ $filters['location'] }}</p>
-            @endif
-
-            @if(!empty($filters['fromdate']))
-                <p>Start Date : {{ $filters['fromdate'] }}</p>
-            @endif
-
-            @if(!empty($filters['enddate']))
-                <p>End Date : {{ $filters['enddate'] }}</p>
-            @endif
-        </div>
+    @if(!empty($filters['country']))
+    <p>Country : {{ $filters['country'] }}</p>
     @endif
 
-    @php
-        $displayYears = !empty($uniqueYears) ? $uniqueYears : [
-            (!empty($filters['year']) ? $filters['year'] . '-' . ($filters['year'] + 1) : 'No Year')
-        ];
+    @if(!empty($filters['location']))
+    <p>Location : {{ $filters['location'] }}</p>
+    @endif
 
-        $safeYearlyTotals = [];
-        foreach ($displayYears as $year) {
-            $safeYearlyTotals[$year] = $yearlyTotals[$year] ?? 0;
-        }
+    @if(!empty($filters['fromdate']))
+    <p>Start Date : {{ $filters['fromdate'] }}</p>
+    @endif
 
-        $totalColumns = count($displayYears) + 1;
-    @endphp
+    @if(!empty($filters['enddate']))
+    <p>End Date : {{ $filters['enddate'] }}</p>
+    @endif
+</div>
+@endif
 
-    <table class="report-table">
-        <thead>
-            <tr>
-                <th>PARTICULARS (tCO₂e)</th>
-                @foreach($displayYears as $year)
-                    <th>FY {{ $year }}</th>
-                @endforeach
-            </tr>
-        </thead>
+@php
+$displayYears = !empty($uniqueYears) ? $uniqueYears : [
+(!empty($filters['year']) ? $filters['year'] . '-' . ($filters['year'] + 1) : 'No Year')
+];
 
-        <tbody>
-            @if(!empty($scope1data))
-                @foreach($scope1data as $category => $subcategoryGroup)
+$safeYearlyTotals = [];
+foreach ($displayYears as $year) {
+$safeYearlyTotals[$year] = $yearlyTotals[$year] ?? 0;
+}
 
-                    <tr class="category-row">
-                        <td colspan="{{ $totalColumns }}">{{ $category }}</td>
-                    </tr>
+$totalColumns = count($displayYears) + 1;
+@endphp
 
-                    @foreach($subcategoryGroup as $subcategory => $subcategoryDataGroup)
+<table class="report-table">
+    <thead>
+        <tr>
+            <th>PARTICULARS (tCO₂e)</th>
+            @foreach($displayYears as $year)
+    <th>FY {{ $filters['year'] }}-{{ $filters['year'] + 1 }}</th>
+            @endforeach
+        </tr>
+    </thead>
 
-                        <tr class="subcategory-row">
-                            <td colspan="{{ $totalColumns }}">{{ $subcategory }}</td>
-                        </tr>
+    <tbody>
+        @if(!empty($scope1data))
+        @foreach($scope1data as $category => $subcategoryGroup)
 
-                        @foreach($subcategoryDataGroup as $subcategorydata => $particulars)
+        <tr class="category-row">
+            <td colspan="{{ $totalColumns }}">{{ $category }}</td>
+        </tr>
 
-                            <tr class="subcategorydata-row">
-                                <td colspan="{{ $totalColumns }}">{{ $subcategorydata }}</td>
-                            </tr>
+        @foreach($subcategoryGroup as $subcategory => $subcategoryDataGroup)
 
-                            @foreach($particulars as $particular => $yearsData)
-                                <tr>
-                                    <td class="particular">{{ $particular }}</td>
+        <tr class="subcategory-row">
+            <td colspan="{{ $totalColumns }}">{{ $subcategory }}</td>
+        </tr>
 
-                                    @foreach($displayYears as $year)
-                                        <td>{{ number_format(round($yearsData[$year] ?? 0, 2), 2) }}</td>
-                                    @endforeach
-                                </tr>
-                            @endforeach
+        @foreach($subcategoryDataGroup as $subcategorydata => $particulars)
 
-                        @endforeach
-                    @endforeach
-                @endforeach
+        <tr class="subcategorydata-row">
+            <td colspan="{{ $totalColumns }}">{{ $subcategorydata }}</td>
+        </tr>
 
-                {{-- Total Row --}}
-                <tr class="total-row">
-                    <td>Total</td>
-                    @foreach($displayYears as $year)
-                        <td>{{ number_format(round($safeYearlyTotals[$year] ?? 0, 2), 2) }}</td>
-                    @endforeach
-                </tr>
-            @else
-                <tr class="no-data-row">
-                    <td>No Data Found</td>
-                    @foreach($displayYears as $year)
-                        <td>0.00</td>
-                    @endforeach
-                </tr>
+        @foreach($particulars as $particular => $yearsData)
+        <tr>
+            <td class="particular">{{ $particular }}</td>
 
-                <tr class="total-row">
-                    <td>Total</td>
-                    @foreach($displayYears as $year)
-                        <td>0.00</td>
-                    @endforeach
-                </tr>
-            @endif
-        </tbody>
-    </table>
+            @foreach($displayYears as $year)
+            <td>{{ number_format(round($yearsData[$year] ?? 0, 2), 2) }}</td>
+            @endforeach
+        </tr>
+        @endforeach
+
+        @endforeach
+        @endforeach
+        @endforeach
+
+        {{-- Total Row --}}
+        <tr class="total-row">
+            <td>Total</td>
+            @foreach($displayYears as $year)
+            <td>{{ number_format(round($safeYearlyTotals[$year] ?? 0, 2), 2) }}</td>
+            @endforeach
+        </tr>
+        @else
+        <tr class="no-data-row">
+            <td>No Data Found</td>
+            @foreach($displayYears as $year)
+            <td>0.00</td>
+            @endforeach
+        </tr>
+
+        <tr class="total-row">
+            <td>Total</td>
+            @foreach($displayYears as $year)
+            <td>0.00</td>
+            @endforeach
+        </tr>
+        @endif
+    </tbody>
+</table>
 
 @endsection

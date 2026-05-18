@@ -48,7 +48,6 @@
                                 action="{{ admin_url('carbon/particulars/update') }}" autocomplete="off"
                                 enctype="multipart/form-data" novalidate>
                                 @csrf
-                                <input type="hidden" name="id" value="{{ encryptId($particulardatas->id) }}">
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
@@ -357,7 +356,30 @@
                 particular: {
                     required: true,
                     noInitialSpaces: true,
-                    minlength: 3
+                    remote: {
+                        url: "{{ admin_url('carbon/particular/unique') }}",
+                        type: "post",
+                        data: {
+                            subcategorydata: function() {
+                                return $('#subcategorydata').val(); // FIXED: Use specific selector instead of $(this)
+                            },
+                            category: function() {
+                                return $('#category').val();
+                            },
+                            subcategory: function() {
+                                return $('#subcategory').val();
+                            },
+                            particular: function() {
+                                return $('#particular').val();
+                            },
+                            id: function() {
+                                return $('#id').val();
+                            },
+
+
+                            _token: "{{ csrf_token() }}"
+                        }
+                    }
                 },
                 uom: {
                     required: true
@@ -411,7 +433,9 @@
                 },
                 particular: {
                     required: "Particular name is required",
-                    minlength: "Minimum 3 characters required"
+                    minlength: "Minimum 3 characters required",
+                    remote: "Particular already exists"
+
                 },
                 uom: {
                     required: "UOM is required"

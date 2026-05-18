@@ -2,31 +2,31 @@
 @section('title', 'Add Particulars')
 @section('pageurl', admin_url('carbon/particulars/list'))
 @section('content')
-   <style>
-        .invalid-input {
-            border: 1px solid red;
-        }
+<style>
+    .invalid-input {
+        border: 1px solid red;
+    }
 
-        span#useeafterfix\[\]-error {
-            padding: 86px;
-        }
+    span#useeafterfix\[\]-error {
+        padding: 86px;
+    }
 
-        .btn-info {
-            border-radius: 7px;
-            color: white;
-            background-color: rgb(10, 108, 255);
-        }
+    .btn-info {
+        border-radius: 7px;
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
 
-        .btn-info:hover {
-            color: white;
-            background-color: rgb(10, 108, 255);
-        }
+    .btn-info:hover {
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
 
-        .btn-info:focus {
-            color: white;
-            background-color: rgb(10, 108, 255);
-        }
-    </style>
+    .btn-info:focus {
+        color: white;
+        background-color: rgb(10, 108, 255);
+    }
+</style>
 <div class="main-content app-content">
     <div class="container-fluid">
         <!--breadcrumb-->
@@ -257,7 +257,7 @@
                                         <x-button-reset class=""></x-button-reset>
                                     </div>
                                 </div>
-                                
+
                             </form>
                         </div>
                     </div>
@@ -343,7 +343,27 @@
                 },
                 particular: {
                     required: true,
-                    noInitialSpaces: true
+                    noInitialSpaces: true,
+                    remote: {
+                        url: "{{ admin_url('carbon/particular/unique') }}",
+                        type: "post",
+                        data: {
+                            subcategorydata: function() {
+                                return $('#subcategorydata').val(); // FIXED: Use specific selector instead of $(this)
+                            },
+                            category: function() {
+                                return $('#category').val();
+                            },
+                            subcategory: function() {
+                                return $('#subcategory').val();
+                            },
+                            particular: function() {
+                                return $('#particular').val();
+                            },
+
+                            _token: "{{ csrf_token() }}"
+                        }
+                    }
                 },
                 db_value: {
                     required: true,
@@ -397,7 +417,10 @@
                 },
                 particular: {
                     required: "Particular name is required",
-                    minlength: "Minimum 3 characters required"
+                    minlength: "Minimum 3 characters required",
+                    remote: "Particular already exists"
+
+
                 },
                 uom: {
                     required: "UOM is required"
