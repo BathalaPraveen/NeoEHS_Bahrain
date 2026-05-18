@@ -758,82 +758,39 @@ public function reportview($id)
             ], 404);
         }
         $Permission = PERMIS;
-
         // Verifier
-        $verifierrole =
-            $Permission['verifier'];
-
-        $verifiers =
-            getVerifiers($verifierrole);
-
+        $verifierrole = $Permission['verifier'];
+        $verifiers = getVerifiers($verifierrole);
         $verifier_ids = array_map(
-
             function ($verifier) {
-
                 return is_object($verifier)
                     ? $verifier->user_id
                     : $verifier;
-
             },
-
             $verifiers
-
         );
-
         // Department Head
-        $dept_head_role =
-            ROLE_DEPT_HEAD;
-
-        $dept_id =
-            $AuditReportData->audit_dept_id;
-
-        $heads =
-            getDeptHead(
-                $dept_id,
-                $dept_head_role
-            );
-
+        $dept_head_role = ROLE_DEPT_HEAD;
+        $dept_id = $AuditReportData->audit_dept_id;
+        $heads = getDeptHead($dept_id, $dept_head_role );
         $Department_head_ids = array_map(
-
             function ($head) {
-
                 return is_object($head)
                     ? $head->user_id
                     : $head;
-
             },
-
             $heads
-
         );
-
-        // Audit Plan
-        $Auditfkid =
-            $AuditReportData->audit_fk_id;
-
-        $AuditPlanData =
-            $this->audit_plan
-            ->find($Auditfkid);
-
-        // Approvers
-        $approverrole =
-            $Permission['approve'];
-
-        $approvers =
-            getApprovers($approverrole);
-
+        $Auditfkid = $AuditReportData->audit_fk_id;
+        $AuditPlanData = $this->audit_plan ->find($Auditfkid);
+        $approverrole = $Permission['approve'];
+        $approvers = getApprovers($approverrole);
         $approver_ids = array_map(
-
             function ($approver) {
-
                 return $approver->user_id;
-
             },
-
             $approvers
-
         );
-
         // Approval Details
         $Aupprovar_type_id =
             $AuditPlanData->audit_reporter_type_id
@@ -844,131 +801,55 @@ public function reportview($id)
             ->getdata(
                 $audit_plan_auto_id
             );
-
-        $audit_other_recom_rep =
-            $this->atar_other
-            ->recom_rep_getdata(
-                $audit_plan_auto_id
-            );
-
-        $audit_other_folow_rep =
-            $this->atar_other
-            ->folow_rep_getdata(
-                $audit_plan_auto_id
-            );
-
+        $audit_other_recom_rep = $this->atar_other ->recom_rep_getdata( $audit_plan_auto_id);
+        $audit_other_folow_rep = $this->atar_other->folow_rep_getdata( $audit_plan_auto_id);
         // User Details
         $user_id = $user->id;
-
-        $username =
-            getUserRoleName($user_id);
-
-        $Designation =
-            getUserdesignation($user_id);
-
-        $lead_auditor =
-            $AuditReportData->lead_auditor;
-
-        $lead_auditee =
-            $AuditReportData->lead_auditee;
-
+        $username = getUserRoleName($user_id);
+        $Designation = getUserdesignation($user_id);
+        $lead_auditor = $AuditReportData->lead_auditor;
+        $lead_auditee = $AuditReportData->lead_auditee;
         return response()->json([
-
             'status' => true,
-
-            'message' =>
-                'Audit Report Approval Details',
-
+            'message' =>'Audit Report Approval Details',
             'data' => [
-
-                'AuditPlanData' =>
-                    $AuditPlanData,
-
-                'AuditReportData' =>
-                    $AuditReportData,
-
-                'Aupprovar_type_id' =>
-                    $Aupprovar_type_id,
-
-                'user_id' =>
-                    $user_id,
-
-                'user' =>
-                    $user,
-
-                'username' =>
-                    $username,
-
-                'Designation' =>
-                    $Designation,
-
-
-                'audit_ca' =>
-                    $audit_ca,
-
-                'audit_other_recom_rep' =>
-                    $audit_other_recom_rep,
-
-                'audit_other_folow_rep' =>
-                    $audit_other_folow_rep,
-
-                'user_type' =>
-                    $user_type,
-
-                'lead_auditor' =>
-                    $lead_auditor,
-
-                'lead_auditee' =>
-                    $lead_auditee,
-
-                'verifier_ids' =>
-                    $verifier_ids,
-
-                'approver_ids' =>
-                    $approver_ids,
-
-                'Department_head_ids' =>
-                    $Department_head_ids,
-
+                'AuditPlanData' => $AuditPlanData,
+                'AuditReportData' => $AuditReportData,
+                'Aupprovar_type_id' => $Aupprovar_type_id,
+                'user_id' => $user_id,
+                'user' => $user,
+                'username' =>$username,
+                'Designation' =>$Designation,
+                'audit_ca' =>$audit_ca,
+                'audit_other_recom_rep' => $audit_other_recom_rep,
+                'audit_other_folow_rep' => $audit_other_folow_rep,
+                'user_type' => $user_type,
+                'lead_auditor' => $lead_auditor,
+                'lead_auditee' => $lead_auditee,
+                'verifier_ids' =>  $verifier_ids,
+                'approver_ids' =>$approver_ids,
+                'Department_head_ids' => $Department_head_ids,
             ]
-
         ], 200);
-
     } catch (\Exception $error) {
-
         return response()->json([
-
             'status' => false,
-
-            'message' =>
-                $error->getMessage(),
-
-            'line' =>
-                $error->getLine()
-
+            'message' =>$error->getMessage(),
+            'line' =>$error->getLine()
         ], 500);
-
     }
 }
 public function deleteAuditReport(Request $request)
 {
     try {
-
         $user = Auth::guard('api')->user();
-
         if (!$user) {
-
             return response()->json([
-
                 'status' => false,
                 'message' => 'Unauthenticated'
-
             ], 401);
-
         }
-
         if (empty($request->id)) {
-
             return response()->json([
 
                 'status' => false,
