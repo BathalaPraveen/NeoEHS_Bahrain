@@ -148,64 +148,40 @@ class LoginController  extends BaseController
     try {
 
         $credentials = [
-
             'username' => $request->username,
-
             'password' => $request->password
         ];
 
-        if (!Auth::attempt($credentials)) {
+        if (!Auth::guard('web')->attempt($credentials)) {
 
             return response()->json([
-
                 'status' => false,
-
                 'message' => 'Invalid Username or Password'
-
             ], 401);
         }
 
-        $user = Auth::user();
-
-        /*
-        |--------------------------------------------------------------------------
-        | CREATE TOKEN
-        |--------------------------------------------------------------------------
-        */
-
+        $user = Auth::guard('web')->user();
 
         $token = $user->createToken('NeoEHS')->accessToken;
+
         return response()->json([
-
             'status' => true,
-
             'message' => 'Login Successfully',
-
             'token' => $token,
-
             'user' => [
-
                 'id' => $user->id,
-
                 'username' => $user->username,
-
                 'role' => $user->role,
-
                 'designation_id' => $user->designation_id
             ]
-
         ]);
 
     } catch (\Exception $ex) {
 
         return response()->json([
-
             'status' => false,
-
             'message' => $ex->getMessage(),
-
             'line' => $ex->getLine()
-
         ], 500);
     }
 }

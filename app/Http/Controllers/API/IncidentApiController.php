@@ -15,25 +15,17 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\Incident\IncReportEmail;
 use App\Models\Admin\Master\Location;
 use Illuminate\Support\Facades\Session;
-
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use App\Mail\Incident\IncReportUpdateEmail;
 use App\Mail\Incident\InvrequireEmail;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Incident\Incident_Emp_Details;
-use App\Models\Admin\Incident\Incident_Body_Parts;
-use App\Models\Admin\Incident\Incident_Contractor_Details;
-use App\Models\Admin\Incident\Incident_Investigation;
-use App\Models\Admin\Incident\Incident_Investigation_Team;
 use App\Models\Admin\Incident\Masters\Incident_Event_Type;
 use App\Models\Admin\Incident\Masters\Incident_Event_Relate;
 use App\Models\Admin\Incident\Notification\Incident_Notif_Person;
 use App\Models\Admin\Incident\Notification\Incident_Notification;
-
-
 use App\Models\Admin\Incident\Notification\Incident_Notif_Attachment;
 use App\Models\Admin\Incident\Notification\Incident_Notif_Contractor;
-use App\Models\Admin\Incident\Notification\Incident_Notification_Status_Master;
 class IncidentApiController extends Controller
 {
     private $inc_notif;
@@ -43,15 +35,10 @@ class IncidentApiController extends Controller
     private $employee;
     private $event_type;
     private $event_related;
-    private $inc_status;
     private $inc_notf_person;
     private $inc_notf_contr;
     private $inc_notf_attach;
     private $inc_emp_details;
-    private $inc_body_parts;
-    private $inc_inv_team;
-    private $inc_investigation;
-    private $inc_cont_details;
     public function __construct()
     {
         $this->inc_notif = new Incident_Notification();
@@ -63,13 +50,8 @@ class IncidentApiController extends Controller
         $this->inc_notf_person = new Incident_Notif_Person();
         $this->event_related = new Incident_Event_Relate();
         $this->inc_notf_contr = new Incident_Notif_Contractor();
-        $this->inc_status = new Incident_Notification_Status_Master();
         $this->inc_notf_attach = new Incident_Notif_Attachment();
         $this->inc_emp_details = new Incident_Emp_Details();
-        $this->inc_body_parts = new Incident_Body_Parts();
-        $this->inc_inv_team = new Incident_Investigation_Team();
-        $this->inc_investigation = new Incident_Investigation();
-        $this->inc_cont_details = new Incident_Contractor_Details();
     }
    public function addIncident()
 {

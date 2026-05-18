@@ -1236,8 +1236,7 @@ class ObservationApiController extends Controller
 
                 ]),
 
-                'assigned_user' =>
-                implode(',', $assignedUsers),
+                'assigned_user' => implode(',', $assignedUsers),
 
                 'updated_by' => $user->id,
 

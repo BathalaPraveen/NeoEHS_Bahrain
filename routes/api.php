@@ -2,6 +2,7 @@
 use App\Http\Controllers\Api\ObservationApiController;
 use App\Http\Controllers\Api\InspectionApiController;
 use App\Http\Controllers\Api\IncidentApiController;
+use App\Http\Controllers\Api\AuditApiController;
 use App\Http\Controllers\Api\LoginController;
 // use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -44,4 +45,19 @@ Route::middleware('auth:api')->prefix('v1')->group(function () {
     Route::post('incident/delete', [IncidentApiController::class, 'deleteIncident']);
     Route::get('incident/edit/{id}',[IncidentApiController::class, 'editIncident']);
     Route::post('incident/update/{id}',[IncidentApiController::class, 'updateIncident']);
+
+    Route::get('audit/add',[AuditApiController::class, 'addAudit']);
+    Route::post('audit/store',[AuditApiController::class, 'storeAudit']);
+    Route::get('audit/list',[AuditApiController::class, 'AuditList']);
+    Route::post('audit/delete', [AuditApiController::class, 'deleteAudit']);
+    Route::get('audit/view/{id}', [AuditApiController::class, 'viewAudit']);
+    Route::get('audit/edit/{id}',[AuditApiController::class, 'editAudit']);
+    Route::post('audit/update/{id}',[AuditApiController::class, 'updateAudit']);
+    Route::get('audit/ca-report/{id}',[AuditApiController::class, 'caReport']);
+    Route::post('audit/ca-report/store',[AuditApiController::class, 'storereport']);
+    Route::get('audit/report-view/{id}',[AuditApiController::class, 'reportview']);
+    Route::post('audit/report/delete', [AuditApiController::class, 'deleteAuditReport']);
+    Route::get( 'audit/ca-report-edit/{id}',[AuditApiController::class, 'caReportEdit']);
+    Route::post('audit/report-edit/update',[AuditApiController::class, 'auditReportUpdate']);
+    Route::get('auditreport/list',[AuditApiController::class, 'AuditReportList']);
 });
