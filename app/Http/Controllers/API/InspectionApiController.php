@@ -7,14 +7,8 @@ use Illuminate\Http\Request;
 use Exception;
 use DataTables;
 use App\Models\Admin\Master\Unit;
-
 use App\Models\Admin\Master\Company;
 use Illuminate\Support\Carbon;
-use App\Models\Admin\Master\Location;
-use App\Models\UserRole;
-use App\Models\Contractor\Competency;
-use App\Models\Contractor\Contractor;
-use App\Models\Admin\Master\Designation;
 use App\Models\Admin\EmployeeManagement\EmployeeType;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -25,26 +19,14 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use App\Models\Admin\Master\Project;
 use App\Models\Inspection\Inspection_Category_Model;
-use App\Models\Inspection\Inspection_SubCategory_Model;
 use App\Models\Inspection\Inspection_SubCategoryData_Model;
-use App\Models\Admin\Observation\Obs_images;
-use App\Models\Admin\Observation\Observation_Activities_Model;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use App\Models\Admin\EmployeeManagement\Employee;
-use App\Models\Inspection\Monthly\MonthlyRisk_log;
-use App\Models\Inspection\Monthly\MonthlyEscalation_log;
-use App\Models\Inspection\Monthly\MonthlyAction_log;
-use App\Models\Inspection\Monthly\MonthlyApproval_log;
-use App\Models\Admin\Observation\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-
-use App\Mail\Inspection\InspectionSupervisoremail;
 use App\Mail\Inspection\InspectionEmail;
-use App\Mail\Inspection\InspectionCAemail;
-use App\Mail\Inspection\InspectionApprovalmail;
-use App\Mail\Inspection\CronInspectionatarEmail;
+
 
 class InspectionApiController extends Controller
 {
@@ -53,51 +35,24 @@ class InspectionApiController extends Controller
     private $company;
     private $location;
     private $unit;
-    private $contractor;
-    private $competency;
-    private $UserRole;
-    private $Designation;
     private $EmployeeType;
     private $inspection_category;
-    private $observation_activities;
-    private $Obs_images;
     private $employee;
-    private $MonthlyRisk_log;
-    private $MonthlyEscalation_log;
-    private $MonthlyAction_log;
-    private $MonthlyApproval_log;
-    private $StatusMain;
-    private $category;
     private $Project;
-    private $sub_category;
     private $sub_category_data;
     private $Monthly_images;
     public function __construct()
     {
         $this->inspection = new Inspection_Model();
-        $this->sub_category = new Inspection_SubCategory_Model();
         $this->sub_category_data = new Inspection_SubCategoryData_Model();
-        $this->category = new Inspection_Category_Model();
         $this->monthly_items = new Monthly_items_model();
         $this->Monthly_images = new Monthly_images();
         $this->company = new Company();
         $this->unit = new Unit();
-        $this->location = new Location();
-        $this->contractor = new Contractor();
-        $this->competency = new Competency();
-        $this->UserRole = new UserRole();
-        $this->Designation = new Designation();
         $this->EmployeeType = new EmployeeType();
         $this->inspection_category = new Inspection_Category_Model();
-        $this->observation_activities = new Observation_Activities_Model();
-        $this->Obs_images = new Obs_images();
         $this->Project = new Project();
         $this->employee = new Employee();
-        $this->MonthlyRisk_log = new MonthlyRisk_log();
-        $this->MonthlyEscalation_log = new MonthlyEscalation_log();
-        $this->MonthlyAction_log = new MonthlyAction_log();
-        $this->MonthlyApproval_log = new MonthlyApproval_log();
-        $this->StatusMain = new StatusMain();
     }
     public function Add()
     {
@@ -168,193 +123,89 @@ class InspectionApiController extends Controller
         }
     }
 
-
     public function storeInspection(Request $request)
     {
         try {
-
             $user = Auth::guard('api')->user();
-
             if (!$user) {
-
                 return response()->json([
                     'status' => false,
                     'message' => 'Unauthenticated'
                 ], 401);
             }
-
             $action_type = $request->input('action_type');
-
             $itemsChecked = $request->input('item');
-
             $is_checked = data_get(
                 $itemsChecked,
                 'is_checked',
                 []
             );
-
             if ($action_type == 0) {
-
                 $is_closed = 2;
             } elseif (empty($is_checked)) {
-
                 $is_closed = 1;
             } else {
-
                 $is_closed = 0;
             }
-
             // Validation Rules
             $rules = [
-
                 'cont_company' => 'required',
                 'cont_location' => 'required',
                 'cont_unit' => 'required',
                 'cont_dept' => 'required',
-
             ];
-
             if ($action_type != 0) {
-
                 $rules['ins_project_id'] = 'required';
                 $rules['ins_cat_id'] = 'required';
                 $rules['ins_date'] = 'required|date';
             }
-
             $messages = [
-
-                'cont_company.required' =>
-                'Company Name is required.',
-
-                'cont_location.required' =>
-                'Location Name is required.',
-
-                'cont_unit.required' =>
-                'Unit Name is required.',
-
-                'cont_dept.required' =>
-                'Department Name is required.',
-
-                'ins_project_id.required' =>
-                'Project is required.',
-
-                'ins_cat_id.required' =>
-                'HSE Category is required.',
-
-                'ins_date.required' =>
-                'Date of Inspection is required.',
-
+                'cont_company.required' =>'Company Name is required.',
+                'cont_location.required' =>'Location Name is required.',
+                'cont_unit.required' =>'Unit Name is required.',
+                'cont_dept.required' =>'Department Name is required.',
+                'ins_project_id.required' =>'Project is required.',
+                'ins_cat_id.required' =>'HSE Category is required.',
+                'ins_date.required' =>'Date of Inspection is required.',
             ];
-
             $validator = Validator::make(
                 $request->all(),
                 $rules,
                 $messages
             );
-
             if ($validator->fails()) {
-
                 return response()->json([
-
                     'status' => false,
-                    'message' =>
-                    $validator->errors()->first(),
-
-                    'errors' =>
-                    $validator->errors()
-
+                    'message' =>$validator->errors()->first(),
+                    'errors' =>$validator->errors()
                 ], 422);
             }
-
-            // Store Inspection
             $inspection = $this->inspection->store();
-
-            // Items
-            $subCatDataIds =
-                $request->input(
-                    'item.sub_cat_data_id',
-                    []
-                );
-
-            $subCatIds =
-                $request->input(
-                    'item.ins_sub_id',
-                    []
-                );
-
-            $selections =
-                $request->input(
-                    'item.selection',
-                    []
-                );
-
-            $notes =
-                $request->input(
-                    'item.notes',
-                    []
-                );
-
-            $is_checked =
-                $request->input(
-                    'item.is_checked',
-                    []
-                );
-
+            $subCatDataIds = $request->input('item.sub_cat_data_id',[]);
+            $subCatIds = $request->input( 'item.ins_sub_id', []);
+            $selections =$request->input( 'item.selection', []);
+            $notes = $request->input('item.notes',[]);
+            $is_checked = $request->input('item.is_checked', []);
             foreach ($subCatDataIds as $key => $subCatDataId) {
-
-                $selection =
-                    $selections[$key] ?? null;
-
-                $note =
-                    trim($notes[$key] ?? '');
-
-                $checked =
-                    $is_checked[$key] ?? 0;
-
-                $subCatId =
-                    $subCatIds[$key] ?? null;
-
+                $selection = $selections[$key] ?? null;
+                $note = trim($notes[$key] ?? '');
+                $checked = $is_checked[$key] ?? 0;
+                $subCatId = $subCatIds[$key] ?? null;
                 if ($checked == 1 || $note != '') {
-
                     $data = [
-
-                        'inspection_id' =>
-                        $inspection->ins_auto_id,
-
-                        'sub_category_id' =>
-                        $subCatId,
-
-                        'sub_category_data_id' =>
-                        $subCatDataId,
-
-                        'selection' =>
-                        $selection,
-
-                        'notes' =>
-                        $note,
-
-                        'is_checked' =>
-                        $checked,
-
+                        'inspection_id' => $inspection->ins_auto_id,
+                        'sub_category_id' => $subCatId,
+                        'sub_category_data_id' =>$subCatDataId,
+                        'selection' => $selection,
+                        'notes' => $note,
+                        'is_checked' => $checked,
                     ];
-
-                    $this->monthly_items
-                        ->itemstore($data);
+                    $this->monthly_items->itemstore($data);
                 }
             }
-
-            // File Upload
             $files = $request->file('images');
-
-            if (!empty($files)) {
-
-                $destinationPath =
-                    storage_path(
-                        'app/public/inspection/evidence'
-                    );
-
+            if (!empty($files)) { $destinationPath = storage_path('app/public/inspection/evidence');
                 if (!File::exists($destinationPath)) {
-
                     File::makeDirectory(
                         $destinationPath,
                         0777,
@@ -362,64 +213,31 @@ class InspectionApiController extends Controller
                         true
                     );
                 }
-
                 foreach ($files as $subcatdataId => $fileGroup) {
-
                     foreach ($fileGroup as $file) {
-
                         if ($file && $file->isValid()) {
-
                             $fileName =
                                 Str::uuid()->toString()
                                 . '.'
                                 . $file->getClientOriginalExtension();
-
-                            $fileExt =
-                                $file->getClientOriginalExtension();
-
-                            $fileSize =
-                                $file->getSize();
-
-                            $fileType =
-                                $file->getMimeType();
-
+                            $fileExt = $file->getClientOriginalExtension();
+                            $fileSize = $file->getSize();
+                            $fileType = $file->getMimeType();
                             $file->move(
                                 $destinationPath,
                                 $fileName
                             );
-
-                            $filePath =
-                                'storage/inspection/evidence/'
-                                . $fileName;
-
-                            $this->Monthly_images
-                                ->store_image([
-
-                                    'inspection_id' =>
-                                    $inspection->ins_auto_id,
-
-                                    'sub_cat_data_id' =>
-                                    $subcatdataId,
-
-                                    'file_path' =>
-                                    $filePath,
-
-                                    'file_name' =>
-                                    $fileName,
-
-                                    'original_name' =>
-                                    $file->getClientOriginalName(),
-
-                                    'file_type' =>
-                                    $fileType,
-
-                                    'file_ext' =>
-                                    $fileExt,
-
-                                    'file_size' =>
-                                    $fileSize,
-
-                                ]);
+                            $filePath = 'storage/inspection/evidence/' . $fileName;
+                            $this->Monthly_images ->store_image([
+                                'inspection_id' => $inspection->ins_auto_id,
+                                'sub_cat_data_id' => $subcatdataId,
+                                'file_path' => $filePath,
+                                'file_name' => $fileName,
+                                'original_name' => $file->getClientOriginalName(),
+                                'file_type' => $fileType,
+                                'file_ext' =>$fileExt,
+                                'file_size' => $fileSize,
+                            ]);
                         }
                     }
                 }
@@ -437,94 +255,48 @@ class InspectionApiController extends Controller
                 ->get();
 
             foreach ($itemsData as $item) {
-
                 $inspection_category =
                     $this->inspection_category
                     ->find($item->fk_item_cat_id);
 
                 $details = [
-
-                    'insp_atar_uni_id' =>
-                    $item->insp_atar_uni_id,
-
-                    'insp_reporter_id' =>
-                    $item->insp_reporter_id,
-
-                    'insp_report_datetime' =>
-                    $item->insp_report_datetime,
-
-                    'fk_item_cat_id' =>
-                    $inspection_category->category
-                        ?? null,
-
-                    'created_at' =>
-                    $item->created_at,
-
+                    'insp_atar_uni_id' => $item->insp_atar_uni_id,
+                    'insp_reporter_id' =>  $item->insp_reporter_id,
+                    'insp_report_datetime' =>$item->insp_report_datetime,
+                    'fk_item_cat_id' =>$inspection_category->category ?? null,
+                    'created_at' => $item->created_at,
                 ];
-
                 if ($action_type != 0) {
-
-                    $reporter_email =
-                        getsingleUseremail(
-                            $item->insp_reporter_id
-                        );
-
+                    $reporter_email =getsingleUseremail( $item->insp_reporter_id );
                     if (!empty($reporter_email)) {
-
                         Mail::to($reporter_email)
                             ->queue(
                                 new InspectionEmail($details)
                             );
                     }
-
                     // Notification
                     $message =
                         'New Inspection ATAR has been created';
-
                     $img = asset(
                         'assets/images/notifcation.png'
                     );
-
                     $notificationData = [
-
                         'notification_type' => 1,
-
                         'module_type' => 10,
-
-                        'notification_message' =>
-                        $message,
-
-                        'mobile_notification' =>
-                        json_encode([
-
+                        'notification_message' => $message,
+                        'mobile_notification' => json_encode([
                             'title' => $message,
-
-                            'message' =>
-                            getUsername(
-                                $item->insp_reporter_id
-                            )
-                                . ' has created a New Inspection ATAR',
-
+                            'message' => getUsername( $item->insp_reporter_id ) . ' has created a New Inspection ATAR',
                             'icon' => $img,
-
                             'module' => 2,
-
                             'style' =>
                             'font-size: 1rem;'
-
                         ]),
-
-                        'assigned_user' =>
-                        $item->insp_reporter_id,
-
-                        'created_by' =>
-                        $user->id,
-
+                        'assigned_user' => $item->insp_reporter_id,
+                        'created_by' => $user->id,
                     ];
-
                     notificationSave($notificationData);
                 }
-
                 $this->monthly_items
                     ->where(
                         'insp_item_auto_id',
@@ -534,28 +306,16 @@ class InspectionApiController extends Controller
                         'send_notify' => 1
                     ]);
             }
-
             return response()->json([
-
                 'status' => true,
-
-                'message' =>
-                'Inspection created successfully',
-
-                'inspection_id' =>
-                $inspection->ins_auto_id
-
+                'message' =>'Inspection created successfully',
+                'inspection_id' =>$inspection->ins_auto_id
             ], 200);
         } catch (\Exception $e) {
-
             return response()->json([
-
                 'status' => false,
-
                 'message' => $e->getMessage(),
-
                 'line' => $e->getLine()
-
             ], 500);
         }
     }
@@ -867,12 +627,10 @@ class InspectionApiController extends Controller
             }
             return response()->json([
                 'status' => true,
-                'message' => 'Observation updated successfully'
+                'message' => 'Inspection updated successfully'
             ], 200);
         } catch (\Exception $error) {
-
             DB::rollBack();
-
             return response()->json([
                 'status' => false,
                 'message' => $error->getMessage(),
@@ -885,7 +643,6 @@ class InspectionApiController extends Controller
     public function inspectionView($id)
     {
         try {
-
             $user = Auth::guard('api')->user();
             if (!$user) {
                 return response()->json([
@@ -898,7 +655,6 @@ class InspectionApiController extends Controller
                 $this->inspection
                 ->where('ins_auto_id', $ins_auto_id)
                 ->first();
-
             if (!$inspectionData) {
                 return response()->json([
                     'status' => false,
@@ -919,21 +675,13 @@ class InspectionApiController extends Controller
                 'message' =>
                 'Inspection View',
                 'data' => [
-                    'inspectionData' =>
-                    $inspectionData,
-                    'itemData' =>
-                    $itemsData,
-                    'subcategorydata' =>
-                    $inspection_subcategorydata,
-                    'inspcat' =>
-                    $inspection_category->category
-                        ?? null,
-                    'employeeList' =>
-                    $employeeList,
-                    'evidenceData' =>
-                    $getEvidencedatas,
-                    'monthly_status' =>
-                    $monthly_status,
+                    'inspectionData' => $inspectionData,
+                    'itemData' => $itemsData,
+                    'subcategorydata' => $inspection_subcategorydata,
+                    'inspcat' => $inspection_category->category ?? null,
+                    'employeeList' =>$employeeList,
+                    'evidenceData' => $getEvidencedatas,
+                    'monthly_status' =>$monthly_status,
                 ]
             ], 200);
         } catch (\Exception $error) {

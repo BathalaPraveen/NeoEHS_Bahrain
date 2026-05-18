@@ -204,6 +204,34 @@ $org_total_counts = $countQuery->distinct(AUD_MAIN_FLOW.'.audit_auto_id')
         ];
 
     }
+ public function apilist()
+    {
+        $user = Auth::user();
+        $query = $this->select(
+            AUD_MAIN_FLOW . '.*',
+            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
+            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
+            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
+            DB::raw("CASE WHEN " . MAS_AUD_TYP . ".audit_type_status = '0' THEN NULL ELSE " . MAS_AUD_TYP . ".audit_type END AS audit_type"),
+        );
+        $query = $query->leftJoin(COMP, AUD_MAIN_FLOW . '.audit_com_id', '=', COMP . '.id');
+        $query = $query->leftJoin(UNT, AUD_MAIN_FLOW . '.audit_loc_id', '=', UNT . '.id');
+        $query = $query->leftJoin(LOC, AUD_MAIN_FLOW . '.audit_spec_loc_id', '=', LOC . '.id');
+        $query = $query->leftJoin(MAS_AUD_TYP, AUD_MAIN_FLOW . '.audit_type', '=',  MAS_AUD_TYP . '.audit_id');
+        $query = $query->leftJoin(AUD_PLAN, AUD_MAIN_FLOW . '.audit_auto_id', '=',  AUD_PLAN . '.audit_fk_id');
+        $query = $query->distinct();
+        $query->orderBy(AUD_MAIN_FLOW . '.audit_auto_id', 'DESC');
+        $data = $query->get();
+        foreach ($data as $row) {
+            $row->status_text = getAuditPlanStatus($row->audit_app_status);
+        }
+        return [
+            'status' => true,
+            'message' => 'Audit List',
+            'data' => $data
+        ];
+
+    }
 
     public function deleterecord($id)
     {

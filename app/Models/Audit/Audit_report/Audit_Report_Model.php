@@ -213,6 +213,41 @@ class Audit_Report_Model extends Model
         ];
     }
 
+      public function apilist()
+    {
+        $query = $this->select(
+            AUD_PLAN . '.*',
+            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
+            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
+            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name")
+        );
+        $query->addSelect([
+            AUD_PLAN . '.audit_fk_id',
+            AUD_MAIN_FLOW . '.audit_auto_id',
+            AUD_MAIN_FLOW . '.audit_loc_id',
+            AUD_MAIN_FLOW . '.audit_spec_loc_id',
+            AUD_PLAN . '.audit_dept_id'
+        ]);
+        $query->where(AUD_PLAN . '.audit_plan_app_status', '!=', 0);
+        $query = $query->leftJoin(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id');
+        $query = $query->leftJoin(COMP, AUD_MAIN_FLOW . '.audit_com_id', '=', COMP . '.id');
+        $query = $query->leftJoin(UNT, AUD_MAIN_FLOW . '.audit_loc_id', '=', UNT . '.id');
+        $query = $query->leftJoin(LOC, AUD_MAIN_FLOW . '.audit_spec_loc_id', '=', LOC . '.id');
+        $query = $query->leftJoin(DEPT, AUD_PLAN . '.audit_dept_id', '=', DEPT . '.id');
+
+        $query->orderBy(AUD_PLAN . '.audit_plan_auto_id', 'DESC');
+        $data = $query->get();
+        foreach ($data as $row) {
+            $row->status_text = getAuditReportStatus($row->audit_plan_app_status);
+        }
+        return [
+            'status' => true,
+            'message' => 'Audit Report List',
+            'data' => $data
+        ];
+    }
+
     public function exportdata()
     {
         $request = request();
