@@ -106,7 +106,7 @@
                                         <div id="additionalSubCategories"></div>
                                     </div>
 
-                                    <div class="submit-button mt-4" style="text-align: right;">
+                                    <div class="submit-button mt-4" style="text-align: center;">
                                         <x-button-submit class="submit"></x-button-submit>
                                         <x-button-reset class="submit"></x-button-reset>
                                     </div>
@@ -128,7 +128,6 @@
                 location.reload();
             });
 
-
             $.validator.addMethod("uniqueSubCategoryInForm", function(value, element) {
 
                 let currentVal = $.trim(value).toLowerCase();
@@ -144,7 +143,6 @@
                 return !isDuplicate;
 
             }, "Duplicate Sub Category in the form");
-
             // Initialize form validation
             $('#waste_subcategory').validate({
                 rules: {
@@ -227,7 +225,7 @@
             }
 
             // Add validation to initial subcategory fields (if any)
-            $('input[name^="sub_categories["][name$="[name]"]').each(function() {
+            $('input[name^="sub_categories["][name$="][name]"]').each(function() {
                 addSubCategoryValidation(this);
             });
 
@@ -330,12 +328,12 @@
                 }
             });
         });
+
         $('#main_category_id').change(function() {
             $('input[name^="sub_categories["][name$="[name]"]').each(function() {
                 $(this).valid();
             });
         });
-
         // Helper function for consistent alerts
         function showSweetAlert(icon, title, text) {
             Swal.fire({

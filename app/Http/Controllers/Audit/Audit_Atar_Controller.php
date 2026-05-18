@@ -156,6 +156,8 @@ class Audit_Atar_Controller extends Controller
             'company' => $request->get('company'),
             'location' => $request->get('location'),
             'unit' => $request->get('unit'),
+            'start_date' => $request->get('start_date'),
+            'end_date' => $request->get('end_date'),
         );
         return view('audit_management.atar.list', $data);
     }
@@ -204,7 +206,7 @@ class Audit_Atar_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            SimpleExcelWriter::streamDownload('Audit Report.xlsx')
+            SimpleExcelWriter::streamDownload('Audit ATAR.xlsx')
                 ->addHeader($header)
                 ->addRows($exportData);
         } catch (Exception $ex) {
@@ -235,7 +237,7 @@ class Audit_Atar_Controller extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Atar Details",
+                'pagetitle' => "ATAR Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -251,7 +253,7 @@ class Audit_Atar_Controller extends Controller
             $view = view('audit_management.atar.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Atar Report.pdf";
+            $filename = "Atar ATAR.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -309,6 +311,7 @@ class Audit_Atar_Controller extends Controller
     {
         try {
             $ca_id = decryptId($request->nc_id);
+            $Permission=PERMIS;
             $AatarCaData = $this->atar->find($ca_id);
             $Auditfkid = $AatarCaData->audit_plan_id;
             $AuditMainData= $this->audit_plan->getplandata($Auditfkid);
@@ -317,8 +320,12 @@ class Audit_Atar_Controller extends Controller
             $log_data = $this->atar_act_log->CaActionget($ca_id);
             $image = $this->atar_img->imageget($ca_id);
             $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
-            $employee  =  $this->employee->getEmployeesByRole();
-
+            $employee  = $this->employee->getEmployeesByRole();
+            $approverrole = $Permission['approve'];
+            $approvers = getApprovers($approverrole);
+            $approver_ids = array_map(function ($approvers) {
+                return $approvers->user_id;
+            }, $approvers);
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
@@ -336,6 +343,7 @@ class Audit_Atar_Controller extends Controller
                 'log_data' => $log_data,
                 'image' => $image,
                 'user_type' => $user_type,
+                'approver_ids' => $approver_ids,
                 'PlantApprovalDetails' => $PlantApprovalDetails,
             );
             return view('audit_management.atar.view', $data);
@@ -374,7 +382,7 @@ class Audit_Atar_Controller extends Controller
                       $fileType = $file->getMimeType();
                       $file->move($destinationPath, $fileName);
                       $filePath = 'storage/atar/' . $fileName;
-                      $this->atar_img->store_image((int) $request->ca_id,(int) $data, $fileName, $fileExt, $fileSize, $filePath, $fileType);
+                       $this->atar_img->store_image((int) $data['ca_log_id'],(int) $data['fk_audit_auto_main_id'], $fileName, $fileExt, $fileSize, $filePath, $fileType);
                   }
               }
               if (!$files) {
@@ -382,12 +390,11 @@ class Audit_Atar_Controller extends Controller
               }
           }
             $notifyto=$this->audit_plan->find( $request->main_id);
-            $plant_id= $notifyto->audit_loc_id;
-            $plant_head_role=ROLE_PLANTHEAD;
-            $plantheads = getPlantHead($plant_id, $plant_head_role);
+            $approver_role=ROLE_APPROVAL;
+            $approver = getApprovers($approver_role);
             $ids = array_map(function ($item) {
-                return $item->id;
-            }, $plantheads);
+                return $item->user_id;
+            }, $approver);
             $notid = $request['ca_id'];
             $message = 'Waiting for Plant Head Approval, details are as follows :';
             $assigned_user = implode(',', $ids);
@@ -412,7 +419,7 @@ class Audit_Atar_Controller extends Controller
                     'module' => 1,
                     'style' => 'font-size: 1rem;',
                 ]),
-                'web_link' => admin_url('audit/report/' . encryptId($notid)),
+                'web_link' => admin_url('audit/atar/report/' . encryptId($notid)),
                 'assigned_user' => $assigned_user,
                 'created_by' => Auth::id(),
             ];
@@ -447,10 +454,10 @@ class Audit_Atar_Controller extends Controller
           $getCaData= $this->atar->find($id);
           $notid = $id;
           if ($request->approve == "Approve") {
-              $message = 'Plant Head Approved And Closed, details are as follows:';
+              $message = 'Approver Approved And Closed, details are as follows:';
                 $assigned_user = $getCaData['nc_created_by'];
           } else {
-              $message = 'Plant Head rejected. Details are as follows:';
+              $message = 'Approver rejected. Details are as follows:';
               $assigned_user = $getCaData['action_by'];
           }
 
@@ -482,7 +489,7 @@ class Audit_Atar_Controller extends Controller
                   'module' => 1,
                   'style' => 'font-size: 1rem;',
               ]),
-              'web_link' => admin_url('audit/report/' . encryptId($notid)),
+              'web_link' => admin_url('audit/atar/report/' . encryptId($notid)),
               'assigned_user' => $assigned_user,
               'updated_by' => Auth::id(),
           ];
@@ -500,21 +507,45 @@ class Audit_Atar_Controller extends Controller
       }
   }
 
-    public function overdue_update(Request $request)
-    {
-        try {
-            $this->atar->overdue_update($request);
-            Session::flash('success', 'Your data has been Updated successfully!');
-            return redirect(admin_url('audit/atar/list'));
-        }
-        catch (Exception $error) {
-            dd($error);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('audit/atar/list'));
-        }
+  public function overdue_update(Request $request)
+{
+    try {
+        $ca_id = $request->nc_id;
+        $action_by = decryptId($request->action_by);
+
+        $this->atar->overdue_update($request);
+
+        $img = asset('assets/images/notifcation.png');
+        $targetDate = Displaydateformat($request->target_date);
+        $message = 'ATAR has been assigned';
+        $notificationMessage = getUsername(Auth::id()) . ' has assigned ATAR with target date ' . $targetDate;
+        $notificationData = [
+            'notification_type' => 1,
+            'module_type' => 6,
+            'notification_message' => $message,
+            'mobile_notification' => json_encode([
+                'title' => $message,
+                'message' => $notificationMessage,
+                'icon' => $img,
+                'module' => 1,
+                'style' => 'font-size: 1rem;',
+            ]),
+            'web_link' => admin_url('audit/atar/report/' . encryptId($ca_id)),
+            'assigned_user' => $action_by,
+            'updated_by' => Auth::id(),
+        ];
+
+        notificationSave($notificationData);
+
+        Session::flash('success', 'Your data has been Updated successfully!');
+        return redirect(admin_url('audit/atar/list'));
+
+    } catch (Exception $error) {
+        dd($error);
+        Session::flash('error', 'Something went wrong, Please try after sometimes!');
+        return redirect(admin_url('audit/atar/list'));
     }
-
-
+}
 
 public function task_overdue_status_update()
 {

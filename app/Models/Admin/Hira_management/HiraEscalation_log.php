@@ -78,7 +78,7 @@ class HiraEscalation_log extends Model
             "fk_atar_man_new_target_datetime"   => $givenDate ?? null,
             "atar_assigned_type_id"             => $atar_assigned_type_id ?? null,
         ];
-// dd($insert_array);
+
         return $this->create($insert_array);
        }
 

@@ -312,8 +312,6 @@
                                                 <label class="form-label require">Approved By</label>
                                                 <select name="approved_by[]" id="approved_by"
                                                     class="form-control select2" multiple style="width: 100%">
-                                                    <option value="">{{ __('common.select_emp') }}
-                                                    </option>
                                                 </select>
                                                 <span class="text-danger approved_by_error"
                                                     style="font-size: 12px;"></span>
@@ -351,7 +349,7 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Valid From</label>
                                                 <input type="text" name ="fromtime" id="fromtime"
-                                                    class="form-control" value="{{ $ptw_height_main->ptw_valid_from }}">
+                                                    class="form-control" value="{{ substr($ptw_height_main->ptw_valid_from, 0, 5) }}">
                                                 <span class="text-danger fromtime_error" style="font-size: 12px;"></span>
                                             </div>
                                         </div>
@@ -359,7 +357,7 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label require">Valid To</label>
                                                 <input type="text" name ="totime" id="totime" class="form-control"
-                                                    value="{{ $ptw_height_main->ptw_valid_to }}">
+                                                    value="{{ substr($ptw_height_main->ptw_valid_to, 0, 5) }}">
                                                 <span class="text-danger totime_error" style="font-size: 12px;"></span>
                                             </div>
                                         </div>
@@ -900,7 +898,10 @@
                         required: true
                     },
                     specific_area: {
-                        required: true
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     ptw_date: {
                         required: true
@@ -909,10 +910,18 @@
                         required: true
                     },
                     fromtime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     totime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     "approved_by[]": {
                         required: true
@@ -1059,8 +1068,7 @@
 
                 $('#cont_company').on('change', function() {
                     if (!isInitialLoad) {
-                        $('#approved_by').empty().append(
-                            '<option value="">Select Employee</option>');
+                        $('#approved_by').empty().append();
                     }
 
                     var cont_company = $(this).val();
@@ -1074,8 +1082,7 @@
 
                 $('#cont_location').on('change', function() {
                     if (!isInitialLoad) {
-                        $('#approved_by').empty().append(
-                            '<option value="">Select Employee</option>');
+                        $('#approved_by').empty().append();
                     }
 
                     var cont_location = $(this).val();
@@ -1089,8 +1096,7 @@
 
                 $('#cont_unit').on('change', function() {
                     if (!isInitialLoad) {
-                        $('#approved_by').empty().append(
-                            '<option value="">Select Employee</option>');
+                        $('#approved_by').empty().append();
                     }
 
                     var cont_unit = $(this).val();

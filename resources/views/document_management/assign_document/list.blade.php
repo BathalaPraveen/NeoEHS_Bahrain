@@ -319,7 +319,7 @@
             var table = $('.datatable-list').DataTable({
                 autoWidth: false,
                 responsive: true,
-                processing: false,
+                processing: true,
                 serverSide: true,
                 searching: true,
                 ordering: true,
@@ -539,7 +539,7 @@
                     table.draw();
                 }, 150);
             });
-
+           
         });
     </script>
 @endpush

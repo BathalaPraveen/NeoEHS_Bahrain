@@ -78,6 +78,7 @@
 
             <div id="search" class="collapse">
                 <form action="" id="formsearch">
+
                     <div class="card-body">
                         <div class="col-md-12">
                             <div class="row location-group-data">
@@ -856,7 +857,18 @@
                             height: 350,
                             stacked: true,
                             toolbar: {
-                                show: true
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "HSEInduction_Count"
+                                    },
+                                    svg: {
+                                        filename: "HSEInduction_Count"
+                                    },
+                                    png: {
+                                        filename: "HSEInduction_Count"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -973,8 +985,19 @@
                         chart: {
                             type: 'pie',
                             height: 350,
-                            toolbar: {
-                                show: true
+                           toolbar: {
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "HSEInduction_Count"
+                                    },
+                                    svg: {
+                                        filename: "HSEInduction_Count"
+                                    },
+                                    png: {
+                                        filename: "HSEInduction_Count"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -1081,8 +1104,19 @@
                             type: 'bar',
                             height: 350,
                             stacked: true,
-                            toolbar: {
-                                show: true
+                           toolbar: {
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "Visitor_Count"
+                                    },
+                                    svg: {
+                                        filename: "Visitor_Count"
+                                    },
+                                    png: {
+                                        filename: "Visitor_Count"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -1198,8 +1232,19 @@
                         chart: {
                             type: 'pie',
                             height: 350,
-                            toolbar: {
-                                show: true
+                           toolbar: {
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "Visitor_Count"
+                                    },
+                                    svg: {
+                                        filename: "Visitor_Count"
+                                    },
+                                    png: {
+                                        filename: "Visitor_Count"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -1316,7 +1361,18 @@
                             height: 350,
                             stacked: true,
                             toolbar: {
-                                show: true
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "Training_Count"
+                                    },
+                                    svg: {
+                                        filename: "Training_Count"
+                                    },
+                                    png: {
+                                        filename: "Training_Count"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -1425,8 +1481,19 @@
                             type: 'bar',
                             height: 375,
                             stacked: true,
-                            toolbar: {
-                                show: true
+                           toolbar: {
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "Toolbox_Count"
+                                    },
+                                    svg: {
+                                        filename: "Toolbox_Count"
+                                    },
+                                    png: {
+                                        filename: "Toolbox_Count"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -1544,7 +1611,18 @@
                             type: 'pie',
                             height: 350,
                             toolbar: {
-                                show: true
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "Training_Count"
+                                    },
+                                    svg: {
+                                        filename: "Training_Count"
+                                    },
+                                    png: {
+                                        filename: "Training_Count"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -1668,7 +1746,18 @@
                             type: 'pie',
                             height: 350,
                             toolbar: {
-                                show: true
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "Toolbox_Count"
+                                    },
+                                    svg: {
+                                        filename: "Toolbox_Count"
+                                    },
+                                    png: {
+                                        filename: "Toolbox_Count"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -1779,16 +1868,19 @@
                 trainingCalender = new FullCalendar.Calendar(
                     document.getElementById('trainingCalender'), {
                         initialView: 'dayGridMonth',
-                        height: 'auto', // 👈 KEY
-                        expandRows: true, // fill available space
-                        contentHeight: 'auto', // no internal scroll
-                        aspectRatio: 1.8, // optional: controls height/width ratio
+                        height: 'auto',
+                        expandRows: true,
+                        contentHeight: 'auto',
+                        aspectRatio: 1.8,
                         headerToolbar: {
                             left: 'prev,next today',
                             center: 'title',
                             right: ''
                         },
                         events: events,
+                        eventDidMount: function(info) {
+                            info.el.setAttribute('title', info.event.title);
+                        },
                         eventClick: function(info) {
                             info.jsEvent.preventDefault();
                             let clickedDate = info.event.startStr;
@@ -1907,32 +1999,25 @@
     $('#formsearch').submit(function(e) {
         e.preventDefault();
         filterDashboard();
+        searchApplied = true;
+
     });
 
 
     $(document).on('click', '#resetform', function() {
-
-        $('#formsearch')[0].reset();
-
-        $('.select2').val(null).trigger('change');
-
-        $('#start_date').datepicker('update', '');
-        $('#end_date').datepicker('update', '');
-
-        table.draw();
+        $('#formsearch .select2').val(null).trigger('change');
+        $('#formsearch .date-reset').val('').trigger('change');
+        $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
+        $('#start_date').val('');
+        $('#end_date').val('');
+        filterDashboard();
+        searchApplied = false;
     });
 
-
+    let searchApplied = false;
 
     function cardRedirectUrl(url) {
 
-        let company_id = $('#company_id').val();
-        let unit_id = $('#unit_id').val();
-        let department_id = $('#department_id').val();
-        let location_id = $('#location_id').val();
-        let start_date = $('#start_date').val();
-        let end_date = $('#end_date').val();
-        let draft = 1;
         let token = $('meta[name="csrf-token"]').attr('content');
 
         let form = $('<form>', {
@@ -1941,71 +2026,24 @@
         });
 
         form.append('<input type="hidden" name="_token" value="' + token + '">');
-        form.append('<input type="hidden" name="company_id" value="' + company_id + '">');
-        form.append('<input type="hidden" name="location_id" value="' + location_id + '">');
-        form.append('<input type="hidden" name="department_id" value="' + department_id + '">');
-        form.append('<input type="hidden" name="unit_id" value="' + unit_id + '">');
-        form.append('<input type="hidden" name="dashboard_start_date" value="' + start_date + '">');
-        form.append('<input type="hidden" name="dashboard_end_date" value="' + end_date + '">');
-        form.append('<input type="hidden" name="draft" value="' + draft + '">');
+
+        form.append('<input type="hidden" name="draft" value="1">');
+
+        if (searchApplied) {
+
+            form.append('<input type="hidden" name="company_id" value="' + $('#company_id').val() + '">');
+            form.append('<input type="hidden" name="location_id" value="' + $('#location_id').val() + '">');
+            form.append('<input type="hidden" name="department_id" value="' + $('#department_id').val() + '">');
+            form.append('<input type="hidden" name="unit_id" value="' + $('#unit_id').val() + '">');
+            form.append('<input type="hidden" name="dashboard_start_date" value="' + $('#start_date').val() + '">');
+            form.append('<input type="hidden" name="dashboard_end_date" value="' + $('#end_date').val() + '">');
+        }
 
         $('body').append(form);
-        form.submit();
+        form[0].submit();
     }
 
 
-    function redirectchartUrl(chart_type, id, url, inspection_type = null) {
-        let company_id = $('#company_id').val();
-        let unit_id = $('#unit_id').val();
-        let department_id = $('#department_id').val();
-        let location_id = $('#location_id').val();
-        let form = $('<form>', {
-            method: 'POST',
-            action: url,
-        });
-
-        form.append($('<input>', {
-            type: 'hidden',
-            name: '_token',
-            value: "{{ csrf_token() }}"
-        }));
-
-        form.append($('<input>', {
-            type: 'hidden',
-            name: chart_type,
-            value: id
-        }));
-
-        form.append($('<input>', {
-            type: 'hidden',
-            name: 'company_id',
-            value: company_id
-        }));
-        form.append($('<input>', {
-            type: 'hidden',
-            name: 'location_id',
-            value: location_id
-        }));
-        form.append($('<input>', {
-            type: 'hidden',
-            name: 'department_id',
-            value: department_id
-        }));
-        form.append($('<input>', {
-            type: 'hidden',
-            name: 'unit_id',
-            value: unit_id
-        }));
-        form.append($('<input>', {
-            type: 'hidden',
-            name: 'type_id',
-            value: type_id
-        }));
-
-
-        $('body').append(form);
-        form.submit();
-    }
 
 
     $('.induction_total').on('click', function() {

@@ -130,7 +130,7 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <label class="form-label">Project </label>
-                                           <select name="insp_project_id" id="insp_project_id"
+                                            <select name="insp_project_id" id="insp_project_id"
                                                 class=" form-control select2" style="width: 100%">
                                                 <option value="">Select Project</option> 
                                                 @foreach ($projectList as $project)
@@ -272,7 +272,6 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-
         $('#end_date').datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',

@@ -64,7 +64,7 @@ class Document_Manage_Model extends Model
             DB::raw("CASE WHEN " . DOC_TYP_MAS . ".doc_document_status = '0' THEN NULL ELSE " . DOC_TYP_MAS . ".doc_document_type END AS doc_document_type"),
             DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE  " . MAS_EMP . ".emp_name END AS emp_name"),
         );
-        $query = $query->leftJoin(MAS_EMP, DOCMT_MAIN_FLOW . '.document_reporter_id', '=', MAS_EMP . '.id');
+        $query = $query->leftJoin(MAS_EMP, DOCMT_MAIN_FLOW . '.document_reporter_id', '=', MAS_EMP . '.user_id');
         $query = $query->leftJoin(COMP, DOCMT_MAIN_FLOW . '.document_comp_id', '=', COMP . '.id');
         $query = $query->leftJoin(LOC, DOCMT_MAIN_FLOW . '.document_plant_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, DOCMT_MAIN_FLOW . '.document_dept_id', '=', DEPT . '.id');
@@ -75,7 +75,7 @@ class Document_Manage_Model extends Model
 
         if (in_array($user_type, $Permission['view_supadmin']) || (in_array($user_type, $Permission['view_ad']))) {
             $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
-        } elseif (in_array($user_type, $Permission['plant_head'])) {
+        } elseif (in_array($user_type, $Permission['approve'])) {
             $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
             $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', $user_clid);
         } elseif (!in_array($user_type, $Permission['view_supadmin']) && !in_array($user_type, $Permission['view_ad'])) {
@@ -88,6 +88,7 @@ class Document_Manage_Model extends Model
             $query->where(function ($query) use ($search) {
                 $query
                     ->orWhere(DOCMT_MAIN_FLOW . '.document_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(DOCMT_MAIN_FLOW . '.document_doc_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
@@ -196,7 +197,6 @@ class Document_Manage_Model extends Model
     public function store()
     {
         $request = request();
-
         $projNameThreeLetters = 'DOC-MAN';
         $areaShortName = getLocationname(decryptId($request->cont_location));
         $areaShortTwoLetters = strtoupper(substr($areaShortName, 0, 2));
@@ -296,7 +296,7 @@ class Document_Manage_Model extends Model
         $today = date('Y-m-d');
         if (in_array($user_type, $Permission['view_supadmin']) || (in_array($user_type, $Permission['view_ad']))) {
             $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
-        } elseif (in_array($user_type, $Permission['plant_head'])) {
+        } elseif (in_array($user_type, $Permission['approve'])) {
             $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
             $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', $user_clid);
             // $query->where(DOCMT_MAIN_FLOW . '.document_appr_status', '!=', 2);
@@ -310,6 +310,7 @@ class Document_Manage_Model extends Model
             $query->where(function ($query) use ($search) {
                 $query
                     ->orWhere(DOCMT_MAIN_FLOW . '.document_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(DOCMT_MAIN_FLOW . '.document_doc_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')

@@ -142,21 +142,6 @@
                                                     </div>
                                                     <div class="col-md-3 mb-3 form-input">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label ">Responsible Person</label>
-                                                            <select name="obs_assigner_id" id="obs_assigner_id"
-                                                                class="form-control select2" style="width: 100%">
-                                                                <option value="">Select Responsible Person</option>
-                                                                @foreach ($employeeList as $employee)
-                                                                    <option value="{{ encryptId($employee->user_id) }}"
-                                                                        @if ($employee->emp_name == $employee->user_id) selected @endif>
-                                                                        {{ $employee->emp_name }}
-                                                                    </option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-3 mb-3 form-input">
-                                                        <div class="form-group form-input">
                                                             <label
                                                                 class="form-label">{{ __('common.start_date') }}</label>
                                                             <input type="text" name="start_date" id="start_date"
@@ -208,8 +193,7 @@
                                                     <th>{{ __('common.dept_name') }}</th>
                                                     <th>Legal Compliance Type</th>
                                                     <th>Compliance Details</th>
-                                                    <th>Responsible Person Name</th>
-                                                    <th>Target Date</th>
+                                                    <th>Renewel Date</th>
                                                     <th>Reported Date & Time </th>
                                                     <th>{{ __('common.status') }}</th>
                                                     <th>{{ __('common.action') }}</th>
@@ -376,7 +360,6 @@
                         d.cont_location = $('#cont_location').val();
                         d.cont_unit = $('#cont_unit').val();
                         d.cont_dept = $('#cont_dept').val();
-                        d.cont_resp = $('#obs_assigner_id').val();
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
                         d.atar_app_status = $('#atar_app_status').val();
@@ -424,10 +407,6 @@
                         name: 'atar_proj_name',
                     },
                     {
-                        data: 'reported_person_name',
-                        name: 'reported_person_name',
-                    },
-                    {
                         data: 'atar_hsse_date',
                         name: 'atar_hsse_date',
                     },
@@ -472,7 +451,6 @@
                                     cont_unit = $('#cont_unit').val();
                                     cont_dept = $('#cont_dept').val();
                                     cont_location = $('#cont_location').val();
-                                    cont_resp = $('#obs_assigner_id').val();
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     atar_app_status = $('#atar_app_status').val();
@@ -494,7 +472,6 @@
                                         '&cont_location=' + cont_location +
                                         '&cont_unit=' + cont_unit +
                                         '&cont_dept=' + cont_dept +
-                                        '&cont_resp=' + cont_resp +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
                                         '&atar_app_status=' + atar_app_status +
@@ -519,7 +496,6 @@
                                     cont_unit = $('#cont_unit').val();
                                     cont_dept = $('#cont_dept').val();
                                     cont_location = $('#cont_location').val();
-                                    cont_resp = $('#obs_assigner_id').val();
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     atar_app_status = $('#atar_app_status').val();
@@ -539,7 +515,6 @@
                                         '&cont_location=' + cont_location +
                                         '&cont_unit=' + cont_unit +
                                         '&cont_dept=' + cont_dept +
-                                        '&cont_resp=' + cont_resp +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
                                         '&atar_app_status=' + atar_app_status +

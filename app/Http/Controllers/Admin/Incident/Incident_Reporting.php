@@ -189,15 +189,13 @@ class Incident_Reporting extends Controller
                 'event_type' => $event_type,
                 'employee' => $employee,
             );
-            // dd( $data);
             return view('admin.incident.reporting.add', $data);
         } catch (Exception $ex) {
             report($ex);
         }
 
     }
-
- public function getEmployees()
+     public function getEmployees()
 {
     // get logged-in user's company
     $company_id = Auth::user()->company_id;
@@ -401,6 +399,8 @@ class Incident_Reporting extends Controller
         try {
             $user = Auth::user();
             $user_type = $user->role;
+            $DeptHeadRole=ROLE_DEPT_HEAD;
+            $IncidentPermission = INCPERM;
             $notif_main_id = decryptId($request->incident_id);
             $NotificationDetails = $this->inc_notif->find($notif_main_id);
             $EmployeeDetails = $this->inc_notf_person->getpersondetails($notif_main_id);
@@ -410,6 +410,9 @@ class Incident_Reporting extends Controller
             $Empdepthead  = $this->employee->emp_depthead();
             $Empdetailswithdept = $this->employee->emp_with_dept();
             $NotReqEmpDetails = $this->inc_emp_details->getempdetails($notif_main_id);
+            $DeptHead = getDeptHead($NotificationDetails->dept_id, $DeptHeadRole);
+            $DeptHeadIds = array_column($DeptHead, 'user_id');
+        
             $data = array(
                 'NotificationDetails' => $NotificationDetails,
                 'EmployeeDetails' => $EmployeeDetails,
@@ -419,7 +422,10 @@ class Incident_Reporting extends Controller
                 'Empdepthead' => $Empdepthead,
                 'Empdetailswithdept' => $Empdetailswithdept,
                 'NotReqEmpDetails' => $NotReqEmpDetails,
-                'user_type' => $user_type
+                'user_type' => $user_type,
+                'DeptHeadIds' => $DeptHeadIds,
+                'IncidentPermission' => $IncidentPermission,
+                'user' => $user,
             );
             // dd($data);
             return view('admin.incident.reporting.view', $data);
@@ -450,6 +456,7 @@ class Incident_Reporting extends Controller
     }
     public function empwithtoe(Request $request)
     {
+
         try {
             if ($request->detail_investigation == 'required') {
                 $incdata = $this->inc_inv_team->store($request);
@@ -466,6 +473,7 @@ class Incident_Reporting extends Controller
                     'event_reported_by' => $getinvestigation->event_reported_by,
                     'lead_investigator_id' => $getinvestigation->lead_investigator_id,
                 ];
+                // dd($details);
                 $officer_email = getsingleUseremail($details['lead_investigator_id']);
                 Mail::to($officer_email)->queue(new InvrequireEmail($details));
                 // Notification
@@ -570,7 +578,7 @@ class Incident_Reporting extends Controller
                 $export[] =  $data->event_type_names;
                 $export[] =  Displaydatetimeformat($eventDateTime);
                 $export[] =  $data->event_report_name;
-                $export[] = strip_tags( $data->inc_form_status_name);
+                $export[] = strip_tags(getIncRepStatus($data->ins_app_status));
                 $exportData[] = $export;
                 $i++;
             }

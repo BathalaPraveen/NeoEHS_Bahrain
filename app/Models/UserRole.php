@@ -211,7 +211,7 @@ class UserRole extends Model
 
         static::created(function ($model) {
 
-            $uniqueId = 'ROL-' . str_pad($model->id, 5, '0', STR_PAD_LEFT);
+            $uniqueId = 'ROLE-' . str_pad($model->id, 5, '0', STR_PAD_LEFT);
             $model->update(['role_id' => $uniqueId]);
         });
     }

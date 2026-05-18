@@ -180,19 +180,19 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
+ 
             $('.end_date').datepicker('setStartDate', e.date);
         });
-
+ 
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
+ 
             $('.start_date').datepicker('setEndDate', e.date);
         });
-
+ 
     });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
@@ -486,7 +486,6 @@
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
-
                 setTimeout(function() {
                     table.draw();
                 }, 150);

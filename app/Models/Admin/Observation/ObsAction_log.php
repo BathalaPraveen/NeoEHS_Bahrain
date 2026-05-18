@@ -36,10 +36,10 @@ class ObsAction_log extends Model
         $action_log = [
             'fk_obs_auto_main_id' => $id,
             'fk_obs_assigner_login_id' => $request->supperviser_reporter_id,
-            'fk_obs_assigner_role_id' => $request->obs_reporter_id,
+            'fk_obs_assigner_role_id' => $request->supperviser_role_id,
             'fk_obs_assigner_des_id' => $request->supperviser_desig_id,
             'fk_obs_ca_desc' => $request->obs_assigner_desc,
-            'fk_obs_emp_role_id' => $request->obs_reporter_id,
+            'fk_obs_emp_role_id' => $request->supperviser_role_id,
             'fk_obs_ca_datetime' => now(),
             'created_by' => Auth::id()
         ];

@@ -222,7 +222,7 @@
                 <tbody>
                     @foreach ($log_data as $index => $log)
                         @php
-                            $matchingFiles = $image->where('fk_audit_main_id', $log->ca_log_id);
+                            $matchingFiles = $image->where('audit_ca_log_id', $log->ca_log_id);
                             $rowSpan = max(1, $matchingFiles->count());
                         @endphp
                         <tr>
@@ -283,7 +283,7 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Plant Head Approve Details
+                        Approver Approval Details
                     </td>
                 </tr>
                 @foreach ($PlantApprovalDetails as $Plantdata)

@@ -443,7 +443,7 @@
             <table class="info-table">
                 <tr>
                     <td colspan="6" class="section-header">
-                        EPC E&S Manager Approval Log Details
+                        Approval Log Details
                     </td>
                 </tr>
             </table>

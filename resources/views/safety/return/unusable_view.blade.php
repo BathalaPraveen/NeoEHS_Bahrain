@@ -183,7 +183,7 @@
                                                                         <td>
                                                                             @if (!empty($data->equipment_filepath))
                                                                                 <img src="{{ asset('/' . $data->equipment_filepath) }}"
-                                                                                    alt="" width="50">-
+                                                                                    alt="" width="50">
                                                                             @else
                                                                                 -
                                                                             @endif

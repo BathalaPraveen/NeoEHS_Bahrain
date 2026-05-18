@@ -65,7 +65,7 @@
                                                     <span class="invalid-feedback" id="policy_type_error"></span>
                                                 </div>
                                             </div>
-                                            <div class="col-md-12 mt-3 d-flex align-items-end justify-content-end">
+                                            <div class="col-md-12 mt-3 d-flex align-items-end justify-content-center">
                                                 <x-button-submit></x-button-submit>
                                             </div>
                                         </div>

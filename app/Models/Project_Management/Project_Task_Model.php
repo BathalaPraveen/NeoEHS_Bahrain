@@ -88,7 +88,7 @@ class Project_Task_Model extends Model
         } elseif (in_array($user_type, $TaskPermission['view_ad'])) {
             $query->where('s.status', '1');
             $query->where('s.task_com_id', $user_clid);
-        } elseif (in_array($user_type, $TaskPermission['plant_head'])) {
+        } elseif (in_array($user_type, $TaskPermission['approve'])) {
             $query->where('s.status', '1');
             $query->where('s.task_loc_id', $user_unit);
         } else {
@@ -433,7 +433,7 @@ class Project_Task_Model extends Model
         } elseif (in_array($user_type, $TaskPermission['view_ad'])) {
             $query->where('s.status', '1');
             $query->where('s.task_com_id', $user_clid);
-        } elseif (in_array($user_type, $TaskPermission['plant_head'])) {
+        } elseif (in_array($user_type, $TaskPermission['approve'])) {
             $query->where('s.status', '1');
             $query->where('s.task_loc_id', $user_unit);
         } else {
@@ -441,7 +441,7 @@ class Project_Task_Model extends Model
             $query->where('s.assigned_to', $userid);
         }
 
-         if (!empty($request->search)) {
+        if (!empty($request->search)) {
                 $search = $request->search;
             $query->where(function ($query) use ($search) {
                 $query->where('s.task_id', 'LIKE', "%{$search}%")

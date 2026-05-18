@@ -549,15 +549,15 @@
                                                                                     name="useeafterfix[]"
                                                                                     class="form-control other_competency_certi"
                                                                                     accept="
-                                                                                        application/pdf,
-                                                                                        application/msword,
-                                                                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
-                                                                                        application/vnd.ms-excel,
-                                                                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
-                                                                                        image/jpeg,
-                                                                                        image/jpg,
-                                                                                        image/png
-                                                                                    "><br>
+        application/pdf,
+        application/msword,
+        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+        application/vnd.ms-excel,
+        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+        image/jpeg,
+        image/jpg,
+        image/png
+    "><br>
                                                                                 <p class="mini-txt">Accepts only PDF, DOC,
                                                                                     DOCX, XLS, XLSX, JPG, JPEG, PNG files
                                                                                 </p>
@@ -571,12 +571,12 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="submit-button" style="text-align: right;">
+                                        <div class="submit-button text-center" style="text-align: right;">
                                             <x-button-submit class="submit"></x-button-submit>
                                         </div>
                                         @endif
                                         @if (
-                                        (in_array((int) $user_type, $atarPermission['plant_head']) ||
+                                        (in_array((int) $user_type, $atarPermission['approve']) ||
                                         in_array((int) $user_type, $atarPermission['view_supadmin'])) &&
                                         $Task_data->task_status == 5)
                                         <div class="card p-3">
@@ -641,9 +641,9 @@
                                             </div>
                                             <div class="form-group m-t-10" style="text-align: center;">
                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                    <input type="submit" class="btn btn-success " name="approve"
+                                                    <input type="submit" class="btn btn-success submit-buttons" name="approve"
                                                         value="Approve" />
-                                                    <input type="submit" class="btn btn-danger " name="reject"
+                                                    <input type="submit" class="btn btn-danger submit-buttons" name="reject"
                                                         value="Reject" />
                                                 </div>
                                             </div>
@@ -683,6 +683,9 @@
                                                                         value="{{ $Task_data->task_description }}">
                                                                 </div>
                                                             </div>
+                                                            @php
+                                                                $teamMembers = explode(',', $Project_data->team_members ?? '');
+                                                            @endphp
                                                             <div class="col-md-3">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label require">Assigned
@@ -692,11 +695,10 @@
                                                                         style="width: 100%">
                                                                         <option value="">Select Employee
                                                                         </option>
-                                                                        @foreach ($allemployee as $key => $value)
-                                                                        <option value="{{ $value->user_id }}"
-                                                                            {{ $Task_data->assigned_to == $value->user_id ? 'selected' : '' }}>
-                                                                            {{ $value->emp_name }}
-                                                                        </option>
+                                                                        @foreach ($allemployee->whereIn('user_id', $teamMembers) as $value)
+                                                                            <option value="{{ $value->user_id }}" selected>
+                                                                                {{ $value->emp_name }}
+                                                                            </option>
                                                                         @endforeach
                                                                     </select>
                                                                     <span class="text-danger cont_company_error"
@@ -717,7 +719,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="submit-button" style="text-align: right;">
+                                        <div class="submit-button" style="text-align: center;">
                                             <x-button-submit class="submit"></x-button-submit>
                                         </div>
                                         @endif
@@ -729,6 +731,7 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
     @stop
 
@@ -748,7 +751,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-                <span class="float-right removeCertinew"><i class="fa fa-trash"></i></span>
+               <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -804,13 +807,21 @@
                         required: true,
                     },
 
-                    assigner_desc: {
+                     assigner_desc: {
                         required: true,
-                        pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     task_plant_hd_approve_res: {
                         required: true,
-                        pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
 
                 },
@@ -827,14 +838,15 @@
                     target_date: {
                         required: "Target date is required",
                     },
-
                     assigner_desc: {
                         required: "Description is required",
-                        pattern: "The first three characters must be alphanumeric.",
+                        minlength: "{{ __('Description must be at least 3 characters') }}",
+                        maxlength: "Maximum 255 characters allowed",
                     },
                     task_plant_hd_approve_res: {
                         required: "Reason is required",
-                        pattern: "The first three characters must be alphanumeric.",
+                        minlength: "{{ __('Reason must be at least 3 characters') }}",
+                        maxlength: "Maximum 255 characters allowed",
                     },
                 },
                 errorElement: 'span',

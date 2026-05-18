@@ -7,22 +7,27 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
+
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
+
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
         }
+
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
+
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
+
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -34,6 +39,7 @@
             border-radius: 10px;
             font-size: 40px;
         }
+
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -246,15 +252,19 @@
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
+
                 $('.end_date').datepicker('setStartDate', e.date);
             });
+
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
+
                 $('.start_date').datepicker('setEndDate', e.date);
             });
+
         });
         $(document).ready(function() {
             PolicyDisplayDashboardCards();
@@ -263,6 +273,7 @@
             DisplayPolicyStatusCount();
             DisplayAssignPolicyStatusCount();
         });
+
         function PolicyDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('policy/dashboard/PolicyDisplayCardDashboard') }}";
@@ -279,20 +290,26 @@
                 },
                 cache: false,
                 success: function(response) {
+
                     if (response.PolicyCard) {
                         let rs = response.PolicyCard;
+
                         let policy_total = parseInt(rs.policy_total) || 0;
                         let policy_closure = parseFloat(rs.policy_closing_percentage) || 0;
+
                         $('#policy_total').html(policy_total);
                         $('#policy_closure').html(policy_closure.toFixed(2));
                     }
                     if (response.AssignPolicyCard) {
                         let rs = response.AssignPolicyCard;
+
                         let assign_total = parseInt(rs.assign_total) || 0;
                         let assign_closure = parseFloat(rs.assign_closing_percentage) || 0;
+
                         $('#assign_total').html(assign_total);
                         $('#assign_closure').html(assign_closure.toFixed(2));
                     }
+
                 },
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
@@ -301,6 +318,7 @@
         }
         //Policy  barchat
         var PolicyMonthChart = null;
+
         function DisplayPolicyMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
             "", end_date = "") {
             var url = "{{ admin_url('policy/dashboard/PolicyMonthBarchat') }}";
@@ -431,6 +449,7 @@
         }
         //policy pie chart
         var policypiechart = null;
+
         function DisplayPolicyStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             let url = "{{ admin_url('policy/dashboard/policypiechart') }}";
@@ -452,29 +471,36 @@
                 },
                 dataType: 'json',
                 success: function(response) {
+
                     let data = response.status_data || [];
+
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#policypiechart').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
+
                     let labels = data.map(v => v.status);
                     let values = data.map(v => Number(v.count));
+
                     // ✅ Check if all values are 0
                     let total = values.reduce((a, b) => a + b, 0);
+
                     if (total === 0) {
                         $('#policypiechart').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
+
                     let statusMap = {
                         'Waiting For Approval': 1,
                         'Approved': 2,
                         'Rejected': 3,
                         'Expired': 4
                     };
+
                     policypiechart = new ApexCharts(
                         document.querySelector("#policypiechart"), {
                             chart: {
@@ -503,8 +529,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
+
                                         let opertional_status = statusMap[selectedStatus] ?? '';
                                         if (!opertional_status) return;
+
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,
                                             company: company_id,
@@ -514,6 +542,7 @@
                                             start_date: start_date,
                                             end_date: end_date
                                         });
+
                                         window.location.href =
                                             "{{ admin_url('policy/policylist') }}?" +
                                             params.toString();
@@ -539,8 +568,10 @@
                             }
                         }
                     );
+
                     policypiechart.render();
                 },
+
                 error: function(xhr) {
                     console.error("Policy status error:", xhr.responseText);
                     $('#policypiechart').html(
@@ -551,6 +582,7 @@
         }
         //Assign  barchat
         var AssgnMonthChart = null;
+
         function DisplayAssignPolicyMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('policy/dashboard/AssignMonthCount') }}";
@@ -684,6 +716,7 @@
         }
         // Assign Policy pie chart
         var assignpiechart = null;
+
         function DisplayAssignPolicyStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             let url = "{{ admin_url('policy/dashboard/assignpiechart') }}";
@@ -705,27 +738,34 @@
                 },
                 dataType: 'json',
                 success: function(response) {
+
                     let data = response.status_data || [];
+
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#assignpiechart').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
+
                     let labels = data.map(v => v.status);
                     let values = data.map(v => Number(v.count));
+
                     // ✅ IMPORTANT: Check total count
                     let total = values.reduce((a, b) => a + b, 0);
+
                     if (total === 0) {
                         $('#assignpiechart').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
                         );
                         return;
                     }
+
                     let statusMap = {
                         'Submitted': 1,
                         'Expired': 2
                     };
+
                     assignpiechart = new ApexCharts(
                         document.querySelector("#assignpiechart"), {
                             chart: {
@@ -754,8 +794,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
+
                                         let opertional_status = statusMap[selectedStatus] ?? '';
                                         if (!opertional_status) return;
+
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,
                                             company_id: company_id,
@@ -765,6 +807,7 @@
                                             start_date: start_date,
                                             end_date: end_date
                                         });
+
                                         window.location.href =
                                             "{{ admin_url('policy/assignpolicy') }}?" +
                                             params.toString();
@@ -788,8 +831,10 @@
                             }
                         }
                     );
+
                     assignpiechart.render();
                 },
+
                 error: function(xhr) {
                     console.error("Assign Policy status error:", xhr.responseText);
                     $('#assignpiechart').html(
@@ -891,8 +936,8 @@
         }
         $('#formsearch').submit(function(e) {
             e.preventDefault();
-            filterDashboard();
             searchApplied = true;
+            filterDashboard();
         });
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val(null).trigger('change');
@@ -903,17 +948,21 @@
             searchApplied = false;
             filterDashboard();
         });
+
         let searchApplied = false;
         function cardRedirectUrl(url) {
+
             let form = $('<form>', {
                 method: 'POST',
                 action: url
             });
+
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
+
             if (searchApplied) {
                 let company_id = $('#company_id').val();
                 let location_id = $('#location_id').val();
@@ -940,6 +989,7 @@
                     form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
                 }
             }
+
             $('body').append(form);
             form.submit();
         }

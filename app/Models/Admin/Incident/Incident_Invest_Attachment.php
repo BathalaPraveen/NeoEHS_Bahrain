@@ -55,7 +55,7 @@ class Incident_Invest_Attachment extends Model
             'trash' => 'YES',
             'attachment_status' => '0',
         );
-       return $this->where('inc_circumstance_info', $id)->update($update_data);
+       return $this->where('invest_attachment_id', $id)->update($update_data);
 
     }
     public function getrootdetails($id)

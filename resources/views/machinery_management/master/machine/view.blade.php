@@ -205,7 +205,7 @@
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
                                                                             colspan="4">
-                                                                            {{ strip_tags($listMachinedata->machine_desc) ?: '-' }}
+                                                                           {{ removeSpace(strip_tags($listMachinedata->machine_desc)) ?: '-' }}
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -227,7 +227,7 @@
                                                                     <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                                                                         <div
                                                                             class="border rounded p-2 text-center h-100 bg-light d-flex align-items-center justify-content-center">
-                                                                            @if ($fileFullpath && in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'jfif']))
+                                                                            @if ($fileFullpath && in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'jfif','svg']))
                                                                                 <a data-fancybox="gallery"
                                                                                     href="{{ $fileFullpath }}">
                                                                                     <img src="{{ $fileFullpath }}"

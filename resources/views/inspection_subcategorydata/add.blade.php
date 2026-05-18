@@ -134,6 +134,21 @@
                 location.reload();
             });
         });
+        $.validator.addMethod("uniqueSubCatDataInForm", function(value, element) {
+
+            let currentVal = value.trim().toLowerCase();
+            let isDuplicate = false;
+
+            $('input[name^="subcategorydata["]').not(element).each(function() {
+                if ($(this).val().trim().toLowerCase() === currentVal) {
+                    isDuplicate = true;
+                    return false;
+                }
+            });
+
+            return !isDuplicate;
+
+        }, "Duplicate Sub Category Data in the form");
         $(document).ready(function() {
             $('#subcategorydataadd').validate({
                 rules: {
@@ -145,7 +160,28 @@
                     },
                     'subcategorydata[1]': {
                         required: true,
-                        firstcharletter: true
+                        minlength: 3,
+                        maxlength: 20,
+                        uniqueSubCatDataInForm: true,
+                        normalizer: function (value) {
+                            return $.trim(value);
+                        },
+                        remote: {
+                            url: "{{ admin_url('inspection_subcategorydata/subcat_data_unique') }}",
+                            type: "post",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                subcategorydata: function () {
+                                    return $('input[name="subcategorydata[1]"]').val();
+                                },
+                                category: function () {
+                                    return $('#category').val();
+                                },
+                                subcategory: function () {
+                                    return $('#subcategory').val();
+                                }
+                            }
+                        }
                     }
                 },
                 messages: {
@@ -156,8 +192,10 @@
                         required: "SubCategory is required"
                     },
                     'subcategorydata[1]': {
-                        required: "SubCategory data is required",
-                        firstcharletter: "First character must be a letter"
+                        required: "Sub Category Data is required",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        remote: "Sub Category Data already exists for selected Category and Subcategory"
                     }
                 },
                 errorElement: 'span',
@@ -204,10 +242,33 @@
 
                 $(`input[name="subcategorydata[${id}]"]`).rules("add", {
                     required: true,
-                    firstcharletter: true,
+                    minlength: 3,
+                    maxlength: 20,
+                    uniqueSubCatDataInForm: true,
+                    normalizer: function (value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('inspection_subcategorydata/subcat_data_unique') }}",
+                        type: "post",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            subcategorydata: function () {
+                                return $(`input[name="subcategorydata[${id}]"]`).val();
+                            },
+                            category: function () {
+                                return $('#category').val();
+                            },
+                            subcategory: function () {
+                                return $('#subcategory').val();
+                            }
+                        }
+                    },
                     messages: {
-                        required: "SubCategory data is required",
-                        firstcharletter: "First character must be a letter"
+                        required: "Sub Category Data is required",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        remote: "Sub Category Data already exists for selected category and subcategory"
                     }
                 });
             });

@@ -91,7 +91,7 @@ class Policy_Version_Master extends Model
             return collect([]);
         }
     }
-     public function UniqueCheck($data)
+    public function UniqueCheck($data)
     {
         return $this->where('version',  $data)->get();
     }

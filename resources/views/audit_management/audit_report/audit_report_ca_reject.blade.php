@@ -984,7 +984,7 @@
                                                                                 <th style="width:15%;">Action</th>
                                                                             </tr>
                                                                         </thead>
-                                                                        <tbody class="con_improve" id="con_imp">
+                                                                        <tbody class="con_improve" id="fol_act">
                                                                             @if (!empty($audit_other_folow_rep) && count($audit_other_folow_rep) > 0)
                                                                                 @foreach ($audit_other_folow_rep as $index => $item)
                                                                                     @php
@@ -1112,7 +1112,7 @@
                                                                                     <div class="file-upload-area">
                                                                                         <input type="file"
                                                                                             class="form-control-file imgUpload d-none"
-                                                                                            accept="image/png, image/jpeg, .pdf, .doc, .docx, .xlsx"
+                                                                                            accept="image/png, image/jpeg"
                                                                                             name="imgUpload_inj[]"
                                                                                             multiple>
                                                                                     </div>
@@ -1167,13 +1167,10 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="submit-button" style="text-align: right;">
-                                                            <input type="hidden" name="action_type" id="action_type"
-                                                                value="1">
-                                                            <x-button-submit class="submit"
-                                                                attr_sub="1"></x-button-submit>
-                                                            <button type="button" id="drafted" attr_drft="0"
-                                                                class="btn btn-info">{{ __('common.draft') }}</button>
+                                                        <div class="submit-button text-center">
+                                                            <input type="hidden" name="action_type" id="action_type" value="1">
+                                                            <x-button-submit class="submit submit-buttons" value="2"></x-button-submit>
+                                                            <button type="button" id="drafted" value="1" class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                                         </div>
                                                     </form>
                                                 </div>
@@ -1663,16 +1660,21 @@
             }
 
             function showError(input, message) {
-                $(input).addClass("is-invalid");
+                let $input = $(input);
 
-                if ($(input).closest(".form-group").length > 0) {
-                    $(input).closest(".form-group").append(
+                $input.addClass("is-invalid");
+
+                if ($input.hasClass("select2")) {
+                    let select2Container = $input.next('.select2-container');
+                    select2Container.after(`<span class="text-danger error-msg d-block">${message}</span>`);
+                }
+                else if ($input.closest(".form-group").length > 0) {
+                    $input.closest(".form-group").append(
                         `<span class="text-danger error-msg d-block">${message}</span>`
                     );
-                } else {
-                    $(input).after(
-                        `<span class="text-danger error-msg d-block">${message}</span>`
-                    );
+                }
+                else {
+                    $input.after(`<span class="text-danger error-msg d-block">${message}</span>`);
                 }
             }
 
@@ -1759,21 +1761,50 @@
                 if (!isValid) scrollToFirstError();
                 return isValid;
             }
-           $(".submit-buttons").on("click", function(e) {
+
+            $(document).off("click", ".submit-buttons");
+
+            $(document).on("click", ".submit-buttons", function(e) {
+
                 e.preventDefault();
-                e.stopImmediatePropagation();
-                if (validateForm(false)) {
-                    $("#action_type").val(2);
-                    $(this).off("click");
-                    this.click();
-                }
-            });
-            $("#drafted").on("click", function(e) {
-                e.preventDefault();
-                if (validateForm(true)) {
+
+                let btn = $(this);
+
+                clearErrors();
+
+                let isDraft = btn.val() == "1";
+
+                let isValid;
+
+                if (isDraft) {
+                    isValid = validateForm(true);
                     $("#action_type").val(1);
-                    $("#observationadd").submit();
+                } else {
+                    isValid = validateForm(false);
+                    $("#action_type").val(2);
                 }
+
+                if (!isValid) {
+                    e.stopImmediatePropagation();
+                    return;
+                }
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: isDraft ? "Save as Draft?" : "Do you want to submit?",
+                    icon: "question",
+                    showCancelButton: true,
+                    confirmButtonColor: '#0cac1a',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No'
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+
+                        $("#observationadd")[0].submit();
+                    }
+                });
             });
 
         });

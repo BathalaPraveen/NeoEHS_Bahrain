@@ -342,11 +342,11 @@ class Safety_Ppe_Eq_Details_Model extends Model
             if (!empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($query) use ($search) {
-                    $query->orWhere(EQ_DETAILS . '.id', 'LIKE', "%$search%")
-                    ->orWhere(PPE_CAT . '.category', 'LIKE', "%$search%")
-                    ->orWhere(PPE_SUBCAT . '.subcategory', 'LIKE', "%$search%")
-                    ->orWhere(PPE_SUP . '.company_name', 'LIKE', "%$search%")
-                    ->orWhere(PPE_EQUIP . '.equipment', 'LIKE', "%$search%");
+                    $query->orWhere(STOCK_DETAILS . '.id', 'LIKE', "%$search%")
+                        ->orWhere(PPE_CAT . '.category', 'LIKE', "%$search%")
+                        ->orWhere(PPE_SUBCAT . '.subcategory', 'LIKE', "%$search%")
+                        ->orWhere(PPE_SUP . '.company_name', 'LIKE', "%$search%")
+                        ->orWhere(PPE_EQUIP . '.equipment', 'LIKE', "%$search%");
                 });
             }
             if (!empty($request->cont_company)) {

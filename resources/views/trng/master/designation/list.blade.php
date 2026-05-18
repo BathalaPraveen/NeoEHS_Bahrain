@@ -89,7 +89,7 @@
                                     placeholder="Enter Designation">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align:center;">
                             <x-button-submit class="submit"></x-button-submit>
                             <!-- <x-button-reset class=""></x-button-reset> -->
                         </div>
@@ -115,7 +115,7 @@
                             <label class="form-label require">Designation</label>
                             <input type="text" name="des" id="editdes" class="form-control" required>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -289,6 +289,24 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                             remote: {
+                            url: "{{ admin_url('trng/des/unique')}}",
+                            type: 'post',
+                             data: {
+                                des: function() {
+                                    return $('#des').val();
+                                },
+                                editdes: function() {
+                                    return $('#editdes').val();
+                                },
+                                edit_id: function() {
+                                    return $('#edit_id').val();
+                                },
+                                _token: '{{ csrf_token() }}'
+
+                            }
+                        }
+                            
                         },
                     },
                     messages: {
@@ -297,6 +315,8 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Designation  already exists"
+
                         },
                     },
                     errorElement: 'span',

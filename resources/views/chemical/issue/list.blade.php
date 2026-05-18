@@ -292,6 +292,7 @@
 
             $('.start_date').datepicker('setEndDate', e.date);
         });
+
     });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();

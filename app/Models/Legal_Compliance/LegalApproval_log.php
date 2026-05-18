@@ -42,24 +42,21 @@ class LegalApproval_log extends Model
     public function legalcompliancefinalapprove($id)
     {
         $request = request();
-        // dd($request->aisi_role_id);
         $user_id =Auth::id();
-        $atar_hsse_type_id = getUserRoleId($user_id)[0] ?? null;
-        $exec_role_id = is_array($request->aisi_role_id) ? $request->aisi_role_id[0] ?? null : null;
 
         if($request->approve == "Approve")
         {
             $approval_log = [
                 "fk_atar_app_id" => $id,
                 "approval_type_id" => 1,
-                "exec_login_id" => $request->aisi_login_id,
-                "exec_role_id" => $exec_role_id,
+                "exec_login_id" => $user_id,
+                "exec_role_id" => Auth::user()->role,
                 "exec_report_dt" => DBdatetimeformat($request->aisi_report_dt),
                 "exec_desc" => $request->aisi_desc,
                 "assigned_target_date" => $request->aisi_target_date,
                 "fk_uh_login_id" => $request->fk_obs_so_login_id,
-                "fk_uh_role_id" => $atar_hsse_type_id,
-                "fk_uh_des_id" => $request->fk_obs_so_des_id,
+                "fk_uh_role_id" => Auth::user()->role,
+                "fk_uh_des_id" => Auth::user()->designation_id,
                 "fk_uh_datetime" =>  $request->fk_obs_so_datetime,
                 "fk_uh_app_desc" => $request->atar_assign_hsse_desc,
                 'created_by' => Auth::id()
@@ -70,14 +67,14 @@ class LegalApproval_log extends Model
             $approval_log = [
                 "fk_atar_app_id" => $id,
                 "approval_type_id" => 2,
-                "exec_login_id" => $request->aisi_login_id,
-                "exec_role_id" =>$exec_role_id,
+                "exec_login_id" => $user_id,
+                "exec_role_id" => Auth::user()->role,
                 "exec_report_dt" => DBdatetimeformat($request->aisi_report_dt),
                 "exec_desc" => $request->aisi_desc,
                 "assigned_target_date" => $request->aisi_target_date,
                 "fk_uh_login_id" => $request->fk_obs_so_login_id,
-                "fk_uh_role_id" => $atar_hsse_type_id,
-                "fk_uh_des_id" => $request->fk_obs_so_des_id,
+                "fk_uh_role_id" => Auth::user()->role,
+                "fk_uh_des_id" => Auth::user()->designation_id,
                 "fk_uh_datetime" =>  $request->fk_obs_so_datetime,
                 "fk_uh_rej_desc" => $request->atar_assign_hsse_desc,
                 'created_by' => Auth::id()

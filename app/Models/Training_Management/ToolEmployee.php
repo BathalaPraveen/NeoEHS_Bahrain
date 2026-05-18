@@ -397,13 +397,25 @@ class ToolEmployee extends Model
             $query->where('tr_status', 1)
                 ->where('tr_reporter_id', $userid);
         }
-        // Search
-        if ($request->search['value'] != null || $request->search['value'] != '') {
+       if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
+            $search = strtolower($search);
+
             $query->where(function ($query) use ($search) {
                 $query->orWhere(TRNG_TOOLBOX_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', '%' . $search . '%');
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_TOOLBOX_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
 
@@ -484,12 +496,24 @@ class ToolEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
+          $search = $request->input('search');
         if (!empty($search)) {
+            $search = strtolower($search);
             $query->where(function ($query) use ($search) {
                 $query->orWhere(TRNG_TOOLBOX_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', '%' . $search . '%');
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_TOOLBOX_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
 
@@ -554,14 +578,26 @@ class ToolEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
-        if (!empty($search)) {
+       if (!empty($search)) {
+            $search = strtolower($search);
             $query->where(function ($query) use ($search) {
                 $query->orWhere(TRNG_TOOLBOX_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', '%' . $search . '%');
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_TOOLBOX_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
+
 
         if ($request->has('dashboard_comp') && $request->dashboard_comp) {
             $query->where(TRNG_TOOLBOX_FLOW_SEE . '.tr_comp_id', decryptId($request->dashboard_comp));
@@ -658,13 +694,28 @@ class ToolEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
+         $search = $request->input('search');
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
+            $search = strtolower($search);
             $query->where(function ($query) use ($search) {
+
                 $query->orWhere(TRNG_TOOLBOX_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(TRNG_TOOLBOX_EMP . '.other_employee_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(TRNG_TOOLBOX_EMP . '.other_phone_number', 'LIKE', '%' . $search . '%')
                     ->orWhere(TRNG_TOOLBOX_EMP . '.other_remarks', 'LIKE', '%' . $search . '%');
+
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_TOOLBOX_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
 
@@ -737,13 +788,27 @@ class ToolEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
+       $search = strtolower($request->input('search'));
         if (!empty($search)) {
+
+
             $query->where(function ($query) use ($search) {
                 $query->orWhere(TRNG_TOOLBOX_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(TRNG_TOOLBOX_EMP . '.other_employee_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(TRNG_TOOLBOX_EMP . '.other_phone_number', 'LIKE', '%' . $search . '%')
                     ->orWhere(TRNG_TOOLBOX_EMP . '.other_remarks', 'LIKE', '%' . $search . '%');
+
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_TOOLBOX_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
 
@@ -813,12 +878,23 @@ class ToolEmployee extends Model
         // Search
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
+            $search = strtolower($search);
+
             $query->where(function ($query) use ($search) {
-                $query->orWhere(TRNG_VISITOR_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
+                $query->orWhere(TRNG_TOOLBOX_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MAS_EMP . '.emp_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MAS_EMP . '.emp_name', 'LIKE', '%' . $search . '%');
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_TOOLBOX_EMP . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_TOOLBOX_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
         if ($request->has('dashboard_comp') && $request->dashboard_comp) {

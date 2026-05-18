@@ -74,8 +74,8 @@
                                             class="form-control select2" style="width: 100%">
                                             <option value="">Select Responsible Person</option>
                                             @foreach ($employeeList as $employee)
-                                                <option value="{{ encryptId($employee->user_id) }}"
-                                                    @if ($employee->emp_name == $employee->user_id) selected @endif>
+                                                <option value="{{ encryptId($employee->id) }}"
+                                                    @if ($employee->emp_name == $employee->id) selected @endif>
                                                     {{ $employee->emp_name }}
                                                 </option>
                                             @endforeach
@@ -424,7 +424,6 @@
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     atar_app_status = $('#atar_app_status').val();
-
                                     atar_status = "{{ request('dashboard_atarstatus') }}";
                                     dashboard_comp = "{{ request('company_id') }}";
                                     dashboard_loc = "{{ request('location_id') }}";
@@ -471,16 +470,11 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-            $(document).on('click', '#resetform', function () {
-                $('#formsearch .select2').val('');
-                $('#start_date').val('');
-                $('#end_date').val('');
-                $('#formsearch .select2').trigger('change');
-                setTimeout(function() {
-                    table.draw();
-                }, 150);
+            $(document).on('click', '#resetform', function() {
+                $('#formsearch .select2').val('').trigger('change');
+                $('.datatable-list').DataTable().draw();
             });
-
+           
         });
         $(document).ready(function () {
             $('.start_date').datepicker({

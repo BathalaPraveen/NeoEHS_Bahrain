@@ -333,6 +333,23 @@
                 return end.getTime() > start.getTime();
             }, "End Date/Time must be greater than Start Date/Time");
 
+            $.validator.addMethod("ckrequired", function(value, element) {
+                let data = CKEDITOR.instances['meet_agenda'].getData();
+                let text = $('<div>').html(data).text().trim();
+                return text.length > 0;
+            }, "Meeting Agenda is required");
+
+            $.validator.addMethod("ckminlength", function(value, element, param) {
+                let data = CKEDITOR.instances['meet_agenda'].getData();
+                let text = $('<div>').html(data).text().trim();
+                return text.length >= param;
+            }, "Minimum 5 characters required");
+
+            $.validator.addMethod("ckmaxlength", function(value, element, param) {
+                let data = CKEDITOR.instances['meet_agenda'].getData();
+                let text = $('<div>').html(data).text().trim();
+                return text.length <= param;
+            }, "Maximum 600 characters allowed");
             $('#meetingAdd').validate({
                 ignore: [],
                 rules: {
@@ -363,11 +380,19 @@
                         required: true
                     },
                     start_time: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     end_time: {
                         required: true,
-                        greaterThanStartTime: true
+                        greaterThanStartTime: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     "employee[]": {
                         required: true
@@ -376,13 +401,9 @@
                         required: true
                     },
                     meet_agenda: {
-                        required: function() {
-                            const data = CKEDITOR.instances['meet_agenda'].getData();
-                            const plainText = $('<div>').html(data).text().trim();
-                            return plainText.length === 0;
-                        },
-                        minlength: 5,
-                        maxlength: 600
+                        ckrequired: true,
+                        ckminlength: 5,
+                        ckmaxlength: 600
                     }
                 },
                 messages: {
@@ -409,7 +430,7 @@
                         required: "End date is required"
                     },
                     start_time: {
-                        required: "Start time is required"
+                        required: "Start time is required",
                     },
                     end_time: {
                         required: "End time is required"
@@ -421,9 +442,9 @@
                         required: "Department is required"
                     },
                     meet_agenda: {
-                        required: "Meeting Agenda is required",
-                        minlength: "Minimum 5 characters required",
-                        maxlength: "Maximum 600 characters allowed"
+                        ckrequired: "Meeting Agenda is required",
+                        ckminlength: "Minimum 5 characters required",
+                        ckmaxlength: "Maximum 600 characters allowed"
                     }
                 },
                 errorElement: 'span',
@@ -453,9 +474,9 @@
             });
 
             CKEDITOR.instances['meet_agenda'].on('change', function() {
-                $('#meet_agenda').valid();
-            });
-            CKEDITOR.instances['meet_agenda'].on('blur', function() {
+                $('#meet_agenda').val(
+                    CKEDITOR.instances['meet_agenda'].getData()
+                );
                 $('#meet_agenda').valid();
             });
 

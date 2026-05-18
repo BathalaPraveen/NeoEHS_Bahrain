@@ -279,7 +279,6 @@
                         <td class="risk-small">{{ $risk->fk_risk_rate ?? '-' }}</td>
 
                         <td style="text-align:center; vertical-align:middle;">
-
                             <table cellpadding="0" cellspacing="0" style="margin:auto; border-collapse:collapse;">
                                 <tr>
                                     <td style="
@@ -291,7 +290,6 @@
                                     </td>
                                 </tr>
                             </table>
-
                         </td>
 
                         <td>

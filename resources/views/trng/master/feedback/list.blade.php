@@ -89,7 +89,7 @@
                                     placeholder="Enter Question">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                             <!-- <x-button-reset class=""></x-button-reset> -->
                         </div>
@@ -115,7 +115,7 @@
                             <label class="form-label require">Question</label>
                             <input type="text" name="fed" id="editfed" class="form-control" required>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -291,6 +291,17 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                            url: "{{ admin_url('trng/fed/unique')}}",
+                            type: 'post',
+                            data: {
+                                ppe: function() {
+                                    return $('#ppe').val();
+                                },
+                                _token: '{{ csrf_token() }}'
+
+                            }
+                        }
                         },
                     },
                     messages: {
@@ -299,6 +310,8 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "FeedBack Question already exists"
+
                         },
                     },
                     errorElement: 'span',

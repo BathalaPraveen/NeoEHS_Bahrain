@@ -296,12 +296,12 @@
                                                 </div>
                                             </div>
                                             <hr>
-                                            <div class="submit-button" style="text-align: right;">
+                                            <div class="submit-button" style="text-align: center;">
                                                 <input type="hidden" name="action_type" id="action_type"
                                                     value="1">
                                                 <x-button-submit class="submit" attr_sub="1"></x-button-submit>
                                                 <button type="button" id="drafted" attr_drft="0"
-                                                    class="btn btn-info">{{ __('common.draft') }}</button>
+                                                    class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
                                             </div>
                                         </div>
                                 </div>
@@ -428,6 +428,45 @@
                 $('#cont_dept').trigger('change.');
             }
         });
+
+        $.validator.addMethod("ckrequired", function(value, element) {
+    var editor = CKEDITOR.instances[element.id];
+    if (editor) {
+        var text = editor.getData()
+            .replace(/<[^>]*>/g, '')
+            .replace(/&nbsp;/gi, '')
+            .trim();
+
+        return text.length > 0;
+    }
+    return false;
+});
+
+$.validator.addMethod("ckminlength", function(value, element, param) {
+    var editor = CKEDITOR.instances[element.id];
+    if (editor) {
+        var text = editor.getData()
+            .replace(/<[^>]*>/g, '')
+            .replace(/&nbsp;/gi, '')
+            .trim();
+
+        return text.length >= param;
+    }
+    return false;
+});
+
+$.validator.addMethod("ckmaxlength", function(value, element, param) {
+    var editor = CKEDITOR.instances[element.id];
+    if (editor) {
+        var text = editor.getData()
+            .replace(/<[^>]*>/g, '')
+            .replace(/&nbsp;/gi, '')
+            .trim();
+
+        return text.length <= param;
+    }
+    return false;
+});
         $.validator.setDefaults({
             ignore: []
         });
@@ -488,19 +527,15 @@
                         document_doc_type: {
                             required: true
                         },
-                        document_desc: {
-                            required: function() {
-                                return CKEDITOR.instances['document_desc'].getData().trim() === '';
-                            },
-                            minlength: 5,
-                            maxlength: 600,
+                       document_desc: {
+                            ckrequired: true,
+                            ckminlength: 5,
+                            ckmaxlength: 600
                         },
                         document_new_doc: {
-                            required: function() {
-                                return CKEDITOR.instances['document_new_doc'].getData().trim() === '';
-                            },
-                            minlength: 5,
-                            maxlength: 600,
+                            ckrequired: true,
+                            ckminlength: 5,
+                            ckmaxlength: 600
                         },
                     });
                     Object.assign(messages, {
@@ -510,16 +545,26 @@
                         document_doc_type: {
                             required: "Document Type is require"
                         },
-                        document_desc: {
-                            required: "Document Description is Required",
-                            minlength: "Minimum 5 characters required",
-                            maxlength: "Maximum 600 characters allowed",
+                       document_desc: {
+                            ckrequired: "Document Description is Required",
+                            ckminlength: "Minimum 5 characters required",
+                            ckmaxlength: "Maximum 600 characters allowed",
                         },
                         document_new_doc: {
-                            required: "Create New Document Description is Required",
-                            minlength: "Minimum 5 characters required",
-                            maxlength: "Maximum 600 characters allowed",
+                            ckrequired: "Create New Document Description is Required",
+                            ckminlength: "Minimum 5 characters required",
+                            ckmaxlength: "Maximum 600 characters allowed",
                         },
+                    });
+                }
+                else {
+                    Object.assign(rules, {
+                        document_desc: {
+                            ckmaxlength: 600
+                        },
+                        document_new_doc: {
+                            ckmaxlength: 600
+                        }
                     });
                 }
                 $('#managedocadd').validate({
@@ -545,7 +590,7 @@
                             CKEDITOR.instances[instance].updateElement();
                         }
                         if ($("#action_type").val() == "0") {
-                            form.submit(); 
+                            form.submit();
                             return;
                         }
                         return false;
@@ -562,32 +607,39 @@
                     });
                 }
             }
-            $("#drafted").on("click", function(e) {
-                $('.useeafterfix').each(function() {
-                    const field = $(this);
-                    const errorSpan = field.closest('.form-group').find('.useeafterfix_error');
-                    errorSpan.text('');
-                    field.removeClass('invalid-input is-invalid');
-                });
-                e.preventDefault();
-                initializeValidation(true);
-                if ($("#managedocadd").valid()) {
-                    $("#action_type").val(0);
-                    $("#managedocadd").submit();
-                }
-            });
+            $(document).on("click", "#drafted", function(e) {
+
+    $('.useeafterfix').each(function() {
+        const field = $(this);
+        const errorSpan = field.closest('.form-group').find('.useeafterfix_error');
+        errorSpan.text('');
+        field.removeClass('invalid-input is-invalid');
+    });
+
+    initializeValidation(true);
+
+    if (!$("#managedocadd").valid()) {
+        e.preventDefault();
+        e.stopImmediatePropagation(); // ⭐ important
+        return false;
+    }
+
+    $("#action_type").val(0);
+
+    // ✅ DO NOTHING → global swal will handle
+});
             $(".submit-buttons").on("click", function(e) {
                 e.preventDefault();
                 initializeValidation(false);
-                if ($("#managedocadd").valid() && validateFieldGroup('.useeafterfix',
-                        'Upload is required')) {
-                    $("#action_type").val(1);
-                    $("#managedocadd").submit();
-                }
+                // if ($("#managedocadd").valid() && validateFieldGroup('.useeafterfix',
+                //         'Upload is required')) {
+                //     $("#action_type").val(1);
+                //     $("#managedocadd").submit();
+                // }
             });
-            $(document).on('change', '.useeafterfix', function() {
-                validateFieldGroup('.useeafterfix', 'Upload is required');
-            });
+            // $(document).on('change', '.useeafterfix', function() {
+            //     validateFieldGroup('.useeafterfix', 'Upload is required');
+            // });
             $(document).on('click', '.addMorcerti', function(e) {
                 e.preventDefault();
                 let newFields = `

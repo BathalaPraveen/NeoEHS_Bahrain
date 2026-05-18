@@ -21,6 +21,7 @@ class Observation_Activities_Controller extends Controller
     {
 
         $this->observation_activities = new Observation_Activities_Model();
+
     }
     public function index(Request $request)
     {
@@ -61,7 +62,7 @@ class Observation_Activities_Controller extends Controller
         $data = array(
             'delete_url' => admin_url('type_of_activities/delete'),
         );
-        return view('admin.observation.observation_activities.list', $data);
+        return view('admin.observation.observation_activities.list',$data);
     }
     public function Store(Request $request)
     {
@@ -168,7 +169,7 @@ class Observation_Activities_Controller extends Controller
             $html = $view->render();
             $mpdf->WriteHTML($html);
             $filename = "Observation Type.pdf";
-            $mpdf->Output($filename, 'I');
+            $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
         }
@@ -203,22 +204,26 @@ class Observation_Activities_Controller extends Controller
             report($ex);
         }
     }
-
-    public function Uniquecheck(Request $request)
+ public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-            $hse_type = $request->hse_type;
-            $id = $request->id;
-            if ($id == '') {
-                $record = $this->observation_activities->uniqueCheck($hse_type);
+
+            $hse_type = trim($request->hse_type);
+            $edit_hse_type = trim($request->edit_hse_type);
+            $editId = $request->edit_id;
+
+            if (empty($editId)) {
+                $exists = $this->observation_activities->where('hse_type', $hse_type)->exists();
             } else {
-                $id = decryptId($id);
-                $record = $this->observation_activities->ExistuniqueCheck($hse_type, $id);
+                $id = decryptId($editId);
+
+                $exists = $this->observation_activities->where('hse_type', $edit_hse_type)
+                    ->where('hse_id', '!=', $id)
+                    ->exists();
             }
-            if ($record->count()) {
-                return Response::json(false);
-            }
-            return Response::json(true);
+
+            return response()->json(!$exists);
         }
     }
+
 }

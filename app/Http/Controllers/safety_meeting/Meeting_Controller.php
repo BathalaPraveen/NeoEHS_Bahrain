@@ -118,15 +118,9 @@ class Meeting_Controller extends Controller
                                 </a>';
                             }
 
-                            if (
-                                in_array($empId, $empListArray) &&
-                                !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
-                            ) {
-                                $btn .= ' <a href="' . admin_url('meeting/acknowledgeForm/' . encryptId($row->meeting_id)) . '" title="Acknowledge"><i class="fa-solid fa-check"></i></a>';
-                            }
-                            if (CheckUserPermission('pdf')) {
+                            // if (CheckUserPermission('pdf')) {
                                 $btn .= '<a href="' . admin_url('meeting/pdf/' . encryptId($row->meeting_id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
-                            }
+                            // }
 
                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->meeting_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
@@ -211,7 +205,7 @@ class Meeting_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
             $data = array(
                 'companyList' => $companyList,
@@ -289,18 +283,17 @@ class Meeting_Controller extends Controller
                         'emplist' => $meeitng_data['meetingdata']['emplist'],
                         'UpdateorCreate' => 1,
                     ];
-                $reporter = (array) $meeitng_data['meetingdata']['reporter_id'];
                 $emplist  = is_array($meeitng_data['meetingdata']['emplist'])
                             ? $meeitng_data['meetingdata']['emplist']
                             : explode(',', $meeitng_data['meetingdata']['emplist']);
 
-                $assignedUsers = array_unique(array_merge($reporter, $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new SafetyMeetingStoreAndUpdateEmail($details));
 
                 $notfid = $meeitng_data['meetingdata']['meeting_id'];
                 $message = 'New Safety Meeting has been created';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 9,
@@ -313,7 +306,7 @@ class Meeting_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('meeting/view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$meeitng_data['meetingdata']['reporter_id'], $meeitng_data['meetingdata']['emplist']]),
+                    'assigned_user' => implode(',', [$meeitng_data['meetingdata']['emplist']]),
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -346,7 +339,7 @@ class Meeting_Controller extends Controller
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $user_id = Auth::id();
             $user = Auth::user();
-            $username = getUserRoleName($user_id);
+            $username = getUsername($user_id);
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $data = [
@@ -407,7 +400,7 @@ class Meeting_Controller extends Controller
 
                 $notfid = $meeitng_data['meetingdata']['meeting_id'];
                 $message = 'Safety Meeting has been updated';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $details = [
                         'meeting_id' => $meeitng_data['meetingdata']['meeting_id'],
                         'meeting_unique_id' => $meeitng_data['meetingdata']['meeting_unique_id'],
@@ -427,12 +420,11 @@ class Meeting_Controller extends Controller
                         'emplist' => $meeitng_data['meetingdata']['emplist'],
                         'UpdateorCreate' => 2,
                     ];
-                $reporter = (array) $meeitng_data['meetingdata']['reporter_id'];
                 $emplist  = is_array($meeitng_data['meetingdata']['emplist'])
                             ? $meeitng_data['meetingdata']['emplist']
                             : explode(',', $meeitng_data['meetingdata']['emplist']); // convert string to array if CSV
 
-                $assignedUsers = array_unique(array_merge($reporter, $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new SafetyMeetingStoreAndUpdateEmail($details));
                 $notificationData = array(
@@ -447,7 +439,7 @@ class Meeting_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('meeting/view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$meeitng_data['meetingdata']['reporter_id'], $meeitng_data['meetingdata']['emplist']]),
+                    'assigned_user' => implode(',', [$meeitng_data['meetingdata']['emplist']]),
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -477,27 +469,6 @@ class Meeting_Controller extends Controller
         return view('safety_meeting.view', $data);
     }
 
-    public function acknowldge(Request $request)
-    {
-        $id = decryptId($request->meeting_id);
-        $empId = Auth::id();
-        $MeetingData = $this->meeting->find($id);
-        $selectedEmployee = explode(',', $MeetingData->emplist);
-        $employeelist = $this->employee
-            ->select('id', 'emp_name')
-            ->where('status', 2)
-            ->whereIn('id', $selectedEmployee)
-            ->get();
-        $acknowldegeData = $this->meet_employee->getAcknowldge_details($id);
-        $data = [
-            'employeelist'=> $employeelist,
-            'empId'=>$empId,
-            'MeetingData' => $MeetingData,
-            'acknowldegeData' => $acknowldegeData,
-        ];
-        return view('safety_meeting.acknowldge', $data);
-    }
-
     public function attendance(Request $request)
     {
         $id = decryptId($request->meeting_id);
@@ -518,24 +489,6 @@ class Meeting_Controller extends Controller
 
         ];
         return view('safety_meeting.attendance', $data);
-    }
-    public function ack_store(Request $request)
-    {
-        try {
-            $this->meet_employee->store();
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Acknowledgement has been updated successfully!',
-            ]);
-        } catch (Exception $ex) {
-            report($ex);
-
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Something went wrong, please try again later!',
-                'error' => $ex->getMessage()
-            ], 500);
-        }
     }
 
     public function att_store(Request $request)
@@ -603,7 +556,7 @@ class Meeting_Controller extends Controller
             }
 
             $header = [
-                'SL.No.',
+                'S No',
                 'Meeting ID',
                 __('common.company_name'),
                 __("common.unit_name"),
@@ -652,7 +605,7 @@ class Meeting_Controller extends Controller
             }
 
             $header = [
-                'SL.No.',
+                'S No',
                 'Meeting ID',
                 __('common.company_name'),
                 __("common.unit_name"),
@@ -781,12 +734,11 @@ class Meeting_Controller extends Controller
                         'target_date' => $task['target_date'],
                         'assigned_to' => $task['assigned_to'],
                     ];
-                $reporter = (array) $task['task_reporter_id'];
                 $emplist  = is_array($task['assigned_to'])
                             ? $task['assigned_to']
                             : explode(',', $task['assigned_to']);
 
-                $assignedUsers = array_unique(array_merge($reporter, $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -797,7 +749,7 @@ class Meeting_Controller extends Controller
                 );
                 $notfid = $task['task_id'];
                 $message = 'Activity of the CA has been assigned';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 9,
@@ -811,7 +763,7 @@ class Meeting_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('meeting/task_view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$task['task_reporter_id'], $task['assigned_to']]),
+                    'assigned_user' => implode(',', [$task['assigned_to']]),
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
@@ -883,7 +835,7 @@ class Meeting_Controller extends Controller
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $ListSatus  = $this->task_status->select('status_id', 'status_text')->get();
-            $employeeList  = $this->employee->getEmployeesByRole();
+            $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
             $data = array(
                 'companyList' => $companyList,
                 'unitList' => $unitList,
@@ -921,7 +873,7 @@ class Meeting_Controller extends Controller
         $Designation = getUserdesignation($user_type);
         $Designation = getUserdesignation($user_id);
         $taskEditData = $this->task_meeting->select('*')->where('status', '1')->where('task_id', $id)->get();
-        $allemployee = $this->employee->getEmployeesByRole();
+        $allemployee = $this->employee->select('user_id', 'emp_name')->where('status', 2)->get();
         $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
         $data = [
             'taskData' => $taskData,
@@ -942,7 +894,7 @@ class Meeting_Controller extends Controller
 
         return view('meeting_task.view', $data);
     }
-  public function actionTaken(Request $request)
+    public function actionTaken(Request $request)
     {
         $id = $request->task_id;
         try {
@@ -985,16 +937,15 @@ class Meeting_Controller extends Controller
                         'target_date' => $taskCaData['target_date'],
                         'assigned_to' => $taskCaData['assigned_to'],
             ];
-            $plant_id= $taskCaData->task_loc_id;
-            $plant_head_role=ROLE_PLANTHEAD;
-            $plantheads = getPlantHead($plant_id, $plant_head_role);
+            $approver_role=ROLE_APPROVAL;
+            $approver = getApprovers($approver_role);
             $ids = array_map(function ($item) {
                 return $item->user_id;
-            }, $plantheads);
+            }, $approver);
             $notfid = $taskCaData['task_id'];
             $assigned_user = implode(',', $ids);
-            $message = 'Waiting for Meeting Plant Head Approval, details are as follows :';
-            $img = url('public/assets/images/notifcation.png');
+            $message = 'Waiting for Approver Approval, details are as follows :';
+            $img = asset('assets/images/notifcation.png');
             $assignedUsers = array_unique(array_merge($ids));
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
@@ -1011,7 +962,7 @@ class Meeting_Controller extends Controller
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
                     'message' => getUsername($taskCaData['task_reporter_id']) . ' has been assigned CA to ' . getEmpUsername($taskCaData['assigned_to']) . ' and Target Date to complete CA ' .
-                        Displaydatetimeformat($taskCaData['target_date']) . ' Waiting for Plant Head Approval',
+                        Displaydatetimeformat($taskCaData['target_date']) . ' Waiting for Approver Approval',
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
@@ -1043,15 +994,13 @@ class Meeting_Controller extends Controller
             } else {
                 $message = 'CA rejected. Details are as follows:';
             }
-            $img = url('public/assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $notificationMessage = getUsername($taskDatas['task_reporter_id']) . ' has ';
             if ($taskDatas['task_status'] == 3) {
                 $notificationMessage .= 'Closed CA';
-                $assigned_user = $taskDatas['assigned_to'] . ',' . $MeetingData['reporter_id'];
+                $assigned_user = $taskDatas['assigned_to'];
                 $assigned_user_email = [
-                    $taskDatas['assigned_to'],
-                    $MeetingData['reporter_id']
-                ];
+                    $taskDatas['assigned_to']];
             } else {
                 $notificationMessage .= 'Rejected CA. Details are as follows:';
                 $assigned_user = $taskDatas['assigned_to'];
@@ -1115,7 +1064,7 @@ class Meeting_Controller extends Controller
             foreach ($task_data as $task) {
                 $notfid = $task['task_id'];
                 $message = 'Activity of the CA has been assigned';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 9,
@@ -1342,7 +1291,7 @@ public function task_overdue_status_update()
                 Mail::to($officer_email)->queue(new CronTaskEmail($taskDetails));
                 // Send notification
                 $message = 'The task is overdue. Please update the target date.';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = [
                     'notification_type' => 1,
                     'module_type' => 9,

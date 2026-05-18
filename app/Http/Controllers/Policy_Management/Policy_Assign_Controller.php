@@ -89,7 +89,7 @@ class Policy_Assign_Controller extends Controller
                         ->rawColumns(['action', 'created_date','status_text'])
                         ->setFilteredRecords($data['filter_records'])
                         ->setTotalRecords($data['total_records'])
-                        // ->skipPaging()
+                        ->skipPaging()
                         ->make(true);
                     return $datatables;
                 } catch (Exception $ex) {
@@ -247,12 +247,13 @@ class Policy_Assign_Controller extends Controller
     {
         try {
             $id = decryptId($request->id);
-            $PolicyData  = $this->policymain->select('*')->where('status', '1')
-                ->where('id', $id)
-                ->get();
+           
             $AssignPolicyData  = $this->polyassign->select('*')->where('status', '1')
             ->where('assign_auto_id', $id)
             ->first();
+             $PolicyData  = $this->policymain->select('*')->where('status', '1')
+                ->where('id', $AssignPolicyData->policy_name)
+                ->get();
             $PolicyCat  = $this->poli_cat->select('id', 'category')->where('status', '1')->get();
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $user_id = Auth::id();

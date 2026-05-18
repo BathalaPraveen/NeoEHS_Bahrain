@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'View HSE Training')
-@section('pageurl', admin_url('trng/training/view'))
+@section('pageurl', admin_url('trng/training/list'))
 
 @section('style')
 <style>
@@ -26,7 +26,7 @@
                         </li>
                         <li class="breadcrumb-item">Training Management</li>
                         <li class="breadcrumb-item">HSE Training</li>
-                        <li class="breadcrumb-item active" aria-current="page">HSE Training view</li>
+                        <li class="breadcrumb-item active" aria-current="page">View HSE Training</li>
                     </ol>
                 </nav>
             </div>
@@ -46,7 +46,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">HSE Training</h5>
+                                        <h5 class="card-title">View HSE Training</h5>
                                     </div>
                                     <div class="ms-auto">
 
@@ -64,24 +64,22 @@
                                             style="background:#203669;padding:10px;color:#fff;">
                                             <b>Reporter Details</b>
                                         </div>
-
                                         <div class="card-body p-0">
                                             <table class="table table-bordered mb-0">
                                                 <tbody>
                                                     <tr>
                                                         <td width="20%"><b>Reporter</b></td>
                                                         <td width="5%">:</td>
-                                                        <td width="25%">{{ $username }}</td>
+                                                        <td width="25%">{{ getUsername($trData->tr_reporter_id) }}</td>
 
                                                         <td width="20%"><b>{{ __('common.des_name') }}</b></td>
                                                         <td width="5%">:</td>
-                                                        <td width="25%">{{ $Designation }}</td>
+                                                        <td width="25%">{{getDesignationname( $trData->tr_reporter_desg_id) }}</td>
                                                     </tr>
-
                                                     <tr>
                                                         <td><b>Reported Date & Time</b></td>
                                                         <td>:</td>
-                                                        <td colspan="4">{{ Displaydatetimeformat($currentDateTime) }}</td>
+                                                        <td colspan="4">{{ Displaydatetimeformat($trData->tr_report_datetime) }}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>

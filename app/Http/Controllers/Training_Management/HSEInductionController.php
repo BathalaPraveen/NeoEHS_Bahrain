@@ -161,7 +161,7 @@ class HSEInductionController extends Controller
                                     <i class="fas fa-file-pdf text-info"></i>
                                     </a>';
                             if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/hse/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="assignview">
+                                $btn .= ' <a href="' . admin_url('trng/hse/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="AssignView">
                                     <i class="fas fa-user text-info"></i>
                                     </a>';
                             }
@@ -1102,6 +1102,7 @@ class HSEInductionController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -1203,7 +1204,7 @@ class HSEInductionController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Induction.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1250,7 +1251,7 @@ class HSEInductionController extends Controller
             $view = view('trng.induction.assignee_unique_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1295,7 +1296,7 @@ class HSEInductionController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('HSE Induction.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1340,7 +1341,7 @@ class HSEInductionController extends Controller
             $view = view('trng.induction.assignee_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Induction Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1449,7 +1450,7 @@ class HSEInductionController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Induction.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Report.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1498,7 +1499,7 @@ class HSEInductionController extends Controller
             $view = view('trng.induction.report_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Induction.pdf";
+            $filename = "Report.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

@@ -388,12 +388,14 @@
                                                                                     Attachments</th>
                                                                             </tr>
                                                                         </thead>
+                                                              
+                                                          
                                                                         <tbody>
                                                                             @foreach ($log_data as $index => $log)
                                                                                 @php
-                                                                                    $matchingFiles = $image->where(
-                                                                                        'fk_audit_main_id',
-                                                                                        $log->ca_log_id,
+                                                                                     $matchingFiles = $image->where(
+                                                                                        'audit_ca_log_id',
+                                                                                        $log->ca_log_id
                                                                                     );
                                                                                     $rowSpan = max(
                                                                                         1,
@@ -472,7 +474,7 @@
                                                     @if ($PlantApprovalDetails->count() > 0)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body p-0 ">
                                                                 @foreach ($PlantApprovalDetails as $Plantdata)
@@ -617,8 +619,7 @@
                                                                     <div class="col-md-12 mt-2 float-end">
                                                                         <span
                                                                             class="btn btn-xs btn-success float-end addMorcerti"><i
-                                                                                class="fa fa-plus-square"> Add
-                                                                                More</i></span>
+                                                                                class="fa fa-plus-square"></i> Add More</span>
                                                                     </div>
                                                                     <div class="col-md-12 competency-details">
                                                                         <div class="row">
@@ -656,17 +657,17 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="submit-button" style="text-align: right;">
+                                                        <div class="submit-button" style="text-align: center;">
                                                             <x-button-submit class="submit"></x-button-submit>
                                                         </div>
                                                     @endif
                                                     @if (
-                                                        (in_array((int) $user_type, $AuditPermission['plant_head']) ||
+                                                        (in_array((int) $user_id, $approver_ids) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
                                                             $AatarCaData->audit_app_status == 2)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -732,9 +733,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger "
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>
@@ -743,7 +744,7 @@
                                                     @endif
 
                                                     @if (
-                                                        (in_array((int) $user_type, $AuditPermission['plant_head']) ||
+                                                        (in_array((int) $user_type, $AuditPermission['view_ad']) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
                                                             $AatarCaData->audit_app_status == 5)
                                                         <div class="card p-3">
@@ -821,9 +822,9 @@
                                                                                         </option>
                                                                                         @foreach ($employee as $emp_name)
                                                                                             <option
-                                                                                                value="{{ encryptId($emp_name->id) }}"
+                                                                                                value="{{ encryptId($emp_name->user_id) }}"
                                                                                                 data-name="{{ $emp_name->emp_name }}"
-                                                                                                {{ $emp_name->id == $AatarCaData->action_by ? 'selected' : '' }}>
+                                                                                                {{ $emp_name->user_id == $AatarCaData->action_by ? 'selected' : '' }}>
                                                                                                 {{ $emp_name->emp_name }}
                                                                                             </option>
                                                                                         @endforeach
@@ -842,7 +843,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="submit-button" style="text-align: right;">
+                                                        <div class="submit-button" style="text-align: center;">
                                                             <x-button-submit class="submit"></x-button-submit>
                                                         </div>
                                                     @endif
@@ -913,10 +914,20 @@
             $('#atarview').validate({
                 rules: {
                     assigner_desc: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     atar_plant_hd_approve_res: {
-                        required: true
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     non_con: {
                         required: true
@@ -934,10 +945,14 @@
                 },
                 messages: {
                     assigner_desc: {
-                        required: "Description is Required"
+                        required: "Description is Required",
+                        minlength: "Description must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     atar_plant_hd_approve_res: {
-                        required: "Reason is Required"
+                        required: "Reason is Required",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     non_con: {
                         required: "Please select NC Type (Critical/Major/Minor)"

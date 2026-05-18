@@ -43,10 +43,10 @@
                             {{getEmployeename($value->atar_assign_hod_id) }}
                         </td>
                          <td style='padding: 7px;border: 0.5px solid'>
-                            {{ Displaydatetimeformat($value->atar_report_datetime) }}
+                            {{ Displaydateformat($value->atar_final_tar_date_time) }}
                         </td>
                          <td style='padding: 7px;border: 0.5px solid'>
-                            {{ Displaydateformat($value->atar_final_tar_date_time) }}
+                            {{ Displaydatetimeformat($value->atar_report_datetime) }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ strip_tags(getAtarIncStatus($value->atar_app_status)) }}

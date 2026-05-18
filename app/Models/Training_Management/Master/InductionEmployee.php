@@ -137,6 +137,27 @@ class InductionEmployee extends Model
 
         return $this->where('id', $id)->update($update_data);
     }
+
+    public function uniqueCheck($employee_name, $desid_id, $unit_id)
+    {
+        return $this->where('employee_name', $employee_name)
+            ->where('designation', $desid_id)
+            ->where('unit', $unit_id)
+            ->get();
+    }
+
+    public function ExistuniqueCheck($employee_name, $desid_id, $unit_id, $id)
+    {
+
+        $data = $this->where('employee_name', $employee_name)
+            ->where('designation', $desid_id)
+            ->where('unit', $unit_id)
+            ->where('id', '!=', $id)
+            ->get();
+
+        return $data;
+    }
+
     public function exportdata()
     {
         try {
@@ -162,7 +183,7 @@ class InductionEmployee extends Model
 
     public function AssessmentPdf($employee_id, $training_id)
     {
-        
+
         $testData = DB::table(TRNG_IND_EMP_MAS)
             ->leftJoin(
                 TRNG_TEST_EMP,

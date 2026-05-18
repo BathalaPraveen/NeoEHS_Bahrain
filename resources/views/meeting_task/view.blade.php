@@ -92,7 +92,7 @@
                                             $url = 'meeting/task/saveApproveDetails';
                                         }
                                         $user_id = Auth::id();
-                                        $user_type = $user->designation_id;
+                                        $user_type = $user->role;
                                     @endphp
                                     <form method="POST" id="actiom_form" action="{{ admin_url($url) }}"
                                         enctype="multipart/form-data">
@@ -212,14 +212,14 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Start time</b>
+                                                                        <b>Start Time</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                                                                     </td>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>End time</b>
+                                                                        <b>End Time</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -582,7 +582,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button text-center" style="text-align: right;">
                                                     <x-button-submit class="submit"></x-button-submit>
                                                 </div>
                                             @endif
@@ -590,7 +590,7 @@
                                                 $user_id = Auth::id();
                                                 $userRoleId = getUserRoleId($user_id);
                                             @endphp
-                                            @if ((array_intersect($userRoleId, $atarPermission['plant_head']) ||
+                                            @if ((array_intersect($userRoleId, $atarPermission['approve']) ||
                                                     array_intersect($userRoleId, $atarPermission['view_supadmin'])) && $taskData->task_status == 5)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
@@ -645,9 +645,9 @@
 
                                                         <div class="form-group mt-10" style="text-align: center;">
                                                             <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                <input type="submit" class="btn btn-success "
+                                                                <input type="submit" class="btn btn-success submit-buttons"
                                                                     name="approve" value="Approve" />
-                                                                <input type="submit" class="btn btn-danger "
+                                                                <input type="submit" class="btn btn-danger submit-buttons"
                                                                     name="reject" value="Reject" />
                                                             </div>
                                                         </div>
@@ -693,6 +693,9 @@
                                                                                         value="{{ $task->task_description }}">
                                                                                 </div>
                                                                             </div>
+                                                                             @php
+                                                                                $teamMembers = explode(',', $MeetingData->emplist ?? '');
+                                                                            @endphp
                                                                             <div class="col-md-3">
                                                                                 <div class="form-group form-input">
                                                                                     <label
@@ -700,14 +703,12 @@
                                                                                         To</label>
                                                                                     <select
                                                                                         name="assigned_to[{{ $index + 1 }}]"
-                                                                                        class="form-control single-select assigned_to"
+                                                                                        class="form-control select2 assigned_to"
                                                                                         style="width: 100%">
                                                                                         <option value="">Select
                                                                                             Employee</option>
-                                                                                        @foreach ($allemployee as $key => $value)
-                                                                                            <option
-                                                                                                value="{{ $value->id }}"
-                                                                                                {{ $task->assigned_to == $value->id ? 'selected' : '' }}>
+                                                                                        @foreach ($allemployee->whereIn('user_id', $teamMembers) as $value)
+                                                                                            <option value="{{ $value->user_id }}" selected>
                                                                                                 {{ $value->emp_name }}
                                                                                             </option>
                                                                                         @endforeach
@@ -762,22 +763,32 @@
                 rules: {
                     assigner_desc: {
                         required: true,
-                        pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     reason: {
                         required: true,
-                        pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
 
                 },
                 messages: {
                     assigner_desc: {
                         required: "Description is required",
-                        pattern: "The first three characters must be alphanumeric.",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     },
                     reason: {
                         required: "Reason is required",
-                        pattern: "The first three characters must be alphanumeric.",
+                        minlength: "Minimum 3 characters required",
+                        maxlength: "Maximum 255 characters allowed"
                     },
 
                 },
@@ -815,32 +826,27 @@
                     <div class="form-group form-input">
                         <div class="fileinput fileinput-new" data-provides="fileinput">
                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                                <img src="{{ asset('public/assets/images/photo.png') }}" />
+                                <img src="{{ asset('/assets/images/photo.png') }}" />
                             </div>
                             <div style="margin-right: 5px;">
-                                <span class="btn-file"
-                                    style="display: inline-block;">
-                                    <span
-                                        class="btn btn-sm btn-primary fileinput-new">Upload
-                                        attachment</span>
-                                    <span
-                                        class="btn btn-sm btn-warning fileinput-exists">Change</span>
-                                        <input type="file"
-                                            name="useeafterfix[]"
-                                            class="form-control other_competency_certi"
-                                            accept="
-                                                    application/pdf,
-                                                    application/msword,
-                                                    application/vnd.openxmlformats-officedocument.wordprocessingml.document,
-                                                    application/vnd.ms-excel,
-                                                    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
-                                                    image/jpeg,
-                                                    image/jpg,
-                                                    image/png
-                                                "><br>
-                                <p class="mini-txt">Accepts only PDF, DOC,
-                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
-                                </p>
+                                <span class="btn-file" style="display: inline-block;">
+                                    <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
+                                    <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                    <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="
+                                        application/pdf,
+                                        application/msword,
+                                        application/vnd.openxmlformats-officedocument.wordprocessingml.document,
+                                        application/vnd.ms-excel,
+                                        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+                                        image/jpeg,
+                                        image/jpg,
+                                        image/png
+                                    "><br>
+                                    <p class="mini-txt">Accepts only PDF, DOC,
+                                        DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                    </p>
+                                    <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
+                                </span>
                             </div>
                         </div>
                         <span class="error fileuploaderror"></span>

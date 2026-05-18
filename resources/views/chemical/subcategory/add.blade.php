@@ -66,7 +66,7 @@
                                                         Sub Category
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
-                                                            <i class="fa fa-plus-square"></i> Add More
+                                                            <i class="fa fa-plus-square"> </i> Add More
                                                         </span>
                                                     </label>
                                                     <div class="col-md-12 subcat-box">
@@ -85,7 +85,7 @@
                                                 </div>
                                             </div>
                                             <hr>
-                                            <div class="submit-button" style="text-align: right;">
+                                            <div class="submit-button" style="text-align: center;">
                                                 <x-button-submit class="submit"></x-button-submit>
                                                 <x-button-reset class=""></x-button-reset>
                                             </div>
@@ -158,8 +158,15 @@ $(document).ready(function () {
         errorElement: 'span',
 
         errorPlacement: function (error, element) {
+
             error.addClass('invalid-feedback');
-            element.after(error);
+
+            if (element.hasClass("select2-hidden-accessible")) {
+                element.next('.select2-container').after(error);
+            } else {
+                element.after(error);
+            }
+
         },
 
         highlight: function (element) {

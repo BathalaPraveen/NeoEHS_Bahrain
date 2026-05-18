@@ -150,6 +150,24 @@
 
             $('.select2').select2();
 
+            $.validator.addMethod("uniqueCheckpointInForm", function(value, element) {
+
+                let currentVal = value.trim().toLowerCase();
+                let isDuplicate = false;
+
+                $('input[name$="[text]"]').not(element).each(function() {
+
+                    if ($(this).val().trim().toLowerCase() === currentVal) {
+                        isDuplicate = true;
+                        return false;
+                    }
+
+                });
+
+                return !isDuplicate;
+
+            }, "Duplicate check point in the form");
+
             // INIT VALIDATOR FIRST
             var validator = $('#check_point_edit').validate({
                 ignore: [],
@@ -236,8 +254,17 @@
 
                 $('#subcat-section').append(html);
                 $('.select2').select2();
+                $('#category').on('change', function () {
+                    $('input[name$="[text]"]').each(function () {
+                        $(this).valid();
+                    });
+                });
 
                 addValidation(index);
+
+                $(`input[name="subcategorydata[${index}][text]"]`).on('keyup blur', function () {
+                    $(this).valid();
+                });
             });
 
             // DELETE
@@ -257,23 +284,61 @@
 
                 let textField = $(`input[name="subcategorydata[${i}][text]"]`);
                 let reqField = $(`select[name="subcategorydata[${i}][required]"]`);
+                let idField = $(`input[name="subcategorydata[${i}][id]"]`);
 
                 if (textField.length) {
+
                     textField.rules("add", {
                         required: true,
+                        minlength: 3,
+                        maxlength: 200,
+                        uniqueCheckpointInForm: true,
+
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+
+                        remote: {
+                            url: "{{ admin_url('ptw/check_point/unique') }}",
+                            type: "post",
+                            cache: false,
+                            data: {
+                                _token: "{{ csrf_token() }}",
+
+                                checkpoint: function() {
+                                    return $(`input[name="subcategorydata[${i}][text]"]`).val();
+                                },
+
+                                category: function() {
+                                    return $('#category').val();
+                                },
+
+                                id: function() {
+                                    return idField.length ? idField.val() : null;
+                                }
+                            }
+                        },
+
                         messages: {
-                            required: "Check Point is required"
+                            required: "Check Point is required",
+                            minlength: "Minimum 3 characters",
+                            maxlength: "Maximum 200 characters",
+                            uniqueCheckpointInForm: "Duplicate check point in the form",
+                            remote: "Check Point already exists for this category"
                         }
                     });
+
                 }
 
                 if (reqField.length) {
+
                     reqField.rules("add", {
                         required: true,
                         messages: {
                             required: "Required status is required"
                         }
                     });
+
                 }
             }
 

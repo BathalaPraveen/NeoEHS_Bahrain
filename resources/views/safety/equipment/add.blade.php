@@ -59,7 +59,7 @@
                                             <h5 class="card-title">Add Equipment</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back href="{{ admin_url('saftey/ppe/equipment') }}"></x-button-back>
+                                            <x-button-back href="{{ admin_url('safety/ppe/equipment') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>

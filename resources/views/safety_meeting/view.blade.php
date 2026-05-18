@@ -228,7 +228,6 @@
                                                                 <th style="width: 20%; text-align: center;border: 1px solid #ccc;">S.No</th>
                                                                 <th style="width: 20%; text-align: center;border: 1px solid #ccc;">Employee Id</th>
                                                                 <th style="width: 20%; text-align: center;border: 1px solid #ccc;">Employee Name</th>
-                                                                <th style="width: 20%; text-align: center;border: 1px solid #ccc;">Acknowledge Status</th>
                                                                 <th style="width: 20%; text-align: center;border: 1px solid #ccc;">Attendance Status</th>
                                                             </tr>
                                                         </thead>
@@ -239,21 +238,6 @@
                                                                 <td style="width: 20%; text-align: center;">{{ intval($index) + 1 }}</td>
                                                                 <td style="width: 20%; text-align: center;">{{ $data->emp_id }}</td>
                                                                 <td style="width: 20%; text-align: center;">{{ getUsername($data->login_employee_id) }}</td>
-                                                                <td style="width: 20%; text-align: center;">
-                                                                    @php
-                                                                        if ($data->acknowledge_status === 'P') {
-                                                                            $statusClass = 'bg-warning';
-                                                                            $statusText = 'Pending';
-                                                                        } elseif ($data->acknowledge_status === 'Y') {
-                                                                            $statusClass = 'bg-success';
-                                                                            $statusText = 'Acknowledged';
-                                                                        } else {
-                                                                            $statusClass = 'bg-danger';
-                                                                            $statusText = 'Rejected';
-                                                                        }
-                                                                    @endphp
-                                                                    <span class="{{ $statusClass }} px-3 py-1 rounded"><b>{{ $statusText }}</b></span>
-                                                                </td>
                                                                 <td style="width: 20%; text-align: center;">
                                                                     @php
                                                                         if ($data->attendance_status === 'P') {

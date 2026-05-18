@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Master\Company;
 use Illuminate\Support\Carbon;
 use App\Models\Admin\Master\Location;
-use App\Models\Training_Management\Master\ppe;
+use App\Models\Training_Management\Master\PPE;
 use App\Models\UserRole;
 use App\Models\Training_Management\Visitor;
 use App\Models\Admin\Master\Designation;
@@ -141,7 +141,7 @@ class VisitorController extends Controller
                                 <i class="fas fa-file-pdf text-info"></i>
                                 </a>';
 
-                            $btn .= ' <a href="' . admin_url('trng/visitor/assignview/' . encryptId($row->vst_auto_id)) . '" class="" title="assignview">
+                            $btn .= ' <a href="' . admin_url('trng/visitor/assignview/' . encryptId($row->vst_auto_id)) . '" class="" title="AssignView">
                                 <i class="fas fa-user text-info"></i>
                                 </a>';
                             return $btn;
@@ -162,7 +162,9 @@ class VisitorController extends Controller
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
 
+
         $visitor_status = config('visitor_status');
+
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -647,7 +649,7 @@ class VisitorController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Visitor.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -691,7 +693,7 @@ class VisitorController extends Controller
             $view = view('trng.visitor.assignee_unique_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Visitor Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -784,6 +786,8 @@ class VisitorController extends Controller
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
 
+
+
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -828,7 +832,7 @@ class VisitorController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Visitor.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -872,7 +876,7 @@ class VisitorController extends Controller
             $view = view('trng.visitor.assignee_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Visitor Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

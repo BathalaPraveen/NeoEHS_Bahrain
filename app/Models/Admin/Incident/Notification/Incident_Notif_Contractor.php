@@ -36,46 +36,53 @@ class Incident_Notif_Contractor extends Model
     {
         $personconDatas = $request->input('personconDatas', []);
 
-        // 2. Insert new contractor interview data
         foreach ($personconDatas as $data) {
-            if (!empty($data)) {
 
-                $contractor = [
-                    'con_name' => $data['con_name'],
-                    'job_title' => $data['DESIGNATION_NAME'],
-                    'phone' => $data['personMobile'],
-                    'remark' => $data['remarks'],
-                    'incident_notify_id' => $incdata['incident_id'],
-                    'created_by' => Auth::id(),
-                ];
-                // dd($contractor);
-
-                $this->create($contractor);
+            if (empty(array_filter($data))) {
+                continue;
             }
+
+            $contractor = [
+                'con_name'            => $data['con_name'] ?? null,
+                'job_title'           => $data['DESIGNATION_NAME'] ?? null,
+                'phone'               => $data['personMobile'] ?? null,
+                'remark'              => $data['remarks'] ?? null,
+                'incident_notify_id'  => $incdata['incident_id'],
+                'created_by'          => Auth::id(),
+            ];
+
+            $this->create($contractor);
         }
     }
     public function UpdateContractorData($request, $incdata)
     {
         $personconDatas = $request->input('personconDatas', []);
-        // dd($personconDatas);
-
         foreach ($personconDatas as $data) {
-            if (!empty($data)) {
-                $contractorData = [
-                    'con_name' => $data['con_name'],
-                    'job_title' => $data['DESIGNATION_NAME'],
-                    'phone' => $data['personMobile'],
-                    'remark' => $data['remarks'],
-                    'incident_notify_id' => $incdata['incId'],
-                    'created_by' => Auth::id(),
-                ];
 
-                if (!empty($data['incident_notify_person_id'])) {
-                    $this->where('incident_notify_person_id', $data['incident_notify_person_id'])
-                        ->update($contractorData);
-                } else {
-                    $this->create($contractorData);
-                }
+            if (empty(array_filter($data))) {
+                continue;
+            }
+
+            $contractorData = [
+                'con_name'           => $data['con_name'] ?? null,
+                'job_title'          => $data['DESIGNATION_NAME'] ?? null,
+                'phone'              => $data['personMobile'] ?? null,
+                'remark'             => $data['remarks'] ?? null,
+                'incident_notify_id' => $incdata['incId'],
+            ];
+
+            if (!empty($data['incident_notify_person_id'])) {
+
+                $contractorData['updated_by'] = Auth::id();
+
+                $this->where('incident_notify_person_id', $data['incident_notify_person_id'])
+                    ->update($contractorData);
+
+            } else {
+
+                $contractorData['created_by'] = Auth::id();
+
+                $this->create($contractorData);
             }
         }
     }

@@ -47,7 +47,7 @@ class Inspection_Model extends Model
         'trash' => 'NO',
     ];
 
-    public function list()
+     public function list()
     {
         $request = request();
 
@@ -221,6 +221,51 @@ class Inspection_Model extends Model
         );
         return $datas;
     }
+   public function apilist()
+    {
+        $request = request();
+        $insp_status = [
+            '' => 'Select Status',
+            '0' => "<label class='btn btn-xs btn-warning'>Drafted</label>",
+            '1' => "<label class='btn btn-xs btn-success'>Submitted</label>",
+        ];
+        $atar_status = [
+            '' => 'Select Status',
+            '0' => "<label class='btn btn-xs btn-danger'>Open</label>",
+            '1' => "<label class='btn btn-xs btn-success'>Closed</label>",
+            '2' => "<label class='btn btn-xs btn-warning'>Pending</label>",
+        ];
+        $query = $this->select(
+            INS_MON_FLO . '.*',
+            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
+            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
+            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+            DB::raw("CASE WHEN " . INS_CAT . ".category_status = 'N' THEN NULL ELSE " . INS_CAT . ".category END AS category"),
+            DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name"),
+
+        );
+        $query = $query->leftJoin(COMP, INS_MON_FLO . '.ins_comp_id', '=', COMP . '.id');
+        $query = $query->leftJoin(LOC,  INS_MON_FLO . '.ins_area_id', '=', LOC . '.id');
+        $query = $query->leftJoin(DEPT, INS_MON_FLO . '.ins_dept_id', '=', DEPT . '.id');
+        $query = $query->leftJoin(UNT, INS_MON_FLO . '.ins_building_id', '=', UNT . '.id');
+        $query = $query->leftJoin(INS_CAT, INS_MON_FLO . '.ins_cat_id', '=', INS_CAT . '.id');
+        $query = $query->leftJoin(PRO, INS_MON_FLO . '.ins_project_id', '=', PRO . '.id');
+
+        $query->orderBy('ins_auto_id', 'DESC');
+        $data = $query->get();
+        foreach ($data as $row) {
+            $row->status_text = $insp_status[$row->ins_app_status];
+        }
+        foreach ($data as $row) {
+            $row->atar_status_text = $atar_status[$row->is_closed];
+        }
+        return [
+            'status' => true,
+            'message' => 'Inspection List',
+            'data' => $data
+        ];
+    }
 
     public function deleterecord($id)
     {
@@ -230,10 +275,9 @@ class Inspection_Model extends Model
         );
         return $this->where('ins_auto_id', $id)->update($update_data);
     }
-    public function store()
+     public function store()
     {
         $request = request();
-        // dd(decryptId($request->ins_project_id));
         $projNameThreeLetters = 'INS-';
         $areaShortName = getLocationname(decryptId($request->cont_location));
         $areaShortTwoLetters = strtoupper(substr($areaShortName, 0, 2));
@@ -249,7 +293,7 @@ class Inspection_Model extends Model
             'ins_reporter_type_id' => $request->ins_reporter_role_id,
             'ins_reporter_desg_id' => $request->user_desgination_id,
             'ins_report_datetime' =>  DBdatetimeformat($request->ins_report_datetime),
-            'ins_date' => DBdateformat($request->ins_date),
+            'ins_date' => !empty($request->ins_date) ? DBdateformat($request->ins_date) : null,
             'ins_comp_id' => decryptId($request->cont_company) ?? null,
             'ins_area_id' => decryptId($request->cont_location) ?? null,
             'ins_building_id' => decryptId($request->cont_unit) ?? null,
@@ -387,21 +431,21 @@ class Inspection_Model extends Model
     }
 
 
-    public function updateinspection($id)
+     public function updateinspection($id)
     {
         $request = request();
         $update_array = array(
             'ins_reporter_id' => $request->ins_reporter_id,
             'ins_reporter_desg_id' => $request->ins_reporter_desg_id,
             'ins_report_datetime' => DBdatetimeformat($request->ins_report_datetime),
-            'ins_date' => DBdateformat($request->ins_date),
+            'ins_date' => !empty($request->ins_date) ? DBdateformat($request->ins_date) : null,
             'ins_app_status' => $request->action_type,
         );
         return $this->where('ins_auto_id', $id)->update($update_array);
     }
 
 
-    public function master_projectexportdata()
+    public function exportdata()
     {
         $request = request();
         // dd($request);

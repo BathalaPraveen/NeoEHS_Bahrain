@@ -87,7 +87,7 @@
                             </div>
 
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -111,7 +111,7 @@
                             <label class="form-label require">Maintenance Type</label>
                             <input type="text" name="edit_maintenance_type" id="edit_maintenance_type" class="form-control">
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -259,14 +259,37 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/
+                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            remote: {
+                                url: "{{ admin_url('machinary/maintenance_type/unique')}}",
+                                type: 'post',
+                                data: {
+                                    maintenance_type: function() {
+                                        return $('#maintenance_type').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
 ,
                         },
                         edit_maintenance_type: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/
+                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            remote: {
+                                url: "{{ admin_url('machinary/maintenance_type/unique')}}",
+                                type: 'post',
+                                data: {
+                                    maintenance_type: function() {
+                                        return $('#edit_maintenance_type').val();
+                                    },
+                                    id: function() {
+                                        return $('#edit_id').val();
+                                    },
+                                    _token: '{{ csrf_token() }}'
+                                }
+                            }
 ,
                         },
 
@@ -277,12 +300,14 @@
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Maintenance Type already exists"
                         },
                         edit_maintenance_type: {
                             required: "Maintenance Type  is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
                             pattern: "The first three characters must be alphanumeric.",
+                            remote: "Maintenance Type already exists"
                         },
 
 

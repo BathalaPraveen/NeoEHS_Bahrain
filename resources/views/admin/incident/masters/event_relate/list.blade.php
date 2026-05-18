@@ -97,7 +97,7 @@
                                     placeholder="Enter Incident Event Related Name">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                             <!-- <x-button-reset class=""></x-button-reset> -->
                         </div>
@@ -123,7 +123,7 @@
                             <label class="form-label require">Incident Event Related Name</label>
                             <input type="text" name="event_name" id="event_name_edit" class="form-control" required>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -282,7 +282,26 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
+                            // pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                                url: "{{ admin_url('incident/event_relate/check_unique') }}",
+                                type: "post",
+                                data: {
+                                    event_name: function() {
+                                        return $(formId).find("[name='event_name']").val();
+                                    },
+                                    edit_id: function() {
+                                        if (formId === "#edit_event_name") {
+                                            return $("#edit_id").val();
+                                        }
+                                        return '';
+                                    },
+                                    _token: $('meta[name="csrf-token"]').attr('content')
+                                }
+                            }
                         },
                     },
                     messages: {
@@ -290,7 +309,8 @@
                             required: "Incident Event Related Name is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
+                            // pattern: "The first three characters must be alphanumeric.",
+                            remote: "This Event Name already exists.",
                         },
                     },
                     errorElement: 'span',

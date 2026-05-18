@@ -91,7 +91,7 @@ class Policy_Category_Master extends Model
             return collect([]);
         }
     }
-     public function UniqueCheck($data)
+      public function UniqueCheck($data)
     {
         return $this->where('category',  $data)->get();
     }

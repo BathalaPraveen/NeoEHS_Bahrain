@@ -55,13 +55,6 @@ class Hira_Atar_Controller extends Controller
     private $location;
     private $project;
     private $unit;
-
-
-    private $Hira_atar_images;
-    private $Hira_risk_flow;
-    private $Hira_hazard_modal;
-    private $Hira_cause_modal;
-    private $Hira_ex_risk_modal;
     private $UserRole;
     private $Designation;
     private $EmployeeType;
@@ -115,6 +108,9 @@ class Hira_Atar_Controller extends Controller
                         ->addColumn('reported_datetime', function ($row) {
                             return Displaydatetimeformat($row->reported_datetime);
                         })
+                        ->addColumn('atar_hsse_date', function ($row) {
+                            return Displaydateformat($row->atar_hsse_date);
+                        })
 
                         ->editColumn('status_text', function ($row) {
                             return $row->status_text;
@@ -139,7 +135,7 @@ class Hira_Atar_Controller extends Controller
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'reported_datetime', 'status_text'])
+                        ->rawColumns(['action', 'reported_datetime', 'status_text','atar_hsse_date'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -219,7 +215,7 @@ public function view(Request $request)
             ->where('trash', 'NO')
             ->get();
 
-        $Hira_atar_status = Hira_atar_status;
+
 
         $data = array(
             'atarData' => $atarData,
@@ -236,7 +232,6 @@ public function view(Request $request)
             'gethirafinalApproval' => $gethirafinalApproval,
             'hiracastatus' => $hiracastatus,
             'gethirafinalApproval' => $gethirafinalApproval,
-            'Hira_atar_status' => $Hira_atar_status,
         );
         // dd($risks);
         return view('admin.hira_management.atar_view', $data);
@@ -268,7 +263,7 @@ public function view(Request $request)
             }
             $header = [
                 __("common.sno"),
-                'Hira Atar ID',
+                'HIRA Atar ID',
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
@@ -289,8 +284,8 @@ public function view(Request $request)
                 $export[] =  $data->unit_name;
                 $export[] =  $data->department_name;
                 $export[] =  $data->responsibe_person_name;
-                $export[] =  Displaydatetimeformat($data->atar_final_tar_date_time) ;
-                $export[] =  Displaydatetimeformat($data->atar_report_datetime);
+                $export[] =  Displaydateformat($data->atar_assign_hod_date) ?? '-' ;
+                $export[] =  Displaydatetimeformat($data->atar_report_datetime)?? '-' ;
                 $text = strip_tags($Hira_atar_status[$data->atar_app_status]);
                 $export[] = substr($text, 0, 50);
                 $exportData[] = $export;
@@ -315,7 +310,7 @@ public function view(Request $request)
             }
             $header = [
                 __("common.sno"),
-                'Hira Atar ID',
+                'HIRA Atar ID',
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
@@ -328,7 +323,7 @@ public function view(Request $request)
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Hira ATAR Details",
+                'pagetitle' => "HIRA ATAR Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -346,7 +341,7 @@ public function view(Request $request)
             // dd($html);
             $mpdf->WriteHTML($html);
             $filename = "Hira_Atar_Details.pdf";
-            $mpdf->Output($filename, 'I');
+            $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
@@ -546,7 +541,7 @@ public function view(Request $request)
 
             // Notification
             $message = 'Waiting for Verifier approve';
-            $img = url('public/assets/images/notifcation.png');
+             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
                 'module_type' => 15,
@@ -770,7 +765,7 @@ public function view(Request $request)
             $html = $view->render();
             $mpdf->WriteHTML($html);
             $filename = "hira_management.pdf";
-            $mpdf->Output($filename, 'I');
+            $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
@@ -778,42 +773,43 @@ public function view(Request $request)
     }
 
 
-    public function task_overdue_status_update()
+     public function task_overdue_status_update()
     {
         try {
             $currentDate = todayDbdate();
-            $task_data = $this->observation
-                ->where('atar_final_tar_date_time', '<',  $currentDate)
+            $task_data = $this->Hira_atar_flow
+                ->where('atar_hsse_date', '<',  $currentDate)
                 ->whereIn('atar_app_status', [4, 7])
                 ->where(function ($query) use ($currentDate) {
-                    $query->whereNull('cron_sent_date')
-                        ->orWhere('cron_sent_date', '!=', $currentDate);
+                    $query->whereNull('cron_sent_data')
+                        ->orWhere('cron_sent_data', '!=', $currentDate);
                 })
                 ->get();
             // dd($task_data);
             if (!$task_data->isEmpty()) {
                 foreach ($task_data as $task) {
                     $taskDetails = [
-                    'atar_id' => $hiradata->atar_id,
-                    'atar_reporter_id' => $hiradata->atar_reporter_id,
-                    'atar_reporter_desig_id' => $hiradata->atar_reporter_desig_id,
-                    'atar_hsse_id' => $hiradata->atar_hsse_id,
-                    'atar_report_datetime' => $hiradata->atar_report_datetime,
-                    'atar_assign_unit_id' => $hiradata->atar_assign_unit_id,
-                    'atar_hsse_desc' => $hiradata->atar_hsse_desc,
-                    'atar_assign_target_date' => $hiradata->atar_hsse_date,
-                    'atar_company_id' => $hiradata->atar_company_id,
-                    'atar_location_id' => $hiradata->atar_location_id,
-                    'atar_unit_id' => $hiradata->atar_unit_id,
-                    'atar_department_id' => $hiradata->atar_department_id,
-                    'atar_assign_hsse_desc' => $hiradata->atar_assign_hsse_desc,
-                    'atar_app_status' => $hiradata->atar_app_status,
-                    'target_date' => $task->atar_final_tar_date_time,
-                                         ];
+                        'atar_id' => $task->atar_id,
+                        'atar_auto_id' => $task->atar_auto_id,
+                        'atar_reporter_id' => $task->atar_reporter_id,
+                        'atar_reporter_desig_id' => $task->atar_reporter_desig_id,
+                        'atar_hsse_id' => $task->atar_hsse_id,
+                        'atar_report_datetime' => $task->atar_report_datetime,
+                        'atar_assign_unit_id' => $task->atar_assign_unit_id,
+                        'atar_hsse_desc' => $task->atar_hsse_desc,
+                        'atar_assign_target_date' => $task->atar_hsse_date,
+                        'atar_company_id' => $task->atar_company_id,
+                        'atar_location_id' => $task->atar_location_id,
+                        'atar_unit_id' => $task->atar_unit_id,
+                        'atar_department_id' => $task->atar_department_id,
+                        'atar_assign_hsse_desc' => $task->atar_assign_hsse_desc,
+                        'atar_app_status' => $task->atar_app_status,
+                        'target_date' => $task->atar_final_tar_date_time,
+                    ];
 
-                    $reviewer = $this->getHiraReviewer($details['atar_company_id']);
+                    $reviewer = $this->getHiraReviewer($taskDetails['atar_company_id']);
 
-                    $assignedUsers = array_unique(array_filter(array_merge((array) $details['atar_reporter_id'],(array) $reviewer)));
+                    $assignedUsers = array_unique(array_filter(array_merge((array) $taskDetails['atar_reporter_id'],(array) $reviewer)));
 
 
                     $officer_email = getUseremail($assignedUsers);
@@ -833,17 +829,17 @@ public function view(Request $request)
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
                         ]),
-                        'web_link' => admin_url('hira_atar/view/' . encryptId($task->obs_auto_id)),
+                        'web_link' => admin_url('hira_atar/view/' . encryptId($task->atar_auto_id)),
                         'assigned_user' => implode(',', $assignedUsers),
                         'created_by' => Auth::id(),
                     ];
                     notificationSave($notificationData);
 
-                    $this->ObsEscalation_log->cronstore(
+                    $this->HiraEscalation_log->cronstore(
                         $taskDetails,
                         $officer_email,
                     );
-                    $taskdataupdate = $this->observation->cronststus($taskDetails);
+                    $taskdataupdate = $this->Hira_atar_flow->cronstatus($taskDetails);
                 }
             }
             Session::flash('success', 'Overdue HIRA ATAR processed successfully!');

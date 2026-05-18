@@ -112,14 +112,7 @@ class DashboardController extends Controller
                 in_array(ROLE_SUPERADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_ADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_NORMALUSER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id()))||
-                in_array(ROLE_EHS_HEAD, getUserRoleId(Auth::id()))||
-                in_array(ROLE_PLANTHEAD, getUserRoleId(Auth::id()))||
-                in_array(ROLE_HOD, getUserRoleId(Auth::id()))||
-                in_array(ROLE_USER, getUserRoleId(Auth::id()))||
-                in_array(ROLE_EHS_OFFICE, getUserRoleId(Auth::id()))||
-                in_array(ROLE_STOREMANAGER, getUserRoleId(Auth::id()))||
                 in_array(ROLE_REVIEWER, getUserRoleId(Auth::id()))||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))||
                 in_array(ROLE_DEPT_HEAD, getUserRoleId(Auth::id()))

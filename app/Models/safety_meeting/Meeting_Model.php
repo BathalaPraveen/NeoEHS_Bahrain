@@ -81,12 +81,14 @@ class Meeting_Model extends Model
         } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
             $query->where( 's.status', '1');
             $query->where('s.company_id', $user_clid);
-        } elseif (in_array($user_type, $MeetingPermission['plant_head'])) {
+        } elseif (in_array($user_type, $MeetingPermission['approve'])) {
             $query->where('s.status', '1');
-            $query->where('s.plant_id', $user_unit);
-        }else {
+        } else {
             $query->where('s.status', '1')
-                ->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid]);
+                ->where(function($q) use ($userid) {
+                    $q->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid])
+                        ->orWhere('s.created_by', $userid);
+                });
         }
 
         if (!empty($request->cont_company)) {
@@ -159,7 +161,7 @@ class Meeting_Model extends Model
             $month = (int) $request->dashboard_month;
             $query->whereMonth('s.created_at', $month);
         }
-        if ($request->filled('dashboard_app_status')) {
+        if ($request->filled('dashboard_app_status') && $request->dashboard_app_status) {
 
             $currentDateandTime = now();
             $status = $request->dashboard_app_status;
@@ -394,12 +396,14 @@ class Meeting_Model extends Model
             } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
                 $query->where( 's.status', '1');
                 $query->where('s.company_id', $user_clid);
-            } elseif (in_array($user_type, $MeetingPermission['plant_head'])) {
+            } elseif (in_array($user_type, $MeetingPermission['approve'])) {
                 $query->where('s.status', '1');
-                $query->where('s.plant_id', $user_unit);
-            }else {
+            } else {
                 $query->where('s.status', '1')
-                    ->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid]);
+                    ->where(function($q) use ($userid) {
+                        $q->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid])
+                            ->orWhere('s.created_by', $userid);
+                    });
             }
             if (!empty($request->cont_company)) {
                 $query->where('s.company_id', decryptId($request->cont_company));
@@ -691,30 +695,30 @@ class Meeting_Model extends Model
                 $query->where(SAFETY_MEET . '.created_at', '<=', $endDate);
             }
 
-            date_default_timezone_set('Asia/Kolkata');
-            $currentDateTime = date("Y-m-d H:i:s");
-            /* Scheduled */
-            $scheduled = (clone $query)
-                ->where('theorystartdttime', '>', $currentDateTime)
-                ->count();
+        date_default_timezone_set('Asia/Kolkata');
+        $currentDateTime = date("Y-m-d H:i:s");
+        /* Scheduled */
+        $scheduled = (clone $query)
+            ->where('theorystartdttime', '>', $currentDateTime)
+            ->count();
 
-            /* In Progress */
-            $inProgress = (clone $query)
-                ->where('theorystartdttime', '<=', $currentDateTime)
-                ->where('theoryenddttime', '>=', $currentDateTime)
-                ->count();
+        /* In Progress */
+        $inProgress = (clone $query)
+            ->where('theorystartdttime', '<=', $currentDateTime)
+            ->where('theoryenddttime', '>=', $currentDateTime)
+            ->count();
 
-            /* Over Due */
-            $overDue = (clone $query)
-                ->where('theoryenddttime', '<', $currentDateTime)
-                ->whereNull('attendance_status')
-                ->count();
+        /* Over Due */
+        $overDue = (clone $query)
+            ->where('theoryenddttime', '<', $currentDateTime)
+            ->whereNull('attendance_status')
+            ->count();
 
-            /* Completed */
-            $completed = (clone $query)
-                ->where('theoryenddttime', '<', $currentDateTime)
-                ->whereNotNull('attendance_status')
-                ->count();
+        /* Completed */
+        $completed = (clone $query)
+            ->where('theoryenddttime', '<', $currentDateTime)
+            ->whereNotNull('attendance_status')
+            ->count();
 
         return [
             [

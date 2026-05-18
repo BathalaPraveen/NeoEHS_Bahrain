@@ -141,12 +141,12 @@ class Ptw_Hiwt extends Controller
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
-                $export[] =  $data->precaution;
+                $export[] =   trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($data->precaution))));
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('HIWT_Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('HIWP_Master.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -173,7 +173,7 @@ class Ptw_Hiwt extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "HIWT - Risk Control",
+                'pagetitle' => "HIWP - Risk Control",
             );
 
             $property = [
@@ -190,7 +190,7 @@ class Ptw_Hiwt extends Controller
             $view = view('ptw.master.hiwt.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HIWT_Master.pdf";
+            $filename = "HIWP_Master.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
 

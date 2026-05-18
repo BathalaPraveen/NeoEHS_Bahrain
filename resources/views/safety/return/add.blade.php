@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', ' Saftey Equipment Return')
-@section('pageurl', admin_url('safety/retrun/list'))
+@section('pageurl', admin_url('safety/return/list'))
 @section('content')
     <style>
         .invalid-input {

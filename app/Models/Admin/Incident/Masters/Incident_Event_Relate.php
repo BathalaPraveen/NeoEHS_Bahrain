@@ -95,6 +95,14 @@ class Incident_Event_Relate extends Model
             return collect([]);
         }
     }
+    public function checkUnique($event_name, $edit_id = null)
+    {
+        $query = $this->where('incident_event_name', $event_name);
+        if ($edit_id) {
+            $query->where('incident_event_id', '!=', $edit_id);
+        }
+        return $query->exists();
+    }
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(MAS_EVN_RELT));

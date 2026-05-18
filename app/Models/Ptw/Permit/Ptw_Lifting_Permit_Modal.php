@@ -213,7 +213,7 @@ class Ptw_Lifting_Permit_Modal extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('h.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where('h.ptw_app_status', $request->dashboard_app_status);
         }
 
@@ -461,7 +461,6 @@ class Ptw_Lifting_Permit_Modal extends Model
             ->where('h.trash', 'NO');
 
         //ROLE BASED FILTERS
-
         if (in_array($user_type, $permission['view_supadmin']) ||
             in_array($user_type, $permission['view_ad'])) {
 
@@ -472,7 +471,7 @@ class Ptw_Lifting_Permit_Modal extends Model
 
         }
         elseif (in_array($user_type, $permission['reviewer'])) {
-           $query->where( 'h.ptw_unit_id' , $user_unit);
+        $query->where( 'h.ptw_unit_id' , $user_unit);
 
         } elseif (in_array($user_type, $permission['approve'])) {
             $query->where('h.ptw_unit_id' , $user_unit);
@@ -551,7 +550,7 @@ class Ptw_Lifting_Permit_Modal extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('h.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where('h.ptw_app_status', $request->dashboard_app_status);
         }
 

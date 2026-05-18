@@ -61,7 +61,7 @@ class Policy_Type_Master extends Model
         );
         return $datas;
     }
-    public function UniqueCheck($policy_type, $category)
+ public function UniqueCheck($policy_type, $category)
     {
         return $this->where('policy_type',  $policy_type)->where('category', $category)->get();
     }

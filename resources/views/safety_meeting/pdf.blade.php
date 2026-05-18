@@ -186,12 +186,12 @@
             </tr>
 
             <tr>
-                <td class="label-cell">{{ __('common.start_time') }}</td>
+                <td class="label-cell">Start Time</td>
                 <td class="value-cell">
                     {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                 </td>
 
-                <td class="label-cell">{{ __('common.end_time') }}</td>
+                <td class="label-cell">End Time</td>
                 <td class="value-cell">
                     {{ Displaytimeformat($MeetingData->meetingendtime) }}
                 </td>
@@ -215,7 +215,6 @@
                     <th>S.No</th>
                     <th>Employee ID</th>
                     <th>Employee Name</th>
-                    <th>Acknowledge Status</th>
                     <th>Attendance Status</th>
                 </tr>
             </thead>
@@ -224,20 +223,6 @@
                 @if (!empty($attendanceData['data']) && count($attendanceData['data']) > 0)
                     @foreach ($attendanceData['data'] as $index => $data)
                         @php
-                            $ackStatus = $data->acknowledge_status;
-                            $ackText = match ($ackStatus) {
-                                'Y' => 'Acknowledged',
-                                'P' => 'Pending',
-                                'N' => 'Rejected',
-                                default => '-',
-                            };
-                            $ackClass = match ($ackStatus) {
-                                'Y' => 'badge-success',
-                                'P' => 'badge-warning',
-                                'N' => 'badge-danger',
-                                default => '',
-                            };
-
                             $attStatus = $data->attendance_status;
                             $attText = match ($attStatus) {
                                 'Y' => 'Present',
@@ -257,12 +242,6 @@
                             <td class="text-center">{{ $index + 1 }}</td>
                             <td class="text-center">{{ $data->emp_id }}</td>
                             <td>{{ getUsername($data->login_employee_id) }}</td>
-
-                            <td class="text-center">
-                                <span class="badge {{ $ackClass }}">
-                                    {{ $ackText }}
-                                </span>
-                            </td>
 
                             <td class="text-center">
                                 <span class="badge {{ $attClass }}">

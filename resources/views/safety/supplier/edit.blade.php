@@ -65,7 +65,6 @@
                                     </div>
                                 </div>
                                 <hr />
-
                                 <form id="supplier_form" novalidate method="POST"
                                     action="{{ admin_url('safety/ppe/supplier/update') }}" autocomplete="off"
                                     enctype="multipart/form-data" novalidate>
@@ -186,6 +185,9 @@ $(document).ready(function () {
         rules: {
             company_name: {
                 required: true,
+                normalizer: function(value) {
+                    return $.trim(value);
+                },
                 remote: {
                     url: "{{ admin_url('safety/ppe/supplier/unique') }}",
                     type: "post",
@@ -195,7 +197,7 @@ $(document).ready(function () {
                             return $('#company_name').val();
                         },
                         id: function () {
-                            return $('#id').val();
+                            return $('#id').val(); 
                         }
                     }
                 }

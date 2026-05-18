@@ -111,9 +111,9 @@ class Observation_Controller extends Controller
                         ->addColumn('obs_risk_id', function ($row) {
                             $text = '';
                             if ($row->obs_risk_id == 1) {
-                                $text = "<span style='color:black;background-color:yellow;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>Low</span>";
+                                $text = "<span style='color:black;background-color:green;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>Low</span>";
                             } else if ($row->obs_risk_id == 2) {
-                                $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>Medium</span>";
+                                $text = "<span style='color:white;background-color:yellow;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>Medium</span>";
                             } else if ($row->obs_risk_id == 3) {
                                 $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>High</span>";
                             } else {
@@ -123,7 +123,7 @@ class Observation_Controller extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-                            if (CheckUserPermission('view')) {
+                            if (CheckUserPermission('view') && $row->obs_app_status !== 0) {
                                 $btn .= ' <a href="' . admin_url('observation/view/' . encryptId($row->obs_auto_id)) . '" class="" title="View">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
@@ -136,7 +136,7 @@ class Observation_Controller extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-                            if (CheckUserPermission('Export')) {
+                            if (CheckUserPermission('export') && $row->obs_app_status !== 0) {
                                 $btn .= ' <a href="' . admin_url('observation/pdf/' . encryptId($row->obs_auto_id)) . '" class="" title="PDF">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
@@ -221,7 +221,6 @@ class Observation_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             // dd($user);
-
             $userRole = getUserRoleName($user_id);
             $username = getUsername($user_id);
             $Designation = getUserdesignation($user->designation_id);
@@ -356,23 +355,18 @@ class Observation_Controller extends Controller
                         'web_link' => admin_url('observation/view/' . encryptId($notfid)),
 
                     ];
-                    $employeeData = getMulEmpIds($Permission['view_assigner']);
-                    // $sup_admin = getMulEmpIds($Permission['view_supadmin']);
-                    // dd($sup_admin);
+                    $employeeData = getMulEmpIds($Permission['view_ad']);
+
                     $employeeIds = $employeeData;
                     $assignedUsers = array_unique(
-                        array_merge(
-                            [(string)$details['obs_reporter_id']],
-                            $employeeIds,
-
-                        )
+                        $employeeIds
                     );
                     $officer_email = getUseremail($assignedUsers);
                     // dd($officer_email);
                     Mail::to($officer_email)->queue(new ObservationEmail($details));
                     // Notification
                     $message = 'New Observation has been created';
-                    $img = url('public/assets/images/notifcation.png');
+                    $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
                         'module_type' => 1,
@@ -430,8 +424,8 @@ class Observation_Controller extends Controller
                 'companyList' => $companyList,
                 'risk_rating' => $risk_rating,
                 'observationtype' => $observationtype,
-                'Designation' => $Designation,
                 'ProjectList' => $ProjectList,
+                'Designation' => $Designation,
                 'observationcat' => $observationcat,
                 'observationimage' => $observationimage,
             );
@@ -526,16 +520,14 @@ class Observation_Controller extends Controller
                     'obs_risk_id' => $obs_risk_id,
                     'updated_at' => $observation_category->updated_at,
                 ];
-                $employeeData = getMulEmpIds($Permission['view_assigner']);
+                $employeeData = getMulEmpIds($Permission['view_ad']);
                 // $sup_admin = getMulEmpIds($Permission['view_supadmin']);
 
                 $employeeIds = $employeeData;
                 $assignedUsers = array_unique(
-                    array_merge(
-                        [(string)$details['obs_reporter_id']],
-                        $employeeIds,
 
-                    )
+                    $employeeIds
+
                 );
                 $officer_email = getUseremail($assignedUsers);
                 // Mail::to($officer_email)->queue(new ObservationUpdateEmail($details));
@@ -543,7 +535,7 @@ class Observation_Controller extends Controller
                 // Notification
                 $notfid = $id;
                 $message = 'Observation has been updated';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 1,
@@ -577,6 +569,7 @@ class Observation_Controller extends Controller
     public function view(Request $request)
     {
         try {
+            $obsPermission = PERMIS;
             $user = Auth::user();
             $user_id = Auth::id();
             $user_type = $user->role;
@@ -584,6 +577,7 @@ class Observation_Controller extends Controller
             // dd($obs_auto_id);
 
             $observationData = $this->observation->find($obs_auto_id);
+            // dd($observationData);
             $observation_category = $this->observation_category->find($observationData->obs_cat_id);
             $hse_type = $this->observation_activities->where('hse_id', $observationData->obs_type_id)->pluck('hse_type')->first();
             $image = $this->Obs_images->view($obs_auto_id);
@@ -616,7 +610,7 @@ class Observation_Controller extends Controller
                 'getObsfinalApproval' => $getObsfinalApproval,
                 'user_type' => $user_type,
                 'user_id' => $user_id,
-                // 'obsPermission' => $obsPermission,
+                'obsPermission' => $obsPermission,
             );
             // dd($employeeList);
             return view('admin/observation.view', $data);
@@ -733,7 +727,7 @@ class Observation_Controller extends Controller
     }
     public function saveStatus(Request $request)
     {
-        // dd($request);
+        $Permission = PERMIS;
         $id = $request->obs_auto_id;
         try {
             $rules = [
@@ -783,22 +777,23 @@ class Observation_Controller extends Controller
                     'obs_final_tar_date_time' => $observationdata->obs_final_tar_date_time,
                     'obs_assigner_id' => $observationdata->obs_assigner_id,
                     'obs_assigner_desc' => $observationdata->obs_assigner_desc,
+                    'supperviser_reporter_id' => $observationdata->obs_supervisor_id,
                     'web_link' => admin_url('observation/view/' . encryptId($notfid)),
 
                 ];
-                $officer_email = getUseremail([$details['obs_reporter_id'], $details['obs_assigner_id']]);
+                $officer_email = getUseremail([$details['obs_assigner_id']]);
                 // dd($officer_email);
                 Mail::to($officer_email)->queue(new observationSupervisoremail($details));
                 // Notification
                 $message = 'Activity of the CA has been assigned';
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 1,
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['obs_reporter_id']) . ' has been assigned CA to ' . getUsername($details['obs_assigner_id']) . ' and
+                        'message' => getUsername($details['supperviser_reporter_id']) . ' has been assigned CA to ' . getUsername($details['obs_assigner_id']) . ' and
                         Target Date to complete CA' .
                             Displaydatetimeformat($details['obs_final_tar_date_time']),
                         'icon' => $img,
@@ -806,7 +801,7 @@ class Observation_Controller extends Controller
                         'style' => 'font-size: 1rem;'
                     )),
                     'web_link' => admin_url('observation/view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$details['obs_reporter_id'], $details['obs_assigner_id']]),
+                    'assigned_user' => implode(',', [$details['obs_assigner_id']]),
                     'updated_by' => Auth::id(),
                     'created_by' => Auth::id(),
                 );
@@ -890,19 +885,17 @@ class Observation_Controller extends Controller
                 'web_link' => admin_url('observation/view/' . encryptId($notfid)),
 
             ];
-            $planthead = getMulEmpIds($Permission['approve']);
+            $verifier = getMulEmpIds($Permission['verifier']);
             // dd($planthead);
-            $sup_admin = getMulEmpIds($Permission['view_supadmin']);
-            $admin = getMulEmpIds($Permission['view_ad']);
             $assignedUsers = array_unique(
-                array_merge($planthead, $sup_admin, $admin)
+                array_merge($verifier)
             );
             $officer_email = getUseremail($assignedUsers);
             Mail::to($officer_email)->queue(new observationCaemail($details));
 
             // Notification
-            $message = 'Waiting for EPC E&S Manager approve';
-            $img = url('public/assets/images/notifcation.png');
+            $message = 'Waiting for Verifier approve';
+            $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
                 'module_type' => 1,
@@ -910,7 +903,7 @@ class Observation_Controller extends Controller
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
                     'message' => getUsername($details['obs_reporter_id']) . ' has been assigned CA to ' . getUsername($details['obs_assigner_id']) . ' and Target Date to complete CA  ' .
-                        Displaydatetimeformat($details['obs_final_tar_date_time']) . ' EPC E&S Manager has been waiting to approve',
+                        Displaydatetimeformat($details['obs_final_tar_date_time']) . 'Verifier has been waiting to approve',
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
@@ -986,26 +979,25 @@ class Observation_Controller extends Controller
                 $approvaldata = $this->ObsApproval_log->selectOne($id);
                 // dd($approvaldata);
                 if ($details['obs_app_status'] == 9) {
-                    $message = 'EPC E&S Manager has "Approved" the action item and is "Waiting for HSE Manager Approval."';
+                    $message = 'Verifier has "Approved" the action item and is "Waiting for Approver Approval."';
                 } else {
-                    $message = 'EPC E&S Manager has "Rejected"';
+                    $message = 'Verifier has "Rejected"';
                 }
-                $img = url('public/assets/images/notifcation.png');
-                $notificationMessage = getUsername($approvaldata->approver_role_id) . ' has ';
+                $img = asset('assets/images/notifcation.png');
+                $notificationMessage = getUsername($approvaldata->approver_login_id) . ' has ';
 
                 if ($details['obs_app_status'] == 9) {
-                    $notificationMessage .= 'Approved and is Waiting for HSE Manager Approval';
-
-                    $sup_admin = getMulEmpIds($Permission['view_supadmin']);
-                    $admin = getMulEmpIds($Permission['view_ad']);
+                    $notificationMessage .= 'Approved and is Waiting for Approver Approval';
+                    $approver = getMulEmpIds($Permission['approve']);
                     $assignedUsers = array_unique(
-                        array_merge($sup_admin, $admin)
+                        $approver
                     );
                 } else {
                     $notificationMessage .= 'Rejected';
                     $assigner = $details['obs_assigner_id'];
-
                     $assignedUsers = [$assigner];
+
+                    // dd($assignedUsers);
                 }
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new observationEPCApproval($details));
@@ -1095,22 +1087,20 @@ class Observation_Controller extends Controller
                 // Notification
                 $approvaldata = $this->ObsApproval_log->find($ca_log_id);
                 if ($details['obs_app_status'] == 3) {
-                    $message = 'PC/OE - HSSE Manager has been "Approved" the action item and "Closed" the Observation';
+                    $message = 'Approver has been "Approved" the action item and "Closed" the Observation';
                 } else {
-                    $message = 'PC/OE - HSSE Manager has been "Rejected"';
+                    $message = 'Approver has been "Rejected"';
                 }
-                $img = url('public/assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationMessage = getUsername($approvaldata->approver_login_id) . ' has ';
                 if ($details['obs_app_status'] == 3) {
                     $notificationMessage .= 'Approved and Closed';
-                    $assignedUsers = array($details['obs_reporter_id']);
+                    $assignedUsers = array($details['obs_assigner_id']);
                 } else {
                     $notificationMessage .= 'Rejected';
-                    $sup_admin = getMulEmpIds($Permission['view_supadmin']);
-                    $admin = getMulEmpIds(roleid: $Permission['view_ad']);
-                    $approve = getMulEmpIds($Permission['approve']);
+                    $verifier = getMulEmpIds($Permission['verifier']);
                     $assignedUsers = array_unique(
-                        array_merge($sup_admin, $admin, $approve)
+                        $verifier
                     );
                 }
                 $officer_email = getUseremail($assignedUsers);
@@ -1231,7 +1221,7 @@ class Observation_Controller extends Controller
                     Mail::to($officer_email)->queue(new CronObsEmail($taskDetails));
                     // Send notification
                     $message = 'The Observation is overdue. Please update the target date.';
-                    $img = url('public/assets/images/notifcation.png');
+                    $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
                         'module_type' => 1,

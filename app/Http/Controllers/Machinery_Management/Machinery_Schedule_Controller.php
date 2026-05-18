@@ -120,7 +120,7 @@ class Machinery_Schedule_Controller extends Controller
             }
         }
         $MachineList  = $this->machine->select('id', 'machine_name')->where('status', '1')->get();
-        $EmployeeList  = $this->employee->getEmployeesByRole();
+        $EmployeeList  =  $this->employee->getEmployeesByRole();
         $MantenacetypeList  = $this->maintenance_type->select('id', 'maintenance_type')->where('maintenance_status', '1')->get();
         $schedule_status  = $this->schedulestatus
             ->select('status_id', 'status_text')
@@ -257,7 +257,7 @@ class Machinery_Schedule_Controller extends Controller
             //  dd( $scheduledata );
                 $data = array(
                 'scheduledata' => $scheduledata,
-                'scheduleuniq' => $scheduleuniq,
+                 'scheduleuniq' => $scheduleuniq,
                 'user_id' => $user_id,
                 'currentDateTime' => $currentDateTime,
                 'username' => $username,
@@ -478,12 +478,12 @@ class Machinery_Schedule_Controller extends Controller
                     'spare_part'   => 'required|array',
                     'spare_part.*' => 'required',
                     'status' => 'required',
-                    'schedule_desc' => 'required|string|max:255',
+                    // 'schedule_desc' => 'required|string|max:255',
                 ];
                 $messages = [
                     'spare_part.required' => 'Spare Part is required.',
                     'status.required' => 'Status is required.',
-                    'schedule_desc.required' => 'Description is required.',
+                    // 'schedule_desc.required' => 'Description is required.',
                 ];
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -559,12 +559,12 @@ class Machinery_Schedule_Controller extends Controller
                 $rules = [
                     'spare_part'   => 'required|array',
                     'spare_part.*' => 'required',
-                    'schedule_desc' => 'required|string|max:255',
+                    // 'schedule_desc' => 'required|string|max:255',
                 ];
                 $messages = [
                     'spare_part.required' => 'Spare Part is required.',
                     'status.required' => 'Status is required.',
-                    'schedule_desc.required' => 'Description is required.',
+                    // 'schedule_desc.required' => 'Description is required.',
                 ];
 
             $validator = Validator::make($request->all(), $rules, $messages);

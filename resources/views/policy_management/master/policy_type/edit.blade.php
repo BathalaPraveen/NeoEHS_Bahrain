@@ -48,7 +48,7 @@
                                                     <label class="form-label require">Category</label>
                                                         <select name="edit_category" id="edit_category"
                                                             class=" form-control select2" style="width: 100%">
-                                                            <option value="">Select Category</option>
+                                                            <option value="">>Select Category</option>
                                                             @foreach ($CategoryList as $cat)
                                                             <option @if ($poli_type->category == $cat->id) selected @endif value="{{ encryptId($cat->id) }}">
                                                                 {{ $cat->category }}</option>
@@ -65,7 +65,7 @@
                                                     <span class="invalid-feedback" id="policy_type_error"></span>
                                                 </div>
                                             </div>
-                                            <div class="col-md-12 mt-3 d-flex align-items-end justify-content-end">
+                                            <div class="col-md-12 mt-3 d-flex align-items-end justify-content-center">
                                                 <x-button-submit></x-button-submit>
                                             </div>
                                         </div>

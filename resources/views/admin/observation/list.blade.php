@@ -206,7 +206,7 @@
                                             </div>
 
 
-                                            <div class="col-md-3 mt-4 d-flex align-items-end gap-2">
+                                            <div class="col-md-3 mt-2 d-flex align-items-end gap-2">
                                                 <x-button-search class="me-2"></x-button-search>
                                                 <x-button-reset class=""></x-button-reset>
                                             </div>
@@ -619,7 +619,6 @@
         });
 
     });
-
     $(document).ready(function () {
         $('.start_date').datepicker({
             format: 'dd-mm-yyyy',

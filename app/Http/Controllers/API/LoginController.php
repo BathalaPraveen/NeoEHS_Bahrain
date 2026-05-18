@@ -28,121 +28,163 @@ class LoginController  extends BaseController
      *
      * @return \Illuminate\Http\Response
      */
-    public function login(Request $request): JsonResponse
-    {
-        $rules = [
-            'email' => 'required',
-            'password' => 'required',
-            'fcm_token' => 'required',
+    // public function login(Request $request): JsonResponse
+    // {
+    //     $rules = [
+    //         'email' => 'required',
+    //         'password' => 'required',
+    //         'fcm_token' => 'required',
+    //     ];
+
+    //     $messages = [
+    //         'email.required' => 'Please enter your Employee ID',
+    //         'password.required' => 'Please enter your password!',
+    //         'fcm_token.required' => 'FCM Token is required!',
+    //     ];
+
+    //     $validator = Validator::make($request->all(), $rules, $messages);
+
+    //     if ($validator->fails()) {
+    //         return $this->sendError('Validation Error', $validator->errors(), 422);
+    //     }
+
+    //     $agent = new Agent();
+    //     $browser = $agent->browser();
+    //     $platform = $agent->platform();
+    //     $device = $agent->device();
+    //     $ip = $request->ip();
+    //     $locationData = $this->getLocationByIp($ip);
+
+    //     // $credentials = $request->only('username', 'password');
+
+
+
+    //     $username = $request->email;
+    //     $password = $request->password;
+    //     $cacheKey = 'failed_login_attempts_' . $ip;
+    //     $blockedKey = 'blocked_' . $ip;
+
+    //     if (Cache::has($blockedKey)) {
+    //         return $this->sendError('Too many failed attempts. Try again later.', [], 429);
+    //     }
+
+    //     if (Auth::attempt(['username' => $username, 'password' => $password])) {
+    //         $user = Auth::user();
+
+    //         // Check user status
+    //         if ($user->status == 0) {
+    //             Auth::logout();
+    //             return $this->sendError('Your account is inactive. Please contact the admin.', [], 403);
+    //         }
+
+    //         // Check password change interval
+    //         if (Carbon::parse($user->last_password_change_date)->diffInDays(Carbon::now()) >= (int) getConstant(PASS_CHANGE_INTERVAL)) {
+    //             Auth::logout();
+    //             return $this->sendError('You need to change your password.', [], 403);
+    //         }
+
+    //         // Handle FCM token saving
+    //         $token = $request->fcm_token;
+    //         $deviceType = $request->device_type ?? 'android';
+    //         $user->fcmTokens()->create([
+    //             'token' => $token,
+    //             'device_type' => $deviceType,
+    //         ]);
+
+    //         // Create API token
+    //         $success['token'] = $user->createToken('mewah')->accessToken;
+    //         $success['name'] = $user->name;
+    //         $success['username'] = $user->username;
+
+    //         // Store login details
+    //         DB::table('users_login_details')->insert([
+    //             'user_id'    => $user->id,
+    //             'session_id' => session()->getId(),
+    //             'ip_address' => $ip,
+    //             'device'     => $device,
+    //             'browser'    => $browser,
+    //             'platform'   => $platform,
+    //             'created_by' => $user->id,
+    //         ]);
+
+    //         // Reset failed login attempts
+    //         Cache::forget($cacheKey);
+    //         Cache::forget($blockedKey);
+
+    //         return $this->sendResponse($success, 'User logged in successfully.');
+    //     } else {
+    //         // Log invalid attempt
+    //         $user = User::where('username', $request->username)->first();
+    //         if ($user) {
+    //             $details = [
+    //                 'title' => 'Invalid Login Attempt',
+    //                 'message' => 'Invalid login credentials.',
+    //                 'browser' => $browser,
+    //                 'platform' => $platform,
+    //                 'device' => $device,
+    //                 'locationData' => $locationData,
+    //                 'ip' => $ip,
+    //                 'attempt_time' => Displaydatetimeformat(Carbon::now()),
+    //                 'action_taken_by' => $user->id,
+    //             ];
+    //             Mail::to($user->email)->queue(new InvalidLoginMail($details));
+    //         }
+
+    //         // Count failed attempts
+    //         $attempts = Cache::get($cacheKey, 0) + 1;
+    //         Cache::put($cacheKey, $attempts, now()->addMinutes((int) getConstant(CONTINUES_PASS_INTERVAL)));
+
+    //         if ($attempts >= getConstant(INCORRECT_PASS_COUNT)) {
+    //             Cache::put($blockedKey, true, now()->addMinutes((int) getConstant(CONTINUES_PASS_INTERVAL)));
+    //             return $this->sendError('Too many failed attempts. You are blocked.', [], 429);
+    //         }
+
+    //         return $this->sendError('Invalid credentials. Attempts left: ' . (getConstant(INCORRECT_PASS_COUNT) - $attempts), [], 401);
+    //     }
+    // }
+
+   public function login(Request $request)
+{
+    try {
+
+        $credentials = [
+            'username' => $request->username,
+            'password' => $request->password
         ];
 
-        $messages = [
-            'email.required' => 'Please enter your Employee ID',
-            'password.required' => 'Please enter your password!',
-            'fcm_token.required' => 'FCM Token is required!',
-        ];
+        if (!Auth::guard('web')->attempt($credentials)) {
 
-        $validator = Validator::make($request->all(), $rules, $messages);
-
-        if ($validator->fails()) {
-            return $this->sendError('Validation Error', $validator->errors(), 422);
+            return response()->json([
+                'status' => false,
+                'message' => 'Invalid Username or Password'
+            ], 401);
         }
 
-        $agent = new Agent();
-        $browser = $agent->browser();
-        $platform = $agent->platform();
-        $device = $agent->device();
-        $ip = $request->ip();
-        $locationData = $this->getLocationByIp($ip);
+        $user = Auth::guard('web')->user();
 
-        // $credentials = $request->only('username', 'password');
+        $token = $user->createToken('NeoEHS')->accessToken;
 
+        return response()->json([
+            'status' => true,
+            'message' => 'Login Successfully',
+            'token' => $token,
+            'user' => [
+                'id' => $user->id,
+                'username' => $user->username,
+                'role' => $user->role,
+                'designation_id' => $user->designation_id
+            ]
+        ]);
 
+    } catch (\Exception $ex) {
 
-        $username = $request->email;
-        $password = $request->password;
-        $cacheKey = 'failed_login_attempts_' . $ip;
-        $blockedKey = 'blocked_' . $ip;
-
-        if (Cache::has($blockedKey)) {
-            return $this->sendError('Too many failed attempts. Try again later.', [], 429);
-        }
-
-        if (Auth::attempt(['username' => $username, 'password' => $password])) {
-            $user = Auth::user();
-
-            // Check user status
-            if ($user->status == 0) {
-                Auth::logout();
-                return $this->sendError('Your account is inactive. Please contact the admin.', [], 403);
-            }
-
-            // Check password change interval
-            if (Carbon::parse($user->last_password_change_date)->diffInDays(Carbon::now()) >= (int) getConstant(PASS_CHANGE_INTERVAL)) {
-                Auth::logout();
-                return $this->sendError('You need to change your password.', [], 403);
-            }
-
-            // Handle FCM token saving
-            $token = $request->fcm_token;
-            $deviceType = $request->device_type ?? 'android';
-            $user->fcmTokens()->create([
-                'token' => $token,
-                'device_type' => $deviceType,
-            ]);
-
-            // Create API token
-            $success['token'] = $user->createToken('mewah')->accessToken;
-            $success['name'] = $user->name;
-            $success['username'] = $user->username;
-
-            // Store login details
-            DB::table('users_login_details')->insert([
-                'user_id'    => $user->id,
-                'session_id' => session()->getId(),
-                'ip_address' => $ip,
-                'device'     => $device,
-                'browser'    => $browser,
-                'platform'   => $platform,
-                'created_by' => $user->id,
-            ]);
-
-            // Reset failed login attempts
-            Cache::forget($cacheKey);
-            Cache::forget($blockedKey);
-
-            return $this->sendResponse($success, 'User logged in successfully.');
-        } else {
-            // Log invalid attempt
-            $user = User::where('username', $request->username)->first();
-            if ($user) {
-                $details = [
-                    'title' => 'Invalid Login Attempt',
-                    'message' => 'Invalid login credentials.',
-                    'browser' => $browser,
-                    'platform' => $platform,
-                    'device' => $device,
-                    'locationData' => $locationData,
-                    'ip' => $ip,
-                    'attempt_time' => Displaydatetimeformat(Carbon::now()),
-                    'action_taken_by' => $user->id,
-                ];
-                Mail::to($user->email)->queue(new InvalidLoginMail($details));
-            }
-
-            // Count failed attempts
-            $attempts = Cache::get($cacheKey, 0) + 1;
-            Cache::put($cacheKey, $attempts, now()->addMinutes((int) getConstant(CONTINUES_PASS_INTERVAL)));
-
-            if ($attempts >= getConstant(INCORRECT_PASS_COUNT)) {
-                Cache::put($blockedKey, true, now()->addMinutes((int) getConstant(CONTINUES_PASS_INTERVAL)));
-                return $this->sendError('Too many failed attempts. You are blocked.', [], 429);
-            }
-
-            return $this->sendError('Invalid credentials. Attempts left: ' . (getConstant(INCORRECT_PASS_COUNT) - $attempts), [], 401);
-        }
+        return response()->json([
+            'status' => false,
+            'message' => $ex->getMessage(),
+            'line' => $ex->getLine()
+        ], 500);
     }
-
+}
     private function getLocationByIp($ip)
     {
 

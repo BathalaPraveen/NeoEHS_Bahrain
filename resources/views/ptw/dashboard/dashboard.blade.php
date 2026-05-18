@@ -2390,20 +2390,18 @@
             filterDashboard();
             searchApplied = false;
         });
+
         let searchApplied = false;
         function cardRedirectUrl(url) {
-
             let form = $('<form>', {
                 method: 'POST',
                 action: url
             });
-
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
-
             if (searchApplied) {
                 let company_id = $('#company_id').val();
                 let location_id = $('#location_id').val();
@@ -2430,7 +2428,6 @@
                     form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
                 }
             }
-
             $('body').append(form);
             form.submit();
         }

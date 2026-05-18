@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Document_management;
+
 use App\Models\Document_management\Document_Type_Model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -57,11 +58,11 @@ class Document_Type extends Controller
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
-             $data = array(
+            $data = array(
                 'delete_url' =>  admin_url('document_type/delete')
             );
         }
-        return view('document_management.document_type.list',$data);
+        return view('document_management.document_type.list', $data);
     }
     public function Store(Request $request)
     {
@@ -205,5 +206,21 @@ class Document_Type extends Controller
             report($ex);
         }
     }
-
+    public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $document_type = $request->document_type;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->document_type->uniqueCheck($document_type);
+            } else {
+                $id = decryptId($id);
+                $record = $this->document_type->ExistuniqueCheck($document_type, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 }

@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'View Visitor Induction')
-@section('pageurl', admin_url('trng/visitor/view'))
+@section('pageurl', admin_url('trng/visitor/list'))
 
 @section('style')
 <style>
@@ -46,7 +46,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Visitor Induction</h5>
+                                        <h5 class="card-title">View Visitor Induction</h5>
                                     </div>
                                     <div class="ms-auto">
 
@@ -67,21 +67,20 @@
 
                                         <div class="card-body p-0">
                                             <table class="table table-bordered mb-0">
-                                                <tbody>
+                                                 <tbody>
                                                     <tr>
                                                         <td width="20%"><b>Reporter</b></td>
                                                         <td width="5%">:</td>
-                                                        <td width="25%">{{ $username }}</td>
+                                                        <td width="25%">{{ getUsername($visitorData->vst_reporter_id) }}</td>
 
                                                         <td width="20%"><b>{{ __('common.des_name') }}</b></td>
                                                         <td width="5%">:</td>
-                                                        <td width="25%">{{ $Designation }}</td>
+                                                        <td width="25%">{{ getDesignationname($visitorData->vst_reporter_desg_id) }}</td>
                                                     </tr>
-
                                                     <tr>
                                                         <td><b>Reported Date & Time</b></td>
                                                         <td>:</td>
-                                                        <td colspan="4">{{ Displaydatetimeformat($currentDateTime) }}</td>
+                                                        <td colspan="4">{{ Displaydatetimeformat($visitorData->vst_report_datetime) }}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>

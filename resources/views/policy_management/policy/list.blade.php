@@ -344,7 +344,7 @@
                     {
                         data: 'action',
                         name: 'action',
-                        orderable: false
+                        // orderable: false
                     }
                 ],
                 language: {

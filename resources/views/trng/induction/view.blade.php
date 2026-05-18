@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'View HSE Induction')
-@section('pageurl', admin_url('trng/hse/view'))
+@section('pageurl', admin_url('trng/hse/list'))
 
 @section('style')
 <style>
@@ -46,7 +46,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">HSE Induction</h5>
+                                        <h5 class="card-title">View HSE Induction</h5>
                                     </div>
                                     <div class="ms-auto">
 
@@ -71,17 +71,17 @@
                                                     <tr>
                                                         <td width="20%"><b>Reporter</b></td>
                                                         <td width="5%">:</td>
-                                                        <td width="25%">{{ $username }}</td>
+                                                        <td width="25%">{{ getUsername($hseData->tr_reporter_id) }}</td>
 
                                                         <td width="20%"><b>{{ __('common.des_name') }}</b></td>
                                                         <td width="5%">:</td>
-                                                        <td width="25%">{{ $Designation }}</td>
+                                                        <td width="25%">{{ getDesignationname($hseData->tr_reporter_desg_id) }}</td>
                                                     </tr>
 
                                                     <tr>
                                                         <td><b>Reported Date & Time</b></td>
                                                         <td>:</td>
-                                                        <td colspan="4">{{ Displaydatetimeformat($currentDateTime) }}</td>
+                                                        <td colspan="4">{{ Displaydatetimeformat($hseData->tr_report_datetime) }}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>

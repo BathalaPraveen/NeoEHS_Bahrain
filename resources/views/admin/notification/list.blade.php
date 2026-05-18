@@ -38,7 +38,7 @@
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
                                             <th>Module Name</th>
-                                            <th>Notitication</th>
+                                            <th>Notification</th>
                                             <th>Received </th>
                                             <th>Action</th>
                                         </tr>

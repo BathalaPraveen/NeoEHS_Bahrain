@@ -243,8 +243,6 @@
 
                                                 </div>
 
-
-
                                                 <div>
                                                     <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
 
@@ -253,7 +251,7 @@
                                                             PHOTO DETAILS
                                                             <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                 id="">
-                                                                <i class="fa fa-plus-square"> Add More</i>
+                                                                <i class="fa fa-plus-square"> </i>Add More
                                                             </span>
                                                         </label>
                                                         <div class="competency-details">
@@ -286,6 +284,9 @@
                                                                                         style="font-size: 12px;"></span>
                                                                             </div>
                                                                         </div>
+                                                                          <div style="font-size: 12px; color: #6c757d;">
+                                                                            Accepted formats: JPG, JPEG, PNG, GIF
+                                                                        </div>
                                                                         <span class="error fileuploaderror"></span>
                                                                     </div><br>
                                                                 </div>
@@ -295,16 +296,9 @@
                                                     </div>
                                                 </div>
 
-
-
-
-
-
-
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <x-button-submit class="submit"></x-button-submit>
-                                                    <x-button-reset class=""></x-button-reset>
                                                 </div>
                                             </form>
                                         </div>

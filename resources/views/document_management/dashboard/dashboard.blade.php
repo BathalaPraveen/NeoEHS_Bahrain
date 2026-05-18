@@ -7,22 +7,27 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
+
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
+
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
         }
+
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
+
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
+
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -34,6 +39,7 @@
             border-radius: 10px;
             font-size: 40px;
         }
+
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -240,22 +246,26 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-        $(document).ready(function() {
-            $('.start_date').datepicker({
-                format: 'dd-mm-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            }).on('changeDate', function(e) {
-                $('.end_date').datepicker('setStartDate', e.date);
-            });
-            $('.end_date').datepicker({
-                format: 'dd-mm-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            }).on('changeDate', function(e) {
-                $('.start_date').datepicker('setEndDate', e.date);
-            });
+             $(document).ready(function () {
+        $('.start_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.end_date').datepicker('setStartDate', e.date);
         });
+
+        $('.end_date').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function (e) {
+
+            $('.start_date').datepicker('setEndDate', e.date);
+        });
+
+    });
         $(document).ready(function() {
             DocDisplayDashboardCards();
             DisplayDocMonthCount();
@@ -263,6 +273,7 @@
             DisplayAssignPolicyMonthCount();
             DisplayAssignPolicyStatusCount();
         });
+
         function DocDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('document/dashboard/DocumentDisplayCardDashboard') }}";
@@ -301,6 +312,7 @@
         }
         //Document  barchat
         var DocumentMonthChart = null;
+
         function DisplayDocMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
             "", end_date = "") {
             var url = "{{ admin_url('document/dashboard/DocumentMonthBarchat') }}";
@@ -431,6 +443,7 @@
         }
         //document pie chart
         var documentpiechart = null;
+
         function DisplayDocStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             let url = "{{ admin_url('document/dashboard/documentpiechart') }}";
@@ -550,6 +563,7 @@
         }
         //Assign Document barchat
         var AssgnMonthChart = null;
+
         function DisplayAssignPolicyMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('document/dashboard/AssignMonthCount') }}";
@@ -683,6 +697,7 @@
         }
         // Assign Document pie chart
         var assignpiechart = null;
+
         function DisplayAssignPolicyStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             let url = "{{ admin_url('document/dashboard/assignpiechart') }}";
@@ -891,8 +906,8 @@
         }
         $('#formsearch').submit(function(e) {
             e.preventDefault();
+            searchApplied = true;
             filterDashboard();
-               searchApplied = true;
         });
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val(null).trigger('change');
@@ -903,17 +918,21 @@
             searchApplied = false;
             filterDashboard();
         });
-          let searchApplied = false;
+
+        let searchApplied = false;
         function cardRedirectUrl(url) {
+
             let form = $('<form>', {
                 method: 'POST',
                 action: url
             });
+
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
+
             if (searchApplied) {
                 let company_id = $('#company_id').val();
                 let location_id = $('#location_id').val();
@@ -940,6 +959,7 @@
                     form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
                 }
             }
+
             $('body').append(form);
             form.submit();
         }

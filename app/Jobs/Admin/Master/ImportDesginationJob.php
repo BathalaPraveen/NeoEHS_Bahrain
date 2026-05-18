@@ -123,7 +123,7 @@ class ImportDesginationJob
                     continue;
                 }
 
-
+             
                 $data = array(
                     'designation_id' => getsequence('designation'),
                     'designation_name' => $designation_name,
@@ -131,7 +131,7 @@ class ImportDesginationJob
                     'created_by' => $this->details['user_id']
                 );
 
-
+                
 
                 Designation::create($data);
 

@@ -62,6 +62,7 @@ class LoginController extends Controller
         $this->users = new User();
         $this->twoFactor = new TwoFactorController();
 
+        // $this->visitor_registration = new VisitorsRegistration();
         $this->users = new User();
         $this->location = new Location();
         $this->hse_ind_emp = new InductionEmployee();
@@ -91,8 +92,8 @@ class LoginController extends Controller
 
         $data = [
             'constants' => $constants,
-            'captcha' => $captcha,
-            'captchaInput' => $captchaInput,
+            // 'captcha' => $captcha,
+            // 'captchaInput' => $captchaInput,
         ];
         if (Auth::check()) {
             return redirect('dashboard');
@@ -143,7 +144,7 @@ class LoginController extends Controller
         $rules = [
             'username' => 'required',
             'password' => 'required',
-            // 'g-recaptcha-response' => 'required'
+            //  'g-recaptcha-response' => 'required'
         ];
         $messages = [
             'username.required' => 'Please enter your username!',
@@ -780,129 +781,55 @@ class LoginController extends Controller
         return view('auth.policy');
     }
 
-    // public function verifyTwoFactorCode(Request $request)
-    // {
-    //     $request->validate([
-    //         'two_factor_code' => 'required|numeric',
-    //     ]);
-
-    //     if ($request->user()->two_factor_expires_at < Carbon::now()) {
-    //         return back()->with('error', 'Time Expired');
-    //     }
-    //     if ($request->user()->two_factor_code == $request->input('two_factor_code')) {
-    //         session()->put('2fa_verified', true);
-    //         return redirect()->intended(admin_url('dashboard'));
-    //     }
-
-
-    //     return back()->with('error', 'Invaild Code');
-    // }
-
-
-public function verifyTwoFactorCode(Request $request)
-{
-    $request->validate([
-        'two_factor_code' => 'required|numeric',
-    ]);
-
-    $user = $request->user();
-
-    $attempts = session('otp_attempts', 0);
-
-    if ($attempts >= 3) {
-        Auth::logout();
-        return redirect(admin_url('login'))
-            ->with('error', 'Too many invalid attempts. Login again.');
-    }
-
-    if ($user->two_factor_expires_at < now()) {
-        return back()->with('error', 'OTP expired.');
-    }
-
-    if ($user->two_factor_code == $request->two_factor_code) {
-
-        session()->put('2fa_verified', true);
-
-        // clear otp after success
-        $user->update([
-            'two_factor_code' => null,
-            'two_factor_expires_at' => null
+    public function verifyTwoFactorCode(Request $request)
+    {
+        $request->validate([
+            'two_factor_code' => 'required|numeric',
         ]);
 
-        session()->forget('otp_attempts');
+        if ($request->user()->two_factor_expires_at < Carbon::now()) {
+            return back()->with('error', 'Time Expired');
+        }
+        if ($request->user()->two_factor_code == $request->input('two_factor_code')) {
+            session()->put('2fa_verified', true);
+            return redirect()->intended(admin_url('dashboard'));
+        }
 
-        return redirect()->intended(admin_url('dashboard'));
+
+        return back()->with('error', 'Invaild Code');
     }
 
-    session(['otp_attempts' => $attempts + 1]);
 
-    return back()->with('error', 'Invalid code.');
-}
+
     public function verifyTwoFactorPage(Request $request)
     {
         return view('auth.verify_two_fa_page');
     }
 
-    // public function TwoFactorCodeResend(Request $request)
-    // {
+    public function TwoFactorCodeResend(Request $request)
+    {
 
-    //     $user = $request->user();
-    //     $request->user()->regenerateTwoFactorCode();
-    //     $details = [
-    //         'two_factor_code' => $request->user()->two_factor_code,
-    //         'action_taken_by' => Auth::id(),
-    //     ];
+        $user = $request->user();
+        $request->user()->regenerateTwoFactorCode();
+        $details = [
+            'two_factor_code' => $request->user()->two_factor_code,
+            'action_taken_by' => Auth::id(),
+        ];
 
-    //     if ($user->two_factor_type == WHATSAPP) {
-    //         try {
-    //             $this->twoFactor->sentWhatsAppMessage($details);
-    //         } catch (Exception $ex) {
-    //             return redirect(admin_url('login'));
-    //         }
-    //     } else if ($user->two_factor_type == EMAIL) {
-    //         Mail::to($request->user()->email)->queue(new TwoFactorAuth($details));
-    //     } else if ($user->two_factor_type == PHONE) {
-    //         $this->twoFactor->sentSMS($details);
-    //     }
-    //     return back()->with('success', 'Code Sent Successfully');
-    // }
-public function TwoFactorCodeResend(Request $request)
-{
-    if (session()->has('last_otp_time')) {
-
-        $seconds = now()->diffInSeconds(session('last_otp_time'));
-
-        if ($seconds < 30) {
-            return back()->with('error', 'Please wait before requesting another OTP.');
+        if ($user->two_factor_type == WHATSAPP) {
+            try {
+                $this->twoFactor->sentWhatsAppMessage($details);
+            } catch (Exception $ex) {
+                return redirect(admin_url('login'));
+            }
+        } else if ($user->two_factor_type == EMAIL) {
+            Mail::to($request->user()->email)->queue(new TwoFactorAuth($details));
+        } else if ($user->two_factor_type == PHONE) {
+            $this->twoFactor->sentSMS($details);
         }
+        return back()->with('success', 'Code Sent Successfully');
     }
 
-    session(['last_otp_time' => now()]);
-
-    $user = $request->user();
-
-    $user->regenerateTwoFactorCode();
-
-    $details = [
-        'two_factor_code' => $user->two_factor_code,
-        'action_taken_by' => Auth::id(),
-    ];
-
-    if ($user->two_factor_type == WHATSAPP) {
-
-        $this->twoFactor->sentWhatsAppMessage($details);
-
-    } elseif ($user->two_factor_type == EMAIL) {
-
-        Mail::to($user->email)->queue(new TwoFactorAuth($details));
-
-    } elseif ($user->two_factor_type == PHONE) {
-
-        $this->twoFactor->sentSMS($details);
-    }
-
-    return back()->with('success', 'Code sent successfully.');
-}
     public function getGoogleCaptcha()
     {
         $sitekey = DB::table('template_admin_credentials')->where('name', 'RECAPTCHA_SITE_KEY')->first();

@@ -367,7 +367,7 @@ class Safety_Ppe_Return_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Return Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Equipment Return Details.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

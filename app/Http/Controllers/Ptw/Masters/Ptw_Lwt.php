@@ -107,7 +107,7 @@ class Ptw_Lwt extends Controller
         $this->ptw->store($data);
 
         return redirect(admin_url('ptw/lwt_list'))
-            ->with('success', 'lwt created successfully');
+            ->with('success', 'LWP created successfully');
     }
 
 
@@ -142,12 +142,12 @@ class Ptw_Lwt extends Controller
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
-                $export[] =  $data->precaution;
+                $export[] =   trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($data->precaution))));
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Lwt_Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('LWP_Master.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -174,7 +174,7 @@ class Ptw_Lwt extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "lwt - Risk Control",
+                'pagetitle' => "LWP - Risk Control",
             );
 
             $property = [
@@ -191,7 +191,7 @@ class Ptw_Lwt extends Controller
             $view = view('ptw.master.lwt.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Lwt_Master.pdf";
+            $filename = "LWP_Master.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
 
@@ -219,7 +219,7 @@ class Ptw_Lwt extends Controller
         ]);
 
         return redirect(admin_url('ptw/lwt_list'))
-            ->with('success', 'LWT updated successfully');
+            ->with('success', 'LWP updated successfully');
     }
 
     /* =========================

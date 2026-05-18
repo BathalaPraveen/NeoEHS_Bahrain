@@ -495,7 +495,6 @@
 
     });
 
-
     $(document).on('change', '.employee_name', function() {
 
         let employee = $(this).val();

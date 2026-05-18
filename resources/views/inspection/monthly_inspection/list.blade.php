@@ -131,7 +131,7 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <label class="form-label">Project </label>
-                                            <select name="ins_project_id" id="ins_project_id"
+                                            <select name="insp_project_id" id="insp_project_id"
                                                 class=" form-control select2" style="width: 100%">
                                                 <option value="">Select Project</option> 
                                                 @foreach ($projectList as $project)
@@ -239,6 +239,8 @@
     <script></script>
     <script type="text/javascript">
         $(document).ready(function() {
+
+
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
@@ -253,21 +255,26 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-          $('.start_date').datepicker({
+
+        $('.start_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
+ 
             $('.end_date').datepicker('setStartDate', e.date);
         });
+ 
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
+ 
             $('.start_date').datepicker('setEndDate', e.date);
         });
  
+
         function nullcheck(value) {
             return value = value == null ? '' : value;
         }
@@ -383,7 +390,7 @@
                         d.cont_location = $('#cont_location').val();
                         d.cont_unit = $('#cont_unit').val();
                         d.cont_dept = $('#cont_dept').val();
-                        d.insp_project_id = $('#ins_project_id').val();
+                        d.insp_project_id = $('#insp_project_id').val();
                         d.insp_cat_id = $('#insp_cat_id').val();
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
@@ -481,11 +488,9 @@
                                     var cont_company = nullcheck($('#cont_company').val());
                                     var cont_location = nullcheck($('#cont_location').val());
                                     var cont_unit = nullcheck($('#cont_unit').val());
-                                    
                                     var cont_dept = nullcheck($('#cont_dept').val());
-                                    var project_id = nullcheck($('#ins_project_id').val());
+                                    var project_id = nullcheck($('#insp_project_id').val());
                                     var cat_id = nullcheck($('#insp_cat_id').val());
-
                                     var start_date = nullcheck($('#start_date').val());
                                     var end_date = nullcheck($('#end_date').val());
                                     var main_status = nullcheck($('#main_status').val());
@@ -547,7 +552,7 @@
                                     var cont_location = nullcheck($('#cont_location').val());
                                     var cont_unit = nullcheck($('#cont_unit').val());
                                     var cont_dept = nullcheck($('#cont_dept').val());
-                                    var project_id = nullcheck($('#ins_project_id').val());
+                                    var project_id = nullcheck($('#insp_project_id').val());
                                     var cat_id = nullcheck($('#insp_cat_id').val());
                                     var start_date = nullcheck($('#start_date').val());
                                     var end_date = nullcheck($('#end_date').val());

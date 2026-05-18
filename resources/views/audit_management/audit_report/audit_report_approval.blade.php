@@ -605,7 +605,7 @@
                                                     @if (!empty($DeptapprovalDetails) && count($DeptapprovalDetails) > 0)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>HOD Approve Details</b>
+                                                                <b>Verifier Approve Details</b>
                                                             </div>
                                                             <div class="card-body p-0 ">
                                                                 @foreach ($DeptapprovalDetails as $Deptdata)
@@ -715,7 +715,7 @@
 
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body p-0 ">
                                                                 @foreach ($PlantapprovalDetails as $Plantdata)
@@ -821,7 +821,7 @@
                                                         </div>
                                                     @endif
                                                     @if (
-                                                        (in_array((int) $user_type, $AuditPermission['dept_head']) ||
+                                                        (in_array((int) $user_id, $Department_head_ids) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
                                                             $AuditReportData->audit_plan_app_status == 1)
                                                         <div class="card p-3">
@@ -897,9 +897,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success"
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger"
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>
@@ -957,15 +957,7 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    {{-- @php
-                                    $Aupprovar_type_id = is_array($Aupprovar_type_id) ? $Aupprovar_type_id : [$Aupprovar_type_id];
-
-                                @endphp --}}
-                                                    @if (
-                                                        (in_array((string) $user_type, $getauditorRole) ||
-                                                            in_array((string) $user_type, $getauditeeRole) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 3)
+                                                    @if ( ($user_id == $lead_auditee || $user_id == $lead_auditor || in_array((int) $user_type, $AuditPermission['view_supadmin'])) && $AuditReportData->audit_plan_app_status == 3)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
                                                                 <b>Auditor Approval / Reschedule Request</b>
@@ -1032,9 +1024,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="audit[approve]" value="Approve" />
-                                                                    <input type="submit" class="btn btn-primary "
+                                                                    <input type="submit" class="btn btn-primary submit-buttons"
                                                                         name="audit[reschedule]"
                                                                         value="Request Reschedule" />
                                                                 </div>
@@ -1042,10 +1034,7 @@
                                                         </div>
                                                     @endif
 
-                                                    @if (
-                                                        (in_array((string) $user_type, $AuditPermission['view_supadmin']) ||
-                                                            in_array((string) $user_type, $AuditPermission['view_ad'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 4)
+                                                    @if ((in_array((string) $user_type, $AuditPermission['view_supadmin']) || in_array((string) $user_type, $AuditPermission['view_ad']) || $user_id == $AuditReportData->created_by) && $AuditReportData->audit_plan_app_status == 4)
                                                         {{-- @if ($AuditReportData->audit_plan_app_status == 4) --}}
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
@@ -1136,23 +1125,25 @@
                                                                 </div>
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
-                                                                <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success"
+                                                                <div class="col-sm-offset-2 col-sm-12 submit-button ">
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="audit[reschedule]" value="Reschedule" />
-                                                                    <input type="submit" class="btn btn-danger"
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="audit[reject]" value="Reject" />
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if (
-                                                        ((in_array((int) $user_type, $AuditPermission['dept_head']) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 8) ||
-                                                            $AuditReportData->audit_plan_app_status == 12)
+                                                   @if (
+                                                            (
+                                                                in_array((int) $user_id, $verifier_ids) ||
+                                                                in_array((int) $user_type, $AuditPermission['view_supadmin'])
+                                                            ) &&
+                                                            in_array($AuditReportData->audit_plan_app_status, [8, 12])
+                                                        )
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Department Head Approve Details</b>
+                                                                <b>Verifier Approve Details</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -1227,22 +1218,18 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger "
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if (
-                                                        (in_array((int) $user_type, $AuditPermission['plant_head']) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_ad']) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
-                                                            $AuditReportData->audit_plan_app_status == 9)
+                                                    @if ((in_array((int) $user_id, $approver_ids) || in_array((int) $user_type, $AuditPermission['view_ad']) || in_array((int) $user_type, $AuditPermission['view_supadmin'])) && $AuditReportData->audit_plan_app_status == 9)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Plant Head Approve Details</b>
+                                                                <b>Approver Approval Details</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -1318,9 +1305,9 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success "
+                                                                    <input type="submit" class="btn btn-success submit-buttons"
                                                                         name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger "
+                                                                    <input type="submit" class="btn btn-danger submit-buttons"
                                                                         name="reject" value="Reject" />
                                                                 </div>
                                                             </div>
@@ -1346,35 +1333,70 @@
                 rules: {
                     audit_hod_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_plant_hd_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_plan_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     audit_sched_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     sched_approve_res: {
                         required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                 },
                 messages: {
                     audit_hod_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_plant_hd_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_plan_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                         minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     audit_sched_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                     sched_approve_res: {
                         required: "{{ __('Reason is Required') }}",
+                        minlength: "Reason must be at least 3 characters",
+                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
                     },
                 },
                 errorElement: 'span',

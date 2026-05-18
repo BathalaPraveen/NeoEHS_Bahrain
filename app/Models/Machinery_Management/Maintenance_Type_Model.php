@@ -34,7 +34,7 @@ class Maintenance_Type_Model extends Model
     {
         $request = request();
         $query = $this->select('*')
-        ->where('maintenance_status', 1);
+            ->where('maintenance_status', 1);
         $org_total =  $query;
         $org_total_counts = $org_total->count();
         $data_count = $query;
@@ -51,7 +51,7 @@ class Maintenance_Type_Model extends Model
         );
         return $datas;
     }
-      public function store()
+    public function store()
     {
         $request = request();
         $insert_array = array(
@@ -99,13 +99,23 @@ class Maintenance_Type_Model extends Model
             return collect([]);
         }
     }
+    public function UniqueCheck($data)
+    {
+        return $this->where('maintenance_type',  $data)->get();
+    }
 
- public function getcatdata($cat_id)
+    public function ExistuniqueCheck($data, $id)
+    {
+        return $this->where('maintenance_type',  $data)
+            ->where('id', '!=', $id)
+            ->get();
+    }
+    public function getcatdata($cat_id)
     {
         $issuedate = $this->where([
             ['id', '=', $cat_id],
         ])->first();
-        return $issuedate ;
+        return $issuedate;
     }
     protected static function booted()
     {

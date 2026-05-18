@@ -1,11 +1,11 @@
  <style>
         .custom-reset-btn {
-            background-color: #262b66;
+            background-color: #ee0808;
             color: #ffffff;
         }
 
         .custom-reset-btn:hover {
-            background-color: #262b66 !important;
+            background-color: #ee0808 !important;
             color: #ffffff;
         }
     </style>

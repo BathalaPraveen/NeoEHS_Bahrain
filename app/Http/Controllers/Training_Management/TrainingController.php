@@ -171,10 +171,10 @@ class TrainingController extends Controller
 
 
                             if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/training/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="assignview">
+                                $btn .= ' <a href="' . admin_url('trng/training/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="Assignview">
                                     <i class="fas fa-user text-info"></i>
                                     </a>';
-                                $btn .= ' <a href="' . admin_url('trng/training/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="otheremployee assignview">
+                                $btn .= ' <a href="' . admin_url('trng/training/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="OtherEmployee Assignview">
                                     <i class="fas fa-users text-info"></i>
                                     </a>';
                                 $btn .= ' <a href="' . admin_url('trng/training/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="PDF">
@@ -204,6 +204,9 @@ class TrainingController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+
+
+
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -344,7 +347,7 @@ class TrainingController extends Controller
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type'   => 1,
-                        'module_type'         => 18,
+                        'module_type'         => 16,
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title'   => $message,
@@ -526,7 +529,7 @@ class TrainingController extends Controller
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type'   => 1,
-                        'module_type'         => 18,
+                        'module_type'         => 16,
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title'   => $message,
@@ -963,7 +966,7 @@ class TrainingController extends Controller
 
                         if (empty($feedback_type)) {
 
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_image/' . $main_id . '/' . $emp_trng_id) . '" 
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
                                     title="Feedback Form">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
@@ -976,7 +979,7 @@ class TrainingController extends Controller
                                 </a>';
                         } elseif ($feedback_type == 1) {
 
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_image/' . $main_id . '/' . $emp_trng_id) . '" 
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
                                     title="Feedback Form">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
@@ -1073,7 +1076,7 @@ class TrainingController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Training.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1120,7 +1123,7 @@ class TrainingController extends Controller
             $view = view('trng.training.assignee_unique_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Training Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1404,7 +1407,8 @@ class TrainingController extends Controller
     }
 
 
-   
+    
+
     public function visitor_list(Request $request)
     {
         if ($request->ajax()) {
@@ -1494,7 +1498,7 @@ class TrainingController extends Controller
 
                         if (empty($feedback_type)) {
 
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_image/' . $main_id . '/' . $emp_trng_id) . '" 
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
                                     title="Feedback Form">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
@@ -1507,7 +1511,7 @@ class TrainingController extends Controller
                                 </a>';
                         } elseif ($feedback_type == 1) {
 
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_image/' . $main_id . '/' . $emp_trng_id) . '" 
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
                                     title="Feedback Form">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
@@ -1599,7 +1603,7 @@ class TrainingController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Training Other Employee Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Other Employee Details.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1643,7 +1647,7 @@ class TrainingController extends Controller
             $view = view('trng.training.assignee_other_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Training Employees.pdf";
+            $filename = "Other Employees.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1736,7 +1740,7 @@ class TrainingController extends Controller
                 $i++;
             }
 
-            $writer = SimpleExcelWriter::streamDownload('HSE Training.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1782,7 +1786,7 @@ class TrainingController extends Controller
             $view = view('trng.training.assignee_import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "HSE Training Employees.pdf";
+            $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

@@ -56,6 +56,7 @@ class PPE extends Model
         return $this->create($insert_array);
     }
 
+ 
     public function updates($id)
     {
         $request = request();

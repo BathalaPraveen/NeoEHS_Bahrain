@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
-@section('title', 'Dashboard')
-@section('pageurl', admin_url('dashboard'))
+@section('title', 'Incident Dashboard')
+@section('pageurl', admin_url('incident/dashboard'))
 
 @section('content')
     <style>
@@ -941,7 +941,23 @@
                                 height: 350,
                                 stacked: true,
                                 toolbar: {
-                                    show: true
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Incident_Months_Repoart",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Incident_Months_Repoart"
+                                        },
+                                        png: {
+                                            filename: "Incident_Months_Repoart"
+                                        }
+                                    },
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
@@ -1046,7 +1062,23 @@
                                     type: 'pie',
                                     height: 350,
                                     toolbar: {
-                                        show: true
+                                        show: true,
+                                        tools: {
+                                                download: true
+                                            },
+                                        export: {
+                                            csv: {
+                                                filename: "Incident_Atar_Status",
+                                                headerCategory: "Status",
+                                                headerValue: "Count"
+                                            },
+                                            svg: {
+                                                filename: "Incident_Atar_Status"
+                                            },
+                                            png: {
+                                                filename: "Incident_Atar_Status"
+                                            }
+                                        },
                                     },
                                     events: {
                                         dataPointSelection: function(event, chartContext, config) {
@@ -1177,7 +1209,23 @@
                                 height: 350,
                                 stacked: true,
                                 toolbar: {
-                                    show: true
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Incident_Status_Months",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Incident_Status_Months"
+                                        },
+                                        png: {
+                                            filename: "Incident_Status_Months"
+                                        }
+                                    },
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
@@ -1296,7 +1344,23 @@
                                 height: 350,
                                 stacked: true,
                                 toolbar: {
-                                    show: true
+                                    show: true,
+                                    tools: {
+                                            download: true
+                                        },
+                                    export: {
+                                        csv: {
+                                            filename: "Incident_Category_Months",
+                                            headerCategory: "Status",
+                                            headerValue: "Count"
+                                        },
+                                        svg: {
+                                            filename: "Incident_Category_Months"
+                                        },
+                                        png: {
+                                            filename: "Incident_Category_Months"
+                                        }
+                                    },
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
@@ -1512,6 +1576,73 @@
             $('body').append(form);
             form.submit();
         }
+
+
+        function redirectchartUrl(chart_type, id, url, inspection_type = null) {
+            let company_id = $('#company_id').val();
+            let unit_id = $('#unit_id').val();
+            let department_id = $('#department_id').val();
+            let location_id = $('#location_id').val();
+            let start_date = $('#start_date').val();
+            let end_date = $('#end_date').val();
+            let form = $('<form>', {
+                method: 'POST',
+                action: url,
+            });
+
+            form.append($('<input>', {
+                type: 'hidden',
+                name: '_token',
+                value: "{{ csrf_token() }}"
+            }));
+
+            form.append($('<input>', {
+                type: 'hidden',
+                name: chart_type,
+                value: id
+            }));
+
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'company',
+                value: company_id
+            }));
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'location',
+                value: location_id
+            }));
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'department',
+                value: department_id
+            }));
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'unit',
+                value: unit_id
+            }));
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'start_date',
+                value: start_date
+            }));
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'type_id',
+                value: type_id
+            }));
+            form.append($('<input>', {
+                type: 'hidden',
+                name: 'end_date',
+                value: end_date
+            }));
+
+
+            $('body').append(form);
+            form.submit();
+        }
+
 
         $('.incident_status').on('click', function() {
             var url = "{{ admin_url('incident/reporting/list') }}";

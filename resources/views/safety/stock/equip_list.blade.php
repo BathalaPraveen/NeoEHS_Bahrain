@@ -200,14 +200,14 @@
                                                 <label class="form-label">Purchase Date
                                                 </label>
                                                 <input type="text" name="start_date" id="start_date"
-                                                    class="form-control dates">
+                                                    class="form-control dates start_date">
                                             </div>
                                         </div>
                                         <div class="col-md-3 ">
                                             <div class="form-group form-input">
                                                 <label class="form-label">Expiry Date</label>
                                                 <input type="text" id='end_date' name="end_date"
-                                                    class="form-control dates">
+                                                    class="form-control dates end_date">
                                             </div>
                                         </div>
                                         <div class="col-md-3 mt-3">
@@ -635,9 +635,6 @@
                 $('#start_date').val('');
                 $('#end_date').val('');
                 $('#formsearch .select2').trigger('change');
-                $('#formsearch .dates').val('');
-                $('#formsearch .dates').trigger('change');
-
                 setTimeout(function() {
                     table.draw();
                 }, 150);

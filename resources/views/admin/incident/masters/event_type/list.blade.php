@@ -97,7 +97,7 @@
                                     placeholder="Enter Incident Event Type">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                             <!-- <x-button-reset class=""></x-button-reset> -->
                         </div>
@@ -123,7 +123,7 @@
                             <label class="form-label require">Incident Event Type</label>
                             <input type="text" name="event_type" id="edit_event_type" class="form-control">
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -258,7 +258,7 @@
                     table.draw();
                 }, 150);
             });
-
+           
         });
 
 
@@ -282,7 +282,26 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
+                            // pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                            remote: {
+                                url: "{{ admin_url('incident/event_type/check_unique') }}",
+                                type: "post",
+                                data: {
+                                    event_type: function() {
+                                        return $(formId).find("[name='event_type']").val();
+                                    },
+                                    edit_id: function() {
+                                        if (formId === "#edit_type") {
+                                            return $("#edit_id").val();
+                                        }
+                                        return '';
+                                    },
+                                    _token: $('meta[name="csrf-token"]').attr('content')
+                                }
+                            }
                         },
                     },
                     messages: {
@@ -290,7 +309,8 @@
                             required: "Incident Event Type is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
+                            // pattern: "The first three characters must be alphanumeric.",
+                            remote: "This Event Type already exists.",
                         },
                     },
                     errorElement: 'span',

@@ -308,7 +308,7 @@
                                                     </div>
                                                 </div>
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <x-button-submit class="submit"></x-button-submit>
                                                 </div>
                                             </form>

@@ -109,11 +109,13 @@ class Monthly_items_model extends Model
             $query->where(INS_MON_ITEMS . '.insp_status', '1');
         } elseif (in_array($user_type, $inspPermission['approve_final'])) {
             $query->where(INS_MON_ITEMS . '.insp_status', '1');
-        } else {
+        }  else {
             $query->where(INS_MON_ITEMS . '.insp_status', '1')
-                ->where(INS_MON_ITEMS . '.insp_reporter_id', $userid);
+                 ->where(function ($q) use ($userid) {
+            $q->where(INS_MON_ITEMS . '.insp_reporter_id', $userid)
+              ->orWhere(INS_MON_ITEMS . '.insp_assigner_id', $userid);
+            });
         }
-
         $query->where(INS_MON_ITEMS . '.insp_app_status', '!=', '0');
         $query->where(INS_MON_ITEMS . '.send_to_atar', '1');
 
@@ -217,11 +219,11 @@ class Monthly_items_model extends Model
         if ($request->has('dashboard_risktype') && $request->dashboard_risktype) {
             $query->where(INS_MON_ITEMS . '.insp_type_id', $request->dashboard_risktype);
         }
-
+       
         if ($request->has('dashboardriskrating') && ($request->dashboardriskrating != '')) {
             $query->where(INS_MON_ITEMS . '.insp_supervisor_risk_id', $request->dashboardriskrating);
         }
-
+     
         if ($request->has('ins_app_status') && $request->ins_app_status) {
             $query->where(INS_MON_ITEMS . '.insp_app_status', $request->ins_app_status);
         }
@@ -420,9 +422,12 @@ class Monthly_items_model extends Model
             $query->where(INS_MON_ITEMS . '.insp_status', '1');
         } elseif (in_array($user_type, $inspPermission['approve_final'])) {
             $query->where(INS_MON_ITEMS . '.insp_status', '1');
-        } else {
+        }  else {
             $query->where(INS_MON_ITEMS . '.insp_status', '1')
-                ->where(INS_MON_ITEMS . '.insp_reporter_id', $userid);
+                 ->where(function ($q) use ($userid) {
+            $q->where(INS_MON_ITEMS . '.insp_reporter_id', $userid)
+              ->orWhere(INS_MON_ITEMS . '.insp_assigner_id', $userid);
+            });
         }
         $query->where(INS_MON_ITEMS . '.insp_app_status', '!=', '0');
         $query->where(INS_MON_ITEMS . '.send_to_atar', '1');
@@ -522,11 +527,11 @@ class Monthly_items_model extends Model
         if ($request->has('dashboard_risktype') && $request->dashboard_risktype) {
             $query->where(INS_MON_ITEMS . '.insp_type_id', $request->dashboard_risktype);
         }
-
+       
         if ($request->has('dashboardriskrating') && ($request->dashboardriskrating != '')) {
             $query->where(INS_MON_ITEMS . '.insp_supervisor_risk_id', $request->dashboardriskrating);
         }
-
+     
         if ($request->has('dashboard_status') && $request->dashboard_status) {
             $query->where(INS_MON_ITEMS . '.insp_app_status', $request->dashboard_status);
         }
@@ -621,13 +626,13 @@ class Monthly_items_model extends Model
     }
 
     public function inspectionataropenclosedStatusCount(
-            $company_id = null,
-            $location_id = null,
-            $unit_id = null,
-            $department_id = null,
-            $start_date = null,
-            $end_date = null
-        ) {
+        $company_id = null,
+        $location_id = null,
+        $unit_id = null,
+        $department_id = null,
+        $start_date = null,
+        $end_date = null
+    ) {
 
             $query = self::query()
                 ->where(INS_MON_ITEMS . '.trash', 'NO')

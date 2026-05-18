@@ -173,7 +173,7 @@ class Ptw_Hira extends Controller
 
             /* =========================
            FILE UPLOAD (SINGLE FILE)
-        ========================= */
+           ========================= */
             $filePath = null;
 
             if ($request->hasFile('hira_image')) {
@@ -559,37 +559,43 @@ class Ptw_Hira extends Controller
         }
     }
 
-    /* =========================
-       EXPORT EXCEL
-    ========================= */
     public function ExportExcel()
-    {
-        $data = $this->ptw->exportdata();
+{
+    $data = $this->ptw->exportdata();
 
-        if ($data->isEmpty()) {
-            return back()->with('error', 'No data found');
-        }
-
-        $rows = [];
-        $i = 1;
-
-        foreach ($data as $row) {
-            $rows[] = [
-                $i++,
-                ALL_PERMIT_DROP[$row->permit] ?? '-',
-                $row->hira,
-                Displaydateformat($row->created_at)
-            ];
-        }
-
-        SimpleExcelWriter::streamDownload('HIRA_Master.xlsx')
-            ->addHeader(['S.No', 'Permit Type', 'HIRA Number', 'Created On'])
-            ->addRows($rows);
+    if ($data->isEmpty()) {
+        return back()->with('error', 'No data found');
     }
 
-    /* =========================
-       EXPORT PDF
-    ========================= */
+    $rows = [];
+    $i = 1;
+
+    foreach ($data as $row) {
+
+        // Approval status logic
+        if ($row->approve_status == 1) {
+            $status = 'HIRA Approved';
+        } elseif ($row->approve_status == 2) {
+            $status = 'HIRA Rejected';
+        } else {
+            $status = 'Approval Pending';
+        }
+
+        $rows[] = [
+            $i++,
+            ALL_PERMIT_DROP[$row->permit] ?? '-',
+            $row->hira,
+            $status,
+            Displaydateformat($row->created_at)
+        ];
+    }
+
+    SimpleExcelWriter::streamDownload('HIRA_Master.xlsx')
+        ->addHeader(['S.No', 'Permit Type', 'HIRA Number', 'Approval Status', 'Created Date'])
+        ->addRows($rows);
+}
+
+
     public function exportPdf(Request $request)
     {
         try {
@@ -605,8 +611,8 @@ class Ptw_Hira extends Controller
                     'S.No',
                     'Permit Type',
                     'HIRA Number',
-                    'Approve status',
-                    'Created On'
+                    'Approval  status',
+                    'Created Date'
                 ],
                 'content'   => $data,
                 'pagetitle' => 'HIRA Report',
@@ -632,7 +638,7 @@ class Ptw_Hira extends Controller
             $html = view('ptw.master.hira.export_pdf', $viewData)->render();
             $mpdf->WriteHTML($html);
 
-            $filename = 'HIRA_Report.pdf';
+            $filename = 'HIRA_Master.pdf';
             $mpdf->Output($filename, 'D');
         } catch (\Exception $ex) {
             report($ex);

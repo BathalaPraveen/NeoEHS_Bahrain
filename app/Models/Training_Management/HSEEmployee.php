@@ -218,14 +218,28 @@ class HSEEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search.value');
-        if (!empty($search)) {
+        if ($request->search['value'] != null || $request->search['value'] != '') {
+            $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
+
+                $search = strtolower($search);
+
                 $query->orWhere(TRNG_EMP_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(TRNG_IND_EMP_MAS . '.employee_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere(TRNG_EMP_DESIG_MAS . '.designation', 'LIKE', '%' . $search . '%');
+
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_EMP_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
 
@@ -333,14 +347,28 @@ class HSEEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        if ($request->search['value'] != null || $request->search['value'] != '') {
+         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
+
+                $search = strtolower($search);
+
                 $query->orWhere(TRNG_EMP_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(TRNG_IND_EMP_MAS . '.employee_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere(TRNG_EMP_DESIG_MAS . '.designation', 'LIKE', '%' . $search . '%');
+
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_EMP_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
 
@@ -447,6 +475,7 @@ class HSEEmployee extends Model
             ->where(TRNG_IND_EMP_DETAILS . '.fk_training_id', $id)
             ->where(TRNG_IND_EMP_DETAILS . '.status', 1)
             ->get();
+
         return $data;
     }
 
@@ -454,10 +483,9 @@ class HSEEmployee extends Model
     {
         $request = request();
         $nomData = $request->nom;
-
         $trainingId = $request->main_id;
         $attendanceMethod = $request->attendance_method;
-        $trainerLoginId   = Auth::id();
+        $trainerLoginId   = auth::id();
         $todayDate        = now()->format('Y-m-d');
 
         foreach ($nomData as $row) {
@@ -474,13 +502,13 @@ class HSEEmployee extends Model
                 ]);
         }
 
-        DB::table(TRNG_EMP_FLOW_SEE)
-            ->where('tr_auto_id', $trainingId)
-            ->update([
-                'img_att_reporter_login_id' => $trainerLoginId,
-                'img_attendance_submit_date' => $todayDate,
-                'img_attendance_submit_method' => $attendanceMethod,
-            ]);
+          DB::table(TRNG_EMP_FLOW_SEE)
+                ->where('tr_auto_id', $trainingId)
+                ->update([
+                    'img_att_reporter_login_id' => $trainerLoginId,
+                    'img_attendance_submit_date' => date('Y-m-d'),
+                    'img_attendance_submit_method' => 1,
+                ]);
     }
 
     public function saveManualAttendance()
@@ -656,17 +684,33 @@ class HSEEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
+         $search = $request->input('search');
+
         if (!empty($search)) {
 
+            $search = strtolower($search);
+
             $query->where(function ($query) use ($search) {
+
                 $query->orWhere(TRNG_EMP_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(TRNG_IND_EMP_MAS . '.employee_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(TRNG_EMP_DESIG_MAS . '.designation', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 'LIKE', '%' . $search . '%');
+                    ->orWhere(TRNG_EMP_DESIG_MAS . '.designation', 'LIKE', '%' . $search . '%');
+
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_EMP_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
+
 
         $query->orderBy(TRNG_IND_EMP_DETAILS . '.fk_training_id', 'DESC');
         $data = $query->get();
@@ -754,15 +798,29 @@ class HSEEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
+       $search = $request->input('search');
         if (!empty($search)) {
 
+            $search = strtolower($search);
+
             $query->where(function ($query) use ($search) {
+
                 $query->orWhere(TRNG_EMP_FLOW_SEE . '.tr_uni_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(TRNG_IND_EMP_MAS . '.employee_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(TRNG_EMP_DESIG_MAS . '.designation', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 'LIKE', '%' . $search . '%');
+                    ->orWhere(TRNG_EMP_DESIG_MAS . '.designation', 'LIKE', '%' . $search . '%');
+
+                if ($search == 'present') {
+                    $query->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 1);
+                }
+
+                if ($search == 'absent') {
+                    $query->orWhere(TRNG_IND_EMP_DETAILS . '.tr_attendence_status', 0);
+                }
+
+                if ($search == 'pending') {
+                    $query->orWhereNull(TRNG_EMP_FLOW_SEE . '.img_attendance_submit_method');
+                }
             });
         }
         if ($request->has('dashboard_comp') && $request->dashboard_comp) {

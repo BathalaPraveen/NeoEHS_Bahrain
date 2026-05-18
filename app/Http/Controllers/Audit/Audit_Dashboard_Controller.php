@@ -198,7 +198,6 @@ class Audit_Dashboard_Controller extends Controller
     public function AuditReportMonthCount(Request $request)
     {
         try {
-                //  dd($request);
             $company_id    = $request->company_id;
             $location_id   = $request->location_id;
             $unit_id       = $request->unit_id;
@@ -232,7 +231,6 @@ class Audit_Dashboard_Controller extends Controller
                 'months' => $months
             ]);
         } catch (\Exception $e) {
-            dd($e);
             report($e);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
@@ -241,7 +239,6 @@ class Audit_Dashboard_Controller extends Controller
     public function AuditReportStatus(Request $request)
     {
         try {
-
             $company_id    = $request->company_id;
             $location_id   = $request->location_id;
             $unit_id       = $request->unit_id;
@@ -329,5 +326,5 @@ public function AtarStatusCount(Request $request)
     }
 
 
-
+   
 }

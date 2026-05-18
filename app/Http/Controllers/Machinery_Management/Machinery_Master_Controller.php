@@ -196,7 +196,7 @@ class Machinery_Master_Controller extends Controller
             $view = view('machinery_management.master.maintenance_type.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
+            $filename = "Maintenance Type.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -232,7 +232,23 @@ class Machinery_Master_Controller extends Controller
             report($ex);
         }
     }
-
+    public function MachineryUniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $maintenance_type = $request->maintenance_type;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->maintenance_type->uniqueCheck($maintenance_type);
+            } else {
+                $id = decryptId($id);
+                $record = $this->maintenance_type->ExistuniqueCheck($maintenance_type, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 
     // Spare Parts Master start here
 
@@ -426,6 +442,23 @@ class Machinery_Master_Controller extends Controller
         }
     }
 
+  public function Spare_PartsUniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $sparepart_name = $request->sparepart_name;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->sparepart->uniqueCheck($sparepart_name);
+            } else {
+                $id = decryptId($id);
+                $record = $this->sparepart->ExistuniqueCheck($sparepart_name, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 
 
     // supplier
@@ -653,6 +686,23 @@ class Machinery_Master_Controller extends Controller
         }
     }
 
+ public function SupplierUniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $company_name = $request->company_name;
+            $id = $request->id;
+            if ($id == '') {
+                $record = $this->supplier->uniqueCheck($company_name);
+            } else {
+                $id = decryptId($id);
+                $record = $this->supplier->ExistuniqueCheck($company_name, $id);
+            }
+            if ($record->count()) {
+                return Response::json(false);
+            }
+            return Response::json(true);
+        }
+    }
 
 //Machine Master
  public function machine_list(Request $request)

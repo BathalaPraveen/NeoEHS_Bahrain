@@ -295,8 +295,8 @@
                                                                         <div class="col-md-4">
                                                                             <label class="form-label">Description</label>
                                                                             <textarea name="version_desc[]" class="form-control" rows="2">
-{{ $v->version_desc }}
-</textarea>
+                                                                                {{ $v->version_desc }}
+                                                                                </textarea>
                                                                         </div>
                                                                         <div class="col-md-1 mt-4">
                                                                             <button type="button"
@@ -448,7 +448,7 @@
                                                     </div>
                                                 </div>
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <x-button-submit class="submit"></x-button-submit>
                                                 </div>
                                             </form>

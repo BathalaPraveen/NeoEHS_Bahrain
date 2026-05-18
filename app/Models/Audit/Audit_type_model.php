@@ -93,7 +93,7 @@ class Audit_type_model extends Model
             return collect([]);
         }
     }
-    public function UniqueCheck($data)
+      public function UniqueCheck($data)
     {
         return $this->where('audit_type',  $data)->get();
     }

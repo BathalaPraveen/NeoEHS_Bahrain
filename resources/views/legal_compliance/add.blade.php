@@ -6,8 +6,10 @@
         .invalid-input {
             border: 1px solid red;
         }
-        span#useeafterfix\[\]-error {
-            padding: 86px;
+       .useeafterfix_error {
+            display: block;
+            margin-top: 5px;
+            padding: 0; /* 🔥 important */
         }
         .btn-info {
             border-radius: 7px;
@@ -22,7 +24,7 @@
             color: white;
             background-color: rgb(10, 108, 255);
         }
-   
+
     </style>
     <div class="main-content app-content">
         <div class="container-fluid main-content">
@@ -61,7 +63,7 @@
                                 </div>
                                 <hr />
                                 <div class="basic-form">
-                                    <form method="POST" id="observationadd"
+                                    <form method="POST" id="legaladd"
                                         action="{{ admin_url('legal_compliance/add/submit') }}"
                                         enctype="multipart/form-data">
                                         @csrf
@@ -276,7 +278,7 @@
                                                 </div>
                                             </div>
                                             <hr>
-                                            <div class="submit-button" style="text-align: right;">
+                                            <div class="submit-button" style="text-align: center;">
                                                 <input type="hidden" name="action_type" id="action_type"
                                                     value="1">
                                                 <x-button-submit class="submit" attr_sub="1"></x-button-submit>
@@ -297,7 +299,7 @@
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
-      
+
          $(document).on('click', '.submit-buttons', function(e) {
            e.stopImmediatePropagation();
        });
@@ -435,11 +437,16 @@
                 return isValid;
             }
             function initializeValidation(isDraft) {
-                $('#observationadd').validate({
+                $('#legaladd').validate({
                     ignore: [],
                     rules: {
-                        legal_comp_title: {
-                            required: !isDraft
+                       legal_comp_title: {
+                            required: !isDraft,
+                            minlength: isDraft ? 0 : 3,
+                            maxlength: 25,
+                            normalizer: function(value) {
+                                return $.trim(value); // 🔥 removes spaces
+                            }
                         },
                         legal_comp_freq: {
                             required: !isDraft
@@ -460,12 +467,16 @@
                             required: true
                         },
                         atar_desc: {
-                            required: function() {
-                                if (isDraft) return false;
-                                return CKEDITOR.instances['atar_desc'].getData().trim() === '';
-                            },
+                            required: !isDraft,
                             minlength: isDraft ? 0 : 5,
-                            maxlength: 600,
+                            maxlength: 255,
+                            normalizer: function(value) {
+                                let text = value
+                                    .replace(/<[^>]*>/g, '')   // remove HTML
+                                    .replace(/&nbsp;/gi, '')  // remove spaces
+                                    .trim();
+                                return text;
+                            }
                         },
                         "useeafterfix[]": {
                             required: !isDraft
@@ -473,7 +484,9 @@
                     },
                     messages: {
                         legal_comp_title: {
-                            required: "Legal Compliance Title is required"
+                            required: "Legal Compliance Title is required",
+                            minlength: "Minimum 5 characters required",
+                            maxlength: "Maximum 25 characters allowed",
                         },
                         legal_comp_type: {
                             required: "Type of Legal Compliance is required"
@@ -496,7 +509,7 @@
                         atar_desc: {
                             required: "Compliance Description is Required",
                             minlength: "Minimum 5 characters required",
-                            maxlength: "Maximum 600 characters allowed",
+                            maxlength: "Maximum 255 characters allowed",
                         },
                         "useeafterfix[]": {
                             required: ""
@@ -519,7 +532,7 @@
                         }
                     },
                     submitHandler: function(form) {
-                        if (!isDraft) { 
+                        if (!isDraft) {
                             let fileValid = validateFieldGroup('.useeafterfix', 'Upload is required');
                             if (!fileValid) return false;
 
@@ -540,10 +553,10 @@
                             cancelButtonText: 'No'
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                form.submit(); 
+                                form.submit();
                             }
                         });
-                        return false; 
+                        return false;
                     },
                 });
                 CKEDITOR.instances['atar_desc'].on('change', function() {
@@ -555,9 +568,13 @@
                 e.preventDefault();
                 let actionType = $(this).attr("id") === "drafted" ? 0 : 1;
                 $("#action_type").val(actionType);
-                $('#observationadd').validate().destroy();
+                 for (var instance in CKEDITOR.instances) {
+                    CKEDITOR.instances[instance].updateElement();
+                }
+
+                $('#legaladd').validate().destroy();
                 initializeValidation(actionType === 0);
-                let isValid = $("#observationadd").valid();
+                let isValid = $("#legaladd").valid();
                 if (actionType === 1) {
                     isValid = isValid && validateFieldGroup('.useeafterfix', 'Image is required');
                 } else {
@@ -569,7 +586,7 @@
                     });
                 }
                 if (isValid) {
-                    $("#observationadd").submit();
+                    $("#legaladd").submit();
                 }
             });
             $(document).on('change', '.useeafterfix', function() {

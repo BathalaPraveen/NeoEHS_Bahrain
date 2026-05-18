@@ -356,7 +356,6 @@ class DesignationController extends Controller
         //return Response::download($filePath, $customFileName);
         return redirect(url($filePath));
     }
-
     public function list(Request $request, $roleId)
     {
         $roleId = decryptId($roleId);

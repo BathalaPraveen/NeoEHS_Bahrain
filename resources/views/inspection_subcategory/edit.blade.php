@@ -130,6 +130,21 @@
             return this.optional(element) || /^[A-Za-z]/.test(value);
 
         }, "First character must be a letter");
+        $.validator.addMethod("uniqueSubCatInForm", function(value, element) {
+
+            let currentVal = value.trim().toLowerCase();
+            let isDuplicate = false;
+
+            $('input[name^="subcategory["]').not(element).each(function() {
+                if ($(this).val().trim().toLowerCase() === currentVal) {
+                    isDuplicate = true;
+                    return false;
+                }
+            });
+
+            return !isDuplicate;
+
+        }, "Duplicate Sub Category in the form");
 
         $(document).ready(function() {
             $('#subcategoryadd').validate({
@@ -166,10 +181,34 @@
             $('input[name^="subcategory["]').each(function() {
                 $(this).rules("add", {
                     required: true,
-                    firstcharletter: true,
+                    minlength: 3,
+                    maxlength: 20,
+                    uniqueSubCatInForm: true,
+                    normalizer: function (value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('inspection_subcategory/unique') }}",
+                        type: "post",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            subcategory: function () {
+                                return $(this).val();
+                            }.bind(this),
+                            category: function () {
+                                return $('#category').val();
+                            },
+                            id: function () {
+                                return $(this).closest('.form-input')
+                                    .find('input[name^="subcategory_id"]').val();
+                            }.bind(this)
+                        }
+                    },
                     messages: {
-                        required: "Subcategory is required",
-                        firstcharletter: "First character must be a letter"
+                        required: "SubCategory is required",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        remote: "SubCategory already exists for selected category"
                     }
                 });
             });
@@ -197,10 +236,34 @@
 
                 $(`input[name="subcategory[${id}]"]`).rules("add", {
                     required: true,
-                    firstcharletter: true,
+                    minlength: 3,
+                    maxlength: 20,
+                    uniqueSubCatInForm: true,
+                    normalizer: function (value) {
+                        return $.trim(value);
+                    },
+                    remote: {
+                        url: "{{ admin_url('inspection_subcategory/unique') }}",
+                        type: "post",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            subcategory: function () {
+                                return $(this).val();
+                            }.bind(this),
+                            category: function () {
+                                return $('#category').val();
+                            },
+                            id: function () {
+                                return $(this).closest('.form-input')
+                                    .find('input[name^="subcategory_id"]').val();
+                            }.bind(this)
+                        }
+                    },
                     messages: {
-                        required: "Subcategory is required",
-                        firstcharletter: "First character must be a letter",
+                        required: "SubCategory is required",
+                        minlength: "Minimum 3 characters",
+                        maxlength: "Maximum 20 characters",
+                        remote: "SubCategory already exists for selected category"
                     }
                 });
             });

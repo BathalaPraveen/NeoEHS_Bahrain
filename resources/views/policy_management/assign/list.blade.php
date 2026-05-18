@@ -359,10 +359,10 @@
                 ],
                 buttons: [{
                         extend: 'collection',
-                        text: '{{ __('common.export') }}',
+                        text: '{{ __('common.export')}}',
                         buttons: [{
                                 extend: 'pdf',
-                                text: '{{ __('common.pdf') }}',
+                                text: '{{ __('common.pdf')}}',
                                 action: function(e, dt, button, config) {
                                     var searchValue = $('#datatable-list_filter input').val();
                                     cont_company = $('#cont_company').val();
@@ -398,7 +398,7 @@
                             },
                             {
                                 extend: 'excel',
-                                text: '{{ __('common.excel') }}',
+                                text: '{{ __('common.excel')}}',
                                 action: function(e, dt, button, config) {
                                     var searchValue = $('#datatable-list_filter input').val();
                                     cont_company = $('#cont_company').val();

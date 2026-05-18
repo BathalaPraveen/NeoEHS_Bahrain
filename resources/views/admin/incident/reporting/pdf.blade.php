@@ -51,7 +51,7 @@
                     {{ $value->event_report_name }}
                 </td>
                 <td style='padding: 7px;border: 0.5px solid'>
-                    {{strip_tags( $value->inc_form_status_name) }}
+                    {{strip_tags(getIncRepStatus($value->ins_app_status)) }}
                 </td>
             </tr>
             @php

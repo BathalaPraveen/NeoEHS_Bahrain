@@ -149,7 +149,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">PTW</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/height_work_permit_list') }}">Height Permit List</a></li>
+                            <li class="breadcrumb-item active">Height Permit List</li>
                             <li class="breadcrumb-item active" aria-current="page">Add Height Work Permit</li>
                         </ol>
                     </nav>
@@ -289,8 +289,6 @@
                                                 <label class="form-label require">Approved By</label>
                                                 <select name="approved_by[]" id="approved_by"
                                                     class="form-control select2" multiple style="width: 100%">
-                                                    <option value="">{{ __('common.select_emp') }}
-                                                    </option>
                                                 </select>
                                                 <span class="text-danger approved_by_error"
                                                     style="font-size: 12px;"></span>
@@ -693,7 +691,10 @@
                         required: true
                     },
                     specific_area: {
-                        required: true
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     ptw_date: {
                         required: true
@@ -702,10 +703,18 @@
                         required: true
                     },
                     fromtime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     totime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     "approved_by[]": {
                         required: true

@@ -144,7 +144,7 @@
         </tr>
         <tr>
             <td class="label-cell">Standards</td>
-            <td class="value-full"colspan="4" >{{ $AuditPlanData->standards ? $AuditPlanData->standards : '-' }}</td>
+            <td class="value-full" colspan="4" >{{ $AuditPlanData->standards ? $AuditPlanData->standards : '-' }}</td>
 
         </tr>
         <tr>
@@ -422,7 +422,7 @@
                                         @if (!empty($DeptapprovalDetails) && count($DeptapprovalDetails) > 0)
                                             <div class="col-12">
                                                 <div class="section-header">
-                                                    <b>HOD Approve Details</b>
+                                                    <b>Verifier Approval Details</b>
                                                 </div>
                                                 <div class="row" style="margin: 0;">
                                                     <div class="col-12 table-responsive" style="margin-top: 0;">
@@ -525,7 +525,7 @@
                                         @if (!empty($PlantapprovalDetails) && count($PlantapprovalDetails) > 0)
                                             <div class="col-12">
                                                 <div class="section-header">
-                                                    <b>Plant Head Approve Details</b>
+                                                    <b>Approver Approval Details</b>
                                                 </div>
                                                 <div class="row" style="margin: 0;">
                                                     <div class="col-12 table-responsive" style="margin-top: 0;">

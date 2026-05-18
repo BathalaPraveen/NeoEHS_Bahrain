@@ -83,9 +83,10 @@ class Policy_Assign_Model extends Model
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(POLI_TYP . '.policy_type', 'LIKE', '%' . $search . '%')
-                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%')
+                    ->orWhereDate(POLI_ASSIGN . '.created_at', DBdatetimeformat($search));
             });
-             $query->orWhereDate(POLI_ASSIGN . '.created_at', DBdatetimeformat($search));
+             
         }
         // Filters
         if ($request->has('cont_company') && $request->cont_company) {
@@ -139,6 +140,7 @@ class Policy_Assign_Model extends Model
             $query->where(POLI_ASSIGN . '.created_at', '<=', $endDate);
         }
         $org_total_counts = $query->count();
+        
         $query->orderBy(POLI_ASSIGN . '.assign_auto_id', 'DESC');
         if ($request->length != -1) {
             $query->offset($request->start)->limit($request->length);
@@ -250,7 +252,7 @@ class Policy_Assign_Model extends Model
                 ->where(POLI_ASSIGN . '.reported_by', $userid);
         }
         // Search
-       if (!empty($request->search)) {
+        if (!empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($query) use ($search) {
                   $query ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
@@ -258,9 +260,9 @@ class Policy_Assign_Model extends Model
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(POLI_TYP . '.policy_type', 'LIKE', '%' . $search . '%')
-                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere(POLI_MAIN . '.policy_name', 'LIKE', '%' . $search . '%')
+                    ->orWhereDate(POLI_ASSIGN . '.created_at', DBdatetimeformat($search));
             });
-              $query->orWhereDate(POLI_ASSIGN . '.created_at', DBdatetimeformat($search));
         }
         // Filters
            if ($request->has('cont_company') && $request->cont_company) {

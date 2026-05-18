@@ -1205,26 +1205,47 @@
 
             rules: {
                 reviewer_reason: {
-                    required: function() {
-                        return $("#reviewer_reason").is(":visible");
+                    required: true,
+                    minlength: 3,
+                    maxlength: 255,
+                    normalizer: function(value) {
+                        return $.trim(value);
                     }
                 },
                 approver_reason: {
-                    required: function() {
-                        return $("#approver_reason").is(":visible");
+                    required: true,
+                    minlength: 3,
+                    maxlength: 255,
+                    normalizer: function(value) {
+                        return $.trim(value);
                     }
                 },
                 closer_reason: {
-                    required: function() {
-                        return $("#closer_reason").is(":visible");
+                    required: true,
+                    minlength: 3,
+                    maxlength: 255,
+                    normalizer: function(value) {
+                        return $.trim(value);
                     }
                 },
             },
 
             messages: {
-                reviewer_reason: "Reason is required",
-                approver_reason: "Reason is required",
-                closer_reason: "Reason is required",
+                reviewer_reason: {
+                    required: "Reason is required",
+                    minlength: "Minimum 3 characters required",
+                    maxlength: "Maximum 255 characters allowed"
+                },
+                approver_reason: {
+                    required: "Reason is required",
+                    minlength: "Minimum 3 characters required",
+                    maxlength: "Maximum 255 characters allowed"
+                },
+                closer_reason: {
+                    required: "Reason is required",
+                    minlength: "Minimum 3 characters required",
+                    maxlength: "Maximum 255 characters allowed"
+                }
             },
 
             errorElement: "span",

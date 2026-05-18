@@ -447,6 +447,33 @@
         .swal2-popup.swal2-toast .swal2-close {
             margin-left: auto !important;
         }
+
+        /* GLOBAL TABLE SCROLL FIX */
+        .table-responsive {
+            overflow-x: auto;
+            scrollbar-width: thick;
+            /* Firefox */
+            scrollbar-color: #888 #f1f1f1;
+        }
+
+        /* Chrome, Edge, Safari */
+        .table-responsive::-webkit-scrollbar {
+            height: 12px;
+            /* 🔥 bigger horizontal scroll */
+        }
+
+        .table-responsive::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .table-responsive::-webkit-scrollbar-thumb {
+            background-color: #888;
+            border-radius: 6px;
+        }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background-color: #555;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/admin/css/custom-style.css') }}">
     @stack('styless')
@@ -985,8 +1012,8 @@
     <!-- Popper JS -->
     <script src="{{ asset('assets/admin/libs/@popperjs/core/umd/popper.min.js') }}"></script>
     <!-- Bootstrap JS -->
-    <script src="{{ asset('assets/admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/jqueryvalidation/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/jqueryvalidation/additional-methods.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/zabuto-calendar/js/zabuto_calendar.min.js') }}"></script>
@@ -994,8 +1021,7 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/fullcalendar/main.min.css') }}">
     <!-- FullCalendar JS -->
     <script src="{{ asset('assets/plugins/fullcalendar/main.min.js') }}"></script>
-    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+
     <script src="{{ asset('assets/plugins/jasny-bootstrap/js/jasny-bootstrap.min.js') }}"></script>
     {{-- <script src="{{ asset('/assets/plugins/jquery/jquery.min.js') }}"></script> --}}
     {{-- <script src="{{ asset('/assets/plugins/jquery/jquery.min.js.bak') }}"></script> --}}
@@ -1003,7 +1029,6 @@
     {{-- <script src="{{ asset('/assets/plugins/jquery-validation/jquery-validation/dist/additional-methods.min.js') }}"> --}}
     <script src="{{ url('/assets/plugins/jasny-bootstrap/js/jasny-bootstrap.min.js') }}"></script>
     <script src="{{ url('assets/js/rwdImageMaps.js') }}"></script>
-    </script>
     <!-- Defaultmenu JS -->
     <script src="{{ asset('assets/admin/js/defaultmenu.min.js') }}"></script>
     <!-- Node Waves JS-->
@@ -1309,70 +1334,90 @@
                 });
             @endif
         });
-</script>
+    </script>
 
 
-<script>
-    document.addEventListener('click', function(e) {
-        const submitBtn = e.target.closest('.submit-buttons');
-        if (!submitBtn) return;
-        const form = submitBtn.closest('form');
-        if (!form) return;
-        e.preventDefault();
-        if (typeof $ !== 'undefined' && $(form).data('validator')) {
-            const validator = $(form).data('validator');
+    <script>
+        document.addEventListener('click', function(e) {
 
-            if (!validator.form()) {
-                return; 
+            const submitBtn = e.target.closest('.submit-buttons');
+            if (!submitBtn) return;
+
+            const form = submitBtn.closest('form');
+            if (!form) return;
+
+            e.preventDefault();
+
+            // ✅ ADD THIS BLOCK (SAFE FOR ALL PAGES)
+            const name = submitBtn.getAttribute('name');
+            const value = submitBtn.value;
+
+            if (name) {
+                // remove old temp inputs
+                form.querySelectorAll('input[data-temp-btn]').forEach(el => el.remove());
+
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = name;
+                hidden.value = value;
+                hidden.setAttribute('data-temp-btn', 'true');
+
+                form.appendChild(hidden);
             }
 
-            if (validator.pendingRequest > 0) {
+            if (typeof $ !== 'undefined' && $(form).data('validator')) {
 
-                const wait = setInterval(function() {
+                const validator = $(form).data('validator');
 
-                    if (validator.pendingRequest === 0) {
+                if (!validator.form()) {
+                    return;
+                }
 
-                        clearInterval(wait);
+                if (validator.pendingRequest > 0) {
 
-                        if (validator.form()) {
-                            showSwal(submitBtn, form);
+                    const wait = setInterval(function() {
+
+                        if (validator.pendingRequest === 0) {
+
+                            clearInterval(wait);
+
+                            if (validator.form()) {
+                                showSwal(submitBtn, form);
+                            }
+
                         }
 
-                    }
+                    }, 100);
 
-                }, 100);
-
-                return;
+                    return;
+                }
             }
 
-        }
-
-        showSwal(submitBtn, form);
-
-    });
-
-    function showSwal(submitBtn, form) {
-
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "Do you want to submit?",
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#0cac1a',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes',
-            cancelButtonText: 'No'
-        }).then((result) => {
-
-            if (result.isConfirmed) {
-                submitBtn.disabled = true;
-                form.submit();
-            }
-
+            showSwal(submitBtn, form);
         });
 
-    }
-</script>
+        function showSwal(submitBtn, form) {
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to submit?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0cac1a',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No'
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+                    submitBtn.disabled = true;
+                    form.submit();
+                }
+
+            });
+
+        }
+    </script>
 
 
     <script>
@@ -1436,7 +1481,6 @@
                 }
             });
         });
-
     </script>
     @stack('scripts')
     @stack('script')

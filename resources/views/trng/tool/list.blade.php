@@ -121,7 +121,7 @@
                                                 </select>
                                             </div>
 
-                                            <div class="col-md-3 mt-3 mb-3 d-flex align-items-end gap-2">
+                                            <div class="col-md-12 mt-2">
                                                 <x-button-search class="me-2"></x-button-search>
                                                 <x-button-reset class=""></x-button-reset>
                                             </div>
@@ -346,8 +346,8 @@
                     name: 'tr_end_date',
                 },
                 {
-                    data: 'tr_end_date',
-                    name: 'tr_end_date',
+                    data: 'tr_report_datetime',
+                    name: 'tr_report_datetime',
                 },
                 {
                     data: 'status',
@@ -514,7 +514,7 @@
             $('#end_date').datepicker('update', '');
 
             table.draw();
-        });     
+        });
     });
       $(document).ready(function () {
         $('.start_date').datepicker({

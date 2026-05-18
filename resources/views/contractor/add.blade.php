@@ -205,6 +205,14 @@
                                                     <span class="text-danger cont_nationality_error" style="font-size: 12px;"></span>
                                                 </div>
                                             </div>
+                                            <div class="col-md-4 d-none" id="other_nationality_div">
+                                                <div class="form-group form-input">
+                                                    <label class="form-label require">Enter Nationality</label>
+                                                    <input type="text" name="other_nationality" id="other_nationality"
+                                                        class="form-control" placeholder="Enter Nationality">
+                                                    <span class="text-danger other_nationality_error" style="font-size: 12px;"></span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div>
@@ -373,10 +381,10 @@
 
                                         </div>
                                         <div class="row card-bottom d-flex">
-                                            <div class="col-12 mt-2 mb-3 text-end">
+                                            <div class="col-12 mt-2 mb-3 text-center">
                                                 <hr>
-                                                <x-button-reset class=""></x-button-reset>
                                                 <x-button-submit></x-button-submit>
+                                                <x-button-reset class=""></x-button-reset>
                                             </div>
                                         </div>
                                         <hr>
@@ -399,7 +407,7 @@
 @push('script')
 <script type="text/javascript" nonce="projectcab">
     $(document).on('click', '#contractoradd .submit-buttons', function(e) {
-        e.stopImmediatePropagation(); 
+        e.stopImmediatePropagation();
     });
     $.validator.addMethod(
         "pattern",
@@ -421,7 +429,16 @@
             location.reload();
         });
     });
+    $(document).on('change', '#cont_nationality', function () {
+        let value = $(this).val();
 
+        if (value === 'Other') {
+            $('#other_nationality_div').removeClass('d-none');
+        } else {
+            $('#other_nationality_div').addClass('d-none');
+            $('#other_nationality').val(''); // reset
+        }
+    });
 
     $(document).on('change', '#cont_company', function() {
         var companyId = $(this).val();
@@ -894,7 +911,14 @@
                 minLength: 3
             }
         ];
-
+        if ($('#cont_nationality').val() === 'Other') {
+            fields.push({
+                id: '#other_nationality',
+                errorClass: '.other_nationality_error',
+                message: 'Nationality is required',
+                minLength: 2
+            });
+        }
         if (!validateFields(fields)) valid = false;
         if (!validateFieldGroup('.cert_start_date', 'Start Date is required')) valid = false;
         if (!validateFieldGroup('.cert_end_date', 'End Date is required')) valid = false;
@@ -941,7 +965,7 @@
             if (!contIdValid || !emailValid) {
                 valid = false;
             }
-           if (valid) {
+            if (valid) {
                 Swal.fire({
                     title: 'Are you sure?',
                     text: "Do you want to submit?",
@@ -962,7 +986,7 @@
             } else {
                 console.log("Form validation failed.");
             }
-
+ 
         });
     });
 </script>

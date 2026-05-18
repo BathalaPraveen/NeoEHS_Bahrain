@@ -224,7 +224,7 @@ class Ptw_Night_Permit_Modal extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('h.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where('h.ptw_app_status', $request->dashboard_app_status);
         }
 
@@ -324,6 +324,7 @@ class Ptw_Night_Permit_Modal extends Model
             'device_type' => 0,
             'created_by'            => Auth::id(),
         ];
+
         /* ================= UNIQUE NUMBER LOGIC ================= */
 
         $prefix = 'EHS/NWP/';
@@ -495,7 +496,7 @@ class Ptw_Night_Permit_Modal extends Model
 
         }
         elseif (in_array($user_type, $permission['reviewer'])) {
-           $query->where( 'h.ptw_unit_id' , $user_unit);
+        $query->where( 'h.ptw_unit_id' , $user_unit);
 
         } elseif (in_array($user_type, $permission['approve'])) {
             $query->where('h.ptw_unit_id' , $user_unit);
@@ -573,7 +574,7 @@ class Ptw_Night_Permit_Modal extends Model
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('h.created_at', $month);
         }
-        if ($request->has('dashboard_app_status') && $request->dashboard_app_status) {
+        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
             $query->where('h.ptw_app_status', $request->dashboard_app_status);
         }
 

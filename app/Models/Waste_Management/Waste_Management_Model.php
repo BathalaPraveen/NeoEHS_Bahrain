@@ -91,6 +91,10 @@ class Waste_Management_Model extends Model
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
                 $query->orWhere(WAS_LIST_MAIN_FLOW . '.disposal_id', 'LIKE', "%$search%")
+                    ->orWhere(WAS_CAT_MAS . '.was_main_cat_name', 'LIKE', "%$search%")
+                    ->orWhere(WAS_SUB_CAT_MAS . '.was_sub_cat_name', 'LIKE', "%$search%")
+                    ->orWhere(WAS_TYP_MAS . '.was_waste_type_name', 'LIKE', "%$search%")
+                    ->orWhere(WAS_LIST_MAIN_FLOW . '.disposed_date', 'LIKE', "%$search%")
                     ->orWhere(COMP . '.company_name', 'LIKE', "%$search%")
                     ->orWhere(LOC . '.location_name', 'LIKE', "%$search%")
                     ->orWhere(UNT . '.unit_name', 'LIKE', "%$search%")
@@ -245,6 +249,10 @@ class Waste_Management_Model extends Model
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
                 $query->orWhere(WAS_LIST_MAIN_FLOW . '.disposal_id', 'LIKE', "%$search%")
+                    ->orWhere(WAS_CAT_MAS . '.was_main_cat_name', 'LIKE', "%$search%")
+                    ->orWhere(WAS_SUB_CAT_MAS . '.was_sub_cat_name', 'LIKE', "%$search%")
+                    ->orWhere(WAS_TYP_MAS . '.was_waste_type_name', 'LIKE', "%$search%")
+                    ->orWhere(WAS_LIST_MAIN_FLOW . '.disposed_date', 'LIKE', "%$search%")
                     ->orWhere(COMP . '.company_name', 'LIKE', "%$search%")
                     ->orWhere(LOC . '.location_name', 'LIKE', "%$search%")
                     ->orWhere(UNT . '.unit_name', 'LIKE', "%$search%")

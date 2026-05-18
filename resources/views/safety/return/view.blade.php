@@ -168,7 +168,7 @@
                                                                         Image</th>
                                                                     <th
                                                                         style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Return Quantity</th>
+                                                                       Return Quantity</th>
                                                                     <th
                                                                         style="width: 25%; text-align: center;border: 1px solid #ccc;">
                                                                         Issued Date
@@ -176,6 +176,7 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
+                                                         
                                                                 @foreach ($viewequipdata as $data)
                                                                     <tr>
                                                                         <td>
@@ -184,7 +185,7 @@
                                                                         <td>
                                                                             @if (!empty($data->equipment_filepath))
                                                                                 <img src="{{ asset('/' . $data->equipment_filepath) }}"
-                                                                                    alt="" width="50" />-
+                                                                                    alt="" width="50" />
                                                                             @else
                                                                                 -
                                                                             @endif

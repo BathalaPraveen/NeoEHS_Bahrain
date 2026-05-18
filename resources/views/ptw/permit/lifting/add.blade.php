@@ -149,7 +149,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">PTW</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/lifting_work_permit_list') }}">Lifting Permit List</a></li>
+                            <li class="breadcrumb-item active">Lifting Permit List</li>
                             <li class="breadcrumb-item active" aria-current="page">Add Lifting Work Permit</li>
                         </ol>
                     </nav>
@@ -289,8 +289,6 @@
                                                 <label class="form-label require">Approved By</label>
                                                 <select name="approved_by[]" id="approved_by"
                                                     class="form-control select2" multiple style="width: 100%">
-                                                    <option value="">{{ __('common.select_emp') }}
-                                                    </option>
                                                 </select>
                                                 <span class="text-danger approved_by_error"
                                                     style="font-size: 12px;"></span>
@@ -617,15 +615,15 @@
             });
 
             $('#fromtime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (to != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -634,17 +632,17 @@
                     }
                 }
             });
-
+ 
             $('#totime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (from != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -653,7 +651,7 @@
                     }
                 }
             });
-
+ 
             function convertToMinutes(time) {
                 var parts = time.split(':');
                 return parseInt(parts[0]) * 60 + parseInt(parts[1]);
@@ -692,7 +690,10 @@
                         required: true
                     },
                     specific_area: {
-                        required: true
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     ptw_date: {
                         required: true
@@ -701,10 +702,18 @@
                         required: true
                     },
                     fromtime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     totime: {
-                        required: true
+                        required: true,
+                        pattern: /^([01]\d|2[0-3]):([0-5]\d)$/,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
                     },
                     "approved_by[]": {
                         required: true

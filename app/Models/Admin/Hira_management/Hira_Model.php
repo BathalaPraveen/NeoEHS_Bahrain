@@ -372,7 +372,6 @@ class Hira_Model extends Model
         }
 
         // Search
-
        if (!empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($query) use ($search) {

@@ -251,6 +251,23 @@
             ]
         });
 
+        $.validator.addMethod("ckrequired", function(value, element) {
+            let data = CKEDITOR.instances['project_description'].getData();
+            let text = $('<div>').html(data).text().trim();
+            return text.length > 0;
+        }, "Project Description is required");
+
+        $.validator.addMethod("ckminlength", function(value, element, param) {
+            let data = CKEDITOR.instances['project_description'].getData();
+            let text = $('<div>').html(data).text().trim();
+            return text.length >= param;
+        }, "Minimum 5 characters required");
+
+        $.validator.addMethod("ckmaxlength", function(value, element, param) {
+            let data = CKEDITOR.instances['project_description'].getData();
+            let text = $('<div>').html(data).text().trim();
+            return text.length <= param;
+        }, "Maximum 600 characters allowed");
         $(document).ready(function() {
             $('#resetform').on('click', function(e) {
                 e.preventDefault();
@@ -305,31 +322,26 @@
                         required: true
                     },
                     project_description: {
-                        required: function() {
-                            const data = CKEDITOR.instances['project_description'].getData();
-                            const plainText = $('<div>').html(data).text().trim();
-                            return plainText.length === 0;
-                        },
-                        minlength: 5,
-                        maxlength: 600
+                        ckrequired: true,
+                        ckminlength: 5,
+                        ckmaxlength: 600
                     }
                 },
                 messages: {
                     cont_company: {
-                        required: "Company is required"
+                        required: "Company Name is required"
                     },
                     cont_unit: {
-                        required: "Unit is required"
+                        required: "Unit Name is required"
                     },
                     cont_location: {
-                        required: "Location is required"
+                        required: "Location Name is required"
                     },
                     cont_dept: {
-                        required: "Department is required"
+                        required: "Department Name is required"
                     },
                     project_title: {
-                        required: "Title of the Project is required",
-
+                        required: "Project is required",
                     },
                     start_date: {
                         required: "Start date is required"
@@ -350,9 +362,9 @@
                         required: "Department is required"
                     },
                     project_description: {
-                        required: "Project Description is required",
-                        minlength: "Minimum 5 characters required",
-                        maxlength: "Maximum 600 characters allowed"
+                        ckrequired: "Project Description is required",
+                        ckminlength: "Minimum 5 characters required",
+                        ckmaxlength: "Maximum 600 characters allowed"
                     }
                 },
                 errorElement: 'span',
@@ -383,12 +395,12 @@
                 }
             });
 
-            if (CKEDITOR.instances['project_description']) {
-                CKEDITOR.instances['project_description'].on('change', function() {
-                    $('#project_description').valid();
-                });
-            }
-
+            CKEDITOR.instances['project_description'].on('change', function() {
+                $('#project_description').val(
+                    CKEDITOR.instances['project_description'].getData()
+                );
+                $('#project_description').valid();
+            });
             $(document).on('click', '.delete-equipment', function() {
                 if ($('.equip_box').length <= 1) {
                     Swal.fire({

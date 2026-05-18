@@ -39,7 +39,7 @@
                                             <h5 class="card-title">View Safety Equipment Stock</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back href="{{ admin_url('meeting/task_list') }}"></x-button-back>
+                                            <x-button-back href="{{ admin_url('safety/ppe/stock') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>

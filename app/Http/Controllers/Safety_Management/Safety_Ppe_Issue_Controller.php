@@ -240,7 +240,7 @@ class Safety_Ppe_Issue_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Issue Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Equipment Issue Details.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

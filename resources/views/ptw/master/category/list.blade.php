@@ -3,145 +3,140 @@
 @section('pageurl', admin_url('ptw/exc_category_list'))
 
 @section('content')
-<style>
-    .custom-add-btn {
-        background-color: #4b65fb;
-        color: #ffffff;
-    }
-    .custom-add-btn:hover {
-        background-color: #9ea3ea !important;
-        color: #ffffff;
-    }
-</style>
+    <style>
+        .custom-add-btn {
+            background-color: #4b65fb;
+            color: #ffffff;
+        }
 
-<div class="main-content app-content">
-    <div class="container-fluid">
+        .custom-add-btn:hover {
+            background-color: #9ea3ea !important;
+            color: #ffffff;
+        }
 
-        <!-- Breadcrumb -->
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item">
-                        <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item">Excavation Work Permit</li>
-                    <li class="breadcrumb-item active">Category List</li>
-                </ol>
-            </nav>
-        </div>
-        <!-- /Breadcrumb -->
+        .invalid-feedback {
+            display: block;
+        }
+    </style>
 
-        <div class="row">
-            <div class="col-12">
-                <div class="card mainCard">
-                    <div class="card-body">
+    <div class="main-content app-content">
+        <div class="container-fluid">
 
-                        <!-- Header -->
-                        <div class="card-header">
-                            <div class="d-lg-flex align-items-center gap-3">
-                                <h5 class="card-title mb-0">Category List</h5>
-                                <div class="ms-auto">
-                                    <button class="btn custom-add-btn"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#add">
-                                        {{ __('common.add') }}
-                                    </button>
+            <!-- Breadcrumb -->
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item">PTW</li>
+                        <li class="breadcrumb-item">Master</li>
+                        <li class="breadcrumb-item">Excavation Work Permit</li>
+                        <li class="breadcrumb-item active">Category List</li>
+                    </ol>
+                </nav>
+            </div>
+            <!-- /Breadcrumb -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mainCard">
+                        <div class="card-body">
+
+                            <!-- Header -->
+                            <div class="card-header">
+                                <div class="d-lg-flex align-items-center gap-3">
+                                    <h5 class="card-title mb-0">Category List</h5>
+                                    <div class="ms-auto">
+                                        <button class="btn custom-add-btn" data-bs-toggle="modal" data-bs-target="#add">
+                                            {{ __('common.add') }}
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <hr />
+                            <hr />
 
-                        <!-- Table -->
-                        <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                <thead class="thead-primary">
-                                    <tr>
-                                        <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
-                                        <th>{{ __('common.created_date') }}</th>
-                                        <th>{{ __('common.action') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
-                        </div>
+                            <!-- Table -->
+                            <div class="table-responsive">
+                                <table id="datatable-list"
+                                    class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                    <thead class="thead-primary">
+                                        <tr>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>Category</th>
+                                            <th>{{ __('common.created_date') }}</th>
+                                            <th>{{ __('common.action') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
 
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- ADD MODAL -->
-<div class="modal fade" id="add" tabindex="-1">
-    <div class="modal-dialog bg-transparent">
-        <div class="modal-content bg-white">
-            <div class="modal-header bg-primary">
-                <h5 class="modal-title">Add Category</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
+    <!-- ADD MODAL -->
+    <div class="modal fade" id="add" tabindex="-1">
+        <div class="modal-dialog bg-transparent">
+            <div class="modal-content bg-white">
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title">Add Category</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
 
-            <div class="modal-body">
-                <form action="{{ admin_url('ptw/category_add/submit') }}"
-                      method="POST"
-                      id="ptw_category"
-                      enctype="multipart/form-data">
-                    @csrf
+                <div class="modal-body">
+                    <form action="{{ admin_url('ptw/category_add/submit') }}" method="POST" id="ptw_category"
+                        enctype="multipart/form-data">
+                        @csrf
 
-                    <div class="mb-3">
-                        <label class="form-label require">Category</label>
-                        <input type="text" name="ptw_cat" class="form-control"
-                               placeholder="Enter Category Name">
-                    </div>
+                        <div class="mb-3">
+                            <label class="form-label require">Category</label>
+                            <input type="text" name="ptw_cat" id="ptw_cat" class="form-control" placeholder="Enter Category Name">
+                        </div>
 
-                    <div class="text-end">
-                        <x-button-submit />
-                        <!-- <x-button-reset /> -->
-                    </div>
-                </form>
+                        <div class="text-end">
+                            <x-button-submit />
+                            <!-- <x-button-reset /> -->
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- EDIT MODAL -->
-<div class="modal fade" id="editModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content bg-white">
-            <div class="modal-header bg-primary">
-                <h5 class="modal-title">Edit Category</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
+    <!-- EDIT MODAL -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-white">
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title">Edit Category</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
 
-            <div class="modal-body">
-                <form action="{{ admin_url('ptw/category/update') }}"
-                      method="POST"
-                      id="edit_ptw_category"
-                      enctype="multipart/form-data">
-                    @csrf
+                <div class="modal-body">
+                    <form action="{{ admin_url('ptw/category/update') }}" method="POST" id="edit_ptw_category"
+                        enctype="multipart/form-data">
+                        @csrf
 
-                    <input type="hidden" name="category_id" id="edit_id">
+                        <input type="hidden" name="category_id" id="edit_id">
 
-                    <div class="mb-3">
-                        <label class="form-label require">Category</label>
-                        <input type="text"
-                               name="ptw_cat"
-                               id="edit_ptw_cat"
-                               class="form-control">
-                    </div>
+                        <div class="mb-3">
+                            <label class="form-label require">Category</label>
+                            <input type="text" name="ptw_cat" id="edit_ptw_cat" class="form-control">
+                        </div>
 
-                    <div class="text-end">
-                        <x-button-submit />
-                    </div>
-                </form>
+                        <div class="text-end">
+                            <x-button-submit />
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
 @stop
 
@@ -264,7 +259,7 @@
             });
 
             table.on('length.dt', function(e, settings, len) {
-                var text = '{{ __('common.show ') }} ' + len + ' {{ __('common.records ') }}';
+                var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
             });
             $(document).on('click', '#searchform', function() {
@@ -298,13 +293,13 @@
                                 type: "post",
                                 data: {
                                     ptw_cat: function() {
-                                        return $(formId + " input[name='ptw_cat']").val();
+                                        return $(formId).find("[name='ptw_cat']").val();
                                     },
                                     category_id: function() {
                                         if (formId === "#edit_ptw_category") {
-                                            return $(formId + " #edit_id").val();
+                                            return $("#edit_id").val();
                                         }
-                                        return null;
+                                        return '';
                                     },
                                     _token: $('meta[name="csrf-token"]').attr('content')
                                 }
@@ -323,7 +318,7 @@
                     errorElement: 'span',
                     errorPlacement: function(error, element) {
                         error.addClass('invalid-feedback');
-                        element.closest('.mb-2').append(error);
+                        element.closest('.mb-3').append(error);
                     },
                     highlight: function(element) {
                         $(element).addClass('is-invalid');
