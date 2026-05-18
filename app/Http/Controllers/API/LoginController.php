@@ -177,7 +177,6 @@ class LoginController  extends BaseController
         ]);
 
     } catch (\Exception $ex) {
-
         return response()->json([
             'status' => false,
             'message' => $ex->getMessage(),
