@@ -56,7 +56,7 @@
                                 </div>
                             </div>
                             <hr />
-{{-- @dd($visitorData); --}}
+
                             <div class="row">
                                 <div class="col-12">
                                     <div class="card p-3">
@@ -67,7 +67,7 @@
 
                                         <div class="card-body p-0">
                                             <table class="table table-bordered mb-0">
-                                                <tbody>
+                                                 <tbody>
                                                     <tr>
                                                         <td width="20%"><b>Reporter</b></td>
                                                         <td width="5%">:</td>

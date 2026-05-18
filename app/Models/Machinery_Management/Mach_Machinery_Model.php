@@ -332,7 +332,7 @@ public function list()
     {
         $request = request();
         $id = $request->id;
-          $data = [
+        $data = [
             'mach_unique_id'    => $request->unique_id ?? null,
 
             'company_id'        => !empty($request->cont_company) ? decryptId($request->cont_company) : null,

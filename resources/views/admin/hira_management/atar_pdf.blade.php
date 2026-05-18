@@ -70,9 +70,9 @@
         <td class="label-cell">Recommendations</td>
         <td class="full-value-cell" colspan="3">{{ strip_tags($atarData->atar_recommended) }}</td>
     </tr>
-    <tr>
+      <tr>
         <td class="label-cell">Status</td>
-        <td class="full-value-cell" colspan="3">{{ strip_tags(Hira_atar_status[$atarData->atar_app_status] ?? 'Unknown') }}</td>
+        <td class="full-value-cell" colspan="3"> {{ strip_tags(Hira_atar_status[$atarData->atar_app_status] ?? 'Unknown') }}</td>
     </tr>
 </table>
 @if ($atarData->atar_app_status > 2 && $atarData->atar_app_status != 9)

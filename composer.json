@@ -21,7 +21,7 @@
         "kreait/laravel-firebase": "^6.0",
         "laravel/framework": "^13.0",
         "laravel/passport": "^12.0",
-        "laravel/sanctum": "^4.0",
+        "laravel/sanctum": "^4.3",
         "laravel/socialite": "^5.23",
         "laravel/tinker": "^2.10",
         "laravel/ui": "^4.6",

@@ -103,7 +103,6 @@ class Observation_Activities_Model extends Model
 
     public function ExistuniqueCheck($data, $id)
     {
-        
         return $this->where('hse_type',  $data)
             ->where('id', '!=', $id)
             ->get();

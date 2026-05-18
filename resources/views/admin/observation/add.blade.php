@@ -594,7 +594,7 @@
                     obs_type_id: {
                         required: true
                     },
-                                       obs_desc: {
+                    obs_desc: {
                         required: function() {
                             const data = CKEDITOR.instances['obs_desc'].getData();
                             const plainText = $('<div>').html(data).text().trim();
@@ -717,16 +717,18 @@
             }
         });
 
+        // Handle submit button click
         $(".submit-buttons").on("click", function(e) {
             e.preventDefault();
             initializeValidation(false);
 
             if ($("#observationadd").valid() && validateAllFileInputs('Image is required')) {
                 $("#action_type").val(1);
-                $("#observationadd").submit();
+                $("#observationadd").submit(); // Submit will be handled by submitHandler
             }
         });
 
+        // Handle dynamic file input addition
         $(document).on('click', '.addMorcerti', function(e) {
             e.preventDefault();
 
@@ -754,13 +756,16 @@
 
             $('.competency-details .row').append(newFields);
 
+            // Re-initialize file input handlers for new elements
             initializeFileInputHandlers();
 
+            // Trigger select2 for any new selects (if needed)
             if ($.fn.select2) {
                 $('.select2').select2();
             }
         });
 
+        // Handle removal of dynamic file inputs
         $(document).on('click', '.removeCertinew', function() {
             $(this).closest('.col-sm-4').remove();
         });

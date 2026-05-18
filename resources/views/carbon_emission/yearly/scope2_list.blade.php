@@ -221,7 +221,7 @@
         }, 2000);
     }
 
-   function getstateDetailss(country_id) {
+  function getstateDetailss(country_id) {
     var country = country_id;
 
     if (country) {

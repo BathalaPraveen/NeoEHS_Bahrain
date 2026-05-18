@@ -118,7 +118,7 @@
                 },
                 data: function(d) {
                     d.training_auto_id = $('#training_auto_id').val();
-
+                   
                 }
             },
             columns: [{
@@ -138,7 +138,7 @@
                     data: 'emp_name',
                     name: 'emp_name',
                 },
-
+              
                 {
                     data: 'signature_uploaded',
                     name: 'signature_uploaded',
@@ -148,7 +148,7 @@
                     name: 'attendence_status',
                 },
 
-
+               
 
             ],
             language: {
@@ -182,7 +182,7 @@
                                     "{{ admin_url('trng/tool/uniqueassignee/export/pdf') }}" +
                                     '?search=' + searchValue +
                                     '&training_auto_id=' + training_auto_id ;
-
+                                  
 
                             }
                         },
@@ -198,7 +198,7 @@
                                     "{{ admin_url('trng/tool/uniqueassignee/export/excel') }}" +
                                     '?search=' + searchValue +
                                     '&training_auto_id=' + training_auto_id ;
-
+                                    
                             }
                         },
                     ]

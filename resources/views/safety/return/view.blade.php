@@ -168,7 +168,7 @@
                                                                         Image</th>
                                                                     <th
                                                                         style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Return Quantity</th>
+                                                                       Return Quantity</th>
                                                                     <th
                                                                         style="width: 25%; text-align: center;border: 1px solid #ccc;">
                                                                         Issued Date
@@ -176,6 +176,7 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
+                                                         
                                                                 @foreach ($viewequipdata as $data)
                                                                     <tr>
                                                                         <td>

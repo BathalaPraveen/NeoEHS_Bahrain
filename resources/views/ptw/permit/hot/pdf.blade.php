@@ -44,7 +44,7 @@
                             {{ $value->approved_by }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{ Displaydatetimeformat($value->ptw_approve_datetime)}}
+                            {{Displaydatetimeformat($value->ptw_approve_datetime)}}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ strip_tags($PTW_STATUS[$value->ptw_app_status]) }}

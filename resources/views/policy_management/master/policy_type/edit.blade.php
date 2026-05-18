@@ -48,7 +48,7 @@
                                                     <label class="form-label require">Category</label>
                                                         <select name="edit_category" id="edit_category"
                                                             class=" form-control select2" style="width: 100%">
-                                                            <option value="">Select Category</option>
+                                                            <option value="">>Select Category</option>
                                                             @foreach ($CategoryList as $cat)
                                                             <option @if ($poli_type->category == $cat->id) selected @endif value="{{ encryptId($cat->id) }}">
                                                                 {{ $cat->category }}</option>

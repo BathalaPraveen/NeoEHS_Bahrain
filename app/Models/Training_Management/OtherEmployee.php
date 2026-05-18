@@ -457,7 +457,7 @@ class OtherEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
+          $search = $request->input('search');
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $search = strtolower($search);
@@ -481,7 +481,6 @@ class OtherEmployee extends Model
                 }
             });
         }
-
 
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
@@ -548,7 +547,7 @@ class OtherEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
+       $search = $request->input('search');
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $search = strtolower($search);
@@ -672,7 +671,6 @@ class OtherEmployee extends Model
             $query->where('tr_status', 1)
                 ->where('tr_reporter_id', $userid);
         }
-        // Search
         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $search = strtolower($search);
@@ -822,7 +820,8 @@ class OtherEmployee extends Model
             $query->where('tr_status', 1)
                 ->where('tr_reporter_id', $userid);
         }
-        $search = strtolower($request->input('search'));
+        // Search
+         $search = strtolower($request->input('search'));
         if (!empty($search)) {
 
             $query->where(function ($query) use ($search) {
@@ -924,7 +923,8 @@ class OtherEmployee extends Model
             $query->where('tr_status', 1)
                 ->where('tr_reporter_id', $userid);
         }
-        $search = strtolower($request->input('search'));
+        // Search
+         $search = strtolower($request->input('search'));
         if (!empty($search)) {
 
             $query->where(function ($query) use ($search) {
@@ -1027,6 +1027,7 @@ class OtherEmployee extends Model
             $query->where('tr_status', 1)
                 ->where('tr_reporter_id', $userid);
         }
+        // Search
         $search = strtolower($request->input('search'));
         if (!empty($search)) {
 
@@ -1244,8 +1245,7 @@ class OtherEmployee extends Model
             ]);
         }
 
-
-        return $this->where('fk_tr_main_auto_id', $trainingId)
+         return $this->where('fk_tr_main_auto_id', $trainingId)
             ->where('tr_ev_auto_id', $employeeId)
             ->update($updateData);
     }

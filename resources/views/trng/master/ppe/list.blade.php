@@ -89,7 +89,7 @@
                                     placeholder="Enter PPE">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align:center;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>
@@ -341,7 +341,7 @@
                              remote: {
                             url: "{{ admin_url('trng/ppe/unique')}}",
                             type: 'post',
-                            data: {
+                             data: {
                                 ppe: function() {
                                     return $('#ppe').val();
                                 },
@@ -396,7 +396,6 @@
                 success: function(response) {
                     console.log(response);
                     if (response.success) {
-                        console.log(response);
                         $("#edit_id").val(response.encrypted_id);
                         $("#editppe").val(response.data.ppe);
                         $("#editModal").modal("show");

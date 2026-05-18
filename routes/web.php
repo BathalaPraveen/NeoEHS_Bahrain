@@ -64,10 +64,8 @@ use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Ca
 use App\Http\Controllers\Carbon_Emission\{Carbon_Usage_Controller};
 use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
-use Mpdf\Tag\Summary;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
-
 
 
 Route::get('cache', function () {
@@ -480,7 +478,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/action', [Observation_Controller::class, 'saveCADetails']);
                 Route::post('/add/saveApproveDetails', [Observation_Controller::class, 'saveApproveDetails']);
                 Route::post('/add/saveFinalApproveDetails', [Observation_Controller::class, 'saveFinalApproveDetails']);
-                // Route::get('dashboard', [Observation_Dashboard::class, 'index'])->middleware('role:dashboard,view');
+                Route::get('/cron_update', [Observation_Controller::class, 'task_overdue_status_update']);
             });
 
             Route::group(['prefix' => 'incident'], function () {
@@ -504,7 +502,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('event_type/export/excel', [Event_Type::class, 'exportExcel']);
                 Route::get('event_type/export/pdf', [Event_Type::class, 'exportPdf']);
                 Route::post('event_type/check_unique', [Event_Type::class, 'checkUnique']);
-
 
                 //Incident Investigation
                 Route::get('investigation/list', [Investigation::class, 'index']);
@@ -545,6 +542,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('reporting/empwithtoe/submit', [Incident_Reporting::class, 'empwithtoe']);
                 Route::get('reporting/pdf/{incident_id}', [Incident_Reporting::class, 'Pdf']);
                 Route::get('reporting/employee/ajax-list', [Incident_Reporting::class, 'getEmployees']);
+
 
                 Route::get('fishbone', [FishboneAnalysis::class, 'fishbonepage']);
                 Route::post('fishbone', [FishboneAnalysis::class, 'fishbonepage']);
@@ -872,7 +870,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/emp/edit/submit', [MasterController::class, 'employee_update']);
                 Route::post('emp/delete', [MasterController::class, 'employee_delete']);
                 Route::post('emp/unique', [MasterController::class, 'emp_uniquecheck']);
-
                 Route::get('hse/employee/export/excel', [MasterController::class, 'employee_ExportExcel']);
                 Route::get('hse/employee/export/pdf', [MasterController::class, 'employee_ExportPdf']);
 
@@ -1489,7 +1486,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('ppe/equipment/export/excel', [Safety_Ppe_Master_Controller::class, 'equipment_ExportExcel']);
                 Route::post('ppe/equipment/unique',  [Safety_Ppe_Master_Controller::class, 'EquipuniqueCheck']);
 
-
                 //PPE Supplier master
                 Route::get('/ppe/supplier', [Safety_Ppe_Master_Controller::class, 'supplier_list']);
                 Route::post('/ppe/supplier', [Safety_Ppe_Master_Controller::class, 'supplier_list']);
@@ -1503,7 +1499,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('ppe/supplier/export/pdf', [Safety_Ppe_Master_Controller::class, 'supplier_exportPdf']);
                 Route::get('/ppe/supplier/export/excel', [Safety_Ppe_Master_Controller::class, 'supplier_ExportExcel']);
                 Route::post('/ppe/supplier/unique', [Safety_Ppe_Master_Controller::class, 'Uniquecheck']);
-
                 // stock
                 Route::get('/ppe/stock', [Safety_Ppe_Main_Controller::class, 'stock_list']);
                 Route::post('/ppe/stock', [Safety_Ppe_Main_Controller::class, 'stock_list']);
@@ -1741,7 +1736,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/check_point/export/excel', [Ptw_Check_Points::class, 'ExportExcel']);
                 Route::post('/check_point/unique', [Ptw_Check_Points::class, 'uniqueCheckpoint']);
 
-
                 // GWP Master
                 Route::get('/gwt_list', [Ptw_Gtw::class, 'index']);
                 Route::post('/gwt_list', [Ptw_Gtw::class, 'index']);
@@ -1910,8 +1904,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/night/export/pdf', [Ptw_Night_Permit::class, 'ExportPdf']);
                 Route::post('/night/night_delete/', [Ptw_Night_Permit::class, 'night_delete']);
             });
-
-
 
             /**
              * Carbon Emission

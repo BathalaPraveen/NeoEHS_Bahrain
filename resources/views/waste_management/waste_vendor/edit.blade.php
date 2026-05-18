@@ -165,12 +165,12 @@
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Vendor Name</label>
                                                             <input type="text" class="form-control" id="vendorName"
-                                                                value="{{ $vendorData->vendor_name ?? '' }}"
+                                                                value="{{ $vendorData->vendor_name ?? ' ' }}"
                                                                 name="vendor_name" required>
                                                         </div>
                                                     </div>
                                                     <input type="hidden" name="vendor_auto_id" id="vendor_auto_id"
-                                                        value={{ encryptId($vendorData->vendor_auto_id) ?? '' }}>
+                                                        value={{ encryptId($vendorData->vendor_auto_id) ?? ' ' }}>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label class="form-label require">Vendor Category</label>

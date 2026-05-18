@@ -72,7 +72,7 @@ class Carbon_Production_Model extends Model
             $query->where(function ($q) use ($search) {
                 $q->where(CAR_PRO_MAS.'.total_production', 'LIKE', "%$search%")
                 ->orWhere(CAR_CONTR_MAS.'.country', 'LIKE', "%$search%")
-                ->orWhere(CAR_PRO_MAS.'.year', 'LIKE', "%$search%")
+                ->orWhere(CAR_PRO_MAS . '.year', (int) filter_var($search, FILTER_SANITIZE_NUMBER_INT))
                 ->orWhere(CAR_LOC_MAS.'.location', 'LIKE', "%$search%");
             });
         }
@@ -192,7 +192,7 @@ class Carbon_Production_Model extends Model
                     $query
                         ->orWhere(CAR_CONTR_MAS . '.country', 'LIKE', '%' . $search . '%')
                         ->orWhere(CAR_LOC_MAS . '.location', 'LIKE', '%' . $search . '%')
-                        ->orWhere(CAR_PRO_MAS . '.year', 'LIKE', '%' . $search . '%')
+                        ->orWhere(CAR_PRO_MAS . '.year', (int) filter_var($search, FILTER_SANITIZE_NUMBER_INT))
                         ->orWhere(CAR_PRO_MAS . '.total_production', 'LIKE', '%' . $search . '%');
                 });
             }

@@ -38,7 +38,7 @@ class Montly_Report_Controller extends Controller
         Carbon_Country_Model $carbon_country,
         Carbon_Location_Model $carbon_location,
     ) {
-     
+
         $this->particular = $particular;
         $this->carbon_country = $carbon_country;
         $this->carbon_location = $carbon_location;
@@ -53,7 +53,7 @@ class Montly_Report_Controller extends Controller
     }
 
 
-    
+
     public function getscope1data(Request $request)
     {
         try {
@@ -353,6 +353,8 @@ class Montly_Report_Controller extends Controller
                 'scope1data'    => $scope1data,
                 'filters'       => $filters,
                 'monthlyTotals' => $monthlyTotals,
+                'pagetitle' => "Monthly Report",
+
             ];
 
             $property = [

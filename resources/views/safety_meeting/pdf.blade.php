@@ -242,6 +242,7 @@
                             <td class="text-center">{{ $index + 1 }}</td>
                             <td class="text-center">{{ $data->emp_id }}</td>
                             <td>{{ getUsername($data->login_employee_id) }}</td>
+
                             <td class="text-center">
                                 <span class="badge {{ $attClass }}">
                                     {{ $attText }}

@@ -478,6 +478,7 @@ class EmployeeController extends Controller
             ->where('status', '2')
             ->where('trash', 'NO')
             ->get();
+        // dd($employeeList);
         return response()->json($employeeList);
     }
 

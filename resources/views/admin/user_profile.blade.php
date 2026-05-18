@@ -1,6 +1,7 @@
 @extends('admin.layouts.layout')
 @section('title', 'User Profile')
 @section('pageurl', admin_url('profile'))
+
 @push('style')
     <style type="text/css">
         .file-pop {
@@ -9,11 +10,13 @@
             position: absolute;
             font-size: 20px;
         }
+
         .bootimgheight {
             width: 300px !important;
             height: 300px !important;
             /* margin-top: 30px; */
         }
+
         #previewImg {
             display: none;
             width: 300px;
@@ -21,6 +24,7 @@
         }
     </style>
 @endpush
+
 @section('content')
     <div class="main-content app-content">
         <div class="container-fluid">
@@ -35,6 +39,7 @@
                         </ol>
                     </nav>
                 </div>
+
             </div>
             <!--end breadcrumb-->
             <div class="row">
@@ -42,12 +47,14 @@
                     <div class="card mainCard">
                         <div class="card-body ">
                             <div class="d-flex flex-column align-items-center text-center">
+
                                 <img src="{{ url(profileImage(Auth::id())) }}" alt="Admin"
                                     class="rounded-circle p-1 bg-primary" width="150px" height="150px">
                                 <div class="mt-3">
                                     <h4> {{ Auth::user()->name }} </h4>
                                     <p class="text-secondary mb-1">
                                         {{ getUserRoleName(Auth::id()) }}</p>
+
                                 </div>
                             </div>
                             <hr class="my-4" />
@@ -68,6 +75,7 @@
                                     <button class="btn btn-outline-secondary" data-bs-toggle="modal" id="chpw"
                                         data-bs-target="#changePasswordLargeModal">Change Password</button>
                                 </li>
+
                             </ul>
                         </div>
                     </div>
@@ -122,14 +130,18 @@
                     </div>
                 </div>
             </div>
+
+
             <!-- Profile Image -->
             <div class="modal fade" id="profileImageModal" aria-hidden="true">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
+
                         <div class="modal-header">
                             <h5 class="modal-title">Change Profile Image</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
+
                         <form id="profileupload" action="{{ admin_url('profile/image/update') }}" method="post"
                             enctype="multipart/form-data">
                             @csrf
@@ -146,6 +158,7 @@
                                                     <img id="previewImg" src="#" alt="Preview"
                                                         class="img-thumbnail"
                                                         style="display:none; width: 300px; height: 300px;">
+
                                                 </div>
                                                 <p class="mini-txt ">(png, jpeg, jpg )</p>
                                                 <div class="file-pop ">
@@ -159,6 +172,7 @@
                                                         <input type="file" name="profile_image" class='atarfile'
                                                             accept="image/*" id="uploadImage">
                                                     </span>
+
                                                     <button type="button" name="re"
                                                         class="btn btn-nothing text-maroon fileinput-exists"
                                                         data-dismiss="fileinput" title="Remove Image"><i
@@ -166,7 +180,9 @@
                                                     </button>
                                                 </div>
                                             </div>
+
                                         </div>
+
                                     </div>
                                 </div>
                             </div>
@@ -174,10 +190,15 @@
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                                 <button type="submit" class="btn btn-primary">Save changes</button>
                             </div>
+
                         </form>
+
+
                     </div>
                 </div>
             </div>
+
+
             <!-- Change Password -->
             <div class="modal fade" id="changePasswordLargeModal" aria-hidden="true">
                 <div class="modal-dialog modal-lg">
@@ -189,11 +210,14 @@
                         </div>
                         <form id="ChangePassword" action="{{ admin_url('profile/password/update') }}" method="post"
                             enctype="multipart/form-data">
+
                             @csrf
                             <div class="modal-body">
+
                                 <div class="row mb-3">
                                     <label for="old_password" class="col-sm-3 col-form-label">Old Password</label>
                                     <div class="col-sm-9 message">
+
                                         <div class="input-group date form-input">
                                             <input type="password" required="" class="form-control password"
                                                 placeholder="Old Password" id="old_password" name="old_password">
@@ -206,6 +230,7 @@
                                 <div class="row mb-3 ">
                                     <label for="password" class="col-sm-3 col-form-label">New Password</label>
                                     <div class="col-sm-9 message">
+
                                         <div class="input-group date form-input">
                                             <input type="password" required="" class="form-control password"
                                                 id="password" placeholder="New Password" name="password">
@@ -228,6 +253,7 @@
                                         </div>
                                     </div>
                                 </div>
+
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -240,11 +266,14 @@
         </div>
         <!--end row-->
     </div>
+
+
     @push('script')
         <script type="text/javascript">
             $('.password_view').on('click', function() {
                 var passInput = $(this).prev('.password');
                 var eyeIcon = $(this).find('span.fa');
+
                 if (passInput.attr('type') === 'password') {
                     passInput.attr('type', 'text');
                     eyeIcon.removeClass('fa-eye').addClass('fa-eye-slash');
@@ -253,6 +282,7 @@
                     eyeIcon.removeClass('fa-eye-slash').addClass('fa-eye');
                 }
             });
+
             document.getElementById("uploadImage").addEventListener("change", function(event) {
                 var file = event.target.files[0];
                 var preview = document.getElementById("previewImg");
@@ -266,28 +296,36 @@
                     reader.readAsDataURL(file);
                 }
             });
+
             $('#profileImageModal').on('hidden.bs.modal', function() {
                 $('#profileupload')[0].reset();
                 $('#previewImg').hide();
                 $('.imgupload').show();
             });
+
+
+
             $(function() {
+
                 $.validator.addMethod("passwordPolicy", function(value, element) {
                         return /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,}$/
                             .test(value);
                     },
                     "Password must contain a minimum of 8 alphanumeric characters with a combination of uppercase, lowercase, number and symbol."
                 );
+
                 $('#chpi').click(function() {
                     // Reset the form content before displaying the modal
                     $('#profileupload')[0].reset();
                     $('#profileupload').validate().resetForm();
                 });
+
                 $('#chpw').click(function() {
                     // Reset the form content before displaying the modal
                     $('#ChangePassword')[0].reset();
                     $('#ChangePassword').validate().resetForm();
                 });
+
                 $('#ChangePassword').validate({
                     rules: {
                         old_password: {
@@ -309,10 +347,12 @@
                         },
                         password: {
                             required: "Please Enter Password",
+
                         },
                         confirm_password: {
                             required: "Please Enter Confirm-Password",
                             equalTo: "Password and confirm password Mismatch",
+
                         },
                     },
                     errorElement: 'span',
@@ -327,16 +367,20 @@
                         $(element).removeClass('is-invalid');
                     },
                 });
+
+
                 $('#profileupload').validate({
                     rules: {
                         profile_image: {
                             required: true,
                         },
+
                     },
                     messages: {
                         profile_image: {
                             required: "Please upload image",
                         },
+
                     },
                     errorElement: 'span',
                     errorPlacement: function(error, element) {
@@ -350,7 +394,11 @@
                         $(element).removeClass('is-invalid');
                     },
                 });
+
+
+
             });
         </script>
     @endpush
+
 @stop

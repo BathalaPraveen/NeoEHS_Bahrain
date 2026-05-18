@@ -16,7 +16,7 @@ class Legal_Compliance_Model extends Model
 {
     use  HasFactory;
     protected $table = LEG_TYP_MAS;
-    protected $primaryKey = 'haz_type_auto_id';
+    protected $primaryKey = 'haz_type_auto_id ';
     protected $fillable = [
         'haz_type_auto_id',
         'haz_type_name',

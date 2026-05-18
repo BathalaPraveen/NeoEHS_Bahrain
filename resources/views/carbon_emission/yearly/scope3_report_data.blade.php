@@ -35,7 +35,7 @@
                     @if(!empty($uniqueYears))
                         @foreach($uniqueYears as $year)
                             <th style="text-align: center; background-color: #f2f2f2 !important;">
-                            FY {{ $financialYearLabel }}
+                                FY {{ $financialYearLabel }}
                             </th>
                         @endforeach
                     @else

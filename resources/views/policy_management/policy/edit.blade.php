@@ -174,7 +174,6 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
                                                 <div>
                                                     <div class="row g-3 border rounded m-2 my-2 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
@@ -296,8 +295,8 @@
                                                                         <div class="col-md-4">
                                                                             <label class="form-label">Description</label>
                                                                             <textarea name="version_desc[]" class="form-control" rows="2">
-{{ $v->version_desc }}
-</textarea>
+                                                                                {{ $v->version_desc }}
+                                                                                </textarea>
                                                                         </div>
                                                                         <div class="col-md-1 mt-4">
                                                                             <button type="button"

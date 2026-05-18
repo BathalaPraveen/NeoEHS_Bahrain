@@ -86,7 +86,7 @@
                                     placeholder="Enter Waste Category">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                             {{-- <x-button-reset class=""></x-button-reset> --}}
                         </div>
@@ -114,7 +114,7 @@
                                     class="form-control" placeholder="Enter Waste Category">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: right;">
+                        <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
                         </div>
                     </form>

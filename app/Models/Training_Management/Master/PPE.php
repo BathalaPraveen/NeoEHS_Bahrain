@@ -20,7 +20,6 @@ class PPE extends Model
         'updated_at',
         'created_by',
         'updated_by',
-        'ppe_status'
     ];
 
     protected $attributes = [
@@ -57,6 +56,7 @@ class PPE extends Model
         return $this->create($insert_array);
     }
 
+ 
     public function updates($id)
     {
         $request = request();
@@ -66,7 +66,6 @@ class PPE extends Model
         );
         return $this->where('id', $id)->update($update_array);
     }
-
 
 
     public function deleterecord($id)
@@ -85,11 +84,11 @@ class PPE extends Model
             $query = $this->select('*');
             if (!empty($request->search)) {
                 $search = $request->search;
-                $dbDate = DBdateformat($search);
+                 $dbDate = DBdateformat($search);
                 $query->where(function ($query) use ($search) {
                     $query
                         ->orWhere('ppe', 'LIKE', '%' . $search . '%');
-                    if (!empty($dbDate)) {
+                         if (!empty($dbDate)) {
                         $query->orWhereDate('created_at', $dbDate);
                     }
                 });

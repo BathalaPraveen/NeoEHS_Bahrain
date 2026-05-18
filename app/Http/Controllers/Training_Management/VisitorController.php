@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Master\Company;
 use Illuminate\Support\Carbon;
 use App\Models\Admin\Master\Location;
-use App\Models\Training_Management\Master\ppe;
+use App\Models\Training_Management\Master\PPE;
 use App\Models\UserRole;
 use App\Models\Training_Management\Visitor;
 use App\Models\Admin\Master\Designation;
@@ -162,7 +162,9 @@ class VisitorController extends Controller
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
 
+
         $visitor_status = config('visitor_status');
+
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -783,6 +785,8 @@ class VisitorController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+
+
 
         $data = array(
             'companyList' => $companyList,

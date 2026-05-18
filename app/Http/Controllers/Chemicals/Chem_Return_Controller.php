@@ -95,7 +95,7 @@ class Chem_Return_Controller extends Controller
             }
         }
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
-        $employeeList  =  $this->employee->getEmployeesByRole();
+        $employeeList  = $this->employee->getEmployeesByRole();
         $category = $this->category->select('id', 'category')->where('category_status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $data = array(
@@ -617,7 +617,7 @@ class Chem_Return_Controller extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Unusable Chemical Details",
+                'pagetitle' => "Unusable Chemical Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',

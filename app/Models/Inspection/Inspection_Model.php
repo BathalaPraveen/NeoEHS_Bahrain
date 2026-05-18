@@ -47,7 +47,7 @@ class Inspection_Model extends Model
         'trash' => 'NO',
     ];
 
-    public function list()
+     public function list()
     {
         $request = request();
 
@@ -174,7 +174,7 @@ class Inspection_Model extends Model
         if ($request->has('dashboard_dept') && $request->dashboard_dept) {
             $query = $query->where(INS_MON_FLO . '.ins_dept_id', decryptId($request->dashboard_dept));
         }
-        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
+         if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
             $startDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
@@ -187,7 +187,7 @@ class Inspection_Model extends Model
                 ->format('Y-m-d H:i:s');
             $query->where(INS_MON_FLO . '.created_at', '<=', $endDate);
         }
-        if ($request->has('dashboard_is_closed') && $request->dashboard_is_closed !== null) {
+       if ($request->has('dashboard_is_closed') && $request->dashboard_is_closed !== null) {
             $query->where(INS_MON_FLO . '.is_closed', $request->dashboard_is_closed);
         }
         if ($request->has('dashboard_month') && $request->dashboard_month) {
@@ -221,6 +221,51 @@ class Inspection_Model extends Model
         );
         return $datas;
     }
+   public function apilist()
+    {
+        $request = request();
+        $insp_status = [
+            '' => 'Select Status',
+            '0' => "<label class='btn btn-xs btn-warning'>Drafted</label>",
+            '1' => "<label class='btn btn-xs btn-success'>Submitted</label>",
+        ];
+        $atar_status = [
+            '' => 'Select Status',
+            '0' => "<label class='btn btn-xs btn-danger'>Open</label>",
+            '1' => "<label class='btn btn-xs btn-success'>Closed</label>",
+            '2' => "<label class='btn btn-xs btn-warning'>Pending</label>",
+        ];
+        $query = $this->select(
+            INS_MON_FLO . '.*',
+            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
+            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
+            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+            DB::raw("CASE WHEN " . INS_CAT . ".category_status = 'N' THEN NULL ELSE " . INS_CAT . ".category END AS category"),
+            DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name"),
+
+        );
+        $query = $query->leftJoin(COMP, INS_MON_FLO . '.ins_comp_id', '=', COMP . '.id');
+        $query = $query->leftJoin(LOC,  INS_MON_FLO . '.ins_area_id', '=', LOC . '.id');
+        $query = $query->leftJoin(DEPT, INS_MON_FLO . '.ins_dept_id', '=', DEPT . '.id');
+        $query = $query->leftJoin(UNT, INS_MON_FLO . '.ins_building_id', '=', UNT . '.id');
+        $query = $query->leftJoin(INS_CAT, INS_MON_FLO . '.ins_cat_id', '=', INS_CAT . '.id');
+        $query = $query->leftJoin(PRO, INS_MON_FLO . '.ins_project_id', '=', PRO . '.id');
+
+        $query->orderBy('ins_auto_id', 'DESC');
+        $data = $query->get();
+        foreach ($data as $row) {
+            $row->status_text = $insp_status[$row->ins_app_status];
+        }
+        foreach ($data as $row) {
+            $row->atar_status_text = $atar_status[$row->is_closed];
+        }
+        return [
+            'status' => true,
+            'message' => 'Inspection List',
+            'data' => $data
+        ];
+    }
 
     public function deleterecord($id)
     {
@@ -230,7 +275,7 @@ class Inspection_Model extends Model
         );
         return $this->where('ins_auto_id', $id)->update($update_data);
     }
-    public function store()
+     public function store()
     {
         $request = request();
         $projNameThreeLetters = 'INS-';
@@ -248,7 +293,7 @@ class Inspection_Model extends Model
             'ins_reporter_type_id' => $request->ins_reporter_role_id,
             'ins_reporter_desg_id' => $request->user_desgination_id,
             'ins_report_datetime' =>  DBdatetimeformat($request->ins_report_datetime),
-            'ins_date' => DBdateformat($request->ins_date),
+            'ins_date' => !empty($request->ins_date) ? DBdateformat($request->ins_date) : null,
             'ins_comp_id' => decryptId($request->cont_company) ?? null,
             'ins_area_id' => decryptId($request->cont_location) ?? null,
             'ins_building_id' => decryptId($request->cont_unit) ?? null,
@@ -281,7 +326,7 @@ class Inspection_Model extends Model
             $query->where(INS_MON_FLO . '.ins_dept_id', decryptId($department_id));
         }
 
-        // Location Filter
+          // Location Filter
         if (!empty($location_id)) {
             $query->where(INS_MON_FLO . '.ins_area_id', decryptId($location_id));
         }
@@ -330,7 +375,7 @@ class Inspection_Model extends Model
         ];
     }
 
-    public function Inspectionmonthwise($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
+    public function Inspectionmonthwise($company_id = null, $location_id =null , $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $currentYear = Carbon::now()->year;
 
@@ -349,7 +394,7 @@ class Inspection_Model extends Model
             $query->where(INS_MON_FLO . '.ins_dept_id', decryptId($department_id));
         }
 
-        // Location Filter
+           // Location Filter
         if (!empty($location_id)) {
             $query->where(INS_MON_FLO . '.ins_area_id', decryptId($location_id));
         }
@@ -386,7 +431,7 @@ class Inspection_Model extends Model
     }
 
 
-    public function updateinspection($id)
+     public function updateinspection($id)
     {
         $request = request();
         $update_array = array(
@@ -400,7 +445,7 @@ class Inspection_Model extends Model
     }
 
 
-    public function master_projectexportdata()
+    public function exportdata()
     {
         $request = request();
         // dd($request);
@@ -657,7 +702,7 @@ class Inspection_Model extends Model
             $query->where(INS_MON_FLO . '.ins_dept_id', decryptId($department_id));
         }
 
-        // Location Filter
+           // Location Filter
         if (!empty($location_id)) {
             $query->where(INS_MON_FLO . '.ins_area_id', decryptId($location_id));
         }
@@ -704,6 +749,9 @@ class Inspection_Model extends Model
             ]
         ];
     }
+
+
+
 
 
     public function monthlyStatusCounts()

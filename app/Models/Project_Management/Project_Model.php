@@ -82,7 +82,6 @@ class Project_Model extends Model
         } elseif (in_array($user_type, $MeetingPermission['approve'])) {
             $query->where('s.status', '1');
         } else {
-
             $query->where('s.status', '1')
                 ->where(function($q) use ($userid) {
                     $q->whereRaw("FIND_IN_SET(?, s.team_members)", [$userid])
@@ -394,7 +393,6 @@ class Project_Model extends Model
             } elseif (in_array($user_type, $MeetingPermission['approve'])) {
                 $query->where('s.status', '1');
             } else {
-
                 $query->where('s.status', '1')
                     ->where(function($q) use ($userid) {
                         $q->whereRaw("FIND_IN_SET(?, s.team_members)", [$userid])
@@ -435,8 +433,6 @@ class Project_Model extends Model
                 $endDate = Carbon::parse($request->end_date)->endOfDay()->format('Y-m-d H:i:s');
                 $query->where('s.created_at', '<=', $endDate);
             }
-
-            $search = $request->search ?? $request->input('search.value');
 
             if (!empty($search)) {
                 $query->where(function ($q) use ($search) {

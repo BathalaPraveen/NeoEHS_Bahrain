@@ -324,6 +324,7 @@ class Ptw_Night_Permit_Modal extends Model
             'device_type' => 0,
             'created_by'            => Auth::id(),
         ];
+
         /* ================= UNIQUE NUMBER LOGIC ================= */
 
         $prefix = 'EHS/NWP/';

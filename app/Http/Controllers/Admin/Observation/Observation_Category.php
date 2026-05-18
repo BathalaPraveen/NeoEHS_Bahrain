@@ -204,7 +204,7 @@ class Observation_Category extends Controller
         }
     }
 
-  
+   
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -217,7 +217,6 @@ class Observation_Category extends Controller
                 $exists = $this->observation_category->where('hse_cat', $hse_cat)->exists();
             } else {
                 $id = decryptId($editId);
-
                 $exists = $this->observation_category->where('hse_cat', $edit_hse_cat)
                     ->where('hse_id', '!=', $id)
                     ->exists();

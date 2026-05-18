@@ -81,7 +81,6 @@ class Atar_Incident_Model extends Model
             DB::raw("CASE WHEN " . UNT . " .status = '0' THEN NULL ELSE " . UNT . " .unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . " .status = '0' THEN NULL ELSE " . DEPT . " .department_name END AS department_name"),
             DB::raw("CASE WHEN " . MAS_EMP . " .status = '0' THEN NULL ELSE " . MAS_EMP . " .emp_name END AS emp_name"),
-            DB::raw("CASE WHEN " . MAS_EMP . " .status = '0' THEN NULL ELSE " . MAS_EMP . " .emp_name END AS emp_name"),
         );
         $query = $query->leftJoin(MAS_EMP, ATAR_MAIN . '.atar_assign_unit_id', '=', MAS_EMP . '.user_id');
         $query = $query->leftJoin(COMP, ATAR_MAIN . '.atar_com_id', '=', COMP . '.id');
@@ -357,8 +356,7 @@ class Atar_Incident_Model extends Model
         }
         return $this->where('atar_auto_id', $id)->update($approval_log);
     }
-
- public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
+public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
 {
     $year = now()->format('y');
 
@@ -407,7 +405,7 @@ class Atar_Incident_Model extends Model
     }
 
 
-
+ 
 
 
     public function getInsAppStatusCounts($company = null, $location = null, $unit = null, $department = null,$start_date = null, $end_date = null)
@@ -435,7 +433,7 @@ class Atar_Incident_Model extends Model
         if ($department) {
             $query->where(ATAR_MAIN . '.atar_dept_id', decryptId($department));
         }
-
+    
         if (!empty($start_date)) {
             $startDate = Carbon::parse($start_date)
                 ->startOfDay()

@@ -429,17 +429,17 @@
             location.reload();
         });
     });
+    $(document).on('change', '#cont_nationality', function () {
+        let value = $(this).val();
 
-$(document).on('change', '#cont_nationality', function () {
-    let value = $(this).val();
+        if (value === 'Other') {
+            $('#other_nationality_div').removeClass('d-none');
+        } else {
+            $('#other_nationality_div').addClass('d-none');
+            $('#other_nationality').val(''); // reset
+        }
+    });
 
-    if (value === 'Other') {
-        $('#other_nationality_div').removeClass('d-none');
-    } else {
-        $('#other_nationality_div').addClass('d-none');
-        $('#other_nationality').val(''); // reset
-    }
-});
     $(document).on('change', '#cont_company', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -910,7 +910,6 @@ $(document).on('change', '#cont_nationality', function () {
                 message: 'Certificate is required',
                 minLength: 3
             }
-
         ];
         if ($('#cont_nationality').val() === 'Other') {
             fields.push({
@@ -987,7 +986,7 @@ $(document).on('change', '#cont_nationality', function () {
             } else {
                 console.log("Form validation failed.");
             }
-
+ 
         });
     });
 </script>

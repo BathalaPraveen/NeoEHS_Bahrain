@@ -78,6 +78,7 @@
 
             <div id="search" class="collapse">
                 <form action="" id="formsearch">
+
                     <div class="card-body">
                         <div class="col-md-12">
                             <div class="row location-group-data">
@@ -984,7 +985,7 @@
                         chart: {
                             type: 'pie',
                             height: 350,
-                            toolbar: {
+                           toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
@@ -1103,7 +1104,7 @@
                             type: 'bar',
                             height: 350,
                             stacked: true,
-                            toolbar: {
+                           toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
@@ -1231,7 +1232,7 @@
                         chart: {
                             type: 'pie',
                             height: 350,
-                            toolbar: {
+                           toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
@@ -1480,7 +1481,7 @@
                             type: 'bar',
                             height: 375,
                             stacked: true,
-                            toolbar: {
+                           toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
@@ -1748,13 +1749,13 @@
                                 show: true,
                                 export: {
                                     csv: {
-                                        filename: "ToolBox_Count"
+                                        filename: "Toolbox_Count"
                                     },
                                     svg: {
-                                        filename: "ToolBox_Count"
+                                        filename: "Toolbox_Count"
                                     },
                                     png: {
-                                        filename: "ToolBox_Count"
+                                        filename: "Toolbox_Count"
                                     }
                                 }
                             },
@@ -1878,17 +1879,7 @@
                         },
                         events: events,
                         eventDidMount: function(info) {
-                            // Add tooltip with full text
                             info.el.setAttribute('title', info.event.title);
-
-                            // Optional: Add Bootstrap tooltip if you're using Bootstrap
-                            if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
-                                new bootstrap.Tooltip(info.el, {
-                                    title: info.event.title,
-                                    placement: 'top',
-                                    trigger: 'hover'
-                                });
-                            }
                         },
                         eventClick: function(info) {
                             info.jsEvent.preventDefault();
@@ -1903,9 +1894,11 @@
                                 start_date: start_date,
                                 end_date: end_date,
                                 draft: 1,
+
                             });
 
                             window.location.href = info.event.url;
+
                         }
                     }
                 );
@@ -2049,8 +2042,6 @@
         $('body').append(form);
         form[0].submit();
     }
-
-
 
 
 

@@ -78,7 +78,6 @@ class Incident_Notification extends Model
     public function list()
     {
         $request = request();
-        // dd($request);
         $user = Auth::user();
         $user_type = $user->role;
         $userRoles  = array_map('intval', explode(',', $user_type));
@@ -104,10 +103,13 @@ class Incident_Notification extends Model
         // Permission-based filters
 
         if (!empty(array_intersect($userRoles, $IncidentPermission['view_supadmin']))) {
+
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_ad']))) {
+
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['dept_head']))) {
+
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(MAIN_INS_NOTIF . '.dept_id', $user_clid);
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_assigner']))) {
@@ -117,6 +119,7 @@ class Incident_Notification extends Model
 
             $query->where(MAIN_INS_NOTIF . '.status', '1');
         } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_filter']))) {
+
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(function ($q) use ($userid) {
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
@@ -127,7 +130,7 @@ class Incident_Notification extends Model
                     $q->where(MAIN_INS_NOTIF . '.event_reported_by', $userid);
                 });
         } else {
-            $query->where(MAIN_INS_NOTIF . '.status', 1)
+             $query->where(MAIN_INS_NOTIF . '.status', 1)
             ->where(function ($q) use ($userid) {
                 $q->where(MAIN_INS_NOTIF . '.lead_investigator_id', $userid)
                     ->orWhere(MAIN_INS_NOTIF . '.created_by', $userid);
@@ -243,6 +246,35 @@ class Incident_Notification extends Model
             'data' => $data,
             'total_records' => $org_total_counts,
             'filter_records' => $org_total_counts,
+        ];
+    }
+
+
+      public function apilist()
+    {
+        $query = $this->select(
+            MAIN_INS_NOTIF . '.*',
+            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
+            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
+            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
+            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
+            DB::raw("(SELECT GROUP_CONCAT(CASE WHEN event_type_status = '0' THEN NULL ELSE event_type_name END SEPARATOR ', ')
+                      FROM " . MAS_EVN_TYP . "
+                      WHERE FIND_IN_SET(event_type_id, " . MAIN_INS_NOTIF . ".event_type_ids)) AS event_type_names")
+        );
+        $query = $query->leftJoin(COMP, MAIN_INS_NOTIF . '.company_id', '=', COMP . '.id');
+        $query = $query->leftJoin(UNT, MAIN_INS_NOTIF . '.location_id', '=', UNT . '.id');
+        $query = $query->leftJoin(LOC, MAIN_INS_NOTIF . '.specific_location_id', '=', LOC . '.id');
+        $query = $query->leftJoin(DEPT, MAIN_INS_NOTIF . '.dept_id', '=', DEPT . '.id');
+        $query->orderBy(MAIN_INS_NOTIF . '.incident_id', 'DESC');
+        $data = $query->get();
+        foreach ($data as $row) {
+            $row->status_text = getIncRepStatus($row->ins_app_status);
+        }
+        return [
+            'status' => true,
+            'message' => 'Incident List',
+            'data' => $data
         ];
     }
 
@@ -614,9 +646,9 @@ class Incident_Notification extends Model
 
     public function store(Request $request)
     {
+        $user = Auth::user();
         $prefix = 'NOI-' . date('Y');
         $notifyId = $this->generateUniqueNotifyId($prefix);
-        $user = Auth::user();
         $data = array(
             'incident_notify_id' => $notifyId,
             'event_date' => $request->filled('eventDate') ? date('Y-m-d', strtotime($request->eventDate)) : '0000-00-00',

@@ -254,7 +254,6 @@ class Document_Assign_Model extends Model
         $formattedId = str_pad($newId, 4, 0, STR_PAD_LEFT);
         $uniqueObsNumber = $projNameThreeLetters . $areaShortTwoLetters . $build_block_dirFirstLetter . $formattedId;
 
-
         $employeeList = $request->employee;
         $employeeString = !empty($employeeList)
         ? (is_array($employeeList) ? implode(',', $employeeList) : $employeeList)
@@ -273,15 +272,15 @@ class Document_Assign_Model extends Model
             'doc_assign_doctype_id' => $request->doc_assign_doctype_id ? decryptId($request->doc_assign_doctype_id) : null,
             'doc_assign_docname_id' => decryptId($request->doc_assign_docname_id),
             'doc_assign_emp_id' => $employeeString,
-           'doc_assign_start_date' => $request->doc_assign_start_date? DBdateformat($request->doc_assign_start_date): null,
+            'doc_assign_start_date' => $request->doc_assign_start_date? DBdateformat($request->doc_assign_start_date): null,
             'doc_assign_end_date' =>$request->doc_assign_end_date ? DBdateformat($request->doc_assign_end_date): null,
+            'doc_assign_app_status' => $request->action_type,
             'created_by' => Auth::id()
         );
-        // dd($insert_array);
         return $this->create($insert_array);
     }
 
- public function updateAssigndoc($id)
+   public function updateAssigndoc($id)
 {
     $request = request();
 
@@ -297,12 +296,12 @@ class Document_Assign_Model extends Model
         'doc_assign_spec_loc_id'   => decryptId($request->cont_location),
         'doc_assign_dept_id'       => decryptId($request->cont_dept),
         'doc_assign_doctype_id'    => decryptId($request->doc_assign_doctype_id),
-        'doc_assign_start_date' => $request->doc_assign_start_date
-            ? DBdateformat($request->doc_assign_start_date)
+        'doc_assign_start_date' => $request->doc_assign_start_date 
+            ? DBdateformat($request->doc_assign_start_date) 
             : null,
 
-        'doc_assign_end_date' => $request->doc_assign_end_date
-            ? DBdateformat($request->doc_assign_end_date)
+        'doc_assign_end_date' => $request->doc_assign_end_date 
+            ? DBdateformat($request->doc_assign_end_date) 
             : null,
 
         'doc_assign_docname_id'    => decryptId($request->doc_assign_docname_id),
@@ -313,7 +312,6 @@ class Document_Assign_Model extends Model
 
     return $this->where('doc_assign_auto_id', $id)->update($update_array);
 }
-
     public function exportdata()
     {
         $request = request();

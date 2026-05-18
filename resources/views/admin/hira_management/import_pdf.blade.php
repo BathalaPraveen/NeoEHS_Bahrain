@@ -55,7 +55,7 @@
 
                     {{ strip_tags($hira_status[$value->hirarc_flow_status]) ?? '-' }}
                 </td>
-
+               
 
             </tr>
             @php

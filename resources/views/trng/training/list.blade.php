@@ -14,7 +14,7 @@
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">HSE Training List</li>
+                        <li class="breadcrumb-item active" aria-current="page">HSE Trainig List</li>
                     </ol>
                 </nav>
             </div>
@@ -26,7 +26,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">HSE Trainig List</h5>
+                                <h5 class="card-title">HSE Training List</h5>
                             </div>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('trng/training/add') }}" dataId=""
@@ -513,9 +513,8 @@
 
             table.draw();
         });
-
     });
-     $(document).ready(function () {
+      $(document).ready(function () {
         $('.start_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,

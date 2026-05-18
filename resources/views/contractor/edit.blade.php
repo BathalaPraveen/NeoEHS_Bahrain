@@ -644,23 +644,6 @@
 @endsection
 @push('script')
     <script type="text/javascript" nonce="projectcab">
-
-    $(document).on('change', '#cont_nationality', function () {
-        let value = $(this).val();
-
-        if (value === 'Other') {
-            $('#other_nationality_div').removeClass('d-none');
-
-            if ($('#other_nationality').data('original') === 'Indian') {
-                $('#other_nationality').val('');
-            }
-
-            $('#other_nationality').focus();
-        } else {
-            $('#other_nationality_div').addClass('d-none');
-            $('#other_nationality').val('');
-        }
-    });
         document.addEventListener('click', function(e) {
             const submitBtn = e.target.closest('.submit-buttons');
             if (!submitBtn) return;
@@ -691,7 +674,22 @@
                 location.reload();
             });
         });
+        $(document).on('change', '#cont_nationality', function () {
+            let value = $(this).val();
 
+            if (value === 'Other') {
+                $('#other_nationality_div').removeClass('d-none');
+
+                if ($('#other_nationality').data('original') === 'Indian') {
+                    $('#other_nationality').val('');
+                }
+
+                $('#other_nationality').focus();
+            } else {
+                $('#other_nationality_div').addClass('d-none');
+                $('#other_nationality').val('');
+            }
+        });
         $(document).ready(function() {
             var initialCompanyId = $('#cont_company').val();
             var preselectedLocationId = "{{ encryptId($contractor->cont_location) ?? '0' }}";
@@ -1371,6 +1369,7 @@
                     minLength: 2
                 });
             }
+
             if (!validateFields(fields)) valid = false;
             if (!validateFieldGroup('.cert_start_date', 'Start Date is required')) valid = false;
             if (!validateFieldGroup('.cert_end_date', 'End Date is required')) valid = false;

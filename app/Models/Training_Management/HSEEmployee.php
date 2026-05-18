@@ -243,7 +243,6 @@ class HSEEmployee extends Model
             });
         }
 
-
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
         $query->orderBy(TRNG_IND_EMP_DETAILS . '.id', 'DESC');
@@ -347,7 +346,8 @@ class HSEEmployee extends Model
             $query->where('tr_status', 1)
                 ->where('tr_reporter_id', $userid);
         }
-        if ($request->search['value'] != null || $request->search['value'] != '') {
+        // Search
+         if ($request->search['value'] != null || $request->search['value'] != '') {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
 
@@ -475,6 +475,7 @@ class HSEEmployee extends Model
             ->where(TRNG_IND_EMP_DETAILS . '.fk_training_id', $id)
             ->where(TRNG_IND_EMP_DETAILS . '.status', 1)
             ->get();
+
         return $data;
     }
 
@@ -482,10 +483,9 @@ class HSEEmployee extends Model
     {
         $request = request();
         $nomData = $request->nom;
-
         $trainingId = $request->main_id;
         $attendanceMethod = $request->attendance_method;
-        $trainerLoginId   = Auth::id();
+        $trainerLoginId   = auth::id();
         $todayDate        = now()->format('Y-m-d');
 
         foreach ($nomData as $row) {
@@ -502,13 +502,13 @@ class HSEEmployee extends Model
                 ]);
         }
 
-        DB::table(TRNG_EMP_FLOW_SEE)
-            ->where('tr_auto_id', $trainingId)
-            ->update([
-                'img_att_reporter_login_id' => $trainerLoginId,
-                'img_attendance_submit_date' => $todayDate,
-                'img_attendance_submit_method' => $attendanceMethod,
-            ]);
+          DB::table(TRNG_EMP_FLOW_SEE)
+                ->where('tr_auto_id', $trainingId)
+                ->update([
+                    'img_att_reporter_login_id' => $trainerLoginId,
+                    'img_attendance_submit_date' => date('Y-m-d'),
+                    'img_attendance_submit_method' => 1,
+                ]);
     }
 
     public function saveManualAttendance()
@@ -684,7 +684,7 @@ class HSEEmployee extends Model
                 ->where('tr_reporter_id', $userid);
         }
         // Search
-        $search = $request->input('search');
+         $search = $request->input('search');
 
         if (!empty($search)) {
 
@@ -710,6 +710,7 @@ class HSEEmployee extends Model
                 }
             });
         }
+
 
         $query->orderBy(TRNG_IND_EMP_DETAILS . '.fk_training_id', 'DESC');
         $data = $query->get();
@@ -796,7 +797,8 @@ class HSEEmployee extends Model
             $query->where('tr_status', 1)
                 ->where('tr_reporter_id', $userid);
         }
-        $search = $request->input('search');
+        // Search
+       $search = $request->input('search');
         if (!empty($search)) {
 
             $search = strtolower($search);

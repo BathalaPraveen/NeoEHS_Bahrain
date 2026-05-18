@@ -540,15 +540,12 @@
                     required: true,
                     noLeadingSpaces3: true
                 },
-                "correct_answer": {
-                    required: true
-                }
             },
             messages: {
                 "type": {
                     required: "Type is Required"
                 },
-              "question": {
+               "question": {
                     required: "Exam Question is Required",
                     noLeadingSpaces3: "First 3 characters should not be space"
                 },

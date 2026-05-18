@@ -52,6 +52,7 @@
                                 @csrf
                                 <input type="hidden" name="id" id="id"
                                     value="{{ encryptId($employee->user_id) }}">
+
                                     <div>
                                         <div class="row g-3 border rounded m-3 p-2 pb-4">
                                             <label for="" class="fw-bold p-2" style="background-color:#262b66; color:white;" id="card-header-box">Personal
@@ -177,7 +178,6 @@
                                                     <select name="designation" id="designation"
                                                         class=" form-control select2" style="width: 100%">
                                                         <option value="">{{ __('common.select_des') }}</option>
-
                                                     </select>
                                                 </div>
                                             </div>
@@ -247,7 +247,7 @@
                                             <div class="row card-bottom d-flex">
                                                 <div class="col-12 mt-2 mb-3 text-end">
                                                     <hr>
-
+                                            
                                                     <x-button-submit></x-button-submit>
                                                     <x-button-reset class=""></x-button-reset>
                                                 </div>
@@ -314,7 +314,6 @@
             }
         }
     });
-
     $(document).ready(function() {
         var initialCompanyId = $('#company_id').val();
         var preselectedLocationId = "{{ encryptId($employee->location) ?? '0' }}";

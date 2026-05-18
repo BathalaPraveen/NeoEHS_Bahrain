@@ -525,8 +525,9 @@ class Observation_Controller extends Controller
 
                 $employeeIds = $employeeData;
                 $assignedUsers = array_unique(
-                   
+
                     $employeeIds
+
                 );
                 $officer_email = getUseremail($assignedUsers);
                 // Mail::to($officer_email)->queue(new ObservationUpdateEmail($details));
@@ -576,6 +577,7 @@ class Observation_Controller extends Controller
             // dd($obs_auto_id);
 
             $observationData = $this->observation->find($obs_auto_id);
+            // dd($observationData);
             $observation_category = $this->observation_category->find($observationData->obs_cat_id);
             $hse_type = $this->observation_activities->where('hse_id', $observationData->obs_type_id)->pluck('hse_type')->first();
             $image = $this->Obs_images->view($obs_auto_id);
@@ -725,7 +727,7 @@ class Observation_Controller extends Controller
     }
     public function saveStatus(Request $request)
     {
-        // dd($request);
+        $Permission = PERMIS;
         $id = $request->obs_auto_id;
         try {
             $rules = [
@@ -994,6 +996,8 @@ class Observation_Controller extends Controller
                     $notificationMessage .= 'Rejected';
                     $assigner = $details['obs_assigner_id'];
                     $assignedUsers = [$assigner];
+
+                    // dd($assignedUsers);
                 }
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new observationEPCApproval($details));

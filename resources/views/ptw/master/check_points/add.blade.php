@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Add Check Points')
-@section('pageurl', admin_url('ptw/exc_checkpoints_list'))
+@section('pageurl', admin_url('ptw/exc_checkpoints_list/list'))
 @section('content')
     <style>
         .invalid-input {
@@ -25,6 +25,7 @@
                         </ol>
                     </nav>
                 </div>
+
             </div>
             <div class="row">
                 <div class="col">

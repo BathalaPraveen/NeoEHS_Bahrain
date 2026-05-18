@@ -369,8 +369,8 @@
                     data: 'responsibe_person_name',
                     name: 'responsibe_person_name',
                 }, {
-                    data: 'atar_assign_hod_date',
-                    name: 'atar_assign_hod_date',
+                    data: 'atar_hsse_date',
+                    name: 'atar_hsse_date',
                 },
                 {
                     data: 'atar_report_datetime',

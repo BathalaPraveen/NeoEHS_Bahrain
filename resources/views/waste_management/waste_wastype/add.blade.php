@@ -155,8 +155,7 @@
             $('#waste_was_type').validate({
                 rules: {
                     main_category_id: {
-                        required: true,
-
+                        required: true
                     },
                     sub_category_id: {
                         required: true

@@ -66,7 +66,7 @@
                                                         Sub Category
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
-                                                            <i class="fa fa-plus-square"></i> Add More
+                                                            <i class="fa fa-plus-square"> </i> Add More
                                                         </span>
                                                     </label>
                                                     <div class="col-md-12 subcat-box">
@@ -157,7 +157,7 @@ $(document).ready(function () {
 
         errorElement: 'span',
 
-       errorPlacement: function (error, element) {
+        errorPlacement: function (error, element) {
 
             error.addClass('invalid-feedback');
 

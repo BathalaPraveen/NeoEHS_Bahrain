@@ -26,7 +26,7 @@
                         </li>
                         <li class="breadcrumb-item">Training Management</li>
                         <li class="breadcrumb-item">HSE Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">View HSE Induction</li>
+                        <li class="breadcrumb-item active" aria-current="page">HSE Induction view</li>
                     </ol>
                 </nav>
             </div>
@@ -56,7 +56,7 @@
                                 </div>
                             </div>
                             <hr />
-{{-- @dd($hseData); --}}
+
                             <div class="row">
                                 <div class="col-12">
                                     <div class="card p-3">

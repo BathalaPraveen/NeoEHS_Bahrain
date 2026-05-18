@@ -361,7 +361,6 @@
 
                                 <input type="hidden" name="action_type" id="action_type" value="1">
 
-
                                 <x-button-submit></x-button-submit>
                                 @if(isset($observationData) && $observationData->obs_app_status == 0)
                                 <button type="button" id="drafted" attr_drft="0" class="btn btn-info">
@@ -644,7 +643,7 @@
                     obs_type_id: {
                         required: true
                     },
-                                       obs_desc: {
+                                      obs_desc: {
                         required: function() {
                             const data = CKEDITOR.instances['obs_desc'].getData();
                             const plainText = $('<div>').html(data).text().trim();

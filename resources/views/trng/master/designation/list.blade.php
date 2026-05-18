@@ -89,7 +89,7 @@
                                     placeholder="Enter Designation">
                             </div>
                         </div>
-                        <div class="submit-button" style="text-align: center;">
+                        <div class="submit-button" style="text-align:center;">
                             <x-button-submit class="submit"></x-button-submit>
                             <!-- <x-button-reset class=""></x-button-reset> -->
                         </div>
@@ -292,8 +292,7 @@
                              remote: {
                             url: "{{ admin_url('trng/des/unique')}}",
                             type: 'post',
-                           
-                              data: {
+                             data: {
                                 des: function() {
                                     return $('#des').val();
                                 },
@@ -307,7 +306,6 @@
 
                             }
                         }
-
                             
                         },
                     },

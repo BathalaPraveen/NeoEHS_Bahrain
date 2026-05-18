@@ -318,8 +318,7 @@
                              remote: {
                             url: "{{ admin_url('type_of_activities/unique')}}",
                             type: 'post',
-                          
-                             data: {
+                            data: {
                                 hse_type: function() {
                                     return $('#hse_type').val();
                                 },

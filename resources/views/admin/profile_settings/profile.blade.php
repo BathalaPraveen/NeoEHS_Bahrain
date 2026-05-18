@@ -331,7 +331,7 @@
                         Cancel
                     </button>
 
-                     <div class="submit-button" style="text-align: right;">
+                    <div class="submit-button" style="text-align: right;">
                         <x-button-submit class="submit"></x-button-submit>
                     </div>
                 </div>

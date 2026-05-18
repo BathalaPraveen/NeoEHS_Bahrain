@@ -269,7 +269,7 @@ class User extends Authenticatable
             ->first();
         return $data;
     }
-    public function regenerateTwoFactorCode()
+        public function regenerateTwoFactorCode()
 {
     $this->two_factor_code = rand(100000, 999999);
     $this->two_factor_expires_at = now()->addMinutes(10);

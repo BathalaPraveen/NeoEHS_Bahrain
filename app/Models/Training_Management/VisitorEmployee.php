@@ -63,8 +63,6 @@ class VisitorEmployee extends Model
         $query = $this->from(TRNG_VST_EMP)->select(
             TRNG_VST_EMP . '.*',
             DB::raw("CASE WHEN main_flow.vst_status = '0' THEN NULL ELSE main_flow.vst_uni_id END AS vst_uni_id"),
-            DB::raw("CASE WHEN " . "extra_ppe_mas.ppe_status = '0' THEN NULL ELSE "  . "extra_ppe_mas.ppe END AS ppe")
-
         );
 
         $query->leftJoin(
@@ -72,12 +70,6 @@ class VisitorEmployee extends Model
             TRNG_VST_EMP . '.fk_visitor_id',
             '=',
             'main_flow.vst_auto_id'
-        );
-        $query->leftJoin(
-            TRNG_PPE_MAS . ' as extra_ppe_mas',
-            'extra_ppe_mas.id',
-            '=',
-            TRNG_VST_EMP . '.extra_ppe'
         );
         $query->where(
             TRNG_VST_EMP . '.fk_visitor_id',
@@ -96,34 +88,25 @@ class VisitorEmployee extends Model
         }
 
 
-        if (
-            $request->has('search') &&
-            isset($request->search['value']) &&
-            $request->search['value'] !== ''
-        ) {
-            $search = $request->search['value'];
+        if ($request->search['value'] != null || $request->search['value'] != '') {
 
+            $search = strtolower($request->search['value']);
 
-            if ($request->search['value'] != null || $request->search['value'] != '') {
+            $query->where(function ($query) use ($search) {
 
-                $search = strtolower($request->search['value']);
+                $query->orWhere('main_flow.vst_uni_id', 'LIKE', "%{$search}%")
+                    ->orWhere(TRNG_VST_EMP . '.name', 'LIKE', "%{$search}%")
+                    ->orWhere('extra_ppe_mas.ppe', 'LIKE', "%{$search}%")
+                    ->orWhere(TRNG_VST_EMP . '.remarks', 'LIKE', "%{$search}%");
 
-                $query->where(function ($query) use ($search) {
+                if ($search == 'allowed') {
+                    $query->orWhere(TRNG_VST_EMP . '.is_allowed', 1);
+                }
 
-                    $query->orWhere('main_flow.vst_uni_id', 'LIKE', "%{$search}%")
-                        ->orWhere(TRNG_VST_EMP . '.name', 'LIKE', "%{$search}%")
-                        ->orWhere('extra_ppe_mas.ppe', 'LIKE', "%{$search}%")
-                        ->orWhere(TRNG_VST_EMP . '.remarks', 'LIKE', "%{$search}%");
-
-                    if ($search == 'allowed') {
-                        $query->orWhere(TRNG_VST_EMP . '.is_allowed', 1);
-                    }
-
-                    if ($search == 'not allowed') {
-                        $query->orWhere(TRNG_VST_EMP . '.is_allowed', 0);
-                    }
-                });
-            }
+                if ($search == 'not allowed') {
+                    $query->orWhere(TRNG_VST_EMP . '.is_allowed', 0);
+                }
+            });
         }
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
@@ -150,6 +133,7 @@ class VisitorEmployee extends Model
     public function exportdata()
     {
 
+
         $request = request();
         $user = Auth::user();
         $user_type = $user->role;
@@ -163,8 +147,6 @@ class VisitorEmployee extends Model
         $query = $this->from(TRNG_VST_EMP)->select(
             TRNG_VST_EMP . '.*',
             DB::raw("CASE WHEN main_flow.vst_status = '0' THEN NULL ELSE main_flow.vst_uni_id END AS vst_uni_id"),
-            DB::raw("CASE WHEN " . "extra_ppe_mas.ppe_status = '0' THEN NULL ELSE "  . "extra_ppe_mas.ppe END AS ppe")
-
         );
 
         $query->leftJoin(
@@ -172,12 +154,6 @@ class VisitorEmployee extends Model
             TRNG_VST_EMP . '.fk_visitor_id',
             '=',
             'main_flow.vst_auto_id'
-        );
-        $query->leftJoin(
-            TRNG_PPE_MAS . ' as extra_ppe_mas',
-            'extra_ppe_mas.id',
-            '=',
-            TRNG_VST_EMP . '.extra_ppe'
         );
         $query->where(
             TRNG_VST_EMP . '.fk_visitor_id',
@@ -198,7 +174,7 @@ class VisitorEmployee extends Model
 
 
 
-        $search = $request->input('search');
+          $search = $request->input('search');
         if (!empty($search)) {
 
             $search = strtolower($search);
@@ -227,7 +203,7 @@ class VisitorEmployee extends Model
         $data = $query->get();
         return $data;
     }
-    public function assignee_exportdata()
+      public function assignee_exportdata()
     {
 
 

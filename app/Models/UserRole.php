@@ -91,12 +91,14 @@ class UserRole extends Model
     {
 
         $request = request();
+
         $insert_array = array(
             'role_id' => $request->role_id,
             'role_name' => $request->role_name,
             'role_permission' => $request->role_permission,
             'created_by' => Auth::id()
         );
+
         return $this->create($insert_array);
     }
 

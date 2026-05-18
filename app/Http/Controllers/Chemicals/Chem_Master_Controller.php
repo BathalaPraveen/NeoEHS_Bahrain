@@ -216,7 +216,8 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
-    public function CatUniquecheck(Request $request)
+
+ public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $category = $request->category;
@@ -233,7 +234,6 @@ class Chem_Master_Controller extends Controller
             return Response::json(true);
         }
     }
-
     // subcat start here
     public function subcat_list(Request $request)
     {
@@ -692,7 +692,7 @@ class Chem_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-    public function chemicalUnique(Request $request)
+     public function chemicalUnique(Request $request)
     {
         if ($request->ajax()) {
 
@@ -1032,4 +1032,5 @@ class Chem_Master_Controller extends Controller
         return response()->json(!$exists);
     }
 }
+
 }

@@ -335,7 +335,7 @@ class Ptw_General_Permit extends Model
         $hiraIds = $request->ptw_hira;
         $decryptedIds = [];
         foreach ($hiraIds as $id) {
-            $decryptedIds[] = decryptId($id);
+            $decryptedIds[] = decryptId($id); 
         }
         $hiraValue = implode(',', $decryptedIds);
         $approvedByValue = is_array($request->approved_by)

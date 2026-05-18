@@ -380,7 +380,7 @@
                 minlength: "Vendor Name must be at least 3 characters",
                 maxlength: "Vendor Name must not exceed 25 characters"
             },
-            main_category_id: {
+            main_category_id: {  
                 required: "Vendor Category is Required"
             }
         },

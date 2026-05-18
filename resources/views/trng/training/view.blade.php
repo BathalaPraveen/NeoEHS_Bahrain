@@ -64,7 +64,6 @@
                                             style="background:#203669;padding:10px;color:#fff;">
                                             <b>Reporter Details</b>
                                         </div>
-
                                         <div class="card-body p-0">
                                             <table class="table table-bordered mb-0">
                                                 <tbody>
@@ -77,7 +76,6 @@
                                                         <td width="5%">:</td>
                                                         <td width="25%">{{getDesignationname( $trData->tr_reporter_desg_id) }}</td>
                                                     </tr>
-
                                                     <tr>
                                                         <td><b>Reported Date & Time</b></td>
                                                         <td>:</td>

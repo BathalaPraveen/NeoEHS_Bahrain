@@ -274,12 +274,16 @@
                                                                 <div class="fileinput-preview img-thumbnail"
                                                                     data-trigger="fileinput"
                                                                     style="width: 200px; height: 150px;">
-                                                                    @if (Str::endsWith($photo->file_ext, ['jpg', 'jpeg', 'png']))
-                                                                        <img src="{{ asset('/' . $photo->file_path) }}"
-                                                                            alt="Attachment">
+                                                                   @if (Str::endsWith($photo->file_ext, ['jpg', 'jpeg', 'png']))
+                                                                        <img src="{{ asset('/' . $photo->file_path) }}" alt="Attachment" style="width:100%; height:100%;">
+                                                                    @elseif (Str::endsWith($photo->file_ext, ['pdf']))
+                                                                      <a href="{{ asset('/' . $photo->file_path) }}" target="_blank">
+                                                                            <img src="{{ asset('assets/images/photo.png') }}" style="width:60px;">
+                                                                            <br>
+                                                                            View PDF
+                                                                        </a>
                                                                     @else
-                                                                        <img src="{{ asset('public/assets/images/file_icon.png') }}"
-                                                                            alt="File">
+                                                                        <img src="{{ asset('assets/images/photo.png') }}" alt="File">
                                                                     @endif
                                                                 </div>
 
@@ -311,7 +315,7 @@
                                             </div>
                                         </div>
                                         <div class="col-md-12 m-b-5 mt-0">
-                                            <label class="form-label ">Immediate Action Taken</label>
+                                            <label class="form-label">Immediate Action Taken</label>
                                             <textarea cols="5" rows="2" class="form-control comment" name="immediateAction" id="immediateAction">{{ $inc_nodif_data->immediate_action_taken }}</textarea>
                                         </div>
                                     </div>
@@ -880,11 +884,11 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-0">
-                <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
+                 <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
-                            <img src="{{ asset('public/assets/images/photo.png') }}" />
+                            <img src="{{ asset('assets/images/photo.png') }}" />
                         </div>
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
@@ -1113,7 +1117,7 @@ data-row="${i}" title="Remove Row">
                     description: {
                         required: true,
                         maxlength: 255,
-                        pattern: /\S+/
+                        pattern: /\S+/ 
                     },
                     'other_photo_img[]': {
                         required: true
@@ -1175,10 +1179,9 @@ data-row="${i}" title="Remove Row">
                         return;
                     }
                     if (element.hasClass('invesPersonName')) {
-                            error.insertAfter(element.next('.select2')); // show below select2
-                            return;
-                        }
-
+                        error.insertAfter(element.next('.select2')); // show below select2
+                        return;
+                    }
                     if (element.attr('name') === 'other_photo_img[]') {
                         error.appendTo(element.closest('.btn-file'));
                         return;

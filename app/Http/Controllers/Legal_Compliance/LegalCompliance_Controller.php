@@ -2,37 +2,37 @@
 
 namespace App\Http\Controllers\Legal_Compliance;
 
-use App\Http\Controllers\Controller;
-use App\Mail\Legal\CronLegalEmail;
-use App\Mail\Legal\LegalCaAssignEmail;
-use App\Mail\Legal\LegalCaEmail;
-use App\Mail\Legal\LegalComplianceApproval;
-use App\Mail\Legal\LegalComplianceEmail;
-use App\Mail\Legal\LegalComplianceUpdateEmail;
-use App\Models\Admin\EmployeeManagement\Employee;
-use App\Models\Admin\EmployeeManagement\EmployeeType;
-use App\Models\Admin\Master\Company;
-use App\Models\Admin\Master\Location;
-use App\Models\Admin\Master\Unit;
-use App\Models\Legal_Compliance\Legal_compliance_images;
-use App\Models\Legal_Compliance\Legal_Compliance_Master_Model;
-use App\Models\Legal_Compliance\Legal_Compliance_Model;
-use App\Models\Legal_Compliance\LegalApproval_log;
-use App\Models\Legal_Compliance\LegalEscalation_log;
-use App\Models\Legal_Compliance\StatusMain;
-use DataTables;
+use Illuminate\Support\Facades\Session;
 use Exception;
+use DataTables;
+use App\Models\Admin\Master\Unit;
 use Illuminate\Http\Request;
-
 use Illuminate\Support\Carbon;
+use App\Models\Admin\Master\Location;
+use App\Models\Admin\Master\Company;
+use App\Models\Admin\EmployeeManagement\EmployeeType;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Legal_Compliance\Legal_Compliance_Model;
+use App\Models\Legal_Compliance\Legal_Compliance_Master_Model;
+use Illuminate\Support\Facades\Validator;
+use Spatie\SimpleExcel\SimpleExcelWriter;
+use App\Models\Legal_Compliance\Legal_compliance_images;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use App\Models\Legal_Compliance\LegalEscalation_log;
+use App\Models\Legal_Compliance\LegalApproval_log;
+use App\Models\Admin\EmployeeManagement\Employee;
+
+use App\Models\Legal_Compliance\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
-use Spatie\SimpleExcel\SimpleExcelWriter;
+use App\Mail\Legal\LegalCaEmail;
+use App\Mail\Legal\LegalComplianceApproval;
+use App\Mail\Legal\CronLegalEmail;
+use App\Mail\Legal\LegalComplianceEmail;
+use App\Mail\Legal\LegalComplianceUpdateEmail;
+use App\Mail\Legal\LegalCaAssignEmail;
 
 
 class   LegalCompliance_Controller extends Controller
@@ -134,7 +134,7 @@ class   LegalCompliance_Controller extends Controller
             'end_date' => $request->get('end_date'),
             'month' => $request->get('month'),
             'opertional_status' => $request->get('opertional_status'),
-            'delete_url' => admin_url('legal_compliance/delete')
+            'delete_url' => admin_url('legal_compliance/delete') 
         );
         return view('legal_compliance.list', $data);
     }
@@ -148,7 +148,7 @@ class   LegalCompliance_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserName($user_id);
-           $Designation = getUserdesignation($user->designation_id);
+             $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $complianceType  = $this->typeof_compliance->select('haz_type_auto_id', 'haz_type_name')->where('haz_type_status', '1')->get();
             $data = array(
@@ -191,7 +191,7 @@ class   LegalCompliance_Controller extends Controller
                 $id = $this->legal_compliance->store();
                 $files = $request->file('useeafterfix');
                 if (!empty($files)) {
-                    $destinationPath = storage_path('app/public/legal_compliance/');
+                    $destinationPath = public_path('uploads/legal_compliance/');
                     if (!File::exists($destinationPath)) {
                         File::makeDirectory($destinationPath, 0777, true, true);
                     }
@@ -202,7 +202,7 @@ class   LegalCompliance_Controller extends Controller
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
                             $file->move($destinationPath, $fileName);
-                            $filePath = 'storage/legal_compliance/' . $fileName;
+                            $filePath = 'uploads/legal_compliance/' . $fileName;
                             $this->Legal_compliance_images->store_image((int) $id->atar_auto_id, $fileName, $fileExt, $fileSize, $filePath, $fileType);
                         }
                     }
@@ -330,7 +330,7 @@ class   LegalCompliance_Controller extends Controller
             }
             $userdataUpdate =  $this->legal_compliance->updatelegalcompliance($id);
             $files = $request->file('useeafterfix') ?? [];
-            $destinationPath = storage_path('app/public/legal_compliance/');
+            $destinationPath = public_path('uploads/legal_compliance/');
             $atar_att_ids = $request->atar_att_id ? array_map('decryptId', $request->atar_att_id) : [];
             $atar_file_paths = $request->atar_file_paths ?? [];
             foreach ($files as $index => $file) {
@@ -340,7 +340,7 @@ class   LegalCompliance_Controller extends Controller
                     $fileSize = $file->getSize();
                     $fileType = $file->getMimeType();
                     $file->move($destinationPath, $fileName);
-                    $filePath = 'storage/legal_compliance/' . $fileName;
+                    $filePath = 'uploads/legal_compliance/' . $fileName;
                     if (!empty($atar_file_paths[$index])) {
                         $atar_att_ids = $atar_file_paths[$index];
                         $this->Legal_compliance_images->updates($id, $atar_att_ids,   $fileName, $fileExt, $fileSize, $filePath, $fileType);
@@ -362,11 +362,11 @@ class   LegalCompliance_Controller extends Controller
                 // Notification
                 $notfid = $id;
                 $superAdmins = getMulEmpIds($Permission['view_supadmin']);
-                    $ads = getMulEmpIds($Permission['view_ad']);
-                    $allUsers = array_unique(array_merge(
-                        is_array($superAdmins) ? $superAdmins : [$superAdmins],
-                        is_array($ads) ? $ads : [$ads]
-                    ));
+                $ads = getMulEmpIds($Permission['view_ad']);
+                $allUsers = array_unique(array_merge(
+                    is_array($superAdmins) ? $superAdmins : [$superAdmins],
+                    is_array($ads) ? $ads : [$ads]
+                ));
                 $assignedUser = implode(',', $allUsers);
                 $officer_email = getUseremail($allUsers);
                 Mail::to($officer_email)->queue(new LegalComplianceUpdateEmail($details));
@@ -770,72 +770,72 @@ class   LegalCompliance_Controller extends Controller
 
     public function task_overdue_status_update()
     {
-    try {
-        $Permission = PERMIS;
-        $currentDate = todayDbdate();
-        $task_data = $this->legal_compliance
-            ->where('atar_hsse_date', '<',  $currentDate)
-            ->whereIn('atar_app_status', [4, 7])
-            ->where(function ($query) use ($currentDate) {
-                $query->whereNull('cron_sent_data')
-                      ->orWhere('cron_sent_data', '!=', $currentDate);
-            })
-            ->get();
-        if (!$task_data->isEmpty()) {
-            foreach ($task_data as $task) {
-                $taskDetails = [
-                    'atar_auto_id' => $task->atar_auto_id,
-                    'atar_id' => $task->atar_id,//LEG001
-                    'atar_comp_id' => $task->atar_comp_id,
-                    'atar_spec_loc_id' => $task->atar_spec_loc_id,
-                    'atar_loc_id' => $task->atar_loc_id,
-                    'atar_dept_id' => $task->atar_dept_id,
-                    'atar_hsse_id' => $task->atar_hsse_id,//formsubmited user id
-                    'atar_hsse_date' => $task->atar_hsse_date,
-                    'atar_assign_hod_id' => $task->atar_assign_hod_id,//assign
-                ];
-                $superAdmins = getMulEmpIds($Permission['view_supadmin']);
-                $ads = getMulEmpIds($Permission['view_ad']);
-                $allUsers = array_unique(array_merge(
-                    is_array($superAdmins) ? $superAdmins : [$superAdmins],
-                    is_array($ads) ? $ads : [$ads]
-                ));
-                $assignedUser = implode(',', $allUsers);
-                $officer_email = getUseremail($allUsers);
+        try {
+            $Permission = PERMIS;
+            $currentDate = todayDbdate();
+            $task_data = $this->legal_compliance
+                ->where('atar_hsse_date', '<',  $currentDate)
+                ->whereIn('atar_app_status', [4, 7])
+                ->where(function ($query) use ($currentDate) {
+                    $query->whereNull('cron_sent_data')
+                        ->orWhere('cron_sent_data', '!=', $currentDate);
+                })
+                ->get();
+            if (!$task_data->isEmpty()) {
+                foreach ($task_data as $task) {
+                    $taskDetails = [
+                        'atar_auto_id' => $task->atar_auto_id,
+                        'atar_id' => $task->atar_id,//LEG001
+                        'atar_comp_id' => $task->atar_comp_id,
+                        'atar_spec_loc_id' => $task->atar_spec_loc_id,
+                        'atar_loc_id' => $task->atar_loc_id,
+                        'atar_dept_id' => $task->atar_dept_id,
+                        'atar_hsse_id' => $task->atar_hsse_id,//formsubmited user id
+                        'atar_hsse_date' => $task->atar_hsse_date,
+                        'atar_assign_hod_id' => $task->atar_assign_hod_id,//assign
+                    ];
+                    $superAdmins = getMulEmpIds($Permission['view_supadmin']);
+                    $ads = getMulEmpIds($Permission['view_ad']);
+                    $allUsers = array_unique(array_merge(
+                        is_array($superAdmins) ? $superAdmins : [$superAdmins],
+                        is_array($ads) ? $ads : [$ads]
+                    ));
+                    $assignedUser = implode(',', $allUsers);
+                    $officer_email = getUseremail($allUsers);
 
-                // Send email
-                Mail::to($officer_email)->queue(new CronLegalEmail($taskDetails));
-                // Send notification
-                $message = 'The Legal Compliance is overdue. Please update the Renewel date.';
-                $img = asset('assets/images/notifcation.png');
-                $notificationData = [
-                    'notification_type' => 1,
-                    'module_type' => 3,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode([
-                        'title' => $message,
-                        'message' => 'An overdue Legal Compliance reported by ' . getUsername($task['atar_hsse_id']) . ' was assigned to ' . getUsername($task['atar_assign_hod_id']) . '. The previous Renewel date was ' . Displaydatetimeformat($task['atar_hsse_date']) . '. Please update the Renewel date or Reassign the Employees.',
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;'
-                    ]),
-                    'web_link' => admin_url('legal_compliance/view/' . encryptId($task->atar_auto_id)),
-                    'assigned_user' => $assignedUser,
-                    'created_by' => Auth::id(),
-                ];
-                notificationSave($notificationData);
-                $this->LegalEscalation_log->cronstore(
-                    $taskDetails,
-                    $officer_email,
-                );
-                $taskdataupdate = $this->legal_compliance->cronststus($taskDetails);
+                    // Send email
+                    Mail::to($officer_email)->queue(new CronLegalEmail($taskDetails));
+                    // Send notification
+                    $message = 'The Legal Compliance is overdue. Please update the Renewel date.';
+                    $img = asset('assets/images/notifcation.png');
+                    $notificationData = [
+                        'notification_type' => 1,
+                        'module_type' => 3,
+                        'notification_message' => $message,
+                        'mobile_notification' => json_encode([
+                            'title' => $message,
+                            'message' => 'An overdue Legal Compliance reported by ' . getUsername($task['atar_hsse_id']) . ' was assigned to ' . getUsername($task['atar_assign_hod_id']) . '. The previous Renewel date was ' . Displaydatetimeformat($task['atar_hsse_date']) . '. Please update the Renewel date or Reassign the Employees.',
+                            'icon' => $img,
+                            'module' => 1,
+                            'style' => 'font-size: 1rem;'
+                        ]),
+                        'web_link' => admin_url('legal_compliance/view/' . encryptId($task->atar_auto_id)),
+                        'assigned_user' => $assignedUser,
+                        'created_by' => Auth::id(),
+                    ];
+                    notificationSave($notificationData);
+                    $this->LegalEscalation_log->cronstore(
+                        $taskDetails,
+                        $officer_email,
+                    );
+                    $taskdataupdate = $this->legal_compliance->cronststus($taskDetails);
+                }
             }
+            Session::flash('success', 'Overdue Legal Compliance processed successfully!');
+        } catch (Exception $ex) {
+            report($ex);
+            Session::flash('error', 'Something went wrong. Please try again.');
         }
-        Session::flash('success', 'Overdue Legal Compliance processed successfully!');
-    } catch (Exception $ex) {
-        report($ex);
-        Session::flash('error', 'Something went wrong. Please try again.');
-    }
-    return redirect(admin_url('legal_compliance/view'));
+        return redirect(admin_url('legal_compliance/view'));
     }
 }

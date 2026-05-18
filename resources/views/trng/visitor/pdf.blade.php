@@ -55,7 +55,7 @@
         <td colspan="4" class="section-header">Reporter Details</td>
     </tr>
 
-    <tr>
+  <tr>
         <td class="label-cell">Reporter</td>
         <td class="value-cell">{{ getUsername($visitorData->vst_reporter_id) }}</td>
 
@@ -68,8 +68,6 @@
         <td colspan="3">{{ Displaydatetimeformat($visitorData->vst_report_datetime) }}</td>
     </tr>
 </table>
-
- <tbody>
 
 {{-- ================= OPERATING MANAGEMENT ================= --}}
 <table class="info-table">

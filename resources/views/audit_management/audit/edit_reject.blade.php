@@ -71,6 +71,7 @@
                                                 @csrf
                                                 <div class="row">
                                                     <div>
+                                                        
                                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                             <input type="hidden" name="audit_auto_id"
                                                                 value="{{ $audit_plan_data->audit_auto_id }}">

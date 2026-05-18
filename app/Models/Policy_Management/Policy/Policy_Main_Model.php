@@ -64,8 +64,25 @@ class Policy_Main_Model extends Model
         $query = $query->leftJoin(DEPT, POLI_MAIN . '.department_id', '=', DEPT . '.id');
         $query = $query->leftJoin(UNT, POLI_MAIN . '.unit_id', '=', UNT . '.id');
         $query = $query->leftJoin(POLI_TYP, POLI_MAIN . '.policy_type', '=', POLI_TYP . '.id');
+
         // Permission-based filters
         $today = date('Y-m-d');
+        // if (in_array((int)$user_type, $PolicyPermission['approve'], true)) {
+        //     $query->where(POLI_MAIN . '.status', '1');
+        // } elseif (in_array((int)$user_type, $PolicyPermission['view_supadmin'], true)) {
+
+        //     $query->where(POLI_MAIN . '.status', '1');
+        // } elseif (in_array((int)$user_type, $PolicyPermission['view_ad'], true)) {
+
+        //     $query->where(POLI_MAIN . '.status', '1');
+        //     $query->where(POLI_MAIN . '.company_id', $user_clid);
+        // } else {
+
+        //     $query->leftJoin(POLI_ASSIGN . ' as assign', 'assign.policy_name', '=', POLI_MAIN . '.id')
+        //         ->whereRaw("FIND_IN_SET(?, assign.employees)", [$userid])
+        //         ->whereDate('assign.end_date', '>=', $today);
+        // }
+
         if (in_array((int)$user_type, $PolicyPermission['approve'], true)) {
 
             // Approve → see all active
@@ -248,18 +265,6 @@ class Policy_Main_Model extends Model
         $query = $query->leftJoin(POLI_TYP, POLI_MAIN . '.policy_type', '=', POLI_TYP . '.id');
         $today = date('Y-m-d');
         // Permission-based filters
-        // if (in_array((int)$user_type, $PolicyPermission['approve'], true)) {
-        //     $query->where(POLI_MAIN . '.status', '1');
-        // } elseif (in_array((int)$user_type, $PolicyPermission['view_supadmin'], true)) {
-        //     $query->where(POLI_MAIN . '.status', '1');
-        // } elseif (in_array((int)$user_type, $PolicyPermission['view_ad'], true)) {
-        //     $query->where(POLI_MAIN . '.status', '1');
-        //     $query->where(POLI_MAIN . '.company_id', $user_clid);
-        // } else {
-        //     $query->leftJoin(POLI_ASSIGN . ' as assign', 'assign.policy_name', '=', POLI_MAIN . '.id')
-        //         ->whereRaw("FIND_IN_SET(?, assign.employees)", [$userid])
-        //         ->whereDate('assign.end_date', '>=', $today);
-        // }
         if (in_array((int)$user_type, $PolicyPermission['approve'], true)) {
 
             // Approve → see all active

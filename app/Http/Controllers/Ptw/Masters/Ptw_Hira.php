@@ -37,7 +37,7 @@ class Ptw_Hira extends Controller
     /*
      =========================
        LIST
-    =========================
+    ========================= 
     */
 
     public function index(Request $request)
@@ -97,9 +97,9 @@ class Ptw_Hira extends Controller
 
                     // Delete
                     if (CheckUserPermission('delete') || $userid == $row->ptw_reporter_id) {
-                        $btn .= '<a href="javascript:void(0);"
-                                    class="recordDelete1"
-                                    data-id="' . encryptId($row->id) . '"
+                        $btn .= '<a href="javascript:void(0);" 
+                                    class="recordDelete1" 
+                                    data-id="' . encryptId($row->id) . '" 
                                     title="Delete">
                                     <i class="fa-solid fa-trash text-danger"></i>
                                 </a>';
@@ -115,7 +115,7 @@ class Ptw_Hira extends Controller
                 ->make(true);
         }
 
-
+       
         $data = array(
             'delete_url' => admin_url('ptw/hira_delete'),
         );
@@ -173,7 +173,7 @@ class Ptw_Hira extends Controller
 
             /* =========================
            FILE UPLOAD (SINGLE FILE)
-        ========================= */
+           ========================= */
             $filePath = null;
 
             if ($request->hasFile('hira_image')) {
@@ -351,7 +351,7 @@ class Ptw_Hira extends Controller
                 'created_at'             => $ptw_hira->created_at,
                 'updated_at'             => $ptw_hira->updated_at,
             ];
-
+            
             // dd($officer_email);
             Mail::to($officer_email)->queue(new HiraApprovalLogEmail($details));
             $notificationMessage =
@@ -540,6 +540,9 @@ class Ptw_Hira extends Controller
     }
 
 
+    /* =========================
+       DELETE (TRASH)
+    ========================= */
     public function delete(Request $request)
     {
         try {
@@ -556,7 +559,7 @@ class Ptw_Hira extends Controller
         }
     }
 
-   public function ExportExcel()
+    public function ExportExcel()
 {
     $data = $this->ptw->exportdata();
 
@@ -596,10 +599,13 @@ class Ptw_Hira extends Controller
     public function exportPdf(Request $request)
     {
         try {
+
             $data = $this->ptw->exportdata();
+
             if ($data->isEmpty()) {
                 return back()->with('error', 'No data found');
             }
+
             $viewData = [
                 'header' => [
                     'S.No',
@@ -611,6 +617,7 @@ class Ptw_Hira extends Controller
                 'content'   => $data,
                 'pagetitle' => 'HIRA Report',
             ];
+
             $property = [
                 'tempDir'      => public_path('pdf/temp'),
                 'mode'         => 'c',
@@ -618,12 +625,19 @@ class Ptw_Hira extends Controller
                 'margin_right' => 10,
                 'margin_top'   => 10,
             ];
+
             $mpdf = new \Mpdf\Mpdf($property);
+
+            // Auto margin
             $mpdf->setAutoTopMargin = 'stretch';
+
+            // Watermark (optional but consistent)
             $mpdf->SetWatermarkText('NEOEHS', 0.2, 45);
             $mpdf->showWatermarkText = true;
+
             $html = view('ptw.master.hira.export_pdf', $viewData)->render();
             $mpdf->WriteHTML($html);
+
             $filename = 'HIRA_Master.pdf';
             $mpdf->Output($filename, 'D');
         } catch (\Exception $ex) {

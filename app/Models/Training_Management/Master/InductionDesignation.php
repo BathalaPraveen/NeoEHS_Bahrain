@@ -75,7 +75,6 @@ class InductionDesignation extends Model
         );
         return $this->where('id', $id)->update($update_data);
     }
-   
     public function exportdata()
     {
         try {
@@ -97,6 +96,7 @@ class InductionDesignation extends Model
             return collect([]);
         }
     }
+    
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(TRNG_EMP_DESIG_MAS));

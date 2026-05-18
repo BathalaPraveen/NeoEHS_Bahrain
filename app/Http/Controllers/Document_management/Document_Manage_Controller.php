@@ -190,7 +190,6 @@ class Document_Manage_Controller extends Controller
     public function Store(Request $request)
     {
         $Permission = DOCPERM;
-
         try {
             $rules = [
                 'cont_company' => 'required',
@@ -262,7 +261,7 @@ class Document_Manage_Controller extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => getUsername($details['document_reporter_id']) . ' has created a New Document on ' . displaydateformat($details['created_at']) . ' and
-                                Reported Date & Time' .
+                            Reported Date & Time' .
                                 Displaydatetimeformat($details['document_report_datetime']),
                             'icon' => $img,
                             'module' => 1,
@@ -272,7 +271,6 @@ class Document_Manage_Controller extends Controller
                         'assigned_user' => $assignedUser,
                         'created_by' => Auth::id(),
                     );
-                    // dd($notificationData);
                     notificationSave($notificationData);
                 }
                 Session::flash('success', 'Your data has been created successfully!');
@@ -301,7 +299,6 @@ class Document_Manage_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $Designation = getUserdesignation($user->designation_id);
-            // dd( $Designation);
             $data = array(
                 'documentData' => $documentData,
                 'companyList' => $companyList,
@@ -318,7 +315,7 @@ class Document_Manage_Controller extends Controller
             report($error->getMessage());
         }
     }
-     public function Update(Request $request)
+    public function Update(Request $request)
     {
         $Permission = DOCPERM;
         try {
@@ -523,7 +520,7 @@ class Document_Manage_Controller extends Controller
             report($ex);
         }
     }
-     public function saveApproveStatus(Request $request)
+    public function saveApproveStatus(Request $request)
     {
         $Permission = DOCPERM;
         $id = $request->document_auto_id;
@@ -569,7 +566,7 @@ class Document_Manage_Controller extends Controller
                     $message = 'Document Management has been "Approved" and "Closed" the Document';
                        $webLink = admin_url('manage_document/view/' . encryptId($notfid));
                 } else {
-
+                 
                      $assignedUsers = array($details['document_reporter_id']);
                     $message = 'Document Management has been "Rejected"';
                       $webLink = admin_url('manage_document/edit/' . encryptId($notfid));
@@ -589,7 +586,7 @@ class Document_Manage_Controller extends Controller
                         'module' => 1,
                         'style' => 'font-size: 1rem;',
                     ]),
-                    'web_link' => $webLink,
+                    'web_link' => $webLink, 
                     'assigned_user' =>implode(',',$assignedUsers),
                     'updated_by' => Auth::id(),
                 ];

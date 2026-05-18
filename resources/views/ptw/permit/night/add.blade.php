@@ -150,7 +150,7 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">PTW</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/night_work_permit_list') }}">Night Permit List</a></li>
+                            <li class="breadcrumb-item active">Night Permit List</li>
                             <li class="breadcrumb-item active" aria-current="page">Add Night Work Permit</li>
                         </ol>
                     </nav>
@@ -659,12 +659,12 @@
            $('#fromtime').on('change', function () {
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (to != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -673,17 +673,17 @@
                     }
                 }
             });
-
+ 
             $('#totime').on('change', function () {
-
+ 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
-
+ 
                 if (from != '') {
-
+ 
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
-
+ 
                     if (toTime < fromTime) {
                         $('.totime_error').text('Valid To time must be greater than Valid From time');
                         $('#totime').val('');
@@ -692,7 +692,7 @@
                     }
                 }
             });
-
+ 
             function convertToMinutes(time) {
                 var parts = time.split(':');
                 return parseInt(parts[0]) * 60 + parseInt(parts[1]);

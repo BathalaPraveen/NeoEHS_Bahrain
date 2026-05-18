@@ -2,49 +2,49 @@
 @section('title', 'Monthly Inspection')
 @section('pageurl', admin_url('monthly_inspection/list'))
 @section('content')
-<style>
-    .invalid-input {
-        border: 1px solid red;
-    }
+    <style>
+        .invalid-input {
+            border: 1px solid red;
+        }
 
-    span#useeafterfix\[\]-error {
-        padding: 86px;
-    }
+        span#useeafterfix\[\]-error {
+            padding: 86px;
+        }
 
-    .btn-info {
-        border-radius: 7px;
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
+        .btn-info {
+            border-radius: 7px;
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
 
-    .btn-info:hover {
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
+        .btn-info:hover {
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
 
-    .btn-info:focus {
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
+        .btn-info:focus {
+            color: white;
+            background-color: rgb(10, 108, 255);
+        }
 
-    /* Force jasny preview to stay inside card */
-    .fileinput-preview {
-        width: 100% !important;
-        height: 150px !important;
-        overflow: hidden !important;
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-    }
+        /* Force jasny preview to stay inside card */
+        .fileinput-preview {
+            width: 100% !important;
+            height: 150px !important;
+            overflow: hidden !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
 
-    .fileinput-preview img {
-        max-width: 100% !important;
-        max-height: 100% !important;
-        object-fit: cover !important;
-    }
+        .fileinput-preview img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            object-fit: cover !important;
+        }
 
-    /* Custom close button */
-    .btn-close-custom {
+        /* Custom close button */
+       .btn-close-custom {
         border: 1px solid #ced4da;
         background: #fff;
         color: #333;
@@ -55,8 +55,7 @@
         line-height: 28px;
         text-align: center;
         cursor: pointer;
-        margin-left: 10px;
-        /* gap from title */
+        margin-left: 10px; /* gap from title */
     }
 
     .btn-close-custom:hover {
@@ -65,337 +64,334 @@
         border-color: #dc3545;
     }
 
-    .modal-body {
-        position: relative;
-    }
+        .modal-body {
+    position: relative;
+}
 
-    /* ===== Evidence Upload Popup Design ===== */
+        /* ===== Evidence Upload Popup Design ===== */
 
-    .evidence-card {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        padding-top: 15px;
-        /* adjust as needed */
-    }
+       .evidence-card {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding-top: 15px; /* adjust as needed */
+        }
 
 
-    .evidence-card:hover {
-        border-color: #0d6efd;
-    }
+        .evidence-card:hover {
+            border-color: #0d6efd;
+        }
 
-    .evidence-preview {
-        height: 150px;
-        border-radius: 6px;
-        background: #f1f3f5;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
+        .evidence-preview {
+            height: 150px;
+            border-radius: 6px;
+            background: #f1f3f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
 
-    .evidence-preview img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
+        .evidence-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-    .empty-preview {
-        text-align: center;
-        color: #9e9e9e;
-    }
+        .empty-preview {
+            text-align: center;
+            color: #9e9e9e;
+        }
 
-    .empty-preview i {
-        font-size: 40px;
-        margin-bottom: 5px;
-    }
+        .empty-preview i {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
 
-    .evidence-footer {
-        margin-top: auto;
-    }
+        .evidence-footer {
+            margin-top: auto;
+        }
 
-    .image-upload {
-        display: flex;
-    }
+        .image-upload {
+            display: flex;
+        }
 
-    .evidence-footer .btn-file {
-        font-size: 12px;
-    }
+        .evidence-footer .btn-file {
+            font-size: 12px;
+        }
 
-    .delete-btn {
-        background: none;
-        border: none;
-        color: #dc3545;
-        font-size: 16px;
-        cursor: pointer;
-    }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #dc3545;
+            font-size: 16px;
+            cursor: pointer;
+        }
 
-    /* Modal title visibility */
-    .modal-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background-color: #2C4F82;
-        padding: 12px 16px;
-    }
+        /* Modal title visibility */
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #2C4F82;
+            padding: 12px 16px;
+        }
 
-    .modal-title {
-        color: #fff !important;
-        font-weight: 600;
-        margin: 0;
-        /* VERY IMPORTANT */
-    }
+       .modal-title {
+            color: #fff !important;
+            font-weight: 600;
+            margin: 0; /* VERY IMPORTANT */
+        }
 
-    /* Add More button style */
-    .add-more {
-        position: absolute;
-        right: 15px;
-        top: 12px;
-        font-weight: 500;
-    }
+        /* Add More button style */
+        .add-more {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            font-weight: 500;
+        }
 
-    .add-more i {
-        margin-right: 4px;
-    }
-</style>
-<div class="main-content app-content">
-    <div class="container-fluid">
-        <!--breadcrumb-->
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <div class="">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-0 p-0">
-                        <li class="breadcrumb-item">
-                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                        </li>
-                        <li class="breadcrumb-item">Inspection Management</li>
-                        <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">Inspection List</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Edit Inspection</li>
-                    </ol>
-                </nav>
+        .add-more i {
+            margin-right: 4px;
+        }
+    </style>
+    <div class="main-content app-content">
+        <div class="container-fluid">
+            <!--breadcrumb-->
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <div class="">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item">Inspection Management</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">Inspection List</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Edit Inspection</li>
+                        </ol>
+                    </nav>
+                </div>
+
             </div>
+            <div class="row">
+                <div class="col">
+                    <div class="card mainCard">
+                        <div class="card border-top border-0 border-4 border-primary">
 
-        </div>
-        <div class="row">
-            <div class="col">
-                <div class="card mainCard">
-                    <div class="card border-top border-0 border-4 border-primary">
+                            <div class="card-body">
+                                <div class="card-header">
+                                    <div class="d-lg-flex align-items-center gap-3">
 
-                        <div class="card-body">
-                            <div class="card-header">
-                                <div class="d-lg-flex align-items-center gap-3">
-
-                                    <div class="position-relative">
-                                        <h5 class="card-title">Edit Inspection</h5>
-                                    </div>
-                                    <div class="ms-auto">
-                                        <x-button-back
-                                            href="{{ admin_url('monthly_inspection/list') }}"></x-button-back>
+                                        <div class="position-relative">
+                                            <h5 class="card-title">Edit Inspection</h5>
+                                        </div>
+                                        <div class="ms-auto">
+                                            <x-button-back
+                                                href="{{ admin_url('monthly_inspection/list') }}"></x-button-back>
+                                        </div>
                                     </div>
                                 </div>
+                                <hr />
+                                <form id="inspectionedit" novalidate method="POST"
+                                    action="{{ admin_url('monthly_inspection/edit/submit') }}" autocomplete="off"
+                                    enctype="multipart/form-data" novalidate>
+                                    @csrf
+                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                        <div class="container-bg p-9">
+                                            <h5>Inspection Observer Details</h5>
+                                        </div>
+                                        <input type="hidden" name="id" id="id"
+                                            value="{{ encryptId($inspectionData->ins_auto_id) }}">
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">Inspection Observer</label>
+                                                <input type="text" readonly name="ins_reporter" id='ins_reporter'
+                                                    class="form-control"
+                                                    value="{{ getUsername($inspectionData->ins_reporter_id) }}">
+                                            </div>
+                                            <input type="hidden" name="ins_reporter_id" id="ins_reporter_id"
+                                                value="{{ $inspectionData->ins_reporter_id }}">
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">{{ __('common.des_name') }}</label>
+                                                <input type="text" readonly name="DES_NAME" id='DES_NAME'
+                                                    class="form-control"
+                                                    value="{{ getDesignationname($inspectionData->user_desgination_id) }}">
+                                            </div>
+                                            <input type="hidden" name="ins_reporter_desg_id" id="ins_reporter_desg_id"
+                                                value="{{ $inspectionData->ins_reporter_desg_id }}">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">Reported Date and Time</label>
+                                                <input type="text" readonly name="ins_report_datetime" id='ins_reporter'
+                                                    class="form-control"
+                                                    value="{{ Displaydatetimeformat($inspectionData->ins_report_datetime) }}">
+                                            </div>
+                                            <input type="hidden" name="insp_report_datetime" id="insp_report_datetime"
+                                                value="{{ $currentDateTime }}">
+                                        </div>
+                                    </div>
+                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                        <div class="container-bg p-9">
+                                            <h5>Operating Management Details</h5>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="hidden" name="cont_company" id="cont_company"
+                                                value="{{ encryptId($inspectionData->ins_comp_id) }}">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.company_name') }}</label>
+                                                <select name="cont_company" id="cont_company" class=" form-control select2"
+                                                    disabled style="width: 100%">
+                                                    <option value="">{{ __('common.select_comp') }}
+                                                    </option>
+                                                    @foreach ($companyList as $list)
+                                                        <option value="{{ encryptId($list->id) }}"
+                                                            @if ($inspectionData->ins_comp_id == $list->id) selected @endif>
+                                                            {{ $list->company_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                <span class="text-danger cont_company_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.loc_name') }}</label>
+                                                <select name="cont_location" id="cont_location"
+                                                    class=" form-control select2"disabled style="width: 100%">
+                                                    <option value="">{{ __('common.select_loc') }}
+                                                    </option>
+                                                </select>
+                                                <span class="text-danger cont_location_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" name="cont_location" id="cont_location"
+                                            value="{{ encryptId($inspectionData->ins_area_id) }}">
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.unit_name') }}</label>
+                                                <select name="cont_unit" id="cont_unit" class=" form-control select2"
+                                                    disabled style="width: 100%">
+                                                    <option value="">{{ __('common.select_unit') }}
+                                                    </option>
+                                                </select>
+                                                <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
+                                            </div>
+                                            <input type="hidden" name="cont_unit" id="cont_unit"
+                                                value="{{ encryptId($inspectionData->ins_building_id) }}">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                                <select name="cont_dept" id="cont_dept" disabled class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">{{ __('common.select_dept') }}
+                                                    </option>
+                                                </select>
+                                                <span class="text-danger cont_dept_error" style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">Project </label>
+                                                <select name="ins_project_id" disabled id="ins_project_id" disabled
+                                                    class="form-control select2" style="width: 100%">
+                                                    <option value="">Select Project</option>
+                                                     @foreach ($projectList as $project)
+                                                        <option value="{{ encryptId($project->id) }}"
+                                                            {{ isset($inspectionData) && $inspectionData->ins_project_id == $project->id ? 'selected' : '' }}>
+                                                            {{ $project->project_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <input type="hidden" name="ins_project_id" id="ins_project_id"
+                                                value="{{ $inspectionData->ins_project_id }}">
+                                        </div>
+                                    </div>
+                                    <div class="row g-3 border rounded m-2 p-2 pb-4">
+                                        <div class="container-bg p-9">
+                                            <h5>Inspection Details</h5>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">Category</label>
+                                                <select name="ins_cat_id" id="ins_cat_id" class=" form-control select2"
+                                                    style="width: 100%" disabled>
+                                                    <option value="">Select Category</option>
+                                                    @foreach ($inspection_category as $cat)
+                                                        <option value="{{ $cat->id }}"
+                                                            @if ($inspectionData->ins_cat_id == $cat->id) selected @endif>
+                                                            {{ $cat->category }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+
+                                                <input type="hidden" name="ins_epc_id"
+                                                    value="{{ $inspectionData->ins_cat_id }}">
+                                                <input type="hidden" name="ins_cat_id" id="ins_cat_id"
+                                                    value="{{ $inspectionData->ins_cat_id }}">
+                                                <span class="text-danger cont_company_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">Date of Inspection</label>
+                                                <input type="text" name="ins_date" id="ins_date"
+                                                    class="form-control"
+                                                    value="{{ Displaydateformat($inspectionData->ins_date) }}">
+                                                <span class="text-danger other_cert_start_date_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4"></div>
+                                        <div id="modalContainer"></div>
+                                        <div class="row m-t-10" id="subcategory_div" style="display: none">
+                                            <table class="table table-bordered">
+                                                <thead class="thead-light">
+                                                    <tr>
+                                                        <th>Sl. No.</th>
+                                                        <th>Items to be checked</th>
+                                                        <th><i class="fa fa-check text-success" aria-hidden="true"></i>
+                                                        </th>
+                                                        <th><i class="fa fa-times text-danger" aria-hidden="true"></i>
+                                                        </th>
+                                                        <th>Evidence</th>
+                                                        <th>Notes / Comments</th>
+                                                        <th>Send to Atar</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="subcategory_table">
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="row card-bottom d-flex">
+                                            <div class="col-12 mt-2 mb-3 text-center">
+                                                <hr>
+                                                <input type="hidden" name="action_type" id="action_type"
+                                                    value="1">
+                                                <x-button-submit class="submit" attr_sub="1"></x-button-submit>
+                                                <button type="button" id="drafted" attr_drft="0"
+                                                    class="btn btn-info">{{ __('common.draft') }}</button>
+                                            </div>
+                                        </div>
+                                </form>
                             </div>
-                            <hr />
-                            <form id="inspectionedit" novalidate method="POST"
-                                action="{{ admin_url('monthly_inspection/edit/submit') }}" autocomplete="off"
-                                enctype="multipart/form-data" novalidate>
-                                @csrf
-                                <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                    <div class="container-bg p-9">
-                                        <h5>Inspection Observer Details</h5>
-                                    </div>
-                                    <input type="hidden" name="id" id="id"
-                                        value="{{ encryptId($inspectionData->ins_auto_id) }}">
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label">Inspection Observer</label>
-                                            <input type="text" readonly name="ins_reporter" id='ins_reporter'
-                                                class="form-control"
-                                                value="{{ getUsername($inspectionData->ins_reporter_id) }}">
-                                        </div>
-                                        <input type="hidden" name="ins_reporter_id" id="ins_reporter_id"
-                                            value="{{ $inspectionData->ins_reporter_id }}">
-
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label">{{ __('common.des_name') }}</label>
-                                            <input type="text" readonly name="DES_NAME" id='DES_NAME'
-                                                class="form-control"
-                                                value="{{ getDesignationname($inspectionData->user_desgination_id) }}">
-                                        </div>
-                                        <input type="hidden" name="ins_reporter_desg_id" id="ins_reporter_desg_id"
-                                            value="{{ $inspectionData->ins_reporter_desg_id }}">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label">Reported Date and Time</label>
-                                            <input type="text" readonly name="ins_report_datetime" id='ins_reporter'
-                                                class="form-control"
-                                                value="{{ Displaydatetimeformat($inspectionData->ins_report_datetime) }}">
-                                        </div>
-                                        <input type="hidden" name="insp_report_datetime" id="insp_report_datetime"
-                                            value="{{ $currentDateTime }}">
-                                    </div>
-                                </div>
-                                <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                    <div class="container-bg p-9">
-                                        <h5>Operating Management Details</h5>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <input type="hidden" name="cont_company" id="cont_company"
-                                            value="{{ encryptId($inspectionData->ins_comp_id) }}">
-                                        <div class="form-group form-input">
-                                            <label class="form-label require">{{ __('common.company_name') }}</label>
-                                            <select name="cont_company" id="cont_company" class=" form-control select2"
-                                                disabled style="width: 100%">
-                                                <option value="">{{ __('common.select_comp') }}
-                                                </option>
-                                                @foreach ($companyList as $list)
-                                                <option value="{{ encryptId($list->id) }}"
-                                                    @if ($inspectionData->ins_comp_id == $list->id) selected @endif>
-                                                    {{ $list->company_name }}
-                                                </option>
-                                                @endforeach
-                                            </select>
-                                            <span class="text-danger cont_company_error"
-                                                style="font-size: 12px;"></span>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label require">{{ __('common.loc_name') }}</label>
-                                            <select name="cont_location" id="cont_location"
-                                                class=" form-control select2" disabled style="width: 100%">
-                                                <option value="">{{ __('common.select_loc') }}
-                                                </option>
-                                            </select>
-                                            <span class="text-danger cont_location_error"
-                                                style="font-size: 12px;"></span>
-                                        </div>
-                                    </div>
-                                    <input type="hidden" name="cont_location" id="cont_location"
-                                        value="{{ encryptId($inspectionData->ins_area_id) }}">
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label require">{{ __('common.unit_name') }}</label>
-                                            <select name="cont_unit" id="cont_unit" class=" form-control select2"
-                                                disabled style="width: 100%">
-                                                <option value="">{{ __('common.select_unit') }}
-                                                </option>
-                                            </select>
-                                            <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
-                                        </div>
-                                        <input type="hidden" name="cont_unit" id="cont_unit"
-                                            value="{{ encryptId($inspectionData->ins_building_id) }}">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label require">{{ __('common.dept_name') }}</label>
-                                            <select name="cont_dept" id="cont_dept" disabled class=" form-control select2"
-                                                style="width: 100%">
-                                                <option value="">{{ __('common.select_dept') }}
-                                                </option>
-                                            </select>
-                                            <span class="text-danger cont_dept_error" style="font-size: 12px;"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label require">Project</label>
-                                            <select name="ins_project_id" id="ins_project_id" disabled
-                                                class="form-control select2" style="width: 100%">
-
-                                                <option value="">Select Project</option>
-                                                @foreach ($projectList as $project)
-                                                <option value="{{ encryptId($project->id) }}"
-                                                    {{ isset($inspectionData) && $inspectionData->ins_project_id == $project->id ? 'selected' : '' }}>
-                                                    {{ $project->project_name }}
-                                                </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <input type="hidden" name="ins_project_id" id="ins_project_id"
-                                            value="{{ $inspectionData->ins_project_id }}">
-                                    </div>
-                                </div>
-                                <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                    <div class="container-bg p-9">
-                                        <h5>Inspection Details</h5>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label require">Category</label>
-                                            <select name="ins_cat_id" id="ins_cat_id" class=" form-control select2"
-                                                style="width: 100%" disabled>
-                                                <option value="">Select Category</option>
-                                                @foreach ($inspection_category as $cat)
-                                                <option value="{{ $cat->id }}"
-                                                    @if ($inspectionData->ins_cat_id == $cat->id) selected @endif>
-                                                    {{ $cat->category }}
-                                                </option>
-                                                @endforeach
-                                            </select>
-
-                                            <input type="hidden" name="ins_epc_id"
-                                                value="{{ $inspectionData->ins_cat_id }}">
-                                            <input type="hidden" name="ins_cat_id" id="ins_cat_id"
-                                                value="{{ $inspectionData->ins_cat_id }}">
-                                            <span class="text-danger cont_company_error"
-                                                style="font-size: 12px;"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group form-input">
-                                            <label class="form-label require">Date of Inspection</label>
-                                            <input type="text" name="ins_date" id="ins_date"
-                                                class="form-control"
-                                                value="{{ !empty($inspectionData->ins_date) && $inspectionData->ins_date != '0000-00-00' ? Displaydateformat($inspectionData->ins_date) : '' }}">
-                                            <span class="text-danger other_cert_start_date_error"
-                                                style="font-size: 12px;"></span>
-                                        </div>
-                                    </div>
-
-                                    <div class="mb-4"></div>
-                                    <div id="modalContainer"></div>
-                                    <div class="row m-t-10" id="subcategory_div" style="display: none">
-                                        <table class="table table-bordered">
-                                            <thead class="thead-light">
-                                                <tr>
-                                                    <th>Sl. No.</th>
-                                                    <th>Items to be checked</th>
-                                                    <th><i class="fa fa-check text-success" aria-hidden="true"></i>
-                                                    </th>
-                                                    <th><i class="fa fa-times text-danger" aria-hidden="true"></i>
-                                                    </th>
-                                                    <th>Evidence</th>
-                                                    <th>Notes / Comments</th>
-                                                    <th>Send to Atar</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="subcategory_table">
-
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="row card-bottom d-flex">
-                                        <div class="col-12 mt-2 mb-3 text-center">
-                                            <hr>
-                                            <input type="hidden" name="action_type" id="action_type"
-                                                value="1">
-                                            <x-button-submit class="submit" attr_sub="1"></x-button-submit>
-                                            <button type="button" id="drafted" attr_drft="0"
-                                                class="btn btn-info submit-buttons">{{ __('common.draft') }}</button>
-                                        </div>
-                                    </div>
-                            </form>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 @stop
 @push('script')
 <script type="text/javascript" nonce="projectcab">

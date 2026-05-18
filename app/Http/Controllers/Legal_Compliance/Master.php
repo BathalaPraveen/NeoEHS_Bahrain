@@ -203,8 +203,7 @@ class Master extends Controller
             report($ex);
         }
     }
-
-    public function Uniquecheck(Request $request)
+     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $typeof_compliance = $request->typeof_compliance;

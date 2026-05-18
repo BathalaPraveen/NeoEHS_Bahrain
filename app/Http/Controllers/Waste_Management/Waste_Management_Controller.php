@@ -99,7 +99,7 @@ class Waste_Management_Controller extends Controller
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $category = $this->category->select('was_main_cat_id', 'was_main_cat_name')->where('was_main_cat_status', '1')->get();
         $vendor_name = $this->vendor->select('vendor_auto_id', 'vendor_name')->where('vendor_status', 'Y')->get();
-        $employeeList  = $this->employee->getEmployeesByRole();
+        $employeeList  =  $this->employee->getEmployeesByRole();
         $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
         $user_id = Auth::id();
         $data = array(
@@ -193,7 +193,7 @@ class Waste_Management_Controller extends Controller
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $category = $this->category->select('was_main_cat_id', 'was_main_cat_name')->where('was_main_cat_status', '1')->get();
-        $employeeList  =  $this->employee->getEmployeesByRole();
+        $employeeList  = $this->employee->getEmployeesByRole();
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,

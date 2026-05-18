@@ -69,7 +69,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title"> Edit HSE Training</h5>
+                                        <h5 class="card-title"> Edit HSE Training/h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/training/list') }}"></x-button-back>
@@ -454,7 +454,7 @@
             e.preventDefault();
             location.reload();
         });
-     
+        
     });
     $(document).ready(function() {
 
@@ -859,7 +859,7 @@
 
                     faculty_name: {
                         required: true,
-                        minlength: 3
+                        minlength: 5
                     },
                     "empunit[]": {
                         required: true
@@ -898,7 +898,7 @@
 
                     tr_venue_desc: {
                         required: "Enter Venue",
-                        minlength: "Minimum 3 characters"
+                        minlength: "Minimum 5 characters"
 
                     },
                     "empunit[]": "Select at least one Unit",
@@ -912,7 +912,6 @@
             validator.settings.messages = messages;
 
             if (!isDraft) {
-
                 $('.visitor-wrapper tr.visitor-row input[name^="vst_name"]').each(function() {
                     $(this).rules("add", {
                         required: true,
@@ -948,6 +947,12 @@
                 showSwal(this, document.getElementById('trainingedit'));
             }
         });
+
+
+
+
+
+
 
     });
 </script>

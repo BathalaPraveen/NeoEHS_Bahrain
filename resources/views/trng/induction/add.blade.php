@@ -534,6 +534,7 @@
             if ($('#hseadd').data('validator')) {
                 $('#hseadd').validate().destroy();
             }
+           
 
             var validator = $('#hseadd').validate({
                 ignore: [],
@@ -620,7 +621,7 @@
 
                     faculty_name: {
                         required: true,
-                        minlength: 3
+                        minlength: 5
                     },
                     "empunit[]": {
                         required: true
@@ -723,7 +724,6 @@
             if ($("#hseadd").valid()) {
                 $("#action_type").val(1);
                 showSwal(this, document.getElementById('hseadd'));
-
             }
         });
 

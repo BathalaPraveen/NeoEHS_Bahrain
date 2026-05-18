@@ -118,11 +118,6 @@
                                                 </select>
                                             </div>
 
-
-
-
-
-
                                             <div class="col-md-12 mt-2">
                                                 <x-button-search class="me-2"></x-button-search>
                                                 <x-button-reset class=""></x-button-reset>
@@ -305,6 +300,9 @@
                     d.dashboard_status = "{{ request('dashboard_status') }}";
                     d.dashboard_month = "{{ request('month') }}";
                     d.draft = "{{ request('draft') }}";
+
+
+
                 }
             },
             columns: [{
@@ -332,6 +330,7 @@
                     data: 'department_name',
                     name: 'department_name',
                 },
+
                 {
                     data: 'vst_start_date',
                     name: 'vst_start_date',
@@ -500,27 +499,28 @@
             $('#end_date').datepicker('update', '');
 
             table.draw();
-        });
+        });    
     });
+
       $(document).ready(function () {
         $('.start_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
+ 
             $('.end_date').datepicker('setStartDate', e.date);
         });
-
+ 
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
+ 
             $('.start_date').datepicker('setEndDate', e.date);
         });
-
+ 
     });
 </script>
 @endpush

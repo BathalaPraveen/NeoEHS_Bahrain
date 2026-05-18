@@ -120,6 +120,7 @@ class Investigation extends Controller
             if ($request->ajax()) {
                 try {
                     $data =  $this->investigation->list();
+
                     // dd($data);
 
                     $datatables = Datatables::of($data['data'])
@@ -173,7 +174,6 @@ class Investigation extends Controller
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date', 'status_text', 'event_datetime'])
@@ -449,7 +449,7 @@ class Investigation extends Controller
             $user = Auth::user();
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user->designation_id);
-            $Desig_id =$user->designation_id;
+            $Desig_id = $user->designation_id;
             $incident_investigation_id = decryptId($request->incident_investigation_id);
             $investigation_data = $this->investigation->find($incident_investigation_id);
             $incident_id = $investigation_data->incident_notify_id;
@@ -478,7 +478,6 @@ class Investigation extends Controller
                 'Empdetailswithdept' => $Empdetailswithdept,
                 'Empdepthead' => $Empdepthead,
             );
-
             return view('admin.incident.investigation.investigate', $data);
         } catch (Exception $ex) {
             dd($ex);
@@ -495,8 +494,8 @@ class Investigation extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
-            $Designation = getUserdesignation($user_id);
-            $Desig_id = getdesignationid($user_id);
+            $Designation = getUserdesignation($user->designation_id);
+            $Desig_id = $user->designation_id;
 
             $incident_investigation_id = decryptId($request->incident_investigation_id);
             $investigation_data = $this->investigation->find($incident_investigation_id);
@@ -505,7 +504,6 @@ class Investigation extends Controller
             $investigation_emp = $this->inv_tem->getempdetails($incident_investigation_id);
             $inc_class = $this->inc_class->select('classfication_mst_id', 'classfication_name')->get()->toArray();
             $employee  = $this->employee->emp_with_des($inc_nodif_data->company_id);
-
 
             $details['IncidentInvestigationData'] = $this->investigation->find($incident_investigation_id);
             $details['superiorAllDetails'] = $this->ins_sup->getempdetails($incident_investigation_id);
@@ -523,7 +521,6 @@ class Investigation extends Controller
             $Empdepthead  = $this->employee->emp_depthead($inc_nodif_data->company_id);
             $details['injempDetails'] = $this->invest_emp_det->getempdetails($incident_investigation_id);
             $details['injcontDetails'] = $this->invest_con_det->getempdetails($incident_investigation_id);
-            // dd($details['injempDetails']);
             $IncidentPermission = INCPERM;
             $user_type = $user->role;
 
@@ -606,6 +603,7 @@ class Investigation extends Controller
     public function investSave(Request $request)
     {
         try {
+
             $incident_id = $request->input('incident_id');
             $result = array();
             $result['inc_authority_involved'] = $request->input('authorityInvol') ?? null;
@@ -1059,7 +1057,6 @@ class Investigation extends Controller
     public function investUpdate(Request $request)
     {
         try {
-            // dd($request->input('SUMBIT_PROCESS'));
             $incident_id = $request->input('incident_id');
             $result = array();
             $result['inc_authority_involved'] = $request->input('authorityInvol') ?? null;
@@ -1510,7 +1507,7 @@ class Investigation extends Controller
                 Mail::to($officer_email)->queue(new InvestigationUpdateEmail($details));
                 $investigation_id = $notifyDetail->incident_investigation_id;
                 $message = 'Investigation has been Updated and waiting for reviewer approval';
-                 $img = asset('assets/images/notifcation.png');
+                $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
                     'module_type' => 8,

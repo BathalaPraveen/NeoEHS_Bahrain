@@ -116,7 +116,7 @@ $totalColumns = count($displayYears) + 1;
         <tr>
             <th>PARTICULARS (tCO₂e)</th>
             @foreach($displayYears as $year)
-    <th>FY {{ $filters['year'] }}-{{ $filters['year'] + 1 }}</th>
+            <th>FY {{ $filters['year'] }}-{{ $filters['year'] + 1 }}</th>
             @endforeach
         </tr>
     </thead>

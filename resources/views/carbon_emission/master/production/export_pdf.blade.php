@@ -29,7 +29,7 @@
                             {{ $value->location }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{ $value->year }}
+                            {{ getFinancialYear($value->year) }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->production }}

@@ -311,7 +311,7 @@ class Project_Task extends Controller
                 $assigned_user = $assigned_user = $getCaData['assigned_to'] ;
                 $assigned_user_email = [
                     $getCaData['assigned_to']
-
+                   
                 ];
             } else {
                 $message = 'CA rejected. Details are as follows:';

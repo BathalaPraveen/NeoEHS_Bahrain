@@ -16,6 +16,9 @@
             opacity: 1;
         }
 
+        span#useeafterfix\[\]-error {
+            padding: 86px;
+        }
 
         .btn-info,
         .btn-success,
@@ -348,7 +351,7 @@
                                                             </div>
                                                         @endif
                                                     </div>
-                                                      @if ($approvelog->count() > 0)
+                                                       @if ($approvelog->count() > 0)
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
                                                                 <b>Approval Details</b>
@@ -515,9 +518,6 @@
                                                             </div>
                                                         </div>
                                                     @endif
-
-
-
                                                 </div>
                                             </div>
                                         </div>
@@ -541,7 +541,6 @@
                 rules: {
                     approve_des: {
                         required: true,
-                        required: true,
                         minlength: 3,
                         maxlength: 255,
                         normalizer: function(value) {
@@ -552,8 +551,8 @@
                 messages: {
                     approve_des: {
                         required: "Reason is required",
-                        minlength: "{{ __('Reason must be at least 3 characters') }}",
-                        maxlength: "{{ __('Reason must not exceed 255 characters') }}"
+                        minlength: "{{ __('Remarks must be at least 3 characters') }}",
+                        maxlength: "{{ __('Remarks must not exceed 255 characters') }}"
                     },
                 },
                 errorElement: 'span',

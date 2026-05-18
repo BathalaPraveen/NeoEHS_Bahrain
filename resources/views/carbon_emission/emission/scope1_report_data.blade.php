@@ -99,11 +99,24 @@
     border: none;
     transition: 0.3s;
     background: #ffffff;
+    color: #212529 !important;
+}
+
+/* Fix only text */
+.report-card h6,
+.report-card small {
+    color: #212529 !important;
+}
+
+/* Optional better gray */
+.report-card small {
+    color: #6c757d !important;
 }
 
 .report-card:hover {
     transform: translateY(-5px);
 }
+
 
 .icon-box {
     width: 50px;

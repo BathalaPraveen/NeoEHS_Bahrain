@@ -711,6 +711,8 @@ class Meeting_Controller extends Controller
     }
 
 
+
+
     public function task_store(Request $request)
     {
         try {
@@ -833,7 +835,7 @@ class Meeting_Controller extends Controller
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $ListSatus  = $this->task_status->select('status_id', 'status_text')->get();
-            $employeeList  = $this->employee->getEmployeesByRole();
+            $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
             $data = array(
                 'companyList' => $companyList,
                 'unitList' => $unitList,
@@ -871,7 +873,7 @@ class Meeting_Controller extends Controller
         $Designation = getUserdesignation($user_type);
         $Designation = getUserdesignation($user_id);
         $taskEditData = $this->task_meeting->select('*')->where('status', '1')->where('task_id', $id)->get();
-        $allemployee = $this->employee->getEmployeesByRole();
+        $allemployee = $this->employee->select('user_id', 'emp_name')->where('status', 2)->get();
         $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
         $data = [
             'taskData' => $taskData,
@@ -892,7 +894,7 @@ class Meeting_Controller extends Controller
 
         return view('meeting_task.view', $data);
     }
-  public function actionTaken(Request $request)
+    public function actionTaken(Request $request)
     {
         $id = $request->task_id;
         try {
@@ -942,7 +944,7 @@ class Meeting_Controller extends Controller
             }, $approver);
             $notfid = $taskCaData['task_id'];
             $assigned_user = implode(',', $ids);
-            $message = 'Waiting for Approval, details are as follows :';
+            $message = 'Waiting for Approver Approval, details are as follows :';
             $img = asset('assets/images/notifcation.png');
             $assignedUsers = array_unique(array_merge($ids));
             $officer_email = getUseremail($assignedUsers);
@@ -960,7 +962,7 @@ class Meeting_Controller extends Controller
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
                     'message' => getUsername($taskCaData['task_reporter_id']) . ' has been assigned CA to ' . getEmpUsername($taskCaData['assigned_to']) . ' and Target Date to complete CA ' .
-                        Displaydatetimeformat($taskCaData['target_date']) . ' Waiting for Approval',
+                        Displaydatetimeformat($taskCaData['target_date']) . ' Waiting for Approver Approval',
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'

@@ -253,7 +253,7 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            pattern: /^[a-zA-Z]{3}[a-zA-Z\s\-_'"/()]*$/,
                             remote: {
                                 url: "{{ admin_url('carbon/country/unique')}}",
                                 type: 'post',
@@ -269,7 +269,7 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            pattern: /^[a-zA-Z]{3}[a-zA-Z\s\-_'"/()]*$/,
                             remote: {
                                 url: "{{ admin_url('carbon/country/unique')}}",
                                 type: 'post',

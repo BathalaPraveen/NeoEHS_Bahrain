@@ -50,7 +50,7 @@
                         </li>
                         <li class="breadcrumb-item" aria-current="page">Training Management</li>
                         <li class="breadcrumb-item" aria-current="page">Visitor Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">Induction Add</li>
+                        <li class="breadcrumb-item active" aria-current="page">Add Visitor Induction</li>
                     </ol>
                 </nav>
             </div>
@@ -67,7 +67,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Induction Add</h5>
+                                        <h5 class="card-title">Add Visitor Induction</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/visitor/list') }}"></x-button-back>
@@ -544,6 +544,7 @@
                 $('#visitoradd').validate().destroy();
             }
 
+
             var validator = $('#visitoradd').validate({
                 ignore: [],
                 errorElement: 'span',
@@ -632,7 +633,7 @@
                 Object.assign(messages, {
                     vst_conducted_by: {
                         required: "Enter Induction Conducted By",
-                        minlength: "Minimum 3 characters",
+                        minlength: "Minimum 3 characters"
 
                     },
                     start_date: {
@@ -649,12 +650,15 @@
                     },
                     vst_venue_desc: {
                         required: "Enter Venue Description",
-                        minlength: "Minimum 3 characters",
+                        minlength: "Minimum 3 characters"
+
 
                     },
                     vst_induction_desc: {
                         required: "Enter Induction Description",
                         minlength: "Minimum 3 characters",
+
+
                     }
                 });
             }
@@ -663,6 +667,7 @@
             validator.settings.messages = messages;
 
             if (!isDraft) {
+
                 $('input[name^="vst_name"]').each(function() {
                     $(this).rules("add", {
                         required: true,
@@ -672,10 +677,12 @@
                         },
                         messages: {
                             required: "Visitor Name is required",
-                            minlength: "Minimum 3 characters",
+                            minlength: "Minimum 3 characters"
                         }
                     });
                 });
+
+
 
                 $('input[name^="signatureUploaded"]').each(function() {
 
@@ -721,7 +728,7 @@
                                 return $.trim(value);
                             },
                             messages: {
-                                required: "Enter Remarks",
+                                required: "Enter Remarks"
                             }
                         });
                     }

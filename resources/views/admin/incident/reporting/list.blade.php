@@ -28,11 +28,10 @@
                         <div class="d-lg-flex align-items-center gap-3">
                             <h5 class="card-title">Incident Reporting List</h5>
                             <div class="ms-auto">
-
-                                  <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
+                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('incident/reporting/add') }}" dataId=""
                                     class=""></x-button-add>
-
+                               
                             </div>
                         </div>
                     </div>
@@ -477,7 +476,7 @@ $(function () {
                     table.draw();
                 }, 150);
             });
-
+            
         });
 
     $(document).on('click', '#searchform', function () {
@@ -489,26 +488,26 @@ $(function () {
         $('.datatable-list').DataTable().draw();
     });
 
-    $(document).ready(function () {
-        $('.start_date').datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
+        $(document).ready(function () {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
 
-            $('.end_date').datepicker('setStartDate', e.date);
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function (e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
         });
-
-        $('.end_date').datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
-
-            $('.start_date').datepicker('setEndDate', e.date);
-        });
-
-    });
 
 });
 </script>

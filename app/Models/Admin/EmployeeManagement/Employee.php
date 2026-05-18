@@ -57,6 +57,7 @@ class Employee extends Model
         'trash' => 'NO',
     ];
 
+    
     public function list()
     {
         $request = request();
@@ -457,77 +458,7 @@ class Employee extends Model
         echo $output;
         exit();
     }
-    // public function emp_with_des()
-    // {
-    //     $employee = DB::table(MAS_EMP . ' as e')
-    //         ->join(DES . ' as d', 'e.designation', '=', 'd.id')
-    //         ->select(
-    //             'e.id',
-    //             'e.user_id',
-    //             'e.emp_name',
-    //             'e.emp_id',
-    //             'e.mobile_no',
-    //             'd.id as designation_id',
-    //             'd.designation_name',
-    //             'e.user_role'
-    //         )
-    //         ->where('e.status', 2)
-    //         ->get();
-
-    //     return $employee;
-    // }
-    // public function emp_with_dept()
-    // {
-    //     $employeedept = DB::table(MAS_EMP . ' as e')
-    //         ->join(DEPT . ' as d', 'e.department', '=', 'd.id')
-    //         ->join(DES . ' as des', 'e.designation', '=', 'des.id')
-    //         ->select(
-    //             'e.id',
-    //             'e.user_id',
-    //             'e.emp_name',
-    //             'e.emp_id',
-    //             'd.id as department_id',
-    //             'd.department_name',
-    //             'des.id as designation_id',
-    //             'des.designation_name'
-    //         )
-    //         ->where('e.status', 2)
-    //         ->get();
-
-    //     return $employeedept;
-    // }
-    // public function emp_depthead()
-    // {
-    //     $dept_head_role = ROLE_DEPT_HEAD;
-    //     // dd($dept_head_role);
-    //     $employee = DB::table(MAS_EMP . ' as e')
-    //         ->join(DEPT . ' as dept', 'e.department', '=', 'dept.id')
-    //         ->select(
-    //             'e.id',
-    //             'e.user_id',
-    //             'e.emp_name',
-    //             'e.emp_id',
-    //             'dept.id as department_id',
-    //             'dept.department_name',
-    //             'e.user_role'
-    //         )
-    //         ->where('e.status', 2)
-    //         ->where('e.user_role', $dept_head_role)
-    //         ->groupBy([
-    //             'e.id',
-    //             'e.user_id',
-    //             'e.emp_name',
-    //             'e.emp_id',
-    //             'dept.id',
-    //             'dept.department_name',
-    //             'e.user_role'
-    //         ])
-    //         ->get();
-    //     // dd($employee);
-    //     return $employee;
-    // }
-
-       public function emp_with_des($company_id = null)
+    public function emp_with_des($company_id = null)
 {
     $ROLE_SUPERADMIN = ROLE_SUPERADMIN;
     $ROLE_ADMIN = ROLE_ADMIN;
@@ -582,7 +513,7 @@ class Employee extends Model
 
     return $employeedept;
 }
-
+  
        public function emp_depthead($company_id = null)
 {
     $dept_head_role = ROLE_DEPT_HEAD;
@@ -613,31 +544,6 @@ class Employee extends Model
     $employee = $query->get();
 
     return $employee;
-}
-
-
-
-
-
-public static function getEmployeesByRole()
-{
-    $ROLE_SUPERADMIN = ROLE_SUPERADMIN;
-    $ROLE_ADMIN = ROLE_ADMIN;
-
-    $userRole = Auth::user()->role;
-    $user = Auth::user();
-    $company_id = $user->company_id;
-
-    $query = DB::table(MAS_EMP)
-    ->select('user_id', 'emp_name','user_role')
-        ->where('status', '2');
-
-    // If NOT admin or superadmin → restrict by company
-    if (!in_array($userRole, [$ROLE_SUPERADMIN, $ROLE_ADMIN])) {
-        $query->where('company', $company_id);
-    }
-
-    return $query->orderBy('emp_name','DESC')->get();
 }
     public function getEmployeefulldata()
     {
@@ -687,6 +593,26 @@ public static function getEmployeesByRole()
     }
 
 
+public static function getEmployeesByRole()
+{
+    $ROLE_SUPERADMIN = ROLE_SUPERADMIN;
+    $ROLE_ADMIN = ROLE_ADMIN;
+
+    $userRole = Auth::user()->role;
+    $user = Auth::user();
+    $company_id = $user->company_id;
+
+    $query = DB::table(MAS_EMP)
+    ->select('user_id', 'emp_name','user_role')
+        ->where('status', '2');
+
+    // If NOT admin or superadmin → restrict by company
+    if (!in_array($userRole, [$ROLE_SUPERADMIN, $ROLE_ADMIN])) {
+        $query->where('company', $company_id);
+    }
+
+    return $query->orderBy('emp_name','DESC')->get();
+}
 
     protected static function booted()
     {

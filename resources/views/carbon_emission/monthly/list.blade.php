@@ -223,6 +223,9 @@
 function getstateDetailss(country_id) {
     var country = country_id;
 
+   function getstateDetailss(country_id) {
+    var country = country_id;
+
     if (country) {
         $.ajax({
             url: "{{ admin_url('carbon/location/ajax-list') }}/" + country + "/0",

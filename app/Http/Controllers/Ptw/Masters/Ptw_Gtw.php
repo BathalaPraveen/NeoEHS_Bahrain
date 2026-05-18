@@ -194,7 +194,7 @@ public function edit($id)
             $filename = "Gwp_Master.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-
+     
             report($ex);
         }
     }

@@ -247,6 +247,7 @@ class Policy_Assign_Controller extends Controller
     {
         try {
             $id = decryptId($request->id);
+           
             $AssignPolicyData  = $this->polyassign->select('*')->where('status', '1')
             ->where('assign_auto_id', $id)
             ->first();

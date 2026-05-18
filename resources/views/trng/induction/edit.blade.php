@@ -351,6 +351,8 @@
             e.preventDefault();
             location.reload();
         });
+
+
     });
     $(document).ready(function() {
 
@@ -358,8 +360,8 @@
             autoclose: true,
             donetext: 'Done',
             afterDone: function() {
-                $('#trainingedit').validate().element('#start_time');
-                $('#trainingedit').validate().element('#end_time');
+                $('#hseadd').validate().element('#start_time');
+                $('#hseadd').validate().element('#end_time');
             }
         });
 
@@ -408,7 +410,6 @@
 
 
     });
-
 
     $(document).ready(function() {
 
@@ -598,7 +599,8 @@
             if ($('#hseadd').data('validator')) {
                 $('#hseadd').validate().destroy();
             }
-              
+         
+
 
             var validator = $('#hseadd').validate({
                 ignore: [],
@@ -678,7 +680,7 @@
                     },
                     tr_venue_desc: {
                         required: true,
-                        minlength: 5,
+                        minlength: 3,
                       normalizer: function(value) {
                             return $.trim(value);
                         },
@@ -686,7 +688,7 @@
 
                     faculty_name: {
                         required: true,
-                        minlength: 5
+                        minlength: 3
                     },
                     "empunit[]": {
                         required: true
@@ -727,8 +729,6 @@
                     tr_venue_desc: {
                         required: "Enter Venue",
                         minlength: "Minimum 3 characters"
-
-
 
                     },
                     "empunit[]": "Select at least one Unit",

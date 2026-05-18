@@ -76,7 +76,6 @@
         </tr>
     </table>
 
-
     {{-- ================= OPERATING MANAGEMENT DETAILS ================= --}}
     <table class="info-table">
         <tr>

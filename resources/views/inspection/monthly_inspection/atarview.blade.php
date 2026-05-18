@@ -82,7 +82,7 @@
                             }
                         }
                     @endphp
-
+                  
                         <div class="card mainCard">
                             <div class="card border-top border-0 border-4 border-primary">
 
@@ -102,7 +102,7 @@
                                     <hr />
 
                                       <form method="POST" id="observationView" action="{{ admin_url($url) }}" enctype="multipart/form-data">
-                        @csrf
+                                    @csrf
                                     <div class="col-12">
                                         <div class="card p-3">
                                             <div class="container-bg p-9">
@@ -184,8 +184,8 @@
                                                             <td style="width: 20%; text-align: left;"><b>Project</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
-                                                                 {{ isset($insAtarData->insp_project_id) ? getProject($insAtarData->insp_project_id) : '-' }}
-
+                                                                {{-- {{ $insAtarData->insp_project_id }} --}}
+                                                                  {{ isset($insAtarData->insp_project_id) ? getProject($insAtarData->insp_project_id) : '-' }}
                                                             </td>
                                                             <td style="width: 20%; text-align: left;"><b>Category</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
@@ -201,7 +201,6 @@
                                                             <td style="width: 25%; text-align: left;" colspan="4">
                                                                 {{ Displaydateformat($insAtarData->insp_date) }}
                                                             </td>
-
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -342,7 +341,7 @@
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ strip_tags($esclog->fk_insp_supervisor_desc) }}
                                                                 </td>
-                                                                 <td style="width: 20%; text-align: left;"><b>Risk Rating</b></td>
+                                                                  <td style="width: 20%; text-align: left;"><b>Risk Rating</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                    {{ $risk_ratingdropdown[$esclog->insp_supervisor_risk_id] ?? '' }}
@@ -551,7 +550,7 @@
                                 @if ($getObsApproval->isNotEmpty())
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Approval Log Details</h5>
+                                            <h5> Approval Log Details</h5>
                                         </div>
                                         @foreach ($getObsApproval as $approval)
                                             <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
@@ -632,10 +631,13 @@
                                     </div>
                                 @endif
                                 @if (
-                                    ($insAtarData->insp_app_status == 4 || $insAtarData->insp_app_status == 7) &&
-                                        (in_array((int) $user_type, $Permission['view_ad']) ||
+                                        in_array($insAtarData->insp_app_status, [4, 7]) &&
+                                        (
+                                            in_array((int) $user_type, $Permission['view_ad']) ||
                                             in_array((int) $user_type, $Permission['view_supadmin']) ||
-                                            $obslogstatus[0]['fk_new_assigner_id'] == $user_id))
+                                            in_array((int) $user_id, $obslogstatus->pluck('fk_new_assigner_id')->toArray())
+                                        )
+                                    )
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>Action Taken</h5>
@@ -703,7 +705,8 @@
                                         </div>
                                     </div>
                                 @endif
-                                 @if (
+           
+                                @if (
                                     in_array($insAtarData->insp_app_status, [5, 10]) &&
                                     (
                                         in_array((int) $user_type, $Permission['view_ad']) ||
@@ -722,22 +725,22 @@
                                                         <label class="form-label">Name</label>
                                                         <input type="text" readonly name="so_name" id='so_name'
                                                             class="form-control"
-                                                            value="{{ getUsername($insAtarData->insp_reporter_id) }}">
+                                                            value="{{ getUsername($user_id) }}">
                                                     </div>
                                                     <input type="hidden" id="fk_insp_so_login_id"
                                                         name="fk_insp_so_login_id"
-                                                        value="{{ $insAtarData->insp_reporter_id }}">
+                                                        value="{{ $user_id }}">
                                                 </div>
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
                                                         <label class="form-label">Designation</label>
                                                         <input type="text" readonly name="so_desg_name"
                                                             id='insp_by_des' class="form-control"
-                                                            value="{{ getDesignationname($insAtarData->insp_reporter_desg_id) }}">
+                                                            value="{{ getDesignationname($user->designation_id) }}">
                                                     </div>
                                                 </div>
                                                 <input type="hidden" id="fk_insp_so_role_id" name="fk_insp_so_role_id"
-                                                    value="{{ $insAtarData->insp_reporter_type_id }}">
+                                                    value="{{  $user_type }}">
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
                                                         <label class="form-label">Date and Time</label>
@@ -750,7 +753,7 @@
                                                     </div>
                                                 </div>
                                                 <input type="hidden" id="fk_insp_so_login_id" name="fk_insp_so_login_id"
-                                                    value="{{ $insAtarData->insp_reporter_id }}">
+                                                    value="{{$user_id }}">
                                                 <div class="col-md-12 mt-2">
                                                     <div class="form-group form-input">
                                                         <label class="form-label require">Reason</label>
@@ -778,9 +781,9 @@
                                         </div>
                                         <div class="form-group m-t-10" style="text-align: center;">
                                             <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                <input type="submit" class="btn btn-success " name="approve"
+                                                <input type="submit" class="btn btn-success submit-buttons" name="approve"
                                                     value="Approve" />
-                                                <input type="submit" class="btn btn-danger " name="reject"
+                                                <input type="submit" class="btn btn-danger submit-buttons" name="reject"
                                                     value="Reject" />
                                             </div>
                                         </div>
@@ -811,7 +814,7 @@
             e.preventDefault();
             let newFields = `
             <div class="col-sm-4 mt-3">
-              <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
+               <span class="float-right removeCertinew "><i class="fa fa-trash text-danger" style="color:red!important;cursor:pointer;"></i></span>
                 <div class="form-group form-input">
                     <div class="fileinput fileinput-new" data-provides="fileinput">
                         <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -874,7 +877,7 @@
                 ignore: [],
                 rules: {
                     insp_assigner_id: {
-                        required: true,
+                        required: true
                     },
                     assigner_desc: {
                         required: true,
@@ -916,8 +919,7 @@
                     // },
                     insp_hsse_es_type_id: {
                         required: true,
-                        required: true,
-                        minlength: 3,
+                         minlength: 3,
                         maxlength: 255,
                         normalizer: function(value) {
                             return $.trim(value);

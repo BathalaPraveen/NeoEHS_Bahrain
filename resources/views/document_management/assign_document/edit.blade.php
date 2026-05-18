@@ -175,9 +175,10 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <input type="hidden" name="docautoid" id="docautoid"
-                                                value="{{ encryptId($manage_document->document_auto_id) }}">
                                             <div>
+                                                {{-- @dd($manage_document); --}}
+                                                  {{-- <input type="hidden" name="docautoid" id="docautoid"
+                                                value="{{ encryptId($manage_document->document_auto_id) }}"> --}}
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
                                                         style="color:white; font-size:18px;" id="card-header-box">Document
@@ -256,7 +257,7 @@
                                                     </div>
                                                 </div>
                                                 <hr>
-                                                <div class="submit-button" style="text-align: right;">
+                                                <div class="submit-button" style="text-align: center;">
                                                     <input type="hidden" name="action_type" id="action_type"
                                                         value="1">
                                                     <x-button-submit class="submit" attr_sub="1"></x-button-submit>

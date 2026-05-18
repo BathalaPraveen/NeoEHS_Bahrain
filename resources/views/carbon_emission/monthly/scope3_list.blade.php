@@ -103,7 +103,12 @@
             </div>
         </div>
 
-      
+        <!-- <div class="row">
+            <div class="col-md-12 d-none" id="note">
+                <div style="text-align: center;"><b>Note <span class="error"> *</span> : Annual Report </b></div>
+            </div>
+
+        </div> -->
     </div>
 </div>
 </div>
@@ -216,7 +221,7 @@
         }, 2000);
     }
 
- function getstateDetailss(country_id) {
+   function getstateDetailss(country_id) {
     var country = country_id;
 
     if (country) {

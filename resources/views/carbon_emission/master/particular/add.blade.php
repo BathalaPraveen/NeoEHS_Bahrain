@@ -6,26 +6,6 @@
     .invalid-input {
         border: 1px solid red;
     }
-
-    span#useeafterfix\[\]-error {
-        padding: 86px;
-    }
-
-    .btn-info {
-        border-radius: 7px;
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
-
-    .btn-info:hover {
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
-
-    .btn-info:focus {
-        color: white;
-        background-color: rgb(10, 108, 255);
-    }
 </style>
 <div class="main-content app-content">
     <div class="container-fluid">
@@ -257,7 +237,6 @@
                                         <x-button-reset class=""></x-button-reset>
                                     </div>
                                 </div>
-
                             </form>
                         </div>
                     </div>
@@ -341,7 +320,7 @@
                 subcategory: {
                     required: true
                 },
-                particular: {
+                 particular: {
                     required: true,
                     noInitialSpaces: true,
                     remote: {
@@ -415,7 +394,7 @@
                 location: {
                     required: "Location is required"
                 },
-                particular: {
+                 particular: {
                     required: "Particular name is required",
                     minlength: "Minimum 3 characters required",
                     remote: "Particular already exists"
