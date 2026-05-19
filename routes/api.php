@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\InspectionApiController;
 use App\Http\Controllers\Api\IncidentApiController;
 use App\Http\Controllers\Api\AuditApiController;
 use App\Http\Controllers\Api\LoginController;
+use App\Http\Controllers\Api\TrainingApiController;
+use App\Http\Controllers\Api\TaskApiController;
 // use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -60,4 +62,9 @@ Route::middleware('auth:api')->prefix('v1')->group(function () {
     Route::get( 'audit/ca-report-edit/{id}',[AuditApiController::class, 'caReportEdit']);
     Route::post('audit/report-edit/update',[AuditApiController::class, 'auditReportUpdate']);
     Route::get('auditreport/list',[AuditApiController::class, 'AuditReportList']);
+
+
+    Route::get('training/view/{id}', [TrainingApiController::class, 'View']);
+
+    Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
 });
