@@ -92,7 +92,7 @@ class LoginController  extends BaseController
     //         ]);
 
     //         // Create API token
-    //         $success['token'] = $user->createToken('mewah')->accessToken;
+    //         $success['token'] = $user->createToken('neoehs')->accessToken;
     //         $success['name'] = $user->name;
     //         $success['username'] = $user->username;
 
@@ -177,7 +177,6 @@ class LoginController  extends BaseController
         ]);
 
     } catch (\Exception $ex) {
-
         return response()->json([
             'status' => false,
             'message' => $ex->getMessage(),
