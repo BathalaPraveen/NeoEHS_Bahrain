@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers\Emergency\Masters;
 use Illuminate\Support\Carbon;
-use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
+use App\Models\Emergency\Masters\Emer_Typdisaster_Master;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -15,17 +15,17 @@ use DataTables;
 use Response;
 class Emgcy_Disaster_Controller extends Controller
 {
-    private $carbon_cat;
+    private $typ_disaster;
     public function __construct()
     {
-        $this->carbon_cat = new Carbon_Category_Master;
+        $this->typ_disaster = new Emer_Typdisaster_Master;
     }
       public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
-                    $data = $this->carbon_cat->list();
+                    $data = $this->typ_disaster->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
@@ -76,7 +76,7 @@ class Emgcy_Disaster_Controller extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                $categorydata = $this->carbon_cat->store();
+                $categorydata = $this->typ_disaster->store();
                 Session::flash('success', 'Your data has been created successfully!');
             } catch (Exception $ex) {
                 dd($ex);
@@ -93,7 +93,7 @@ class Emgcy_Disaster_Controller extends Controller
     public function edit($id)
     {
         $type_id = $id;
-        $data = $this->carbon_cat->where('id', '=', $type_id)->first();
+        $data = $this->typ_disaster->where('id', '=', $type_id)->first();
         if ($data) {
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
@@ -115,7 +115,7 @@ class Emgcy_Disaster_Controller extends Controller
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-            $this->carbon_cat->updates($id);
+            $this->typ_disaster->updates($id);
             Session::flash('success', 'Your data has been updated successfully!');
             return redirect(admin_url('carbon/category/list'));
         } catch (Exception $ex) {
@@ -129,7 +129,7 @@ class Emgcy_Disaster_Controller extends Controller
     {
         try {
             $id = decryptId($request->id);
-            $this->carbon_cat->deleterecord($id);
+            $this->typ_disaster->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
@@ -138,7 +138,7 @@ class Emgcy_Disaster_Controller extends Controller
     public function exportPdf(Request $request)
     {
         try {
-            $allData = $this->carbon_cat->exportdata();
+            $allData = $this->typ_disaster->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -175,7 +175,7 @@ class Emgcy_Disaster_Controller extends Controller
     public function ExportExcel(Request $request)
     {
         try {
-            $allData = $this->carbon_cat->exportdata();
+            $allData = $this->typ_disaster->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -208,10 +208,10 @@ class Emgcy_Disaster_Controller extends Controller
             $category = $request->category;
             $id = $request->id;
             if ($id == '') {
-                $record = $this->carbon_cat->uniqueCheck($category);
+                $record = $this->typ_disaster->uniqueCheck($category);
             } else {
                 $id = decryptId($id);
-                $record = $this->carbon_cat->ExistuniqueCheck($category, $id);
+                $record = $this->typ_disaster->ExistuniqueCheck($category, $id);
             }
             if ($record->count()) {
                 return Response::json(false);
