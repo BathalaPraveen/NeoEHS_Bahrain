@@ -66,7 +66,7 @@ use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
-use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller};
+use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller};
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -2153,6 +2153,10 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/category/export/pdf', [Emgcy_Disaster_Controller::class, 'exportPdf']);
                 Route::get('/category/export/excel', [Emgcy_Disaster_Controller::class, 'ExportExcel']);
                 Route::post('/category/unique', [Emgcy_Disaster_Controller::class, 'Uniquecheck']);
+
+                //Equipment Type
+                Route::get('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
+                Route::post('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
             });
 
 
