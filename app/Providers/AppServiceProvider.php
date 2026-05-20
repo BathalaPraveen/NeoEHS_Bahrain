@@ -453,6 +453,11 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_LCA_REP') or define('CAR_LCA_REP', 'tialoc_lca_footprint');
         defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
         defined('CAR_USA_MAIN') or define('CAR_USA_MAIN', 'carbon_usage_master');
+
+        //Emergency
+
+        defined('EMG_TYP_DISA') or define('EMG_TYP_DISA', 'emergency_typeof_disasters_master');
+
         $equip_type = [
             '1' => 'Excavator',
             '2' => 'Dumber',
@@ -688,7 +693,7 @@ class AppServiceProvider extends ServiceProvider
                 8 => '<label class="bg-danger p-1 small rounded">OverDue</label>',
             ]
         ]);
-     
+
 
         config([
             'visitor_allowance' => [

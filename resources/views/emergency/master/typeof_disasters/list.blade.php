@@ -37,7 +37,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Category</h5>
+                                        <h5 class="card-title">Disaster Type List</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
@@ -151,7 +151,7 @@
                     bottom2End: 'paging'
                 },
                 ajax: {
-                    url: "{{ admin_url('carbon/category/list') }}",
+                    url: "{{ admin_url('emergency/typeof_disasters') }}",
                     type: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
@@ -165,8 +165,8 @@
                         searchable: true,
                     },
                     {
-                        data: 'category',
-                        name: 'category',
+                        data: 'typeof_disasters',
+                        name: 'typeof_disasters',
                     },
                     {
                         data: 'created_date',
