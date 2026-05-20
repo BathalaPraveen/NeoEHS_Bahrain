@@ -66,7 +66,7 @@ use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
-
+use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller};
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -2141,6 +2141,22 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('emission/getScope1and2and3EmissionIntensityPDF', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityPDF']);
                 Route::post('emission/getScope1and2and3EmissionIntensityExcel', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityExcel']);
             });
+
+            //Emergency
+            Route::group(['prefix' => 'emergency'], function () {
+                Route::get('/typeof_disasters', [Emgcy_Disaster_Controller::class, 'index']);
+                Route::post('/typeof_disasters', [Emgcy_Disaster_Controller::class, 'index']);
+                Route::post('/category/add/submit', [Emgcy_Disaster_Controller::class, 'Store']);
+                Route::get('/category/edit/{id}', [Emgcy_Disaster_Controller::class, 'edit']);
+                Route::post('/category/update', [Emgcy_Disaster_Controller::class, 'update']);
+                Route::post('/category/delete',  [Emgcy_Disaster_Controller::class, 'delete']);
+                Route::get('/category/export/pdf', [Emgcy_Disaster_Controller::class, 'exportPdf']);
+                Route::get('/category/export/excel', [Emgcy_Disaster_Controller::class, 'ExportExcel']);
+                Route::post('/category/unique', [Emgcy_Disaster_Controller::class, 'Uniquecheck']);
+            });
+
+
+
         });
     });
 });
