@@ -67,4 +67,5 @@ Route::middleware('auth:api')->prefix('v1')->group(function () {
     Route::get('training/view/{id}', [TrainingApiController::class, 'View']);
 
     Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
+    Route::post('task/store',[TaskApiController::class, 'task_store']);
 });
