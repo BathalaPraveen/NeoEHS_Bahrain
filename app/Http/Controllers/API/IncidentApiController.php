@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Api;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Exception;
@@ -100,7 +98,6 @@ class IncidentApiController extends Controller
         ], 500);
     }
 }
-
 public function storeIncident(Request $request)
 {
     try {
@@ -129,7 +126,6 @@ public function storeIncident(Request $request)
             $dept_id = $details['dept_id'];
             $heads = getDeptHead($dept_id, $dept_head_role);
             // dd($heads);
-
             $head_ids = array_map(function ($head) {
                 return is_object($head) ? $head->user_id : $head;
             }, $heads);
@@ -159,6 +155,21 @@ public function storeIncident(Request $request)
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
+            $mobileData = [
+                'title' => $message,
+                'message' =>
+                    getUsername($details['event_reported_by']) .
+                    ' has created a New Incident Report ',
+                'icon' => $img,
+                'module' => 8,
+                'style' => 'font-size: 1rem;'
+            ];
+            foreach ($head_ids as $userId) {
+                mobilePushNotification(
+                    $userId,
+                    $mobileData
+                );
+            }
         }
         return response()->json([
             'status' => true,
@@ -174,7 +185,6 @@ public function storeIncident(Request $request)
         ], 500);
     }
 }
-
    public function IncidentList(Request $request)
     {
         try {
@@ -201,7 +211,6 @@ public function storeIncident(Request $request)
             ], 500);
         }
     }
-
     public function incidentView($id)
 {
     try {
@@ -256,16 +265,13 @@ public function storeIncident(Request $request)
             'message' => $error->getMessage(),
             'line' =>$error->getLine()
         ], 500);
-
     }
 }
-
  public function deleteIncident(Request $request)
     {
         try {
             $user = Auth::guard('api')->user();
             if (!$user) {
-
                 return response()->json([
                     'status' => false,
                     'message' => 'Unauthenticated'
@@ -418,6 +424,21 @@ public function updateIncident(Request $request, $id)
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
+            $mobileData = [
+                'title' => $message,
+                'message' =>
+                    getUsername($details['event_reported_by']) .
+                    ' has updated a Incident Report ',
+                'icon' => $img,
+                'module' => 1,
+                'style' => 'font-size: 1rem;'
+            ];
+            foreach ($head_ids as $userId) {
+                mobilePushNotification(
+                    $userId,
+                    $mobileData
+                );
+            }
         }
         return response()->json([
             'status' => true,

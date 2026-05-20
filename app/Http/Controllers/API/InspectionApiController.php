@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\API;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Exception;
@@ -26,8 +24,6 @@ use App\Models\Admin\EmployeeManagement\Employee;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Inspection\InspectionEmail;
-
-
 class InspectionApiController extends Controller
 {
     private $inspection;
@@ -122,7 +118,6 @@ class InspectionApiController extends Controller
             ], 500);
         }
     }
-
     public function storeInspection(Request $request)
     {
         try {
@@ -242,7 +237,6 @@ class InspectionApiController extends Controller
                     }
                 }
             }
-
             // Notification Logic
             $itemsData = $this->monthly_items
                 ->where(
@@ -253,12 +247,10 @@ class InspectionApiController extends Controller
                 ->where('send_notify', 0)
                 ->where('insp_app_status', 1)
                 ->get();
-
             foreach ($itemsData as $item) {
                 $inspection_category =
                     $this->inspection_category
                     ->find($item->fk_item_cat_id);
-
                 $details = [
                     'insp_atar_uni_id' => $item->insp_atar_uni_id,
                     'insp_reporter_id' =>  $item->insp_reporter_id,
@@ -296,6 +288,19 @@ class InspectionApiController extends Controller
                         'created_by' => $user->id,
                     ];
                     notificationSave($notificationData);
+                    $mobileData = [
+                        'title' => $message,
+                        'message' =>
+                            getUsername($item->insp_reporter_id) .
+                            ' has created a New Inspection ATAR',
+                        'icon' => $img,
+                        'module' => 2,
+                        'style' => 'font-size: 1rem;'
+                    ];
+                    mobilePushNotification(
+                        $item->insp_reporter_id,
+                        $mobileData
+                    );
                 }
                 $this->monthly_items
                     ->where(
@@ -352,7 +357,6 @@ class InspectionApiController extends Controller
         try {
             $user = Auth::guard('api')->user();
             if (!$user) {
-
                 return response()->json([
                     'status' => false,
                     'message' => 'Unauthenticated'
@@ -387,7 +391,6 @@ class InspectionApiController extends Controller
     public function edit($ins_auto_id)
     {
         try {
-
             $user = Auth::guard('api')->user();
             $id = $ins_auto_id;
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
@@ -430,14 +433,12 @@ class InspectionApiController extends Controller
                 'currentDateTime' => $currentDateTime,
                 'isatar' => true,
             );
-
             return response()->json([
                 'status' => true,
                 'message' => 'Inspection edit data fetched successfully',
                 'data' => $data
             ], 200);
         } catch (\Exception $error) {
-
             return response()->json([
                 'status' => false,
                 'message' => $error->getMessage(),
@@ -446,12 +447,9 @@ class InspectionApiController extends Controller
             ], 500);
         }
     }
-
     public function update(Request $request, $ins_auto_id)
     {
-
         try {
-
             $user = Auth::guard('api')->user();
             $inspectionId =  $ins_auto_id;
             $action_type = $request->input('action_type');
@@ -497,47 +495,34 @@ class InspectionApiController extends Controller
             $imageIds = $request->input('image_id', []);
             $catIds = $request->input('cat_id', []);
             if (!empty($files)) {
-
                 // 🔹 Destination folder
                 $destinationPath = storage_path('app/public/inspection/evidence');
-
                 // 🔹 Create directory if not exists
                 if (!File::exists($destinationPath)) {
                     // dd($destinationPath);
                     File::makeDirectory($destinationPath, 0777, true, true);
                 }
-
                 foreach ($files as $subcatdataId => $fileGroup) {
-
                     foreach ($fileGroup as $key => $file) {
-
                         if ($file && $file->isValid()) {
-
                             $imageId  = $imageIds[$subcatdataId][$key] ?? null;
                             $catId    = $catIds[$subcatdataId][$key] ?? null;
                             $subcatId = $subCatIds[$subcatdataId] ?? null;
-
                             // 🔹 File details
                             $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                             $fileExt  = $file->getClientOriginalExtension();
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
-
                             // 🔹 Move file
                             $file->move($destinationPath, $fileName);
-
                             // 🔹 DB path (PUBLIC)
                             $filePath = 'storage/inspection/evidence/' . $fileName;
-
                             /* ================= UPDATE EXISTING IMAGE ================= */
                             if (!empty($imageId) && !empty($existingImages[$subcatdataId][$key])) {
-
                                 $oldFilePath = public_path($existingImages[$subcatdataId][$key]);
-
                                 if (File::exists($oldFilePath)) {
                                     File::delete($oldFilePath);
                                 }
-
                                 $this->Monthly_images->update_image($imageId, [
                                     'inspection_id'    => $inspectionId,
                                     'fk_img_item_id'   => $imageId,
@@ -553,7 +538,6 @@ class InspectionApiController extends Controller
                                 ]);
                             }
                             /* ================= INSERT NEW IMAGE ================= */ else {
-
                                 $this->Monthly_images->store_image([
                                     'inspection_id'    => $inspectionId,
                                     'fk_img_item_id'   => null,
@@ -594,12 +578,10 @@ class InspectionApiController extends Controller
                     'fk_item_cat_id' => $inspection_category->category ?? null,
                     'created_at' => $item->created_at,
                 ];
-
                 $allDetails[] = $details;
                 if ($action_type != 0) {
                     $reporter_email = getsingleUseremail($item->insp_reporter_id);
                     Mail::to($reporter_email)->queue(new InspectionEmail($details));
-
                     // notification
                     $notfid = $item->insp_item_auto_id;
                     $message = 'New Inspection ATAR has been created';
@@ -620,6 +602,22 @@ class InspectionApiController extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
+                    $mobileData = [
+                        'title' => $message,
+                        'message' =>
+                            getUsername($item->insp_reporter_id) .
+                            ' has created a New Inspection ATAR on ' .
+                            displaydateformat($item->created_at) .
+                            ' and Reported Date & Time ' .
+                            Displaydatetimeformat($item->insp_report_datetime),
+                        'icon' => $img,
+                        'module' => 2,
+                        'style' => 'font-size: 1rem;'
+                    ];
+                    mobilePushNotification(
+                        $item->insp_reporter_id,
+                        $mobileData
+                    );
                 }
                 $updated =  $this->monthly_items->where('insp_item_auto_id', $notfid)->update([
                     'send_notify' => 1,
@@ -639,7 +637,6 @@ class InspectionApiController extends Controller
             ], 500);
         }
     }
-
     public function inspectionView($id)
     {
         try {

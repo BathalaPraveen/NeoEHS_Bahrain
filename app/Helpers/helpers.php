@@ -1712,27 +1712,50 @@ if (!function_exists('getFCMtoken')) {
     }
 }
 
-if (!function_exists('androidNotification')) {
+// if (!function_exists('androidNotification')) {
 
-    function androidNotification($deviceTokens, $data)
-    {
+//     function androidNotification($deviceTokens, $data)
+//     {
 
-        if (count($deviceTokens) > 0) {
-            $messaging = app('firebase.messaging');
-            $message = CloudMessage::fromArray([
+//         if (count($deviceTokens) > 0) {
+//             $messaging = app('firebase.messaging');
+//             $message = CloudMessage::fromArray([
 
-                'notification' => [
-                    "title" => $data['title'],
-                    "body" => $data['message'],
+//                 'notification' => [
+//                     "title" => $data['title'],
+//                     "body" => $data['message'],
 
-                ],
-            ]);
+//                 ],
+//             ]);
 
-            $data = $messaging->sendMulticast($message, $deviceTokens);
-        }
+//             $data = $messaging->sendMulticast($message, $deviceTokens);
+
+//         }
+//     }
+// }
+function androidNotification($deviceTokens, $data)
+{
+    if (count($deviceTokens) > 0) {
+
+        $messaging = app('firebase.messaging');
+
+        $message = CloudMessage::fromArray([
+
+            'notification' => [
+                "title" => $data['title'],
+                "body" => $data['message'],
+            ],
+
+        ]);
+
+        $response = $messaging->sendMulticast($message, $deviceTokens);
+
+        dd([
+            'success' => $response->successes()->count(),
+            'failure' => $response->failures()->count(),
+        ]);
     }
 }
-
 if (!function_exists('iosNotification')) {
 
     function iosNotification($deviceTokens, $data)
@@ -3703,12 +3726,12 @@ function DisplayInspectionListStatus($status)
 }
 
 if (!function_exists('getInspStatus')) {
- 
+
     function getInspStatus($userid)
     {
- 
+
         $Obs_status = DB::table(INS_MON_STATUS)->select('status_text')->where('status_id', $userid)->where('trash', 'NO')->first();
- 
+
         if ($Obs_status == null) {
             return '';
         } else {
@@ -5892,7 +5915,7 @@ if (!function_exists('getEmployeedata')) {
                     'emp.*',
                     'des.designation_name as designation_name'
                 )
-                ->first(); 
+                ->first();
         }
     }
 }

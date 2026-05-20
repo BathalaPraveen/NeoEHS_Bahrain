@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Api;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
@@ -31,7 +29,6 @@ use App\Models\Audit\Audit_CA_Model;
 use App\Models\Audit\Audit_report\Audit_Other_Details;
 class AuditApiController extends Controller
 {
-
     private $audit_plan;
     private $audit_report;
     private $audit_type;
@@ -59,8 +56,6 @@ class AuditApiController extends Controller
         $this->atar_other = new Audit_Other_Details();
         $this->atar = new Audit_CA_Model();
     }
-
-
    public function addAudit()
 {
     try {
@@ -139,7 +134,6 @@ public function storeAudit(Request $request)
                 'auditplans.0.auditee' =>'required|array|min:1',
                 'auditplans.0.lead_auditee' =>'required',
             ]);
-
         }
         $validator = Validator::make(
             $request->all(),
@@ -178,26 +172,18 @@ public function storeAudit(Request $request)
             }
             $dept_head_role = ROLE_DEPT_HEAD;
             $dept_heads = [];
-
             foreach ($details as $item) {
-
                 $dept_id = $item['audit_dept_id']; // just one department per item
                 $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
-
                 $head_ids = array_map(function ($head) {
                     return is_object($head) ? $head->user_id : $head;
                 }, $heads);
-
                 $officer_email = getUseremail($head_ids);
-
                 Mail::to($officer_email)->queue(new AuditPlanStoreEmail($item));
-
                 // Merge into main array
                 $dept_heads = array_merge($dept_heads, $head_ids);
-
                 $message = 'Waiting For Audit Plan Approval';
                 $img = asset('assets/images/notifcation.png');
-
                 $notificationData = [
                     'notification_type' => 1,
                     'module_type' => 5,
@@ -216,6 +202,25 @@ public function storeAudit(Request $request)
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
+                $mobileData = [
+                    'title' => $message,
+                    'message' => $item['audit_plan_id'] .
+                        ' Audit has been Created From the Department ' .
+                        getDepartment($item['audit_dept_id']) .
+                        ' and Start Date ' .
+                        Displaydateformat($item['start_date']) .
+                        ' To End Date ' .
+                        Displaydateformat($item['end_date']),
+                    'icon' => $img,
+                    'module' => 1,
+                    'style' => 'font-size: 1rem;',
+                ];
+                foreach ($head_ids as $userId) {
+                    mobilePushNotification(
+                        $userId,
+                        $mobileData
+                    );
+                }
             }
         }
         return response()->json([
@@ -379,7 +384,6 @@ public function editAudit($id)
                 'audit_report_data' => $audit_report_data,
             ]
         ], 200);
-
     } catch (\Exception $error) {
         return response()->json([
             'status' => false,
@@ -388,11 +392,9 @@ public function editAudit($id)
         ], 500);
     }
 }
-
 public function updateAudit(Request $request, $id)
 {
     try {
-
         $user = Auth::guard('api')->user();
         if (!$user) {
             return response()->json([
@@ -435,11 +437,9 @@ public function updateAudit(Request $request, $id)
         ]);
         $audit_data =  $this->audit_plan ->audit_update($id);
         $audit_report = $this->audit_report ->plan_update($id, $audit_data);
-
         // Notification
         if ($request->action_type != 0) {
             $auditreportdata = $this->audit_report->auditopedata($id);
-
             $details = [];
             foreach ($auditreportdata as $report) {
                 $details[] = [
@@ -457,13 +457,10 @@ public function updateAudit(Request $request, $id)
             foreach ($details as $item) {
                 $dept_id = $item['audit_dept_id'];
                 $heads = getDeptHead($dept_id, $dept_head_role);
-
                 $head_ids = array_map(function ($head) {
                     return is_object($head) ? $head->user_id : $head;
                 }, $heads);
-
                 $officer_email = getUseremail($head_ids);
-
                 Mail::to($officer_email)->queue(new AuditPlanUpdateEmail($item));
                 // Merge into main array
                 $dept_heads = array_merge($dept_heads, $head_ids);
@@ -487,6 +484,25 @@ public function updateAudit(Request $request, $id)
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
+                $mobileData = [
+                    'title' => $message,
+                    'message' => $item['audit_plan_id'] .
+                        ' Audit has been Updated From the Department ' .
+                        getDepartment($item['audit_dept_id']) .
+                        ' and Start Date ' .
+                        Displaydateformat($item['start_date']) .
+                        ' To End Date ' .
+                        Displaydateformat($item['end_date']),
+                    'icon' => $img,
+                    'module' => 1,
+                    'style' => 'font-size: 1rem;',
+                ];
+                foreach ($head_ids as $userId) {
+                    mobilePushNotification(
+                        $userId,
+                        $mobileData
+                    );
+                }
             }
         }
         return response()->json([
@@ -586,11 +602,9 @@ public function storereport(Request $request)
                         $destinationPath,
                         $fileName
                     );
-
                     $uploadedPaths[] =
                         'storage/app/public/audit/capa/'
                         . $fileName;
-
                 }
             }
         }
@@ -658,7 +672,6 @@ public function storereport(Request $request)
             foreach ($actionItems as $key => $item) {
                 $actiontakenby =
                     $item['action_by'] ?? null;
-
                 $target_date =
                     $item['target_date'] ?? null;
                 $nc_id =
@@ -690,18 +703,29 @@ public function storereport(Request $request)
                                 . Displaydateformat(
                                     $target_date
                                 )
-
                                 . ' is the Target Date.',
-
                             'icon' => $img,
                             'module' => 1,
                             'style' =>'font-size: 1rem;',
                         ]),
                     'assigned_user' => $actiontakenby,
                     'created_by' =>$user_id,
-
                 ];
                 notificationSave($notificationData);
+                $mobileData = [
+                    'title' => $message,
+                    'message' =>
+                        'Audit CA has been Created. ' .
+                        Displaydateformat($target_date) .
+                        ' is the Target Date.',
+                    'icon' => $img,
+                    'module' => 1,
+                    'style' => 'font-size: 1rem;',
+                ];
+                mobilePushNotification(
+                    $actiontakenby,
+                    $mobileData
+                );
             }
             $this->audit_report->find($planId) ->update($auditNcFormUpdateData);
             return response()->json([
@@ -709,7 +733,6 @@ public function storereport(Request $request)
                 'message' => 'Audit Plan CA Created Successfully'
             ], 200);
         }
-
         // Draft
         else if ($request->action_type == '1') {
             $auditNcFormUpdateData = [
@@ -728,14 +751,12 @@ public function storereport(Request $request)
             'status' => false,
             'message' =>'Audit Report CA Not Created'
         ], 400);
-
     } catch (\Exception $error) {
         return response()->json([
             'status' => false,
             'message' =>$error->getMessage(),
             'line' => $error->getLine()
         ], 500);
-
     }
 }
 public function reportview($id)
@@ -795,7 +816,6 @@ public function reportview($id)
         $Aupprovar_type_id =
             $AuditPlanData->audit_reporter_type_id
             ?? '';
-
         $audit_ca =
             $this->atar
             ->getdata(
@@ -851,499 +871,339 @@ public function deleteAuditReport(Request $request)
         }
         if (empty($request->id)) {
             return response()->json([
-
                 'status' => false,
                 'message' => 'Audit Report ID is required'
-
             ], 400);
-
         }
         $id = $request->id;
-
         $delete =
             $this->audit_report
             ->deletereport($id);
-
         if ($delete) {
-
             return response()->json([
-
                 'status' => true,
                 'message' =>
                     'Audit Report deleted successfully'
-
             ], 200);
-
         }
-
         return response()->json([
-
             'status' => false,
             'message' => 'Audit Report not found'
-
         ], 404);
-
     } catch (\Exception $ex) {
-
         return response()->json([
-
             'status' => false,
-
             'message' =>
                 $ex->getMessage(),
-
             'line' =>
                 $ex->getLine()
-
         ], 500);
-
     }
 }
 public function caReportEdit($id)
 {
     try {
-
         $user = Auth::guard('api')->user();
-
         if (!$user) {
-
             return response()->json([
-
                 'status' => false,
                 'message' => 'Unauthenticated'
-
             ], 401);
-
         }
-
         // Normal ID (No decrypt)
         $audit_plan_auto_id = $id;
-
         // Audit Report Data
         $AuditReportData =
             $this->audit_report
             ->find($audit_plan_auto_id);
-
         if (!$AuditReportData) {
-
             return response()->json([
-
                 'status' => false,
                 'message' => 'Audit Report not found'
-
             ], 404);
-
         }
-
         // Audit FK ID
         $Auditfkid =
             $AuditReportData->audit_fk_id;
-
         // Audit Plan Data
         $AuditPlanData =
             $this->audit_plan
             ->find($Auditfkid);
-
         // Employee List
         $employee =
             $this->employee
             ->getEmployeesByRole();
-
         // CA Data
         $audit_ca =
             $this->atar
             ->getdata($audit_plan_auto_id);
-
         // Recommendation Data
         $audit_other_recom_rep =
             $this->atar_other
             ->recom_rep_getdata($audit_plan_auto_id);
-
         // Followup Data
         $audit_other_folow_rep =
             $this->atar_other
             ->folow_rep_getdata($audit_plan_auto_id);
-
         // User Details
         $user_id = $user->id;
-
         $Designation =
             getUserdesignation($user_id);
-
         return response()->json([
-
             'status' => true,
-
             'message' =>
                 'Audit CA Edit Details',
-
             'data' => [
-
                 'AuditPlanData' =>
                     $AuditPlanData,
-
                 'AuditReportData' =>
                     $AuditReportData,
-
                 'audit_plan_auto_id' =>
                     $audit_plan_auto_id,
-
                 'auditfkid' =>
                     $Auditfkid,
-
                 'Designation' =>
                     $Designation,
-
                 'employee' =>
                     $employee,
-
                 'audit_ca' =>
                     $audit_ca,
-
                 'audit_other_recom_rep' =>
                     $audit_other_recom_rep,
-
                 'audit_other_folow_rep' =>
                     $audit_other_folow_rep,
-
             ]
-
         ], 200);
-
     } catch (\Exception $error) {
-
         return response()->json([
-
             'status' => false,
-
             'message' =>
                 $error->getMessage(),
-
             'line' =>
                 $error->getLine()
-
         ], 500);
-
     }
 }
 public function auditReportUpdate(Request $request)
 {
     try {
-
         $user = Auth::guard('api')->user();
-
         if (!$user) {
-
             return response()->json([
-
                 'status' => false,
                 'message' => 'Unauthenticated'
-
             ], 401);
-
         }
-
         $req_ca =
             $request->input('checkaccOptin', '2');
-
         $planId =
             $request->input('audit_plan_auto_id');
-
         $Permission = PERMIS;
-
         // Update Req CA
         $this->audit_report
             ->find($planId)
             ->update([
                 'req_ca' => $req_ca
             ]);
-
         // Update CA Details
         $nc_ids =
             $this->atar
             ->corrective_preventive_update($request);
-
         // Update Other Details
         $this->atar_other
             ->details_update($request);
-
         // Upload Images
         $destinationPath =
             storage_path('app/public/audit/capa');
-
         $uploadedFiles =
             $request->file('imgUpload_inj');
-
         $uploadedPaths = [];
-
         if (!File::exists($destinationPath)) {
-
             File::makeDirectory(
                 $destinationPath,
                 0777,
                 true
             );
-
         }
-
         if (is_array($uploadedFiles)) {
-
             foreach ($uploadedFiles as $file) {
-
                 if ($file) {
-
                     $fileName =
                         Str::uuid()
                         ->toString()
                         . '.'
                         . $file->getClientOriginalExtension();
-
                     $file->move(
                         $destinationPath,
                         $fileName
                     );
-
                     $uploadedPaths[] =
                         'storage/audit/capa/'
                         . $fileName;
-
                 }
-
             }
-
         }
-
         // Existing Images
         $existingImgPaths =
             $request->input('imgup_inj', []);
-
         $allImgPaths =
             array_merge(
                 (array)$existingImgPaths,
                 $uploadedPaths
             );
-
         $imgpath =
             implode(',', $allImgPaths);
-
         // Overall Update
         $auditOverl = [
-
             'nc_overall_cmd' =>
                 $request->input('overall.desc'),
-
             'nc_overall_image_upload' =>
                 $imgpath,
-
         ];
-
         $this->audit_report
             ->find($planId)
             ->update($auditOverl);
-
         $user_id = $user->id;
-
         $user_role = $user->role_id;
-
         // Action Items
         $actionItems =
             $request->input(
                 'corrective_preventive',
                 []
             );
-
         foreach ($actionItems as $key => $item) {
-
             if (!empty($item['action_by'])) {
-
                 $actionItems[$key]['action_by'] =
                     $item['action_by'];
-
             }
-
         }
-
         $request->merge([
-
             'corrective_preventive' =>
                 $actionItems
-
         ]);
-
         // Submit
         if ($request->action_type == '2') {
-
             $auditNcFormUpdateData = [
-
                 'audit_plan_app_status' => 8,
-
                 'report_form_submited_by' =>
                     $user_id,
-
                 'report_form_submited_role' =>
                     $user_role,
-
             ];
-
             $verifierrole =
                 $Permission['verifier'];
-
             $verifiers =
                 getVerifiers($verifierrole);
-
             $verifier_ids = array_map(
-
                 function ($verifier) {
-
                     return is_object($verifier)
                         ? $verifier->user_id
                         : $verifier;
-
                 },
-
                 $verifiers
-
             );
-
             $assignedUsers =
                 getUseremail(
                     array_merge(
                         (array)$verifier_ids
                     )
                 );
-
             $officer_email =
                 array_unique(
                     (array)$assignedUsers
                 );
-
             if (!empty($officer_email)) {
-
                 Mail::to($officer_email)
                     ->queue(
                         new AuditAtarEmail($item)
                     );
-
             }
-
             // Notification
             $message =
                 'Audit - Waiting for Approval';
-
             $img =
                 asset(
                     'assets/images/notifcation.png'
                 );
-
             $notificationData = [
-
                 'notification_type' => 1,
-
                 'module_type' => 6,
-
                 'notification_message' =>
                     $message,
-
                 'mobile_notification' =>
                     json_encode([
-
                         'title' =>
                             $message,
-
                         'message' =>
                             'Waiting for Approval and Audit Form Updated',
-
                         'icon' =>
                             $img,
-
                         'module' => 1,
-
                         'style' =>
                             'font-size: 1rem;',
-
                     ]),
-
                 'assigned_user' =>
                     implode(',', $verifier_ids),
-
                 'created_by' =>
                     $user_id,
-
             ];
-
             notificationSave($notificationData);
-
+            $mobileData = [
+                'title' => $message,
+                'message' =>
+                    'Waiting for Approval and Audit Form Updated',
+                'icon' => $img,
+                'module' => 1,
+                'style' => 'font-size: 1rem;',
+            ];
+            foreach ($verifier_ids as $userId) {
+                mobilePushNotification(
+                    $userId,
+                    $mobileData
+                );
+            }
             $this->audit_report
                 ->find($planId)
                 ->update($auditNcFormUpdateData);
-
             return response()->json([
-
                 'status' => true,
-
                 'message' =>
                     'Audit Report Updated Successfully'
-
             ], 200);
-
         }
-
         // Draft
         if ($request->action_type == '1') {
-
             $auditNcFormUpdateData = [
-
                 'audit_plan_app_status' => 7,
-
                 'report_form_submited_by' =>
                     $user_id,
-
                 'report_form_submited_role' =>
                     $user_role,
-
             ];
-
             $this->audit_report
                 ->find($planId)
                 ->update($auditNcFormUpdateData);
-
             return response()->json([
-
                 'status' => true,
-
                 'message' =>
                     'Audit Report Draft Updated Successfully'
-
             ], 200);
-
         }
-
         return response()->json([
-
             'status' => false,
-
             'message' =>
                 'Something went wrong'
-
         ], 400);
-
     } catch (\Exception $error) {
-
         return response()->json([
-
             'status' => false,
-
             'message' =>
                 $error->getMessage(),
-
             'line' =>
                 $error->getLine()
-
         ], 500);
-
     }
 }
-
   public function AuditReportList(Request $request)
     {
         try {
