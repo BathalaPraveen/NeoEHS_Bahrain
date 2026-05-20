@@ -77,7 +77,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('carbon/category/add/submit') }}" method="POST" id="equipment_type">
+                    <form action="{{ admin_url('emergency/equipmenttype/add/submit') }}" method="POST" id="equipment_type_form">
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
@@ -103,7 +103,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('carbon/category/update') }}" method="POST" id="edit_equipment_type">
+                    <form action="{{ admin_url('emergency/equipmenttype/update') }}" method="POST" id="edit_equipment_type_form">
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
@@ -151,7 +151,7 @@
                     bottom2End: 'paging'
                 },
                 ajax: {
-                    url: "{{ admin_url('carbon/category/list') }}",
+                    url: "{{ admin_url('emergency/equipmenttype') }}",
                     type: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
@@ -205,7 +205,7 @@
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
-                                        "{{ admin_url('carbon/category/export/pdf') }}" +
+                                        "{{ admin_url('emergency/equipmenttype/export/pdf') }}" +
                                         '?search=' + searchValue;
                                 }
                             },
@@ -217,7 +217,7 @@
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
-                                        "{{ admin_url('carbon/category/export/excel') }}" +
+                                        "{{ admin_url('emergency/equipmenttype/export/excel') }}" +
                                         '?search=' + searchValue;
                                 }
                             },
@@ -255,7 +255,7 @@
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
                             remote: {
-                                url: "{{ admin_url('carbon/category/unique')}}",
+                                url: "{{ admin_url('emergency/equipmenttype/unique')}}",
                                 type: 'post',
                                 data: {
                                     equipment_type: function() {
@@ -271,7 +271,7 @@
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
                             remote: {
-                                url: "{{ admin_url('carbon/equipment_type/unique')}}",
+                                url: "{{ admin_url('emergency/equipmenttype/unique')}}",
                                 type: 'post',
                                 data: {
                                     equipment_type: function() {
@@ -318,13 +318,13 @@
                     }
                 });
             }
-            validateForms("#equipment_type");
-            validateForms("#edit_equipment_type");
+            validateForms("#equipment_type_form");
+            validateForms("#edit_equipment_type_form");
         });
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({
-                url: "{{ admin_url('carbon/category/edit') }}/" + id,
+                url: "{{ admin_url('emergency/equipmenttype/edit') }}/" + id,
                 type: "GET",
                 dataType: 'json',
                 success: function(response) {

@@ -2157,6 +2157,13 @@ Route::middleware(['securityheader'])->group(function () {
                 //Equipment Type
                 Route::get('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
                 Route::post('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
+                Route::post('/equipmenttype/add/submit', [Emgcy_Equipment_Controller::class, 'Store']);
+                Route::post('/equipmenttype/unique', [Emgcy_Equipment_Controller::class, 'Uniquecheck']);
+                Route::get('/equipmenttype/edit/{id}', [Emgcy_Equipment_Controller::class, 'edit']);
+                Route::post('/equipmenttype/update', [Emgcy_Equipment_Controller::class, 'update']);
+                Route::post('/equipmenttype/delete',  [Emgcy_Equipment_Controller::class, 'delete']);
+                Route::get('/equipmenttype/export/pdf', [Emgcy_Equipment_Controller::class, 'exportPdf']);
+                Route::get('/equipmenttype/export/excel', [Emgcy_Equipment_Controller::class, 'ExportExcel']);
             });
 
 

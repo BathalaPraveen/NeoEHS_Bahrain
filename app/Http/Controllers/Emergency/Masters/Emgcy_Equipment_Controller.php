@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers\Emergency\Masters;
 use Illuminate\Support\Carbon;
-use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
+use App\Models\Emergency\Masters\Emer_equipmenttype_Master;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -15,17 +15,17 @@ use DataTables;
 use Response;
 class Emgcy_Equipment_Controller extends Controller
 {
-    private $carbon_cat;
+    private $equipment_type;
     public function __construct()
     {
-        $this->carbon_cat = new Carbon_Category_Master;
+        $this->equipment_type = new Emer_equipmenttype_Master;
     }
       public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
-                    $data = $this->carbon_cat->list();
+                    $data = $this->equipment_type->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
@@ -57,7 +57,7 @@ class Emgcy_Equipment_Controller extends Controller
                 }
             }
             $data = array(
-                'delete_url' =>  admin_url('carbon/category/delete')
+                'delete_url' =>  admin_url('emergency/equipmenttype/delete')
             );
         }
         return view('emergency.master.equipment_type.list', $data);
@@ -66,34 +66,34 @@ class Emgcy_Equipment_Controller extends Controller
     {
         try {
             $rules = [
-                'category' => 'required',
+                'equipment_type' => 'required',
             ];
             $messages = [
-                'category' => 'Please enter the Category',
+                'equipment_type' => 'Please enter the Equipment Type',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                $categorydata = $this->carbon_cat->store();
+                $equipmenttypedata = $this->equipment_type->store();
                 Session::flash('success', 'Your data has been created successfully!');
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
                 Session::flash('error', 'Something went wrong, Please try after sometimes!');
             }
-            return redirect(admin_url('carbon/category/list'));
+            return redirect(admin_url('emergency/equipmenttype'));
         } catch (Exception $ex) {
             dd($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('carbon/category/list'));
+            return redirect(admin_url('emergency/equipmenttype'));
         }
     }
     public function edit($id)
     {
         $type_id = $id;
-        $data = $this->carbon_cat->where('id', '=', $type_id)->first();
+        $data = $this->equipment_type->where('id', '=', $type_id)->first();
         if ($data) {
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
@@ -106,31 +106,31 @@ class Emgcy_Equipment_Controller extends Controller
         try {
             $id = decryptId($request->edit_id);
             $rules = [
-                'edit_category' => 'required',
+                'edit_equipment_type' => 'required',
             ];
             $messages = [
-                'edit_category.required' => 'Please enter Category',
+                'edit_equipment_type.required' => 'Please enter Equipment type',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-            $this->carbon_cat->updates($id);
+            $this->equipment_type->updates($id);
             Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('carbon/category/list'));
+            return redirect(admin_url('emergency/equipmenttype'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('carbon/category/list'));
+            return redirect(admin_url('emergency/equipmenttype'));
         }
     }
     public function Delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
-            $this->carbon_cat->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            $this->equipment_type->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => 'Equipment Type deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
@@ -138,19 +138,19 @@ class Emgcy_Equipment_Controller extends Controller
     public function exportPdf(Request $request)
     {
         try {
-            $allData = $this->carbon_cat->exportdata();
+            $allData = $this->equipment_type->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
-                 'Category',
+                 'Equipment Type',
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Category Details",
+                'pagetitle' => "Equipment Type Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -163,10 +163,10 @@ class Emgcy_Equipment_Controller extends Controller
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
-            $view = view('carbon_emission.master.category.export_pdf', $data);
+            $view = view('emergency.master.equipment_type.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
+            $filename = "Equipment Type.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -175,25 +175,25 @@ class Emgcy_Equipment_Controller extends Controller
     public function ExportExcel(Request $request)
     {
         try {
-            $allData = $this->carbon_cat->exportdata();
+            $allData = $this->equipment_type->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
             $header = [
                 __("common.sno"),
-                'Category',
+                'Equipment Type',
                 __("common.created_date")
             ];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
-                $export[] =  $data->category;
+                $export[] =  $data->equipment_type;
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Equipment Type.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -205,13 +205,13 @@ class Emgcy_Equipment_Controller extends Controller
       public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-            $category = $request->category;
+            $equipment_type = $request->equipment_type;
             $id = $request->id;
             if ($id == '') {
-                $record = $this->carbon_cat->uniqueCheck($category);
+                $record = $this->equipment_type->uniqueCheck($equipment_type);
             } else {
                 $id = decryptId($id);
-                $record = $this->carbon_cat->ExistuniqueCheck($category, $id);
+                $record = $this->equipment_type->ExistuniqueCheck($equipment_type, $id);
             }
             if ($record->count()) {
                 return Response::json(false);
