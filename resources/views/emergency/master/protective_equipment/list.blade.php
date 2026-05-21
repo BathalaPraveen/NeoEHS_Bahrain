@@ -112,11 +112,10 @@
                         <div class="mb-3">
                             <div class="form-group form-input">
                                 <label class="form-label require">Equipment Type</label>
-
-                                <select name="equipment_type_id" id="equipment_type_id" class="form-control select2"
+                                <select name="equipment_type_id[]" id="equipment_type_id"
+                                    class="form-control select2"
+                                    multiple
                                     style="width:100%">
-
-                                    <option value="">Select Equipment Type</option>
 
                                     @foreach ($equipment_type as $equ)
                                         <option value="{{ encryptId($equ->id) }}">
@@ -167,8 +166,11 @@
                         <div class="mb-3">
                             <label class="form-label require">Equipment Type</label>
 
-                            <select name="edit_equipment_type_id" id="edit_equipment_type_id"
-                                class="form-control select2" style="width:100%">
+                            <select name="edit_equipment_type_id[]"
+                                id="edit_equipment_type_id"
+                                class="form-control select2"
+                                multiple
+                                style="width:100%">
 
                                 <option value="">Select Equipment Type</option>
 
@@ -325,23 +327,8 @@
                     typ_disaster_id: {
                         required: true
                     },
-                    equipment_type_id: {
+                    'equipment_type_id[]': {
                         required: true,
-                        remote: {
-                            url: "{{ admin_url('emergency/protective_equipment/unique') }}",
-                            type: "POST",
-                            data: {
-                                typ_disaster_id: function() {
-                                    return $("#typ_disaster_id").val();
-                                },
-
-                                equipment_type_id: function() {
-                                    return $("#equipment_type_id").val();
-                                },
-
-                                _token: "{{ csrf_token() }}"
-                            }
-                        }
                     }
                 },
 
@@ -349,9 +336,8 @@
                     typ_disaster_id: {
                         required: "Disaster Type is required"
                     },
-                    equipment_type_id: {
+                    'equipment_type_id[]': {
                         required: "Equipment Type is required",
-                        remote: "This combination already exists"
                     }
                 },
 
@@ -387,30 +373,8 @@
                         required: true
                     },
 
-                    edit_equipment_type_id: {
+                    'edit_equipment_type_id[]': {
                         required: true,
-
-                        remote: {
-                            url: "{{ admin_url('emergency/protective_equipment/unique') }}",
-                            type: "POST",
-
-                            data: {
-
-                                typ_disaster_id: function() {
-                                    return $("#edit_typ_disaster_id").val();
-                                },
-
-                                equipment_type_id: function() {
-                                    return $("#edit_equipment_type_id").val();
-                                },
-
-                                id: function() {
-                                    return $("#edit_id").val();
-                                },
-
-                                _token: "{{ csrf_token() }}"
-                            }
-                        }
                     }
                 },
 
@@ -420,9 +384,8 @@
                         required: "Disaster Type is required"
                     },
 
-                    edit_equipment_type_id: {
+                    'edit_equipment_type_id[]': {
                         required: "Equipment Type is required",
-                        remote: "This combination already exists"
                     }
                 },
 
@@ -467,7 +430,7 @@
                             .val(response.encrypted_typeof_disasters_id)
                             .trigger('change');
                         $("#edit_equipment_type_id")
-                            .val(response.encrypted_equipment_type_id)
+                            .val(response.encrypted_equipment_type_ids)
                             .trigger('change');
                         $("#editModal").modal("show");
                     } else {
@@ -490,7 +453,8 @@
 
                 $('#equipment_type_id').select2({
                     dropdownParent: $('#add'),
-                    width: '100%'
+                    width: '100%',
+                    placeholder: "Select Equipment Type"
                 });
 
             });
@@ -501,10 +465,10 @@
                     dropdownParent: $('#editModal'),
                     width: '100%'
                 });
-
                 $('#edit_equipment_type_id').select2({
                     dropdownParent: $('#editModal'),
-                    width: '100%'
+                    width: '100%',
+                    placeholder: "Select Equipment Type"
                 });
 
             });

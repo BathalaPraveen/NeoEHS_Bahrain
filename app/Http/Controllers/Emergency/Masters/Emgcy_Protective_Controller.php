@@ -1,20 +1,24 @@
 <?php
+
 namespace App\Http\Controllers\Emergency\Masters;
-use Illuminate\Support\Carbon;
+
+use App\Http\Controllers\Controller;
+use App\Models\Emergency\Masters\Emer_equipmenttype_Master;
 use App\Models\Emergency\Masters\Emer_Pro_Equ_Master;
 use App\Models\Emergency\Masters\Emer_Typdisaster_Master;
-use App\Models\Emergency\Masters\Emer_equipmenttype_Master;
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Spatie\SimpleExcel\SimpleExcelWriter;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Session;
-use Exception;
 use DataTables;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Response;
+use Spatie\SimpleExcel\SimpleExcelWriter;
+
 class Emgcy_Protective_Controller extends Controller
 {
     private $protective_equipment;
@@ -26,7 +30,7 @@ class Emgcy_Protective_Controller extends Controller
         $this->typ_disaster = new Emer_Typdisaster_Master;
         $this->equipment_type = new Emer_equipmenttype_Master;
     }
-      public function index(Request $request)
+    public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -76,19 +80,74 @@ class Emgcy_Protective_Controller extends Controller
     {
         try {
             $rules = [
-                'equipment_type_id' => 'required',
                 'typ_disaster_id' => 'required',
+                'equipment_type_id' => 'required|array',
+                'equipment_type_id.*' => 'required',
             ];
             $messages = [
-                'equipment_type_id' => 'Please enter the Equipment Type',
-                'typ_disaster_id' => 'Please enter the Disaster Type',
+                'typ_disaster_id.required' => 'Please select Disaster Type',
+                'equipment_type_id.required' => 'Please select Equipment Type',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                $protective_equipment = $this->protective_equipment->store();
+                $disaster_id = decryptId($request->typ_disaster_id);
+
+                $new_equipment_ids = [];
+
+                foreach ($request->equipment_type_id as $equipment) {
+                    $new_equipment_ids[] = decryptId($equipment);
+                }
+
+                // FIND EXISTING RECORD
+                $existing_record = $this->protective_equipment
+                    ->where('typeof_disasters_id', $disaster_id)
+                    ->where('status', 1)
+                    ->first();
+
+                if ($existing_record) {
+
+                    // OLD IDS
+                    $old_equipment_ids = explode(
+                        ',',
+                        $existing_record->equipment_type_id
+                    );
+
+                    // MERGE OLD + NEW
+                    $merged_ids = array_merge(
+                        $old_equipment_ids,
+                        $new_equipment_ids
+                    );
+
+                    // REMOVE DUPLICATES
+                    $merged_ids = array_unique($merged_ids);
+
+                    // SORT
+                    sort($merged_ids);
+
+                    // UPDATE EXISTING
+                    $existing_record->update([
+                        'equipment_type_id' => implode(',', $merged_ids),
+                        'updated_by' => Auth::id(),
+                    ]);
+                } else {
+
+                    sort($new_equipment_ids);
+
+                    // CREATE NEW
+                    $insert_array = [
+                        'typeof_disasters_id' => $disaster_id,
+
+                        'equipment_type_id' =>
+                        implode(',', $new_equipment_ids),
+
+                        'created_by' => Auth::id(),
+                    ];
+
+                    $this->protective_equipment->create($insert_array);
+                }
                 Session::flash('success', 'Your data has been created successfully!');
             } catch (Exception $ex) {
                 dd($ex);
@@ -104,51 +163,108 @@ class Emgcy_Protective_Controller extends Controller
     }
     public function edit($id)
     {
-        $type_id = $id;
         $data = $this->protective_equipment
-            ->where('id', $type_id)
+            ->where('id', $id)
             ->first();
+
         if ($data) {
+
+            $equipment_ids = explode(',', $data->equipment_type_id);
+
+            $encrypted_equipment_ids = [];
+
+            foreach ($equipment_ids as $equipment_id) {
+                $encrypted_equipment_ids[] = encryptId($equipment_id);
+            }
+
             return response()->json([
                 'success' => true,
-                'data' => $data,
                 'encrypted_id' => encryptId($data->id),
                 'encrypted_typeof_disasters_id' =>
-                    encryptId($data->typeof_disasters_id),
-                'encrypted_equipment_type_id' =>
-                    encryptId($data->equipment_type_id),
-            ]);
-        } else {
-            return response()->json([
-                'success' => false,
-                'message' => 'Data not found'
+                encryptId($data->typeof_disasters_id),
+
+                'encrypted_equipment_type_ids' =>
+                $encrypted_equipment_ids,
             ]);
         }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Data not found'
+        ]);
     }
     public function update(Request $request)
     {
         try {
-            $id = decryptId($request->edit_id);
+
             $rules = [
-                'edit_equipment_type_id' => 'required',
                 'edit_typ_disaster_id' => 'required',
+                'edit_equipment_type_id' => 'required|array',
+                'edit_equipment_type_id.*' => 'required',
             ];
+
             $messages = [
-                'edit_equipment_type_id' => 'Please enter the Equipment Type',
-                'edit_typ_disaster_id' => 'Please enter the Disaster Type',
+                'edit_typ_disaster_id.required' =>
+                'Please select Disaster Type',
+
+                'edit_equipment_type_id.required' =>
+                'Please select Equipment Type',
             ];
+
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-            $this->protective_equipment->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('emergency/protective_equipment'));
+            $id = decryptId($request->edit_id);
+
+            $equipment_ids = [];
+
+            foreach ($request->edit_equipment_type_id as $equipment) {
+                $equipment_ids[] = decryptId($equipment);
+            }
+
+            // REMOVE DUPLICATES
+            $equipment_ids = array_unique($equipment_ids);
+
+            // SORT
+            sort($equipment_ids);
+
+            $update_array = [
+
+                'typeof_disasters_id' =>
+                decryptId($request->edit_typ_disaster_id),
+
+                'equipment_type_id' =>
+                implode(',', $equipment_ids),
+
+                'updated_by' => Auth::id(),
+            ];
+
+            $this->protective_equipment
+                ->where('id', $id)
+                ->update($update_array);
+            Session::flash(
+                'success',
+                'Your data has been updated successfully!'
+            );
+
+            return redirect(
+                admin_url('emergency/protective_equipment')
+            );
         } catch (Exception $ex) {
+
             dd($ex);
+
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('emergency/protective_equipment'));
+
+            Session::flash(
+                'error',
+                'Something went wrong, Please try after sometime!'
+            );
+
+            return redirect(
+                admin_url('emergency/protective_equipment')
+            );
         }
     }
     public function Delete(Request $request)

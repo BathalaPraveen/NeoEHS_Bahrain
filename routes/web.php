@@ -66,7 +66,7 @@ use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
-use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller, Emgcy_Protective_Controller};
+use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller, Emgcy_Protective_Controller, Emer_Steps_Using_Equ_Controller};
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -2165,7 +2165,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/equipmenttype/export/pdf', [Emgcy_Equipment_Controller::class, 'exportPdf']);
                 Route::get('/equipmenttype/export/excel', [Emgcy_Equipment_Controller::class, 'ExportExcel']);
 
-                //Equipment Type
+                //Protective Equipment
                 Route::get('/protective_equipment', [Emgcy_Protective_Controller::class, 'index']);
                 Route::post('/protective_equipment', [Emgcy_Protective_Controller::class, 'index']);
                 Route::post('/protective_equipment/add/submit', [Emgcy_Protective_Controller::class, 'Store']);
@@ -2175,6 +2175,19 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/protective_equipment/delete',  [Emgcy_Protective_Controller::class, 'delete']);
                 Route::get('/protective_equipment/export/pdf', [Emgcy_Protective_Controller::class, 'exportPdf']);
                 Route::get('/protective_equipment/export/excel', [Emgcy_Protective_Controller::class, 'ExportExcel']);
+
+                //Equipment Using Steps
+                Route::get('/steps_equipment', [Emer_Steps_Using_Equ_Controller::class, 'index']);
+                Route::post('/steps_equipment', [Emer_Steps_Using_Equ_Controller::class, 'index']);
+                Route::get('/steps_equipment/add', [Emer_Steps_Using_Equ_Controller::class, 'Add']);
+                Route::post('/steps_equipment/add/submit', [Emer_Steps_Using_Equ_Controller::class, 'Store']);
+                Route::post('/steps_equipment/unique', [Emer_Steps_Using_Equ_Controller::class, 'UniqueCheck']);
+                Route::get('/steps_equipment/edit/{id}', [Emer_Steps_Using_Equ_Controller::class, 'edit']);
+                Route::post('/steps_equipment/update', [Emer_Steps_Using_Equ_Controller::class, 'update']);
+                Route::post('/steps_equipment/delete',  [Emer_Steps_Using_Equ_Controller::class, 'delete']);
+                Route::get('/steps_equipment/export/pdf', [Emer_Steps_Using_Equ_Controller::class, 'exportPdf']);
+                Route::get('/steps_equipment/export/excel', [Emer_Steps_Using_Equ_Controller::class, 'ExportExcel']);
+
             });
 
 
