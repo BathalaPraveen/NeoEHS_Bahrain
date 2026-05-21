@@ -66,7 +66,7 @@ use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
-use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller, Emgcy_Protective_Controller, Emer_Steps_Using_Equ_Controller};
+use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller, Emgcy_Protective_Controller, Emer_Steps_Using_Equ_Controller, Emer_Procedure_Follow_Controller};
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -2187,6 +2187,18 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/steps_equipment/delete',  [Emer_Steps_Using_Equ_Controller::class, 'delete']);
                 Route::get('/steps_equipment/export/pdf', [Emer_Steps_Using_Equ_Controller::class, 'exportPdf']);
                 Route::get('/steps_equipment/export/excel', [Emer_Steps_Using_Equ_Controller::class, 'ExportExcel']);
+
+                //Disaster Procedures
+                Route::get('/proceduretofollow', [Emer_Procedure_Follow_Controller::class, 'index']);
+                Route::post('/proceduretofollow', [Emer_Procedure_Follow_Controller::class, 'index']);
+                Route::get('/proceduretofollow/add', [Emer_Procedure_Follow_Controller::class, 'Add']);
+                Route::post('/proceduretofollow/add/submit', [Emer_Procedure_Follow_Controller::class, 'Store']);
+                Route::post('/proceduretofollow/unique', [Emer_Procedure_Follow_Controller::class, 'UniqueCheck']);
+                Route::get('/proceduretofollow/edit/{id}', [Emer_Procedure_Follow_Controller::class, 'edit']);
+                Route::post('/proceduretofollow/update', [Emer_Procedure_Follow_Controller::class, 'update']);
+                Route::post('/proceduretofollow/delete',  [Emer_Procedure_Follow_Controller::class, 'delete']);
+                Route::get('/proceduretofollow/export/pdf', [Emer_Procedure_Follow_Controller::class, 'exportPdf']);
+                Route::get('/proceduretofollow/export/excel', [Emer_Procedure_Follow_Controller::class, 'ExportExcel']);
 
             });
 

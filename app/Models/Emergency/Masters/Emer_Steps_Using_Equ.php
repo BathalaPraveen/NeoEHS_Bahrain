@@ -68,7 +68,7 @@ class Emer_Steps_Using_Equ extends Model
             $this->create($insert_array);
         }
     }
-    public function updates($id)
+    public function updates()
     {
         $request = request();
         $equipment_type = decryptId($request->equipment_type);

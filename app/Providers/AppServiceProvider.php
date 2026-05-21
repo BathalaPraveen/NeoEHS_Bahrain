@@ -459,6 +459,7 @@ class AppServiceProvider extends ServiceProvider
         defined('EMG_EQU_TYP') or define('EMG_EQU_TYP', 'emergency_equipment_type_master');
         defined('EMG_PRO_EQU') or define('EMG_PRO_EQU', 'emergency_protective_equipment_master');
         defined('EMG_USE_EQU') or define('EMG_USE_EQU', 'emergency_steps_using_equ');
+        defined('EMG_PRO_FOL') or define('EMG_PRO_FOL', 'emergency_procedure_to_follow');
 
         $equip_type = [
             '1' => 'Excavator',
