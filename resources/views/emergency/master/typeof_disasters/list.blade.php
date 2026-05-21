@@ -54,7 +54,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Category</th>
+                                            <th>Disaster Type</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -73,17 +73,17 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Category</h5>
+                    <h5 class="modal-title" id="addLabel">Add Disaster Type</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('carbon/category/add/submit') }}" method="POST" id="typeof_category">
+                    <form action="{{ admin_url('emergency/typeof_disasters/add/submit') }}" method="POST" id="typeof_disastersform">
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Category</label>
-                                <input type="text" name="category" id="category" class="form-control"
-                                    placeholder="Enter The Category">
+                                <label class="form-label require">Disaster Type</label>
+                                <input type="text" name="typeof_disasters" id="typeof_disasters" class="form-control"
+                                    placeholder="Enter The Disaster Type">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -99,16 +99,16 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Category</h5>
+                    <h5 class="modal-title" id="addLabel">Edit Disaster Type</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('carbon/category/update') }}" method="POST" id="edit_typeof_category">
+                    <form action="{{ admin_url('emergency/typeof_disasters/update') }}" method="POST" id="edit_typeof_disastersform">
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Category</label>
-                            <input type="text" name="edit_category" id="edit_category" class="form-control">
+                            <label class="form-label require">Disaster Type</label>
+                            <input type="text" name="edit_typeof_disasters" id="edit_typeof_disasters" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
                             <x-button-submit class="submit"></x-button-submit>
@@ -205,7 +205,7 @@
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
-                                        "{{ admin_url('carbon/category/export/pdf') }}" +
+                                        "{{ admin_url('emergency/typeof_disasters/export/pdf') }}" +
                                         '?search=' + searchValue;
                                 }
                             },
@@ -217,7 +217,7 @@
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
-                                        "{{ admin_url('carbon/category/export/excel') }}" +
+                                        "{{ admin_url('emergency/typeof_disasters/export/excel') }}" +
                                         '?search=' + searchValue;
                                 }
                             },
@@ -249,33 +249,37 @@
             function validateForms(formId) {
                 $(formId).validate({
                     rules: {
-                        category: {
+                        typeof_disasters: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
                             remote: {
-                                url: "{{ admin_url('carbon/category/unique')}}",
+                                url: "{{ admin_url('emergency/typeof_disasters/unique')}}",
                                 type: 'post',
                                 data: {
-                                    category: function() {
-                                        return $('#category').val();
+                                    typeof_disasters: function() {
+                                        return $('#typeof_disasters').val();
                                     },
                                     _token: '{{ csrf_token() }}'
                                 }
                             }
                         },
-                        edit_category: {
+                        edit_typeof_disasters: {
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
                             remote: {
-                                url: "{{ admin_url('carbon/category/unique')}}",
+                                url: "{{ admin_url('emergency/typeof_disasters/unique')}}",
                                 type: 'post',
                                 data: {
-                                    category: function() {
-                                        return $('#edit_category').val();
+                                    typeof_disasters: function() {
+                                        return $('#edit_typeof_disasters').val();
                                     },
                                     id: function() {
                                         return $('#edit_id').val();
@@ -287,19 +291,17 @@
                         },
                     },
                     messages: {
-                        category: {
-                            required: "Category  is required",
+                        typeof_disasters: {
+                            required: "Disaster Type  is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Category already exists"
+                            remote: "Disaster Type already exists"
                         },
-                        edit_category: {
-                            required: "Category  is required",
+                        edit_typeof_disasters: {
+                            required: "Disaster Type  is required",
                             minlength: "Minimum 3 characters required",
                             maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Category already exists"
+                            remote: "Disaster Type already exists"
                         },
                     },
                     errorElement: 'span',
@@ -318,20 +320,20 @@
                     }
                 });
             }
-            validateForms("#typeof_category");
-            validateForms("#edit_typeof_category");
+            validateForms("#typeof_disastersform");
+            validateForms("#edit_typeof_disastersform");
         });
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({
-                url: "{{ admin_url('carbon/category/edit') }}/" + id,
+                url: "{{ admin_url('emergency/typeof_disasters/edit') }}/" + id,
                 type: "GET",
                 dataType: 'json',
                 success: function(response) {
                     if (response.success) {
                         console.log(response);
                         $("#edit_id").val(response.encrypted_id);
-                        $("#edit_category").val(response.data.category);
+                        $("#edit_typeof_disasters").val(response.data.typeof_disasters);
                         $("#editModal").modal("show");
                     } else {
                         alert("Data not found!");

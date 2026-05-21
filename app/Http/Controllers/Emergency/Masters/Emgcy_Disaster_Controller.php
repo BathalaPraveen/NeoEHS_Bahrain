@@ -57,7 +57,7 @@ class Emgcy_Disaster_Controller extends Controller
                 }
             }
             $data = array(
-                'delete_url' =>  admin_url('carbon/category/delete')
+                'delete_url' =>  admin_url('emergency/typeof_disasters/delete')
             );
         }
         return view('emergency.master.typeof_disasters.list', $data);
@@ -66,10 +66,10 @@ class Emgcy_Disaster_Controller extends Controller
     {
         try {
             $rules = [
-                'category' => 'required',
+                'typeof_disasters' => 'required',
             ];
             $messages = [
-                'category' => 'Please enter the Category',
+                'typeof_disasters' => 'Please enter the  Disaster Type',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -83,11 +83,11 @@ class Emgcy_Disaster_Controller extends Controller
                 report($ex);
                 Session::flash('error', 'Something went wrong, Please try after sometimes!');
             }
-            return redirect(admin_url('carbon/category/list'));
+            return redirect(admin_url('emergency/typeof_disasters'));
         } catch (Exception $ex) {
             dd($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('carbon/category/list'));
+            return redirect(admin_url('emergency/typeof_disasters'));
         }
     }
     public function edit($id)
@@ -106,10 +106,10 @@ class Emgcy_Disaster_Controller extends Controller
         try {
             $id = decryptId($request->edit_id);
             $rules = [
-                'edit_category' => 'required',
+                'edit_typeof_disasters' => 'required',
             ];
             $messages = [
-                'edit_category.required' => 'Please enter Category',
+                'edit_typeof_disasters.required' => 'Please enter Category',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -117,12 +117,12 @@ class Emgcy_Disaster_Controller extends Controller
             }
             $this->typ_disaster->updates($id);
             Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('carbon/category/list'));
+            return redirect(admin_url('emergency/typeof_disasters'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
             Session::flash('error', 'Something went wrong, Please try after sometimes!');
-            return redirect(admin_url('carbon/category/list'));
+            return redirect(admin_url('emergency/typeof_disasters'));
         }
     }
     public function Delete(Request $request)
@@ -130,7 +130,7 @@ class Emgcy_Disaster_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->typ_disaster->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => 'Disaster Type deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
@@ -144,13 +144,13 @@ class Emgcy_Disaster_Controller extends Controller
             }
             $header = [
                 __("common.sno"),
-                 'Category',
+                 'Disaster Type',
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Category Details",
+                'pagetitle' => "Disaster Type Details",
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -163,10 +163,10 @@ class Emgcy_Disaster_Controller extends Controller
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
-            $view = view('carbon_emission.master.category.export_pdf', $data);
+            $view = view('emergency.master.typeof_disasters.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
+            $filename = "Disaster Type.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -181,19 +181,19 @@ class Emgcy_Disaster_Controller extends Controller
             }
             $header = [
                 __("common.sno"),
-                'Category',
+                'Disaster Type',
                 __("common.created_date")
             ];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
-                $export[] =  $data->category;
+                $export[] =  $data->typeof_disasters;
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload('Disaster Type.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -205,13 +205,13 @@ class Emgcy_Disaster_Controller extends Controller
       public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-            $category = $request->category;
+            $typeof_disasters = $request->typeof_disasters;
             $id = $request->id;
             if ($id == '') {
-                $record = $this->typ_disaster->uniqueCheck($category);
+                $record = $this->typ_disaster->uniqueCheck($typeof_disasters);
             } else {
                 $id = decryptId($id);
-                $record = $this->typ_disaster->ExistuniqueCheck($category, $id);
+                $record = $this->typ_disaster->ExistuniqueCheck($typeof_disasters, $id);
             }
             if ($record->count()) {
                 return Response::json(false);

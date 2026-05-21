@@ -2146,13 +2146,13 @@ Route::middleware(['securityheader'])->group(function () {
             Route::group(['prefix' => 'emergency'], function () {
                 Route::get('/typeof_disasters', [Emgcy_Disaster_Controller::class, 'index']);
                 Route::post('/typeof_disasters', [Emgcy_Disaster_Controller::class, 'index']);
-                Route::post('/category/add/submit', [Emgcy_Disaster_Controller::class, 'Store']);
-                Route::get('/category/edit/{id}', [Emgcy_Disaster_Controller::class, 'edit']);
-                Route::post('/category/update', [Emgcy_Disaster_Controller::class, 'update']);
-                Route::post('/category/delete',  [Emgcy_Disaster_Controller::class, 'delete']);
-                Route::get('/category/export/pdf', [Emgcy_Disaster_Controller::class, 'exportPdf']);
-                Route::get('/category/export/excel', [Emgcy_Disaster_Controller::class, 'ExportExcel']);
-                Route::post('/category/unique', [Emgcy_Disaster_Controller::class, 'Uniquecheck']);
+                Route::post('/typeof_disasters/add/submit', [Emgcy_Disaster_Controller::class, 'Store']);
+                Route::get('/typeof_disasters/edit/{id}', [Emgcy_Disaster_Controller::class, 'edit']);
+                Route::post('/typeof_disasters/update', [Emgcy_Disaster_Controller::class, 'update']);
+                Route::post('/typeof_disasters/delete',  [Emgcy_Disaster_Controller::class, 'delete']);
+                Route::get('/typeof_disasters/export/pdf', [Emgcy_Disaster_Controller::class, 'exportPdf']);
+                Route::get('/typeof_disasters/export/excel', [Emgcy_Disaster_Controller::class, 'ExportExcel']);
+                Route::post('/typeof_disasters/unique', [Emgcy_Disaster_Controller::class, 'Uniquecheck']);
             });
 
 
