@@ -110,13 +110,13 @@ class AppServiceProvider extends ServiceProvider
         defined('TABL_CANST') or define('TABL_CANST', 'template_constants');
 
 
-          $Permission = [
-            'view_supadmin' => [1, 4],//sup,admin
+        $Permission = [
+            'view_supadmin' => [1, 4], //sup,admin
             'view_ad' => [4], // admin
             'view_assigner' => [5, 4, 1], //auditee,auditor
             'dept_head' => [6], // Department Head
-            'listadd' =>[1,2,3, 4, 5, 7],
-            'view_filter' => [1,2,3, 4, 5, 7],
+            'listadd' => [1, 2, 3, 4, 5, 7],
+            'view_filter' => [1, 2, 3, 4, 5, 7],
             'approve_final' => [5],
 
             'fix' => [2], // Normal User
@@ -134,12 +134,12 @@ class AppServiceProvider extends ServiceProvider
 
 
         $PTWMasterPermission = [
-           'view_supadmin' =>[1, 4],
+            'view_supadmin' => [1, 4],
             'view_ad' => [4],
             'view_assigner' => [5, 4, 1], //auditee,auditor
             'dept_head' => [6],
-            'listadd' =>[1,2,3, 4, 5, 7],
-            'view_filter' => [1,2,3, 4, 5, 7],
+            'listadd' => [1, 2, 3, 4, 5, 7],
+            'view_filter' => [1, 2, 3, 4, 5, 7],
 
             'fix' => [3],
             'approve' => [3],
@@ -159,8 +159,8 @@ class AppServiceProvider extends ServiceProvider
             'view_ad' => [4],
             'view_assigner' => [2, 4, 1],
             'dept_head' => [6],
-            'listadd' =>[1,2,3, 4, 5, 7],
-            'view_filter' => [1,2,3, 4, 5, 7],
+            'listadd' => [1, 2, 3, 4, 5, 7],
+            'view_filter' => [1, 2, 3, 4, 5, 7],
 
             'fix' => [3],
             'approve' => [5], //approver
@@ -176,10 +176,10 @@ class AppServiceProvider extends ServiceProvider
         ];
 
         $DocumentPermission = [
-           'view_supadmin' => [1],
+            'view_supadmin' => [1],
             'view_ad' => [4],
-            'listadd' =>[1,2,3, 4, 5, 7],
-            'view_filter' => [1,2,3, 4, 5, 7],
+            'listadd' => [1, 2, 3, 4, 5, 7],
+            'view_filter' => [1, 2, 3, 4, 5, 7],
             'verifier' => [3], // Verifier
             'approve' => [5], //approver
             'reviewer' => [7], //Reviewer
@@ -491,12 +491,12 @@ class AppServiceProvider extends ServiceProvider
         defined('ALL_PERMIT_DROP') or define('ALL_PERMIT_DROP', $allpermit);
 
         $AuditPermission = [
-            'view_supadmin' => [1, 4],//sup,admin
+            'view_supadmin' => [1, 4], //sup,admin
             'view_ad' => [4], // admin
             'view_assigner' => [5, 4, 1], //auditee,auditor
             'dept_head' => [6], // Department Head
-            'listadd' =>[1,2,3, 4, 5, 7],
-            'view_filter' => [1,2,3, 4, 5, 7],
+            'listadd' => [1, 2, 3, 4, 5, 7],
+            'view_filter' => [1, 2, 3, 4, 5, 7],
             'approve_final' => [5],
 
             'fix' => [2], // Normal User
@@ -605,25 +605,25 @@ class AppServiceProvider extends ServiceProvider
         defined('HIRA_HAZA_CAU') or define('HIRA_HAZA_CAU', 'hira_cause_effect');
         defined('HIRA_EXIT_RI_CN') or define('HIRA_EXIT_RI_CN', 'hira_ex_risk_control');
 
-    //   Hira Atar
+        //   Hira Atar
         defined('HIRA_ACT_LOG') or define('HIRA_ACT_LOG', 'hira_action_taken_log');
         defined('HIRA_APP_ESC_LOG') or define('HIRA_APP_ESC_LOG', 'hira_atar_approval_escalation_log');
         defined('HIRA_ESC_LOG') or define('HIRA_ESC_LOG', 'hira_atar_escalation_log');
         defined('HIRA_ATAR_IMG_SEE') or define('HIRA_ATAR_IMG_SEE', 'hira_atar_image_upload');
 
-          $hira_flow_status_label = [
-        '0' => '<label class="btn btn-xs btn-warning">Drafted</label>',
-        '1' => '<label class="btn btn-xs btn-info">Waiting to perform HIRA </label>',
-        '2' => '<label class="btn btn-xs btn-warning">Waiting for Reviewer Approval</label>',
-        '3' => '<label class="btn btn-xs btn-success">Reviewer Approved</label>',
-        '4' => '<label class="btn btn-xs btn-success">HIRA Completed</label>',
-        '-3' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
-        '-4' => '<label class="btn btn-xs btn-danger">HIRA Rejected</label>',
-       ];
+        $hira_flow_status_label = [
+            '0' => '<label class="btn btn-xs btn-warning">Drafted</label>',
+            '1' => '<label class="btn btn-xs btn-info">Waiting to perform HIRA </label>',
+            '2' => '<label class="btn btn-xs btn-warning">Waiting for Reviewer Approval</label>',
+            '3' => '<label class="btn btn-xs btn-success">Reviewer Approved</label>',
+            '4' => '<label class="btn btn-xs btn-success">HIRA Completed</label>',
+            '-3' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
+            '-4' => '<label class="btn btn-xs btn-danger">HIRA Rejected</label>',
+        ];
 
         defined('Hira_status') or define('Hira_status', $hira_flow_status_label);
 
-            $status_label_hir = [
+        $status_label_hir = [
             ''  => '<label class="btn btn-xs btn-secondary">Select Status</label>',
             '1' => '<label class="btn btn-xs btn-warning">Pending</label>',
             '2' => '<label class="btn btn-xs btn-info">Irrelevant</label>',
@@ -645,7 +645,7 @@ class AppServiceProvider extends ServiceProvider
             'view_supadmin' => [1],
             'view_ad' => [4],
             'view_hr' => [3],
-            'view_filter' => [1,2,3, 4, 5, 7],
+            'view_filter' => [1, 2, 3, 4, 5, 7],
         ];
         defined('HIRA_PER') or define('HIRA_PER', $hir_permission);
 
@@ -688,7 +688,7 @@ class AppServiceProvider extends ServiceProvider
                 8 => '<label class="bg-danger p-1 small rounded">OverDue</label>',
             ]
         ]);
-     
+
 
         config([
             'visitor_allowance' => [
@@ -812,9 +812,9 @@ class AppServiceProvider extends ServiceProvider
                 }
 
                 $data['id'] = $listdata->id;
-                $data['title'] =  $message->title;
-                $data['message'] = $message->message;
-                $data['icon'] = $message->icon;
+                $data['title'] = $message->title ?? '';
+                $data['message'] = $message->message ?? '';
+                $data['icon'] = $message->icon ?? '';
                 $data['web_link'] = $listdata->web_link;
                 $data['time'] = timeago($listdata->created_at);
                 $data['created_at'] = Displaydatetimeformat($listdata->created_at);

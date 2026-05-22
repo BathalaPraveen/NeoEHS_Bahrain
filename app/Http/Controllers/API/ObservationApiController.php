@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\API;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Admin\Master\Unit;
@@ -35,8 +37,10 @@ use App\Mail\observationEPCApproval;
 use App\Mail\observationPCApproval;
 use App\Mail\Observation\CronObsEmail;
 use App\Mail\observationSupervisoremail;
+
 class ObservationApiController extends Controller
 {
+
     private $observation;
     private $company;
     private $location;
@@ -56,11 +60,13 @@ class ObservationApiController extends Controller
     private $StatusMain;
     public function __construct()
     {
+
         $this->observation = new Observation_Model();
         $this->company = new Company();
         $this->unit = new Unit();
         $this->location = new Location();
         $this->project = new Project();
+
         $this->UserRole = new UserRole();
         $this->Designation = new Designation();
         $this->EmployeeType = new EmployeeType();
@@ -74,6 +80,8 @@ class ObservationApiController extends Controller
         $this->ObsApproval_log = new ObsApproval_log();
         $this->StatusMain = new StatusMain();
     }
+
+
     public function Add()
     {
         try {
@@ -138,8 +146,10 @@ class ObservationApiController extends Controller
             ], 500);
         }
     }
+
     public function store(Request $request)
     {
+
         try {
             $obsData = $this->observation->store();
             $this->ObsRisk_log->store(
@@ -151,10 +161,13 @@ class ObservationApiController extends Controller
                         time() . '_' . $file->getClientOriginalName();
                     $fileExt =
                         $file->getClientOriginalExtension();
+
                     $fileSize =
                         $file->getSize();
+
                     $fileType =
                         $file->getMimeType();
+
                     $filePath =
                         'uploads/observation/';
                     $file->move(
@@ -171,20 +184,25 @@ class ObservationApiController extends Controller
                     );
                 }
             }
+
             if ($request->action_type != 0) {
+
                 $observation_category =
                     $this->observation_category
                     ->find(
                         decryptId($request->obs_cat_id)
                     );
+
                 // $hse_type =
                 //     getObservationTypeName(
                 //         $request->obs_type_id
                 //     );
+
                 // $obs_risk_id =
                 //     getRiskratingname(
                 //         decryptId($request->obs_risk_id)
                 //     );
+
                 $notfid = $obsData->obs_auto_id;
                 $details = [
                     'obs_id' => $obsData->obs_id,
@@ -208,6 +226,7 @@ class ObservationApiController extends Controller
                     $observation_category->hse_cat,
                     // 'obs_type_id' =>
                     //     $hse_type,
+
                     // 'obs_risk_id' =>
                     //     $obs_risk_id,
                     'created_at' =>
@@ -218,6 +237,8 @@ class ObservationApiController extends Controller
                             encryptId($notfid)
                     ),
                 ];
+
+
                 $Permission = PERMIS;
                 $employeeData =
                     getMulEmpIds(
@@ -235,12 +256,16 @@ class ObservationApiController extends Controller
                             $details
                         )
                     );
+
+
                 $message =
                     'New Observation has been created';
+
                 $img =
                     asset(
                         'assets/images/notifcation.png'
                     );
+
                 $mobileData = [
                     'title' => $message,
                     'message' =>
@@ -259,6 +284,7 @@ class ObservationApiController extends Controller
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
                 ];
+
                 $notificationData = [
                     'notification_type' => 1,
                     'module_type' => 1,
@@ -280,34 +306,50 @@ class ObservationApiController extends Controller
                 notificationSave(
                     $notificationData
                 );
+
                 foreach (
                     $assignedUsers as $userId
                 ) {
+
                     mobilePushNotification(
                         $userId,
                         $mobileData
                     );
                 }
             }
+
             return response()->json([
+
                 'status' => true,
+
                 'message' =>
                 'Observation Added Successfully',
+
                 'data' => $obsData
+
             ], 200);
         } catch (\Exception $ex) {
+
             DB::rollback();
+
             return response()->json([
+
                 'status' => false,
+
                 'message' =>
                 $ex->getMessage(),
+
                 'line' =>
                 $ex->getLine(),
+
                 'file' =>
                 $ex->getFile()
+
             ], 500);
         }
     }
+
+
     public function observationList(Request $request)
     {
         try {
@@ -336,11 +378,13 @@ class ObservationApiController extends Controller
             ], 500);
         }
     }
+
     public function deleteObservation(Request $request)
     {
         try {
             $user = Auth::guard('api')->user();
             if (!$user) {
+
                 return response()->json([
                     'status' => false,
                     'message' => 'Unauthenticated'
@@ -372,18 +416,24 @@ class ObservationApiController extends Controller
             ], 500);
         }
     }
+
     public function edit($obs_auto_id)
     {
         try {
+
             $user = Auth::guard('api')->user();
+
             $id = $obs_auto_id;
+
             $observationData = $this->observation->find($id);
+
             if (!$observationData) {
                 return response()->json([
                     'status' => false,
                     'message' => 'Observation not found'
                 ], 404);
             }
+
             // Fix invalid dates
             if (
                 isset($observationData->obs_date) &&
@@ -395,31 +445,39 @@ class ObservationApiController extends Controller
             ) {
                 $observationData->obs_date = null;
             }
+
             $risk_rating = [
                 '1' => 'Low',
                 '2' => 'Medium',
                 '3' => 'High',
             ];
+
             $companyList = $this->company
                 ->select('id', 'company_name')
                 ->where('status', '1')
                 ->get();
+
             $observationtype = $this->observation_activities
                 ->select('hse_id', 'hse_type')
                 ->where('hse_type_status', '1')
                 ->get();
+
             $observationcat = $this->observation_category
                 ->select('hse_id', 'hse_cat')
                 ->where('hse_status', '1')
                 ->get();
+
             $ProjectList = $this->project
                 ->select('id', 'project_name')
                 ->where('status', '1')
                 ->get();
+
             $observationimage = $this->Obs_images
                 ->where('fk_obs_main_id', $id)
                 ->get(['obs_att_id', 'obs_file_path']);
+
             $Designation = getUserdesignation($user->designation_id);
+
             $data = [
                 'observationData' => $observationData,
                 'companyList' => $companyList,
@@ -430,12 +488,14 @@ class ObservationApiController extends Controller
                 'observationcat' => $observationcat,
                 'observationimage' => $observationimage,
             ];
+
             return response()->json([
                 'status' => true,
                 'message' => 'Observation edit data fetched successfully',
                 'data' => $data
             ], 200);
         } catch (\Exception $error) {
+
             return response()->json([
                 'status' => false,
                 'message' => $error->getMessage(),
@@ -444,9 +504,12 @@ class ObservationApiController extends Controller
             ], 500);
         }
     }
+
     public function update(Request $request, $obs_auto_id)
     {
+
         try {
+
             $user = Auth::guard('api')->user();
             $id = $obs_auto_id;
             $observation = $this->observation->find($id);
@@ -534,7 +597,7 @@ class ObservationApiController extends Controller
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
                         'message' => getUsername($details['obs_reporter_id']) . ' has updated a Observation on ' . displaydateformat($details['updated_at']) . ' and
-                    Reported Date & Time ' .
+                        Reported Date & Time ' .
                             Displaydatetimeformat($details['obs_report_datetime']),
                         'icon' => $img,
                         'module' => 1,
@@ -566,7 +629,9 @@ class ObservationApiController extends Controller
                 'message' => 'Observation updated successfully'
             ], 200);
         } catch (\Exception $error) {
+
             DB::rollBack();
+
             return response()->json([
                 'status' => false,
                 'message' => $error->getMessage(),
@@ -578,13 +643,17 @@ class ObservationApiController extends Controller
     public function saveStatus(Request $request)
     {
         try {
+
             $user = Auth::guard('api')->user();
+
             if (!$user) {
+
                 return response()->json([
                     'status' => false,
                     'message' => 'Unauthenticated'
                 ], 401);
             }
+
             $rules = [
                 'obs_auto_id' => 'required',
                 'obs_risk_id' => 'required',
@@ -592,6 +661,7 @@ class ObservationApiController extends Controller
                 'obs_assigner_target_date' => 'required',
                 'assigner_desc' => 'required',
             ];
+
             $messages = [
                 'obs_auto_id.required' => 'Observation ID is required.',
                 'obs_risk_id.required' => 'Risk Rating is required.',
@@ -599,26 +669,33 @@ class ObservationApiController extends Controller
                 'obs_assigner_target_date.required' => 'Target Date is required.',
                 'assigner_desc.required' => 'Remarks is required.',
             ];
+
             $validator = Validator::make(
                 $request->all(),
                 $rules,
                 $messages
             );
+
             if ($validator->fails()) {
+
                 return response()->json([
                     'status' => false,
                     'message' => $validator->errors()->first(),
                     'errors' => $validator->errors()
                 ], 422);
             }
+
             $id = $request->obs_auto_id;
+
             // Update Observation
             $updateData = [
+
                 'obs_risk_id' => $request->obs_risk_id,
                 'obs_assigner_id' => $request->obs_assigner_id,
                 'obs_final_tar_date_time' => $request->obs_assigner_target_date,
                 'obs_assigner_desc' => $request->assigner_desc,
                 'updated_by' => $user->id,
+
             ];
             $data = $this->observation->observationstatus($id);
             $details = $this->ObsEscalation_log->observationstatus($id);
@@ -627,32 +704,41 @@ class ObservationApiController extends Controller
             $this->observation
                 ->where('obs_auto_id', $id)
                 ->update($updateData);
+
             // Get Observation Data
+
             if (!$observationdata) {
+
                 return response()->json([
                     'status' => false,
                     'message' => 'Observation not found'
                 ], 404);
             }
+
             // Risk Rating
             $risk_rating = [
                 '1' => 'Low',
                 '2' => 'Medium',
                 '3' => 'High',
             ];
+
             $obs_risk_id =
                 $risk_rating[$observationdata->obs_risk_id] ?? 'Unknown';
+
             // Category
             $observation_category =
                 $this->observation_category
                 ->find($observationdata->obs_cat_id);
+
             // HSE Type
             $hse_type =
                 $this->observation_activities
                 ->where('hse_id', $observationdata->obs_type_id)
                 ->value('hse_type');
+
             // Email & Notification Details
             $details = [
+
                 'obs_id' => $observationdata->obs_id,
                 'obs_reporter_id' => $observationdata->obs_reporter_id,
                 'obs_reporter_desg_id' => $observationdata->obs_reporter_desg_id,
@@ -669,6 +755,7 @@ class ObservationApiController extends Controller
                 'obs_assigner_id' => $observationdata->obs_assigner_id,
                 'obs_assigner_desc' => $observationdata->obs_assigner_desc,
                 'supperviser_reporter_id' => $observationdata->obs_supervisor_id,
+
             ];
             // Send Mail
             $officer_email =
@@ -700,77 +787,89 @@ class ObservationApiController extends Controller
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
-            $mobileData = [
-                'title' => $message,
-                'message' => getUsername($details['obs_reporter_id']) .
-                    ' has updated a Observation on ' .
-                    displaydateformat($details['updated_at']) .
-                    ' and Reported Date & Time ' .
-                    Displaydatetimeformat($details['obs_report_datetime']),
-                'icon' => $img,
-                'module' => 1,
-                'style' => 'font-size: 1rem;'
-            ];
-            mobilePushNotification(
-                $details['obs_assigner_id'],
-                $mobileData
-            );
             return response()->json([
                 'status' => true,
                 'message' => 'Observation status updated successfully'
+
             ], 200);
         } catch (\Exception $ex) {
+
             return response()->json([
+
                 'status' => false,
                 'message' => $ex->getMessage(),
                 'line' => $ex->getLine()
+
             ], 500);
         }
     }
     public function saveCADetails(Request $request)
     {
         try {
+
             $user = Auth::guard('api')->user();
+
             if (!$user) {
+
                 return response()->json([
                     'status' => false,
                     'message' => 'Unauthenticated'
                 ], 401);
             }
+
             // Validation
             $rules = [
+
                 'obs_auto_id' => 'required',
                 'obs_assigner_desc' => 'required',
+
             ];
+
             $messages = [
+
                 'obs_auto_id.required' => 'Observation ID is required.',
                 'obs_assigner_desc.required' => 'Description is required.',
+
             ];
+
             $validator = Validator::make(
                 $request->all(),
                 $rules,
                 $messages
             );
+
             if ($validator->fails()) {
+
                 return response()->json([
+
                     'status' => false,
                     'message' => $validator->errors()->first(),
                     'errors' => $validator->errors()
+
                 ], 422);
             }
+
             $Permission = PERMIS;
+
             $id = $request->obs_auto_id;
+
             // Observation Action
             $data = $this->observation->observationaction($id);
+
             // CA Log ID
             $ca_log_id = $this->ObsAction_log
                 ->observationstatus($id);
+
             // Upload Images
             if ($request->hasFile('useeafterfix')) {
+
                 $files = $request->file('useeafterfix');
+
                 $destinationPath =
                     public_path('uploads/observations/');
+
                 if (!File::exists($destinationPath)) {
+
                     File::makeDirectory(
                         $destinationPath,
                         0777,
@@ -778,24 +877,34 @@ class ObservationApiController extends Controller
                         true
                     );
                 }
+
                 if (is_array($files)) {
+
                     foreach ($files as $file) {
+
                         $fileName =
                             Str::uuid()->toString() .
                             '.' .
                             $file->getClientOriginalExtension();
+
                         $fileExt =
                             $file->getClientOriginalExtension();
+
                         $fileSize = $file->getSize();
+
                         $fileType = $file->getMimeType();
+
                         $file->move(
                             $destinationPath,
                             $fileName
                         );
+
                         $filePath =
                             'uploads/observations/' .
                             $fileName;
+
                         $this->Obs_images->store_action(
+
                             $id,
                             $ca_log_id,
                             $fileName,
@@ -803,33 +912,43 @@ class ObservationApiController extends Controller
                             $fileSize,
                             $filePath,
                             $fileType
+
                         );
                     }
                 }
             }
+
             // Observation Data
             $observationdata = $this->observation
                 ->where('obs_auto_id', $id)
                 ->first();
+
             if (!$observationdata) {
+
                 return response()->json([
                     'status' => false,
                     'message' => 'Observation not found'
                 ], 404);
             }
+
             // Risk Rating
             $risk_rating = [
+
                 '1' => 'Low',
                 '2' => 'Medium',
                 '3' => 'High',
+
             ];
+
             $obs_risk_id =
                 $risk_rating[$observationdata->obs_risk_id]
                 ?? 'Unknown';
+
             // Category
             $observation_category =
                 $this->observation_category
                 ->find($observationdata->obs_cat_id);
+
             // HSE Type
             $hse_type =
                 $this->observation_activities
@@ -838,8 +957,10 @@ class ObservationApiController extends Controller
                     $observationdata->obs_type_id
                 )
                 ->value('hse_type');
+
             // Details
             $details = [
+
                 'obs_id' => $observationdata->obs_id,
                 'obs_reporter_id' => $observationdata->obs_reporter_id,
                 'obs_reporter_desg_id' => $observationdata->obs_reporter_desg_id,
@@ -855,98 +976,108 @@ class ObservationApiController extends Controller
                 'obs_final_tar_date_time' => $observationdata->obs_final_tar_date_time,
                 'obs_assigner_id' => $observationdata->obs_assigner_id,
                 'obs_assigner_desc' => $observationdata->obs_assigner_desc,
+
             ];
+
             // Verifiers
             $verifier = getMulEmpIds(
                 $Permission['verifier']
             );
+
             $assignedUsers = array_unique(
                 array_merge($verifier)
             );
+
             // Mail
             $officer_email =
                 getUseremail($assignedUsers);
+
             if (!empty($officer_email)) {
+
                 Mail::to($officer_email)
                     ->queue(
                         new observationCaemail($details)
                     );
             }
+
             // Notification
             $message = 'Waiting for Verifier approve';
+
             $img = asset(
                 'assets/images/notifcation.png'
             );
+
             $notificationData = [
+
                 'notification_type' => 1,
+
                 'module_type' => 1,
+
                 'notification_message' => $message,
+
                 'mobile_notification' => json_encode([
+
                     'title' => $message,
+
                     'message' =>
+
                     getUsername(
                         $details['obs_reporter_id']
                     ) .
+
                         ' has been assigned CA to ' .
+
                         getUsername(
                             $details['obs_assigner_id']
                         ) .
+
                         ' and Target Date to complete CA ' .
+
                         Displaydatetimeformat(
                             $details['obs_final_tar_date_time']
                         ) .
+
                         ' Verifier has been waiting to approve',
+
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
+
                 ]),
+
                 'assigned_user' =>
                 implode(',', $assignedUsers),
+
                 'updated_by' => $user->id,
                 'created_by' => $user->id,
+
             ];
+
             notificationSave($notificationData);
-            $mobileData = [
-                'title' => $message,
-                'message' =>
-                    getUsername(
-                        $details['obs_reporter_id']
-                    ) .
-                    ' has been assigned CA to ' .
-                    getUsername(
-                        $details['obs_assigner_id']
-                    ) .
-                    ' and Target Date to complete CA ' .
-                    Displaydatetimeformat(
-                        $details['obs_final_tar_date_time']
-                    ) .
-                    ' Verifier has been waiting to approve',
-                'icon' => $img,
-                'module' => 1,
-                'style' => 'font-size: 1rem;'
-            ];
-            foreach ($assignedUsers as $userId) {
-                mobilePushNotification(
-                    $userId,
-                    $mobileData
-                );
-            }
+
             return response()->json([
+
                 'status' => true,
                 'message' => 'CA Details updated successfully'
+
             ], 200);
         } catch (\Exception $ex) {
+
             Log::error(
                 'Error in saveCADetails: ' .
                     $ex->getMessage()
             );
+
             return response()->json([
+
                 'status' => false,
                 'message' => $ex->getMessage(),
                 'line' => $ex->getLine()
+
             ], 500);
         }
     }
+
     public function saveApproveDetails(Request $request)
     {
         try {
@@ -1009,9 +1140,11 @@ class ObservationApiController extends Controller
                 ->value('hse_type');
             // Risk Rating
             $risk_rating = [
+
                 '1' => 'Low',
                 '2' => 'Medium',
                 '3' => 'High',
+
             ];
             $obs_risk_id =
                 $risk_rating[$observationdata->obs_risk_id]
@@ -1035,6 +1168,7 @@ class ObservationApiController extends Controller
                 'obs_assigner_desc' => $observationdata->obs_assigner_desc,
                 'obs_hsse_es_appr_rej_desc' => $observationdata->obs_hsse_es_appr_rej_desc,
                 'obs_app_status' => $observationdata->obs_app_status,
+
             ];
             // Approval Data
             $approvaldata =
@@ -1048,94 +1182,105 @@ class ObservationApiController extends Controller
                 $message =
                     'Verifier has Rejected';
             }
+
             $img = asset(
                 'assets/images/notifcation.png'
             );
+
             $notificationMessage =
                 getUsername($approvaldata->approver_login_id)
                 . ' has ';
+
             if ($details['obs_app_status'] == 9) {
+
                 $notificationMessage .=
                     'Approved and Waiting for Approver Approval';
+
                 $approver =
                     getMulEmpIds($Permission['approve']);
+
                 $assignedUsers = array_unique(
                     $approver
                 );
             } else {
+
                 $notificationMessage .= 'Rejected';
+
                 $assigner =
                     $details['obs_assigner_id'];
+
                 $assignedUsers = [$assigner];
             }
+
             // Mail
             $officer_email =
                 getUseremail($assignedUsers);
+
             if (!empty($officer_email)) {
+
                 Mail::to($officer_email)
                     ->queue(
                         new observationEPCApproval($details)
                     );
             }
+
             // Notification
             $notificationData = [
+
                 'notification_type' => 1,
+
                 'module_type' => 1,
+
                 'notification_message' => $message,
+
                 'mobile_notification' => json_encode([
+
                     'title' => $message,
+
                     'message' => $notificationMessage,
+
                     'icon' => $img,
+
                     'module' => 1,
+
                     'style' => 'font-size: 1rem;',
+
                 ]),
+
                 'assigned_user' => implode(',', $assignedUsers),
+
                 'updated_by' => $user->id,
+
                 'created_by' => $user->id,
+
             ];
+
             notificationSave($notificationData);
-            $mobileData = [
-                'title' => $message,
-                'message' =>
-                    getUsername(
-                        $details['obs_reporter_id']
-                    ) .
-                    ' has been assigned CA to ' .
-                    getUsername(
-                        $details['obs_assigner_id']
-                    ) .
-                    ' and Target Date to complete CA ' .
-                    Displaydatetimeformat(
-                        $details['obs_final_tar_date_time']
-                    ) .
-                    ' Verifier has been waiting to approve',
-                'icon' => $img,
-                'module' => 1,
-                'style' => 'font-size: 1rem;'
-            ];
-            foreach ($assignedUsers as $userId) {
-                mobilePushNotification(
-                    $userId,
-                    $mobileData
-                );
-            }
             return response()->json([
                 'status' => true,
                 'message' => 'Approval updated successfully'
+
             ], 200);
         } catch (\Exception $ex) {
+
             return response()->json([
+
                 'status' => false,
                 'message' => $ex->getMessage(),
                 'line' => $ex->getLine()
+
             ], 500);
         }
     }
+
     public function saveFinalApproveDetails(Request $request)
     {
         try {
+
             $user = Auth::guard('api')->user();
+
             if (!$user) {
+
                 return response()->json([
                     'status' => false,
                     'message' => 'Unauthenticated'
@@ -1202,6 +1347,7 @@ class ObservationApiController extends Controller
                 ->value('hse_type');
             // Details
             $details = [
+
                 'obs_id' => $observationdata->obs_id,
                 'obs_reporter_id' => $observationdata->obs_reporter_id,
                 'obs_reporter_desg_id' => $observationdata->obs_reporter_desg_id,
@@ -1254,6 +1400,7 @@ class ObservationApiController extends Controller
                     $verifier
                 );
             }
+
             // Mail
             $officer_email =
                 getUseremail($assignedUsers);
@@ -1263,6 +1410,7 @@ class ObservationApiController extends Controller
                         new observationPCApproval($details)
                     );
             }
+
             // Notification
             $notificationData = [
                 'notification_type' => 1,
@@ -1281,19 +1429,6 @@ class ObservationApiController extends Controller
                 'created_by' => $user->id,
             ];
             notificationSave($notificationData);
-            $mobileData = [
-                'title' => $message,
-                'message' => $notificationMessage,
-                'icon' => $img,
-                'module' => 1,
-                'style' => 'font-size: 1rem;',
-            ];
-            foreach ($assignedUsers as $userId) {
-                mobilePushNotification(
-                    $userId,
-                    $mobileData
-                );
-            }
             return response()->json([
                 'status' => true,
                 'message' => 'Final approval updated successfully'
@@ -1309,44 +1444,62 @@ class ObservationApiController extends Controller
     public function viewObservation($id)
     {
         try {
+
             $user = Auth::guard('api')->user();
+
             if (!$user) {
+
                 return response()->json([
                     'status' => false,
                     'message' => 'Unauthenticated'
                 ], 401);
             }
+
             $obs_auto_id = $id;
+
             $observationData = $this->observation->find($obs_auto_id);
+
             if (!$observationData) {
+
                 return response()->json([
                     'status' => false,
                     'message' => 'Observation not found'
                 ], 404);
             }
+
             $observation_category = $this->observation_category
                 ->find($observationData->obs_cat_id);
+
             $hse_type = $this->observation_activities
                 ->where('hse_id', $observationData->obs_type_id)
                 ->pluck('hse_type')
                 ->first();
+
             $image = $this->Obs_images->view($obs_auto_id);
+
             $risk_rating = [
                 '1' => 'Low',
                 '2' => 'Medium',
                 '3' => 'High',
                 '' => ''
             ];
+
             $risk_name = $risk_rating[$observationData->obs_risk_id] ?? 'Unknown';
+
             $employeeList = $this->employee->getEmployeesByRole();
+
             $obslogstatus = $this->ObsEscalation_log
                 ->selectData($obs_auto_id);
+
             $obscastatus = $this->ObsAction_log
                 ->selectOne($obs_auto_id);
+
             $actionimage = $this->Obs_images
                 ->actionimg($obs_auto_id);
+
             $getObsApproval = $this->ObsApproval_log
                 ->actionviewdata($obs_auto_id);
+
             $getObsfinalApproval = $this->ObsApproval_log
                 ->finalactionviewdata($obs_auto_id);
             return response()->json([
@@ -1370,6 +1523,7 @@ class ObservationApiController extends Controller
                 ]
             ], 200);
         } catch (\Exception $error) {
+
             return response()->json([
                 'status' => false,
                 'message' => $error->getMessage(),
