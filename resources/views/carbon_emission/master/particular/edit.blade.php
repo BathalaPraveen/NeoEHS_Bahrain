@@ -48,7 +48,6 @@
                                 action="{{ admin_url('carbon/particulars/update') }}" autocomplete="off"
                                 enctype="multipart/form-data" novalidate>
                                 @csrf
-                                <input type="hidden" name="id" value="{{ encryptId($particulardatas->id) }}">
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">

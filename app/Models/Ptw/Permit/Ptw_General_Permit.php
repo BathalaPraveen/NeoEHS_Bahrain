@@ -104,26 +104,25 @@ class Ptw_General_Permit extends Model
             ->leftJoin(PRO  . ' as proj', 'proj.id', '=', 'h.ptw_project_id')
             ->leftJoin(MAS_EMP . ' as emp_apply',  'emp_apply.user_id',  '=', 'h.ptw_reporter_id')
             ->leftJoin(MAS_EMP . ' as emp_review', 'emp_review.user_id', '=', 'h.ptw_hsse_es_id')
-            ->leftJoin(MAS_EMP . ' as emp_approve','emp_approve.user_id','=', 'h.ptw_hsse_id')
+            ->leftJoin(MAS_EMP . ' as emp_approve', 'emp_approve.user_id', '=', 'h.ptw_hsse_id')
             ->where('h.ptw_status', '1')
             ->where('h.trash', 'NO');
 
         //ROLE BASED FILTERS
 
-        if (in_array($user_type, $permission['view_supadmin']) ||
-            in_array($user_type, $permission['view_ad'])) {
+        if (
+            in_array($user_type, $permission['view_supadmin']) ||
+            in_array($user_type, $permission['view_ad'])
+        ) {
 
             $query->where(function ($q) use ($userid) {
                 $q->where('h.ptw_app_status', '!=', 0)
-                ->orWhere('h.ptw_reporter_id', $userid);
+                    ->orWhere('h.ptw_reporter_id', $userid);
             });
-
-        }
-        elseif (in_array($user_type, $permission['reviewer'])) {
-           $query->where( 'h.ptw_unit_id' , $user_unit);
-
+        } elseif (in_array($user_type, $permission['reviewer'])) {
+            $query->where('h.ptw_unit_id', $user_unit);
         } elseif (in_array($user_type, $permission['approve'])) {
-            $query->where('h.ptw_unit_id' , $user_unit);
+            $query->where('h.ptw_unit_id', $user_unit);
         } else {
             $query->where('h.ptw_reporter_id', $userid);
         }
@@ -135,12 +134,12 @@ class Ptw_General_Permit extends Model
 
             $query->where(function ($q) use ($search) {
                 $q->where('h.ptw_unique_id', 'LIKE', "%$search%")
-                ->orWhere('comp.company_name', 'LIKE', "%$search%")
-                ->orWhere('loc.location_name', 'LIKE', "%$search%")
-                ->orWhere('unt.unit_name', 'LIKE', "%$search%")
-                ->orWhere('dept.department_name', 'LIKE', "%$search%")
-                ->orWhere('proj.project_name', 'LIKE', "%$search%")
-                ->orWhere('emp_apply.emp_name', 'LIKE', "%$search%");
+                    ->orWhere('comp.company_name', 'LIKE', "%$search%")
+                    ->orWhere('loc.location_name', 'LIKE', "%$search%")
+                    ->orWhere('unt.unit_name', 'LIKE', "%$search%")
+                    ->orWhere('dept.department_name', 'LIKE', "%$search%")
+                    ->orWhere('proj.project_name', 'LIKE', "%$search%")
+                    ->orWhere('emp_apply.emp_name', 'LIKE', "%$search%");
             });
         }
 
@@ -169,13 +168,13 @@ class Ptw_General_Permit extends Model
         }
 
         if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse( $request->start_date)
+            $startDate = Carbon::parse($request->start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
             $query->where('h.created_at', '>=', $startDate);
         }
         if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse( $request->end_date)
+            $endDate = Carbon::parse($request->end_date)
                 ->endOfDay()
                 ->format('Y-m-d H:i:s');
             $query->where('h.created_at', '<=', $endDate);
@@ -246,6 +245,65 @@ class Ptw_General_Permit extends Model
         ];
     }
 
+   public function apilist()
+{
+    $query = DB::table('ptw_general_main_flow as h')->select(
+
+        'h.id',
+        'h.ptw_unique_id',
+        'h.ptw_date',
+        'h.ptw_report_datetime',
+        'h.ptw_review_datetime',
+        'h.ptw_approve_datetime',
+        'h.ptw_reporter_id',
+        'h.ptw_app_status',
+        'h.ptw_status',
+        'h.ptw_exact_location',
+        'h.ptw_shift',
+        'h.ptw_valid_from',
+        'h.ptw_valid_to',
+
+        DB::raw("
+            CASE WHEN comp.status = '0'
+            THEN NULL
+            ELSE comp.company_name
+            END AS company_name
+        "),
+
+        DB::raw("
+            CASE WHEN loc.status = '0'
+            THEN NULL
+            ELSE loc.location_name
+            END AS location_name
+        ")
+    );
+
+    $query->leftJoin(
+        'company_management as comp',
+        'comp.id',
+        '=',
+        'h.ptw_comp_id'
+    );
+
+    $query->leftJoin(
+        'masters_location as loc',
+        'loc.id',
+        '=',
+        'h.ptw_loc_id'
+    );
+
+    $query->where('h.ptw_status', 1);
+
+    $query->orderBy('h.id', 'DESC');
+
+    $data = $query->get();
+
+    return [
+        'status' => true,
+        'message' => 'General Permit List',
+        'data' => $data
+    ];
+}
     public function store()
     {
         $request = request();
@@ -324,7 +382,6 @@ class Ptw_General_Permit extends Model
         $ptw = $this->create($insert_array);
         $storedId = $ptw->id;
         return $storedId;
-
     }
 
     public function ptw_gen_update(int $ptw_id)
@@ -332,10 +389,11 @@ class Ptw_General_Permit extends Model
         $request = request();
         $user = Auth::user();
         $ptw_app_status = $request->action_type == 1 ? 1 : 0;
-        $hiraIds = $request->ptw_hira;
+        $hiraIds = $request->ptw_hira ?? [];
+
         $decryptedIds = [];
         foreach ($hiraIds as $id) {
-            $decryptedIds[] = decryptId($id); 
+            $decryptedIds[] = decryptId($id);
         }
         $hiraValue = implode(',', $decryptedIds);
         $approvedByValue = is_array($request->approved_by)
@@ -397,7 +455,6 @@ class Ptw_General_Permit extends Model
             );
 
             $nextId = $lastNumber + 1;
-
         } else {
             // No submitted record yet
             $nextId = 1;
@@ -411,151 +468,150 @@ class Ptw_General_Permit extends Model
     public function exportdata()
     {
         try {
-        $request = request();
-        $user = Auth::user();
-        $userid     = $user->id;
-        $user_type  = $user->role;
-        $user_unit = $user->unit_id;
-        $user_proj  = $user->project_id;
-        $permission = INCPERM;
-        $PTW_STATUS = PTW_STATUS;
+            $request = request();
+            $user = Auth::user();
+            $userid     = $user->id;
+            $user_type  = $user->role;
+            $user_unit = $user->unit_id;
+            $user_proj  = $user->project_id;
+            $permission = INCPERM;
+            $PTW_STATUS = PTW_STATUS;
 
-        $query = DB::table(PTW_GENERAL_FLOW_SEE . ' as h')
-            ->select(
-                'h.id',
-                'h.ptw_unique_id',
-                'h.ptw_app_status',
-                'h.ptw_report_datetime',
-                'h.ptw_review_datetime',
-                'h.ptw_approve_datetime',
-                DB::raw("CASE WHEN comp.status='0' THEN NULL ELSE comp.company_name END AS company_name"),
-                DB::raw("CASE WHEN loc.status='0' THEN NULL ELSE loc.location_name END AS location_name"),
-                DB::raw("CASE WHEN unt.status='0' THEN NULL ELSE unt.unit_name END AS unit_name"),
-                DB::raw("CASE WHEN dept.status='0' THEN NULL ELSE dept.department_name END AS department_name"),
-                DB::raw("CASE WHEN proj.status='0' THEN NULL ELSE proj.project_name END AS project_name"),
-                DB::raw("CASE WHEN emp_apply.status='0' THEN NULL ELSE emp_apply.emp_name END AS applied_by"),
-                DB::raw("CASE WHEN emp_review.status='0' THEN NULL ELSE emp_review.emp_name END AS reviewed_by"),
-                DB::raw("CASE WHEN emp_approve.status='0' THEN NULL ELSE emp_approve.emp_name END AS approved_by")
-            )
-            ->leftJoin(COMP . ' as comp', 'comp.id', '=', 'h.ptw_comp_id')
-            ->leftJoin(LOC  . ' as loc',  'loc.id',  '=', 'h.ptw_loc_id')
-            ->leftJoin(UNT  . ' as unt',  'unt.id',  '=', 'h.ptw_unit_id')
-            ->leftJoin(DEPT . ' as dept', 'dept.id', '=', 'h.ptw_dept_id')
-            ->leftJoin(PRO  . ' as proj', 'proj.id', '=', 'h.ptw_project_id')
-            ->leftJoin(MAS_EMP . ' as emp_apply',  'emp_apply.user_id',  '=', 'h.ptw_reporter_id')
-            ->leftJoin(MAS_EMP . ' as emp_review', 'emp_review.user_id', '=', 'h.ptw_hsse_es_id')
-            ->leftJoin(MAS_EMP . ' as emp_approve','emp_approve.user_id','=', 'h.ptw_hsse_id')
-            ->where('h.ptw_status', '1')
-            ->where('h.trash', 'NO');
+            $query = DB::table(PTW_GENERAL_FLOW_SEE . ' as h')
+                ->select(
+                    'h.id',
+                    'h.ptw_unique_id',
+                    'h.ptw_app_status',
+                    'h.ptw_report_datetime',
+                    'h.ptw_review_datetime',
+                    'h.ptw_approve_datetime',
+                    DB::raw("CASE WHEN comp.status='0' THEN NULL ELSE comp.company_name END AS company_name"),
+                    DB::raw("CASE WHEN loc.status='0' THEN NULL ELSE loc.location_name END AS location_name"),
+                    DB::raw("CASE WHEN unt.status='0' THEN NULL ELSE unt.unit_name END AS unit_name"),
+                    DB::raw("CASE WHEN dept.status='0' THEN NULL ELSE dept.department_name END AS department_name"),
+                    DB::raw("CASE WHEN proj.status='0' THEN NULL ELSE proj.project_name END AS project_name"),
+                    DB::raw("CASE WHEN emp_apply.status='0' THEN NULL ELSE emp_apply.emp_name END AS applied_by"),
+                    DB::raw("CASE WHEN emp_review.status='0' THEN NULL ELSE emp_review.emp_name END AS reviewed_by"),
+                    DB::raw("CASE WHEN emp_approve.status='0' THEN NULL ELSE emp_approve.emp_name END AS approved_by")
+                )
+                ->leftJoin(COMP . ' as comp', 'comp.id', '=', 'h.ptw_comp_id')
+                ->leftJoin(LOC  . ' as loc',  'loc.id',  '=', 'h.ptw_loc_id')
+                ->leftJoin(UNT  . ' as unt',  'unt.id',  '=', 'h.ptw_unit_id')
+                ->leftJoin(DEPT . ' as dept', 'dept.id', '=', 'h.ptw_dept_id')
+                ->leftJoin(PRO  . ' as proj', 'proj.id', '=', 'h.ptw_project_id')
+                ->leftJoin(MAS_EMP . ' as emp_apply',  'emp_apply.user_id',  '=', 'h.ptw_reporter_id')
+                ->leftJoin(MAS_EMP . ' as emp_review', 'emp_review.user_id', '=', 'h.ptw_hsse_es_id')
+                ->leftJoin(MAS_EMP . ' as emp_approve', 'emp_approve.user_id', '=', 'h.ptw_hsse_id')
+                ->where('h.ptw_status', '1')
+                ->where('h.trash', 'NO');
 
-        //ROLE BASED FILTERS
+            //ROLE BASED FILTERS
 
-        if (in_array($user_type, $permission['view_supadmin']) ||
-            in_array($user_type, $permission['view_ad'])) {
+            if (
+                in_array($user_type, $permission['view_supadmin']) ||
+                in_array($user_type, $permission['view_ad'])
+            ) {
 
-            $query->where(function ($q) use ($userid) {
-                $q->where('h.ptw_app_status', '!=', 0)
-                ->orWhere('h.ptw_reporter_id', $userid);
-            });
+                $query->where(function ($q) use ($userid) {
+                    $q->where('h.ptw_app_status', '!=', 0)
+                        ->orWhere('h.ptw_reporter_id', $userid);
+                });
+            } elseif (in_array($user_type, $permission['reviewer'])) {
+                $query->where('h.ptw_unit_id', $user_unit);
+            } elseif (in_array($user_type, $permission['approve'])) {
+                $query->where('h.ptw_unit_id', $user_unit);
+            } else {
+                $query->where('h.ptw_reporter_id', $userid);
+            }
 
-        }
-        elseif (in_array($user_type, $permission['reviewer'])) {
-           $query->where( 'h.ptw_unit_id' , $user_unit);
+            //SEARCH (DATATABLE)
 
-        } elseif (in_array($user_type, $permission['approve'])) {
-            $query->where('h.ptw_unit_id' , $user_unit);
-        } else {
-            $query->where('h.ptw_reporter_id', $userid);
-        }
+            if (!empty($request->search['value'])) {
+                $search = $request->search['value'];
 
-        //SEARCH (DATATABLE)
+                $query->where(function ($q) use ($search) {
+                    $q->where('h.ptw_unique_id', 'LIKE', "%$search%")
+                        ->orWhere('comp.company_name', 'LIKE', "%$search%")
+                        ->orWhere('loc.location_name', 'LIKE', "%$search%")
+                        ->orWhere('unt.unit_name', 'LIKE', "%$search%")
+                        ->orWhere('dept.department_name', 'LIKE', "%$search%");
+                });
+            }
 
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
+            //FILTERS
 
-            $query->where(function ($q) use ($search) {
-                $q->where('h.ptw_unique_id', 'LIKE', "%$search%")
-                ->orWhere('comp.company_name', 'LIKE', "%$search%")
-                ->orWhere('loc.location_name', 'LIKE', "%$search%")
-                ->orWhere('unt.unit_name', 'LIKE', "%$search%")
-                ->orWhere('dept.department_name', 'LIKE', "%$search%");
-            });
-        }
+            if (!empty($request->cont_company)) {
+                $query->where('h.ptw_comp_id', decryptId($request->cont_company));
+            }
+            if (!empty($request->cont_unit)) {
+                $query->where('h.ptw_unit_id', decryptId($request->cont_unit));
+            }
+            if (!empty($request->cont_location)) {
+                $query->where('h.ptw_loc_id', decryptId($request->cont_location));
+            }
 
-        //FILTERS
+            if (!empty($request->cont_dept)) {
+                $query->where('h.ptw_dept_id', decryptId($request->cont_dept));
+            }
 
-        if (!empty($request->cont_company)) {
-            $query->where('h.ptw_comp_id', decryptId($request->cont_company));
-        }
-        if (!empty($request->cont_unit)) {
-            $query->where('h.ptw_unit_id', decryptId($request->cont_unit));
-        }
-        if (!empty($request->cont_location)) {
-            $query->where('h.ptw_loc_id', decryptId($request->cont_location));
-        }
+            if ($request->project_id) {
+                $query->where('h.ptw_project_id', decryptId($request->project_id));
+            }
 
-        if (!empty($request->cont_dept)) {
-            $query->where('h.ptw_dept_id', decryptId($request->cont_dept));
-        }
+            if ($request->ptw_status !== null && $request->ptw_status !== '') {
+                $query->where('h.ptw_app_status', $request->ptw_status);
+            }
 
-        if ($request->project_id) {
-            $query->where('h.ptw_project_id', decryptId($request->project_id));
-        }
+            if ($request->has('start_date') && !empty($request->start_date)) {
+                $startDate = Carbon::parse($request->start_date)
+                    ->startOfDay()
+                    ->format('Y-m-d H:i:s');
+                $query->where('h.ptw_report_datetime', '>=', $startDate);
+            }
+            if ($request->has('end_date') && !empty($request->end_date)) {
+                $endDate = Carbon::parse($request->end_date)
+                    ->endOfDay()
+                    ->format('Y-m-d H:i:s');
+                $query->where('h.ptw_report_datetime', '<=', $endDate);
+            }
 
-        if ($request->ptw_status !== null && $request->ptw_status !== '') {
-            $query->where('h.ptw_app_status', $request->ptw_status);
-        }
+            //dashboard filters
+            if ($request->has('dashboard_comp') && $request->dashboard_comp) {
+                $query = $query->where('h.ptw_comp_id', decryptId($request->dashboard_comp));
+            }
+            if ($request->has('dashboard_unit') && $request->dashboard_unit) {
+                $query = $query->where('h.ptw_unit_id', decryptId($request->dashboard_unit));
+            }
 
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse( $request->start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-            $query->where('h.ptw_report_datetime', '>=', $startDate);
-        }
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse( $request->end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-            $query->where('h.ptw_report_datetime', '<=', $endDate);
-        }
+            if ($request->has('dashboard_loc') && $request->dashboard_loc) {
+                $query = $query->where('h.ptw_loc_id', decryptId($request->dashboard_loc));
+            }
 
-        //dashboard filters
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where('h.ptw_comp_id', decryptId($request->dashboard_comp));
-        }
-        if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where('h.ptw_unit_id', decryptId($request->dashboard_unit));
-        }
+            if ($request->has('dashboard_dept') && $request->dashboard_dept) {
+                $query = $query->where('h.ptw_dept_id', decryptId($request->dashboard_dept));
+            }
+            if ($request->has('dashboard_month') && $request->dashboard_month) {
+                $month = (int) $request->dashboard_month;
+                $query = $query->whereMonth('h.created_at', $month);
+            }
+            if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
+                $query->where('h.ptw_app_status', $request->dashboard_app_status);
+            }
 
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where('h.ptw_loc_id', decryptId($request->dashboard_loc));
-        }
+            if ($request->filled('dashboard_start_date')) {
 
-        if ($request->has('dashboard_dept') && $request->dashboard_dept) {
-            $query = $query->where('h.ptw_dept_id', decryptId($request->dashboard_dept));
-        }
-        if ($request->has('dashboard_month') && $request->dashboard_month) {
-            $month = (int) $request->dashboard_month;
-            $query = $query->whereMonth('h.created_at', $month);
-        }
-        if ($request->dashboard_app_status || $request->dashboard_app_status == '0') {
-            $query->where('h.ptw_app_status', $request->dashboard_app_status);
-        }
+                $startDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_start_date)
+                    ->startOfDay();   // 2026-02-11 00:00:00
 
-        if ($request->filled('dashboard_start_date')) {
+                $query->where('h.created_at', '>=', $startDate);
+            }
+            if ($request->filled('dashboard_end_date')) {
 
-            $startDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_start_date)
-                ->startOfDay();   // 2026-02-11 00:00:00
+                $endDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_end_date)
+                    ->endOfDay();     // 2026-02-12 23:59:59
 
-            $query->where('h.created_at', '>=', $startDate);
-        }
-        if ($request->filled('dashboard_end_date')) {
-
-            $endDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_end_date)
-                ->endOfDay();     // 2026-02-12 23:59:59
-
-            $query->where('h.created_at', '<=', $endDate);
-        }
+                $query->where('h.created_at', '<=', $endDate);
+            }
 
 
             $query->orderBy('h.id', 'DESC');
@@ -577,7 +633,7 @@ class Ptw_General_Permit extends Model
     }
 
 
-    public static function getGeneralCardStatus($company_id = null, $location_id = null, $unit_id = null, $department_id = null,$start_date=null,$end_date=null)
+    public static function getGeneralCardStatus($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query();
         if (!empty($company_id)) {
@@ -626,7 +682,7 @@ class Ptw_General_Permit extends Model
             'general_closing_percentage' => $closingPercentage
         ];
     }
-    public function Generalmonthwise( $company_id = null, $location_id = null,$unit_id = null,$department_id = null,$start_date= null,$end_date= null)
+    public function Generalmonthwise($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $currentYear = Carbon::now()->year;
         $query = self::query()
@@ -662,47 +718,47 @@ class Ptw_General_Permit extends Model
             $query->where(PTW_GENERAL_FLOW_SEE . '.created_at', '<=', $endDate);
         }
         return $query->select(
-        DB::raw('MONTH(' . PTW_GENERAL_FLOW_SEE . '.created_at) as month'),
-        DB::raw('COUNT(*) as count')
+            DB::raw('MONTH(' . PTW_GENERAL_FLOW_SEE . '.created_at) as month'),
+            DB::raw('COUNT(*) as count')
         )
-        ->groupBy(DB::raw('MONTH(' . PTW_GENERAL_FLOW_SEE . '.created_at)'))
-        ->orderBy(DB::raw('MONTH(' . PTW_GENERAL_FLOW_SEE . '.created_at)'))
-        ->get();
+            ->groupBy(DB::raw('MONTH(' . PTW_GENERAL_FLOW_SEE . '.created_at)'))
+            ->orderBy(DB::raw('MONTH(' . PTW_GENERAL_FLOW_SEE . '.created_at)'))
+            ->get();
     }
-    public function generalStatusCount($company_id = null, $location_id = null,$unit_id = null,$department_id = null,$start_date= null,$end_date= null)
+    public function generalStatusCount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
             ->where(PTW_GENERAL_FLOW_SEE . '.ptw_status', 1);
 
-            // Filters
-            if (!empty($company_id)) {
-                $query->where(PTW_GENERAL_FLOW_SEE . '.ptw_comp_id', decryptId($company_id));
-            }
+        // Filters
+        if (!empty($company_id)) {
+            $query->where(PTW_GENERAL_FLOW_SEE . '.ptw_comp_id', decryptId($company_id));
+        }
 
-            if (!empty($location_id)) {
-                $query->where(PTW_GENERAL_FLOW_SEE . '.ptw_loc_id', decryptId($location_id));
-            }
-            if (!empty($unit_id)) {
-                $query->where(PTW_GENERAL_FLOW_SEE . '.ptw_unit_id', decryptId($unit_id));
-            }
-            if (!empty($department_id)) {
-                $query->where(PTW_GENERAL_FLOW_SEE . '.ptw_dept_id', decryptId($department_id));
-            }
-            if (!empty($start_date)) {
-                $startDate = Carbon::parse($start_date)
-                    ->startOfDay()
-                    ->format('Y-m-d H:i:s');
+        if (!empty($location_id)) {
+            $query->where(PTW_GENERAL_FLOW_SEE . '.ptw_loc_id', decryptId($location_id));
+        }
+        if (!empty($unit_id)) {
+            $query->where(PTW_GENERAL_FLOW_SEE . '.ptw_unit_id', decryptId($unit_id));
+        }
+        if (!empty($department_id)) {
+            $query->where(PTW_GENERAL_FLOW_SEE . '.ptw_dept_id', decryptId($department_id));
+        }
+        if (!empty($start_date)) {
+            $startDate = Carbon::parse($start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
 
-                $query->where(PTW_GENERAL_FLOW_SEE . '.created_at', '>=', $startDate);
-            }
+            $query->where(PTW_GENERAL_FLOW_SEE . '.created_at', '>=', $startDate);
+        }
 
-            if (!empty($end_date)) {
-                $endDate = Carbon::parse($end_date)
-                    ->endOfDay()
-                    ->format('Y-m-d H:i:s');
+        if (!empty($end_date)) {
+            $endDate = Carbon::parse($end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
 
-                $query->where(PTW_GENERAL_FLOW_SEE . '.created_at', '<=', $endDate);
-            }
+            $query->where(PTW_GENERAL_FLOW_SEE . '.created_at', '<=', $endDate);
+        }
         $results = $query
             ->select(
                 PTW_GENERAL_FLOW_SEE . '.ptw_app_status',

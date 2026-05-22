@@ -62,6 +62,7 @@ class Montly_Report_Controller extends Controller
             return view('carbon_emission.monthly.scope1_report_data', compact('scope1data'))->render();
         } catch (\Exception $error) {
             report($error);
+            // dd($error)
             return response()->json([
                 'status' => false,
                 'message' => 'Something went wrong while fetching data.'
