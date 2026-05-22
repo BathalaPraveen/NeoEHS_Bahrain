@@ -102,9 +102,9 @@ Route::prefix('v1')->group(function () {
         Route::post('ptw/hot/approve', [ptwHotApiController::class, 'permitFinalApproval']);
         Route::get('ptw/hot/view/{id}', [ptwHotApiController::class, 'viewHotPermit']);
         Route::post('ptw/hot/delete-evidence', [ptwHotApiController::class, 'deleteEvidence']);
-        Route::post('ptw/hot/delete-other-image',[ptwHotApiController::class, 'deleteOtherImage']);
+        Route::post('ptw/hot/delete-other-image', [ptwHotApiController::class, 'deleteOtherImage']);
 
-         Route::get('ptw/height/add', [PtwHeightApiController::class, 'AddHeight']);
+        Route::get('ptw/height/add', [PtwHeightApiController::class, 'AddHeight']);
         Route::post('ptw/height/store', [PtwHeightApiController::class, 'store']);
         Route::get('ptw/height/list', [PtwHeightApiController::class, 'heightList']);
         Route::get('ptw/height/edit/{id}', [PtwHeightApiController::class, 'edit']);
@@ -115,8 +115,8 @@ Route::prefix('v1')->group(function () {
         Route::post('ptw/height/approve', [PtwHeightApiController::class, 'permitFinalApproval']);
         Route::get('ptw/height/view/{id}', [PtwHeightApiController::class, 'viewHeightPermit']);
         Route::post('ptw/height/delete-evidence', [PtwHeightApiController::class, 'deleteEvidence']);
-        Route::post('ptw/height/delete-other-image',[PtwHeightApiController::class, 'deleteOtherImage']);
-        
+        Route::post('ptw/height/delete-other-image', [PtwHeightApiController::class, 'deleteOtherImage']);
+
         Route::get('ptw/lifting/add', [ptwLifitingApiController::class, 'AddLifting']);
         Route::post('ptw/lifting/store', [ptwLifitingApiController::class, 'store']);
         Route::get('ptw/lifting/list', [ptwLifitingApiController::class, 'liftingList']);
@@ -128,9 +128,9 @@ Route::prefix('v1')->group(function () {
         Route::post('ptw/lifting/approve', [ptwLifitingApiController::class, 'permitFinalApproval']);
         Route::get('ptw/lifting/view/{id}', [ptwLifitingApiController::class, 'viewLiftingPermit']);
         Route::post('ptw/lifting/delete-evidence', [ptwLifitingApiController::class, 'deleteEvidence']);
-        Route::post('ptw/lifting/delete-other-image',[ptwLifitingApiController::class, 'deleteOtherImage']);
+        Route::post('ptw/lifting/delete-other-image', [ptwLifitingApiController::class, 'deleteOtherImage']);
 
-         Route::get('ptw/night/add', [ptwNightApiController::class, 'AddNight']);
+        Route::get('ptw/night/add', [ptwNightApiController::class, 'AddNight']);
         Route::post('ptw/night/store', [ptwNightApiController::class, 'store']);
         Route::get('ptw/night/list', [ptwNightApiController::class, 'nightList']);
         Route::get('ptw/night/edit/{id}', [ptwNightApiController::class, 'edit']);
@@ -141,9 +141,9 @@ Route::prefix('v1')->group(function () {
         Route::post('ptw/night/approve', [ptwNightApiController::class, 'permitFinalApproval']);
         Route::get('ptw/night/view/{id}', [ptwNightApiController::class, 'viewLiftingPermit']);
         Route::post('ptw/night/delete-evidence', [ptwNightApiController::class, 'deleteEvidence']);
-        Route::post('ptw/night/delete-other-image',[ptwNightApiController::class, 'deleteOtherImage']);
+        Route::post('ptw/night/delete-other-image', [ptwNightApiController::class, 'deleteOtherImage']);
 
-          Route::get('ptw/excavation/add', [ptwExcavationApiController::class, 'AddExcavation']);
+        Route::get('ptw/excavation/add', [ptwExcavationApiController::class, 'AddExcavation']);
         Route::post('ptw/excavation/store', [ptwExcavationApiController::class, 'store']);
         Route::get('ptw/excavation/list', [ptwExcavationApiController::class, 'list']);
         Route::get('ptw/excavation/edit/{id}', [ptwExcavationApiController::class, 'edit']);
@@ -154,6 +154,8 @@ Route::prefix('v1')->group(function () {
         Route::post('ptw/excavation/approve', [ptwExcavationApiController::class, 'permitFinalApproval']);
         Route::get('ptw/excavation/view/{id}', [ptwExcavationApiController::class, 'viewExcavationPermit']);
         Route::post('ptw/excavation/delete-evidence', [ptwExcavationApiController::class, 'deleteEvidence']);
-        Route::post('ptw/excavation/delete-other-image',[ptwExcavationApiController::class, 'deleteOtherImage']);
+        Route::post('ptw/excavation/delete-other-image', [ptwExcavationApiController::class, 'deleteOtherImage']);
     });
+    Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
+    Route::post('task/store', [TaskApiController::class, 'task_store']);
 });

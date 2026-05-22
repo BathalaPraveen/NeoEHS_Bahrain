@@ -453,6 +453,14 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_LCA_REP') or define('CAR_LCA_REP', 'tialoc_lca_footprint');
         defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
         defined('CAR_USA_MAIN') or define('CAR_USA_MAIN', 'carbon_usage_master');
+
+        //Emergency
+        defined('EMG_TYP_DISA') or define('EMG_TYP_DISA', 'emergency_typeof_disasters_master');
+        defined('EMG_EQU_TYP') or define('EMG_EQU_TYP', 'emergency_equipment_type_master');
+        defined('EMG_PRO_EQU') or define('EMG_PRO_EQU', 'emergency_protective_equipment_master');
+        defined('EMG_USE_EQU') or define('EMG_USE_EQU', 'emergency_steps_using_equ');
+        defined('EMG_PRO_FOL') or define('EMG_PRO_FOL', 'emergency_procedure_to_follow');
+
         $equip_type = [
             '1' => 'Excavator',
             '2' => 'Dumber',
