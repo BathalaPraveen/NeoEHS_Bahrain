@@ -608,21 +608,8 @@ class ObservationApiController extends Controller
                     'created_by' => Auth::id(),
                     'updated_by' => Auth::id(),
                 );
+
                 notificationSave($notificationData);
-                $mobileData = [
-                    'title' => $message,
-                    'message' => getUsername($details['obs_reporter_id']) .
-                        ' has updated a Observation on ' .
-                        displaydateformat($details['updated_at']) .
-                        ' and Reported Date & Time ' .
-                        Displaydatetimeformat($details['obs_report_datetime']),
-                    'icon' => $img,
-                    'module' => 1,
-                    'style' => 'font-size: 1rem;'
-                ];
-                foreach ($assignedUsers as $userId) {
-                    mobilePushNotification($userId, $mobileData);
-                }
             }
             return response()->json([
                 'status' => true,
