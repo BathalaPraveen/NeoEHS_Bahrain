@@ -314,7 +314,7 @@
                         minlength: "Minimum 3 characters",
                         maxlength: "Maximum 20 characters",
                         uniqueEquipmentInForm: "Duplicate Usage of Equipment in the form",
-                        remote: "Usage of Equipment already exists for selected category"
+                        remote: "Usage of Equipment already exists for selected Equipment"
                     }
                 });
 

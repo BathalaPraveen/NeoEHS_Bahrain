@@ -256,7 +256,6 @@
         $('#location').trigger('change');
     }
 }
-
     function loadhsebreakdown(country = '', location = '', start_date = '') {
         var data = {
             country: country,

@@ -434,16 +434,17 @@ class Project_Model extends Model
                 $query->where('s.created_at', '<=', $endDate);
             }
 
-            if (!empty($search)) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('s.project_unique_id', 'like', "%{$search}%")
-                    ->orWhere(COMP . '.company_name', 'like', "%{$search}%")
-                    ->orWhere(LOC . '.location_name', 'like', "%{$search}%")
-                    ->orWhere(UNT . '.unit_name', 'like', "%{$search}%")
-                    ->orWhere(DEPT . '.department_name', 'like', "%{$search}%")
-                    ->orWhere(PRO . '.project_name', 'like', "%{$search}%")
-                    ->orWhere('s.sdate', 'like', "%{$search}%")
-                    ->orWhere('s.edate', 'like', "%{$search}%");
+            if (!empty($request->search)) {
+                $search = $request->search;
+                $query->where(function ($query) use ($search) {
+                    $query->where('s.project_unique_id', 'LIKE', '%' . $search . '%')
+                        ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(PRO . '.project_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere('s.sdate', 'LIKE', '%' . $search . '%')
+                        ->orWhere('s.edate', 'LIKE', '%' . $search . '%');
                 });
             }
 

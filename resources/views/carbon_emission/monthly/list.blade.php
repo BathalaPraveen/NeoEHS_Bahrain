@@ -220,6 +220,8 @@
             $('#btnExport').prop('disabled', false).text('Excel');
         }, 2000);
     }
+function getstateDetailss(country_id) {
+    var country = country_id;
 
    function getstateDetailss(country_id) {
     var country = country_id;

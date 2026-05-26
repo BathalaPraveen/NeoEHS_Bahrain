@@ -75,6 +75,9 @@ class NotificationController extends Controller
                             else if ($row->module_type == 13) {
                                 $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Training Management<span>";
                             }
+                            else if ($row->module_type == 14) {
+                                $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Emergency Management<span>";
+                            }
                             else  {
                                     $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Un None<span>";
                             }

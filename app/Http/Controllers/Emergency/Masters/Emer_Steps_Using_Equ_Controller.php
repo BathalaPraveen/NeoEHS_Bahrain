@@ -1,8 +1,6 @@
 <?php
 namespace App\Http\Controllers\Emergency\Masters;
 use Illuminate\Support\Carbon;
-use App\Models\Emergency\Masters\Emer_Pro_Equ_Master;
-use App\Models\Emergency\Masters\Emer_Typdisaster_Master;
 use App\Models\Emergency\Masters\Emer_equipmenttype_Master;
 use App\Models\Emergency\Masters\Emer_Steps_Using_Equ;
 use App\Http\Controllers\Controller;
@@ -18,14 +16,10 @@ use DataTables;
 use Response;
 class Emer_Steps_Using_Equ_Controller extends Controller
 {
-    private $protective_equipment;
-    private $typ_disaster;
     private $equipment_type;
     private $equipment_steps;
     public function __construct()
     {
-        $this->protective_equipment = new Emer_Pro_Equ_Master;
-        $this->typ_disaster = new Emer_Typdisaster_Master;
         $this->equipment_type = new Emer_equipmenttype_Master;
         $this->equipment_steps = new Emer_Steps_Using_Equ;
     }
