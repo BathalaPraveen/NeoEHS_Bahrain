@@ -66,7 +66,7 @@ use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
-use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller, Emgcy_Protective_Controller, Emer_Steps_Using_Equ_Controller, Emer_Procedure_Follow_Controller};
+use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller, Emgcy_Protective_Controller, Emer_Steps_Using_Equ_Controller, Emer_Procedure_Follow_Controller,Emgcy_Contact_Controller};
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -2199,6 +2199,17 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/proceduretofollow/delete',  [Emer_Procedure_Follow_Controller::class, 'delete']);
                 Route::get('/proceduretofollow/export/pdf', [Emer_Procedure_Follow_Controller::class, 'exportPdf']);
                 Route::get('/proceduretofollow/export/excel', [Emer_Procedure_Follow_Controller::class, 'ExportExcel']);
+
+                //Emergency Contact 
+                Route::get('/emergency_contact', [Emgcy_Contact_Controller::class, 'index']);
+                Route::post('/emergency_contact', [Emgcy_Contact_Controller::class, 'index']);
+                Route::post('/emergency_contact/add/submit', [Emgcy_Contact_Controller::class, 'Store']);
+                Route::post('/emergency_contact/uniquecheck', [Emgcy_Contact_Controller::class, 'Uniquecheck']);
+                Route::get('/emergency_contact/edit/{id}', [Emgcy_Contact_Controller::class, 'edit']);
+                Route::post('/emergency_contact/update', [Emgcy_Contact_Controller::class, 'update']);
+                Route::post('/emergency_contact/delete',  [Emgcy_Contact_Controller::class, 'delete']);
+                Route::get('/emergency_contact/export/pdf', [Emgcy_Contact_Controller::class, 'exportPdf']);
+                Route::get('/emergency_contact/export/excel', [Emgcy_Contact_Controller::class, 'ExportExcel']);
 
             });
 
