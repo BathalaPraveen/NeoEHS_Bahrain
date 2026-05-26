@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assign Task')
+@section('title', 'Project View')
 @section('pageurl', admin_url('project_management/project/list'))
 @push('style')
     <style>
@@ -59,7 +59,7 @@
                             </li>
                             <li class="breadcrumb-item" aria-current="page">Project Management</li>
                             <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('project_management/project/list') }}">Project List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Assign Task</li>
+                            <li class="breadcrumb-item active" aria-current="page">Project View</li>
                         </ol>
                     </nav>
                 </div>
@@ -75,7 +75,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Assign Task</h5>
+                                            <h5 class="card-title">Project View</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back

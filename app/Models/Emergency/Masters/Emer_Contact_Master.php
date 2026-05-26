@@ -196,6 +196,16 @@ class Emer_Contact_Master extends Model
             ->where('status', 1)
             ->get();
     }
+
+    public function getcontacts($disasterId)
+    {
+        $contacts = $this->where('disaster_type', $disasterId)
+            ->where('status', '1')
+            ->get();
+        
+        return $contacts;
+    }
+
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(EMG_CONT));

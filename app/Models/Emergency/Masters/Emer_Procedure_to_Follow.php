@@ -138,6 +138,15 @@ class Emer_Procedure_to_Follow extends Model
         }
     }
 
+    public function getprocedures($disasterId)
+    {
+        $procedures = $this->where('disaster_type', $disasterId)
+            ->where('status', '1')
+            ->get();
+        
+        return $procedures;
+    }
+
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(EMG_PRO_FOL));
