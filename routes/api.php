@@ -157,13 +157,14 @@ Route::prefix('v1')->group(function () {
         Route::post('ptw/excavation/delete-evidence', [ptwExcavationApiController::class, 'deleteEvidence']);
         Route::post('ptw/excavation/delete-other-image', [ptwExcavationApiController::class, 'deleteOtherImage']);
 
-         Route::get('risk/add', [RiskApiController::class, 'Add']);
+        Route::get('risk/add', [RiskApiController::class, 'Add']);
         Route::post('risk/store', [RiskApiController::class, 'store']);
         Route::get('risk/list', [RiskApiController::class, 'hiraList']);
         Route::get('risk/edit/{id}', [RiskApiController::class, 'edit']);
         Route::post('risk/update/{id}', [RiskApiController::class, 'update']);
         Route::post('risk/delete', [RiskApiController::class, 'deleteHira']);
         Route::get('risk/view/{id}', [RiskApiController::class, 'viewHira']);
+        Route::post('risk/saveca', [RiskApiController::class, 'saveCADetails']);
     });
     Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
     Route::post('task/store', [TaskApiController::class, 'task_store']);

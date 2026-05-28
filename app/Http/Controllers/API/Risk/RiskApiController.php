@@ -28,6 +28,7 @@ use App\Models\Admin\Hira_management\Hira_atar_flow;
 use App\Models\Admin\Hira_management\Hira_risk_flow;
 use App\Models\Admin\Hira_management\Hira_hazard_modal;
 use App\Models\Admin\Hira_management\Hira_ex_risk_modal;
+use App\Models\Admin\Hira_management\HiraAction_log;
 use App\Models\Admin\Hira_management\Hira_cause_modal;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
@@ -42,7 +43,7 @@ use App\Mail\Hira_management\HiraUpdateEmail;
 use App\Mail\Hira_management\HiraApprovalEmail;
 use App\Mail\Hira_management\HiraFinalApprovalEmail;
 use App\Mail\Hira_management\HiraAtarEmail;
-
+use App\Mail\Hira_management\AtarCaEmail;
 
 
 
@@ -66,6 +67,7 @@ class RiskApiController extends Controller
     private $Hira_hazard_modal;
     private $Hira_cause_modal;
     private $Hira_risk_flow;
+    private $HiraAction_log;
 
     public function __construct()
     {
@@ -89,6 +91,7 @@ class RiskApiController extends Controller
 
         $this->employee = new Employee();
         $this->StatusMain = new StatusMain();
+        $this->HiraAction_log = new HiraAction_log();
     }
 
     public function Add()
@@ -2201,5 +2204,24 @@ class RiskApiController extends Controller
 
             ], 500);
         }
+    }
+
+        public function getHiraVerifier($company)
+    {
+        $Empautid = DB::table(MAS_EMP)
+            ->where('status', 2)
+            ->where('trash', 'NO')
+            ->where('company', $company)
+            ->where('user_role', 6)
+            ->get();
+
+        if (!$Empautid->isEmpty()) {
+
+            return $Empautid
+                ->pluck('user_id')
+                ->toArray();
+        }
+
+        return [];
     }
 }
