@@ -287,7 +287,7 @@
                 input.rules("add", {
                     required: true,
                     minlength: 3,
-                    maxlength: 20,
+                    maxlength: 100,
                     uniqueEquipmentInForm: true,
                     normalizer: function(value) {
                         return $.trim(value);
@@ -311,7 +311,7 @@
                     messages: {
                         required: "Procedure to follow is required",
                         minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
+                        maxlength: "Maximum 100 characters",
                         uniqueEquipmentInForm: "Duplicate Procedure to follow in the form",
                         remote: "Procedure to follow already exists for selected Disaster"
                     }
