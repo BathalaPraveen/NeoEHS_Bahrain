@@ -1961,7 +1961,7 @@ class ptwExcavationApiController extends Controller
             ) {
                 unlink(public_path($doc->ptw_pre_file_path));
             }
-
+    
             $doc->update([
                 'ptw_pre_attach_status' => '0',
                 'trash'                 => 'YES',

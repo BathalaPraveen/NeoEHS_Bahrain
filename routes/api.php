@@ -5,12 +5,13 @@ use App\Http\Controllers\Api\InspectionApiController;
 use App\Http\Controllers\Api\IncidentApiController;
 use App\Http\Controllers\Api\AuditApiController;
 use App\Http\Controllers\Api\LoginController;
-use App\Http\Controllers\Api\ptw\PtwGeneralApiController;
-use App\Http\Controllers\Api\ptw\PtwHotApiController;
-use App\Http\Controllers\Api\ptw\ptwHeightApiController;
-use App\Http\Controllers\Api\ptw\ptwLifitingApiController;
-use App\Http\Controllers\Api\ptw\ptwNightApiController;
-use App\Http\Controllers\Api\ptw\ptwExcavationApiController;
+use App\Http\Controllers\API\ptw\PtwGeneralApiController;
+use App\Http\Controllers\API\ptw\PtwHotApiController;
+use App\Http\Controllers\API\ptw\ptwHeightApiController;
+use App\Http\Controllers\API\ptw\ptwLifitingApiController;
+use App\Http\Controllers\API\ptw\ptwNightApiController;
+use App\Http\Controllers\API\ptw\ptwExcavationApiController;
+use App\Http\Controllers\API\Risk\RiskApiController;
 // use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -139,7 +140,7 @@ Route::prefix('v1')->group(function () {
         Route::post('ptw/night/review', [ptwNightApiController::class, 'permitReviewApproval']);
         Route::post('ptw/night/verify', [ptwNightApiController::class, 'permitVerifierApproval']);
         Route::post('ptw/night/approve', [ptwNightApiController::class, 'permitFinalApproval']);
-        Route::get('ptw/night/view/{id}', [ptwNightApiController::class, 'viewLiftingPermit']);
+        Route::get('ptw/night/view/{id}', [ptwNightApiController::class, 'viewNightPermit']);
         Route::post('ptw/night/delete-evidence', [ptwNightApiController::class, 'deleteEvidence']);
         Route::post('ptw/night/delete-other-image', [ptwNightApiController::class, 'deleteOtherImage']);
 
@@ -155,6 +156,15 @@ Route::prefix('v1')->group(function () {
         Route::get('ptw/excavation/view/{id}', [ptwExcavationApiController::class, 'viewExcavationPermit']);
         Route::post('ptw/excavation/delete-evidence', [ptwExcavationApiController::class, 'deleteEvidence']);
         Route::post('ptw/excavation/delete-other-image', [ptwExcavationApiController::class, 'deleteOtherImage']);
+
+        Route::get('risk/add', [RiskApiController::class, 'Add']);
+        Route::post('risk/store', [RiskApiController::class, 'store']);
+        Route::get('risk/list', [RiskApiController::class, 'hiraList']);
+        Route::get('risk/edit/{id}', [RiskApiController::class, 'edit']);
+        Route::post('risk/update/{id}', [RiskApiController::class, 'update']);
+        Route::post('risk/delete', [RiskApiController::class, 'deleteHira']);
+        Route::get('risk/view/{id}', [RiskApiController::class, 'viewHira']);
+        Route::post('risk/saveca', [RiskApiController::class, 'saveCADetails']);
     });
     Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
     Route::post('task/store', [TaskApiController::class, 'task_store']);

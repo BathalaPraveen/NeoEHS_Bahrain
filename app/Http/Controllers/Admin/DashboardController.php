@@ -41,6 +41,7 @@ use App\Models\Training_Management\HSEInduction;
 use App\Models\Training_Management\Visitor;
 use App\Models\Training_Management\Training;
 use App\Models\Training_Management\ToolBox;
+use App\Models\Emergency\Emergency_Alert_Model;
 
 
 class DashboardController extends Controller
@@ -72,6 +73,7 @@ class DashboardController extends Controller
     private $tool;
     private $waste_management;
     private $supplier;
+    private $emergency_alert;
 
 
     public function __construct()
@@ -101,6 +103,7 @@ class DashboardController extends Controller
         $this->visitor = new Visitor();
         $this->training = new Training();
         $this->tool = new ToolBox();
+        $this->emergency_alert = new Emergency_Alert_Model();
     }
 
     public function indexDashboard(Request $request)
@@ -358,7 +361,7 @@ class DashboardController extends Controller
             $IncidentStatus = $this->inc_notif->getIncidentCardStatus($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
             $trainingCount = $this->training->getTrainingCardStatus($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             $toolCount = $this->tool->getToolCardStatus($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
-
+            $EmergencyStatus = $this->emergency_alert->getEmergencyCardStatus($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
 
             return response()->json([
                 'CompanyCard' => $CompanyCard,
@@ -385,6 +388,7 @@ class DashboardController extends Controller
                 'visitorCount' => $visitorCount,
                 'trainingCount' => $trainingCount,
                 'toolCount' => $toolCount,
+                'EmergencyStatus' => $EmergencyStatus,
 
             ]);
         } catch (\Exception $ex) {

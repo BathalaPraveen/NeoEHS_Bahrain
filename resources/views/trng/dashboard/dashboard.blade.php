@@ -2031,12 +2031,12 @@
 
         if (searchApplied) {
 
-            form.append('<input type="hidden" name="company_id" value="' + $('#company_id').val() + '">');
-            form.append('<input type="hidden" name="location_id" value="' + $('#location_id').val() + '">');
-            form.append('<input type="hidden" name="department_id" value="' + $('#department_id').val() + '">');
-            form.append('<input type="hidden" name="unit_id" value="' + $('#unit_id').val() + '">');
-            form.append('<input type="hidden" name="dashboard_start_date" value="' + $('#start_date').val() + '">');
-            form.append('<input type="hidden" name="dashboard_end_date" value="' + $('#end_date').val() + '">');
+            form.append('<input type="hidden" name="company" value="' + $('#company_id').val() + '">');
+            form.append('<input type="hidden" name="location" value="' + $('#location_id').val() + '">');
+            form.append('<input type="hidden" name="department" value="' + $('#department_id').val() + '">');
+            form.append('<input type="hidden" name="unit" value="' + $('#unit_id').val() + '">');
+            form.append('<input type="hidden" name="start_date" value="' + $('#start_date').val() + '">');
+            form.append('<input type="hidden" name="end_date" value="' + $('#end_date').val() + '">');
         }
 
         $('body').append(form);

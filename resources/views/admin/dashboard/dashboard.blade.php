@@ -758,6 +758,28 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="col col-md-4 emergency_total" style="cursor: pointer;">
+                                <div class="card card-dashbaord " style="border-radius: 10px;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
+                                                        Emergency
+                                                    </p>
+                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                        id="emergency_total">
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="maindash-widgets-icons text-white"
+                                                style="background-color:#FFEDBF;"><i
+                                                    class="dashboardmetriciconfas fas fa-exclamation-triangle mr-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -921,6 +943,16 @@
                 </div>
             </div>
         </div>
+        <div class="row align-items-stretch">
+            <div class="col-md-12 mb-3">
+                <div class="card radius-10 card-8-gradient">
+                    <div class="card-header">
+                        <h5 class="card-title">Emergency Report - Based on Months</h5>
+                    </div>
+                    <div class="card-body" id="emergencyMonth"></div>
+                </div>
+            </div>
+        </div>
 
 
     </div>
@@ -957,6 +989,7 @@
         DisplayObservationMonthCount();
         DisplayIncidentMonthCount();
         DisplayTrainingCalendar();
+        DisplayEmergencyMonthCount();
     });
 
     function AdminDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
@@ -1158,6 +1191,13 @@
 
                     $('#tool_total').html(total);
                     $('#tool_closer').html(percentage.toFixed(2));
+                }
+                if (response.EmergencyStatus) {
+                    let ps = response.EmergencyStatus;
+
+                    let emergencyTotal = parseInt(ps.emergency_total) || 0;
+
+                    $('#emergency_total').html(emergencyTotal);
                 }
             },
             error: function(xhr, status, error) {
@@ -3315,6 +3355,136 @@
         });
     }
 
+    var emergencyMonthChart = null;
+    function DisplayEmergencyMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+        start_date = "", end_date = "") {
+
+        var url = "{{ admin_url('emergency/dashboard/EmergencyMonthCount') }}";
+
+        // Clear container
+        $('#emergencyMonth').html('');
+
+        // Destroy old chart if exists
+        if (emergencyMonthChart) {
+            emergencyMonthChart.destroy();
+            emergencyMonthChart = null;
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: url,
+            data: {
+                company_id: company_id,
+                location_id: location_id,
+                unit_id: unit_id,
+                department_id: department_id,
+                start_date: start_date,
+                end_date: end_date,
+            },
+            dataType: 'json',
+            success: function(formattedData) {
+
+                // No data case
+                if (
+                    !formattedData ||
+                    !formattedData.series ||
+                    formattedData.series[0].data.every(v => v === 0)
+                ) {
+                    $('#emergencyMonth').html(`
+                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
+                        No Data Found
+                    </div>
+                `);
+                    return;
+                }
+
+                emergencyMonthChart = new ApexCharts(
+                    document.querySelector("#emergencyMonth"), {
+                        chart: {
+                            type: 'bar',
+                            height: 320,
+                            toolbar: {
+                                show: true,
+                                tools: {
+                                    download: true
+                                },
+                                export: {
+                                    csv: {
+                                        filename: "Emergency_Report",
+                                        headerCategory: "Status",
+                                        headerValue: "Count"
+                                    },
+                                    svg: {
+                                        filename: "Emergency_Report"
+                                    },
+                                    png: {
+                                        filename: "Emergency_Report"
+                                    }
+                                },
+                            },
+                            events: {
+                                dataPointSelection: function(event, chartContext, config) {
+                                    let index = config.dataPointIndex;
+                                    if (index < 0) return;
+
+                                    let months = formattedData.months || [];
+                                    let count = formattedData.series[0].data[index];
+
+                                    if (!months[index] || count === 0) return;
+
+                                    let params = new URLSearchParams({
+                                        dashboard_month: months[index],
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
+                                        start_date: start_date,
+                                        end_date: end_date,
+                                    });
+
+                                    window.location.href =
+                                        "{{ admin_url('emergency/alert') }}?" +
+                                        params.toString();
+                                }
+                            }
+                        },
+                        series: formattedData.series,
+                        xaxis: {
+                            categories: formattedData.categories
+                        },
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 4,
+                                horizontal: false
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        },
+                        colors: ['#536bf5'],
+                        dataLabels: {
+                            enabled: false
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: val => val + " Emergency"
+                            }
+                        }
+                    }
+                );
+
+                emergencyMonthChart.render();
+            },
+            error: function(xhr) {
+                console.error("AJAX error:", xhr.responseText);
+                $('#emergencyMonth').html(
+                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                );
+            }
+        });
+    }
+
+
     $(document).on('change', '#company_id', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -3418,6 +3588,7 @@
         DisplayObservationMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayIncidentMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayTrainingCalendar(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayEmergencyMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
 
     }
     $('#formsearch').submit(function(e) {
