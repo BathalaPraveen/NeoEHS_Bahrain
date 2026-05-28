@@ -165,6 +165,7 @@ Route::prefix('v1')->group(function () {
         Route::post('risk/delete', [RiskApiController::class, 'deleteHira']);
         Route::get('risk/view/{id}', [RiskApiController::class, 'viewHira']);
         Route::post('risk/saveca', [RiskApiController::class, 'saveCADetails']);
+        Route::get('risk/matrix/list', [RiskApiController::class, 'RiskMatrixlist']);
     });
     Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
     Route::post('task/store', [TaskApiController::class, 'task_store']);

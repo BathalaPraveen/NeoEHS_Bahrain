@@ -30,6 +30,7 @@ use App\Models\Admin\Hira_management\Hira_hazard_modal;
 use App\Models\Admin\Hira_management\Hira_ex_risk_modal;
 use App\Models\Admin\Hira_management\HiraAction_log;
 use App\Models\Admin\Hira_management\Hira_cause_modal;
+use App\Models\Admin\Hira_management\Risk_Master_Model;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\File;
@@ -68,6 +69,8 @@ class RiskApiController extends Controller
     private $Hira_cause_modal;
     private $Hira_risk_flow;
     private $HiraAction_log;
+    private $risk_master;
+
 
     public function __construct()
     {
@@ -79,6 +82,8 @@ class RiskApiController extends Controller
         $this->Hira_hazard_modal = new Hira_hazard_modal();
         $this->Hira_cause_modal = new Hira_cause_modal();
         $this->Hira_ex_risk_modal = new Hira_ex_risk_modal();
+
+        $this->risk_master = new Risk_Master_Model();
 
         $this->company = new Company();
         $this->unit = new Unit();
@@ -2206,7 +2211,7 @@ class RiskApiController extends Controller
         }
     }
 
-        public function getHiraVerifier($company)
+    public function getHiraVerifier($company)
     {
         $Empautid = DB::table(MAS_EMP)
             ->where('status', 2)
@@ -2223,5 +2228,104 @@ class RiskApiController extends Controller
         }
 
         return [];
+    }
+
+    // master
+
+    public function riskMatrixList(Request $request)
+    {
+        try {
+
+            $user = Auth::guard('api')->user();
+
+            if (!$user) {
+
+                return response()->json([
+
+                    'status' => false,
+
+                    'message' => 'Unauthenticated'
+
+                ], 401);
+            }
+
+            $request->merge([
+
+                'start'  => $request->start ?? 0,
+
+                'length' => $request->length ?? 1000
+
+            ]);
+
+            $data = $this->risk_master->list();
+
+            $formattedData = collect($data['data'])->map(function ($row) {
+
+                return [
+
+                    'risk_rate_auto_id' =>
+                    $row->risk_rate_auto_id,
+
+                    'severity' =>
+                    $row->severity,
+
+                    'likelihood' =>
+                    $row->likelihood,
+
+                    'risk_value' =>
+                    $row->risk_value ?? null,
+
+                    'risk_status' =>
+                    $row->risk_status ?? null,
+
+                    'risk_color' =>
+                    $row->risk_color ?? null,
+
+                    'created_at' =>
+                    !empty($row->created_at)
+                        ? Displaydateformat(
+                            $row->created_at
+                        )
+                        : null,
+
+                    'updated_at' =>
+                    $row->updated_at,
+
+                ];
+            });
+
+            return response()->json([
+
+                'status' => true,
+
+                'message' => 'Risk Matrix List',
+
+                'total_records' =>
+                $data['total_records'] ?? 0,
+
+                'filter_records' =>
+                $data['total_records'] ?? 0,
+
+                'count' =>
+                count($formattedData),
+
+                'data' =>
+                $formattedData
+
+            ], 200);
+        } catch (\Exception $ex) {
+
+            return response()->json([
+
+                'status' => false,
+
+                'message' => $ex->getMessage(),
+
+                'line' => $ex->getLine(),
+
+                'file' => $ex->getFile()
+
+            ], 500);
+        }
     }
 }
