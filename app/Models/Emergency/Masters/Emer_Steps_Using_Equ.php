@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Models\Emergency\Masters;
+
 use App\Scopes\TrashScope;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -83,7 +85,6 @@ class Emer_Steps_Using_Equ extends Model
                     'updated_by' => Auth::id(),
                 ];
                 $this->where('id', $step_id)->update($data);
-
             } else {
                 $insert_array = [
                     'equipment_type' => $equipment_type,
@@ -136,6 +137,23 @@ class Emer_Steps_Using_Equ extends Model
             Log::error('Error in exportdata method: ' . $e->getMessage());
             return collect([]);
         }
+    }
+
+    public function getEqumentsUsages($equipmentIds)
+    {
+        $equipmentUsage =  DB::table(EMG_USE_EQU . ' as eu')
+            ->leftJoin(EMG_EQU_TYP . ' as et', 'et.id', '=', 'eu.equipment_type')
+            ->whereIn('eu.equipment_type', $equipmentIds)
+            ->where('eu.status', '1')
+            ->select(
+                'et.id as equipment_id',
+                'et.equipment_type',
+                'eu.equipment_steps'
+            )
+            ->get()
+            ->groupBy('equipment_id');
+
+        return $equipmentUsage;
     }
 
     protected static function booted()

@@ -137,94 +137,94 @@ class Emer_Pro_Equ_Master extends Model
         return $this->where('id', $id)->update($update_data);
     }
     public function exportdata()
-{
-    try {
+    {
+        try {
 
-        $request = request();
+            $request = request();
 
-        $query = DB::table(EMG_PRO_EQU)
+            $query = DB::table(EMG_PRO_EQU)
 
-            ->join(
-                EMG_TYP_DISA,
-                EMG_PRO_EQU . '.typeof_disasters_id',
-                '=',
-                EMG_TYP_DISA . '.id'
-            )
-
-            ->leftJoin(
-                EMG_EQU_TYP,
-                DB::raw(
-                    'FIND_IN_SET(' .
-                    EMG_EQU_TYP .
-                    '.id,' .
-                    EMG_PRO_EQU .
-                    '.equipment_type_id)'
-                ),
-                '>',
-                DB::raw('0')
-            )
-
-            ->where(EMG_TYP_DISA . '.status', 1)
-            ->where(EMG_PRO_EQU . '.status', 1)
-
-            ->select(
-                EMG_TYP_DISA . '.id as dis_id',
-
-                EMG_TYP_DISA . '.typeof_disasters',
-
-                EMG_PRO_EQU . '.id as pro_id',
-
-                DB::raw(
-                    'GROUP_CONCAT(DISTINCT ' .
-                    EMG_EQU_TYP .
-                    '.equipment_type SEPARATOR ", ") as equipment_type'
-                ),
-
-                DB::raw(
-                    'MAX(' .
-                    EMG_PRO_EQU .
-                    '.created_at) as created_at'
+                ->join(
+                    EMG_TYP_DISA,
+                    EMG_PRO_EQU . '.typeof_disasters_id',
+                    '=',
+                    EMG_TYP_DISA . '.id'
                 )
-            )
 
-            ->groupBy(
-                EMG_TYP_DISA . '.id',
-                EMG_TYP_DISA . '.typeof_disasters',
-                EMG_PRO_EQU . '.id'
+                ->leftJoin(
+                    EMG_EQU_TYP,
+                    DB::raw(
+                        'FIND_IN_SET(' .
+                        EMG_EQU_TYP .
+                        '.id,' .
+                        EMG_PRO_EQU .
+                        '.equipment_type_id)'
+                    ),
+                    '>',
+                    DB::raw('0')
+                )
+
+                ->where(EMG_TYP_DISA . '.status', 1)
+                ->where(EMG_PRO_EQU . '.status', 1)
+
+                ->select(
+                    EMG_TYP_DISA . '.id as dis_id',
+
+                    EMG_TYP_DISA . '.typeof_disasters',
+
+                    EMG_PRO_EQU . '.id as pro_id',
+
+                    DB::raw(
+                        'GROUP_CONCAT(DISTINCT ' .
+                        EMG_EQU_TYP .
+                        '.equipment_type SEPARATOR ", ") as equipment_type'
+                    ),
+
+                    DB::raw(
+                        'MAX(' .
+                        EMG_PRO_EQU .
+                        '.created_at) as created_at'
+                    )
+                )
+
+                ->groupBy(
+                    EMG_TYP_DISA . '.id',
+                    EMG_TYP_DISA . '.typeof_disasters',
+                    EMG_PRO_EQU . '.id'
+                );
+
+            // SEARCH
+            if (!empty($request->search)) {
+
+                $search = $request->search;
+
+                $query->havingRaw(
+                    "typeof_disasters LIKE ? 
+                    OR equipment_type LIKE ?",
+                    [
+                        "%{$search}%",
+                        "%{$search}%"
+                    ]
+                );
+            }
+
+            $query->orderBy(
+                EMG_PRO_EQU . '.id',
+                'DESC'
             );
 
-        // SEARCH
-        if (!empty($request->search)) {
+            return $query->get();
 
-            $search = $request->search;
+        } catch (Exception $e) {
 
-            $query->havingRaw(
-                "typeof_disasters LIKE ? 
-                OR equipment_type LIKE ?",
-                [
-                    "%{$search}%",
-                    "%{$search}%"
-                ]
+            Log::error(
+                'Error in exportdata method: ' .
+                $e->getMessage()
             );
+
+            return collect([]);
         }
-
-        $query->orderBy(
-            EMG_PRO_EQU . '.id',
-            'DESC'
-        );
-
-        return $query->get();
-
-    } catch (Exception $e) {
-
-        Log::error(
-            'Error in exportdata method: ' .
-            $e->getMessage()
-        );
-
-        return collect([]);
     }
-}
     public function UniqueCheck($typ_disaster_id, $equipment_type_id)
     {
         return $this->where('typeof_disasters_id', $typ_disaster_id)
@@ -240,6 +240,23 @@ class Emer_Pro_Equ_Master extends Model
             ->where('id', '!=', $id)
             ->where('status', 1)
             ->get();
+    }
+    public function getEqumentsDisasterBased($disasterId)
+    {
+        $equipment = DB::table(EMG_PRO_EQU . ' as pe')
+            ->leftJoin(EMG_EQU_TYP . ' as et', function ($join) {
+                $join->whereRaw("FIND_IN_SET(et.id, pe.equipment_type_id)");
+            })
+            ->where('pe.typeof_disasters_id', $disasterId)
+            ->where('pe.status', '1')
+            ->select(
+                'et.id',
+                'et.equipment_type'
+            )
+            ->distinct()
+            ->get();
+
+        return $equipment;
     }
     protected static function booted()
     {

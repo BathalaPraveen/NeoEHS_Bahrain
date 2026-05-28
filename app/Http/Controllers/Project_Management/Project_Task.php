@@ -470,6 +470,7 @@ class Project_Task extends Controller
             $filename = "Task.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
+            dd($ex);
             report($ex);
         }
     }

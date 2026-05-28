@@ -442,15 +442,19 @@ class Project_Task_Model extends Model
         }
 
         if (!empty($request->search)) {
-                $search = $request->search;
+
+            $search = $request->search;
+
             $query->where(function ($query) use ($search) {
-                $query->where('s.task_id', 'LIKE', "%{$search}%")
-                ->orWhere(COMP . '.company_name', 'LIKE', "%{$search}%")
-                ->orWhere(LOC . '.location_name', 'LIKE', "%{$search}%")
-                ->orWhere(UNT . '.unit_name', 'LIKE', "%{$search}%")
-                ->orWhere(DEPT . '.department_name', 'LIKE', "%{$search}%")
-                ->orWhere(PROJECTS . '.project_unique_id', 'LIKE', "%{$search}%")
-                ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%");
+
+                $query->where('s.task_unique_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere(PROJECTS . '.project_unique_id', 'LIKE', '%' . $search . '%')
+                    ->orWhere('s.task_title', 'LIKE', '%' . $search . '%')
+                    ->orWhere(MAS_EMP . '.emp_name', 'LIKE', '%' . $search . '%');
             });
         }
         if ($request->has('cont_company') && $request->cont_company) {

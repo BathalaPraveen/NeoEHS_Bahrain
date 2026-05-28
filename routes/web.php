@@ -67,6 +67,7 @@ use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
 use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller, Emgcy_Protective_Controller, Emer_Steps_Using_Equ_Controller, Emer_Procedure_Follow_Controller,Emgcy_Contact_Controller};
+use App\Http\Controllers\Emergency\{Emergency_Alert_Controller, Emergency_Dashboard_Controller};
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -2210,6 +2211,29 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/emergency_contact/delete',  [Emgcy_Contact_Controller::class, 'delete']);
                 Route::get('/emergency_contact/export/pdf', [Emgcy_Contact_Controller::class, 'exportPdf']);
                 Route::get('/emergency_contact/export/excel', [Emgcy_Contact_Controller::class, 'ExportExcel']);
+
+                //Emergency Aler
+                Route::get('/alert', [Emergency_Alert_Controller::class, 'index']);
+                Route::post('/alert', [Emergency_Alert_Controller::class, 'index']);
+                Route::get('/alert/add', [Emergency_Alert_Controller::class, 'Add']);
+                Route::post('/alert/store', [Emergency_Alert_Controller::class, 'Store']);
+                Route::get('/alert/getmultemp', [Emergency_Alert_Controller::class, 'getMultEmp'])->name('emergency.alert.getmultemp');
+                Route::get('/alert/edit/{id}', [Emergency_Alert_Controller::class, 'edit']);
+                Route::post('/alert/update', [Emergency_Alert_Controller::class, 'update']);
+                Route::get('/alert/view/{id}', [Emergency_Alert_Controller::class, 'view']);
+                Route::get('/alert/pdf/{id}', [Emergency_Alert_Controller::class, 'pdf']);
+                Route::post('alert/delete',  [Emergency_Alert_Controller::class, 'emergency_delete']);
+                Route::get('alert/disaster-details',[Emergency_Alert_Controller::class, 'getDisasterDetails'])->name('emergency.alert.disaster.details');
+                Route::get('/alert/export/pdf', [Emergency_Alert_Controller::class, 'emergency_exportPdf']);
+                Route::get('/alert/export/excel', [Emergency_Alert_Controller::class, 'emergency_ExportExcel']);
+
+                //Emergency Dashboard
+                Route::get('/dashboard', [Emergency_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
+                Route::get('dashboard/EmergencyDisplayCardDashboard', [Emergency_Dashboard_Controller::class, 'EmergencyDisplayCardDashboard']);
+                Route::get('dashboard/EmergencyMonthCount', [Emergency_Dashboard_Controller::class, 'EmergencyMonthCount']);
+                Route::get('dashboard/EmergencyStatusCount', [Emergency_Dashboard_Controller::class, 'EmergencyStatusCount']);
+                Route::get('dashboard/EmergencyTypeMonthReport', [Emergency_Dashboard_Controller::class, 'EmergencyTypeMonthReport']);
+
 
             });
 

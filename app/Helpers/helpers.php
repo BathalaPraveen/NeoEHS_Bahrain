@@ -5239,6 +5239,20 @@ if (!function_exists('getLocationname')) {
     }
 }
 
+if (!function_exists('getEmgcyDisastername')) {
+
+    function getEmgcyDisastername($disaster_id)
+    {
+
+        $disaster = DB::table(EMG_TYP_DISA)->select('typeof_disasters')->where('id', $disaster_id)->where('trash', 'NO')->first();
+        if ($disaster == null) {
+            return '';
+        } else {
+            return $disaster->typeof_disasters;
+        }
+    }
+}
+
 if (!function_exists('getPpe')) {
 
     function getPpe($ids = null)
