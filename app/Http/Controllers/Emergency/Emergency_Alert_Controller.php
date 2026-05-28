@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Emergency;
 
 use App\Http\Controllers\Controller;
-use App\Mail\emergency\EmergencyStoreAndUpdateEmail;
+use App\Mail\Emergency\EmergencyStoreAndUpdateEmail;
 use App\Mail\Project\ProjectTaskAssEmail;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Master\Company;
