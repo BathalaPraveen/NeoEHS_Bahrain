@@ -288,7 +288,7 @@
                 input.rules("add", {
                     required: true,
                     minlength: 3,
-                    maxlength: 20,
+                    maxlength: 100,
                     uniqueEquipmentInForm: true,
                     normalizer: function(value) {
                         return $.trim(value);
@@ -312,7 +312,7 @@
                     messages: {
                         required: "Usage of Equipment is required",
                         minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
+                        maxlength: "Maximum 100 characters",
                         uniqueEquipmentInForm: "Duplicate Usage of Equipment in the form",
                         remote: "Usage of Equipment already exists for selected Equipment"
                     }
