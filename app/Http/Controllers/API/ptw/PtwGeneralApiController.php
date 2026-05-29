@@ -322,7 +322,7 @@ class PtwGeneralApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/general/view/' .
-                        encryptId($ptw_general_main->id)
+                        ($ptw_general_main->id)
                 ),
             ];
 
@@ -438,7 +438,7 @@ class PtwGeneralApiController extends Controller
 
                     'web_link' =>
                     'ptw/general/view/' .
-                        encryptId($ptw_id),
+                        ($ptw_id),
 
                     'assigned_user' =>
                     implode(
@@ -1016,7 +1016,7 @@ class PtwGeneralApiController extends Controller
                     'web_link' =>
                     admin_url(
                         'ptw/general/view/' .
-                            encryptId($ptw_id)
+                            ($ptw_id)
                     ),
 
                     'assigned_user' =>
@@ -1362,7 +1362,7 @@ class PtwGeneralApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/general/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
@@ -1652,7 +1652,7 @@ class PtwGeneralApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/general/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
@@ -2125,7 +2125,7 @@ class PtwGeneralApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/general/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>

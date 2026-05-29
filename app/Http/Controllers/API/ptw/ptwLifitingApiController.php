@@ -350,7 +350,7 @@ class ptwLifitingApiController extends Controller
 
                 'web_link' =>
                 'ptw/lifting/view/' .
-                    encryptId($ptw_lifting_permit->id),
+                    ($ptw_lifting_permit->id),
             ];
 
             if ($details['ptw_app_status'] == 1) {
@@ -463,7 +463,7 @@ class ptwLifitingApiController extends Controller
 
                     'web_link' =>
                     'ptw/lifting/view/' .
-                        encryptId($ptw_id),
+                        ($ptw_id),
 
                     'assigned_user' =>
                     implode(
@@ -1050,7 +1050,7 @@ class ptwLifitingApiController extends Controller
                     'web_link' =>
                     admin_url(
                         'ptw/lifting/view/' .
-                            encryptId($ptw_id)
+                            ($ptw_id)
                     ),
 
                     'assigned_user' =>
@@ -1648,7 +1648,7 @@ class ptwLifitingApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/lifting/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
@@ -2166,7 +2166,7 @@ class ptwLifitingApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/lifting/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
@@ -2646,7 +2646,7 @@ class ptwLifitingApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/lifting/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>

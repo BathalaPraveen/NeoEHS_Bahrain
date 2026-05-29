@@ -2139,7 +2139,7 @@ class RiskApiController extends Controller
 
                 'web_link' =>
                 'hira_atar/view/' .
-                    encryptId($notfid),
+                    ($notfid),
 
                 'assigned_user' =>
                 $assignedUsers,

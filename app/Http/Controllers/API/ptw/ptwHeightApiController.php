@@ -338,7 +338,7 @@ class ptwHeightApiController extends Controller
 
                 'web_link' =>
                 'ptw/height/view/' .
-                    encryptId($ptw_height_permit->id),
+                    ($ptw_height_permit->id),
             ];
 
             if ($details['ptw_app_status'] == 1) {
@@ -451,7 +451,7 @@ class ptwHeightApiController extends Controller
 
                     'web_link' =>
                     'ptw/height/view/' .
-                        encryptId($ptw_id),
+                        ($ptw_id),
 
                     'assigned_user' =>
                     implode(
@@ -1041,7 +1041,7 @@ class ptwHeightApiController extends Controller
                     'web_link' =>
                     admin_url(
                         'ptw/height/view/' .
-                            encryptId($ptw_id)
+                            ($ptw_id)
                     ),
 
                     'assigned_user' =>
@@ -1639,7 +1639,7 @@ class ptwHeightApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/height/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
@@ -2158,7 +2158,7 @@ class ptwHeightApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/height/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
@@ -2637,7 +2637,7 @@ class ptwHeightApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/height/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
