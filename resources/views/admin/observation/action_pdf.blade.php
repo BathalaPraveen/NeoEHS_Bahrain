@@ -140,7 +140,7 @@
 
         <tr>
             <td class="label-cell">Project</td>
-            <td class="value-cell">{{ $observationData->obs_project_id }}</td>
+            <td class="value-cell">{{ getProjectname($observationData->obs_project_id) }}</td>
             <td class="label-cell">HSE Category</td>
             <td class="value-cell">{{ $observationcat }}</td>
         </tr>
@@ -363,7 +363,7 @@
     <table class="info-table">
         <tr>
             <td colspan="4" class="section-header">
-                EPC E&S Manager Approval Log Details
+               Verifier Approval Log Details
             </td>
         </tr>
 
@@ -416,7 +416,7 @@
     <table class="info-table">
         <tr>
             <td colspan="4" class="section-header">
-                PC/OE - HSSE Manager Approval Log Details
+               Approver - Approval Log Details
             </td>
         </tr>
 

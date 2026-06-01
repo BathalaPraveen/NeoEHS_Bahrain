@@ -984,7 +984,6 @@ class EmergencyApiController extends Controller
     public function view($id)
     {
         try {
-
             $user = Auth::guard('api')->user();
 
             if (!$user) {
