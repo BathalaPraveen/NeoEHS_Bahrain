@@ -383,7 +383,7 @@ class ptwExcavationApiController extends Controller
 
                 'web_link' =>
                 'ptw/excavation/view/' .
-                    encryptId($ptw_excavation_permit->id),
+                    ($ptw_excavation_permit->id),
             ];
 
             if ($details['ptw_app_status'] == 1) {
@@ -433,7 +433,7 @@ class ptwExcavationApiController extends Controller
                         'module' => 13,
                         'style' => 'font-size: 1rem;',
                     ]),
-                    'web_link' => 'ptw/excavation/view/' . encryptId($details['ptw_id']),
+                    'web_link' => 'ptw/excavation/view/' . ($details['ptw_id']),
                     'assigned_user' => implode(',', $assignedUsers),
                     'created_by' => $user->id,
                 ];
@@ -875,7 +875,7 @@ class ptwExcavationApiController extends Controller
                     'module_type' => 13,
                     'notification_message' => 'Excavation Permit has been Updated',
                     'mobile_notification' => json_encode($mobileData),
-                    'web_link' => 'ptw/excavation/view/' . encryptId($ptw_id),
+                    'web_link' => 'ptw/excavation/view/' . ($ptw_id),
                     'assigned_user' => implode(',', $assignedUsers),
                     'created_by' => $user->id,
                     'updated_by' => $user->id,
@@ -1186,7 +1186,7 @@ class ptwExcavationApiController extends Controller
                 'module_type'          => 13,
                 'notification_message' => $message,
                 'mobile_notification'  => json_encode($mobileData),
-                'web_link'             => admin_url('ptw/excavation/view/' . encryptId($ptw_id)),
+                'web_link'             => admin_url('ptw/excavation/view/' .($ptw_id)),
                 'assigned_user'        => implode(',', $assignedUsers),
                 'created_by'           => $user_id,
                 'updated_by'           => $user_id
@@ -1420,7 +1420,7 @@ class ptwExcavationApiController extends Controller
                 'module_type'          => 13,
                 'notification_message' => $message,
                 'mobile_notification'  => json_encode($mobileData),
-                'web_link'             => admin_url('ptw/excavation/view/' . encryptId($ptw_id)),
+                'web_link'             => admin_url('ptw/excavation/view/' . ($ptw_id)),
                 'assigned_user'        => implode(',', $assignedUsers),
                 'created_by'           => $user_id,
                 'updated_by'           => $user_id
@@ -1653,7 +1653,7 @@ class ptwExcavationApiController extends Controller
                 'module_type'          => 13,
                 'notification_message' => $message,
                 'mobile_notification'  => json_encode($mobileData),
-                'web_link'             => admin_url('ptw/excavation/view/' . encryptId($ptw_id)),
+                'web_link'             => admin_url('ptw/excavation/view/' . ($ptw_id)),
                 'assigned_user'        => implode(',', $assignedUsers),
                 'created_by'           => $user_id,
                 'updated_by'           => $user_id

@@ -333,7 +333,7 @@ class ptwHotApiController extends Controller
 
                 'web_link' =>
                 'ptw/hot/view/' .
-                    encryptId($ptw_hot_permit->id),
+                    ($ptw_hot_permit->id),
             ];
 
             if ($details['ptw_app_status'] == 1) {
@@ -446,7 +446,7 @@ class ptwHotApiController extends Controller
 
                     'web_link' =>
                     'ptw/hot/view/' .
-                        encryptId($ptw_id),
+                        ($ptw_id),
 
                     'assigned_user' =>
                     implode(
@@ -1036,7 +1036,7 @@ class ptwHotApiController extends Controller
                     'web_link' =>
                     admin_url(
                         'ptw/hot/view/' .
-                            encryptId($ptw_id)
+                            ($ptw_id)
                     ),
 
                     'assigned_user' =>
@@ -1628,7 +1628,7 @@ class ptwHotApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/hot/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
@@ -2019,7 +2019,7 @@ class ptwHotApiController extends Controller
                 'mobile_notification' => json_encode($mobileData),
 
                 'web_link' => admin_url(
-                    'ptw/hot/view/' . encryptId($ptw_id)
+                    'ptw/hot/view/' . ($ptw_id)
                 ),
 
                 'assigned_user' => implode(',', $assignedUsers),

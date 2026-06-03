@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\ObservationApiController;
 use App\Http\Controllers\Api\InspectionApiController;
 use App\Http\Controllers\Api\IncidentApiController;
 use App\Http\Controllers\Api\AuditApiController;
+use App\Http\Controllers\API\Emergency\EmergencyApiController;
 use App\Http\Controllers\Api\LoginController;
 use App\Http\Controllers\API\ptw\PtwGeneralApiController;
 use App\Http\Controllers\API\ptw\PtwHotApiController;
@@ -165,6 +166,16 @@ Route::prefix('v1')->group(function () {
         Route::post('risk/delete', [RiskApiController::class, 'deleteHira']);
         Route::get('risk/view/{id}', [RiskApiController::class, 'viewHira']);
         Route::post('risk/saveca', [RiskApiController::class, 'saveCADetails']);
+        Route::get('risk/matrix/list', [RiskApiController::class, 'RiskMatrixlist']);
+
+
+        Route::get('emg/disasterdetails/list', [EmergencyApiController::class, 'getDisasterDetails']);
+        Route::get('emg/add', [EmergencyApiController::class, 'addEmergencyAlert']);
+        Route::post('emg/store', [EmergencyApiController::class, 'store']);
+        Route::get('emg/edit/{id}', [EmergencyApiController::class, 'edit']);
+        Route::post('emg/update/{id}', [EmergencyApiController::class, 'update']);
+        Route::post('emg/delete', [EmergencyApiController::class, 'emergency_delete']);
+        Route::get('emg/view/{id}', [EmergencyApiController::class, 'view']);
     });
     Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
     Route::post('task/store', [TaskApiController::class, 'task_store']);
