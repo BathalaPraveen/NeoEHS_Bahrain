@@ -1406,9 +1406,6 @@ class TrainingController extends Controller
         }
     }
 
-
-    
-
     public function visitor_list(Request $request)
     {
         if ($request->ajax()) {

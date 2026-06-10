@@ -170,6 +170,7 @@ Route::prefix('v1')->group(function () {
 
 
         Route::get('emg/disasterdetails/list', [EmergencyApiController::class, 'getDisasterDetails']);
+        Route::get('emg/list', [EmergencyApiController::class, 'emergencyAlertList']);
         Route::get('emg/add', [EmergencyApiController::class, 'addEmergencyAlert']);
         Route::post('emg/store', [EmergencyApiController::class, 'store']);
         Route::get('emg/edit/{id}', [EmergencyApiController::class, 'edit']);

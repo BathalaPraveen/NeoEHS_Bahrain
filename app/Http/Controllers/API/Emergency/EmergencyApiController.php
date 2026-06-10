@@ -167,6 +167,37 @@ class EmergencyApiController extends Controller
             ], 500);
         }
     }
+    public function emergencyAlertList(Request $request)
+    {
+        try {
+
+            $user = Auth::guard('api')->user();
+
+            if (!$user) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Unauthenticated'
+                ], 401);
+            }
+
+            $data = $this->emergency_alert->apilist();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Emergency Alert List',
+                'count' => count($data['data']),
+                'data' => $data['data']
+            ], 200);
+        } catch (\Exception $ex) {
+
+            return response()->json([
+                'status' => false,
+                'message' => $ex->getMessage(),
+                'line' => $ex->getLine(),
+                'file' => $ex->getFile()
+            ], 500);
+        }
+    }
     public function addEmergencyAlert()
     {
         try {
