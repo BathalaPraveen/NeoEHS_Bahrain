@@ -2818,34 +2818,40 @@ $(document).on("click", ".submit-buttons", function(e) {
 
         function changeImage(part) {
             $("div.image-container .img-map-parts .parts").hide();
-            if (part != undefined) {
-                $("div.image-container .img-map-parts .parts" + part).show();
-                $('div.image-container .img-map-parts').prepend($("div.image-container .img-map-parts .parts" +
-                    part));
-            }
-            var img = $("div.image-container .img-map-parts .parts:visible img");
-            $('.image-container .img-map-parts .parts' + part + ':visible img[usemap]').rwdImageMaps();
-            if (img.length != 0) {
-                myInit1(img);
-                setTimeout(function() {
-                    triggerMapClick1();
-                }, 500);
-
-            }
+            
+            // Always clear the sub-part canvases when switching
             if ('image2_canvas' in window.canvas_obj) {
                 canvasClear($("#image2_canvas")[0]);
+            }
+            if ('image2_canvas_marked' in window.canvas_obj) {
                 canvasClear($("#image2_canvas_marked")[0]);
             }
-            var map = $(img).closest("div").find("map");
-            if (part != '') {
+
+            if (part != undefined && part != '') {
+                $("div.image-container .img-map-parts .parts" + part).show();
+                $('div.image-container .img-map-parts').prepend(
+                    $("div.image-container .img-map-parts .parts" + part)
+                );
+
+                var img = $("div.image-container .img-map-parts .parts:visible img");
+                $('.image-container .img-map-parts .parts' + part + ':visible img[usemap]').rwdImageMaps();
+                
+                if (img.length != 0) {
+                    myInit1(img);
+                    setTimeout(function() {
+                        triggerMapClick1();
+                    }, 500);
+                }
+
+                var map = $(img).closest("div").find("map");
                 if ('image2_canvas' in window.canvas_obj) {
                     setTimeout(function() {
                         mapRebuilt($("#image2_canvas")[0], map);
                     }, 1);
                 }
-                return;
             }
-
+            // If part is empty/undefined, just hide all sub-parts (already done above)
+            // and don't show any sub-part image
         }
 
         function myInit1(image, type = 2, callback) {
@@ -2889,8 +2895,10 @@ $(document).on("click", ".submit-buttons", function(e) {
 
 
         function canvasClear(canvas) {
-            return
-            window.canvas_obj[$(canvas).attr("id")].clearRect(0, 0, canvas.width, canvas.height);
+            // REMOVE the erroneous 'return' that was here
+            if (canvas && window.canvas_obj[$(canvas).attr("id")]) {
+                window.canvas_obj[$(canvas).attr("id")].clearRect(0, 0, canvas.width, canvas.height);
+            }
         }
 
         function mapRebuilt(canvas,

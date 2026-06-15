@@ -337,7 +337,7 @@ class ptwNightApiController extends Controller
 
                 'web_link' =>
                 'ptw/night/view/' .
-                    encryptId($ptw_night_permit->id),
+                    ($ptw_night_permit->id),
             ];
 
             if ($details['ptw_app_status'] == 1) {
@@ -450,7 +450,7 @@ class ptwNightApiController extends Controller
 
                     'web_link' =>
                     'ptw/night/view/' .
-                        encryptId($ptw_id),
+                        ($ptw_id),
 
                     'assigned_user' =>
                     implode(
@@ -1008,7 +1008,7 @@ class ptwNightApiController extends Controller
                     'web_link' =>
                     admin_url(
                         'ptw/night/view/' .
-                            encryptId($ptw_id)
+                            ($ptw_id)
                     ),
 
                     'assigned_user' =>
@@ -1584,7 +1584,7 @@ class ptwNightApiController extends Controller
 
                 'web_link' =>
                 'ptw/night/view/' .
-                    encryptId($ptw_id),
+                    ($ptw_id),
 
                 'assigned_user' =>
                 implode(
@@ -2101,7 +2101,7 @@ class ptwNightApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/night/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>
@@ -2581,7 +2581,7 @@ class ptwNightApiController extends Controller
                 'web_link' =>
                 admin_url(
                     'ptw/night/view/' .
-                        encryptId($ptw_id)
+                        ($ptw_id)
                 ),
 
                 'assigned_user' =>

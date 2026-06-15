@@ -171,7 +171,7 @@ class Emer_Procedure_Follow_Controller extends Controller
             }
             $header = [
                 __("common.sno"),
-                'Equipment Type',
+                'Disaster Type',
                 'Steps To Follow',
                 __("common.created_date"),
             ];
@@ -209,7 +209,7 @@ class Emer_Procedure_Follow_Controller extends Controller
             }
             $header = [
                 __("common.sno"),
-                'Equipment Type',
+                'Disaster Type',
                 'Steps To Follow',
                 __("common.created_date"),
             ];

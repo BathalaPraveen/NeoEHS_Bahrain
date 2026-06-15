@@ -4328,48 +4328,26 @@
                 canvasMark($("map[data-map='total']"));
             }
 
-            // function changeImage(part) {
-            //     $("div.image-container .img-map-parts .parts").hide();
-            //     if (part != undefined) {
-            //         $("div.image-container .img-map-parts .parts" + part).show();
-            //         $('div.image-container .img-map-parts').prepend($("div.image-container .img-map-parts .parts" +
-            //             part));
-            //     }
-            //     var img = $("div.image-container .img-map-parts .parts:visible img");
-            //     $('.image-container .img-map-parts .parts' + part + ':visible img[usemap]').rwdImageMaps();
-            //     if (img.length != 0) {
-            //         myInit1(img);
-            //         setTimeout(function() {
-            //             triggerMapClick1();
-            //         }, 500);
+        function changeImage(part) {
+            $("div.image-container .img-map-parts .parts").hide();
+            
+            // Always clear the sub-part canvases when switching
+            if ('image2_canvas' in window.canvas_obj) {
+                canvasClear($("#image2_canvas")[0]);
+            }
+            if ('image2_canvas_marked' in window.canvas_obj) {
+                canvasClear($("#image2_canvas_marked")[0]);
+            }
 
-            //     }
-            //     if ('image2_canvas' in window.canvas_obj) {
-            //         canvasClear($("#image2_canvas")[0]);
-            //         canvasClear($("#image2_canvas_marked")[0]);
-            //     }
-            //     var map = $(img).closest("div").find("map");
-            //     if (part != '') {
-            //         if ('image2_canvas' in window.canvas_obj) {
-            //             setTimeout(function() {
-            //                 mapRebuilt($("#image2_canvas")[0], map);
-            //             }, 1);
-            //         }
-            //         return;
-            //     }
+            if (part != undefined && part != '') {
+                $("div.image-container .img-map-parts .parts" + part).show();
+                $('div.image-container .img-map-parts').prepend(
+                    $("div.image-container .img-map-parts .parts" + part)
+                );
 
-            // }
-            function changeImage(part) {
-                // Clear all canvases first
-                clearAllCanvases();
-
-                $("div.image-container .img-map-parts .parts").hide();
-                if (part != undefined) {
-                    $("div.image-container .img-map-parts .parts" + part).show();
-                    $('div.image-container .img-map-parts').prepend($("div.image-container .img-map-parts .parts" + part));
-                }
                 var img = $("div.image-container .img-map-parts .parts:visible img");
                 $('.image-container .img-map-parts .parts' + part + ':visible img[usemap]').rwdImageMaps();
+                
                 if (img.length != 0) {
                     myInit1(img);
                     setTimeout(function() {
@@ -4378,15 +4356,15 @@
                 }
 
                 var map = $(img).closest("div").find("map");
-                if (part != '') {
-                    if ('image2_canvas' in window.canvas_obj) {
-                        setTimeout(function() {
-                            mapRebuilt($("#image2_canvas")[0], map);
-                        }, 1);
-                    }
-                    return;
+                if ('image2_canvas' in window.canvas_obj) {
+                    setTimeout(function() {
+                        mapRebuilt($("#image2_canvas")[0], map);
+                    }, 1);
                 }
             }
+            // If part is empty/undefined, just hide all sub-parts (already done above)
+            // and don't show any sub-part image
+        }
 
             function clearAllCanvases() {
                 // Clear all canvas elements
@@ -4452,8 +4430,10 @@
 
 
             function canvasClear(canvas) {
-                return
-                window.canvas_obj[$(canvas).attr("id")].clearRect(0, 0, canvas.width, canvas.height);
+                // REMOVE the erroneous 'return' that was here
+                if (canvas && window.canvas_obj[$(canvas).attr("id")]) {
+                    window.canvas_obj[$(canvas).attr("id")].clearRect(0, 0, canvas.width, canvas.height);
+                }
             }
 
             function mapRebuilt(canvas,
