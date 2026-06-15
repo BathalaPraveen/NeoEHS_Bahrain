@@ -2154,7 +2154,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/typeof_disasters/export/pdf', [Emgcy_Disaster_Controller::class, 'exportPdf']);
                 Route::get('/typeof_disasters/export/excel', [Emgcy_Disaster_Controller::class, 'ExportExcel']);
                 Route::post('/typeof_disasters/unique', [Emgcy_Disaster_Controller::class, 'Uniquecheck']);
-              
+
                 //Equipment Type
                 Route::get('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
                 Route::post('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
@@ -2201,7 +2201,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/proceduretofollow/export/pdf', [Emer_Procedure_Follow_Controller::class, 'exportPdf']);
                 Route::get('/proceduretofollow/export/excel', [Emer_Procedure_Follow_Controller::class, 'ExportExcel']);
 
-                //Emergency Contact 
+                //Emergency Contact
                 Route::get('/emergency_contact', [Emgcy_Contact_Controller::class, 'index']);
                 Route::post('/emergency_contact', [Emgcy_Contact_Controller::class, 'index']);
                 Route::post('/emergency_contact/add/submit', [Emgcy_Contact_Controller::class, 'Store']);
@@ -2233,11 +2233,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('dashboard/EmergencyMonthCount', [Emergency_Dashboard_Controller::class, 'EmergencyMonthCount']);
                 Route::get('dashboard/EmergencyStatusCount', [Emergency_Dashboard_Controller::class, 'EmergencyStatusCount']);
                 Route::get('dashboard/EmergencyTypeMonthReport', [Emergency_Dashboard_Controller::class, 'EmergencyTypeMonthReport']);
-
-
             });
-
-
 
         });
     });
