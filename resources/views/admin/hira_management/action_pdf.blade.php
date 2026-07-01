@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'HIRA PDF')
+@section('title', __('hira.hira_details'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -152,7 +152,7 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    HIRA DETAILS - {{ $hiraData->hirarc_unique_id }}
+                    {{ __('hira.hira_details') }} - {{ $hiraData->hirarc_unique_id }}
                 </td>
             </tr>
         </table>
@@ -161,67 +161,67 @@
         <table class="info-table" style="font-size:18px;">
             <tr>
                 <td colspan="4" class="section-header">
-                    Basic Details
+                    {{ __('hira.basic_details') }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Hira ID</td>
+                <td class="label-cell">{{ __('hira.label_hira_id') }}</td>
                 <td class="value-cell">{{ $hiraData->hirarc_unique_id }}</td>
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('common.reporter_name') }}/td>
                 <td class="value-cell">{{ getUsername($hiraData->reporter_id) }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Reporter's Designation</td>
+                <td class="label-cell">{{ __('common.reporter_dis') }}</td>
                 <td class="value-cell">{{ getUserdesignation($hiraData->reporter_designation) }}</td>
-                <td class="label-cell">Reported Date and Time</td>
+                <td class="label-cell">{{ __('common.date_time') }}</td>
                 <td class="value-cell">{{ Displaydatetimeformat($hiraData->reported_datetime) }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Company</td>
+                <td class="label-cell">{{ __('common.company_name') }}</td>
                 <td class="value-cell">
                     {{ getCompanyname(isset($hiraData->fk_company_id) ? $hiraData->fk_company_id : '-') }}</td>
-                <td class="label-cell">Location Name</td>
+                <td class="label-cell">{{ __('common.loc_name') }}</td>
                 <td class="value-cell">
                     {{ getLocationname(isset($hiraData->fk_location_id) ? $hiraData->fk_location_id : '-') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Unit Name</td>
+                <td class="label-cell">{{ __('common.unit_name') }}</td>
                 <td class="value-cell">{{ getUnitname(isset($hiraData->fk_unit_id) ? $hiraData->fk_unit_id : '-') }}</td>
-                <td class="label-cell">Department Name</td>
+                <td class="label-cell">{{ __('common.dept_name') }}</td>
                 <td class="value-cell">
                     {{ getDepartment(isset($hiraData->fk_department_id) ? $hiraData->fk_department_id : '-') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Project</td>
+                <td class="label-cell">{{ __('common.project_name') }}</td>
                 <td class="value-cell">
                     {{ getProjectname(isset($hiraData->fk_project_id) ? $hiraData->fk_project_id : '-') }}</td>
-                <td class="label-cell">Doc No</td>
+                <td class="label-cell">{{ __('hira.label_doc_no') }}</td>
                 <td class="value-cell">{{ $hiraData->hira_no }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Review By</td>
+                <td class="label-cell">{{ __('hira.label_review_by') }}</td>
                 <td class="value-cell">{{ getUsername($hiraData->review_by) }}</td>
-                <td class="label-cell">Activity Details</td>
+                <td class="label-cell">{{ __('hira.label_activity_details') }}</td>
                 <td class="full-value-cell" colspan="3">{!! $hiraData->activity_details !!}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Issue No</td>
+                <td class="label-cell">{{ __('hira.label_issue_no') }}</td>
                 <td class="value-cell">{{ $hiraData->hira_issue_no }}</td>
-                <td class="label-cell">Issue Date</td>
+                <td class="label-cell">{{ __('hira.label_issue_date') }}</td>
                 <td class="full-value-cell">
                     {{ $hiraData->hira_issue_date ? Displaydateformat($hiraData->hira_issue_date) : '' }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Revision No</td>
+                <td class="label-cell">{{ __('hira.label_revision_no') }}</td>
                 <td class="value-cell">{{ $hiraData->hira_issue_no }}</td>
-                <td class="label-cell">Revision Date</td>
+                <td class="label-cell">{{ __('hira.label_revision_date') }}</td>
                 <td class="full-value-cell">
                     {{ $hiraData->hira_revision_date ? Displaydateformat($hiraData->hira_revision_date) : '' }}</td>
             </tr>
@@ -231,24 +231,24 @@
 
         <table class="risk-table" style="margin-top:15px;">
             <tr>
-                <td colspan="13" class="section-header">Risk Details</td>
+                <td colspan="13" class="section-header">{{ __('hira.risk_details') }}</td>
             </tr>
 
             <thead class="risk-head">
                 <tr>
-                    <th style="width:60px;">HIRA No</th>
-                    <th style="width:85px;">Department</th>
-                    <th style="width:120px;">Activity</th>
-                    <th style="width:120px;">Hazard</th>
-                    <th class="risk-small">S</th>
-                    <th class="risk-small">L</th>
-                    <th class="risk-small">RR</th>
-                    <th style="width:95px;">Risk Level</th>
-                    <th style="width:120px;">Latest Action</th>
-                    <th style="width:120px;">Required Action</th>
-                    <th style="width:70px;">Status</th>
-                    <th style="width:110px;">Recommendation (ATAR)</th>
-                    <th style="width:75px;">Send to ATAR</th>
+                    <th style="width:60px;">{{ __('hira.label_hira_id') }}</th>
+                    <th style="width:85px;">{{ __('common.dept_name') }}</th>
+                    <th style="width:120px;">{{ __('hira.val_activity_required') }}</th>
+                    <th style="width:120px;">{{ __('hira.label_hazard') }}</th>
+                    <th class="risk-small">{{ __('hira.abbr_severity') }}</th>
+                    <th class="risk-small">{{ __('hira.abbr_likelihood') }}</th>
+                    <th class="risk-small">{{ __('hira.abbr_risk_rate') }}</th>
+                    <th style="width:95px;">{{ __('hira.label_risk_level') }}</th>
+                    <th style="width:120px;">{{ __('hira.label_latest_action') }}</th>
+                    <th style="width:120px;">{{ __('hira.label_required_action') }}</th>
+                    <th style="width:70px;">{{ __('common.status') }}</th>
+                    <th style="width:110px;">{{ __('hira.label_recommendation_atar') }}</th>
+                    <th style="width:75px;">{{ __('hira.label_send_to_atar') }}</th>
                 </tr>
             </thead>
 
@@ -336,7 +336,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="13" style="text-align:center;">No risk records found.</td>
+                        <td colspan="13" style="text-align:center;">{{ __('hira.no_risk_records_found') }}</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -348,7 +348,7 @@
             <table class="info-table" style="margin-top:15px;">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Plant Head Approval
+                        {{ __('hira.reviewer_approval_details') }}
                     </td>
                 </tr>
 
@@ -360,38 +360,38 @@
                     @endif
 
                     <tr>
-                        <td class="label-cell">Approved/Rejected By</td>
+                        <td class="label-cell">{{ __('hira.label_approved_rejected_by') }}</td>
                         <td class="value-cell">{{ getUsername($approval->exec_login_id) }}</td>
-                        <td class="label-cell">Approved/Reject Role By</td>
+                        <td class="label-cell">{{ __('hira.label_approved_reject_role_by') }}</td>
                         <td class="value-cell">{{ getRoleName($approval->exec_role_id) }}</td>
                     </tr>
 
                     <tr>
-                        <td class="label-cell">Approved/Reject Designation By</td>
+                        <td class="label-cell">{{ __('hira.label_approved_reject_designation_by') }}</td>
                         <td class="value-cell">{{ getUserdesignation($approval->exec_des_id) }}</td>
-                        <td class="label-cell">Approved/Rejected Date & Time</td>
+                        <td class="label-cell">{{ __('hira.label_approved_rejected_date_time') }}</td>
                         <td class="value-cell">{{ Displaydatetimeformat($approval->exec_report_dt) }}</td>
                     </tr>
                     <tr>
-                        <td class="label-cell">Status</td>
+                        <td class="label-cell">{{ __('common.status') }}</td>
                         <td class="value-cell" colspan="3">
                             @if ($approval->hir_type_id == 2)
-                                <span class="status-approved">Approved</span>
+                                <span class="status-approved">{{ __('common.approved') }}</span>
                             @else
-                                <span class="status-rejected">Rejected</span>
+                                <span class="status-rejected">{{ __('common.rejected') }}</span>
                             @endif
                         </td>
                     </tr>
                     @if ($approval->hir_type_id == 3)
                         <tr>
-                            <td class="label-cell">Rejected for Reason</td>
+                            <td class="label-cell">{{ __('common.rej_for_res') }}</td>
                             <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
                         </tr>
                     @endif
 
                     @if ($approval->hir_type_id == 2)
                         <tr>
-                            <td class="label-cell">Approved Reason</td>
+                            <td class="label-cell">{{ __('common.app_res') }}</td>
                             <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
                         </tr>
                     @endif
@@ -405,7 +405,7 @@
             <table class="info-table" style="margin-top:15px;">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Final Approval Details
+                        {{ __('hira.final_approval_details') }}
                     </td>
                 </tr>
 
@@ -417,38 +417,38 @@
                     @endif
 
                     <tr>
-                        <td class="label-cell">Approved/Rejected By</td>
+                        <td class="label-cell">{{ __('hira.label_approved_rejected_by') }}</td>
                         <td class="value-cell">{{ getUsername($approval->exec_login_id) }}</td>
-                        <td class="label-cell">Approved/Reject Role By</td>
+                        <td class="label-cell">{{ __('hira.label_approved_reject_role_by') }}</td>
                         <td class="value-cell">{{ getRoleName($approval->exec_role_id) }}</td>
                     </tr>
 
                     <tr>
-                        <td class="label-cell">Approved/Reject Designation By</td>
+                        <td class="label-cell">{{ __('hira.label_approved_reject_designation_by') }}</td>
                         <td class="value-cell">{{ getUserdesignation($approval->exec_des_id) }}</td>
-                        <td class="label-cell">Approved/Rejected Date & Time</td>
+                        <td class="label-cell">{{ __('hira.label_approved_rejected_date_time') }}</td>
                         <td class="value-cell">{{ Displaydatetimeformat($approval->exec_report_dt) }}</td>
                     </tr>
                     <tr>
-                        <td class="label-cell">Status</td>
+                        <td class="label-cell">{{ __('common.status') }}</td>
                         <td class="value-cell" colspan="3">
                             @if ($approval->hir_type_id == 4)
-                                <span class="status-approved">Approved</span>
+                                <span class="status-approved">{{ __('common.approved') }}</span>
                             @else
-                                <span class="status-rejected">Rejected</span>
+                                <span class="status-rejected">{{ __('common.rejected') }}</span>
                             @endif
                         </td>
                     </tr>
                     @if ($approval->hir_type_id == 5)
                         <tr>
-                            <td class="label-cell">Rejected for Reason</td>
+                            <td class="label-cell">{{ __('common.rej_for_res') }}</td>
                             <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
                         </tr>
                     @endif
 
                     @if ($approval->hir_type_id == 4)
                         <tr>
-                            <td class="label-cell">Approved Reason</td>
+                            <td class="label-cell">{{ __('common.app_res') }}</td>
                             <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
                         </tr>
                     @endif

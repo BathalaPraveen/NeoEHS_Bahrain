@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'HIRA Add')
+@section('title', __('hira.hira_form_add'))
 @section('pageurl', admin_url('hira/list'))
 @section('content')
     <style>
@@ -79,9 +79,9 @@ html, body {
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">HIRA</li>
-                        <li class="breadcrumb-item" aria-current="page">HIRA Form</li>
-                        <li class="breadcrumb-item active" aria-current="page">HIRA Form Add</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('hira.hira_breadcrumb') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('hira.hira_form') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('hira.hira_form_add') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -96,7 +96,7 @@ html, body {
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">HIRA Form Add</h5>
+                                        <h5 class="card-title">{{ __('hira.hira_form_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('hira/list') }}"></x-button-back>
@@ -110,22 +110,23 @@ html, body {
 
                                 <div class="p-4 border rounded">
                                     <div class="row g-3">
-                                        <div class="container-bg">
-                                            <h5>HSE Observer Details</h5>
-                                        </div>
+
+                                         <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('hira.hse_observer_details') }}</label>
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">HSE Observer</label>
+                                            <label class="form-label">{{ __('hira.label_hse_observer') }}</label>
                                             <input type="text" readonly name="reporter" id='reporter' class="form-control" value="{{ $username }}">
                                         </div>
 
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Reporter ID </label>
+                                            <label class="form-label">{{ __('hira.label_reporter_id') }}</label>
                                             <input type="text" readonly name="reporter_id" id='reporter_id' class="form-control" value="{{ $user_id }}">
                                         </div>
 
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Role ID </label>
+                                            <label class="form-label">{{ __('hira.label_role_id') }}</label>
                                             <input type="text" readonly name="reporter_role_id" id='obs_reporter_id' class="form-control" value="{{ $user->role }}">
                                         </div>
 
@@ -135,20 +136,20 @@ html, body {
                                         </div>
 
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Position ID </label>
+                                            <label class="form-label">{{ __('hira.label_position_id') }}</label>
                                             <input type="text" readonly name="user_desgination_id" id='user_desgination_id' class="form-control" value="{{ $user->designation_id }}">
                                         </div>
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reported Date and Time</label>
+                                            <label class="form-label">{{ __('common.created_date_time') }}</label>
                                             <input type="text" readonly name="report_datetime" id='report_datetime' class="form-control" value="{{ Displaydatetimeformat($currentDateTime) }}">
                                         </div>
                                     </div>
 
                                     <div class="row g-3" style="padding-top: 50px;">
-                                        <div class="container-bg">
-                                            <h5>Operating Management Details</h5>
-                                        </div>
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('common.operating_management_details') }}</label>
 
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.company_name') }}</label>
@@ -186,9 +187,9 @@ html, body {
                                         </div>
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Project</label>
+                                            <label class="form-label require">{{ __('common.project_name') }}</label>
                                             <select name="fk_project_id" id="fk_project_id" class="form-control select2" style="width: 100%">
-                                                <option value="">Select Project</option>
+                                                <option value="">{{ __('common.select_proj') }}</option>
                                                 @foreach ($ProjectList as $project)
                                                     <option value="{{ encryptId($project->id) }}">{{ $project->project_name }}</option>
                                                 @endforeach
@@ -198,24 +199,24 @@ html, body {
 
                                     <div class="row g-3 pt-4">
                                         <!-- Section Header -->
-                                        <div class="col-12">
-                                            <div class="container-bg mb-2">
-                                                <h5 class="mb-0">HIRA</h5>
-                                            </div>
-                                        </div>
+                                      
+                                          <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('hira.hira_breadcrumb') }}</label>
+
 
                                         <!-- Doc No -->
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Doc No</label>
+                                            <label class="form-label require">{{ __('hira.label_doc_no') }}</label>
                                             <input type="text" name="doc_no" id="doc_no" class="form-control">
                                             <span class="text-danger small"></span>
                                         </div>
 
                                         <!-- Review By -->
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Review By</label>
+                                            <label class="form-label require">{{ __('hira.label_review_by') }}</label>
                                             <select name="review_by" id="review_by" class="form-control select2" style="width:100%">
-                                                <option value="">Select Employee</option>
+                                                <option value="">{{ __('common.select_emp') }}</option>
                                             </select>
                                             <span class="text-danger review_by_error small"></span>
                                         </div>
@@ -225,35 +226,35 @@ html, body {
 
                                         <!-- Activity Details (Full Width) -->
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label require">Activity Details</label>
+                                            <label class="form-label require">{{ __('hira.label_activity_details') }}</label>
                                             <textarea name="activity_details" id="activity_details" class="form-control" rows="3"></textarea>
                                             <span class="text-danger small"></span>
                                         </div>
 
                                         <!-- Issue No -->
                                         <div class="col-md-3 form-input">
-                                            <label class="form-label require">Issue No</label>
+                                            <label class="form-label require">{{ __('hira.label_issue_no') }}</label>
                                             <input type="text" name="issue_no" id="issue_no" class="form-control">
                                             <span class="text-danger small"></span>
                                         </div>
 
                                         <!-- Issue Date -->
                                         <div class="col-md-3 form-input">
-                                            <label class="form-label require">Issue Date</label>
+                                            <label class="form-label require">{{ __('hira.label_issue_date') }}</label>
                                             <input type="text" name="issue_date" id="issue_date" class="form-control">
                                             <span class="text-danger small"></span>
                                         </div>
 
                                         <!-- Revision No -->
                                         <div class="col-md-3 form-input">
-                                            <label class="form-label require">Revision No</label>
+                                            <label class="form-label require">{{ __('hira.label_revision_no') }}</label>
                                             <input type="text" name="revision_no" id="revision_no" class="form-control">
                                             <span class="text-danger small"></span>
                                         </div>
 
                                         <!-- Revision Date -->
                                         <div class="col-md-3 form-input">
-                                            <label class="form-label require">Revision Date</label>
+                                            <label class="form-label require">{{ __('hira.label_revision_date') }}</label>
                                             <input type="text" name="revision_date" id="revision_date" class="form-control">
                                             <span class="text-danger small"></span>
                                         </div>
@@ -262,20 +263,20 @@ html, body {
                                             <table class="table table-bordered table-nowrap" id="risk_table">
                                                 <thead class="table-light">
                                                     <tr>
-                                                        <th>HIRA No</th>
-                                                        <th>Department</th>
-                                                        <th>Activity / Product / Services</th>
-                                                        <th>Hazard</th>
-                                                        <th>(S)</th>
-                                                        <th>(L)</th>
-                                                        <th>(RR)</th>
-                                                        <th>Risk Level</th>
-                                                        <th>Latest Action Details</th>
-                                                        <th>Required Action</th>
-                                                        <th>Status</th>
-                                                        <th>Recommendation (ATAR)</th>
-                                                        <th>Send to ATAR</th>
-                                                        <th>Action</th>
+                                                        <th>{{ __('hira.label_hira_id') }}</th>
+                                                        <th>{{ __('common.dept_name') }}</th>
+                                                        <th>{{ __('hira.label_activity_details') }}</th>
+                                                        <th>{{ __('hira.label_hazard') }}</th>
+                                                        <th>({{ __('hira.abbr_severity') }})</th>
+                                                        <th>({{ __('hira.abbr_likelihood') }})</th>
+                                                        <th>({{ __('hira.abbr_risk_rate') }})</th>
+                                                        <th>{{ __('hira.label_risk_level') }}</th>
+                                                        <th>{{ __('hira.label_latest_action') }}</th>
+                                                        <th>{{ __('hira.label_required_action') }}</th>
+                                                        <th>{{ __('common.status') }}</th>
+                                                        <th>{{ __('hira.label_recommendation_atar') }}</th>
+                                                        <th>{{ __('hira.label_send_to_atar') }}</th>
+                                                        <th>{{ __('common.action') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="risk_body">
@@ -288,7 +289,7 @@ html, body {
                                                         <td style="width:170px">
                                                             <input type="hidden" name="risk[0][department_old]" id="dept_old_0" value="">
                                                             <select name="risk[0][department]" id="dept_0" class="form-control select2 specificDepartment_Risk">
-                                                                <option value="">Select Department</option>
+                                                                <option value="">{{ __('common.select_dept') }}</option>
                                                             </select>
                                                         </td>
 
@@ -363,7 +364,7 @@ html, body {
                                                                     <option value="{{ $k }}">{{ $vr }}</option>
                                                                 @endforeach
                                                             </select>
-                                                            <input type="text" name="risk[0][rec_yes_text]" class="form-control mt-1 rec-yes-text" id="rec_yes_0" placeholder="Enter Recommendation" style="display:none;">
+                                                            <input type="text" name="risk[0][rec_yes_text]" class="form-control mt-1 rec-yes-text" id="rec_yes_0" placeholder="{{ __('hira.placeholder_recommendation') }}" style="display:none;">
                                                         </td>
 
                                                        <td style="width:100px">
@@ -383,7 +384,7 @@ html, body {
                                         </div>
 
                                         <div class="text-end mt-3">
-                                            <button type="button" class="btn btn-secondary" onclick="add_more()">+ Add Row</button>
+                                            <button type="button" class="btn btn-secondary" onclick="add_more()">{{ __('hira.btn_add_row') }}</button>
                                         </div>
                                     </div>
                                 </div>
@@ -417,7 +418,7 @@ html, body {
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -426,11 +427,11 @@ html, body {
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert(__('common.er_fet_loc'));
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -442,7 +443,7 @@ html, body {
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -450,11 +451,11 @@ html, body {
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert(__('common.er_fet_unit'));
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -467,7 +468,7 @@ html, body {
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -476,11 +477,11 @@ html, body {
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert(__('common.er_fet_dep'));
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -495,7 +496,7 @@ html, body {
                     dataType: 'json',
                     success: function(data) {
                         $('#review_by').empty().append(
-                            '<option value="">Select Reviewer</option>');
+                            '<option value="">{{ __('hira.select_reviewer') }}</option>');
                         $.each(data, function(key, value) {
                             $('#review_by').append('<option value="' + value.user_id + '">' +
                                 value.emp_name + '</option>');
@@ -503,11 +504,11 @@ html, body {
                         $('#review_by').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert(__('common.er_fet_dep'));
                     }
                 });
             } else {
-                $('#review_by').empty().append('<option value="">Select Reviewer</option>');
+                $('#review_by').empty().append('<option value="">{{ __('hira.select_reviewer') }}</option>');
                 $('#review_by').trigger('change.');
             }
         });
@@ -567,19 +568,19 @@ html, body {
                 };
                 const messages = {
                     cont_company: {
-                        required: "Select Company"
+                        required: "{{ __('hira.val_select_company') }}"
                     },
                     cont_location: {
-                        required: "Select Location"
+                        required: "{{ __('common.select_loc') }}"
                     },
                     cont_unit: {
-                        required: "Select Unit"
+                        required: "{{ __('common.select_unit') }}"
                     },
                     cont_dept: {
-                        required: "Select Department"
+                        required: "{{ __('common.select_dept') }}"
                     },
                     fk_project_id: {
-                        required: "Select Project"
+                        required: "{{ __('common.select_proj') }}"
                     },
                 };
                 if (!isDraft) {
@@ -629,33 +630,33 @@ html, body {
                     });
                     Object.assign(messages, {
                         doc_no: {
-                            required: "Doc No is Required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 25 characters allowed"
+                            required: "{{ __('hira.val_doc_no_required') }}",
+                            minlength: "{{ __('hira.val_min_3_chars') }}",
+                            maxlength: "{{ __('hira.val_max_25_chars') }}"
                         },
                         review_by: {
-                            required: "Review By is Required"
+                            required: "{{ __('hira.val_review_by_required') }}"
                         },
                         activity_details: {
-                            required: "Activity Details is Required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 255 characters allowed"
+                            required: "{{ __('hira.val_activity_details_required') }}",
+                            minlength: "{{ __('hira.val_min_3_chars') }}",
+                            maxlength: "{{ __('hira.val_max_255_chars') }}"
                         },
                         issue_no: {
-                            required: "Issue No is Required",
-                             minlength: "Minimum  characters required",
-                            maxlength: "Maximum 25 characters allowed"
+                            required: "{{ __('hira.val_issue_no_required') }}",
+                             minlength: "{{ __('hira.val_min_chars_required') }}",
+                            maxlength: "{{ __('hira.val_max_25_chars') }}"
                         },
                         issue_date: {
-                            required: "Issue Date required"
+                            required: "{{ __('hira.val_issue_date_required') }}"
                         },
                         revision_no: {
-                            required: "Revision No is Reqiured",
-                             minlength: "Minimum 1 characters required",
-                            maxlength: "Maximum 25 characters allowed"
+                            required: "{{ __('hira.val_revision_no_required') }}",
+                             minlength: "{{ __('hira.val_min_1_chars') }}",
+                            maxlength: "{{ __('hira.val_max_25_chars') }}"
                         },
                         revision_date: {
-                            required: "Revision Date is Required"
+                            required: "{{ __('hira.val_revision_date_required') }}"
                         }
                     });
                 }
@@ -711,12 +712,12 @@ html, body {
                     },
                     invalidHandler: function() {
                         if (!isDraft) {
-                            validateFieldGroup('.useeafterfix', 'Image is required');
+                            validateFieldGroup('.useeafterfix', "{{ __('hira.val_image_required') }}");
                         }
                     },
                     submitHandler: function(form) {
                         if (!isDraft) {
-                            const fileValid = validateFieldGroup('.useeafterfix', 'Image is required');
+                            const fileValid = validateFieldGroup('.useeafterfix', "{{ __('hira.val_image_required') }}");
                             if (!fileValid) return false;
                         }
 
@@ -783,7 +784,7 @@ html, body {
                 maxlength: 25,
                 normalizer: trimValue,
                 messages: {
-                    required: "HIRA No required"
+                    required: "{{ __('hira.val_hira_no_required') }}"
                 }
             });
 
@@ -793,7 +794,7 @@ html, body {
                 maxlength: 25,
                 normalizer: trimValue,
                 messages: {
-                    required: "Activity required"
+                    required: "{{ __('hira.val_activity_required') }}"
                 }
             });
 
@@ -808,19 +809,19 @@ html, body {
                     return $.trim(value);
                 },
                 messages: {
-                    required: "Hazard required",
-                    minlength: "Minimum 3 characters required",
-                    maxlength: "Maximum 25 characters allowed"
+                    required: "{{ __('hira.val_hazard_required') }}",
+                    minlength: "{{ __('hira.val_min_3_chars') }}",
+                    maxlength: "{{ __('hira.val_max_25_chars') }}"
                 }
             });
 
             // selects
-            $(`[name="risk[${i}][department]"]`).rules("add", reqMsg("Select Department"));
-            $(`[name="risk[${i}][severity]"]`).rules("add", reqMsg("Select Severity"));
-            $(`[name="risk[${i}][likelihood]"]`).rules("add", reqMsg("Select Likelihood"));
-            $(`[name="risk[${i}][status]"]`).rules("add", reqMsg("Select Status"));
-            $(`[name="risk[${i}][recommendation]"]`).rules("add", reqMsg("Select Recommendation"));
-            $(`[name="risk[${i}][send_to_atar]"]`).rules("add", reqMsg("Select Send to ATAR"));
+            $(`[name="risk[${i}][department]"]`).rules("add", reqMsg("{{ __('common.select_dept') }}"));
+            $(`[name="risk[${i}][severity]"]`).rules("add", reqMsg("{{ __('hira.val_select_severity') }}"));
+            $(`[name="risk[${i}][likelihood]"]`).rules("add", reqMsg("{{ __('hira.val_select_likelihood') }}"));
+            $(`[name="risk[${i}][status]"]`).rules("add", reqMsg("{{ __('common.select_status') }}"));
+            $(`[name="risk[${i}][recommendation]"]`).rules("add", reqMsg("{{ __('hira.val_select_recommendation') }}"));
+            $(`[name="risk[${i}][send_to_atar]"]`).rules("add", reqMsg("{{ __('hira.val_select_send_to_atar') }}"));
 
             // at least one latest_action and required_action
             $(`#latest_action_block_${i} input[name="risk[${i}][latest_action][]"]:last`).rules("add", {
@@ -831,9 +832,9 @@ html, body {
                     return $.trim(value);
                 },
                 messages: {
-                    required: "Latest Action required",
-                    minlength: "Minimum 3 characters required",
-                    maxlength: "Maximum 25 characters allowed"
+                    required: "{{ __('hira.val_latest_action_required') }}",
+                    minlength: "{{ __('hira.val_min_3_chars') }}",
+                    maxlength: "{{ __('hira.val_max_25_chars') }}"
                 }
             });
              $(`[name="risk[${i}][rec_yes_text]"]`).rules("add", {
@@ -846,9 +847,9 @@ html, body {
                     return $.trim(value);
                 },
                 messages: {
-                    required: "Recommendation is required",
-                    minlength: "Minimum 3 characters required",
-                    maxlength: "Maximum 255 characters allowed"
+                    required: "{{ __('hira.val_recommendation_required') }}",
+                    minlength: "{{ __('hira.val_min_3_chars') }}",
+                    maxlength: "{{ __('hira.val_max_255_chars') }}"
                 }
             });
             $(`#required_action_block_${i} input[name="risk[${i}][required_action][]"]:last`).rules("add", {
@@ -859,9 +860,9 @@ html, body {
                     return $.trim(value);
                 },
                 messages: {
-                    required: "Required Action required",
-                    minlength: "Minimum 3 characters required",
-                    maxlength: "Maximum 25 characters allowed"
+                    required: "{{ __('hira.val_required_action_required') }}",
+                    minlength: "{{ __('hira.val_min_3_chars') }}",
+                    maxlength: "{{ __('hira.val_max_25_chars') }}"
                 }
             });
         }
@@ -893,7 +894,7 @@ html, body {
     let departmentId = $(this).val();
 
     if (!departmentId) {
-        deptOptionsHtml = '<option value="">Select Department</option>';
+        deptOptionsHtml = '<option value="">{{ __('common.select_dept') }}</option>';
 
         $('.specificDepartment_Risk').each(function () {
             let select = $(this);
@@ -916,7 +917,7 @@ html, body {
 
         success: function (data) {
 
-            deptOptionsHtml = '<option value="">Select Department</option>';
+            deptOptionsHtml = '<option value="">{{ __('common.select_dept') }}</option>';
             $.each(data, function (i, v) {
                 deptOptionsHtml += `<option value="${v.id}">${v.name}</option>`;
             });
@@ -947,7 +948,7 @@ html, body {
         },
 
         error: function () {
-            alert('Error fetching Department');
+            alert(__('common.er_fet_dep'));
         }
     });
 });
@@ -968,7 +969,7 @@ html, body {
             <td>
                 <select name="risk[${i}][department]" id="dept_${i}"
                 class="form-control select2 specificDepartment_Risk">
-                <option value="">Select Department</option>
+                <option value="">{{ __('common.select_dept') }}</option>
                 </select>
                 <input type="hidden" name="risk[${i}][department_old]" id="dept_old_${i}">
             </td>
@@ -1033,7 +1034,7 @@ html, body {
                 @endforeach
                 </select>
                 <input type="text" name="risk[${i}][rec_yes_text]" class="form-control mt-1 rec-yes-text"
-                id="rec_yes_${i}" placeholder="Enter Recommendation" style="display:none;">
+                id="rec_yes_${i}" placeholder="{{ __('hira.placeholder_recommendation') }}" style="display:none;">
             </td>
             <td style="width:100px">
                 <select name="risk[${i}][status]" class="form-control select2">
@@ -1099,7 +1100,7 @@ html, body {
             $(`#hazard_block_${i} input[name="risk[${i}][hazard][]"]:last`).rules("add", {
                 required: true,
                 messages: {
-                    required: "Hazard required"
+                    required: "{{ __('hira.val_hazard_required') }}"
                 }
             });
         }
@@ -1116,7 +1117,7 @@ html, body {
             $(`#latest_action_block_${i} input[name="risk[${i}][latest_action][]"]:last`).rules("add", {
                 required: true,
                 messages: {
-                    required: "Latest Action required"
+                    required: "{{ __('hira.val_latest_action_required') }}"
                 }
             });
         }
@@ -1133,7 +1134,7 @@ html, body {
             $(`#required_action_block_${i} input[name="risk[${i}][required_action][]"]:last`).rules("add", {
                 required: true,
                 messages: {
-                    required: "Required Action required"
+                    required: "{{ __('hira.val_required_action_required') }}"
                 }
             });
         }

@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Hira Management PDF')
+@section('title', __('hira.hira_management_pdf'))
 @section('pdf')
 @php
    $hira_status =  Hira_atar_status;

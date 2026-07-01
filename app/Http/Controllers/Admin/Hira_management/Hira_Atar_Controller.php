@@ -37,7 +37,7 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use App\Models\Admin\Employee;
+use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Hira_management\HiraEscalation_log;
 use App\Models\Admin\Hira_management\HiraAction_log;
 use App\Models\Admin\Hira_management\HiraApproval_log;
@@ -118,18 +118,18 @@ class Hira_Atar_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('hira_atar/view/' . encryptId($row->atar_auto_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('hira_atar/view/' . encryptId($row->atar_auto_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
 
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->atar_auto_id) . '" data-login_id="' . encryptId($row->atar_auto_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->atar_auto_id) . '" data-login_id="' . encryptId($row->atar_auto_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
                             if (CheckUserPermission('export')) {
-                                $btn .= ' <a href="' . admin_url('hira_atar/pdf/' . encryptId($row->atar_auto_id)) . '" class="" title="PDF">
+                                $btn .= ' <a href="' . admin_url('hira_atar/pdf/' . encryptId($row->atar_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             }
@@ -143,7 +143,7 @@ class Hira_Atar_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -157,8 +157,8 @@ class Hira_Atar_Controller extends Controller
         $Hira_atar_status  = Hira_atar_status;
 
         $main_status = [
-            '0' => 'Open',
-            '1' => 'Closed',
+            '0' => __('common.open'),
+            '1' => __('common.closed'),
         ];
 
         $data = array(
@@ -245,9 +245,9 @@ public function view(Request $request)
         try {
             $id = decryptId($request->id);
             $this->Hira_atar_flow->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'HIRA ATAR deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('common.deleted_success_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -259,19 +259,19 @@ public function view(Request $request)
             // dd($allData);
             $Hira_atar_status = Hira_atar_status;
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'HIRA Atar ID',
+                __('hira.hira_atar_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Responsible Person',
-                'Target Date',
-                'Reported Date & Time',
-                'Status',
+                __('common.res_person'),
+                __('common.target_date'),
+                __('common.reported_date_time'),
+                __('common.status'),
             ];
 
             $i = 1;
@@ -291,7 +291,7 @@ public function view(Request $request)
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('hira_atar_details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('hira.atar_list') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -306,24 +306,24 @@ public function view(Request $request)
         try {
             $allData = $this->Hira_atar_flow->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'HIRA Atar ID',
+                __('hira.hira_atar_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Responsible Person',
-                'Target Date',
-                'Reported Date & Time',
-                'Status',
+                __('common.res_person'),
+                __('common.target_date'),
+                __('common.reported_date_time'),
+                __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "HIRA ATAR Details",
+                'pagetitle' => __('hira.hira_atar_details'),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -334,13 +334,13 @@ public function view(Request $request)
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.hira_management.atar_import_pdf', $data);
             $html = $view->render();
             // dd($html);
             $mpdf->WriteHTML($html);
-            $filename = "Hira_Atar_Details.pdf";
+            $filename = __('hira.hira_atar_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -355,7 +355,7 @@ public function view(Request $request)
                 'assigner_desc' => 'required|string|max:255',
             ];
             $messages = [
-                'assigner_desc.required' => 'Remarks is required.',
+                'assigner_desc.required' => __('hira.val_remarks_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -389,8 +389,8 @@ public function view(Request $request)
             $appStatus = (int) ($details['atar_app_status'] ?? 0);
 
             if ($appStatus === 9) {
-                $message = 'ATAR Closed';
-                $notifText = 'ATAR has been Closed';
+                $message = __('common.closed');
+                $notifText = __('common.closed');
 
 
 
@@ -409,8 +409,8 @@ public function view(Request $request)
                 Mail::to($officer_email)->queue(new AtarStatusEmail($details, 'Closed', $notifText));
 
             } elseif ($appStatus === 2) {
-                $message = 'ATAR Marked as Irrelevant';
-                $notifText = 'ATAR has been marked as Irrelevant';
+                $message = __('hira.atar_marked_irrelevant');
+                $notifText = __('hira.atar_marked_irrelevant');
 
                 $verifier = $this->getHiraVerifier($details['atar_company_id']);
 
@@ -427,11 +427,12 @@ public function view(Request $request)
                 Mail::to($officer_email)->queue(new AtarStatusEmail($details, 'Closed', $notifText));
             }
             else {
-                    $message = 'Activity of the CA has been assigned';
-                    $notifText = getUsername($details['atar_hsse_id'])
-                        . ' has been assigned CA to ' . getUsername($details['atar_assign_unit_id'])
-                        . ' and Target Date to complete CA '
-                        . Displaydatetimeformat($details['atar_assign_target_date']);
+                    $message = __('hira.activity_ca_assigned');
+                    $notifText = __('hira.activity_ca_assigned_message', [
+                        'assigner' => getUsername($details['atar_hsse_id']),
+                        'assignee' => getUsername($details['atar_assign_unit_id']),
+                        'date' => Displaydatetimeformat($details['atar_assign_target_date']),
+                        ]);
 
                     $assignedUsers = $details['atar_assign_unit_id'] ?? null;
 
@@ -457,15 +458,15 @@ public function view(Request $request)
                     'updated_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('hira.something_went_wrong_retry'));
             }
             return redirect(admin_url('hira_atar/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('hira.something_went_wrong_retry'));
             return redirect(admin_url('hira_atar/list'));
         }
     }
@@ -479,7 +480,7 @@ public function view(Request $request)
                 'atar_assigner_desc' => 'required',
             ];
             $messages = [
-                'atar_assigner_desc.required' => 'Description is required.',
+                'atar_assigner_desc.required' => __('hira.val_description_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -540,7 +541,7 @@ public function view(Request $request)
             Mail::to($officer_email)->queue(new AtarCaEmail($details));
 
             // Notification
-            $message = 'Waiting for Verifier approve';
+            $message = __('hira.approved_waiting_verifier');
              $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -548,8 +549,11 @@ public function view(Request $request)
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
-                    'message' => getUsername($details['atar_hsse_id']) . ' has been assigned CA to ' . getUsername($details['atar_assign_unit_id']) . ' and Target Date to complete CA  ' .
-                        Displaydatetimeformat($details['atar_assign_target_date']) . ' Verifier has been waiting to approve',
+                    'message' => __('hira.verifier_waiting_message', [
+                            'assigner' => getUsername($details['atar_hsse_id']),
+                            'assignee' => getUsername($details['atar_assign_unit_id']),
+                            'date' => Displaydatetimeformat($details['atar_assign_target_date']),
+                        ]),
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
@@ -562,12 +566,12 @@ public function view(Request $request)
 
             notificationSave($notificationData);
 
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('hira_atar/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in saveCADetails: ' . $ex->getMessage());
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('hira.something_went_wrong_retry_later'));
             return redirect(admin_url('hira_atar/list'));
         }
     }
@@ -613,7 +617,7 @@ public function view(Request $request)
                 'atar_assign_hsse_desc' => 'required',
             ];
             $messages = [
-                'atar_assign_hsse_desc.required' => 'Description is required.',
+                'atar_assign_hsse_desc.required' => __('hira.val_description_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -654,18 +658,22 @@ public function view(Request $request)
                     $reviewer = $details['review_by'];
 
                     $assignedUsers = array_unique(array_filter(array_merge((array) $details['atar_reporter_id'],(array) $reviewer)));
-                    $message = '"Approved" the action item and "Closed" the Hira Atar';
+                    $message = __('hira.approved_hira_completed');
                 } else {
                     $assignedUsers = array($details['atar_assign_unit_id']);
-                    $message = '"ATAR Has Rejected"';
+                    $message = __('hira.reviewer_rejected_hira');
                 }
                 $img = asset('assets/images/notifcation.png');
                 if ($details['atar_app_status'] == 3) {
-                    $notificationMessage = getUsername($approvaldata->fk_uh_login_id) . ' has been Approved ATAR and Approved Date and Time :' .
-                        Displaydatetimeformat($approvaldata->created_at);
+                    $notificationMessage = __('hira.atar_approved_message', [
+                            'user' => getUsername($approvaldata->fk_uh_login_id),
+                            'date' => Displaydatetimeformat($approvaldata->created_at),
+                        ]);
                 } else {
-                    $notificationMessage = getUsername($approvaldata->fk_uh_login_id) . ' has been Rejected ATAR and Rejected Date and Time :' .
-                        Displaydatetimeformat($approvaldata->created_at);
+                    $notificationMessage = __('hira.atar_rejected_message', [
+                        'user' => getUsername($approvaldata->fk_uh_login_id),
+                        'date' => Displaydatetimeformat($approvaldata->created_at),
+                    ]);
                 }
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new AtarApproval($details));
@@ -686,15 +694,15 @@ public function view(Request $request)
                 ];
                 notificationSave($notificationData);
 
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('hira.something_went_wrong_retry'));
             }
             return redirect(admin_url('hira_atar/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('hira.something_went_wrong_retry'));
             return redirect(admin_url('hira_atar/list'));
         }
     }
@@ -735,7 +743,7 @@ public function view(Request $request)
 
 
         $data = array(
-             'pagetitle' => "Hira Atar",
+             'pagetitle' => __('hira.hira_atar_details'),
             'atarData' => $atarData,
             'user_id' => $user_id,
             'employeeList' => $employeeList,
@@ -764,7 +772,7 @@ public function view(Request $request)
             $view = view('admin.hira_management.atar_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "hira_management.pdf";
+            $filename = __('hira.hira_management_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -816,7 +824,7 @@ public function view(Request $request)
                     // Send email
                     Mail::to($officer_email)->queue(new CronHirAtarEmail($taskDetails));
                     // Send notification
-                    $message = 'The HIRA ATAR is overdue. Please update the target date.';
+                    $message = __('hira.hira_atar_overdue_notification');
                     $img = url('public/assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
@@ -824,7 +832,11 @@ public function view(Request $request)
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title' => $message,
-                            'message' => 'An overdue HIRA ATAR reported by ' . getUsername($task['atar_reporter_id']) . ' was assigned to ' . getUsername($task['atar_assign_unit_id']) . '. The previous target date was ' . Displaydatetimeformat($task['target_date']) . '. Please update the target date and reassign the employee.',
+                            'message' => __('hira.hira_atar_overdue_notification', [
+                                    'reporter' => getUsername($task['atar_reporter_id']),
+                                    'assignee' => getUsername($task['atar_assign_unit_id']),
+                                    'date' => Displaydatetimeformat($task['target_date']),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -842,10 +854,10 @@ public function view(Request $request)
                     $taskdataupdate = $this->Hira_atar_flow->cronstatus($taskDetails);
                 }
             }
-            Session::flash('success', 'Overdue HIRA ATAR processed successfully!');
+            Session::flash('success', __('hira.overdue_atar_processed'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong. Please try again.');
+            Session::flash('error', __('hira.something_went_wrong_try_again'));
         }
         return redirect(admin_url('hira_atar/list'));
     }

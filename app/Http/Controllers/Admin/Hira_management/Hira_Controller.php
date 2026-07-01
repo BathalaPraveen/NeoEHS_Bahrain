@@ -33,7 +33,7 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use App\Models\Admin\Employee;
+use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Hira_management\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -108,20 +108,20 @@ class Hira_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('hira/view/' . encryptId($row->main_auto_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('hira/view/' . encryptId($row->main_auto_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('edit') && ($row->hirarc_flow_status != 2 && $row->hirarc_flow_status != 3 && $row->hirarc_flow_status != 4)) {
-                                $btn .= '<a href="' . admin_url('hira/edit/' . encryptId($row->main_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('hira/edit/' . encryptId($row->main_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->main_auto_id) . '" data-login_id="' . encryptId($row->main_auto_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->main_auto_id) . '" data-login_id="' . encryptId($row->main_auto_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
                             if (CheckUserPermission('export')) {
-                                $btn .= ' <a href="' . admin_url('hira/pdf/' . encryptId($row->main_auto_id)) . '" class="" title="PDF">
+                                $btn .= ' <a href="' . admin_url('hira/pdf/' . encryptId($row->main_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             }
@@ -136,7 +136,7 @@ class Hira_Controller extends Controller
                 } catch (Exception $ex) {
                     dd($ex);
                     report($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('hira.something_went_wrong_retry')], 406);
                 }
             }
         }
@@ -149,8 +149,8 @@ class Hira_Controller extends Controller
         $Hira_status  = Hira_status;
 
         $main_status = [
-            '0' => 'Open',
-            '1' => 'Closed',
+            '0' => __('common.open'),
+            '1' => __('common.closed'),
         ];
 
         $data = array(
@@ -161,7 +161,7 @@ class Hira_Controller extends Controller
             'ProjectList' => $ProjectList,
             'main_status' => $main_status,
 
-            // Dashboard Filter pass
+           // Dashboard Filter pass
 
             'month' => $request->get('month'),
             'hira_status' => $request->get('hira_status'),
@@ -202,11 +202,11 @@ class Hira_Controller extends Controller
 
 
 
-            $severity = ['' => 'Select Severity', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-            $likelihood = ['' => 'Select Likelihood', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-            $statusDatas = ['' => 'Select Status', '1' => 'Low', '2' => 'Moderate', '3' => 'High'];
-            $RecoCntrlDatas = ['' => 'Select Recommendation (ATAR)', '1' => ' N/A', '2' => 'Yes'];
-            $atarStatus = ['' => 'Select Status', '1' => 'Open', '2' => 'Closed'];
+            $severity = ['' => __('hira.label_select_severity'), '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
+            $likelihood = ['' => __('hira.label_select_likelihood'), '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
+             $statusDatas = ['' => __('hira.select_status'), '1'=>__('hira.status_low'), '2'=>__('hira.status_moderate'),'3'=>__('hira.status_high')];
+            $RecoCntrlDatas = [ '' => __('hira.select_recommendation_atar'), '1' => ' N/A', '2' => __('common.yes')];
+            $atarStatus = ['' => __('hira.select_status'), '1'=>__('common.open'), '2'=>__('common.closed')];
 
             $data = array(
                 'companyList' => $companyList,
@@ -218,18 +218,18 @@ class Hira_Controller extends Controller
                 'user' => $user,
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
-                'severity' => $severity,
-                'likelihood' => $likelihood,
-                'statusDatas' =>  $statusDatas,
-                'RecoCntrlDatas' =>  $RecoCntrlDatas,
-                'atarStatus' =>  $atarStatus,
+                'severity' => $severity ,
+                'likelihood' => $likelihood ,
+                'statusDatas' =>  $statusDatas ,
+                'RecoCntrlDatas' =>  $RecoCntrlDatas ,
+                'atarStatus' =>  $atarStatus ,
 
 
             );
             // dd($data);
             return view('admin.hira_management.add', $data);
         } catch (Exception $ex) {
-            dd($ex);
+              dd($ex);
             report($ex);
         }
     }
@@ -246,11 +246,11 @@ class Hira_Controller extends Controller
                     'fk_project_id' => 'required|string|max:255',
                 ];
                 $messages = [
-                    'cont_company.required' => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required' => 'Unit Name is required.',
-                    'cont_dept.required' => 'Department Name is required.',
-                    'fk_project_id.required' => 'Project is required.',
+                    'cont_company.required' => __('hira.val_company_required'),
+                    'cont_location.required' => __('hira.val_location_required'),
+                    'cont_unit.required' => __('hira.val_unit_required'),
+                    'cont_dept.required' => __('hira.val_department_required'),
+                    'fk_project_id.required' => __('hira.val_project_required'),
                 ];
             } else {
                 $rules = [
@@ -258,15 +258,15 @@ class Hira_Controller extends Controller
                     'cont_location' => 'required|string|max:255',
                     'cont_unit' => 'required|string|max:255',
                     'cont_dept' => 'required|string|max:255',
-                    'fk_project_id.required' => 'Project is required.',
+                    'fk_project_id' => 'required|string|max:255',
 
                 ];
                 $messages = [
-                    'cont_company.required' => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required' => 'Unit Name is required.',
-                    'cont_dept.required' => 'Department Name is required.',
-                    'fk_project_id.required' => 'Project is required.',
+                    'cont_company.required' => __('hira.val_company_required'),
+                    'cont_location.required' => __('hira.val_location_required'),
+                    'cont_unit.required' => __('hira.val_unit_required'),
+                    'cont_dept.required' => __('hira.val_department_required'),
+                    'fk_project_id.required' => __('hira.val_project_required'),
                 ];
             }
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -305,7 +305,7 @@ class Hira_Controller extends Controller
                         if (($row['recommendation'] ?? null) == 2) {
                             $recYesText = $row['rec_yes_text'] ?? '';
                         }
-                        $status     = (int) ($row['status'] ?? 0);
+                         $status     = (int) ($row['status'] ?? 0);
 
                         $riskData = $this->Hira_risk_flow->create([
                             'fk_hirarc_main_id'       => $id->main_auto_id,
@@ -325,46 +325,48 @@ class Hira_Controller extends Controller
                         ]);
 
 
-                        $atarBase = [
-                            'atar_main_hira_id'       => $id->main_auto_id,
-                            'atar_fk_risk_id'         => $riskData->rp_auto_id,
-                            'atar_reporter_type_id'   => Auth::user()->role,
-                            'atar_reporter_id'        => Auth::id(),
-                            'atar_reporter_desig_id'  => Auth::user()->designation_id,
-                            'atar_company_id'         => decryptId($request->cont_company),
-                            'atar_location_id'        => decryptId($request->cont_location),
-                            'atar_unit_id'            => decryptId($request->cont_unit),
-                            'atar_department_id'      => $deptId,
-                            'atar_report_datetime'    => now(),
-                            'atar_recommended'        => $recYesText,
-                            'atar_app_status'         => 1,
-                            'updated_at'              => now(),
-                        ];
+                         $atarBase = [
+                                'atar_main_hira_id'       => $id->main_auto_id,
+                                'atar_fk_risk_id'         => $riskData->rp_auto_id,
+                                'atar_reporter_type_id'   => Auth::user()->role,
+                                'atar_reporter_id'        => Auth::id(),
+                                'atar_reporter_desig_id'  => Auth::user()->designation_id,
+                                'atar_company_id'         => decryptId($request->cont_company),
+                                'atar_location_id'        => decryptId($request->cont_location),
+                                'atar_unit_id'            => decryptId($request->cont_unit),
+                                'atar_department_id'      => $deptId,
+                                'atar_report_datetime'    => now(),
+                                'atar_recommended'        => $recYesText,
+                                'atar_app_status'         => 1,
+                                'updated_at'              => now(),
+                            ];
 
-                        if ($status === 1) {
+                            if ($status === 1) {
 
 
-                            $locName = getLocationname(decryptId($request->cont_location));
-                            $locFour = substr($locName, 0, 4);
-                            $atarID  = getAtarNumberHiratar('HIR', $locFour, decryptId($request->cont_location));
+                                $locName = getLocationname(decryptId($request->cont_location));
+                                $locFour = substr($locName, 0, 4);
+                                $atarID  = getAtarNumberHiratar('HIR', $locFour, decryptId($request->cont_location));
 
-                            $atarBase['atar_id']    = $atarID;
-                            $atarBase['created_at'] = now();
-                            $atar = Hira_atar_flow::create($atarBase);
+                                $atarBase['atar_id']    = $atarID;
+                                $atarBase['created_at'] = now();
+                                $atar = Hira_atar_flow::create($atarBase);
 
                             if ((int)$request->action_type !== 0) {
                                 $notfid = $atar->atar_auto_id ?? $atar->atar_auto_id ?? null;
                                 $atar_uni_id = $atar->atar_id ?? $atar->atar_id ?? null;
 
-                                $message = 'New HIRA ATAR has been created - ' . ($atar_uni_id ?? '');
+                                $message = __('hira.hira_atar_created_notification') . ' - ' . ($atar_uni_id ?? '');
 
                                 $img = url('assets/images/notifcation.png');
 
                                 $mobilePayload = [
                                     'title'   => $message,
-                                    'message' => (getUsername(Auth::id()) ?? '')
-                                        . ' created a HIRA ATAR on ' . displaydateformat(now())
-                                        . ' (HIRA: ' . ($id->hirarc_unique_id ?? '') . ')',
+                                    'message' => __('hira.hira_atar_created_by', [
+                                            'user' => getUsername(Auth::id()),
+                                            'date' => displaydateformat(now()),
+                                            'hira' => $id->hirarc_unique_id
+                                        ]),
                                     'icon'    => $img,
                                     'module'  => 1,
                                     'style'   => 'font-size: 1rem;',
@@ -391,7 +393,7 @@ class Hira_Controller extends Controller
                                 ];
                                 notificationSave($notificationData);
                             }
-                        }
+                         }
 
 
                         if (!empty($row['hazard'])) {
@@ -431,401 +433,404 @@ class Hira_Controller extends Controller
 
 
 
-                if ((int)$request->action_type !== 0) {
+              if ((int)$request->action_type !== 0) {
 
-                    $details = [
-                        'main_auto_id'               => $id->main_auto_id,
-                        'hirarc_unique_id'           => $id->hirarc_unique_id,
-                        'reporter_id'                => $id->reporter_id,
-                        'reporter_designation_id'    => $id->reporter_designation_id,
-                        'reported_datetime'          => $id->reported_datetime,
-                        'fk_company_id'              => $id->fk_company_id,
-                        'fk_location_id'             => $id->fk_location_id,
-                        'fk_unit_id'                 => $id->fk_unit_id,
-                        'fk_department_id'           => $id->fk_department_id,
-                        'fk_project_id'              => $id->fk_project_id,
-                        'review_by'                  => $id->review_by,     // can be null
-                        'created_at'                 => $id->created_at,
-                        'web_link'                   => admin_url('hira/view/' . encryptId($id->main_auto_id)),
-                    ];
+                $details = [
+                    'main_auto_id'               => $id->main_auto_id,
+                    'hirarc_unique_id'           => $id->hirarc_unique_id,
+                    'reporter_id'                => $id->reporter_id,
+                    'reporter_designation_id'    => $id->reporter_designation_id,
+                    'reported_datetime'          => $id->reported_datetime,
+                    'fk_company_id'              => $id->fk_company_id,
+                    'fk_location_id'             => $id->fk_location_id,
+                    'fk_unit_id'                 => $id->fk_unit_id,
+                    'fk_department_id'           => $id->fk_department_id,
+                    'fk_project_id'              => $id->fk_project_id,
+                    'review_by'                  => $id->review_by,     // can be null
+                    'created_at'                 => $id->created_at,
+                    'web_link'                   => admin_url('hira/view/' . encryptId($id->main_auto_id)),
+                ];
 
-                    $notfid     = $details['main_auto_id'];
-                    $employeeId = $details['review_by']; // reviewer user id
-
-
-                    $message = 'New Hira has been created - ' . ($details['hirarc_unique_id'] ?? '');
-
-                    $img = url('assets/images/notifcation.png');
-
-                    $mobilePayload = [
-                        'title'   => $message,
-                        'message' => (getUsername($details['reporter_id']) ?? '')
-                            . ' has created a New Hira on ' . displaydateformat($details['created_at'])
-                            . ' and Reported Date & Time ' . Displaydatetimeformat($details['reported_datetime']),
-                        'icon'    => $img,
-                        'module'  => 1,
-                        'style'   => 'font-size: 1rem;',
-                    ];
+                $notfid     = $details['main_auto_id'];
+                $employeeId = $details['review_by']; // reviewer user id
 
 
-                    if (!empty($employeeId)) {
-                        $officer_email = getUseremail($employeeId);
+                $message = __('hira.hira_created_notification') . ' - ' . ($details['hirarc_unique_id'] ?? '');
 
-                        if (!empty($officer_email)) {
-                            Mail::to($officer_email)->queue(new HiraEmail($details));
-                        }
+                $img = url('assets/images/notifcation.png');
+
+                $mobilePayload = [
+                    'title'   => $message,
+                    'message' => __('hira.hira_created_by', [
+                                'user' => getUsername($details['reporter_id']),
+                                'date' => displaydateformat($details['created_at']),
+                                'datetime' => Displaydatetimeformat($details['reported_datetime'])
+                            ]),
+                    'icon'    => $img,
+                    'module'  => 1,
+                    'style'   => 'font-size: 1rem;',
+                ];
+
+
+                if (!empty($employeeId)) {
+                    $officer_email = getUseremail($employeeId);
+
+                    if (!empty($officer_email)) {
+                        Mail::to($officer_email)->queue(new HiraEmail($details));
                     }
-
-                    $notificationData = [
-                        'notification_type'    => 1,
-                        'module_type'          => 14,
-                        'notification_message' => $message,
-                        'mobile_notification'  => json_encode($mobilePayload),
-                        'web_link'             => 'hira/view/' . encryptId($notfid),
-                        'assigned_user'        => $employeeId ?? null,
-                        'created_by'           => Auth::id(),
-                    ];
-
-                    notificationSave($notificationData);
                 }
 
-                Session::flash('success', 'Your data has been created successfully!');
+                $notificationData = [
+                    'notification_type'    => 1,
+                    'module_type'          => 14,
+                    'notification_message' => $message,
+                    'mobile_notification'  => json_encode($mobilePayload),
+                    'web_link'             => 'hira/view/' . encryptId($notfid),
+                    'assigned_user'        => $employeeId ?? null,
+                    'created_by'           => Auth::id(),
+                ];
+
+                notificationSave($notificationData);
+            }
+
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('hira.something_went_wrong_retry'));
             }
             return redirect(admin_url('hira/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('hira.something_went_wrong_retry'));
             return redirect(admin_url('hira/list'));
         }
     }
-    public function Edit(Request $request)
-    {
-        try {
+  public function Edit(Request $request)
+{
+    try {
 
-            $id = decryptId($request->main_auto_id);
-
-
-            $hiraData = $this->hira->findOrFail($id);
+        $id = decryptId($request->main_auto_id);
 
 
-            $risks = $this->Hira_risk_flow
-                ->where('fk_hirarc_main_id', $id)
-                ->get()
-                ->map(function ($risk) {
-
-                    $risk->hazards = $this->Hira_hazard_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('hazard_status', 1)
-                        ->get();
-
-                    $risk->requiredActions = $this->Hira_ex_risk_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('control_status', 1)
-                        ->get();
-
-                    $risk->latestActions = $this->Hira_cause_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('cause_status', 1)
-                        ->get();
-
-                    return $risk;
-                });
+        $hiraData = $this->hira->findOrFail($id);
 
 
-            $companyList = $this->company
-                ->select('id', 'company_name')
-                ->where('status', 1)
-                ->get();
+        $risks = $this->Hira_risk_flow
+            ->where('fk_hirarc_main_id', $id)
+            ->get()
+            ->map(function ($risk) {
 
-            $ProjectList = $this->project
-                ->select('id', 'project_name')
-                ->where('status', 1)
-                ->get();
+                $risk->hazards = $this->Hira_hazard_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('hazard_status', 1)
+                    ->get();
 
-            $user = Auth::user();
-            $user_id = Auth::id();
+                $risk->requiredActions = $this->Hira_ex_risk_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('control_status', 1)
+                    ->get();
 
-            $employeeList = $this->employee
-                ->select('user_id', 'emp_name')
-                ->where('status', 2)
-                ->where('trash', 'NO')
-                ->get();
+                $risk->latestActions = $this->Hira_cause_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('cause_status', 1)
+                    ->get();
 
-            $severity = ['' => 'Select Severity', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-            $likelihood = ['' => 'Select Likelihood', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-            $RecoCntrlDatas = ['' => 'Select Recommendation (ATAR)', '1' => 'N/A', '2' => 'Yes'];
-            $statusDatas = ['' => 'Select Status', '1' => 'Low', '2' => 'Moderate', '3' => 'High'];
-            $atarStatus = ['' => 'Select Status', '1' => 'Open', '2' => 'Closed'];
+                return $risk;
+            });
 
-            return view('admin.hira_management.edit', compact(
-                'hiraData',
-                'risks',
-                'companyList',
-                'ProjectList',
-                'employeeList',
-                'severity',
-                'likelihood',
-                'statusDatas',
-                'RecoCntrlDatas',
-                'atarStatus'
-            ));
-        } catch (Exception $e) {
-            report($e);
-            abort(500);
-        }
+
+        $companyList = $this->company
+            ->select('id', 'company_name')
+            ->where('status', 1)
+            ->get();
+
+        $ProjectList = $this->project
+            ->select('id', 'project_name')
+            ->where('status', 1)
+            ->get();
+
+        $user = Auth::user();
+        $user_id = Auth::id();
+
+        $employeeList = $this->employee
+            ->select('user_id', 'emp_name')
+            ->where('status', 2)
+            ->where('trash', 'NO')
+            ->get();
+
+        $severity = ['' => __('hira.label_select_severity'), '1'=>'1','2'=>'2','3'=>'3','4'=>'4','5'=>'5'];
+        $likelihood = ['' => __('hira.label_select_likelihood'), '1'=>'1','2'=>'2','3'=>'3','4'=>'4','5'=>'5'];
+        $RecoCntrlDatas = ['' => __('hira.select_recommendation_atar'), '1'=>'N/A', '2'=>__('common.yes')];
+        $statusDatas = ['' => __('hira.select_status'), '1'=>__('hira.status_low'), '2'=>__('hira.status_moderate'),'3'=>__('hira.status_high')];
+        $atarStatus = ['' => __('hira.select_status'), '1'=>__('common.open'), '2'=>__('common.closed')];
+
+        return view('admin.hira_management.edit', compact(
+            'hiraData',
+            'risks',
+            'companyList',
+            'ProjectList',
+            'employeeList',
+            'severity',
+            'likelihood',
+            'statusDatas',
+            'RecoCntrlDatas',
+            'atarStatus'
+        ));
+
+    } catch (Exception $e) {
+        report($e);
+        abort(500);
     }
+}
 
 
-    public function update(Request $request)
-    {
-        DB::beginTransaction();
+public function update(Request $request)
+{
+    DB::beginTransaction();
 
-        try {
+    try {
 
-            $mainId = decryptId($request->id);
+        $mainId = decryptId($request->id);
 
-            $this->hira->updateHira($mainId);
-            $hira_log = $this->Hira_main_log->log_store($mainId);
-            $id = $this->hira->find($mainId);
+        $this->hira->updateHira($mainId);
+        $hira_log = $this->Hira_main_log->log_store($mainId);
+        $id = $this->hira->find($mainId);
 
-            // dd($request->risk);
+        // dd($request->risk);
 
-            foreach ($request->risk as $riskIndex => $row) {
+        foreach ($request->risk as $riskIndex => $row) {
 
-                $isEmptyRow =
-                    empty($row['department']) &&
-                    empty($row['hira_no']) &&
-                    empty($row['activity']) &&
-                    empty($row['severity']) &&
-                    empty($row['likelihood']) &&
-                    empty($row['risk_rate']) &&
-                    empty(array_filter($row['hazard_name'] ?? [])) &&
-                    empty(array_filter($row['required_action'] ?? [])) &&
-                    empty(array_filter($row['latest_action'] ?? []));
+            $isEmptyRow =
+                empty($row['department']) &&
+                empty($row['hira_no']) &&
+                empty($row['activity']) &&
+                empty($row['severity']) &&
+                empty($row['likelihood']) &&
+                empty($row['risk_rate']) &&
+                empty(array_filter($row['hazard_name'] ?? [])) &&
+                empty(array_filter($row['required_action'] ?? [])) &&
+                empty(array_filter($row['latest_action'] ?? []));
 
-                if ($isEmptyRow) {
-                    continue;
-                }
-
-
-                $recYesText = '';
-                if (($row['recommendation'] ?? null) == 2) {
-                    $recYesText = $row['rec_yes_text'] ?? '';
-                }
-
-                $status     = (int) ($row['status'] ?? 0);
-                $hiddenRisk = $row['risk_id'] ?? null;
-                $deptId = !empty($row['department']) ? decryptId($row['department']) : null;
-
-                $riskData = [
-                    'fk_hirarc_main_id'       => $mainId,
-                    'fk_dept_id'              => $deptId,
-                    'hira_sub_num'            => $row['hira_no'] ?? null,
-                    'aps_details'             => $row['activity'] ?? null,
-                    'fk_haz_type_id'          => $row['hazard_status'] ?? null,
-                    'severity'                => $row['severity'] ?? null,
-                    'likelihood'              => $row['likelihood'] ?? null,
-                    'fk_risk_rate'            => $row['risk_rate'] ?? null,
-                    'fk_risk_level_col_code'  => $row['color_code'] ?? null,
-                    'recommened_control'      => $row['recommendation'] ?? null,
-                    'recommened_control_text' => $recYesText,
-                    'risk_pro_end_status'     => $status,
-                    'updated_by'              => Auth::id(),
-                    'updated_at'              => now(),
-                ];
-
-                if (!empty($hiddenRisk)) {
-                    Hira_risk_flow::where('rp_auto_id', $hiddenRisk)->update($riskData);
-                    $riskId = $hiddenRisk;
-                } else {
-                    $riskData['created_by'] = Auth::id();
-                    $riskData['created_at'] = now();
-                    $riskModel = Hira_risk_flow::create($riskData);
-                    $riskId = $riskModel->rp_auto_id;
-                }
-
-                $atarBase = [
-                    'atar_main_hira_id'       => $mainId,
-                    'atar_fk_risk_id'         => $riskId,
-                    'atar_reporter_type_id'   => Auth::user()->role,
-                    'atar_reporter_id'        => Auth::id(),
-                    'atar_reporter_desig_id'  => Auth::user()->designation_id,
-                    'atar_company_id'         => decryptId($request->cont_company),
-                    'atar_location_id'        => decryptId($request->cont_location),
-                    'atar_unit_id'            => decryptId($request->cont_unit),
-                    'atar_department_id'      => $deptId,
-                    'atar_report_datetime'    => now(),
-                    'atar_recommended'        => $recYesText,
-                    'atar_app_status'         => 1,
-                    'updated_at'              => now(),
-                ];
-
-                if ($status === 1) {
-
-                    $atarBase['atar_status'] = '1';
-
-                    $exists = Hira_atar_flow::where('atar_fk_risk_id', $riskId)
-                        ->where('atar_status', '1')
-                        ->first();
-
-                    if ($exists) {
-                        Hira_atar_flow::where('atar_fk_risk_id', $riskId)->update($atarBase);
+            if ($isEmptyRow) {
+                continue;
+            }
 
 
-                        $atar = Hira_atar_flow::where('atar_fk_risk_id', $riskId)
-                            ->where('atar_status', '1')
-                            ->first();
-                    } else {
+            $recYesText = '';
+            if (($row['recommendation'] ?? null) == 2) {
+                $recYesText = $row['rec_yes_text'] ?? '';
+            }
 
-                        $locName = getLocationname(decryptId($request->cont_location));
-                        $locFour = substr($locName, 0, 4);
-                        $atarID  = getAtarNumberHiratar('HIR', $locFour, decryptId($request->cont_location));
+            $status     = (int) ($row['status'] ?? 0);
+            $hiddenRisk = $row['risk_id'] ?? null;
+            $deptId = !empty($row['department']) ? decryptId($row['department']) : null;
 
-                        $atarBase['atar_id']    = $atarID;
-                        $atarBase['created_at'] = now();
+            $riskData = [
+                'fk_hirarc_main_id'       => $mainId,
+                'fk_dept_id'              => $deptId,
+                'hira_sub_num'            => $row['hira_no'] ?? null,
+                'aps_details'             => $row['activity'] ?? null,
+                'fk_haz_type_id'          => $row['hazard_status'] ?? null,
+                'severity'                => $row['severity'] ?? null,
+                'likelihood'              => $row['likelihood'] ?? null,
+                'fk_risk_rate'            => $row['risk_rate'] ?? null,
+                'fk_risk_level_col_code'  => $row['color_code'] ?? null,
+                'recommened_control'      => $row['recommendation'] ?? null,
+                'recommened_control_text' => $recYesText,
+                'risk_pro_end_status'     => $status,
+                'updated_by'              => Auth::id(),
+                'updated_at'              => now(),
+            ];
 
-                        $atar = Hira_atar_flow::create($atarBase);
-                    }
+            if (!empty($hiddenRisk)) {
+                Hira_risk_flow::where('rp_auto_id', $hiddenRisk)->update($riskData);
+                $riskId = $hiddenRisk;
+            } else {
+                $riskData['created_by'] = Auth::id();
+                $riskData['created_at'] = now();
+                $riskModel = Hira_risk_flow::create($riskData);
+                $riskId = $riskModel->rp_auto_id;
+            }
 
-                    if ((int)$request->action_type !== 0) {
-                        $notfid = $atar->atar_auto_id ?? $atar->atar_auto_id ?? null;
-                        $atar_uni_id = $atar->atar_id ?? $atar->atar_id ?? null;
+            $atarBase = [
+                'atar_main_hira_id'       => $mainId,
+                'atar_fk_risk_id'         => $riskId,
+                'atar_reporter_type_id'   => Auth::user()->role,
+                'atar_reporter_id'        => Auth::id(),
+                'atar_reporter_desig_id'  => Auth::user()->designation_id,
+                'atar_company_id'         => decryptId($request->cont_company),
+                'atar_location_id'        => decryptId($request->cont_location),
+                'atar_unit_id'            => decryptId($request->cont_unit),
+                'atar_department_id'      => $deptId,
+                'atar_report_datetime'    => now(),
+                'atar_recommended'        => $recYesText,
+                'atar_app_status'         => 1,
+                'updated_at'              => now(),
+            ];
 
-                        $message = 'New HIRA ATAR has been created - ' . ($atar_uni_id ?? '');
+            if ($status === 1) {
 
-                        $img = url('assets/images/notifcation.png');
+                $atarBase['atar_status'] = '1';
 
-                        $mobilePayload = [
-                            'title'   => $message,
-                            'message' => (getUsername(Auth::id()) ?? '')
-                                . ' created a HIRA ATAR on ' . displaydateformat(now())
-                                . ' (HIRA: ' . ($id->hirarc_unique_id ?? '') . ')',
-                            'icon'    => $img,
-                            'module'  => 1,
-                            'style'   => 'font-size: 1rem;',
-                        ];
+                $exists = Hira_atar_flow::where('atar_fk_risk_id', $riskId)
+                    ->where('atar_status', '1')
+                    ->first();
 
-                        $assignedUser = $id->review_by ?? null;
-
-
-                        if (!empty($assignedUser)) {
-                            $officer_email = getUseremail($assignedUser);
-                            if (!empty($officer_email)) {
-                                Mail::to($officer_email)->queue(new HiraAtarEmail($officer_email));
-                            }
-                        }
-
-                        $notificationData = [
-                            'notification_type'    => 1,
-                            'module_type'          => 14,
-                            'notification_message' => $message,
-                            'mobile_notification'  => json_encode($mobilePayload),
-                            'web_link'             => 'hira_atar/view/' . encryptId($atar->atar_auto_id ?? $atar->atar_auto_id),
-                            'assigned_user'        => $assignedUser,
-                            'created_by'           => Auth::id(),
-                        ];
-                        notificationSave($notificationData);
-                    }
-                } else {
-
-                    $atarBase['atar_status'] = '0';
+                if ($exists) {
                     Hira_atar_flow::where('atar_fk_risk_id', $riskId)->update($atarBase);
+
+
+                    $atar = Hira_atar_flow::where('atar_fk_risk_id', $riskId)
+                                            ->where('atar_status', '1')
+                                            ->first();
+                } else {
+
+                    $locName = getLocationname(decryptId($request->cont_location));
+                    $locFour = substr($locName, 0, 4);
+                    $atarID  = getAtarNumberHiratar('HIR', $locFour, decryptId($request->cont_location));
+
+                    $atarBase['atar_id']    = $atarID;
+                    $atarBase['created_at'] = now();
+
+                   $atar = Hira_atar_flow::create($atarBase);
                 }
 
+                if ((int)$request->action_type !== 0) {
+                $notfid = $atar->atar_auto_id ?? $atar->atar_auto_id ?? null;
+                $atar_uni_id = $atar->atar_id ?? $atar->atar_id ?? null;
 
-                $hazNames = $row['hazard_name'] ?? [];
-                $hazIds   = $row['haz_hidden_id'] ?? [];
+                $message = __('hira.hira_atar_created_notification') . ' - ' . ($atar_uni_id ?? '');
 
-                foreach ($hazNames as $h => $hazName) {
+                $img = url('assets/images/notifcation.png');
 
-                    $hazName = trim((string)$hazName);
-                    if ($hazName === '') continue;
+                $mobilePayload = [
+                        'title'   => $message,
+                        'message' => __('hira.hira_atar_created_by', [
+                            'user' => getUsername(Auth::id()),
+                            'date' => displaydateformat(now()),
+                            'hira' => $id->hirarc_unique_id
+                        ]),
+                    ];
 
-                    $hazId = $hazIds[$h] ?? null;
+                $assignedUser = $id->review_by ?? null;
 
-                    if (!empty($hazId)) {
-                        Hira_hazard_modal::where('haz_id', $hazId)->update([
-                            'hazard_name' => $hazName,
-                            'updated_by'  => Auth::id(),
-                            'updated_at'  => now(),
-                        ]);
-                    } else {
-                        Hira_hazard_modal::create([
-                            'main_hirarc_id' => $mainId,
-                            'main_risk_id'   => $riskId,
-                            'hazard_name'    => $hazName,
-                            'hazard_status'  => 1,
-                            'created_by'     => Auth::id(),
-                            'created_at'     => now(),
-                        ]);
+
+                if (!empty($assignedUser)) {
+                    $officer_email = getUseremail($assignedUser);
+                    if (!empty($officer_email)) {
+                        Mail::to($officer_email)->queue(new HiraAtarEmail($officer_email));
                     }
                 }
 
+                $notificationData = [
+                    'notification_type'    => 1,
+                    'module_type'          => 14,
+                    'notification_message' => $message,
+                    'mobile_notification'  => json_encode($mobilePayload),
+                    'web_link'             => 'hira_atar/view/' . encryptId($atar->atar_auto_id ?? $atar->atar_auto_id),
+                    'assigned_user'        => $assignedUser,
+                    'created_by'           => Auth::id(),
+                ];
+                notificationSave($notificationData);
+             }
 
-                $laNames = $row['required_action'] ?? [];
-                $laIds   = $row['required_action_id'] ?? [];
+            } else {
 
-                foreach ($laNames as $l => $laName) {
-
-                    $laName = trim((string)$laName);
-                    if ($laName === '') continue;
-
-                    $laId = $laIds[$l] ?? null;
-
-                    if (!empty($laId)) {
-                        Hira_ex_risk_modal::where('control_auto_id', $laId)->update([
-                            'control_name' => $laName,
-                            'updated_by'   => Auth::id(),
-                            'updated_at'   => now(),
-                        ]);
-                    } else {
-                        Hira_ex_risk_modal::create([
-                            'main_hirarc_id' => $mainId,
-                            'main_risk_id'   => $riskId,
-                            'control_name'   => $laName,
-                            'control_status' => 1,
-                            'created_by'     => Auth::id(),
-                            'created_at'     => now(),
-                        ]);
-                    }
-                }
+                $atarBase['atar_status'] = '0';
+                Hira_atar_flow::where('atar_fk_risk_id', $riskId)->update($atarBase);
+            }
 
 
-                $raNames = $row['latest_action'] ?? [];
-                $raIds   = $row['latest_action_id'] ?? [];
+            $hazNames = $row['hazard_name'] ?? [];
+            $hazIds   = $row['haz_hidden_id'] ?? [];
 
-                foreach ($raNames as $r => $raName) {
+            foreach ($hazNames as $h => $hazName) {
 
-                    $raName = trim((string)$raName);
-                    if ($raName === '') continue;
+                $hazName = trim((string)$hazName);
+                if ($hazName === '') continue;
 
-                    $raId = $raIds[$r] ?? null;
+                $hazId = $hazIds[$h] ?? null;
 
-                    if (!empty($raId)) {
-                        Hira_cause_modal::where('cause_auto_id', $raId)->update([
-                            'cause_name' => $raName,
-                            'updated_by' => Auth::id(),
-                            'updated_at' => now(),
-                        ]);
-                    } else {
-                        Hira_cause_modal::create([
-                            'main_hirarc_id' => $mainId,
-                            'main_risk_id'   => $riskId,
-                            'cause_name'     => $raName,
-                            'cause_status'   => 1,
-                            'created_by'     => Auth::id(),
-                            'created_at'     => now(),
-                        ]);
-                    }
+                if (!empty($hazId)) {
+                    Hira_hazard_modal::where('haz_id', $hazId)->update([
+                        'hazard_name' => $hazName,
+                        'updated_by'  => Auth::id(),
+                        'updated_at'  => now(),
+                    ]);
+                } else {
+                    Hira_hazard_modal::create([
+                        'main_hirarc_id' => $mainId,
+                        'main_risk_id'   => $riskId,
+                        'hazard_name'    => $hazName,
+                        'hazard_status'  => 1,
+                        'created_by'     => Auth::id(),
+                        'created_at'     => now(),
+                    ]);
                 }
             }
 
-            $hiraData = $this->hira->find($mainId);
 
-            if ((int)$request->action_type !== 0) {
+            $laNames = $row['required_action'] ?? [];
+            $laIds   = $row['required_action_id'] ?? [];
+
+            foreach ($laNames as $l => $laName) {
+
+                $laName = trim((string)$laName);
+                if ($laName === '') continue;
+
+                $laId = $laIds[$l] ?? null;
+
+                if (!empty($laId)) {
+                    Hira_ex_risk_modal::where('control_auto_id', $laId)->update([
+                        'control_name' => $laName,
+                        'updated_by'   => Auth::id(),
+                        'updated_at'   => now(),
+                    ]);
+                } else {
+                    Hira_ex_risk_modal::create([
+                        'main_hirarc_id' => $mainId,
+                        'main_risk_id'   => $riskId,
+                        'control_name'   => $laName,
+                        'control_status' => 1,
+                        'created_by'     => Auth::id(),
+                        'created_at'     => now(),
+                    ]);
+                }
+            }
+
+
+            $raNames = $row['latest_action'] ?? [];
+            $raIds   = $row['latest_action_id'] ?? [];
+
+            foreach ($raNames as $r => $raName) {
+
+                $raName = trim((string)$raName);
+                if ($raName === '') continue;
+
+                $raId = $raIds[$r] ?? null;
+
+                if (!empty($raId)) {
+                    Hira_cause_modal::where('cause_auto_id', $raId)->update([
+                        'cause_name' => $raName,
+                        'updated_by' => Auth::id(),
+                        'updated_at' => now(),
+                    ]);
+                } else {
+                    Hira_cause_modal::create([
+                        'main_hirarc_id' => $mainId,
+                        'main_risk_id'   => $riskId,
+                        'cause_name'     => $raName,
+                        'cause_status'   => 1,
+                        'created_by'     => Auth::id(),
+                        'created_at'     => now(),
+                    ]);
+                }
+            }
+        }
+
+         $hiraData = $this->hira->find($mainId);
+
+          if ((int)$request->action_type !== 0) {
 
                 $details = [
                     'main_auto_id'               => $hiraData->main_auto_id,
@@ -847,20 +852,18 @@ class Hira_Controller extends Controller
                 $employeeId = $details['review_by']; // reviewer user id
 
 
-                $message = 'New Hira has been Updated - ' . ($details['hirarc_unique_id'] ?? '');
+                $message = __('hira.hira_updated_notification') . ' - ' . ($details['hirarc_unique_id'] ?? '');
 
                 $img = url('assets/images/notifcation.png');
 
                 $mobilePayload = [
-                    'title'   => $message,
-                    'message' => (getUsername($details['reporter_id']) ?? 'Someone')
-                        . ' has Updated a  Hira on ' . displaydateformat($details['created_at'])
-                        . ' and Reported Date & Time ' . Displaydatetimeformat($details['reported_datetime']),
-                    'icon'    => $img,
-                    'module'  => 1,
-                    'style'   => 'font-size: 1rem;',
-                ];
-
+                        'title'   => $message,
+                        'message' => __('hira.hira_updated_by', [
+                            'user' => getUsername($details['reporter_id']) ?? __('common.someone'),
+                            'date' => displaydateformat($details['created_at']),
+                            'datetime' => Displaydatetimeformat($details['reported_datetime'])
+                        ]),
+                    ];
 
                 if (!empty($employeeId)) {
                     $officer_email = getUseremail($employeeId);
@@ -883,115 +886,116 @@ class Hira_Controller extends Controller
                 notificationSave($notificationData);
             }
 
-            DB::commit();
-            Session::flash('success', 'Your data has been updated successfully!');
-            return redirect(admin_url('hira/list'));
-        } catch (Exception $ex) {
+        DB::commit();
+        Session::flash('success', __('common.updated_success_msg'));
+        return redirect(admin_url('hira/list'));
 
-            report($ex);
+    }  catch (Exception $ex) {
+
+         report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong. Please try again later.');
-            return redirect(admin_url('observation/list'));
-        }
+            Session::flash('error', __('hira.something_went_wrong_try_again_later'));
+            return redirect(admin_url('hira/list'));
     }
+}
 
-    public function view(Request $request)
-    {
-        try {
-            $user = Auth::user();
-            $user_id = Auth::id();
-            $user_type = $user->role;
+public function view(Request $request)
+{
+    try {
+        $user = Auth::user();
+        $user_id = Auth::id();
+        $user_type = $user->role;
 
-            $id = decryptId($request->main_auto_id);
+        $id = decryptId($request->main_auto_id);
 
-            $hiraData = $this->hira->find($id);
-            $approvolData = $this->Hira_main_log->approvaldata($id);
-            $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
+        $hiraData = $this->hira->find($id);
+        $approvolData = $this->Hira_main_log->approvaldata($id);
+        $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
 
-            $hira_permission  = PERMIS;
-
-
-            $risks = $this->Hira_risk_flow
-                ->where('fk_hirarc_main_id', $id)
-                ->get()
-                ->map(function ($risk) {
-
-                    $risk->hazards = $this->Hira_hazard_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('hazard_status', 1)
-                        ->get();
-
-                    $risk->requiredActions = $this->Hira_ex_risk_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('control_status', 1)
-                        ->get();
-
-                    $risk->latestActions = $this->Hira_cause_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('cause_status', 1)
-                        ->get();
-
-                    return $risk;
-                });
-
-            $companyList = $this->company
-                ->select('id', 'company_name')
-                ->where('status', 1)
-                ->get();
-
-            $ProjectList = $this->project
-                ->select('id', 'project_name')
-                ->where('status', 1)
-                ->get();
-
-            $user = Auth::user();
-            $user_id = Auth::id();
-
-            $employeeList = $this->employee
-                ->select('user_id', 'emp_name')
-                ->where('status', 2)
-                ->where('trash', 'NO')
-                ->get();
-
-            $severity = ['' => 'Select Severity', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-            $likelihood = ['' => 'Select Likelihood', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-            $RecoCntrlDatas = ['' => 'Select Recommendation (ATAR)', '1' => 'N/A', '2' => 'Yes'];
-            $statusDatas = ['' => 'Select Status', '1' => 'Low', '2' => 'Moderate', '3' => 'High'];
-            $atarStatus = ['' => 'Select Status', '1' => 'Open', '2' => 'Closed'];
+        $hira_permission  = PERMIS;
 
 
-            $data = array(
-                'hiraData' => $hiraData,
-                'user_id' => $user_id,
-                'risks' => $risks,
-                'companyList' => $companyList,
-                'ProjectList' => $ProjectList,
-                'employeeList' => $employeeList,
-                'severity' => $severity,
-                'likelihood' => $likelihood,
-                'statusDatas' => $statusDatas,
-                'atarStatus' => $atarStatus,
-                'RecoCntrlDatas' => $RecoCntrlDatas,
-                'hira_permission' => $hira_permission,
-                'user_type' => $user_type,
-                'finalapprovaldata' => $finalapprovaldata,
-                'approvolData' => $approvolData,
-            );
-            // dd($risks);
-            return view('admin.hira_management.view', $data);
-        } catch (Exception $error) {
-            dd($error);
-            report($error->getMessage());
-        }
+          $risks = $this->Hira_risk_flow
+            ->where('fk_hirarc_main_id', $id)
+            ->get()
+            ->map(function ($risk) {
+
+                $risk->hazards = $this->Hira_hazard_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('hazard_status', 1)
+                    ->get();
+
+                $risk->requiredActions = $this->Hira_ex_risk_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('control_status', 1)
+                    ->get();
+
+                $risk->latestActions = $this->Hira_cause_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('cause_status', 1)
+                    ->get();
+
+                return $risk;
+            });
+
+        $companyList = $this->company
+            ->select('id', 'company_name')
+            ->where('status', 1)
+            ->get();
+
+        $ProjectList = $this->project
+            ->select('id', 'project_name')
+            ->where('status', 1)
+            ->get();
+
+        $user = Auth::user();
+        $user_id = Auth::id();
+
+        $employeeList = $this->employee
+            ->select('user_id', 'emp_name')
+            ->where('status', 2)
+            ->where('trash', 'NO')
+            ->get();
+
+        $severity = ['' => __('hira.label_select_severity'), '1'=>'1','2'=>'2','3'=>'3','4'=>'4','5'=>'5'];
+        $likelihood = ['' => __('hira.label_select_likelihood'), '1'=>'1','2'=>'2','3'=>'3','4'=>'4','5'=>'5'];
+        $RecoCntrlDatas = ['' => __('hira.select_recommendation_atar'), '1'=>'N/A', '2'=>__('common.yes')];
+        $statusDatas = ['' => __('hira.select_status'), '1'=>__('hira.status_low'), '2'=>__('hira.status_moderate'),'3'=>__('hira.status_high')];
+        $atarStatus = ['' => __('hira.select_status'), '1'=>__('common.open'), '2'=>__('common.closed')];
+
+
+        $data = array(
+            'hiraData' => $hiraData,
+            'user_id' => $user_id,
+            'risks' => $risks,
+            'companyList' => $companyList,
+            'ProjectList' => $ProjectList,
+            'employeeList' => $employeeList,
+            'severity' => $severity,
+            'likelihood' => $likelihood,
+            'statusDatas' => $statusDatas,
+            'atarStatus' => $atarStatus,
+            'RecoCntrlDatas' => $RecoCntrlDatas,
+            'hira_permission' => $hira_permission,
+            'user_type' => $user_type,
+            'finalapprovaldata' => $finalapprovaldata,
+            'approvolData' => $approvolData,
+        );
+        // dd($risks);
+        return view('admin.hira_management.view', $data);
+    } catch (Exception $error) {
+        dd($error);
+        report($error->getMessage());
     }
+}
     public function Delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $this->hira->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Hira deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('common.deleted_success_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('hira.something_went_wrong_retry')], 406);
         }
     }
     public function DeleteHazard(Request $request)
@@ -1000,9 +1004,9 @@ class Hira_Controller extends Controller
 
             $id = decryptId($request->id);
             $this->Hira_hazard_modal->deleteRecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Hazard  deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('hira.hazard_deleted_successfully')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('hira.something_went_wrong_retry')], 406);
         }
     }
     public function DeleteLatestReq(Request $request)
@@ -1010,9 +1014,9 @@ class Hira_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->Hira_cause_modal->deleteRecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Latest Action deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('hira.latest_action_deleted_successfully')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('hira.something_went_wrong_retry')], 406);
         }
     }
     public function DeleteReqAction(Request $request)
@@ -1020,9 +1024,9 @@ class Hira_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->Hira_ex_risk_modal->deleteRecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Required Action deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('hira.required_action_deleted_successfully')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('hira.something_went_wrong_retry')], 406);
         }
     }
     public function deleteRiskRow(Request $request)
@@ -1039,7 +1043,7 @@ class Hira_Controller extends Controller
             if (!$exists) {
                 return response()->json([
                     'status' => false,
-                    'msg'    => 'Risk row not found',
+                    'msg'    => __('hira.risk_row_not_found'),
                 ], 404);
             }
 
@@ -1077,13 +1081,13 @@ class Hira_Controller extends Controller
 
             return response()->json([
                 'status' => true,
-                'msg'    => 'Risk row deleted successfully',
+                'msg'    => __('hira.risk_row_deleted_successfully'),
             ]);
         } catch (Exception $ex) {
             dd($ex);
             return response()->json([
                 'status' => false,
-                'msg'    => 'Please try after some time',
+                'msg'    => __('hira.something_went_wrong_retry'),
             ], 406);
         }
     }
@@ -1094,20 +1098,20 @@ class Hira_Controller extends Controller
             $allData = $this->hira->exportdata();
             $hira_status = Hira_status;
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                __("common.sno"),
-                'Hira ID',
+                 __("common.sno"),
+                __('hira.label_hira_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Project Name',
-                'Doc No',
-                'Activity Details',
-                'Reported Date & Time',
-                'Status',
+               __('common.project_name'),
+                __('hira.label_doc_no'),
+                __('hira.label_activity_details'),
+                __('common.reported_date_time'),
+                __('common.status'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -1127,7 +1131,7 @@ class Hira_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('hira_management.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('hira.hira_management') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1143,25 +1147,25 @@ class Hira_Controller extends Controller
             $allData = $this->hira->exportdata();
             $hira_status = Hira_status;
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
-            $header = [
+           $header = [
                 __("common.sno"),
-                'Hira ID',
+                __('hira.label_hira_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Project Name',
-                'Doc No',
-                'Activity Details',
-                'Reported Date & Time',
-                'Status',
+               __('common.project_name'),
+                __('hira.label_doc_no'),
+                __('hira.label_activity_details'),
+                __('common.reported_date_time'),
+                __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Hira Management Details",
+                'pagetitle' => __('hira.hira_management'),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -1172,13 +1176,13 @@ class Hira_Controller extends Controller
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.hira_management.import_pdf', $data);
             $html = $view->render();
             // dd($html);
             $mpdf->WriteHTML($html);
-            $filename = "Hira_Management.pdf";
+            $filename = __('hira.hira_management_pdf_filename_capital');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1195,7 +1199,7 @@ class Hira_Controller extends Controller
                 'hira_approval_reason' => 'required',
             ];
             $messages = [
-                'hira_approval_reason.required' => 'Description is required.',
+                'hira_approval_reason.required' => __('hira.val_description_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -1232,10 +1236,13 @@ class Hira_Controller extends Controller
                 // reviewer user id
 
 
-                if ($details['hirarc_flow_status'] == 3) {
-                    $message = 'Reviewer has  been "Approved" the HIRA - ' . ($details['hirarc_unique_id'] ?? '')  . ' and is "Waiting for Verifier Approval."';
+               if ($details['hirarc_flow_status'] == 3) {
+                 $message = __('hira.reviewer_approved_waiting_verifier', [
+                        'id' => $details['hirarc_unique_id']
+                    ]);
+
                 } else {
-                    $message = 'Reviewer has "Rejected"the HIRA';
+                    $message = __('hira.reviewer_rejected_hira');
                 }
 
                 $img = url('assets/images/notifcation.png');
@@ -1243,15 +1250,16 @@ class Hira_Controller extends Controller
                 $notificationMessage = getUsername($details['reported_hod_id']) . ' has ';
 
                 if ($details['hirarc_flow_status'] == 3) {
-                    $notificationMessage .= 'Approved and is Waiting for Verifier Approval';
+                    $notificationMessage .= __('hira.approved_waiting_verifier');
 
                     $verifier = $this->getHiraVerifier($details['fk_company_id']);
 
                     $employeeId = array_unique($verifier);
-                } else {
-                    $notificationMessage .= 'Rejected';
 
-                    $employeeId = $details['reporter_id'];
+                } else {
+                    $notificationMessage .= __('common.rejected');
+
+                     $employeeId = $details['reporter_id'];
                 }
 
                 $mobilePayload = [
@@ -1262,9 +1270,9 @@ class Hira_Controller extends Controller
                     'style'   => 'font-size: 1rem;',
                 ];
 
-                $assignedUser = is_array($employeeId)
-                    ? implode(',', array_filter(array_map('strval', $employeeId)))
-                    : (string) $employeeId;
+                 $assignedUser = is_array($employeeId)
+                ? implode(',', array_filter(array_map('strval', $employeeId)))
+                : (string) $employeeId;
 
 
                 if (!empty($employeeId)) {
@@ -1288,51 +1296,51 @@ class Hira_Controller extends Controller
                 notificationSave($notificationData);
 
 
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('hira.something_went_wrong_retry'));
             }
             return redirect(admin_url('hira/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('hira.something_went_wrong_retry'));
             return redirect(admin_url('hira/list'));
         }
     }
 
 
-    public function getHiraVerifier($company)
-    {
-        $Empautid = DB::table(MAS_EMP)
-            ->where('status', 2)
-            ->where('trash', 'NO')
-            ->where('company', $company)
-            ->where('user_role', 6)
-            ->get();
+        public function getHiraVerifier($company)
+        {
+            $Empautid = DB::table(MAS_EMP)
+                ->where('status', 2)
+                ->where('trash', 'NO')
+                ->where('company', $company)
+                ->where('user_role', 6)
+                ->get();
 
-        if (!$Empautid->isEmpty()) {
-            return $Empautid->pluck('user_id')->toArray();
+            if (!$Empautid->isEmpty()) {
+                return $Empautid->pluck('user_id')->toArray();
+            }
+
+            return [];
         }
 
-        return [];
-    }
+        public function getHiraReviewer($company)
+        {
+            $Empautid = DB::table(MAS_EMP)
+                ->where('status', 2)
+                ->where('trash', 'NO')
+                ->where('company', $company)
+                ->where('user_role', 15)
+                ->get();
 
-    public function getHiraReviewer($company)
-    {
-        $Empautid = DB::table(MAS_EMP)
-            ->where('status', 2)
-            ->where('trash', 'NO')
-            ->where('company', $company)
-            ->where('user_role', 15)
-            ->get();
+            if (!$Empautid->isEmpty()) {
+                return $Empautid->pluck('user_id')->toArray();
+            }
 
-        if (!$Empautid->isEmpty()) {
-            return $Empautid->pluck('user_id')->toArray();
+            return [];
         }
-
-        return [];
-    }
 
 
     public function saveFinalApproveDetails(Request $request)
@@ -1344,7 +1352,7 @@ class Hira_Controller extends Controller
                 'hira_approval_reason' => 'required',
             ];
             $messages = [
-                'hira_approval_reason.required' => 'Description is required.',
+                'hira_approval_reason.required' => __('hira.val_description_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -1355,7 +1363,7 @@ class Hira_Controller extends Controller
                 $ca_log_id = $this->Hira_main_log->hiraFinalApprove($id);
 
 
-                $hiradata = $this->hira->find($id);
+                  $hiradata = $this->hira->find($id);
 
 
                 $details = [
@@ -1384,10 +1392,12 @@ class Hira_Controller extends Controller
                 // reviewer user id
 
 
-                if ($details['hirarc_flow_status'] == 4) {
-                    $message = 'Verifier has been "Approved" the HIRA - ' . ($details['hirarc_unique_id'] ?? '')  . ' and is "Hira Completed."';
+               if ($details['hirarc_flow_status'] == 4) {
+                    $message = __('hira.verifier_approved_completed', [
+                        'id' => $details['hirarc_unique_id']
+                    ]);
                 } else {
-                    $message = 'Verifier has "Rejected" the HIRA';
+                    $message = __('hira.verifier_rejected_hira');
                 }
 
                 $img = url('assets/images/notifcation.png');
@@ -1395,13 +1405,15 @@ class Hira_Controller extends Controller
                 $notificationMessage = getUsername($details['reported_hod_id']) . ' has ';
 
                 if ($details['hirarc_flow_status'] == 4) {
-                    $notificationMessage .= 'Approved and Hira Completed';
+                    $notificationMessage .= __('hira.approved_hira_completed');
 
                     $reviewer  = $details['review_by'];
 
-                    $employeeId = array_unique(array_filter(array_merge((array) $details['reporter_id'], (array) $reviewer)));
+                    $employeeId = array_unique(array_filter(array_merge((array) $details['reporter_id'],(array) $reviewer)));
+
+
                 } else {
-                    $notificationMessage .= 'Rejected';
+                    $notificationMessage .= __('common.rejected');
                     $employeeId = $details['reporter_id'];
                 }
 
@@ -1413,9 +1425,9 @@ class Hira_Controller extends Controller
                     'style'   => 'font-size: 1rem;',
                 ];
 
-                $assignedUser = is_array($employeeId)
-                    ? implode(',', array_filter(array_map('strval', $employeeId)))
-                    : (string) $employeeId;
+                 $assignedUser = is_array($employeeId)
+                ? implode(',', array_filter(array_map('strval', $employeeId)))
+                : (string) $employeeId;
 
 
                 if (!empty($employeeId)) {
@@ -1438,15 +1450,15 @@ class Hira_Controller extends Controller
 
                 notificationSave($notificationData);
 
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('hira.something_went_wrong_retry'));
             }
             return redirect(admin_url('hira/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('hira.something_went_wrong_retry'));
             return redirect(admin_url('hira/list'));
         }
     }
@@ -1454,77 +1466,77 @@ class Hira_Controller extends Controller
     public function Pdf(Request $request)
     {
         try {
-            $id = decryptId($request->main_auto_id);
+        $id = decryptId($request->main_auto_id);
 
-            $hiraData = $this->hira->find($id);
-            $approvolData = $this->Hira_main_log->approvaldata($id);
-            $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
+        $hiraData = $this->hira->find($id);
+        $approvolData = $this->Hira_main_log->approvaldata($id);
+        $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
 
-            $risks = $this->Hira_risk_flow
-                ->where('fk_hirarc_main_id', $id)
-                ->get()
-                ->map(function ($risk) {
+          $risks = $this->Hira_risk_flow
+            ->where('fk_hirarc_main_id', $id)
+            ->get()
+            ->map(function ($risk) {
 
-                    $risk->hazards = $this->Hira_hazard_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('hazard_status', 1)
-                        ->get();
+                $risk->hazards = $this->Hira_hazard_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('hazard_status', 1)
+                    ->get();
 
-                    $risk->requiredActions = $this->Hira_ex_risk_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('control_status', 1)
-                        ->get();
+                $risk->requiredActions = $this->Hira_ex_risk_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('control_status', 1)
+                    ->get();
 
-                    $risk->latestActions = $this->Hira_cause_modal
-                        ->where('main_risk_id', $risk->rp_auto_id)
-                        ->where('cause_status', 1)
-                        ->get();
+                $risk->latestActions = $this->Hira_cause_modal
+                    ->where('main_risk_id', $risk->rp_auto_id)
+                    ->where('cause_status', 1)
+                    ->get();
 
-                    return $risk;
-                });
+                return $risk;
+            });
 
-            $companyList = $this->company
-                ->select('id', 'company_name')
-                ->where('status', 1)
-                ->get();
+        $companyList = $this->company
+            ->select('id', 'company_name')
+            ->where('status', 1)
+            ->get();
 
-            $ProjectList = $this->project
-                ->select('id', 'project_name')
-                ->where('status', 1)
-                ->get();
+        $ProjectList = $this->project
+            ->select('id', 'project_name')
+            ->where('status', 1)
+            ->get();
 
-            $user = Auth::user();
-            $user_id = Auth::id();
+        $user = Auth::user();
+        $user_id = Auth::id();
 
-            $employeeList = $this->employee
-                ->select('user_id', 'emp_name')
-                ->where('status', 2)
-                ->where('trash', 'NO')
-                ->get();
+        $employeeList = $this->employee
+            ->select('user_id', 'emp_name')
+            ->where('status', 2)
+            ->where('trash', 'NO')
+            ->get();
 
-            $severity = ['' => 'Select Severity', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-            $likelihood = ['' => 'Select Likelihood', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-            $RecoCntrlDatas = ['' => 'Select Recommendation (ATAR)', '1' => 'N/A', '2' => 'Yes'];
-            $statusDatas = ['' => 'Select Status', '1' => 'Low', '2' => 'Moderate', '3' => 'High'];
-            $atarStatus = ['' => 'Select Status', '1' => 'Open', '2' => 'Closed'];
+        $severity = ['' => __('hira.label_select_severity'), '1'=>'1','2'=>'2','3'=>'3','4'=>'4','5'=>'5'];
+        $likelihood = ['' => __('hira.label_select_likelihood'), '1'=>'1','2'=>'2','3'=>'3','4'=>'4','5'=>'5'];
+        $RecoCntrlDatas = ['' => __('hira.select_recommendation_atar'), '1'=>'N/A', '2'=>__('common.yes')];
+        $statusDatas = ['' => __('hira.select_status'), '1'=>__('hira.status_low'), '2'=>__('hira.status_moderate'),'3'=>__('hira.status_high')];
+        $atarStatus = ['' => __('hira.select_status'), '1'=>__('common.open'), '2'=>__('common.closed')];
 
 
-            $data = array(
-                'pagetitle' => "Hira Management",
-                'hiraData' => $hiraData,
-                'user_id' => $user_id,
-                'risks' => $risks,
-                'companyList' => $companyList,
-                'ProjectList' => $ProjectList,
-                'employeeList' => $employeeList,
-                'severity' => $severity,
-                'likelihood' => $likelihood,
-                'statusDatas' => $statusDatas,
-                'atarStatus' => $atarStatus,
-                'RecoCntrlDatas' => $RecoCntrlDatas,
-                'approvolData' => $approvolData,
-                'finalapprovaldata' => $finalapprovaldata,
-            );
+        $data = array(
+            'pagetitle' => __('hira.hira_management'),
+            'hiraData' => $hiraData,
+            'user_id' => $user_id,
+            'risks' => $risks,
+            'companyList' => $companyList,
+            'ProjectList' => $ProjectList,
+            'employeeList' => $employeeList,
+            'severity' => $severity,
+            'likelihood' => $likelihood,
+            'statusDatas' => $statusDatas,
+            'atarStatus' => $atarStatus,
+            'RecoCntrlDatas' => $RecoCntrlDatas,
+            'approvolData' => $approvolData,
+            'finalapprovaldata' => $finalapprovaldata,
+        );
 
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -1538,7 +1550,7 @@ class Hira_Controller extends Controller
             $view = view('admin.hira_management.action_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "hira_management.pdf";
+            $filename = __('hira.hira_management_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -1547,7 +1559,7 @@ class Hira_Controller extends Controller
     }
 
 
-    public function getRiskMatrixColor(Request $request)
+     public function getRiskMatrixColor(Request $request)
     {
         $severity   = $request->seve_val;
         $likelihood = $request->likel_val;
@@ -1563,7 +1575,7 @@ class Hira_Controller extends Controller
             ->where('severity', $severity)
             ->where('likelihood', $likelihood)
             ->first();
-        // dd($request);
+            // dd($request);
 
         if ($risk) {
             return response()->json([

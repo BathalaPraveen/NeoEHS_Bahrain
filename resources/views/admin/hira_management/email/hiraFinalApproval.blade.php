@@ -61,52 +61,52 @@
         <table>
             <thead>
                 <tr>
-                    <th colspan="2">Reviewer Approval Details</th>
+                    <th colspan="2">{{ __("hira.hira_details") }}</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Hira ID:</strong></td>
+                    <td><strong>{{ __('hira.label_hira_id') }}:</strong></td>
                     <td>{{ $details['hirarc_unique_id'] }}</td>
                 </tr>
                     <tr>
-                        <td><strong>Reporter Name:</strong></td>
+                        <td><strong>{{ __('common.reporter_name') }}:</strong></td>
                         <td>{{ getUsername($details['reporter_id']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Reporter Designation:</strong></td>
+                        <td><strong>{{ __('common.reporter_dis') }}:</strong></td>
                         <td>{{ getUserdesignation($details['reporter_designation_id']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Reported Date & Time:</strong></td>
+                        <td><strong>{{ __('common.date_time') }}:</strong></td>
                         <td>{{ Displaydatetimeformat($details['reported_datetime']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Company:</strong></td>
+                        <td><strong>{{ __('common.company_name') }}:</strong></td>
                         <td>{{ getCompanyname($details['fk_company_id']) }}</td>
                     </tr>
                 <tr>
-                    <td><strong>Location:</strong></td>
+                    <td><strong>{{ __('common.loc') }}:</strong></td>
                     <td>{{ getLocationname($details['fk_location_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Unit:</strong></td>
+                    <td><strong>{{ __('common.unit_name') }}:</strong></td>
                     <td>{{ getUnitname($details['fk_unit_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Department:</strong></td>
+                    <td><strong>{{ __('common.dept_name') }}:</strong></td>
                     <td>{{ getDepartment($details['fk_department_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Project:</strong></td>
+                    <td><strong>{{ __('common.project_name') }}:</strong></td>
                     <td>{{ getProjectname($details['fk_project_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Verified By:</strong></td>
+                    <td><strong>{{ __('hira.label_verified_by') }}:</strong></td>
                     <td>{{ getUsername(($details['reported_hsse_id'])) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Description entered by Verifier:</strong></td>
+                    <td><strong>{{ __('hira.label_description_verifier') }}:</strong></td>
                     <td>{{($details['hsse_reason']) }}</td>
                 </tr>
 
@@ -118,7 +118,7 @@
 
     <footer style="font-size: 14px; color: #666; text-align: center;">
         <a href="{{ admin_url($details['web_link']) }}">
-            <button class="success-button">View</button>
+            <button class="success-button">{{ __('common.view') }}</button>
         </a>
     </footer>
 </body>
