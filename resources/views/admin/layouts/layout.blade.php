@@ -18,6 +18,9 @@
     <script src="{{ asset('assets/admin/libs/choices.js/public/assets/scripts/choices.min.js') }}"></script>
     <!-- Main Theme Js -->
     <script src="{{ asset('assets/admin/js/main.js') }}"></script>
+    <script>
+        window.assetBase = "{{ asset('/') }}";
+    </script>
     <!-- Bootstrap Css -->
     {{-- <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"> --}}
     @if ($currentlanguage->short_name == 'ar')
