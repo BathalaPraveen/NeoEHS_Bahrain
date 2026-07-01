@@ -19,20 +19,21 @@
     <!-- Main Theme Js -->
     <script src="{{ asset('assets/admin/js/main.js') }}"></script>
     <!-- Bootstrap Css -->
-    <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome/css/all.min.css') }}">
-    <!-- Style Css -->
-    <link href="{{ asset('assets/admin/css/styles.css') }}" rel="stylesheet">
-    <!-- Scrollbar CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/plugins/DataTables/datatables.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/plugins/jasny-bootstrap/css/jasny-bootstrap.min.css') }}">
-    //languageswith
+    {{-- <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"> --}}
     @if ($currentlanguage->short_name == 'ar')
         <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css') }}"
             rel="stylesheet">
     @else
         <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     @endif
+    <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome/css/all.min.css') }}">
+    <!-- Style Css -->
+    <link href="{{ asset('assets/admin/css/styles.css') }}" rel="stylesheet">
+    <!-- Scrollbar CSS -->
+    <link rel="stylesheet" href="{{ asset('assets/plugins/DataTables/datatables.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/plugins/jasny-bootstrap/css/jasny-bootstrap.min.css') }}">
+
+
     <!-- Icons Css -->
     <link href="{{ asset('assets/admin/css/icons.css') }}" rel="stylesheet">
     <!-- Node Waves Css -->
