@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Height Permit PDF')
+@section('title', __('ptw.ptw_height_pdf'))
 <style>
     /* ================= PAGE ================= */
     @page {
@@ -81,7 +81,7 @@
     }
 
     .pdf-table th {
-        background-color: #1f3b6d;
+        background-color: #000000; 
         color: #ffffff;
         font-weight: bold;
         text-align: center;
@@ -142,7 +142,7 @@
     }
 
     .pdf-section-title td {
-        background-color: #1f3b6d;
+        background-color: #000000; 
         color: #ffffff;
         font-weight: bold;
         text-align: center;
@@ -178,24 +178,24 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    Height Permit
+                    {{ __('ptw.height_permit') }}
                 </td>
             </tr>
         </table>
 
         <table class="info-table">
             <tr>
-                <td colspan="6" class="section-header">Basic Details</td>
+                <td colspan="6" class="section-header">{{ __('common.basic_detail') }}</td>
             </tr>
 
             <tr>
-                <td class="label">PTW ID</td>
+                <td class="label">{{ __('ptw.label_ptw_id') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ $ptw_height_main->ptw_unique_id }}
                 </td>
 
-                <td class="label">Reporter Name</td>
+                <td class="label">{{ __('common.reporter_name') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ getUsername($ptw_height_main->ptw_reporter_id) }}
@@ -203,13 +203,13 @@
             </tr>
 
             <tr>
-                <td class="label">Reporter's Designation</td>
+                <td class="label">{{ __('ptw.label_reporter_designation') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ getDesignationname($ptw_height_main->ptw_reporter_id) }}
                 </td>
 
-                <td class="label">Reported Date and Time</td>
+                <td class="label">{{ __('ptw.label_reported_date_time') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ Displaydatetimeformat($ptw_height_main->ptw_report_datetime) }}
@@ -219,7 +219,7 @@
 
         <table class="info-table">
             <tr>
-                <td colspan="6" class="section-header">Operating Management Details</td>
+                <td colspan="6" class="section-header">{{ __('common.operating_management_details') }}</td>
             </tr>
 
             <tr>
@@ -251,13 +251,13 @@
             </tr>
 
             <tr>
-                <td class="label">Project</td>
+                <td class="label">{{ __('ptw.label_project') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ getProjectname($ptw_height_main->ptw_project_id) }}
                 </td>
 
-                <td class="label">Specific Area</td>
+                <td class="label">{{ __('ptw.label_specific_area') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ $ptw_height_main->ptw_exact_location }}
@@ -265,13 +265,13 @@
             </tr>
 
             <tr>
-                <td class="label">Approver</td>
+                <td class="label">{{ __('ptw.label_approver') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $ptw_height_main->ptw_approved_by))) }}
                 </td>
 
-                <td class="label">Date of Permit</td>
+                <td class="label">{{ __('ptw.label_date_of_permit') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ Displaydateformat($ptw_height_main->ptw_date) }}
@@ -279,13 +279,13 @@
             </tr>
 
             <tr>
-                <td class="label">Valid From</td>
+                <td class="label">{{ __('ptw.label_valid_from') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ Displaytimeformat($ptw_height_main->ptw_valid_from) }}
                 </td>
 
-                <td class="label">Valid To</td>
+                <td class="label">{{ __('ptw.label_valid_to') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ Displaytimeformat($ptw_height_main->ptw_valid_to) }}
@@ -293,7 +293,7 @@
             </tr>
 
             <tr>
-                <td class="label">Permit Work Description</td>
+                <td class="label">{{ __('ptw.label_permit_work_desc') }}</td>
                 <td class="colon">:</td>
                 <td class="value" colspan="4">
                     {!! $ptw_height_main->ptw_desc !!}
@@ -304,11 +304,11 @@
         <table class="pdf-table">
             <thead>
                 <tr>
-                    <th style="width:5%" class="section-header">S.No</th>
-                    <th style="width:35%" class="section-header">Risk Control Measures</th>
-                    <th style="width:15%" class="section-header">Yes / No / NA</th>
-                    <th style="width:25%" class="section-header">Evidence Images</th>
-                    <th style="width:20%" class="section-header">Remarks</th>
+                    <th style="width:5%" class="section-header">{{ __('common.sno') }}</th>
+                    <th style="width:35%" class="section-header">{{ __('ptw.col_risk_control_measures') }}</th>
+                    <th style="width:15%" class="section-header">{{ __('ptw.col_yes_no_na') }}</th>
+                    <th style="width:25%" class="section-header">{{ __('ptw.col_evidence_images') }}</th>
+                    <th style="width:20%" class="section-header">{{ __('ptw.label_remarks') }}</th>
                 </tr>
             </thead>
 
@@ -349,7 +349,7 @@
                                         </tr>
                                     </table>
                                 @else
-                                    No Image
+                                    {{ __('ptw.no_image') }}
                                 @endif
                             </td>
 
@@ -358,7 +358,7 @@
                     @endforeach
                 @else
                     <tr>
-                        <td colspan="5" class="center">No data available</td>
+                        <td colspan="5" class="center">{{ __('common.nodata') }}</td>
                     </tr>
                 @endif
             </tbody>
@@ -370,9 +370,9 @@
         <table class="pdf-table">
             <thead>
                 <tr>
-                    <th style="width:20%" class="section-header">HIRA Number</th>
-                    <th style="width:50%" class="section-header">Description</th>
-                    <th style="width:30%" class="section-header">Image / Document</th>
+                    <th style="width:20%" class="section-header">{{ __('ptw.label_hira_number') }}</th>
+                    <th style="width:50%" class="section-header">{{ __('ptw.label_description') }}</th>
+                    <th style="width:30%" class="section-header">{{ __('ptw.col_image_document') }}</th>
                 </tr>
             </thead>
 
@@ -409,7 +409,7 @@
 
                 @if (!$hasData)
                     <tr>
-                        <td colspan="3" class="center">No HIRA data available</td>
+                        <td colspan="3" class="center">{{ __('ptw.no_hira_data') }}</td>
                     </tr>
                 @endif
             </tbody>
@@ -417,7 +417,7 @@
 
         <table class="pdf-section-title">
             <tr>
-                <td>Work Location Document</td>
+                <td>{{ __('ptw.section_work_location_doc') }}</td>
             </tr>
         </table>
 
@@ -470,7 +470,7 @@
 
             <table class="pdf-section-title">
                 <tr>
-                    <td>Other Document Upload</td>
+                    <td>{{ __('ptw.other_document_upload') }}</td>
                 </tr>
             </table>
 
@@ -524,7 +524,7 @@
     @else
         <table class="pdf-table">
             <tr>
-                <td class="center">No documents available</td>
+                <td class="center">{{ __('ptw.no_documents_available') }}</td>
             </tr>
         </table>
         @endif
@@ -534,7 +534,7 @@
 
             <table class="pdf-section-title">
                 <tr>
-                    <td>Permit Reviewer Approval Log Details</td>
+                    <td>{{ __('ptw.section_reviewer_log') }}</td>
                 </tr>
             </table>
 
@@ -543,19 +543,19 @@
                     <tbody>
 
                         <tr>
-                            <td class="label">Status</td>
+                            <td class="label">{{ __('ptw.label_status') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 @if ($approval->approval_type_id == 1)
-                                    Approved
+                                    {{ __('ptw.badge_approved') }}
                                 @elseif ($approval->approval_type_id == 2)
-                                    Rejected
+                                    {{ __('ptw.badge_rejected') }}
                                 @elseif ($approval->approval_type_id == 7)
-                                    Reopened
+                                    {{ __('ptw.badge_reopened') }}
                                 @endif
                             </td>
 
-                            <td class="label">Date & Time</td>
+                            <td class="label">{{ __('common.date_time') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ $approval->approver_report_dt ? Displaydatetimeformat($approval->approver_report_dt) : '-' }}
@@ -563,7 +563,7 @@
                         </tr>
 
                         <tr>
-                            <td class="label">Action By</td>
+                            <td class="label">{{ __('common.action_by') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ getUsername($approval->approver_login_id) ?? '-' }}
@@ -571,11 +571,11 @@
 
                             <td class="label">
                                 @if ($approval->approval_type_id == 2)
-                                    Rejected Reason
+                                    {{ __('ptw.label_rejected_reason') }}
                                 @elseif ($approval->approval_type_id == 1)
-                                    Approved Reason
+                                    {{ __('ptw.label_approved_reason') }}
                                 @elseif ($approval->approval_type_id == 7)
-                                    Reopen Reason
+                                    {{ __('ptw.label_reopen_reason') }}
                                 @endif
                             </td>
                             <td class="colon">:</td>
@@ -588,7 +588,7 @@
 
                         @if ($images->count())
                             <tr>
-                                <td class="label">Uploaded Images</td>
+                                <td class="label">{{ __('ptw.label_uploaded_images') }}</td>
                                 <td class="colon">:</td>
                                 <td colspan="4">
                                     <table class="pdf-image-table">
@@ -629,7 +629,7 @@
 
             <table class="pdf-section-title">
                 <tr>
-                    <td>Permit Approver Approval Log Details</td>
+                    <td>{{ __('ptw.section_approver_log') }}</td>
                 </tr>
             </table>
 
@@ -639,19 +639,19 @@
 
                         {{-- STATUS + DATE --}}
                         <tr>
-                            <td class="label">Status</td>
+                            <td class="label">{{ __('ptw.label_status') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 @if ($approval->approval_type_id == 3)
-                                    Approved
+                                    {{ __('ptw.badge_approved') }}
                                 @elseif ($approval->approval_type_id == 4)
-                                    Rejected
+                                    {{ __('ptw.badge_rejected') }}
                                 @elseif ($approval->approval_type_id == 7)
-                                    Reopened
+                                    {{ __('ptw.badge_reopened') }}
                                 @endif
                             </td>
 
-                            <td class="label">Date & Time</td>
+                            <td class="label">{{ __('common.date_time') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ $approval->approver_report_dt ? Displaydatetimeformat($approval->approver_report_dt) : '-' }}
@@ -660,7 +660,7 @@
 
                         {{-- ACTION BY + REASON --}}
                         <tr>
-                            <td class="label">Action By</td>
+                            <td class="label">{{ __('common.action_by') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ getUsername($approval->approver_login_id) ?? '-' }}
@@ -668,11 +668,11 @@
 
                             <td class="label">
                                 @if ($approval->approval_type_id == 4)
-                                    Rejected Reason
+                                    {{ __('ptw.label_rejected_reason') }}
                                 @elseif ($approval->approval_type_id == 3)
-                                    Approved Reason
+                                    {{ __('ptw.label_approved_reason') }}
                                 @elseif ($approval->approval_type_id == 7)
-                                    Reopen Reason
+                                    {{ __('ptw.label_reopen_reason') }}
                                 @endif
                             </td>
                             <td class="colon">:</td>
@@ -688,7 +688,7 @@
 
                         @if ($images->count())
                             <tr>
-                                <td class="label">Uploaded Images</td>
+                                <td class="label">{{ __('ptw.label_uploaded_images') }}</td>
                                 <td class="colon">:</td>
                                 <td colspan="4">
                                     <table class="pdf-image-table">
@@ -731,7 +731,7 @@
 
             <table class="pdf-section-title">
                 <tr>
-                    <td>Permit Closure Log Details</td>
+                    <td>{{ __('ptw.section_closure_log') }}</td>
                 </tr>
             </table>
 
@@ -741,19 +741,19 @@
 
                         {{-- STATUS + DATE --}}
                         <tr>
-                            <td class="label">Status</td>
+                            <td class="label">{{ __('ptw.label_status') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 @if ($approval->approval_type_id == 5)
-                                    Close Permit
+                                    {{ __('ptw.badge_close_permit') }}
                                 @elseif ($approval->approval_type_id == 6)
-                                    Stop Permit
+                                    {{ __('ptw.badge_stop_permit') }}
                                 @elseif ($approval->approval_type_id == 7)
-                                    Reopened
+                                    {{ __('ptw.badge_reopened') }}
                                 @endif
                             </td>
 
-                            <td class="label">Date & Time</td>
+                            <td class="label">{{ __('common.date_time') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ $approval->approver_report_dt ? Displaydatetimeformat($approval->approver_report_dt) : '-' }}
@@ -762,7 +762,7 @@
 
                         {{-- ACTION BY + REASON --}}
                         <tr>
-                            <td class="label">Action By</td>
+                            <td class="label">{{ __('common.action_by') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ getUsername($approval->approver_login_id) ?? '-' }}
@@ -770,11 +770,11 @@
 
                             <td class="label">
                                 @if ($approval->approval_type_id == 6)
-                                    Stopped Reason
+                                    {{ __('ptw.label_stopped_reason') }}
                                 @elseif ($approval->approval_type_id == 5)
-                                    Closed Reason
+                                    {{ __('ptw.label_closed_reason') }}
                                 @elseif ($approval->approval_type_id == 7)
-                                    Reopen Reason
+                                    {{ __('ptw.label_reopen_reason') }}
                                 @endif
                             </td>
                             <td class="colon">:</td>
@@ -790,7 +790,7 @@
 
                         @if ($images->count())
                             <tr>
-                                <td class="label">Uploaded Images</td>
+                                <td class="label">{{ __('ptw.label_uploaded_images') }}</td>
                                 <td class="colon">:</td>
                                 <td colspan="4">
                                     <table class="pdf-image-table">

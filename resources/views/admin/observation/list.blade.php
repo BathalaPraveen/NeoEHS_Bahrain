@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Observation List')
+@section('title', __('observation.bbs_list'))
 @section('pageurl', admin_url('observation/list'))
 @section('content')
 
@@ -13,8 +13,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Observation</li>
-                        <li class="breadcrumb-item active" aria-current="page">Observation List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('observation.bbs') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('observation.bbs_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -26,12 +26,12 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Observation List</h5>
+                                <h5 class="card-title">{{ __('observation.bbs_list') }}</h5>
                             </div>
                             <div class="ms-auto">
+                                <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('observation/add') }}" dataId=""
                                     class=""></x-button-add>
-                                <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                             </div>
                         </div>
                     </div>
@@ -50,9 +50,8 @@
                                 <div class="card-body">
                                     <div class="col-md-12">
                                         <div class="row">
-
                                             <div class="col-md-3 form-input">
-                                                <label class="form-label">Select Company</label>
+                                                <label class="form-label">{{ __('common.company_name') }}</label>
                                                 <select name="cont_company" id="cont_company" class=" form-control select2"
                                                     style="width: 100%">
                                                     <option value="">{{ __('common.select_comp') }}</option>
@@ -63,8 +62,6 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.loc_name') }}</label>
                                                 <select name="cont_location" id="cont_location" class=" form-control select2"
@@ -73,9 +70,6 @@
 
                                                 </select>
                                             </div>
-
-
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.unit_name') }}</label>
                                                 <select name="cont_unit" id="cont_unit" class=" form-control select2"
@@ -84,9 +78,6 @@
 
                                                 </select>
                                             </div>
-
-
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.dept_name') }}</label>
                                                 <select name="cont_dept" id="cont_dept" class=" form-control select2"
@@ -95,13 +86,11 @@
 
                                                 </select>
                                             </div>
-
-
                                             <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label require">Project </label>
+                                                <label class="form-label">{{ __('common.project_name') }}</label>
                                                 <select name="obs_project_id" id="obs_project_id"
                                                     class=" form-control select2" style="width: 100%">
-                                                    <option value="">Select Project </option>
+                                                    <option value="">{{ __('observation.select_project') }}</option>
                                                     @foreach ($ProjectList as $project)
                                                     <option value="{{ encryptId($project->id) }}">
                                                         {{ $project->project_name }}
@@ -109,15 +98,11 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-
-
-
-
                                             <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label ">Responsible Person</label>
+                                                <label class="form-label">{{ __('observation.responsible_person') }}</label>
                                                 <select name="obs_assigner_id" id="obs_assigner_id"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Responsible Person</option>
+                                                    <option value="">{{ __('observation.select_responsible_person') }}</option>
                                                     @foreach ($employeeList as $employee)
                                                     <option value="{{ encryptId($employee->user_id) }}"
                                                         @if ($employee->emp_name == $employee->user_id) selected @endif>
@@ -126,12 +111,11 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-
                                             <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label ">HSE Category</label>
+                                                <label class="form-label">{{ __('observation.hse_cat') }}</label>
                                                 <select name="obs_cat_id" id="obs_cat_id" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select HSE Category</option>
+                                                    <option value="">{{ __('observation.select_hse_category') }}</option>
                                                     @foreach ($observation_category as $category)
                                                     <option value="{{ encryptId($category->hse_id) }}">
                                                         {{ $category->hse_cat }}
@@ -140,10 +124,10 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label ">Observation Type</label>
+                                                <label class="form-label">{{ __('observation.obs_type') }}</label>
                                                 <select name="obs_type_id" id="obs_type_id"
                                                     class=" form-control select2" style="width: 100%">
-                                                    <option value="">Select Observation Type</option>
+                                                    <option value="">{{ __('observation.select_bbs_type') }}</option>
                                                     @foreach ($observation_activities as $activities)
                                                     <option value="{{ encryptId($activities->hse_id) }}">
                                                         {{ $activities->hse_type }}
@@ -152,10 +136,10 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label">Risk Rating</label>
+                                                <label class="form-label">{{ __('observation.risk_rating') }}</label>
                                                 <select name="obs_risk_id" id="obs_risk_id"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Risk</option>
+                                                    <option value="">{{ __('observation.select_risk_rating') }}</option>
                                                     @foreach ($risk_rating as $key => $value)
                                                     <option value="{{ encryptId($key) }}">
                                                         {{ $value }}
@@ -163,25 +147,21 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
                                                 <input type="text" name="start_date" id="start_date"
                                                     class="form-control start_date">
                                             </div>
-
-
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.end_date') }}</label>
                                                 <input type="text" name="end_date" id="end_date"
                                                     class="form-control end_date">
                                             </div>
-
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.status') }}</label>
                                                 <select name="obs_app_status" id="obs_app_status"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Status</option>
+                                                    <option value="">{{ __('observation.select_status') }}</option>
                                                     @foreach ($obs_status as $stus)
                                                     <option value="{{ encryptId($stus->status_id) }}">
                                                         {{ $stus->status_text }}
@@ -189,52 +169,45 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-
-
                                             <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label">Main Status</label>
+                                                <label class="form-label">{{ __('observation.main_status') }}</label>
                                                 <select name="main_status" id="main_status"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Status</option>
+                                                    <option value="">{{ __('observation.select_status') }}</option>
                                                     @foreach ($main_status as $key => $value)
                                                     <option value="{{ encryptId($key) }}">
                                                         {{ $value }}
                                                     </option>
                                                     @endforeach
-
                                                 </select>
                                             </div>
-
-
                                             <div class="col-md-3 mt-2 d-flex align-items-end gap-2">
                                                 <x-button-search class="me-2"></x-button-search>
                                                 <x-button-reset class=""></x-button-reset>
                                             </div>
-
                                         </div>
                                     </div>
                                 </div>
                             </form>
                             <hr>
                         </div>
-
                         <div class="table-responsive">
                             <table id="datatable-list"
                                 class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Observation ID</th>
+                                        <th>{{ __('observation.obs_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Project</th>
-                                        <th>HSE Category</th>
-                                        <th>Observation Type</th>
-                                        <th>Risk Rating</th>
-                                        <th>Target Date</th>
-                                        <th>Reported Date & Time </th>
+                                        <th>{{ __('common.project_name') }}</th>
+                                        <th>{{ __('observation.hse_cat') }}</th>
+                                        <th>{{ __('observation.obs_type') }}</th>
+                                        <th>{{ __('observation.risk_rating') }}</th>
+                                        <th>{{ __('observation.target_date_ca') }}</th>
+                                        <th>{{ __('observation.reported_date_time_col') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -247,7 +220,6 @@
         </div>
     </div>
 </div>
-
 
 @stop
 @push('script')
@@ -275,7 +247,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_location').append('<option value="' + value.id + '">' +
                             value
@@ -288,7 +260,7 @@
                 }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
@@ -300,7 +272,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_unit').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -312,7 +284,7 @@
                 }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
@@ -325,7 +297,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __("common.select_dept") }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_dept').append('<option value="' + value.id + '">' +
                             value
@@ -338,7 +310,7 @@
                 }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __("common.select_dept") }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });

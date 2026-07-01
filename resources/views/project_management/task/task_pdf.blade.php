@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Project PDF')
+@section('title', __('project.task_pdf_act_title'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -101,22 +101,22 @@
         </table>
 <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Basic Details</td>
+        <td colspan="4" class="section-header">{{ __('project.project_basic_det') }}</td>
     </tr>
 
     <tr>
-        <td class="label-cell">Project ID</td>
+        <td class="label-cell">{{__('project.project_id')}}</td>
         <td class="value-cell">{{ $Project_data->project_unique_id }}</td>
 
-        <td class="label-cell">Reporter Name</td>
+        <td class="label-cell">{{ __('common.reporter_name') }}</td>
         <td class="value-cell">{{ getUsername($Project_data->reporter_id) }}</td>
     </tr>
 
     <tr>
-        <td class="label-cell">Reporter's Designation</td>
+        <td class="label-cell">{{ __('common.des_name') }}</td>
         <td class="value-cell">{{ getDesignationname($Project_data->designation) }}</td>
 
-        <td class="label-cell">Created Date and Time</td>
+        <td class="label-cell">{{ __('common.created_date_time') }}</td>
         <td class="value-cell">
             {{ Displaydatetimeformat($Project_data->created_date_time) }}
         </td>
@@ -140,7 +140,7 @@
 </table>
 <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Project Details</td>
+        <td colspan="4" class="section-header">{{__('project.project_details')}}</td>
     </tr>
 
     <tr>
@@ -149,7 +149,7 @@
             {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $Project_data->department_groups))) }}
         </td>
 
-        <td class="label-cell">Employee List</td>
+        <td class="label-cell">{{ __('common.employee_list') }}</td>
         <td class="value-cell">
             {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $Project_data->team_members))) }}
         </td>
@@ -164,7 +164,7 @@
     </tr>
 
     <tr>
-        <td class="label-cell">Project Description</td>
+        <td class="label-cell">{{__('project.project_description')}}</td>
         <td class="value-cell" colspan="3">
             {!! $Project_data->project_description !!}
         </td>
@@ -172,35 +172,35 @@
 </table>
 <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Task Details</td>
+        <td colspan="4" class="section-header">{{__('project.task_det')}}</td>
     </tr>
 
     <tr>
-        <td class="label-cell">Assigned By</td>
+        <td class="label-cell">{{ __('common.assign_by') }}</td>
         <td class="value-cell">
             {{ getUsername($Task_data->task_reporter_id) }}
         </td>
 
-        <td class="label-cell">Assign To</td>
+        <td class="label-cell">{{ __('common.assign_to') }}</td>
         <td class="value-cell">
             {{ getUsername($Task_data->assigned_to) }}
         </td>
     </tr>
 
     <tr>
-        <td class="label-cell">Target Date</td>
+        <td class="label-cell">{{ __('common.targetdate') }}</td>
         <td class="value-cell">
             {{ Displaydateformat($Task_data->target_date) }}
         </td>
 
-        <td class="label-cell">Title</td>
+        <td class="label-cell">{{ __('common.title') }}</td>
         <td class="value-cell">
             {{ $Task_data->task_title }}
         </td>
     </tr>
 
     <tr>
-        <td class="label-cell">Task</td>
+        <td class="label-cell">{{ __('common.title_des') }}</td>
         <td class="value-cell" colspan="3">
             {{ $Task_data->task_description }}
         </td>
@@ -210,17 +210,17 @@
 
 <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Action Log Details</td>
+        <td colspan="4" class="section-header">{{ __('common.act_log_det') }}</td>
     </tr>
 </table>
 
 <table class="info-table acknowledge-table">
     <thead>
         <tr>
-            <th>S.No</th>
-            <th>Action Description</th>
-            <th>Date / Time</th>
-            <th>Attachments</th>
+            <th>{{ __('common.sno') }}</th>
+            <th>{{ __('common.act_dec') }}</th>
+            <th>{{ __('common.date_time') }}</th>
+            <th>{{ __('common.attachments') }}</th>
         </tr>
     </thead>
     <tbody>
@@ -254,13 +254,13 @@
                                  style="max-width:100px;max-height:100px;">
                         @else
                             <a href="{{ asset('/'.$firstFile->task_file_path) }}" target="_blank">
-                                View Document
+                                {{ __('common.view_doc') }}
                             </a>
                         @endif
                     </td>
                 @else
                     <td class="text-center text-muted">
-                        No attachments
+                        {{ __('common.no_att') }}
                     </td>
                 @endif
             </tr>
@@ -276,7 +276,7 @@
                                  style="max-width:100px;max-height:100px;">
                         @else
                             <a href="{{ asset('/'.$file->task_file_path) }}" target="_blank">
-                                View Document
+                                {{ __('common.view_doc') }}
                             </a>
                         @endif
                     </td>
@@ -291,29 +291,29 @@
 
 <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Approve Log Details</td>
+        <td colspan="4" class="section-header">{{ __('common.app_loc_det') }}</td>
     </tr>
 
     @foreach ($final_log as $Plantdata)
         <tr>
-            <td class="label-cell">Status</td>
+            <td class="label-cell">{{ __('common.status') }}</td>
             <td class="value-cell">
                 {{ $Plantdata->approval_type_id == 3 ? 'Approved' : 'Rejected' }}
             </td>
 
-            <td class="label-cell">Approved / Rejected Date & Time</td>
+            <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
             <td class="value-cell">
                 {{ Displaydatetimeformat($Plantdata->task_ca_datetime) ?? '-' }}
             </td>
         </tr>
 
         <tr>
-            <td class="label-cell">Approved / Rejected By</td>
+            <td class="label-cell">{{ __('common.app_rej_by') }}</td>
             <td class="value-cell">
                 {{ getUsername($Plantdata->fk_task_assigner_login_id) ?? '-' }}
             </td>
 
-            <td class="label-cell">CA Completed By</td>
+            <td class="label-cell">{{ __('common.ca_com_by') }}</td>
             <td class="value-cell">
                 {{ getUsername($Plantdata->fk_task_assigner_role_id) ?? '-' }}
             </td>
@@ -321,7 +321,7 @@
 
         @if ($Plantdata->approval_type_id == 4)
             <tr>
-                <td class="label-cell">Rejected for Reason</td>
+                <td class="label-cell">{{ __('common.rej_for_res') }}</td>
                 <td class="value-cell" colspan="3">
                     {{ $Plantdata->task_ca_desc }}
                 </td>
@@ -330,7 +330,7 @@
 
         @if ($Plantdata->approval_type_id == 3)
             <tr>
-                <td class="label-cell">Approved Reason</td>
+                <td class="label-cell">{{ __('common.app_res') }}</td>
                 <td class="value-cell" colspan="3">
                     {{ $Plantdata->task_ca_desc }}
                 </td>

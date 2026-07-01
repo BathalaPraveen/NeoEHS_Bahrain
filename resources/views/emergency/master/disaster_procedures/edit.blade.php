@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Procedure to follow')
+@section('title', __('emergency.edit_pro_to_follow'))
 @section('pageurl', admin_url('emergency/proceduretofollow'))
 @section('content')
     <style>
@@ -37,11 +37,13 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('emergency/proceduretofollow') }}">Procedure to follow List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Procedure to follow</li>
+                                    href="{{ admin_url('emergency/proceduretofollow') }}">{{ __('emergency.pro_to_follow_list') }}</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.edit_pro_to_follow') }}
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -57,7 +59,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Procedure to follow</h5>
+                                            <h5 class="card-title">{{ __('emergency.edit_pro_to_follow') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -73,10 +75,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Disaster Type</label>
-                                                <select name="disaster_type" id="disaster_type" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">Select Disaster Type</option>
+                                                <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
+                                                <select name="disaster_type" id="disaster_type"
+                                                    class=" form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('emergency.select_disast_typ') }}</option>
                                                     @foreach ($typ_disaster as $dis)
                                                         <option
                                                             value="{{ encryptId($dis->id) }}"{{ encryptId($dis->id) == encryptId($selected_id) ? 'selected' : '' }}>
@@ -88,10 +90,9 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4" id="dis-section">
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
-
-                                                <h5>Procedure to follow</h5>
+                                                <h5>{{ __('emergency.pro_to_follow') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                 </span>
                                             </div>
                                             @php $count = 1; @endphp
@@ -99,13 +100,11 @@
                                                 <div class="col-md-12 mt-3 dis-box" data-id="{{ $steps->id }}">
                                                     <div class="d-flex gap-2">
                                                         <div class="flex-grow-1">
-                                                            <input type="text"
-                                                                name="procedures[{{ $count }}]"
+                                                            <input type="text" name="procedures[{{ $count }}]"
                                                                 class="form-control dis-field"
                                                                 value="{{ $steps->procedures }}"
-                                                                placeholder="Enter Procedure to follow">
-                                                            <input type="hidden"
-                                                                name="procedures_id[{{ $count }}]"
+                                                                placeholder="{{ __('emergency.enter_pro_to_follow') }}">
+                                                            <input type="hidden" name="procedures_id[{{ $count }}]"
                                                                 value="{{ $steps->id }}">
                                                         </div>
                                                         <button type="button" class="btn btn-danger delete-equ"
@@ -166,7 +165,7 @@
                 },
                 messages: {
                     disaster_type: {
-                        required: "Equipment type is required"
+                        required: "{{ __('emergency.dis_typ_req') }}"
                     }
                 },
                 errorElement: 'span',
@@ -217,7 +216,7 @@
                                 <input type="text"
                                     name="${inputName}"
                                     class="form-control dis-field"
-                                    placeholder="Enter Procedure to follow">
+                                    placeholder="{{ __('emergency.enter_pro_to_follow') }}">
 
                                 <input type="hidden" name="procedures_id[${id}]">
                             </div>
@@ -240,15 +239,15 @@
                 if (total <= 1) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'At least one Procedure to follow is required!'
+                        title: "{{ __('emergency.pro_to_follow_atleastone') }}"
                     });
                     return;
                 }
                 let box = $(this).closest('.dis-box');
                 let usequId = box.data('id');
                 Swal.fire({
-                    title: 'Are you sure?',
-                    text: "Do you want to delete this Procedure to follow?",
+                    title: "{{ __('common.are_you_sure') }}",
+                    text: "{{ __('emergency.pro_to_follow_delete') }}",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonText: 'Yes'
@@ -309,11 +308,11 @@
                         }
                     },
                     messages: {
-                        required: "Procedure to follow is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 100 characters",
-                        uniqueEquipmentInForm: "Duplicate Procedure to follow in the form",
-                        remote: "Procedure to follow already exists for selected Disaster"
+                        required: "{{ __('emergency.pro_to_follow_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueEquipmentInForm: "{{ __('emergency.pro_to_follow_duplicate') }}",
+                        remote: "{{ __('emergency.pro_to_follow_exist_for_distyp') }}"
                     }
                 });
 

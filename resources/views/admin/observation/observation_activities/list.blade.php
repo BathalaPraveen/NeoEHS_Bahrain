@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Observation Activities')
+@section('title', __('observation.bbs_typ'))
 @section('pageurl', admin_url('type_of_activities/list'))
 @section('content')
     <style>
@@ -68,8 +68,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
 
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Observation Type</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('observation.bbs_typ') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -87,7 +87,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Observation Type List</h5>
+                                            <h5 class="card-title">{{ __('observation.bbs_typ_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
 
@@ -106,7 +106,7 @@
                                         <thead class="thead-primary">
                                             <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Observation Type</th>
+                                        <th>{{ __('observation.bbs_typ') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                         </thead>
@@ -126,8 +126,8 @@
     <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="addLabel">Add Observation Type</h5>
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title" id="addLabel">{{ __('observation.add_bbs_type') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -135,9 +135,9 @@
                         @csrf
                         <div class="mb-2">
                             <div class="form-group form-input">
-                                <label class="form-label require">Observation Type</label>
+                                <label class="form-label require">{{ __('observation.bbs_typ') }}</label>
                                 <input type="text" name="hse_type" id="hse_type" class="form-control"
-                                    placeholder="Enter Observation Type">
+                                    placeholder="{{ __('observation.enter_bbs_typ') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -152,8 +152,8 @@
     <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content bg-white">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="addLabel">Edit Observation Type</h5>
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title" id="addLabel">{{ __('observation.edit_bbs_typ') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -161,7 +161,7 @@
                         @csrf
                         <input type="hidden" name="hse_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Observation Type</label>
+                            <label class="form-label require">{{ __('observation.bbs_typ') }}</label>
                             <input type="text" name="hse_type" id="edit_hse_type" class="form-control" required>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -304,7 +304,7 @@
                 }, 150);
             });
             /* Delete Record */
-           
+
         });
         $(document).ready(function() {
             function validateForms(formId) {
@@ -332,16 +332,16 @@
 
                             }
                         }
-                            
+
                         },
                     },
                     messages: {
                         hse_type: {
-                            required: "Observation Type is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Observation Type already exists"
+                            required: "{{ __('observation.bbs_typ_req') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('observation.bbs_act_exits') }}"
 
                         },
                     },
@@ -376,11 +376,11 @@
                         $("#edit_hse_type").val(response.data.hse_type);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.er_fet_data') }}");
                 }
             });
         });

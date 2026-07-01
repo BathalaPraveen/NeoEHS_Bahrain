@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Dashboard')
+@section('title', __('common.dashboard'))
 @section('pageurl', admin_url('ptw/dashboard'))
 
 @section('content')
@@ -56,8 +56,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">PTW</li>
-                            <li class="breadcrumb-item active" aria-current="page">PTW Dashboard</li>
+                            <li class="breadcrumb-item " aria-current="page">{{ __('ptw.ptw') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('ptw.dashboard') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -65,7 +65,7 @@
             <div class="card mainCard border-top border-0 border-4 border-primary">
                 <div class="card-header">
                     <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                        <h5 class="card-title mb-0">PTW Dashboard</h5>
+                        <h5 class="card-title mb-0">{{ __('ptw.dashboard') }}</h5>
                         <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                     </div>
                 </div>
@@ -75,10 +75,10 @@
                             <div class="col-md-12">
                                 <div class="row location-group-data">
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="company_id" class="form-label ">Company Name</label>
+                                        <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                         <select name="company_id" id="company_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Company Name</option>
+                                            <option value="">{{ __('common.select_comp') }}</option>
                                             @foreach ($companyList as $company)
                                                 <option value="{{ encryptId($company->id) }}">
                                                     {{ $company->company_name }}
@@ -87,24 +87,24 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="location_id" class="form-label ">Location Name </label>
+                                        <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                         <select name="location_id" id="location_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Location Name</option>
+                                            <option value="">{{ __('common.select_loc') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="unit_id" class="form-label ">Unit Name </label>
+                                        <label for="unit_id" class="form-label ">{{ __('common.unit_name') }}</label>
                                         <select name="unit_id" id="unit_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Unit Name</option>
+                                            <option value="">{{ __('common.select_unit') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="department_id" class="form-label ">Department Name </label>
+                                        <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                         <select name="department_id" id="department_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Department Name</option>
+                                            <option value="">{{ __('common.select_dept') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
@@ -152,7 +152,7 @@
                                                             {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                             class="text-success font-14" id="general_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -177,7 +177,7 @@
                                                             {{ isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}<span
                                                             class="text-success font-14" id="hot_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -202,7 +202,7 @@
                                                             {{ isset($masterLink[2]['count']) ? $masterLink[2]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                             class="text-success font-14" id="height_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -227,7 +227,7 @@
                                                             {{ isset($masterLink[3]['count']) ? $masterLink[3]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                             class="text-success font-14" id="lifting_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -252,7 +252,7 @@
                                                             {{ isset($masterLink[4]['count']) ? $masterLink[4]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}<span
                                                             class="text-success font-14" id="night_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -277,7 +277,7 @@
                                                             {{ isset($masterLink[5]['count']) ? $masterLink[5]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}<span
                                                             class="text-success font-14" id="excavation_total">0.00</span>%
                                                     </p>
                                                 </div>
@@ -298,7 +298,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">General Permit - Based on Months</h5>
+                            <h5 class="card-title">{{ __('ptw.general_permit_months') }}</h5>
                         </div>
                         <div class="card-body" id="general_permit_month"></div>
                     </div>
@@ -306,7 +306,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">General Permit - Based on Status</h5>
+                            <h5 class="card-title">{{ __('ptw.general_permit_status') }}</h5>
                         </div>
                         <div class="card-body" id="general_permit_status"></div>
                     </div>
@@ -316,7 +316,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Hot Permit - Based on Months</h5>
+                            <h5 class="card-title">{{ __('ptw.hot_permit_months') }}</h5>
                         </div>
                         <div class="card-body" id="hot_permit_month"></div>
                     </div>
@@ -324,7 +324,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Hot Permit - Based on Status</h5>
+                            <h5 class="card-title">{{ __('ptw.hot_permit_status') }}</h5>
                         </div>
                         <div class="card-body" id="hot_permit_status"></div>
                     </div>
@@ -334,7 +334,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Height Permit - Based on Months</h5>
+                            <h5 class="card-title">{{ __('ptw.height_permit_months') }}</h5>
                         </div>
                         <div class="card-body" id="height_permit_month"></div>
                     </div>
@@ -342,7 +342,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Height Permit - Based on Status</h5>
+                            <h5 class="card-title">{{ __('ptw.height_permit_status') }}</h5>
                         </div>
                         <div class="card-body" id="height_permit_status"></div>
                     </div>
@@ -352,7 +352,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Lifting Permit - Based on Months</h5>
+                            <h5 class="card-title">{{ __('ptw.lifting_permit_months') }}</h5>
                         </div>
                         <div class="card-body" id="lifting_permit_month"></div>
                     </div>
@@ -360,7 +360,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Lifting Permit - Based on Status</h5>
+                            <h5 class="card-title">{{ __('ptw.lifting_permit_status') }}</h5>
                         </div>
                         <div class="card-body" id="lifting_permit_status"></div>
                     </div>
@@ -370,7 +370,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Night Permit - Based on Months</h5>
+                            <h5 class="card-title">{{ __('ptw.night_permit_months') }}</h5>
                         </div>
                         <div class="card-body" id="night_permit_month"></div>
                     </div>
@@ -378,7 +378,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Night Permit - Based on Status</h5>
+                            <h5 class="card-title">{{ __('ptw.night_permit_status') }}</h5>
                         </div>
                         <div class="card-body" id="night_permit_status"></div>
                     </div>
@@ -388,7 +388,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Excavation Permit - Based on Months</h5>
+                            <h5 class="card-title">{{ __('ptw.excavation_permit_months') }}</h5>
                         </div>
                         <div class="card-body" id="excavation_permit_month"></div>
                     </div>
@@ -396,7 +396,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Excavation Permit - Based on Status</h5>
+                            <h5 class="card-title">{{ __('ptw.excavation_permit_status') }}</h5>
                         </div>
                         <div class="card-body" id="excavation_permit_status"></div>
                     </div>
@@ -675,7 +675,7 @@
                     ) {
                         $('#general_permit_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('ptw.no_data_found') }}
                             </div>
                         `);
                         return;
@@ -770,7 +770,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#general_permit_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -806,7 +806,7 @@
 
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#general_permit_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('ptw.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -912,7 +912,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#general_permit_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -947,7 +947,7 @@
                     ) {
                         $('#hot_permit_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('ptw.no_data_found') }}
                             </div>
                         `);
                         return;
@@ -1042,7 +1042,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#hot_permit_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -1078,7 +1078,7 @@
 
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#hot_permit_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('ptw.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -1180,7 +1180,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#hot_permit_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -1215,7 +1215,7 @@
                     ) {
                         $('#height_permit_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('ptw.no_data_found') }}
                             </div>
                         `);
                         return;
@@ -1310,7 +1310,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#height_permit_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -1346,7 +1346,7 @@
 
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#height_permit_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('ptw.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -1448,7 +1448,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#height_permit_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -1483,7 +1483,7 @@
                     ) {
                         $('#lifting_permit_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('ptw.no_data_found') }}
                             </div>
                         `);
                         return;
@@ -1578,7 +1578,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#lifting_permit_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -1614,7 +1614,7 @@
 
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#lifting_permit_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('ptw.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -1716,7 +1716,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#lifting_permit_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -1751,7 +1751,7 @@
                     ) {
                         $('#night_permit_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('ptw.no_data_found') }}
                             </div>
                         `);
                         return;
@@ -1846,7 +1846,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#night_permit_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -1882,7 +1882,7 @@
 
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#night_permit_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('ptw.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -1984,7 +1984,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#night_permit_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -2019,7 +2019,7 @@
                     ) {
                         $('#excavation_permit_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('ptw.no_data_found') }}
                             </div>
                         `);
                         return;
@@ -2114,7 +2114,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#excavation_permit_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -2150,7 +2150,7 @@
 
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count === 0)) {
                         $('#excavation_permit_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('ptw.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -2161,7 +2161,7 @@
 
                     if (total === 0) {
                         $('#excavation_permit_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('ptw.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -2260,7 +2260,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#excavation_permit_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('ptw.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -2276,7 +2276,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $('#location_id').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -2284,11 +2284,11 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert(__('ptw.swal_error_fetch_location'));
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
                 $('#location_id').trigger('change.');
             }
         });
@@ -2300,7 +2300,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -2308,11 +2308,11 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert(__('ptw.swal_error_fetch_unit'));
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
                 $('#unit_id').trigger('change.');
             }
         });
@@ -2325,7 +2325,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#department_id').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('ptw.select_department') }}</option>');
                         $.each(data, function(index, department) {
                             $('#department_id').append(
                                 '<option value="' + department.id + '">' + department.name +
@@ -2336,11 +2336,11 @@
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        alert(__('ptw.swal_error_fetch_dept'));
                     },
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
                 $('#department_id').trigger('change');
             }
         });

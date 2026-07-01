@@ -39,9 +39,9 @@ class Ptw_Gtw extends Controller
                     ->addColumn('action', function ($row) {
                         $btn = '';
 
-                        $btn .= '<a href="' . admin_url('ptw/gwt_edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                        $btn .= '<a href="' . admin_url('ptw/gwt_edit/' . encryptId($row->id)) . '" class=" " title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
 
-                        $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                        $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('ptw.btn_delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                         return $btn;
@@ -81,8 +81,8 @@ class Ptw_Gtw extends Controller
         ];
 
         $messages = [
-            'precaution.required'      => 'Please enter precaution',
-            'required_status.required' => 'Please select required status'
+            'precaution.required'      => __('ptw.val_enter_precaution'),
+            'required_status.required' => __('ptw.val_select_required_status')
         ];
 
         $validator = Validator::make($request->all(), $rules, $messages);
@@ -107,7 +107,7 @@ class Ptw_Gtw extends Controller
         $this->ptw->store($data);
 
         return redirect(admin_url('ptw/gwt_list'))
-            ->with('success', 'GWP created successfully');
+            ->with('success', __('ptw.gwp_created_success'));
     }
 
 
@@ -131,11 +131,11 @@ public function edit($id)
         try {
             $allData = $this->ptw->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Risk control measures ',
+                __('ptw.col_risk_control_measures'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -147,7 +147,7 @@ public function edit($id)
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Gwp_Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('ptw.gwp') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -164,37 +164,38 @@ public function edit($id)
             $allData = $this->ptw->exportdata();
 
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Risk control measures',
+                __('ptw.col_risk_control_measures'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "GWP - Risk Control",
+                'pagetitle' => __('ptw.gwp_list'),
             );
 
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('ptw.master.gwp.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Gwp_Master.pdf";
+            $filename = __('ptw.gwp') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-     
+
             report($ex);
         }
     }
@@ -219,7 +220,7 @@ public function edit($id)
     ]);
 
     return redirect(admin_url('ptw/gwt_list'))
-        ->with('success', 'GWP updated successfully');
+        ->with('success', __('ptw.gwp_updated_success'));
 }
 
     /* =========================
@@ -233,7 +234,7 @@ public function edit($id)
 
             return response()->json([
                 'status' => 'success',
-                'msg' => 'Record deleted successfully'
+                'msg' => __('ptw.record_deleted')
             ]);
         } catch (Exception $ex) {
             return response()->json([

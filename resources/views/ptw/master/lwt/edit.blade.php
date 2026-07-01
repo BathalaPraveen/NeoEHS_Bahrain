@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 
-@section('title', 'Edit LWP – Risk Control Measures')
+@section('title', __('ptw.edit_lwp'))
 @section('pageurl', admin_url('ptw/lwt_list'))
 
 @section('content')
@@ -15,8 +15,10 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">PTW</li>
-                        <li class="breadcrumb-item active">Edit LWP</li>
+                        <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                        <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
+                        <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/lwt_list') }}">{{ __('ptw.lwp_list') }}</a></li>
+                        <li class="breadcrumb-item active">{{ __('ptw.edit_lwp') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -28,7 +30,7 @@
                     <!-- Header -->
                     <div class="card-header bg-white">
                         <div class="d-flex align-items-center">
-                            <h5 class="card-title mb-0">EDIT LWP – RISK CONTROL MEASURES</h5>
+                            <h5 class="card-title mb-0">{{ __('ptw.edit_lwp') }}</h5>
                             <div class="ms-auto">
                                 <x-button-back href="{{ admin_url('ptw/lwt_list') }}"></x-button-back>
                             </div>
@@ -47,19 +49,19 @@
 
                             <div class="col-md-12">
                                 <label class="form-label fw-bold">
-                                    Risk control measures <span class="text-danger">*</span>
+                                    {{ __('ptw.label_risk_control_measures') }}<span class="text-danger">*</span>
                                 </label>
                                 <textarea name="precaution" id="precaution" class="form-control">{{ old('precaution', $data->precaution) }}</textarea>
                             </div>
 
                             <div class="col-md-4">
                                 <label class="form-label fw-bold">
-                                    Required Status <span class="text-danger">*</span>
+                                    {{ __('ptw.label_required_status') }}<span class="text-danger">*</span>
                                 </label>
                                 <select name="required_status" class="form-control select2">
-                                    <option value="">Select Mandatory</option>
-                                    <option value="1" {{ $data->required_status == 1 ? 'selected' : '' }}>Yes</option>
-                                    <option value="0" {{ $data->required_status == 0 ? 'selected' : '' }}>No</option>
+                                    <option value="">{{ __('ptw.select_mandatory') }}</option>
+                                    <option value="1" {{ $data->required_status == 1 ? 'selected' : '' }}>{{ __('ptw.option_yes') }}</option>
+                                    <option value="0" {{ $data->required_status == 0 ? 'selected' : '' }}>{{ __('ptw.option_no') }}</option>
                                 </select>
                             </div>
 
@@ -106,7 +108,7 @@
 
             return editorData.length > 0;
 
-        }, "Risk control measures is required");
+        }, "{{ __('ptw.val_risk_control_required') }}");
         $.validator.setDefaults({
             ignore: []
         });
@@ -126,11 +128,11 @@
                 },
                 messages: {
                     precaution: {
-                        required: "Risk control measures is required",
-                        minlength: "Minimum 5 characters required"
+                        required: "{{ __('ptw.val_risk_control_required') }}",
+                        minlength: "{{ __('ptw.min_5_char') }}"
                     },
                     required_status: {
-                        required: "Select Required Status"
+                        required: "{{ __('ptw.val_required_status') }}"
                     }
                 },
                 errorElement: 'span',

@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'HIRA Details PDF')
+@section('title', __('ptw.hira_details_pdf'))
 @section('pdf')
 <div style="width:100%;">
     <table class="table" style="width:100%; border:0.5px solid;">
@@ -36,11 +36,11 @@
                     <!-- Approval Status -->
                     <td style="padding:7px; border:0.5px solid; text-align:center;">
                         @if ($value->approve_status == 1)
-                            HIRA Approved
+                            {{ __('ptw.hira_approved') }}
                         @elseif ($value->approve_status == 2)
-                            HIRA Rejected
+                            {{ __('ptw.hira_rejected') }}
                         @else
-                            Approval Pending
+                            {{ __('ptw.approval_pending') }}
                         @endif
                     </td>
 

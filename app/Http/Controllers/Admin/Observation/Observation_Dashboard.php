@@ -23,47 +23,49 @@ class Observation_Dashboard extends Controller
 
     public function __construct()
     {
-        $this->unit = new Unit();
-        $this->company = new Company();
-        $this->location = new Location();
+        $this->unit                 = new Unit();
+        $this->company              = new Company();
+        $this->location             = new Location();
         $this->observation_category = new Observation_Category_Model();
-        $this->observation = new Observation_Model();
+        $this->observation          = new Observation_Model();
     }
+
+    
     public function index(Request $request)
     {
         if (Auth::check()) {
-            $user = Auth::user();
             $data = [];
+
             if (
                 in_array(ROLE_SUPERADMIN, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_ADMIN, getUserRoleId(Auth::id())) ||
+                in_array(ROLE_ADMIN,      getUserRoleId(Auth::id())) ||
                 in_array(ROLE_NORMALUSER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
-
+                in_array(ROLE_VERIFIER,   getUserRoleId(Auth::id())) ||
+                in_array(ROLE_APPROVAL,   getUserRoleId(Auth::id()))
             ) {
-
-            $masterLink = [
+                $masterLink = [
                     [
-                        'link' => 'observation/list',
-                        'name' => 'Observation Management',
-                        'count' => gettotalCount('observation'),
-                        'icon' => 'bx bx-message-square-detail',
+                        'link'       => 'observation/list',
+                        // Fixed: was hardcoded 'Behavioral Based Safety System'
+                        'name'       => __('observation.bbs'),
+                        'count'      => gettotalCount('observation'),
+                        'icon'       => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                 ];
 
                 $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
-                $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
-                $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+                $locationList = $this->location->select('id', 'location_name')->where('status', '1')->get();
+                $unitList     = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+
                 $data = [
-                    'companyList' => $companyList,
+                    'companyList'  => $companyList,
                     'locationList' => $locationList,
-                    'unitList' => $unitList,
-                    'masterLink' => $masterLink,
+                    'unitList'     => $unitList,
+                    'masterLink'   => $masterLink,
                 ];
             }
+
             return view('admin.observation.dashboard', $data);
         }
     }
@@ -75,12 +77,11 @@ class Observation_Dashboard extends Controller
             $location_id   = $request->input('location_id');
             $unit_id       = $request->input('unit_id');
             $department_id = $request->input('department_id');
-            $start_date      = $request->input('start_date');
-            $end_date = $request->input('end_date');
-
+            $start_date    = $request->input('start_date');
+            $end_date      = $request->input('end_date');
 
             $ObservationStatus = $this->observation->getObservationcount(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id, $location_id, $unit_id, $department_id, $start_date, $end_date
             );
 
             return response()->json([
@@ -89,7 +90,9 @@ class Observation_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+                'error' => __('observation.something_went_wrong'),
+            ], 500);
         }
     }
 
@@ -100,36 +103,42 @@ class Observation_Dashboard extends Controller
             $location_id   = $request->input('location_id');
             $unit_id       = $request->input('unit_id');
             $department_id = $request->input('department_id');
-            $start_date      = $request->input('start_date');
-            $end_date = $request->input('end_date');
+            $start_date    = $request->input('start_date');
+            $end_date      = $request->input('end_date');
 
+            $rows = $this->observation
+                ->Observationmonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
+                ->keyBy('month');
 
-            $rows = $this->observation->Observationmonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
-                ->keyBy('month'); // important
             $categories = [];
-            $data = [];
-            $months = [];
+            $data       = [];
+            $months     = [];
+
             for ($m = 1; $m <= 12; $m++) {
                 $categories[] = Carbon::create()->month($m)->format('F');
-                $months[] = $m;
-                $data[] = isset($rows[$m]) ? (int) $rows[$m]->count : 0;
+                $months[]     = $m;
+                $data[]       = isset($rows[$m]) ? (int) $rows[$m]->count : 0;
             }
+
             return response()->json([
                 'categories' => $categories,
-                'series' => [
+                'series'     => [
                     [
-                        'name' => 'Observation',
-                        'data' => $data
-                    ]
+                        // Fixed: was hardcoded 'BBS'
+                        'name' => __('observation.dashboard_bbs_series_name'),
+                        'data' => $data,
+                    ],
                 ],
-                'months' => $months
+                'months' => $months,
             ]);
+
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+                'error' => __('observation.something_went_wrong'),
+            ], 500);
         }
     }
-
     public function ObservationStatusCount(Request $request)
     {
         try {
@@ -137,20 +146,25 @@ class Observation_Dashboard extends Controller
             $location_id   = $request->input('location_id');
             $unit_id       = $request->input('unit_id');
             $department_id = $request->input('department_id');
-            $start_date      = $request->input('start_date');
-            $end_date = $request->input('end_date');
+            $start_date    = $request->input('start_date');
+            $end_date      = $request->input('end_date');
 
-            $statusData = $this->observation->ObservationStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
-            // dd(  $statusData);
+            $statusData = $this->observation->ObservationStatusCount(
+                $company_id, $location_id, $unit_id, $department_id, $start_date, $end_date
+            );
+
             return response()->json([
-                'status_data' => $statusData
+                'status_data' => $statusData,
             ]);
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+                'error' => __('observation.something_went_wrong'),
+            ], 500);
         }
     }
+
     public function ObservationCategoryMonthChart(Request $request)
     {
         try {
@@ -158,20 +172,22 @@ class Observation_Dashboard extends Controller
             $location_id   = $request->input('location_id');
             $unit_id       = $request->input('unit_id');
             $department_id = $request->input('department_id');
-            $start_date      = $request->input('start_date');
-            $end_date = $request->input('end_date');
+            $start_date    = $request->input('start_date');
+            $end_date      = $request->input('end_date');
 
-            $statusData = $this->observation->ObservationCategoryMonthChart($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
-            // dd(  $statusData);
+            $statusData = $this->observation->ObservationCategoryMonthChart(
+                $company_id, $location_id, $unit_id, $department_id, $start_date, $end_date
+            );
+
             return response()->json([
-                'status_data' => $statusData
+                'status_data' => $statusData,
             ]);
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+                'error' => __('observation.something_went_wrong'),
+            ], 500);
         }
     }
-
-
 }

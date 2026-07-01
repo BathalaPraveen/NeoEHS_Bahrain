@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Emergency Alert List')
+@section('title', __('emergency.emg_alert_list'))
 @section('pageurl', admin_url('emergency/alert/list'))
 @section('content')
 
@@ -13,8 +13,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">Emergency Management</li>
-                        <li class="breadcrumb-item active">Emergency Alert List</li>
+                        <li class="breadcrumb-item">{{ __('emergency.emg_manag') }}</li>
+                        <li class="breadcrumb-item active">{{ __('emergency.emg_alert_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -26,7 +26,7 @@
                         {{-- Header --}}
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
-                                <h5 class="card-title">Emergency Alert List</h5>
+                                <h5 class="card-title">{{ __('emergency.emg_alert_list') }}</h5>
                                 <div class="ms-auto">
                                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                     <x-button-add href="{{ admin_url('emergency/alert/add') }}" dataId=""
@@ -90,9 +90,9 @@
                                             </select>
                                         </div>
                                         <div class="col-md-3 mt-2 form-input">
-                                            <label class="form-label">Disaster Type</label>
+                                            <label class="form-label">{{ __('emergency.disater_typ') }}</label>
                                             <select id="disaster" class="form-control select2">
-                                                <option value="">Select Disaster</option>
+                                                <option value="">{{ __('emergency.select_disast_typ') }}</option>
                                                 @foreach ($typ_disaster as $disaster)
                                                     <option value="{{ encryptId($disaster->id) }}">
                                                         {{ $disaster->typeof_disasters }}
@@ -127,13 +127,13 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Alert ID</th>
-                                            <th>Disaster Type</th>
+                                            <th>{{ __('emergency.emg_alert_id') }}</th>
+                                            <th>{{ __('emergency.disater_typ') }}</th>
                                             <th>{{ __('common.company_name') }}</th>
                                             <th>{{ __('common.loc_name') }}</th>
                                             <th>{{ __('common.unit_name') }}</th>
                                             <th>{{ __('common.dept_name') }}</th>
-                                            <th>Created Date</th>
+                                            <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
                                     </thead>
@@ -167,7 +167,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_location').empty().append(
-                                '<option value="">Select Location</option>');
+                                '<option value="">{{ __('common.select_loc') }}</option>');
                             $.each(data, function(key, value) {
                                 $('#cont_location').append('<option value="' + value
                                     .id + '">' +
@@ -177,11 +177,11 @@
                             $('#cont_location').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('Error fetching locations. Please try again.');
+                            alert("{{ __('common.er_fet_loc') }}");
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                     $('#cont_location').trigger('change.');
                 }
             });
@@ -194,7 +194,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_unit').empty().append(
-                                '<option value="">Select Unit</option>');
+                                '<option value="">{{ __('common.select_unit') }}</option>');
                             $.each(data, function(key, value) {
                                 $('#cont_unit').append('<option value="' + value.id +
                                     '">' + value
@@ -203,11 +203,11 @@
                             $('#cont_unit').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('Error fetching unit. Please try again.');
+                            alert("{{ __('common.er_fet_unit') }}");
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     $('#cont_unit').trigger('change.');
                 }
             });
@@ -220,7 +220,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_dept').empty().append(
-                                '<option value="">Select Department</option>');
+                                '<option value="">{{ __('common.select_dept') }}</option>');
                             $.each(data, function(key, value) {
                                 $('#cont_dept').append('<option value="' + value.id +
                                     '">' +
@@ -230,11 +230,11 @@
                             $('#cont_dept').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('Error fetching Department. Please try again.');
+                            alert("{{ __('common.er_fet_dep') }}");
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     $('#cont_dept').trigger('change.');
                 }
             });

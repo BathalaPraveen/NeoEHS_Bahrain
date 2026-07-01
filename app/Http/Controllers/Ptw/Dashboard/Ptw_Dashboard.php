@@ -58,42 +58,42 @@ class Ptw_Dashboard extends Controller
                 $masterLink = [
                     [
                         'link' => 'ptw/general_work_permit_list',
-                        'name' => 'General Permit',
+                        'name' => __('ptw.general_permit_list'),
                         'count' => gettotalCount('general'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'ptw/hot_work_permit_list',
-                        'name' => 'Hot Permit',
+                        'name' => __('ptw.hot_permit_list'),
                         'count' => gettotalCount('hot'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'ptw/height_work_permit_list',
-                        'name' => 'Height Permit',
+                        'name' => __('ptw.height_permit_list'),
                         'count' => gettotalCount('height'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'ptw/lifting_work_permit_list',
-                        'name' => 'Lifting Permit',
+                        'name' => __('ptw.lifting_permit_list'),
                         'count' => gettotalCount('lifting'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'ptw/night_work_permit_list',
-                        'name' => 'Night Permit',
+                        'name' => __('ptw.night_permit_list'),
                         'count' => gettotalCount('night'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'ptw/excavation_work_permit_list',
-                        'name' => 'Excavation Permit',
+                        'name' => __('ptw.excavation_permit_list'),
                         'count' => gettotalCount('excavation'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -136,7 +136,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -160,7 +160,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -184,7 +184,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -208,7 +208,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -232,7 +232,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
     public function ExcavationDisplayCardDashboard(Request $request)
@@ -255,7 +255,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -284,7 +284,7 @@ class Ptw_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'General Permit',
+                        'name' => __('ptw.general_permit_list'),
                         'data' => $data
                     ]
                 ],
@@ -292,7 +292,7 @@ class Ptw_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -314,7 +314,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -342,7 +342,7 @@ class Ptw_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Hot Permit',
+                        'name' => __('ptw.hot_permit_list'),
                         'data' => $data
                     ]
                 ],
@@ -350,7 +350,7 @@ class Ptw_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -371,7 +371,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -399,7 +399,7 @@ class Ptw_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Height Permit',
+                        'name' => __('ptw.height_permit_list'),
                         'data' => $data
                     ]
                 ],
@@ -407,7 +407,7 @@ class Ptw_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -428,7 +428,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -456,7 +456,7 @@ class Ptw_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Lifting Permit',
+                        'name' => __('ptw.lifting_permit_list'),
                         'data' => $data
                     ]
                 ],
@@ -464,7 +464,7 @@ class Ptw_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -485,7 +485,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -513,7 +513,7 @@ class Ptw_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Night Permit',
+                        'name' => __('ptw.night_permit_list'),
                         'data' => $data
                     ]
                 ],
@@ -521,7 +521,7 @@ class Ptw_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -542,7 +542,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -570,7 +570,7 @@ class Ptw_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Excavation Permit',
+                        'name' => __('ptw.excavation_permit_list'),
                         'data' => $data
                     ]
                 ],
@@ -578,7 +578,7 @@ class Ptw_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -599,7 +599,7 @@ class Ptw_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
