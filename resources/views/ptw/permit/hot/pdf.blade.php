@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Hot PErmit List PDF')
+@section('title', __('ptw.hot_permit_list_pdf'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">

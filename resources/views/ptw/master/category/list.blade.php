@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Category')
+@section('title', __('ptw.category'))
 @section('pageurl', admin_url('ptw/exc_category_list'))
 
 @section('content')
@@ -29,10 +29,10 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">PTW</li>
-                        <li class="breadcrumb-item">Master</li>
-                        <li class="breadcrumb-item">Excavation Work Permit</li>
-                        <li class="breadcrumb-item active">Category List</li>
+                        <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                        <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
+                        <li class="breadcrumb-item">{{ __('ptw.excavation_work_permit') }}</li>
+                        <li class="breadcrumb-item active">{{ __('ptw.category_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -46,7 +46,7 @@
                             <!-- Header -->
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
-                                    <h5 class="card-title mb-0">Category List</h5>
+                                    <h5 class="card-title mb-0">{{ __('ptw.category_list') }}</h5>
                                     <div class="ms-auto">
                                         <button class="btn custom-add-btn" data-bs-toggle="modal" data-bs-target="#add">
                                             {{ __('common.add') }}
@@ -63,7 +63,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Category</th>
+                                            <th>{{ __('ptw.label_category') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -84,7 +84,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title">Add Category</h5>
+                    <h5 class="modal-title">{{ __('ptw.add_category') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
 
@@ -94,8 +94,8 @@
                         @csrf
 
                         <div class="mb-3">
-                            <label class="form-label require">Category</label>
-                            <input type="text" name="ptw_cat" id="ptw_cat" class="form-control" placeholder="Enter Category Name">
+                            <label class="form-label require">{{ __('ptw.label_category') }}</label>
+                            <input type="text" name="ptw_cat" id="ptw_cat" class="form-control" placeholder="{{ __('ptw.placeholder_category_name') }}">
                         </div>
 
                         <div class="text-end">
@@ -113,7 +113,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title">Edit Category</h5>
+                    <h5 class="modal-title">{{ __('ptw.edit_category') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
 
@@ -125,7 +125,7 @@
                         <input type="hidden" name="category_id" id="edit_id">
 
                         <div class="mb-3">
-                            <label class="form-label require">Category</label>
+                            <label class="form-label require">{{ __('ptw.label_category') }}</label>
                             <input type="text" name="ptw_cat" id="edit_ptw_cat" class="form-control">
                         </div>
 
@@ -308,11 +308,11 @@
                     },
                     messages: {
                         ptw_cat: {
-                            required: "Category is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            firstcharletter: "First character must be a letter",
-                            remote: "This Category already exists.",
+                            required: "{{ __('ptw.ptw_category_req') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            firstcharletter: "{{ __('ptw.ptw_category_fir_req') }}",
+                            remote: "{{ __('ptw.ptw_category_uniq_req') }}",
                         }
                     },
                     errorElement: 'span',
@@ -348,11 +348,11 @@
 
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('ptw.swal_data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('ptw.swal_error_fetch_data') }}");
                 }
             });
         });

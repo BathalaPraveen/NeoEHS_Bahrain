@@ -112,16 +112,15 @@ use App\Models\Admin\Incident\Atar\Atar_Incident_Model;
 
 
 if (!function_exists('get_admin_menu')) {
-
     function get_admin_menu($menu, $menu_permission)
     {
         $menu_array = [];
         $i = 0;
-
         foreach ($menu as $value) {
             $menu_array[$value->parent_id][$i] = [
                 'id'         => $value->id,
                 'name'       => $value->name,
+                'namekey'    => $value->namekey,
                 'link'       => $value->link,
                 'icon'       => $value->icon,
                 'is_parent'  => $value->is_parent,
@@ -130,36 +129,28 @@ if (!function_exists('get_admin_menu')) {
             ];
             $i++;
         }
-
         $html = '<ul class="main-menu">';
-
         if (!empty($menu_array[0])) {
             foreach ($menu_array[0] as $value) {
-
                 if (!in_array($value['id'], $menu_permission)) {
                     continue;
                 }
-
-                $link_name = $value['name'];
+                $link_name = __('leftmenu.' . $value['namekey']);
                 $link_icon = $value['icon'];
 
                 if ($value['is_parent']) {
-
                     $html .= '<li class="slide has-sub">';
                     $html .= '<a href="javascript:void(0);" class="side-menu__item">
                                 <i class="ri-arrow-down-s-line side-menu__angle"></i>
                                 <img src="' . admin_url($link_icon) . '" class="fs-4 pe-1" style="height: 40px;" />
                                 <span class="side-menu__label mx-1">' . $link_name . '</span>
                               </a>';
-
                     if (isset($menu_array[$value['id']])) {
-
                         $parentdetails = [
                             'id' => $value['id'],
                             'name' => $value['name'],
                             'menu_id' => "link_" . encryptId($value['id'])
                         ];
-
                         $html .= get_admin_menuchild(
                             $menu_array[$value['id']],
                             $menu_array,
@@ -167,13 +158,9 @@ if (!function_exists('get_admin_menu')) {
                             $menu_permission
                         );
                     }
-
                     $html .= '</li>';
-
                 } else {
-
                     $href = admin_url($value['link']);
-
                     $html .= '<li class="slide">
                                 <a href="' . $href . '" class="side-menu__item">
                                     <img src="' . admin_url($link_icon) . '" class="fs-4 pe-1" style="height: 30px; margin-right:10px" />
@@ -183,53 +170,39 @@ if (!function_exists('get_admin_menu')) {
                 }
             }
         }
-
         $html .= '</ul>';
-
         return $html;
     }
 }
-
 if (!function_exists('get_admin_menuchild')) {
-
     function get_admin_menuchild($menu, $menu_array, $parent, $menu_permission)
     {
         $string = '<ul class="slide-menu child1">';
-
         foreach ($menu as $value) {
-
             if (!in_array($value['id'], $menu_permission)) {
                 continue;
             }
-
-            $link_name = $value['name'];
+            $link_name = __('leftmenu.' . $value['namekey']);
             $href = admin_url($value['link']);
-
             if ($value['is_parent'] && isset($menu_array[$value['id']])) {
-
                 $string .= '<li class="slide has-sub p-1 ms-2 my-2 p-2">
                                 <a href="javascript:void(0);" class="leftmenu-master">
                                     ' . $link_name . '
                                     <i class="ri-arrow-down-s-line side-menu__angle"></i>
                                 </a>';
-
                 $parentdetails = [
                     'id' => $value['id'],
                     'name' => $value['name'],
                     'menu_id' => "link_" . encryptId($value['id'])
                 ];
-
                 $string .= get_admin_menuchild(
                     $menu_array[$value['id']],
                     $menu_array,
                     $parentdetails,
                     $menu_permission
                 );
-
                 $string .= '</li>';
-
             } else {
-
                 $string .= '<li class="slides p-1 ms-2 my-2 p-2">
                                 <a href="' . $href . '" class="leftmenu-color text-decoration-none d-block">
                                     ' . $link_name . '
@@ -237,13 +210,10 @@ if (!function_exists('get_admin_menuchild')) {
                             </li>';
             }
         }
-
         $string .= '</ul>';
-
         return $string;
     }
 }
-
 
 
 if (!function_exists('getRoleMenu')) {

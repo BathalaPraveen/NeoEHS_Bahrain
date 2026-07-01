@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Observation Master Add')
+@section('title', __('observation.add_bbs'))
 @section('pageurl', admin_url('observation/list'))
 @section('content')
 <style>
@@ -50,26 +50,22 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Observation</li>
-                        <li class="breadcrumb-item" aria-current="page">Observation Form</li>
-                        <li class="breadcrumb-item active" aria-current="page">Add Observation</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('observation.bbs') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('observation.add_bbs') }}</li>
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
-                                        <h5 class="card-title">Add Observation </h5>
+                                        <h5 class="card-title">{{ __('observation.add_bbs') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('observation/list') }}"></x-button-back>
@@ -78,33 +74,26 @@
                             </div>
                             <hr />
                             <form id="observationadd" novalidate method="POST" action="{{ admin_url('observation/add/submit') }}" autocomplete="off" enctype="multipart/form-data" novalidate>
-
                                 <div class="p-4 border rounded">
                                     @csrf
                                     <div class="row g-3">
-
-
-                                        <div class="container-bg">
-                                            <h5>HSE Observer Details</h5>
-                                        </div>
-
-
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box"> {{ __('observation.bbs_basic_details') }}</label>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">HSE Observer</label>
+                                            <label class="form-label">{{ __('observation.hse_bbs') }}</label>
                                             <input type="text" readonly name="obs_reporter" id='obs_reporter'
                                                 class="form-control" value="{{ $username }}">
                                         </div>
-
-
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Reporter ID </label>
+                                            <label class="form-label">{{ __('observation.reporter_id') }}</label>
                                             <input type="text" readonly name="obs_reporter_id" id='obs_reporter_id'
                                                 class="form-control" value="{{ $user_id }}">
                                         </div>
 
 
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Role ID </label>
+                                            <label class="form-label">{{ __('observation.role_id') }}</label>
                                             <input type="text" readonly name="obs_reporter_role_id"
                                                 id='obs_reporter_id' class="form-control" value="{{ $user->role }}">
                                         </div>
@@ -116,7 +105,7 @@
                                                 class="form-control" value="{{ $Designation }}">
                                         </div>
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Position ID </label>
+                                            <label class="form-label">{{ __('observation.position_id') }} </label>
                                             <input type="text" readonly name="user_desgination_id"
                                                 id='user_desgination_id' class="form-control"
                                                 value="{{ $user->designation_id }}">
@@ -124,7 +113,7 @@
 
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reported Date and Time</label>
+                                            <label class="form-label">{{ __('observation.reported_datetime') }}</label>
                                             <input type="text" readonly name="obs_report_datetime" id='obs_reporter'
                                                 class="form-control"
                                                 value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -133,10 +122,9 @@
                                     </div>
 
                                     <div class="row g-3" style="padding-top: 50px;">
-                                        <div class="container-bg">
-                                            <h5>Operating Management Details</h5>
-                                        </div>
-
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box"> {{ __('common.operating_management_details') }}</label>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.company_name') }}</label>
                                             <select name="cont_company" id="cont_company" class=" form-control select2"
@@ -189,11 +177,10 @@
 
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Project </label>
+                                            <label class="form-label require">{{ __('common.project_name') }} </label>
                                             <select name="obs_project_id" id="obs_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Project </option>
-                                                @foreach ($ProjectList as $project)
+                                                <option value="">{{ __('observation.select_project') }}</option> @foreach ($ProjectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
                                                 </option>
@@ -205,16 +192,15 @@
                                     </div>
 
                                     <div class="row g-3" style="padding-top: 50px;">
-                                        <div class="container-bg">
-                                            <h5>Observation Details</h5>
-                                        </div>
-
-
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box"> {{ __('observation.bbs_details_section') }}</label>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">HSE Category</label>
+                                            <label class="form-label require">{{ __('observation.hse_cat') }}</label>
                                             <select name="obs_cat_id" id="obs_cat_id" class=" form-control select2"
                                                 style="width: 100%">
-                                                <option value="">Select HSE Category</option>
+                                                <option value="">{{ __('observation.select_hse_category') }}</option>
+                                                </option>
                                                 @foreach ($observation_category as $category)
                                                 <option value="{{ encryptId($category->hse_id) }}">
                                                     {{ $category->hse_cat }}
@@ -227,7 +213,7 @@
 
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Date of Observation</label>
+                                            <label class="form-label require">{{ __('observation.date_of_bbs') }}</label>
                                             <input type="text" name="obs_date" id="obs_date"
                                                 class="form-control">
                                             <span class="text-danger other_cert_start_date_error"
@@ -236,10 +222,9 @@
 
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Observation Type</label>
-                                            <select name="obs_type_id" id="obs_type_id" class="form-control select2"
+                                            <label class="form-label require">{{ __('observation.obs_type') }}</label> <select name="obs_type_id" id="obs_type_id" class="form-control select2"
                                                 style="width: 100%">
-                                                <option value="">Select Observation Type</option>
+                                                <option value="">{{ __('observation.select_bbs_type') }}</option>
                                                 @foreach ($observation_activities as $activities)
                                                 <option value="{{ $activities->hse_id }}">
                                                     {{ $activities->hse_type }}
@@ -252,10 +237,9 @@
 
 
                                         <div class="col-md-4 form-input risk_rating" style="display: none;">
-                                            <label class="form-label require">Risk Rating</label>
-                                            <select name="obs_risk_id" id="obs_risk_id" class="form-control select2"
+                                            <label class="form-label require">{{ __('observation.risk_rating') }}</label> <select name="obs_risk_id" id="obs_risk_id" class="form-control select2"
                                                 style="width: 100%">
-                                                <option value="">Select Risk</option>
+                                                <option value="">{{ __('observation.select_risk_rating') }}</option> 
                                                 @foreach ($risk_rating as $key => $value)
                                                 <option value="{{ encryptId($key) }}">
                                                     {{ $value }}
@@ -268,8 +252,7 @@
 
 
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label require">Observation
-                                                Description</label>
+                                            <label class="form-label require">{{ __('observation.bbs_description') }}</label>
                                             <textarea name="obs_desc" id="obs_desc" ckedit="ckeditor"></textarea>
                                         </div>
 
@@ -277,21 +260,21 @@
                                     </div>
 
                                     <div class="row g-3 job-owner" style="padding-top: 50px;">
-                                        <div class="container-bg">
-                                            <h5>PHOTO DETAILS</h5>
-                                        </div>
+
+                                        <label class="fw-bold p-2 btn-primary">
+                                            {{ __('observation.photo_details') }}
+                                        </label>
                                         <label for="" class="fw-bold p-2"
                                             style="color:white; font-size:18px;"
                                             id="card-header-box">
-                                            PHOTO DETAILS
+                                            {{ __('observation.photo_details') }}
                                             <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                <i class="fa fa-plus-square"> Add More</i>
-                                            </span>
+                                                <i class="fa fa-plus-square"> {{ __('common.add_more') }}</i> </span>
                                         </label>
                                         <div class="competency-details">
                                             <div class="row">
                                                 <div class="col-md-4 mt-2">
-                                                    <label class="mb-2 require">Image Upload</label>
+                                                    <label class="mb-2 require">{{ __('observation.image_upload') }}</label>
                                                     <div class="form-group form-input">
                                                         <div class="fileinput fileinput-new"
                                                             data-provides="fileinput">
@@ -303,11 +286,12 @@
                                                             </div>
                                                             <div style="margin-right: 5px;">
                                                                 <span class="btn-file" style="display: inline-block;">
-                                                                    <span
-                                                                        class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                        attachment</span>
-                                                                    <span
-                                                                        class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                    <span class="btn btn-sm btn-primary fileinput-new">
+                                                                        {{ __('observation.upload_attachment') }}
+                                                                    </span>
+                                                                    <span class="btn btn-sm btn-warning fileinput-exists">
+                                                                        {{ __('common.change') }}
+                                                                    </span>
                                                                     <input type="file" name="useeafterfix[]"
                                                                         class="form-control useeafterfix"
                                                                         accept="image/*"><br>
@@ -315,7 +299,7 @@
                                                                         style="font-size: 12px;"></span>
                                                             </div>
                                                             <small class="text-muted">
-                                                                Allowed files: JPG, JPEG, PNG
+                                                                {{ __('observation.allowed_image_files') }}
                                                             </small>
                                                         </div>
                                                         <span class="error fileuploaderror"></span>
@@ -399,7 +383,9 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append(
+                        '<option value="">{{ __("common.select_loc") }}</option>'
+                    );
                     $.each(data, function(key, value) {
                         $('#cont_location').append('<option value="' + value.id + '">' +
                             value
@@ -408,11 +394,11 @@
                     $('#cont_location').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert("{{ __('common.er_fet_loc') }}");
                 }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
@@ -425,7 +411,9 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __("common.select_unit") }}</option>'
+                    );
                     $.each(data, function(key, value) {
                         $('#cont_unit').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -433,11 +421,11 @@
                     $('#cont_unit').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert("{{ __('common.er_fet_unit') }}");
                 }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
@@ -451,7 +439,8 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __("common.select_dept") }}</option>'
+                    );
                     $.each(data, function(key, value) {
                         $('#cont_dept').append('<option value="' + value.id + '">' +
                             value
@@ -460,11 +449,11 @@
                     $('#cont_dept').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
+                    alert("{{ __('common.er_fet_dep') }}");
                 }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __("common.select_dept") }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });
@@ -567,20 +556,20 @@
 
             const messages = {
                 cont_company: {
-                    required: "Select Company"
+                    required: "{{ __('administration.company_req') }}"
                 },
                 cont_location: {
-                    required: "Select Location"
+                    required: "{{ __('administration.location_req') }}"
                 },
                 cont_unit: {
-                    required: "Select Unit"
+                    required: "{{ __('administration.unit_req') }}"
                 },
                 cont_dept: {
-                    required: "Select Department"
+                    required: "{{ __('administration.department_req') }}"
                 },
                 obs_project_id: {
-                    required: "Select Project"
-                },
+                    required: "{{ __('administration.project_req') }}"
+                }
             };
 
             if (!isDraft) {
@@ -616,22 +605,21 @@
 
                 Object.assign(messages, {
                     obs_cat_id: {
-                        required: "Select HSE Category"
+                        required: "{{ __('observation.obs_cat_req') }}"
                     },
                     obs_date: {
-                        required: "Date of Observation is Required"
+                        required: "{{ __('observation.obs_date_req') }}"
                     },
                     obs_type_id: {
-                        required: "Select Observation Type"
-                    },
-                    obs_desc: {
-                        required: "Observation Description is Required",
-                        minlength: "Minimum 5 characters required",
-                        maxlength: "Maximum 600 characters allowed",
+                        required: "{{ __('observation.obs_type_req') }}"
                     },
                     obs_risk_id: {
-                        required: "Select Risk Rating"
+                        required: "{{ __('observation.obs_risk_req') }}"
                     },
+                    obs_desc: {
+                        required: "{{ __('observation.obs_desc_req') }}",
+                        minlength: "{{ __('observation.obs_desc_min') }}"
+                    }
                 });
             }
 
@@ -652,7 +640,7 @@
                 },
                 invalidHandler: function() {
                     if (!isDraft) {
-                        validateAllFileInputs('Image is required');
+                        validateAllFileInputs('{{ __('observation.obs_image_req ') }}');
                     }
                 },
                 submitHandler: function(form) {
@@ -666,7 +654,7 @@
 
                     Swal.fire({
                         title: "Are you sure?",
-                        text: "Do you want to submit this form?",
+                        text: "{{ __('observation.submit_confirm_msg') }}",
                         icon: "question",
                         showCancelButton: true,
                         confirmButtonText: "Yes",
@@ -701,8 +689,8 @@
                 $("#action_type").val(0);
 
                 Swal.fire({
-                    title: "Save as Draft?",
-                    text: "Do you want to save this form as draft?",
+                    title: "{{ __('observation.draft_confirm_title') }}",
+                    text: "{{ __('observation.draft_confirm_msg') }}",
                     icon: "question",
                     showCancelButton: true,
                     confirmButtonColor: "#3085d6",
@@ -722,7 +710,7 @@
             e.preventDefault();
             initializeValidation(false);
 
-            if ($("#observationadd").valid() && validateAllFileInputs('Image is required')) {
+            if ($("#observationadd").valid() && validateAllFileInputs('{{ __('observation.obs_image_req') }}')) {
                 $("#action_type").val(1);
                 $("#observationadd").submit(); // Submit will be handled by submitHandler
             }

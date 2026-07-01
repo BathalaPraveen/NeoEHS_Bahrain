@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-nav-layout="vertical" data-theme-mode="light" data-header-styles="light"
-    data-menu-styles="light" data-toggled="close">
-
+<html lang="{{ $langid ?? 'en' }}" dir="{{ $isRtl ?? false ? 'rtl' : 'ltr' }}" data-nav-layout="vertical"
+    data-theme-mode="light" data-header-styles="light" data-menu-styles="light" data-toggled="close">
 <head>
     <!-- Meta Data -->
     <meta charset="UTF-8">
@@ -27,6 +26,13 @@
     <!-- Scrollbar CSS -->
     <link rel="stylesheet" href="{{ asset('assets/plugins/DataTables/datatables.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/jasny-bootstrap/css/jasny-bootstrap.min.css') }}">
+    //languageswith
+    @if ($currentlanguage->short_name == 'ar')
+        <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css') }}"
+            rel="stylesheet">
+    @else
+        <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    @endif
     <!-- Icons Css -->
     <link href="{{ asset('assets/admin/css/icons.css') }}" rel="stylesheet">
     <!-- Node Waves Css -->

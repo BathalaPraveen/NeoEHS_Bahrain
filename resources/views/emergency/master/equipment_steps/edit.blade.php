@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Usage of Equipment')
+@section('title', __('emergency.edit_usg_equ'))
 @section('pageurl', admin_url('emergency/steps_equipment'))
 @section('content')
     <style>
@@ -37,11 +37,12 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('emergency/steps_equipment') }}">Usage of Equipment List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Usage of Equipment</li>
+                                    href="{{ admin_url('emergency/steps_equipment') }}">{{ __('emergency.usg_equ_list') }}</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.edit_usg_equ') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -57,7 +58,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Usage of Equipment</h5>
+                                            <h5 class="card-title">{{ __('emergency.edit_usg_equ') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -73,10 +74,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Equipment Type</label>
-                                                <select name="equipment_type" id="equipment_type" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">Select Equipment Type</option>
+                                                <label class="form-label require">{{ __('emergency.equ_typ') }}</label>
+                                                <select name="equipment_type" id="equipment_type"
+                                                    class=" form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('emergency.select_equ_typ') }}</option>
                                                     @foreach ($equipment_type as $equ)
                                                         <option
                                                             value="{{ encryptId($equ->id) }}"{{ encryptId($equ->id) == encryptId($selected_id) ? 'selected' : '' }}>
@@ -89,9 +90,9 @@
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
 
-                                                <h5>Steps for Using Equipment</h5>
+                                                <h5>{{ __('emergency.step_usg_equ') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                 </span>
                                             </div>
                                             @php $count = 1; @endphp
@@ -103,7 +104,7 @@
                                                                 name="equipment_steps[{{ $count }}]"
                                                                 class="form-control equ-field"
                                                                 value="{{ $steps->equipment_steps }}"
-                                                                placeholder="Enter Usage of Equipment">
+                                                                placeholder="{{ __('emergency.enter_usg_equ') }}">
                                                             <input type="hidden"
                                                                 name="equipment_steps_id[{{ $count }}]"
                                                                 value="{{ $steps->id }}">
@@ -156,7 +157,7 @@
 
             return !isDuplicate;
 
-        }, "Duplicate Usage of Equipment in the form");
+        }, "{{ __('emergency.duplicate_usg_equ') }}");
         $(document).ready(function() {
             let validator = $('#useequdata').validate({
                 rules: {
@@ -166,7 +167,7 @@
                 },
                 messages: {
                     equipment_type: {
-                        required: "Equipment type is required"
+                        required: "{{ __('emergency.equ_typ_req') }}"
                     }
                 },
                 errorElement: 'span',
@@ -217,7 +218,7 @@
                                 <input type="text"
                                     name="${inputName}"
                                     class="form-control equ-field"
-                                    placeholder="Enter Usage of Equipment">
+                                    placeholder="{{ __('emergency.enter_usg_equ') }}">
 
                                 <input type="hidden" name="equipment_steps_id[${id}]">
                             </div>
@@ -239,19 +240,19 @@
                 let total = $('.equ-box').length;
                 if (total <= 1) {
                     Swal.fire({
-                        icon: 'warning',
-                        title: 'At least one Usage of Equipment is required!'
+                        icon:"{{__('common.warning')}}",
+                        title: "{{ __('emergency.atleast_one_usg_equ') }}"
                     });
                     return;
                 }
                 let box = $(this).closest('.equ-box');
                 let usequId = box.data('id');
                 Swal.fire({
-                    title: 'Are you sure?',
-                    text: "Do you want to delete this Usage of Equipment?",
-                    icon: 'warning',
+                    title: "{{ __('common.are_you_sure') }}",
+                    text: "{{ __('emergency.delete_usg_equ') }}",
+                    icon: "{{ __('common.warning') }}",
                     showCancelButton: true,
-                    confirmButtonText: 'Yes'
+                    confirmButtonText: "{{ __('common.yes') }}"
                 }).then((result) => {
                     if (!result.isConfirmed) return;
                     if (usequId) {
@@ -310,11 +311,11 @@
                         }
                     },
                     messages: {
-                        required: "Usage of Equipment is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 100 characters",
-                        uniqueEquipmentInForm: "Duplicate Usage of Equipment in the form",
-                        remote: "Usage of Equipment already exists for selected Equipment"
+                        required: "{{ __('emergency.usg_equ_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueEquipmentInForm: "{{ __('emergency.duplicate_usg_equ') }}",
+                        remote: "{{ __('emergency.exist_usg_equ_for_equtyp') }}"
                     }
                 });
 

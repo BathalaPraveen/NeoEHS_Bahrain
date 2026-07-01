@@ -263,25 +263,29 @@ function switcherClick() {
 }
 
 function ltrFn() {
-  let html = document.querySelector("html");
-  document
-    .querySelector("#style")
-    ?.setAttribute("href", "../assets/libs/bootstrap/css/bootstrap.min.css");
-  html.setAttribute("dir", "ltr");
-  document.querySelector("#switcher-ltr").checked = true;
-  checkOptions();
+    let html = document.querySelector("html");
+
+    document.querySelector("#style")?.setAttribute(
+        "href",
+        window.assetBase + "assets/admin/libs/bootstrap/css/bootstrap.min.css"
+    );
+
+    html.setAttribute("dir", "ltr");
+    document.querySelector("#switcher-ltr").checked = true;
+    checkOptions();
 }
 
 function rtlFn() {
-  let html = document.querySelector("html");
-  html.setAttribute("dir", "rtl");
-  document
-    .querySelector("#style")
-    ?.setAttribute(
-      "href",
-      "../assets/libs/bootstrap/css/bootstrap.rtl.min.css"
+    let html = document.querySelector("html");
+
+    html.setAttribute("dir", "rtl");
+
+    document.querySelector("#style")?.setAttribute(
+        "href",
+        window.assetBase + "assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css"
     );
-  checkOptions();
+
+    checkOptions();
 }
 
 if (localStorage.xintrartl) {
@@ -446,7 +450,7 @@ scrollToTop.onclick = () => {
   },
   autoplay: {
       enabled: true,
-      delay: 3000,  
+      delay: 3000,
       disableOnInteraction: false,
   },
   breakpoints: {

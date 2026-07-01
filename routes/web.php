@@ -404,12 +404,12 @@ Route::middleware(['securityheader'])->group(function () {
              * Observation Category Master
              */
             Route::group(['prefix' => 'observation_category'], function () {
-                Route::get('/list', [Observation_Category::class, 'index'])->middleware('role:observation_category,view');
-                Route::post('/list', [Observation_Category::class, 'index'])->middleware('role:observation_category,view');
+                Route::get('/list', [Observation_Category::class, 'index'])->middleware('role:obs_master_hse_cat,view');
+                Route::post('/list', [Observation_Category::class, 'index'])->middleware('role:obs_master_hse_cat,view');
                 Route::post('/add/submit', [Observation_Category::class, 'store']);
                 Route::get('/edit/{id}', [Observation_Category::class, 'edit']);
                 Route::post('/update', [Observation_Category::class, 'update']);
-                Route::post('/delete', [Observation_Category::class, 'delete'])->middleware('role:observation_category,delete');
+                Route::post('/delete', [Observation_Category::class, 'delete'])->middleware('role:obs_master_hse_cat,delete');
                 Route::get('/export/excel', [Observation_Category::class, 'exportExcel']);
                 Route::get('/export/pdf', [Observation_Category::class, 'exportPdf']);
                 Route::post('/unique', [Observation_Category::class, 'Uniquecheck']);
@@ -442,12 +442,12 @@ Route::middleware(['securityheader'])->group(function () {
              * Observation Activities Master
              */
             Route::group(['prefix' => 'type_of_activities'], function () {
-                Route::get('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:type_of_activities,view');
-                Route::post('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:type_of_activities,view');
+                Route::get('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:obs_master_bbs_type,view');
+                Route::post('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:obs_master_bbs_type,view');
                 Route::post('/add/submit', [Observation_Activities_Controller::class, 'store']);
                 Route::get('/edit/{id}', [Observation_Activities_Controller::class, 'edit']);
                 Route::post('/update', [Observation_Activities_Controller::class, 'update']);
-                Route::post('/delete', [Observation_Activities_Controller::class, 'delete'])->middleware('role:type_of_activities,delete');
+                Route::post('/delete', [Observation_Activities_Controller::class, 'delete'])->middleware('role:obs_master_bbs_type,delete');
                 Route::get('/export/excel', [Observation_Activities_Controller::class, 'exportExcel']);
                 Route::get('/export/pdf', [Observation_Activities_Controller::class, 'exportPdf']);
                 Route::post('/unique', [Observation_Activities_Controller::class, 'Uniquecheck']);

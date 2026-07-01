@@ -75,26 +75,26 @@
                         <tr>
                             <td colspan="4" align="center"
                                 style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Emergency Alert Details</b>
+                                <b>{{ __('emergency.emg_alert_details_view') }}</b>
                             </td>
                         </tr>
                         <tr>
                             <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Alert Id</b>
+                                <b>{{ __('emergency.emg_alert_id') }}</b>
                             </td>
                             <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                                 valign="top"> {{ $details['alert_unique_id'] }}</td>
                         </tr>
                         <tr>
                             <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Reporter Name</b>
+                                <b>{{ __('common.reporter_name') }}</b>
                             </td>
                             <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                                 valign="top"> {{ getUsername($details['reporter_id']) }}</td>
                         </tr>
                         <tr>
                             <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Reporter Designation</b>
+                                <b>{{ __('common.reporter_dis') }}</b>
                             </td>
                             <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                                 valign="top"> {{ getUserdesignation($details['reporter_designation_id']) }}</td>
@@ -102,14 +102,14 @@
 
                         <tr>
                             <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Reported Date & Time</b>
+                                <b>{{ __('common.date_time') }}</b>
                             </td>
                             <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                                 valign="top"> {{ Displaydatetimeformat($details['created_date_time']) }}</td>
                         </tr>
                         <tr>
                             <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Company</b>
+                                <b>{{ __('common.company_name') }}</b>
                             </td>
                             <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                                 valign="top"> {{ getCompanyname($details['company_id']) }}</td>
@@ -117,21 +117,21 @@
 
                         <tr>
                             <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Location</b>
+                                <b>{{ __('common.loc') }}</b>
                             </td>
                             <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                                 valign="top"> {{ getLocationname($details['location_id']) }}</td>
                         </tr>
                         <tr>
                             <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Unit</b>
+                                <b>{{ __('common.unit_name') }}</b>
                             </td>
                             <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                                 valign="top"> {{ getUnitname($details['unit_id']) }}</td>
                         </tr>
                         <tr>
                             <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                                <b>Department</b>
+                                <b>{{ __('common.dept_name') }}</b>
                             </td>
                             <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                                 valign="top"> {{ getDepartment($details['department_id']) }}</td>

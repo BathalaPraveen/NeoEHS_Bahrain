@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 
-@section('title', 'Add HIRA')
+@section('title', __('ptw.add_hira'))
 @section('pageurl', admin_url('ptw/hira_list'))
 
 @section('content')
@@ -16,10 +16,10 @@
                             <i class="bx bx-home-alt"></i>
                         </a>
                     </li>
-                    <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item"><a href="{{ admin_url('ptw/hira_list') }}">Hira</a></li>
-                    <li class="breadcrumb-item active">Add Hira</li>
+                    <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                    <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
+                    <li class="breadcrumb-item"><a href="{{ admin_url('ptw/hira_list') }}">{{ __('ptw.hira') }}</a></li>
+                    <li class="breadcrumb-item active">{{ __('ptw.add_hira') }}</li>
                 </ol>
             </nav>
         </div>
@@ -30,7 +30,7 @@
                 <!-- Header -->
                 <div class="card-header bg-white">
                     <div class="d-flex align-items-center">
-                        <h5 class="card-title mb-0">ADD HIRA</h5>
+                        <h5 class="card-title mb-0">{{ __('ptw.add_hira') }}</h5>
                         <div class="ms-auto">
                             <x-button-back href="{{ admin_url('ptw/hira_list') }}"></x-button-back>
                         </div>
@@ -51,10 +51,10 @@
                         <!-- Permit Type -->
                         <div class="col-md-6">
                             <label class="form-label fw-bold">
-                                Permit Type <span class="text-danger">*</span>
+                                {{ __('ptw.label_permit_type') }} <span class="text-danger">*</span>
                             </label>
                             <select name="permit" class="form-control select2">
-                                <option value="">Select Permit Type</option>
+                                <option value="">{{ __('ptw.select_permit_type') }}</option>
                                 @foreach (ALL_PERMIT_DROP as $key => $value)
                                 <option value="{{ $key }}">{{ $value }}</option>
                                 @endforeach
@@ -64,29 +64,29 @@
                         <!-- HIRA Number -->
                         <div class="col-md-6">
                             <label class="form-label fw-bold">
-                                HIRA Number <span class="text-danger">*</span>
+                               {{ __('ptw.label_hira_number') }} <span class="text-danger">*</span>
                             </label>
                             <input type="text"
                                 name="hira"
                                 class="form-control"
-                                placeholder="Enter HIRA Number">
+                                placeholder="{{ __('ptw.placeholder_hira_number') }}">
                         </div>
 
                         <!-- Description -->
                         <div class="col-md-12">
                             <label class="form-label fw-bold">
-                                Description <span class="text-danger">*</span>
+                                {{ __('ptw.label_description') }} <span class="text-danger">*</span>
                             </label>
                             <textarea name="desc"
                                 id="desc"
                                 class="form-control"
-                                placeholder="Enter Description"></textarea>
+                                placeholder="{{ __('ptw.placeholder_description') }}"></textarea>
                         </div>
 
                         <!-- Image / Document Upload -->
                         <div class="col-md-6 mt-2">
                             <label class="form-label fw-bold">
-                                Image / Document Upload <span class="text-danger">*</span>
+                               {{ __('ptw.label_image_document') }} <span class="text-danger">*</span>
                             </label>
 
                             <div class="form-group form-input">
@@ -105,10 +105,10 @@
                                     <div style="margin-top:5px;">
                                         <span class="btn-file">
                                             <span class="btn btn-sm btn-primary fileinput-new">
-                                                Upload attachment
+                                               {{ __('common.upload_attachment') }}
                                             </span>
                                             <span class="btn btn-sm btn-warning fileinput-exists">
-                                                Change
+                                                {{ __('common.change_img') }}
                                             </span>
 
                                            <input type="file"
@@ -131,7 +131,7 @@
                             </div>
 
                             <small class="text-muted">
-                                Allowed: png, jpg, jpeg, pdf, xlsx, doc
+                                {{ __('common.doc_limit') }}
                             </small>
                         </div>
 
@@ -201,13 +201,13 @@
                 }
             },
             messages: {
-                permit: "Select Permit Type",
-                hira: "Enter HIRA Number",
+                permit: "{{ __('ptw.val_select_permit') }}",
+                hira: "{{ __('ptw.val_hira_required') }}",
                 desc: {
-                    required: "Description is required",
-                    minlength: "Minimum 5 characters required"
+                    required: "{{ __('common.des_req') }}",
+                    minlength: "{{ __('ptw.min_5_char') }}"
                 },
-                hira_image: "Upload Image / Document"
+                hira_image: "{{ __('ptw.val_upload_hira_doc') }}"
             },
             errorElement: 'span',
             errorPlacement: function(error, element) {

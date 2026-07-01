@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', ' Project List')
+@section('title', __('project.project_edit'))
 @section('pageurl', admin_url('project_management/project/list'))
 @section('content')
     <style>
@@ -37,9 +37,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Project Management</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('project_management/project/list') }}">Project List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Project</li>
+                            <li class="breadcrumb-item" aria-current="page">{{__('project.project_management')}}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('project_management/project/list') }}">{{__('project.project_list')}}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{__('project.project_edit')}}</li>
                         </ol>
                     </nav>
                 </div>
@@ -55,7 +55,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Project</h5>
+                                            <h5 class="card-title">{{__('project.project_edit')}}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -69,12 +69,12 @@
                                     enctype="multipart/form-data" novalidate>
                                     @csrf
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg p-9">
-                                            <h5>Basic Details</h5>
-                                        </div>
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{__('common.basic_detail')}}</label>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Reporter Name</label>
+                                                <label class="form-label">{{ __('common.reporter_name') }}</label>
                                                 <input type="text" readonly name="reporter_id" id='reporter_id'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
@@ -83,7 +83,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Designation</label>
+                                                <label class="form-label">{{ __('common.des_name') }}</label>
                                                 <input type="text" readonly name="DES_NAME" id='DES_NAME'
                                                     class="form-control" value="{{ $Designation }}">
                                                 <input type="hidden" id="designation_id" name="designation_id"
@@ -98,7 +98,7 @@
 
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Created Date and Time</label>
+                                                <label class="form-label">{{ __('common.created_date_time') }}</label>
                                                 <input type="text" readonly name="reported_date" id='reported_date'
                                                     class="form-control"
                                                     value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -106,9 +106,9 @@
                                         </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg p-9">
-                                            <h5>Operating Management Details</h5>
-                                        </div>
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('common.company_name') }}</label>
@@ -159,15 +159,15 @@
                                         </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg p-9">
-                                            <h5>Project Details</h5>
-                                        </div>
+                                         <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{__('project.project_details')}}</label>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Project</label>
+                                                <label class="form-label require">{{__('project.project')}}</label>
                                                 <select name="project_title" id="project_title" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select Project</option>
+                                                    <option value="">{{__('project.select_project')}}</option>
                                                     @foreach ($projectList as $project)
                                                     <option value="{{ encryptId($project->id) }}"
                                                         @if ($ProjectData->project_title == $project->id) selected @endif>
@@ -181,29 +181,29 @@
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Start Date</label>
+                                                <label class="form-label require">{{ __('common.start_date') }}</label>
                                                 <input type="date" name="start_date" class="form-control start_date"
                                                     value="{{ $ProjectData->sdate }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">End Date</label>
+                                                <label class="form-label require">{{ __('common.end_date') }}</label>
                                                 <input type="date" name="end_date" class="form-control end_date"
                                                     value="{{ $ProjectData->edate }}">
                                             </div>
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Project Decription</label>
+                                                <label class="form-label require">{{__('project.project_description')}}</label>
                                                 <textarea name="project_decription" id="project_decription" class="form-control">{{ $ProjectData->project_description }}</textarea>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                        <div class="container-bg p-9">
-                                            <h5>Employee Details</h5>
-                                        </div>
+                                        <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{ __('common.employee_details') }}</label>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('common.dept_name') }}</label>
@@ -218,10 +218,10 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Employee</label>
+                                                <label class="form-label require">{{ __('common.employee') }}</label>
                                                 <select name="employee[]" id="employee"
                                                     class="form-control select2" multiple style="width: 100%">
-                                                    <option value="">{{ __('common.select_dept') }}
+                                                    <option value="">{{ __('common.select_emp') }}
                                                     </option>
                                                 </select>
                                                 <span class="text-danger employee_error" style="font-size: 12px;"></span>
@@ -282,7 +282,7 @@
 
                 return text.length > 0;
 
-            }, "Project Description is required");
+            });
 
 
             $.validator.addMethod("ckminlength", function(value, element, param) {
@@ -297,7 +297,7 @@
                 let data = CKEDITOR.instances['project_decription'].getData();
                 let text = $('<div>').html(data).text().trim();
                 return text.length <= param;
-            }, "Maximum 600 characters allowed");
+            });
 
             $('#projectEdit').validate({
                 ignore: ":hidden:not(#project_decription)",
@@ -343,42 +343,42 @@
                 },
                 messages: {
                     cont_company: {
-                        required: "Company Name is required"
+                        required: "{{ __('administration.compname_req') }}"
                     },
                     cont_unit: {
-                        required: "Unit Name is required"
+                        required: "{{ __('administration.unitname_req') }}"
                     },
                     cont_location: {
-                        required: "Location Name is required"
+                        required: "{{ __('administration.location_name_req') }}"
                     },
                     cont_dept: {
-                        required: "Department Name is required"
+                        required: "{{ __('administration.department_name_req') }}"
                     },
                     project_title: {
-                        required: "Project is required"
+                        required: "{{ __('project.pro_title_req') }}"
                     },
                     start_date: {
-                        required: "Start date is required"
+                        required: "{{ __('administration.startdate_req') }}"
                     },
                     end_date: {
-                        required: "End date is required"
+                        required: "{{ __('administration.enddate_req') }}"
                     },
                     start_time: {
-                        required: "Start time is required"
+                        required: "{{ __('administration.starttime_req') }}"
                     },
                     end_time: {
-                        required: "End time is required"
+                        required: "{{ __('administration.endtime_req') }}"
                     },
                     "employee[]": {
-                        required: "Employee is required"
+                        required: "{{ __('administration.employee_req') }}"
                     },
                     "department[]": {
-                        required: "Department is required"
+                        required: "{{ __('administration.department_req') }}"
                     },
-                    project_decription: {
-                        ckrequired: "Project Description is required",
-                        ckminlength: "Minimum 5 characters required",
-                        ckmaxlength: "Maximum 600 characters allowed"
+                    project_description: {
+                        ckrequired: "{{ __('project.pro_disc_req') }}",
+                        ckminlength: "{{ __('administration.ckdes_min') }}",
+                        ckmaxlength: "{{ __('administration.ckdes_max') }}"
                     }
                 },
                 errorElement: 'span',
@@ -412,17 +412,6 @@
                 );
                 $('#project_decription').valid();
             });
-            $(document).on('click', '.delete-equipment', function() {
-                if ($('.equip_box').length <= 1) {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'At least one equipment is required',
-                        confirmButtonText: 'OK'
-                    });
-                } else {
-                    $(this).closest('.equip_box').remove();
-                }
-            });
             $(document).ready(function() {
                 var initialCompanyId = $('#cont_company').val();
                 var preselectedLocationId = "{{ encryptId($ProjectData->location_id) ?? '0' }}";
@@ -442,10 +431,10 @@
                 }
                 $('#cont_company').on('change', function() {
                     var cont_company = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
-                    $('#department').empty().append('<option value="">Select Department</option>');
-                    $('#employee').empty().append('<option value="">Select Employee</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#employee').empty().append('<option value="">{{ __('common.select_emp') }}</option>');
 
                     if (cont_company) {
                         fetchLocations(cont_company, preselectedLocationId, function() {
@@ -455,10 +444,10 @@
                 });
                 $('#cont_location').on('change', function() {
                     var cont_location = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
-                    $('#department').empty().append('<option value="">Select Department</option>');
-                    $('#employee').empty().append('<option value="">Select Employee</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#employee').empty().append('<option value="">{{ __('common.select_emp') }}</option>');
                     if (cont_location) {
                         fetchUnits(cont_location, preselectedUnitId, function() {
                             $('#cont_unit').trigger('change');
@@ -467,9 +456,9 @@
                 });
                 $('#cont_unit').on('change', function() {
                     var cont_unit = $(this).val();
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
-                    $('#department').empty().append('<option value="">Select Department</option>');
-                    $('#employee').empty().append('<option value="">Select Employee</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#employee').empty().append('<option value="">{{ __('common.select_emp') }}</option>');
                     if (cont_unit) {
                         fetchDepartments(cont_unit, preselectedDepartmentId);
                         getmultidept(cont_unit);
@@ -506,7 +495,7 @@
                             $employeeSelect.trigger('change');
                         },
                         error: function() {
-                            console.log("Error fetching employee list");
+                            console.log("__('common.er_fet_emp')");
                         }
                     });
                 }
@@ -534,11 +523,11 @@
                                 $department.trigger('change');
                             },
                             error: function() {
-                                alert('Error fetching departments. Please try again.');
+                                alert(__('common.er_fet_dep'));
                             }
                         });
                     } else {
-                        $('#department').empty().append('<option value="">Select Department</option>')
+                        $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>')
                             .trigger('change');
                     }
                 }
@@ -552,7 +541,7 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_location').empty().append(
-                                    '<option value="">Select Location</option>');
+                                    '<option value="">{{ __('common.select_loc') }}</option>');
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedLocationId) ?
                                         'selected' : '';
@@ -564,11 +553,11 @@
                                 'change');
                                 if (callback) callback();
                                 $('#cont_location').append(
-                                    '<option value="">Select Location</option>');
+                                    '<option value="">{{ __('common.select_loc') }}</option>');
                             }
                         });
                     } else {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                     }
                 }
 
@@ -581,7 +570,7 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_unit').empty().append(
-                                    '<option value="">Select Unit</option>');
+                                    '<option value="">{{ __('common.select_unit') }}</option>');
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedUnitId) ?
                                         'selected' : '';
@@ -593,7 +582,7 @@
                             }
                         });
                     } else {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     }
                 }
 
@@ -606,7 +595,7 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_dept').empty().append(
-                                    '<option value="">Select Department</option>');
+                                    '<option value="">{{ __('common.select_dept') }}</option>');
                                 $.each(data, function(key, value) {
                                     var selected = (value.id ==
                                         preselectedDepartmentId) ? 'selected' : '';
@@ -618,7 +607,7 @@
                             }
                         });
                     } else {
-                        $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                        $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     }
                 }
             });

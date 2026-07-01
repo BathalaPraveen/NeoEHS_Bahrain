@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Excavation Permit List')
+@section('title', __('ptw.excavation_permit_list'))
 @section('pageurl', admin_url('ptw/excavation_work_permit_list/'))
 @section('content')
 
@@ -13,8 +13,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item active">Excavation Permit List</li>
+                    <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                    <li class="breadcrumb-item active">{{ __('ptw.excavation_permit_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -26,7 +26,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Excavation Permit List</h5>
+                            <h5 class="card-title">{{ __('ptw.excavation_permit_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('ptw/excavation/add') }}" dataId=""
@@ -84,10 +84,10 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label">Project Name</label>
+                                        <label class="form-label">{{ __('ptw.label_project') }}</label>
                                         <select name="project_id" id="project_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Project</option>
+                                            <option value="">{{ __('ptw.select_project') }}</option>
                                             @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}</option>
@@ -103,7 +103,7 @@
                                         <input type="text" id="end_date" class="form-control end_date">
                                     </div>
                                     <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label">Status</label>
+                                        <label class="form-label">{{ __('ptw.label_status') }}</label>
                                        <select name="ptw_status" id="ptw_status" class="form-control select2"  style="width: 100%">
                                             @foreach ($ptw_status as $key => $label)
                                                 <option value="{{ $key }}">
@@ -129,14 +129,14 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Permit ID</th>
-                                        <th>Project</th>
-                                        <th>Applied By</th>
-                                        <th>Applied Date & Time</th>
-                                        <th>Reviewed By</th>
-                                        <th>Reviewed Date & Time</th>
-                                        <th>Approved By</th>
-                                        <th>Approved Date & Time</th>
+                                        <th>{{ __('ptw.col_permit_id') }}</th>
+                                        <th>{{ __('ptw.label_project') }}</th>
+                                        <th>{{ __('ptw.col_applied_by') }}</th>
+                                        <th>{{ __('ptw.col_applied_date_time') }}</th>
+                                        <th>{{ __('ptw.col_reviewed_by') }}</th>
+                                        <th>{{ __('ptw.col_reviewed_date_time') }}</th>
+                                        <th>{{ __('ptw.label_approved_by') }}</th>
+                                        <th>{{ __('ptw.col_approved_date_time') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -178,7 +178,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -187,11 +187,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert(__('ptw.swal_error_fetch_location'));
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -203,7 +203,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -211,11 +211,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert(__('ptw.swal_error_fetch_unit'));
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -228,7 +228,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('ptw.select_department') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -237,11 +237,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert(__('ptw.swal_error_fetch_dept'));
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
 
@@ -346,7 +346,7 @@
                 language: {
                     paginate: {
                         first: '<i title="{{ __('common.first') }}" class="fa fa-angle-double-left" aria-hidden="true"></i>',
-                        last: '<i title="{{ __('common.last') }}" title="Next" class="fa fa-angle-double-right" aria-hidden="true"></i>',
+                        last: '<i title="{{ __('common.last') }}" class="fa fa-angle-double-right" aria-hidden="true"></i>',
                         next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                         previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                     },

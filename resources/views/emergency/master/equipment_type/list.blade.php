@@ -1,16 +1,17 @@
 @extends('admin.layouts.layout')
-@section('title', 'Equipment Type')
+@section('title', __('emergency.equ_typ'))
 @section('pageurl', admin_url('emergency/equipmenttype'))
 @section('content')
     <style>
         .custom-add-btn {
-        background-color: #4b65fb;
-        color: #ffffff;
-    }
-    .custom-add-btn:hover {
-        background-color: #9ea3ea !important;
-        color: #ffffff;
-    }
+            background-color: #4b65fb;
+            color: #ffffff;
+        }
+
+        .custom-add-btn:hover {
+            background-color: #9ea3ea !important;
+            color: #ffffff;
+        }
     </style>
     <div class="main-content app-content">
         <div class="container-fluid">
@@ -22,9 +23,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Equipment Type</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.equ_typ') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,12 +38,12 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Equipment Type List</h5>
+                                        <h5 class="card-title">{{ __('emergency.equ_typlist') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <button class=" add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
-                                                  data-bs-target="#add">{{ __('common.add') }}</button>
+                                                data-bs-target="#add">{{ __('common.add') }}</button>
                                         @endif
                                     </div>
                                 </div>
@@ -54,7 +55,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Equipment Type</th>
+                                            <th>{{ __('emergency.equ_typ') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -73,17 +74,18 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Equipment Type</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('emergency.add_equ_typ') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('emergency/equipmenttype/add/submit') }}" method="POST" id="equipment_type_form">
+                    <form action="{{ admin_url('emergency/equipmenttype/add/submit') }}" method="POST"
+                        id="equipment_type_form">
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Equipment Type</label>
+                                <label class="form-label require">{{ __('emergency.equ_typ') }}</label>
                                 <input type="text" name="equipment_type" id="equipment_type" class="form-control"
-                                    placeholder="Enter Equipment Type">
+                                    placeholder="{{ __('emergency.enter_equ_typ') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -99,15 +101,16 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Equipment Type</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('emergency.edit_equ_typ') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('emergency/equipmenttype/update') }}" method="POST" id="edit_equipment_type_form">
+                    <form action="{{ admin_url('emergency/equipmenttype/update') }}" method="POST"
+                        id="edit_equipment_type_form">
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Equipment Type</label>
+                            <label class="form-label require">{{ __('emergency.equ_typ') }}</label>
                             <input type="text" name="edit_equipment_type" id="edit_equipment_type" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -253,9 +256,11 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
                             remote: {
-                                url: "{{ admin_url('emergency/equipmenttype/unique')}}",
+                                url: "{{ admin_url('emergency/equipmenttype/unique') }}",
                                 type: 'post',
                                 data: {
                                     equipment_type: function() {
@@ -269,9 +274,11 @@
                             required: true,
                             minlength: 3,
                             maxlength: 100,
-                            pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"/()]*$/,
+                            normalizer: function(value) {
+                                return $.trim(value);
+                            },
                             remote: {
-                                url: "{{ admin_url('emergency/equipmenttype/unique')}}",
+                                url: "{{ admin_url('emergency/equipmenttype/unique') }}",
                                 type: 'post',
                                 data: {
                                     equipment_type: function() {
@@ -288,18 +295,16 @@
                     },
                     messages: {
                         equipment_type: {
-                            required: "CateEquipment Typegory  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Equipment Type already exists"
+                            required:"{{ __('emergency.equ_typ_req') }}",
+                            minlength:"{{ __('common.minchar')}}",
+                            maxlength:"{{ __('common.maxchar')}}",
+                            remote:"{{ __('emergency.equ_typ_exist') }}"
                         },
                         edit_equipment_type: {
-                            required: "Equipment Type  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Equipment Type already exists"
+                            required:"{{ __('emergency.equ_typ_req') }}",
+                            minlength:"{{ __('common.minchar')}}",
+                            maxlength: "{{ __('common.minchar') }}",
+                            remote:"{{ __('emergency.equ_typ_exist') }}"
                         },
                     },
                     errorElement: 'span',

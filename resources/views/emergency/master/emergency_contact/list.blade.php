@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Emergency Contact')
+@section('title', __('emergency.emg_contact_list'))
 @section('pageurl', admin_url('emergency/emergency_contact'))
 @section('content')
     <style>
@@ -31,9 +31,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Emergency Contact</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.emg_contact_list') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -46,7 +46,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Emergency Contact List</h5>
+                                        <h5 class="card-title">{{ __('emergency.emg_contact_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
@@ -63,9 +63,9 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Employee Name</th>
-                                            <th>Contact Number</th>
-                                            <th>Disaster Type</th>
+                                            <th>{{ __('common.emp_name') }}</th>
+                                            <th>{{ __('common.contact_no') }}</th>
+                                            <th>{{ __('emergency.disater_typ') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -84,7 +84,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Emergency Contact</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('emergency.add_emg_contact') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -94,22 +94,22 @@
 
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Name</label>
+                                <label class="form-label require">{{ __('common.emp_name') }}</label>
                                 <input type="text" name="emp_name" id="emp_name" class="form-control"
-                                    placeholder="Enter Equipment Type">
+                                    placeholder="{{ __('common.enter_emp_name') }}">
                             </div>
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Contact Number</label>
+                                <label class="form-label require">{{ __('common.contact_no') }}</label>
                                 <input type="text" name="contact_no" id="contact_no" class="form-control"
-                                    placeholder="Enter Equipment Type">
+                                    placeholder="{{ __('common.enter_contact_no') }}">
                             </div>
                             <div class="form-group form-input">
-                                <label class="form-label require">Disaster Type</label>
+                                <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
 
                                 <select name="disaster_type" id="disaster_type" class="form-control select2"
                                     style="width:100%">
 
-                                    <option value="">Select Disaster Type</option>
+                                    <option value="">{{ __('emergency.select_disast_typ') }}</option>
 
                                     @foreach ($typ_disaster as $dis)
                                         <option value="{{ encryptId($dis->id) }}">
@@ -132,7 +132,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Emergency Contacte</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('emergency.edit_emg_contact') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -141,20 +141,20 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Name</label>
+                            <label class="form-label require">{{ __('common.emp_name') }}</label>
                             <input type="text" name="edit_emp_name" id="edit_emp_name" class="form-control">
                         </div>
                         <div class="mb-2">
-                            <label class="form-label require">Contact No</label>
+                            <label class="form-label require">{{ __('common.contact_no') }}</label>
                             <input type="text" name="edit_contact_no" id="edit_contact_no" class="form-control">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label require">Disaster Type</label>
+                            <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
 
                             <select name="edit_disaster_type" id="edit_disaster_type" class="form-control select2"
                                 style="width:100%">
 
-                                <option value="">Select Disaster Type</option>
+                                <option value="">{{ __('emergency.select_disast_typ') }}</option>
 
                                 @foreach ($typ_disaster as $dis)
                                     <option value="{{ encryptId($dis->id) }}">
@@ -313,7 +313,10 @@
                 rules: {
 
                     emp_name: {
-                        required: true
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
 
                     contact_no: {
@@ -343,19 +346,19 @@
                 messages: {
 
                     emp_name: {
-                        required: "Name is required"
+                        required:"{{__('common.emp_name_req')}}"
                     },
 
                     contact_no: {
-                        required: "Contact Number is required",
-                        remote: "Contact Number already exists",
-                        digits: "Only numbers allowed",
-                        minlength: "Contact must be 10 digits",
-                        maxlength: "Contact must be 10 digits"
+                        required: "{{ __('emergency.emg_contact_req') }}",
+                        remote: "{{ __('emergency.emg_contact_exist') }}",
+                        digits: "{{ __('common.only_no_allow') }}",
+                        minlength:"{{ __('common.cont_must_digit') }}",
+                        maxlength:"{{ __('common.cont_must_digit') }}"
                     },
 
                     disaster_type: {
-                        required: "Disaster Type is required"
+                        required:"{{__('emergency.dis_typ_req')}}"
                     }
                 },
 
@@ -388,7 +391,10 @@
 
                 rules: {
                     edit_emp_name: {
-                        required: true
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
                     },
                     edit_contact_no: {
                         required: true,
@@ -420,19 +426,19 @@
                 messages: {
 
                     edit_emp_name: {
-                        required: "Name is required"
+                        required: "{{ __('common.emp_name_req') }}"
                     },
 
                     edit_contact_no: {
-                        required: "Contact Number is required",
-                        remote: "Contact Number already exists",
-                        digits: "Only numbers allowed",
-                        minlength: "Contact must be 10 digits",
-                        maxlength: "Contact must be 10 digits"
+                        required: "{{ __('emergency.emg_contact_req') }}",
+                        remote: "{{ __('emergency.emg_contact_exist') }}",
+                        digits: "{{ __('common.only_no_allow') }}",
+                        minlength:"{{ __('common.cont_must_digit') }}",
+                        maxlength:"{{ __('common.cont_must_digit') }}"
                     },
 
                     edit_disaster_type: {
-                        required: "Disaster Type is required"
+                        required: "{{__('emergency.dis_typ_req')}}"
                     }
                 },
 

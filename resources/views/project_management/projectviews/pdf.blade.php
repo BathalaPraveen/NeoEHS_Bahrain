@@ -1,19 +1,12 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Project')
+@section('title', __('project.project'))
 <style>
     @page {
         margin-bottom: 80px;
         /* Reserve space for footer */
     }
 
-    .section-header {
-        background-color: #203669;
-        color: white;
-        text-align: center;
-        padding: 8px 0;
-        font-weight: bold;
-        margin-bottom: 15px;
-    }
+    
 
     .sub-header {
         background-color: orange;
@@ -96,27 +89,27 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    Project 
+                    {{__('project.project')}}
                 </td>
             </tr>
         </table>
         {{-- Basic Details Section --}}
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Project - Basic Details</td>
+                <td colspan="4" class="section-header">{{__('project.project_basic_det')}}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Project ID</td>
+                <td class="label-cell">{{__('project.project_id')}}</td>
                 <td class="value-cell">{{ $ProjectData->project_unique_id }}</td>
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{__('common.reporter_name')}}</td>
                 <td class="value-cell">{{ getUsername($ProjectData->reporter_id) }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Reporter's Designation</td>
+                <td class="label-cell">{{ __('common.des_name') }}</td>
                 <td class="value-cell">{{ getDesignationname($ProjectData->designation) }}</td>
-                <td class="label-cell">Created Date and Time</td>
+                <td class="label-cell">{{ __('common.created_date_time') }}</td>
                 <td class="value-cell">
                     {{ Displaydatetimeformat($ProjectData->created_date_time) }}
                 </td>
@@ -139,16 +132,16 @@
 
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Project Details</td>
+                <td colspan="4" class="section-header">{{__('project.project_details')}}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Department Name</td>
+                <td class="label-cell">{{ __('common.dept_name') }}</td>
                 <td class="value-cell">
                     {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $ProjectData->department_groups))) }}
                 </td>
 
-                <td class="label-cell">Employee List</td>
+                <td class="label-cell">{{ __('common.employee') }}</td>
                 <td class="value-cell">
                     {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $ProjectData->team_members))) }}
                 </td>
@@ -163,7 +156,7 @@
             </tr>
 
             <tr>
-                <td class="label-cell">Project Description</td>
+                <td class="label-cell">{{__('project.project_description')}}</td>
                 <td class="value-cell" colspan="3">
                     {!! $ProjectData->project_description !!}
                 </td>

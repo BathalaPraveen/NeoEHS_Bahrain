@@ -106,19 +106,19 @@ class Ptw_Excavation_Permit extends Controller
                             $user_type = $user->role;
                              if (
                                 CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN || $user_id == $row->ptw_reporter_id) && ($row->ptw_app_status == 0 || $row->ptw_app_status == 2 || $row->ptw_app_status == 5 || $row->ptw_app_status == 7 || $row->ptw_app_status == 8 || $row->ptw_app_status == 9)) {
-                                $btn .= '<a href="' . admin_url('ptw/excavation/edit/' . encryptId($row->id)) . '?action=edit" title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
+                                $btn .= '<a href="' . admin_url('ptw/excavation/edit/' . encryptId($row->id)) . '?action=edit" title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
 
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('ptw/excavation/view/' . encryptId($row->id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('ptw/excavation/view/' . encryptId($row->id)) . '" class="" title="' . __('ptw.btn_view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
 
-                            $btn .= '<a href="' . admin_url('ptw/excavation/pdf/' . encryptId($row->id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
+                            $btn .= '<a href="' . admin_url('ptw/excavation/pdf/' . encryptId($row->id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
 
                              if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('ptw.btn_delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -130,7 +130,7 @@ class Ptw_Excavation_Permit extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
                 }
             }
             $user_id = Auth::id();
@@ -224,21 +224,21 @@ class Ptw_Excavation_Permit extends Controller
                 ]);
             }
             $messages = [
-                'cont_company.required'  => 'Company is required.',
-                'cont_location.required' => 'Location is required.',
-                'cont_unit.required'     => 'Unit is required.',
-                'cont_dept.required'     => 'Department is required.',
-                'project_id.required'    => 'Project is required.',
-                'specific_area.required' => 'Specific area is required.',
-                'approved_by.required'   => 'Approved By is required.',
+                'cont_company.required'  => __('ptw.val_company_required'),
+                'cont_location.required' => __('ptw.val_location_required'),
+                'cont_unit.required'     => __('ptw.val_unit_required'),
+                'cont_dept.required'     => __('ptw.val_department_required'),
+                'project_id.required'    => __('ptw.val_project_required'),
+                'specific_area.required' => __('ptw.val_specific_area_required'),
+                'approved_by.required'   => __('ptw.val_approved_by_required'),
                 // Submit-only messages
-                'ptw_date.required'      => 'Date of Permit is required.',
-                'shift.required'         => 'Shift is required.',
-                'fromtime.required'      => 'Valid From time is required.',
-                'totime.required'        => 'Valid To time is required.',
-                'work_loc_doc.required'  => 'Work Location Document is required.',
-                'work_loc_doc.*.mimes'   => 'Allowed file types: PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG.',
-                'work_loc_doc.*.max'     => 'File size must be less than 5MB.',
+                'ptw_date.required'      => __('ptw.val_date_of_permit_required'),
+                'shift.required'         => __('ptw.val_shift_required'),
+                'fromtime.required'      => __('ptw.val_valid_from_required'),
+                'totime.required'        => __('ptw.val_valid_to_required'),
+                'work_loc_doc.required'  => __('ptw.val_work_location_doc_required'),
+                'work_loc_doc.*.mimes' => __('ptw.val_allowed_file_types'),
+                'work_loc_doc.*.max'   => __('ptw.val_file_size_limit'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -293,7 +293,7 @@ class Ptw_Excavation_Permit extends Controller
                         new ExcavationStoreAndUpdateEmail($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'New Excavation Permit has been created';
+                    $message = __('ptw.excavation_created_notification');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -301,7 +301,11 @@ class Ptw_Excavation_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['ptw_reporter_id'])) . ' has created a New Excavation Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Reported Date & Time' . Displaydatetimeformat($details['ptw_report_datetime']),
+                            'message' => __('ptw.excavation_created_by', [
+                                    'user' => getUsername($details['ptw_reporter_id']),
+                                    'date' => displaydateformat($details['ptw_date']),
+                                    'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -312,16 +316,16 @@ class Ptw_Excavation_Permit extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Permit created successfully!');
+                Session::flash('success', __('ptw.permit_created'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
@@ -348,18 +352,18 @@ class Ptw_Excavation_Permit extends Controller
                 ]);
             }
             $messages = [
-                'cont_company.required'  => 'Company is required.',
-                'cont_location.required' => 'Location is required.',
-                'cont_unit.required'     => 'Unit is required.',
-                'cont_dept.required'     => 'Department is required.',
-                'project_id.required'    => 'Project is required.',
-                'specific_area.required' => 'Specific area is required.',
-                'approved_by.required'   => 'Approved By is required.',
+                'cont_company.required'  => __('ptw.val_company_required'),
+                'cont_location.required' => __('ptw.val_location_required'),
+                'cont_unit.required'     => __('ptw.val_unit_required'),
+                'cont_dept.required'     => __('ptw.val_department_required'),
+                'project_id.required'    => __('ptw.val_project_required'),
+                'specific_area.required' => __('ptw.val_specific_area_required'),
+                'approved_by.required'   => __('ptw.val_approved_by_required'),
                 // Submit-only messages
-                'ptw_date.required'      => 'Date of Permit is required.',
-                'shift.required'         => 'Shift is required.',
-                'fromtime.required'      => 'Valid From time is required.',
-                'totime.required'        => 'Valid To time is required.',
+                'ptw_date.required'      => __('ptw.val_date_of_permit_required'),
+                'shift.required'         => __('ptw.val_shift_required'),
+                'fromtime.required'      => __('ptw.val_valid_from_required'),
+                'totime.required'        => __('ptw.val_valid_to_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -412,7 +416,7 @@ class Ptw_Excavation_Permit extends Controller
                         new ExcavationStoreAndUpdateEmail($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Excavation Permit has been Updated';
+                    $message = __('ptw.excavation_updated_notification');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -420,7 +424,11 @@ class Ptw_Excavation_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['ptw_reporter_id'])) . ' has update a Excavation Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Reported Date & Time' . Displaydatetimeformat($details['ptw_report_datetime']),
+                            'message' => __('ptw.excavation_updated_by', [
+                                    'user' => getUsername($details['ptw_reporter_id']),
+                                    'date' => displaydateformat($details['ptw_date']),
+                                    'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -431,16 +439,16 @@ class Ptw_Excavation_Permit extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Permit Updated successfully!');
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
@@ -508,7 +516,7 @@ class Ptw_Excavation_Permit extends Controller
         try {
             $id = $request->id;
             if (!$id) {
-                return response()->json(['status' => false, 'msg' => 'Image not found'], 404);
+                return response()->json(['status' => false, 'msg' => __('ptw.image_not_found')], 404);
             }
             $image = $this->ptw_excavation_img->find($id);
             if ($image) {
@@ -519,11 +527,11 @@ class Ptw_Excavation_Permit extends Controller
                     'ptw_pre_attach_status' => '0',
                     'trash' => 'YES'
                 ]);
-                return response()->json(['status' => true, 'msg' => 'Evidence image deleted']);
+                return response()->json(['status' => true, 'msg' => __('ptw.evidence_image_deleted')]);
             }
-            return response()->json(['status' => false, 'msg' => 'Image not found'], 404);
+            return response()->json(['status' => false, 'msg' => __('ptw.image_not_found')], 404);
         } catch (\Exception $e) {
-            return response()->json(['status' => false, 'msg' => 'Something went wrong'], 500);
+            return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -532,7 +540,7 @@ class Ptw_Excavation_Permit extends Controller
         try {
             $id = $request->id;
             if (!$id) {
-                return response()->json(['status' => false, 'msg' => 'Document not found'], 404);
+                return response()->json(['status' => false, 'msg' => __('ptw.document_not_found')], 404);
             }
             $doc = $this->ptw_excavation_img_oth->find($id);
             if ($doc) {
@@ -543,12 +551,12 @@ class Ptw_Excavation_Permit extends Controller
                     'ptw_pre_attach_status' => '0',
                     'trash' => 'YES'
                 ]);
-                return response()->json(['status' => true, 'msg' => 'Document deleted']);
+                return response()->json(['status' => true, 'msg' => __('ptw.document_deleted')]);
             }
-            return response()->json(['status' => false, 'msg' => 'Document not found'], 404);
+            return response()->json(['status' => false, 'msg' => __('ptw.document_not_found')], 404);
 
         } catch (\Exception $e) {
-            return response()->json(['status' => false, 'msg' => 'Something went wrong'], 500);
+            return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -557,9 +565,9 @@ class Ptw_Excavation_Permit extends Controller
         try {
             $id = decryptId($request->id);
             $this->ptw_excavation_permit->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Excavation Permit deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('ptw.excavation_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
 
@@ -687,22 +695,23 @@ class Ptw_Excavation_Permit extends Controller
                 'getapproverImage' => $getapproverImage,
                 'final_log' => $final_log,
                 'getfinalImage' => $getfinalImage,
-                'pagetitle' => 'PTW Excavation'
+                'pagetitle' => __('ptw.ptw_excavation_pdf')
 
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('ptw.permit.excavation.action_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "PTW Excavation.pdf";
+            $filename = __('ptw.ptw_excavation_pdf') . '.pdf';
             $mpdf->Output($filename, 'I');
         } catch (Exception $ex) {
             report($ex);
@@ -778,7 +787,7 @@ class Ptw_Excavation_Permit extends Controller
                         new ExcavationReviewerApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Excavation Permit Reviewer has been Approved';
+                    $message = __('ptw.excavation_reviewer_approved');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -786,7 +795,11 @@ class Ptw_Excavation_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['reviewer_id'])) . ' has Approved a Excavation Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Approved Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.excavation_reviewer_approved_by', [
+                                    'user' => getUsername($details['reviewer_id']),
+                                    'date' => displaydateformat($details['ptw_date']),
+                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -833,7 +846,7 @@ class Ptw_Excavation_Permit extends Controller
                         new ExcavationReviewerApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Excavation Permit Reviewer has been Rejected';
+                    $message = __('ptw.excavation_reviewer_rejected');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -841,7 +854,11 @@ class Ptw_Excavation_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['reviewer_id'])) . ' has Rejected a Excavation Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Rejected Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.excavation_reviewer_rejected_by', [
+                                    'user' => getUsername($details['reviewer_id']),
+                                    'date' => displaydateformat($details['ptw_date']),
+                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -855,16 +872,16 @@ class Ptw_Excavation_Permit extends Controller
                 $this->ptw_excavation_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_excavation_app->create($useeApproveNew);
                 $this->ptw_excavation_img_app->storeRevAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_excavation_permit->ptw_reporter_id);
-                Session::flash('success', 'Permit Updated successfully!');
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
@@ -935,7 +952,7 @@ class Ptw_Excavation_Permit extends Controller
                         new ExcavationApproverApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Excavation Permit Approver has been Approved';
+                    $message = __('ptw.excavation_approver_approved');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -943,7 +960,11 @@ class Ptw_Excavation_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Approved a Excavation Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Approved Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.excavation_approver_approved_by', [
+                                    'user' => getUsername($details['approver_id']),
+                                    'date' => displaydateformat($details['ptw_date']),
+                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -992,7 +1013,7 @@ class Ptw_Excavation_Permit extends Controller
                         new ExcavationApproverApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Excavation Permit Approver has been Rejected';
+                    $message = __('ptw.excavation_approver_rejected');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -1000,7 +1021,11 @@ class Ptw_Excavation_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Rejected a Excavation Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Rejected Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.excavation_approver_rejected_by', [
+                                'user' => getUsername($details['approver_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1014,16 +1039,16 @@ class Ptw_Excavation_Permit extends Controller
                 $this->ptw_excavation_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_excavation_app->create($useeApproveNew);
                 $this->ptw_excavation_img_app->storeAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_excavation_permit->ptw_reporter_id);
-                Session::flash('success', 'Permit Updated successfully!');
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
@@ -1096,7 +1121,7 @@ class Ptw_Excavation_Permit extends Controller
                         new ExcavationFinalApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Excavation Permit Final Approver has been Closed';
+                    $message = __('ptw.excavation_final_closed');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -1104,7 +1129,11 @@ class Ptw_Excavation_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Closed a Excavation Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Closed Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.excavation_closed_by', [
+                                    'user' => getUsername(Auth::id()),
+                                    'date' => displaydateformat($details['ptw_date']),
+                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1156,7 +1185,7 @@ class Ptw_Excavation_Permit extends Controller
                         new ExcavationFinalApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'Excavation Permit Final Approver has been Stopped Permit';
+                    $message = __('ptw.excavation_final_stopped');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -1164,7 +1193,11 @@ class Ptw_Excavation_Permit extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Stopped a Excavation Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Stopped Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.excavation_stopped_by', [
+                                    'user' => getUsername(Auth::id()),
+                                    'date' => displaydateformat($details['ptw_date']),
+                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1179,16 +1212,16 @@ class Ptw_Excavation_Permit extends Controller
                 $this->ptw_excavation_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_excavation_app->create($useeApproveNew);
                 $this->ptw_excavation_img_app->storeFinalDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_excavation_permit->ptw_reporter_id);
-                Session::flash('success', 'Permit Updated successfully!');
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
@@ -1199,18 +1232,17 @@ class Ptw_Excavation_Permit extends Controller
             $allData = $this->ptw_excavation_permit->exportdata();
             $PTW_STATUS = PTW_STATUS;
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('ptw.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Permit ID',
-                'Project',
-                'Applied By',
-                'Applied Date & Time',
-                'Reviewed By',
-                'Reviewed Date & Time',
-                'Approved By',
-                "Approved Date & Time",
+                __('ptw.col_permit_id'),
+                __('ptw.col_project'),
+                __('ptw.col_applied_by'),
+                __('ptw.col_applied_date_time'),
+                __('ptw.col_reviewed_by'),
+                __('ptw.col_reviewed_date_time'),
+                __('ptw.col_approved_by'),
                 __('common.status'),
             ];
             $i = 1;
@@ -1229,7 +1261,7 @@ class Ptw_Excavation_Permit extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Excavation Permit List.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('ptw.excavation_permit_list') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1246,42 +1278,43 @@ class Ptw_Excavation_Permit extends Controller
             $allData = $this->ptw_excavation_permit->exportdata();
             $PTW_STATUS = PTW_STATUS;
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('ptw.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Permit ID',
-                'Project',
-                'Applied By',
-                'Applied Date & Time',
-                'Reviewed By',
-                'Reviewed Date & Time',
-                'Approved By',
-                "Approved Date & Time",
+                __('ptw.col_permit_id'),
+                __('ptw.col_project'),
+                __('ptw.col_applied_by'),
+                __('ptw.col_applied_date_time'),
+                __('ptw.col_reviewed_by'),
+                __('ptw.col_reviewed_date_time'),
+                __('ptw.col_approved_by'),
+                __('ptw.col_approved_date_time'),
                 __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
                 'PTW_STATUS' => $PTW_STATUS,
-                'pagetitle' => "Excavation Permit List",
+                'pagetitle' => __('ptw.excavation_permit_list'),
             );
 
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('ptw.permit.excavation.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Excavation Permit List.pdf";
+            $filename = __('ptw.excavation_permit_list') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

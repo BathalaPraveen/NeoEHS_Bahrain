@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Dashboard')
+@section('title', __('common.dashboard'))
 @section('pageurl', admin_url('project_management/dashboard'))
 @section('content')
         <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">Project Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Project Dashboard</li>
+                            <li class="breadcrumb-item " aria-current="page">{{__('project.project_management')}}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{__('project.pro_dashboard')}}</li>
                         </ol>
                     </nav>
                 </div>
@@ -64,7 +64,7 @@
             <div class="card mainCard border-top border-0 border-4 border-primary">
                 <div class="card-header">
                     <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                        <h5 class="card-title mb-0">Project Dashboard</h5>
+                        <h5 class="card-title mb-0">{{__('project.pro_dashboard')}}</h5>
                         <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                     </div>
                 </div>
@@ -74,10 +74,10 @@
                             <div class="col-md-12">
                                 <div class="row location-group-data">
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="company_id" class="form-label ">Company Name</label>
+                                        <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                         <select name="company_id" id="company_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Company Name</option>
+                                            <option value="">{{ __('common.select_comp') }}</option>
                                             @foreach ($companyList as $company)
                                                 <option value="{{ encryptId($company->id) }}">
                                                     {{ $company->company_name }}
@@ -86,24 +86,24 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="location_id" class="form-label ">Location Name </label>
+                                        <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                         <select name="location_id" id="location_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Location Name</option>
+                                            <option value="">{{ __('common.select_loc') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="unit_id" class="form-label ">Unit Name </label>
+                                        <label for="unit_id" class="form-label ">{{ __('common.unit_name') }}</label>
                                         <select name="unit_id" id="unit_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Unit Name</option>
+                                            <option value="">{{ __('common.select_unit') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="department_id" class="form-label ">Department Name </label>
+                                        <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                         <select name="department_id" id="department_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Department Name</option>
+                                            <option value="">{{ __('common.select_dept') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
@@ -123,7 +123,7 @@
 
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
-                                            Search
+                                            {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
@@ -144,12 +144,12 @@
                                             <div class="d-flex align-items-center">
                                                 <div class="flex-grow-1">
                                                     <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                        <p class="dashboard_metric_name mb-0" style="font-weight: bold;">Project
+                                                        <p class="dashboard_metric_name mb-0" style="font-weight: bold;">{{ __('project.project') }}
                                                         </p>
                                                         <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="project_total">
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13" id="project_pending_count">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13" id="project_pending_count">{{ __('common.cls_perc') }}<span
                                                             class="text-success font-14" id="insp_closure">0.00</span>%
                                                     </p>
                                                 </div>
@@ -167,12 +167,12 @@
                                             <div class="d-flex align-items-center">
                                                 <div class="flex-grow-1">
                                                     <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                        <p class="dashboard_metric_name mb-0" style="font-weight: bold;">Project Task
+                                                        <p class="dashboard_metric_name mb-0" style="font-weight: bold;">{{ __('project.pro_task')}}
                                                         </p>
                                                         <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="task_total">
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13" id="task_pending_count">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13" id="task_pending_count">{{ __('common.cls_perc') }} <span
                                                             class="text-success font-14" id="insp_closure">0.00</span>%
                                                     </p>
                                                 </div>
@@ -193,7 +193,7 @@
                 <div class="col-md-12 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Project Calendar</h5>
+                            <h5 class="card-title">{{ __('project.pro_calendar')}}</h5>
                         </div>
                         <div class="card-body" id="projectCalendar"></div>
                     </div>
@@ -203,7 +203,7 @@
                  <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Project Report - Based on Months</h5>
+                            <h5 class="card-title">{{ __('project.pro_rep_month')}}</h5>
                         </div>
                         <div class="card-body" id="projectMonth"></div>
                     </div>
@@ -211,7 +211,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Project Report - Based on Status</h5>
+                            <h5 class="card-title">{{ __('project.pro_rep_status')}}</h5>
                         </div>
                         <div class="card-body" id="projectStatus"></div>
                     </div>
@@ -221,7 +221,7 @@
                 <div class="col-lg-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Task Report - Based on Months</h5>
+                            <h5 class="card-title">{{ __('project.task_rep_month')}}</h5>
                         </div>
                         <div class="card-body" id="taskMonthChart">
                         </div>
@@ -230,7 +230,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Task Report - Based on Status</h5>
+                            <h5 class="card-title">{{ __('project.task_rep_status')}}</h5>
                         </div>
                         <div class="card-body" id="taskStatus"></div>
                     </div>
@@ -363,7 +363,7 @@
                     if (!events || events.length === 0) {
                         $('#projectCalendar').html(`
                 <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                    No Data Found
+                    {{ __('common.no_data_found') }}
                 </div>
             `);
                         return;
@@ -452,7 +452,7 @@
                     ) {
                         $('#projectMonth').html(`
                         <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                            No Data Found
+                            {{ __('common.no_data_found') }}
                         </div>
                     `);
                         return;
@@ -579,7 +579,7 @@
 
                     if (!response || !response.status_data || response.status_data.length === 0) {
                         $('#projectStatus').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -705,7 +705,7 @@
                     ) {
                         $('#taskMonthChart').html(`
                 <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                    No Data Found
+                    {{ __('common.no_data_found') }}
                 </div>
             `);
                         return;
@@ -832,7 +832,7 @@
 
                     if (!response || !response.status_data || response.status_data.length === 0) {
                         $('#taskStatus').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -946,7 +946,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $('#location_id').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -954,11 +954,11 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert(__('common.er_fet_loc'));
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                 $('#location_id').trigger('change.');
             }
         });
@@ -970,7 +970,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -978,11 +978,11 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert(__('common.er_fet_unit'));
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                 $('#unit_id').trigger('change.');
             }
         });
@@ -995,7 +995,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#department_id').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __("common.select_dept") }}</option>');
                         $.each(data, function(index, department) {
                             $('#department_id').append(
                                 '<option value="' + department.id + '">' + department.name +
@@ -1006,11 +1006,11 @@
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        alert(__('common.er_fet_dep'));
                     },
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __("common.select_dept") }}</option>');
                 $('#department_id').trigger('change');
             }
         });

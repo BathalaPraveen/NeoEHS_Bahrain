@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
-@section('title', 'Emergency Alert View')
-@section('pageurl', admin_url('emergency_alert/alert'))
+@section('title', __('emergency.emg_alert_view'))
+@section('pageurl', admin_url('emergency/alert'))
 @push('style')
     <style>
         .table td {
@@ -97,10 +97,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('emergency/alert') }}">Emergency Alert List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Emergency Alert View</li>
+                                    href="{{ admin_url('emergency/alert') }}">{{ __('emergency.emg_alert_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.emg_alert_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -116,7 +116,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Emergency Alert View</h5>
+                                            <h5 class="card-title">{{ __('emergency.emg_alert_view') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('emergency/alert') }}"></x-button-back>
@@ -127,8 +127,7 @@
                                 <div class="col-12">
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Emergency Alert - Basic
-                                                Details</h5>
+                                            <h5>{{ __('emergency.emg_alert_basic_details') }}</h5>
                                         </div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
@@ -136,15 +135,13 @@
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Emergency Alert
-                                                                        ID</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('emergency.emg_alert_id') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $EmergencyData->alert_unique_id }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                        Name</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_name') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -152,17 +149,13 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                        Designation</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_dis') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getDesignationname($EmergencyData->reporter_designation_id) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Created
-                                                                        Date
-                                                                        and Time
-                                                                    </b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.created_date_time') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydatetimeformat($EmergencyData->created_date_time) }}
@@ -209,8 +202,7 @@
                                     </div>
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Emergency Alert
-                                                Details</h5>
+                                            <h5>{{ __('emergency.emg_alert_details_view') }}</h5>
                                         </div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
@@ -218,15 +210,13 @@
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Department
-                                                                        List</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.dept_list') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $EmergencyData->department_groups))) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Employee
-                                                                        List</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('administration.employee_list') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -235,13 +225,13 @@
                                                             </tr>
                                                             <tr>
                                                                 <td style="width: 20%; text-align: left;">
-                                                                    <b>Disaster Type</b>
+                                                                    <b>{{ __('emergency.disater_typ') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getEmgcyDisastername(isset($EmergencyData->disaster_type_id) ? $EmergencyData->disaster_type_id : '-') }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Description</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.description') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td colspan="4" style="width: 25%; text-align: left;">
@@ -257,7 +247,7 @@
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>
-                                                Equipment and its usage
+                                                {{ __('emergency.emg_equ_usa') }}
                                             </h5>
                                         </div>
                                         <div class="card-body p-0">
@@ -266,13 +256,13 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="38%" style="text-align:left;">
-                                                                Equipment Type
+                                                                {{ __('emergency.equ_typ') }}
                                                             </th>
                                                             <th width="5%" style="text-align:center;">
                                                                 :
                                                             </th>
                                                             <th width="57%" style="text-align:left;">
-                                                                Usage Steps
+                                                                {{ __('emergency.usg_steps') }}
                                                             </th>
                                                         </tr>
                                                     </thead>
@@ -319,7 +309,7 @@
                                                         @else
                                                             <tr>
                                                                 <td colspan="3" class="text-center">
-                                                                    No equipment or usage steps found.
+                                                                    {{ __('emergency.emg_equ_usa_empty') }}
                                                                 </td>
                                                             </tr>
                                                         @endif
@@ -332,7 +322,7 @@
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>
-                                                Procedure Steps
+                                                {{ __('emergency.pro_steps') }}
                                             </h5>
                                         </div>
                                         <div class="card-body p-0">
@@ -350,7 +340,7 @@
                                                         @else
                                                             <tr>
                                                                 <td class="text-center">
-                                                                    No procedure steps found.
+                                                                    {{ __('emergency.emg_pro_empty') }}
                                                                 </td>
                                                             </tr>
                                                         @endif
@@ -363,7 +353,7 @@
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>
-                                                Contact Details
+                                                {{ __('emergency.emg_cont') }}
                                             </h5>
                                         </div>
                                         <div class="card-body p-0">
@@ -372,13 +362,13 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="42%" style="text-align:left;">
-                                                                Contact Name
+                                                                {{ __('emergency.emg_cont_name') }}
                                                             </th>
                                                             <th width="5%" style="text-align:center;">
                                                                 :
                                                             </th>
                                                             <th width="53%" style="text-align:left;">
-                                                                Contact Number
+                                                                {{ __('emergency.emg_cont_num') }}
                                                             </th>
                                                         </tr>
                                                     </thead>
@@ -400,7 +390,7 @@
                                                         @else
                                                             <tr>
                                                                 <td colspan="3" class="text-center">
-                                                                    No emergency contact details found.
+                                                                    {{ __('emergency.emg_cont_empty') }}
                                                                 </td>
                                                             </tr>
                                                         @endif

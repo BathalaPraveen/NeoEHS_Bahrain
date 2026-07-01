@@ -78,22 +78,22 @@ class Project_Task extends Controller
                             $empListArray = explode(',', $row->team_members);
                             $user_id = Auth::id();
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('project_management/task/view/' . encryptId($row->task_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('project_management/task/view/' . encryptId($row->task_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                            if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)){
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->task_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->task_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= ' <a href="' . admin_url('project_management/task/pdf/' . encryptId($row->task_id)) . '" class="" title="PDF">
+                                $btn .= ' <a href="' . admin_url('project_management/task/pdf/' . encryptId($row->task_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
                             if (CheckUserPermission('view')) {
                                 if ($row->task_status == 8) {
                                     if (is_admin() || in_array($user_id, $empListArray)) {
-                                        $btn .= '<a href="' . admin_url('project_management/task/view/' . encryptId($row->task_id)) . '" class=" " title="Reassign"><i class="fa fa-exchange-alt"></i>';
+                                        $btn .= '<a href="' . admin_url('project_management/task/view/' . encryptId($row->task_id)) . '" class=" " title="' . __('project.reassign') . '"><i class="fa fa-exchange-alt"></i>';
                                     }
                                 }
                             }
@@ -108,7 +108,7 @@ class Project_Task extends Controller
                 } catch (Exception $ex) {
                     dd($ex);
 
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -192,7 +192,7 @@ class Project_Task extends Controller
                 'assigner_desc' => 'required',
             ];
             $messages = [
-                'assigner_desc.required' => 'Discription is required.',
+                'assigner_desc.required' => __('project.des_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -219,7 +219,7 @@ class Project_Task extends Controller
                     }
                 }
                 if (!$files) {
-                    throw new Exception("No images uploaded.");
+                    throw new Exception(__('project.task_no_img'));
                 }
             }
             $notifyto = $this->projects->find($request->project_id);
@@ -246,7 +246,7 @@ class Project_Task extends Controller
                 return $item->user_id;
             }, $plantheads);
             $notid = $request['task_id'];
-            $message = 'Waiting for Approval For Task Completion, details are as follows :';
+            $message =  __('project.task_ca_mess_tiltle');
             $assigned_user = implode(',', $ids);
             $img = asset('assets/images/notifcation.png');
             $assignedUsers = array_unique(array_merge($ids));
@@ -258,7 +258,7 @@ class Project_Task extends Controller
             Mail::to($officer_email)->queue(
                 new ProjectTaskCaEmail($details)
             );
-            $notificationMessage = 'Task has been Completed and Waiting for Approval ';
+            $notificationMessage = __('project.task_ca_notf_mess');
             $notificationData = [
                 'notification_type' => 1,
                 'module_type' => 7,
@@ -275,12 +275,11 @@ class Project_Task extends Controller
                 'created_by' => Auth::id(),
             ];
             notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('project_management/task/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Log::error('Error in saveCADetails: ' . $ex->getMessage());
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('common.tryafter'));
             return redirect(admin_url('project_management/task/list'));
         }
     }
@@ -293,7 +292,7 @@ class Project_Task extends Controller
                 'task_plant_hd_approve_res' => 'required|string|max:255',
             ];
             $messages = [
-                'task_plant_hd_approve_res.required' => 'Remarks is required.',
+                'task_plant_hd_approve_res.required' => __('common.res_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -307,14 +306,14 @@ class Project_Task extends Controller
             $ProjectData = $this->projects->find($getCaData['fk_project_id']);
             $notid = $id;
             if ($request->approve == "Approve") {
-                $message = 'CA Closed, details are as follows';
+                $message =  __('project.task_ca_app_det_mess');
                 $assigned_user = $assigned_user = $getCaData['assigned_to'] ;
                 $assigned_user_email = [
                     $getCaData['assigned_to']
-                   
+
                 ];
             } else {
-                $message = 'CA rejected. Details are as follows:';
+                $message =  __('project.task_ca_rej_det_mess');
                 $assigned_user = $getCaData['assigned_to'];
                 $assigned_user_email = [
                     $getCaData['assigned_to']
@@ -324,9 +323,9 @@ class Project_Task extends Controller
             $notificationMessage = getUsername($request['user_id']) . ' Was ' ;
 
             if ($request->approve == "Approve") {
-                $notificationMessage .= 'Closed CA';
+                $notificationMessage .=  __('project.task_ca_closed');
             } else {
-                $notificationMessage .= 'Rejected CA. Details are as follows:';
+                $notificationMessage .= __('project.task_ca_rej');
             }
             $details = [
                 'task_id' => $getCaData['task_id'],
@@ -369,15 +368,15 @@ class Project_Task extends Controller
                 'created_by' => Auth::id(),
             ];
             notificationSave($notificationData);
-            Session::flash('success', 'Your data has been Updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('project_management/task/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('project_management/task/list'));
         }
     }
@@ -387,20 +386,20 @@ class Project_Task extends Controller
         try {
             $allData = $this->pro_task->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Project ID',
-                'Task ID',
-                'Company Name',
-                'Location Name',
-                'Unit Name',
-                'Department Name',
-                'Task Title',
-                'Assigned Person',
-                'Target Date',
-                'Status'
+                __('project.project_id'),
+                __('project.task_id'),
+                __('common.company_name'),
+                __('common.loc_name'),
+                __('common.unit_name'),
+                __('common.dept_name'),
+                __('project.task_title'),
+                __('project.ass_per'),
+                __('project.targetdate'),
+                __('common.status'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -419,7 +418,7 @@ class Project_Task extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Project Task.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('project.task_excel_file_name').'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -435,25 +434,25 @@ class Project_Task extends Controller
         try {
             $allData = $this->pro_task->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Project ID',
-                'Task ID',
-                'Company Name',
-                'Location Name',
-                'Unit Name',
-                'Department Name',
-                'Task Title',
-                'Assigned Person',
-                'Target Date',
-                'Status'
+                __('project.project_id'),
+                __('project.task_id'),
+                __('common.company_name'),
+                __('common.loc_name'),
+                __('common.unit_name'),
+                __('common.dept_name'),
+                __('project.task_title'),
+                __('project.ass_per'),
+                __('project.targetdate'),
+                __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Task Details",
+                'pagetitle' => __('project.task_det'),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -464,13 +463,14 @@ class Project_Task extends Controller
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('project_management.task.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Task.pdf";
+            $filename = __('project.task_pdf_file');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-            dd($ex);
             report($ex);
         }
     }
@@ -479,9 +479,9 @@ class Project_Task extends Controller
         try {
             $id = decryptId($request->id);
             $this->pro_task->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Task deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('project.task_del_suc')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
      public function Pdf(Request $request)
@@ -521,7 +521,7 @@ class Project_Task extends Controller
                 'log_data' => $log_data,
                 'image' => $image,
                 'final_log' => $final_log,
-                'pagetitle' => "Project Task",
+                'pagetitle' => __('project.pro_task'),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -535,7 +535,7 @@ class Project_Task extends Controller
             $view = view('project_management.task.task_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Task.pdf";
+            $filename = __('project.task_act_pdf_file');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -548,7 +548,7 @@ class Project_Task extends Controller
         try {
             $task_data = $this->pro_task->Reassignupdate();
                 $notfid = $task_data['task_id'];
-                $message = 'Activity of the CA has been assigned';
+                $message = __('project.task_reass_mess');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -556,7 +556,11 @@ class Project_Task extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($task_data['task_reporter_id']) . ' has been assigned CA to ' . getUsername($task_data['assigned_to']) . ' and Target Date to complete CA' . Displaydatetimeformat($task_data['target_date']),
+                        'message' => __('project.task_reassign_message', [
+                                'user' => getUsername($task_data['task_reporter_id']),
+                                'assignee' => getUsername($task_data['assigned_to']),
+                                'date' => Displaydatetimeformat($task_data['target_date']),
+                            ]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -566,11 +570,11 @@ class Project_Task extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
         }
         return redirect(admin_url('project_management/task/list'));
     }
@@ -606,7 +610,7 @@ class Project_Task extends Controller
                     // Send email
                     Mail::to($officer_email)->queue(new CronProjectTaskEmail($taskDetails));
                     // Send notification
-                    $message = 'The Project task is overdue. Please update the target date.';
+                    $message = __('project.task_over_due_mess');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
@@ -614,7 +618,11 @@ class Project_Task extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title' => $message,
-                            'message' => 'An overdue task reported by ' . getUsername($task['task_reporter_id']) . ' was assigned to ' . getUsername($task['assigned_to']) . '. The previous target date was ' . Displaydatetimeformat($task['target_date']) . '. Please update the target date and reassign the employee.',
+                            'message' => __('project.task_overdue_notification', [
+                                    'reporter' => getUsername($task['task_reporter_id']),
+                                    'assignee' => getUsername($task['assigned_to']),
+                                    'date' => Displaydatetimeformat($task['target_date']),
+                                ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -631,10 +639,10 @@ class Project_Task extends Controller
                     $taskdataupdate = $this->pro_task->cronststus($taskDetails);
                 }
             }
-            Session::flash('success', 'Overdue tasks processed successfully!');
+            Session::flash('success', __('common.task_over_due_succ'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong. Please try again.');
+            Session::flash('error', __('common.tryafter'));
         }
         return redirect(admin_url('meeting/list'));
     }

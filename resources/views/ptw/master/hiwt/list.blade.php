@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'PTW HIWP')
+@section('title', __('ptw.ptw_hiwp'))
 @section('pageurl', admin_url('ptw/hiwt_list'))
 
 @section('content')
@@ -24,8 +24,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item active">HIWP - Risk Control Measures</li>
+                    <li class="breadcrumb-item">{{ __('common.master') }}</li>
+                    <li class="breadcrumb-item active">{{ __('ptw.hiwp_risk_control') }}</li>
                 </ol>
             </nav>
         </div>
@@ -33,7 +33,7 @@
         <div class="card mainCard">
             <div class="card-body">
                 <div class="card-header d-flex align-items-center">
-                    <h5 class="card-title">HIWP - Risk Control Measures List</h5>
+                    <h5 class="card-title">{{ __('ptw.hiwp_list') }}</h5>
                     <div class="ms-auto">
                      
                             <!-- <button class="btn custom-add-btn" data-bs-toggle="modal" data-bs-target="#add">
@@ -41,7 +41,7 @@
                             </button> -->
 
                             <x-button-add dataId="" class="btn custom-add-btn"
-                                                    href="{{ admin_url('ptw/hiwt_add') }}" style="margin-left: 2px;">Add
+                                                    href="{{ admin_url('ptw/hiwt_add') }}" style="margin-left: 2px;">{{ __('common.add') }}
                                                 </x-button-add>
                       
                     </div>
@@ -55,7 +55,7 @@
                         <thead>
                             <tr>
                                 <th>{{ __('common.sno') }}</th>
-                                <th>Risk Control measures</th>
+                                <th>{{ __('ptw.col_risk_control_measures') }}</th>
                                 <th>{{ __('common.created_date') }}</th>
                                 <th>{{ __('common.action') }}</th>
                             </tr>
@@ -195,9 +195,9 @@
                 },
                 messages: {
                     precaution: {
-                        required: "Precaution is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 100 characters allowed"
+                        required: "{{ __('ptw.val_enter_precaution') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
                     }
                 },
                 errorElement: 'span',

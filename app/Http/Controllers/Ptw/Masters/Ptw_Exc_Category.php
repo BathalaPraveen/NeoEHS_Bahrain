@@ -42,7 +42,7 @@ class Ptw_Exc_Category extends Controller
                                     </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('ptw.btn_delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -57,7 +57,7 @@ class Ptw_Exc_Category extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
                 }
             }
         }
@@ -74,7 +74,7 @@ class Ptw_Exc_Category extends Controller
                 'ptw_cat' => 'required',
             ];
             $messages = [
-                'ptw_cat.required' => 'Please Enter Category',
+                'ptw_cat.required' => __('ptw.val_enter_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -90,16 +90,16 @@ class Ptw_Exc_Category extends Controller
                     'created_by' => Auth::id(),
                 ];
                 $category = $this->ptw_Category->store($data);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('ptw.permit_created'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/exc_category_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/exc_category_list'));
         }
     }
@@ -123,7 +123,7 @@ class Ptw_Exc_Category extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.nodata')]);
         }
     }
 
@@ -135,7 +135,7 @@ class Ptw_Exc_Category extends Controller
                 'ptw_cat' => 'required',
             ];
             $messages = [
-                'ptw_cat.required' => 'Please enter Category',
+                'ptw_cat.required' => __('ptw.val_enter_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -148,11 +148,11 @@ class Ptw_Exc_Category extends Controller
                     'updated_by' => Auth::id(),
                 ];
             $this->ptw_Category->updates($id, $data);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('ptw.permit_updated'));
             return redirect(admin_url('ptw/exc_category_list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/exc_category_list'));
         }
     }
@@ -162,9 +162,9 @@ class Ptw_Exc_Category extends Controller
         try {
             $id = decryptId($request->id);
             $this->ptw_Category->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('ptw.category_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -172,32 +172,34 @@ class Ptw_Exc_Category extends Controller
         try {
             $allData = $this->ptw_Category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                ' Category',
+                __('ptw.label_category'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Category Details",
+                'pagetitle' => __('ptw.category_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('ptw.master.category.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "PTW_Category.pdf";
+            $filename = __('ptw.ptw_category_pdf') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -209,11 +211,11 @@ class Ptw_Exc_Category extends Controller
         try {
             $allData = $this->ptw_Category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                    ' Category',
+                    __('ptw.label_category'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -225,7 +227,7 @@ class Ptw_Exc_Category extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('PTW_Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('ptw.ptw_category_pdf') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

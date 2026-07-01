@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Excavation Work Permit')
+@section('title', __('ptw.add_excavation_permit'))
 @section('pageurl', admin_url('ptw/excavation_work_permit_list'))
 @section('content')
 <style>
@@ -149,9 +149,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">PTW</li>
-                        <li class="breadcrumb-item active">Excavation Permit List</li>
-                        <li class="breadcrumb-item active" aria-current="page">Add Excavation Work Permit</li>
+                        <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                        <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/excavation_work_permit_list') }}">{{ __('ptw.excavation_permit_list') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('ptw.add_excavation_permit') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -167,7 +167,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Add Excavation Work Permit</h5>
+                                        <h5 class="card-title">{{ __('ptw.add_excavation_permit') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back
@@ -182,11 +182,11 @@
                                 @csrf
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Basic Details</h5>
+                                        <h5>{{ __('common.basic_detail') }}</h5>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Reporter Name</label>
+                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
                                             <input type="text" readonly name="reporter_id" id='reporter_id'
                                                 class="form-control" value="{{ $username }}">
                                         </div>
@@ -195,7 +195,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Designation</label>
+                                            <label class="form-label">{{ __('ptw.label_designation') }}</label>
                                             <input type="text" readonly name="DES_NAME" id='DES_NAME'
                                                 class="form-control" value="{{ $Designation }}">
                                             <input type="hidden" id="designation_id" name="designation_id"
@@ -204,7 +204,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Created Date and Time</label>
+                                            <label class="form-label">{{ __('common.created_date_time') }}</label>
                                             <input type="text" readonly name="reported_date" id='reported_date'
                                                 class="form-control"
                                                 value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -213,7 +213,7 @@
                                 </div>
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Operating Management Details</h5>
+                                        <h5>{{ __('common.operating_management_details') }}</h5>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
@@ -264,10 +264,10 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Project</label>
+                                            <label class="form-label require">{{ __('ptw.label_project') }}</label>
                                             <select name="project_id" id="project_id" class=" form-control select2"
                                                 style="width: 100%">
-                                                <option value="">Select Project</option>
+                                                <option value="">{{ __('ptw.select_project') }}</option>
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
@@ -280,16 +280,16 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Specific Area</label>
+                                            <label class="form-label require">{{ __('ptw.label_specific_area') }}</label>
                                             <input type="text" name="specific_area" id='specific_area'
-                                                class="form-control" placeholder="Enter Specific Area">
+                                                class="form-control" placeholder="{{ __('ptw.placeholder_specific_area') }}">
                                             <span class="text-danger specific_area_error"
                                                 style="font-size: 12px;"></span>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Approved By</label>
+                                            <label class="form-label require">{{ __('ptw.label_approved_by') }}</label>
                                             <select name="approved_by[]" id="approved_by"
                                                 class="form-control select2" multiple style="width: 100%">
                                             </select>
@@ -300,11 +300,11 @@
                                 </div>
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Permit Details</h5>
+                                       <h5>{{ __('ptw.permit_details') }}</h5>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Date of Permit</label>
+                                            <label class="form-label require">{{ __('ptw.label_date_of_permit') }}</label>
                                             <input type="text" name="ptw_date" id="ptw_date"
                                                 class="form-control">
                                             <span class="text-danger ptw_date_error" style="font-size: 12px;"></span>
@@ -312,7 +312,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Shift</label>
+                                            <label class="form-label require">{{ __('ptw.label_shift') }}</label>
                                             <select name="shift" class="form-control select2">
                                                 @foreach ($SHIFT_DROP as $key => $value)
                                                 <option value="{{ $key }}">{{ $value }}
@@ -324,7 +324,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Valid From</label>
+                                            <label class="form-label require">{{ __('ptw.label_valid_from') }}</label>
                                             <input type="text" name="fromtime" id="fromtime"
                                                 class="form-control">
                                             <span class="text-danger fromtime_error" style="font-size: 12px;"></span>
@@ -332,7 +332,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Valid To</label>
+                                            <label class="form-label require">{{ __('ptw.label_valid_to') }}</label>
                                             <input type="text" name="totime" id="totime"
                                                 class="form-control">
                                             <span class="text-danger totime_error" style="font-size: 12px;"></span>
@@ -340,7 +340,7 @@
                                     </div>
 
                                     <div class="col-md-12 mt-3">
-                                        <label class="form-label fw-bold">Equipment</label>
+                                        <label class="form-label fw-bold">{{ __('ptw.equipment') }}</label>
                                     </div>
 
                                     <div class="col-md-12">
@@ -364,7 +364,7 @@
 
 
                                     <div class="col-md-12 mt-4">
-                                        <label class="form-label fw-bold">Probable Hazards</label>
+                                        <label class="form-label fw-bold">{{ __('ptw.label_probable_hazards') }}</label>
                                     </div>
 
                                     <div class="col-md-12">
@@ -388,18 +388,18 @@
 
                                     <div class="col-md-12">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Permit Work Description</label>
+                                            <label class="form-label">{{ __('ptw.label_permit_work_description') }}</label>
                                             <textarea name="permit_desc" id="permit_desc"></textarea>
                                         </div>
                                     </div>
                                     <table class="table table-bordered risk-table">
                                         <thead>
                                             <tr>
-                                                <th style="width:5%">Sl. No.</th>
-                                                <th style="width:40%">Check Points</th>
-                                                <th style="width:15%">Yes / No / NA</th>
-                                                <th style="width:10%">Evidence</th>
-                                                <th style="width:30%">Remarks</th>
+                                                <th style="width:5%">{{ __('common.sno') }}</th>
+                                                <th style="width:40%">{{ __('ptw.col_check_points') }}</th>
+                                                <th style="width:15%">{{ __('ptw.col_yes_no_na') }}</th>
+                                                <th style="width:10%">{{ __('ptw.label_evidence') }}</th>
+                                                <th style="width:30%">{{ __('ptw.label_remarks') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -463,7 +463,7 @@
                                                 <td>
                                                     <textarea class="form-control"
                                                         name="item[remarks][{{ $i }}]"
-                                                        placeholder="Enter Remarks"></textarea>
+                                                        placeholder="{{ __('ptw.placeholder_remarks') }}"></textarea>
                                                 </td>
                                             </tr>
 
@@ -477,7 +477,7 @@
                                                     <div class="modal-content">
 
                                                         <div class="modal-header">
-                                                            <h5 class="modal-title">Upload Evidence</h5>
+                                                            <h5 class="modal-title">{{ __('ptw.upload_evidence') }}</h5>
                                                             <button type="button"
                                                                 class="btn-close-custom"
                                                                 data-bs-dismiss="modal">✕</button>
@@ -488,7 +488,7 @@
                                                             <button type="button"
                                                                 class="btn btn-outline-primary btn-sm add-more"
                                                                 data-id="{{ $row->id }}">
-                                                                <i class="fas fa-plus"></i> Add More
+                                                                <i class="fas fa-plus"></i>{{ __('common.add_more') }}
                                                             </button>
 
                                                             <div class="row img-container mt-4"
@@ -501,13 +501,13 @@
                                                                         <div class="evidence-preview">
                                                                             <div class="empty-preview">
                                                                                 <i class="fas fa-image"></i>
-                                                                                <p>No Image</p>
+                                                                                <p>{{ __('ptw.no_image') }}</p>
                                                                             </div>
                                                                         </div>
 
                                                                         <div class="evidence-footer d-flex justify-content-between mt-2">
                                                                             <span class="btn btn-sm btn-outline-primary btn-file">
-                                                                                <span class="upload-text">Upload</span>
+                                                                                <span class="upload-text">{{ __('common.upload') }}</span>
                                                                                 <input type="file"
                                                                                     class="evidence-input"
                                                                                     name="images[{{ $row->id }}][]"
@@ -542,14 +542,14 @@
                                 </div>
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Hira</h5>
+                                        <h5>{{ __('ptw.hira') }}</h5>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">HIRA Number</label>
+                                            <label class="form-label require">{{ __('ptw.label_hira_number') }}</label>
                                             <select name="ptw_hira[]" id="ptw_hira" class="form-control select2"
                                                 multiple style="width: 100%">
-                                                <option value="" disabled>Select Hira Number</option>
+                                                <option value="" disabled>{{ __('ptw.select_hira_number') }}</option>
                                                 @foreach ($ptw_hira as $hira)
                                                 <option value="{{ encryptId($hira->id) }}">
                                                     {{ $hira->hira }}
@@ -563,7 +563,7 @@
                                 </div>
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Work Location Document Upload</h5>
+                                        <h5>{{ __('ptw.work_location_document_upload') }}</h5>
                                     </div>
                                     <div class="form-group form-input">
                                         <div class="fileinput fileinput-new mb-0" data-provides="fileinput">
@@ -573,14 +573,12 @@
                                             </div>
                                             <div style="margin-right: 5px;">
                                                 <span class="btn-file" style="display: inline-block;">
-                                                    <span class="btn btn-sm btn-primary fileinput-new">Upload
-                                                        attachment</span>
-                                                    <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                    <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                                    <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change_img') }}</span>
                                                     <input type="file" name="work_loc_doc[]" id="work_loc_doc"
                                                         class="form-control other_competency_certi required-file"
                                                         accept="image/*,application/pdf"><br><br>
-                                                    <p class="mini-txt">Accepts only PDF, DOC,
-                                                        DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                    <p class="mini-txt">{{ __('common.doc_limit') }}
                                                     </p>
                                                     <span class="error fileuploaderror" style="display: none;"></span>
                                             </div>
@@ -590,11 +588,11 @@
                                 </div>
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9 d-flex justify-content-between align-items-center">
-                                        <h5>Other Document Upload</h5>
+                                        <h5>{{ __('ptw.other_document_upload') }}</h5>
 
                                         <!-- ADD MORE BUTTON RIGHT SIDE -->
                                         <button type="button" class="btn btn-sm btn-success addMorcerti">
-                                            <i class="fa fa-plus-square"></i> Add More
+                                            <i class="fa fa-plus-square"></i>{{ __('common.add_more') }}
                                         </button>
                                     </div>
 
@@ -614,10 +612,10 @@
                                                 <div class="text-center mt-2">
                                                     <span class="btn-file">
                                                         <span class="btn btn-sm btn-primary fileinput-new">
-                                                            Upload attachment
+                                                            {{ __('common.upload_attachment') }}
                                                         </span>
                                                         <span class="btn btn-sm btn-warning fileinput-exists">
-                                                            Change
+                                                            {{ __('common.change_img') }}
                                                         </span>
 
                                                         <input type="file" name="other_doc[]"
@@ -626,7 +624,7 @@
                                                     </span>
 
                                                     <p class="mini-txt mt-1">
-                                                        Accepts PDF, DOC, XLS, JPG, PNG
+                                                        {{ __('ptw.doc_accept_note') }}
                                                     </p>
                                                 </div>
 
@@ -640,10 +638,10 @@
                                     <div class="col-12 mt-2 mb-3 text-center">
                                         <hr>
                                         <button type="button" id="submitBtn" class="btn btn-primary">
-                                            Submit
+                                            {{ __('common.submit') }}
                                         </button>
                                         <button type="button" id="draftBtn" class="btn btn-info">
-                                            Draft
+                                            {{ __('common.draft') }}
                                         </button>
                                         <input type="hidden" name="action_type" id="action_type" value="1">
 
@@ -694,43 +692,43 @@
             donetext: 'Done',
         });
        $('#fromtime').on('change', function () {
- 
+
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
- 
+
                 if (to != '') {
- 
+
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
- 
+
                     if (toTime < fromTime) {
-                        $('.totime_error').text('Valid To time must be greater than Valid From time');
+                        $('.totime_error').text("{{ __('ptw.val_valid_to_greater') }}");
                         $('#totime').val('');
                     } else {
                         $('.totime_error').text('');
                     }
                 }
             });
- 
+
             $('#totime').on('change', function () {
- 
+
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
- 
+
                 if (from != '') {
- 
+
                     var fromTime = convertToMinutes(from);
                     var toTime = convertToMinutes(to);
- 
+
                     if (toTime < fromTime) {
-                        $('.totime_error').text('Valid To time must be greater than Valid From time');
+                        $('.totime_error').text("{{ __('ptw.val_valid_to_greater') }}");
                         $('#totime').val('');
                     } else {
                         $('.totime_error').text('');
                     }
                 }
             });
- 
+
             function convertToMinutes(time) {
                 var parts = time.split(':');
                 return parseInt(parts[0]) * 60 + parseInt(parts[1]);
@@ -809,22 +807,22 @@
             },
 
             messages: {
-                cont_company: "Company is required",
-                cont_unit: "Unit is required",
-                cont_location: "Location is required",
-                cont_dept: "Department is required",
-                specific_area: "Specific area is required",
-                project_id: "Project is required",
-                ptw_date: "Date of Permit is required",
-                shift: "Shift is required",
-                fromtime: "Valid From is required",
-                totime: "Valid To is required",
-                "approved_by[]": "Approved By is required",
-                "ptw_hira[]": "Hira is required",
+                cont_company: "{{ __('ptw.val_company_required') }}",
+                cont_unit: "{{ __('ptw.val_unit_required') }}",
+                cont_location: "{{ __('ptw.val_location_required') }}",
+                cont_dept: "{{ __('ptw.val_department_required') }}",
+                specific_area: "{{ __('ptw.val_specific_area_required') }}",
+                project_id: "{{ __('ptw.val_project_required') }}",
+                ptw_date: "{{ __('ptw.val_date_of_permit_required') }}",
+                shift: "{{ __('ptw.val_shift_required') }}",
+                fromtime: "{{ __('ptw.val_valid_from_required') }}",
+                totime: "{{ __('ptw.val_valid_to_required') }}",
+                "approved_by[]": "{{ __('ptw.val_approved_by_required') }}",
+                "ptw_hira[]": "{{ __('ptw.val_hira_required') }}",
 
                 "work_loc_doc[]": {
-                    required: "Work Location Document is required",
-                    extension: "Allowed: PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG"
+                    required: "{{ __('ptw.val_work_location_doc_required') }}",
+                    extension: "{{ __('common.doc_limit') }}"
                 }
             },
 
@@ -929,8 +927,8 @@
             if ($('.equip_box').length <= 1) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'At least one equipment is required',
-                    confirmButtonText: 'OK'
+                    title: "{{ __('ptw.val_min_one_equipment') }}",
+                    confirmButtonText: "{{ __('common.ok') }}"
                 });
             } else {
                 $(this).closest('.equip_box').remove();
@@ -946,7 +944,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_location').empty().append(
-                            '<option value="">Select Location</option>');
+                            '<option value="">{{ __('ptw.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value
                                 .id + '">' + value
@@ -955,11 +953,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert(__('ptw.swal_error_fetch_location'));
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -972,7 +970,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_unit').empty().append(
-                            '<option value="">Select Unit</option>');
+                            '<option value="">{{ __('ptw.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id +
                                 '">' + value
@@ -981,11 +979,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert(__('ptw.swal_error_fetch_unit'));
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -998,7 +996,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('ptw.select_department') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id +
                                 '">' +
@@ -1008,11 +1006,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert(__('ptw.swal_error_fetch_dept'));
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -1023,7 +1021,7 @@
         });
 
         function getEmployee(deptIds) {
-            var url = "{{ route('meeting.getmultemp') }}";
+            var url = "{{ route('project_management.getmultemp') }}";
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -1062,13 +1060,13 @@
             <div class="evidence-preview">
                 <div class="empty-preview">
                     <i class="fas fa-image"></i>
-                    <p>No Image</p>
+                    <p>{{ __('ptw.no_image') }}</p>
                 </div>
             </div>
 
             <div class="evidence-footer d-flex justify-content-between mt-2">
                 <span class="btn btn-sm btn-outline-primary btn-file">
-                    <span class="upload-text">Upload</span>
+                    <span class="upload-text">{{ __('common.upload') }}</span>
                     <input type="file" name="images[${pid}][]" class="evidence-input" ...>
                 </span>
 
@@ -1103,10 +1101,10 @@
             <div class="text-center mt-2">
                 <span class="btn-file">
                     <span class="btn btn-sm btn-primary fileinput-new">
-                        Upload attachment
+                        {{ __('common.upload_attachment') }}
                     </span>
                     <span class="btn btn-sm btn-warning fileinput-exists">
-                        Change
+                        {{ __('common.change_img') }}
                     </span>
 
                     <input type="file"
@@ -1116,7 +1114,7 @@
                 </span>
 
                 <p class="mini-txt mt-1">
-                    Accepts PDF, DOC, XLS, JPG, PNG
+                    {{ __('ptw.doc_accept_note') }}
                 </p>
             </div>
 
@@ -1143,12 +1141,12 @@
             evidenceCard.find('.evidence-preview').html(`
             <div class="empty-preview">
                 <i class="fas fa-image"></i>
-                <p>No Image</p>
+                <p>{{ __('ptw.no_image') }}</p>
             </div>
         `);
 
             evidenceCard.find('.evidence-input').val('');
-            evidenceCard.find('.upload-text').text('Upload');
+            evidenceCard.find('.upload-text').text("{{ __('common.upload') }}");
 
         } else {
             card.remove();
@@ -1164,7 +1162,7 @@
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
-            alert('Please select a valid image file');
+            alert("{{ __('ptw.valid_image_only') }}");
             $(this).val('');
             return;
         }
@@ -1182,7 +1180,7 @@
     `);
 
         // Change Upload → Change
-        btnText.text('Change');
+        btnText.text("{{ __('common.change_img') }}");
     });
 
     /* ===== OTHER DOCUMENT IMAGE PREVIEW ===== */

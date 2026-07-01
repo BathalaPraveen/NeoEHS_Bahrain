@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Disaster Type')
+@section('title',  __('emergency.disater_typ') )
 @section('pageurl', admin_url('emergency/typeof_disasters'))
 @section('content')
     <style>
@@ -22,9 +22,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Disaster Type</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.disater_typ') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,7 +37,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Disaster Type List</h5>
+                                        <h5 class="card-title">{{ __('emergency.disater_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
@@ -54,7 +54,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Disaster Type</th>
+                                            <th>{{ __('emergency.disater_typ') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -73,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Disaster Type</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('emergency.add_dis_typ') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -81,9 +81,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Disaster Type</label>
+                                <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
                                 <input type="text" name="typeof_disasters" id="typeof_disasters" class="form-control"
-                                    placeholder="Enter The Disaster Type">
+                                    placeholder="{{ __('emergency.enter_dis_typ') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -99,7 +99,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Disaster Type</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('emergency.edit_dis_typ')}}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -107,7 +107,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Disaster Type</label>
+                            <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
                             <input type="text" name="edit_typeof_disasters" id="edit_typeof_disasters" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -292,16 +292,16 @@
                     },
                     messages: {
                         typeof_disasters: {
-                            required: "Disaster Type  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            remote: "Disaster Type already exists"
+                            required: "{{ __('emergency.dis_typ_req') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            remote: "{{ __('emergency.dis_typ_exist') }}"
                         },
                         edit_typeof_disasters: {
-                            required: "Disaster Type  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            remote: "Disaster Type already exists"
+                            required: "{{ __('emergency.dis_typ_req') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            remote: "{{ __('emergency.dis_typ_exist') }}"
                         },
                     },
                     errorElement: 'span',

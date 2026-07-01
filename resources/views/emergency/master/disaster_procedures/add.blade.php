@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Procedure to follow')
+@section('title', __('emergency.add_pro_to_follow'))
 @section('pageurl', admin_url('emergency/proceduretofollow'))
 @section('content')
     <style>
@@ -37,10 +37,13 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('emergency/proceduretofollow') }}">Procedure to follow List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Procedure to follow</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('emergency/proceduretofollow') }}">{{ __('emergency.pro_to_follow_list') }}</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.add_pro_to_follow') }}
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -56,10 +59,11 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Procedure to follow</h5>
+                                            <h5 class="card-title">{{ __('emergency.add_pro_to_follow') }}</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back href="{{ admin_url('emergency/proceduretofollow') }}"></x-button-back>
+                                            <x-button-back
+                                                href="{{ admin_url('emergency/proceduretofollow') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>
@@ -71,10 +75,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4 m-1 mt-0 mb-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Disaster Type</label>
-                                                <select name="disaster_type" id="disaster_type" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">Select Disaster Type</option>
+                                                <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
+                                                <select name="disaster_type" id="disaster_type"
+                                                    class=" form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('emergency.select_disast_typ') }}</option>
                                                     @foreach ($typ_disaster as $dis)
                                                         <option value="{{ encryptId($dis->id) }}">
                                                             {{ $dis->typeof_disasters }}</option>
@@ -86,9 +90,9 @@
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
 
-                                                <h5>Procedure to follow</h5>
+                                                <h5>{{ __('emergency.pro_to_follow') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                 </span>
                                             </div>
                                             <div class="col-md-12 mt-3 dis-box">
@@ -96,7 +100,7 @@
                                                     <div class="flex-grow-1">
                                                         <input type="text" name="procedures[1]"
                                                             class="form-control dis-field"
-                                                            placeholder="Enter Procedure to follow">
+                                                            placeholder="{{ __('emergency.enter_pro_to_follow') }}">
 
                                                     </div>
                                                     <button type="button" class="btn btn-danger delete-dis"
@@ -132,97 +136,97 @@
                 location.reload();
             });
         });
-        $(document).ready(function () {
+        $(document).ready(function() {
 
             $.validator.addMethod("uniqueEquipmentInForm", function(value, element) {
 
-            let currentVal = value.trim().toLowerCase();
-            let isDuplicate = false;
+                let currentVal = value.trim().toLowerCase();
+                let isDuplicate = false;
 
-            $('input[name^="procedures["]').not(element).each(function() {
-                if ($(this).val().trim().toLowerCase() === currentVal) {
-                    isDuplicate = true;
-                    return false;
+                $('input[name^="procedures["]').not(element).each(function() {
+                    if ($(this).val().trim().toLowerCase() === currentVal) {
+                        isDuplicate = true;
+                        return false;
+                    }
+                });
+
+                return !isDuplicate;
+
+            }, "{{ __('emergency.pro_to_follow_duplicate') }}");
+            $('#dis_pro_data').validate({
+                rules: {
+                    disaster_type: {
+                        required: true,
+                    },
+                    'procedures[1]': {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 100,
+                        uniqueEquipmentInForm: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+                        remote: {
+                            url: "{{ admin_url('emergency/proceduretofollow/unique') }}",
+                            type: "post",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                procedures: function() {
+                                    return $('input[name="procedures[1]"]').val();
+                                },
+                                disaster_type: function() {
+                                    return $('#disaster_type').val();
+                                }
+                            }
+                        }
+                    }
+                },
+                messages: {
+                    disaster_type: {
+                        required: "{{ __('emergency.dis_typ_req') }}",
+                    },
+                    'procedures[1]': {
+                        required: "{{ __('emergency.pro_to_follow_req') }}",
+                        minlength: " {{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueEquipmentInForm: "{{ __('emergency.pro_to_follow_duplicate') }}",
+                        remote: "{{ __('emergency.pro_to_follow_exist_for_distyp') }}"
+                    }
+                },
+                errorElement: 'span',
+                errorElement: 'span',
+                errorPlacement: function(error, element) {
+                    error.addClass('invalid-feedback');
+
+                    if (element.hasClass('select2') || element.is('select')) {
+                        error.insertAfter(element.next('.select2-container'));
+                    } else {
+                        error.insertAfter(element);
+                    }
+                },
+                highlight: function(element) {
+                    $(element).addClass('is-invalid');
+                },
+                unhighlight: function(element) {
+                    $(element).removeClass('is-invalid');
                 }
             });
 
-            return !isDuplicate;
+            // Add More eque
+            let id = 1;
 
-        }, "Duplicate Procedure to follow in the form");
-    $('#dis_pro_data').validate({
-        rules: {
-            disaster_type: {
-                required: true,
-            },
-            'procedures[1]': {
-                required: true,
-                minlength: 3,
-                maxlength: 100,
-                uniqueEquipmentInForm: true,
-                normalizer: function (value) {
-                    return $.trim(value);
-                },
-                remote: {
-                    url: "{{ admin_url('emergency/proceduretofollow/unique') }}",
-                    type: "post",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        procedures: function () {
-                            return $('input[name="procedures[1]"]').val();
-                        },
-                        disaster_type: function () {
-                            return $('#disaster_type').val();
-                        }
-                    }
-                }
-            }
-        },
-        messages: {
-            disaster_type: {
-                required: "Disaster type is required",
-            },
-            'procedures[1]': {
-                required: "Procedure to follow is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 100 characters",
-                uniqueEquipmentInForm: "Duplicate Procedure to follow in the form",
-                remote: "Procedure to follow already exists for Disaster type"
-            }
-        },
-        errorElement: 'span',
-        errorElement: 'span',
-         errorPlacement: function (error, element) {
-            error.addClass('invalid-feedback');
-            
-            if (element.hasClass('select2') || element.is('select')) {
-                error.insertAfter(element.next('.select2-container'));
-            } else {
-                error.insertAfter(element);
-            }
-        },
-        highlight: function (element) {
-            $(element).addClass('is-invalid');
-        },
-        unhighlight: function (element) {
-            $(element).removeClass('is-invalid');
-        }
-    });
+            $('.addMorcerti').click(function() {
+                id++;
 
-    // Add More eque
-    let id = 1;
+                let inputName = `procedures[${id}]`;
 
-    $('.addMorcerti').click(function () {
-        id++;
-
-        let inputName = `procedures[${id}]`;
-
-        let inputGroup = `
+                let inputGroup = `
     <div class="col-md-12 mt-3 dis-box">
         <div class="d-flex gap-2">
             <div class="flex-grow-1">
                 <input type="text" name="${inputName}"
                     class="form-control dis-field"
-                    placeholder="Enter Procedure to follow">
+                    placeholder="{{ __('emergency.enter_pro_to_follow') }}">
             </div>
             <button type="button" class="btn btn-danger delete-dis" style="height: 38px;">
                 <i class="fa fa-trash"></i>
@@ -231,52 +235,52 @@
     </div>
 `;
 
-        $('#dis-section').append(inputGroup);
+                $('#dis-section').append(inputGroup);
 
-        $(`input[name="${inputName}"]`).rules("add", {
-            required: true,
-            minlength: 3,
-            maxlength: 100,
-            uniqueEquipmentInForm: true,
-            normalizer: function (value) {
-                return $.trim(value);
-            },
-            remote: {
-                url: "{{ admin_url('emergency/proceduretofollow/unique') }}",
-                type: "post",
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    procedures: function () {
-                        return $(`input[name="${inputName}"]`).val();
+                $(`input[name="${inputName}"]`).rules("add", {
+                    required: true,
+                    minlength: 3,
+                    maxlength: 100,
+                    uniqueEquipmentInForm: true,
+                    normalizer: function(value) {
+                        return $.trim(value);
                     },
-                    disaster_type: function () {
-                        return $('#disaster_type').val();
+                    remote: {
+                        url: "{{ admin_url('emergency/proceduretofollow/unique') }}",
+                        type: "post",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            procedures: function() {
+                                return $(`input[name="${inputName}"]`).val();
+                            },
+                            disaster_type: function() {
+                                return $('#disaster_type').val();
+                            }
+                        }
+                    },
+                    messages: {
+                        required: "{{ __('emergency.pro_to_follow_req') }}",
+                        minlength: " {{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueEquipmentInForm: "{{ __('emergency.pro_to_follow_duplicate') }}",
+                        remote: "{{ __('emergency.pro_to_follow_exist_for_distyp') }}"
                     }
-                }
-            },
-            messages: {
-                required: "Procedure to follow is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 100 characters",
-                uniqueEquipmentInForm: "Duplicate Procedure to follow in the form",
-                remote: "Procedure to follow already exists for selected Disaster type"
-            }
-        });
-    });
-
-    // Delete eque
-    $(document).on('click', '.delete-dis', function () {
-        if ($('.dis-box').length > 1) {
-            $(this).closest('.dis-box').remove();
-        } else {
-            Swal.fire({
-                icon: 'warning',
-                title: 'At least one Procedure to follow is required!',
-                confirmButtonText: 'OK'
+                });
             });
-        }
-    });
 
-});
+            // Delete eque
+            $(document).on('click', '.delete-dis', function() {
+                if ($('.dis-box').length > 1) {
+                    $(this).closest('.dis-box').remove();
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: "{{ __('emergency.pro_to_follow_atleastone') }}",
+                        confirmButtonText: "{{ __('common.ok') }}"
+                    });
+                }
+            });
+
+        });
     </script>
 @endpush

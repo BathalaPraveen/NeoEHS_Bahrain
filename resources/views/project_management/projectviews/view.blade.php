@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Project View')
+@section('title', __('project.project_view'))
 @section('pageurl', admin_url('project_management/project/list'))
 @push('style')
     <style>
@@ -57,9 +57,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Project Management</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('project_management/project/list') }}">Project List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Project View</li>
+                            <li class="breadcrumb-item" aria-current="page">{{__('project.project_management')}}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('project_management/project/list') }}">{{__('project.project_list')}}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{__('project.project_view')}}</li>
                         </ol>
                     </nav>
                 </div>
@@ -75,7 +75,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Project View</h5>
+                                            <h5 class="card-title">{{__('project.project_view')}}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -86,25 +86,22 @@
                                 <hr />
                                 <div class="col-12">
                                     <div class="card p-3">
-                                        <div class="container-bg p-9">
-                                            <h5>Project - Basic
-                                                Details</h5>
-                                        </div>
+                                          <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{__('project.project_basic_det')}}</label>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <div class="table-responsive">
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Project
-                                                                        ID</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{__('project.project_id')}}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $ProjectData->project_unique_id }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                        Name</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{__('common.reporter_name')}}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -112,17 +109,13 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                        Designation</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.des_name') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getDesignationname($ProjectData->designation) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Created
-                                                                        Date
-                                                                        and Time
-                                                                    </b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.created_date_time') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydatetimeformat($ProjectData->created_date_time) }}
@@ -168,25 +161,22 @@
                                         </div>
                                     </div>
                                     <div class="card p-3">
-                                        <div class="container-bg p-9">
-                                            <h5>Project
-                                                Details</h5>
-                                        </div>
+                                         <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{__('project.project_details')}}</label>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <div class="table-responsive">
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Department
-                                                                        List</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.dept_name') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $ProjectData->department_groups))) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Employee
-                                                                        List</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.employee') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -194,15 +184,13 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Start
-                                                                        Date</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.start_date') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydateformat($ProjectData->sdate) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>End
-                                                                        Date</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.end_date') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -210,8 +198,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Project
-                                                                        Description</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{__('project.project_description')}}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td colspan="4" style="width: 25%; text-align: left;">

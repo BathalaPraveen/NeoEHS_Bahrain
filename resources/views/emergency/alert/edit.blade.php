@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Emergency Alert List')
+@section('title', __('emergency.emg_alert_edit'))
 @section('pageurl', admin_url('emergency/alert'))
 @section('content')
     <style>
@@ -77,10 +77,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('emergency/alert') }}">Emergency Alert List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Emergency Alert</li>
+                                    href="{{ admin_url('emergency/alert') }}">{{ __('emergency.emg_alert_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.emg_alert_edit') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -96,7 +96,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Emergency Alert</h5>
+                                            <h5 class="card-title">{{ __('emergency.emg_alert_edit') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('emergency/alert') }}"></x-button-back>
@@ -110,11 +110,11 @@
                                     @csrf
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
-                                            <h5>Basic Details</h5>
+                                            <h5>{{ __('common.basic_detail') }}</h5>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Reporter Name</label>
+                                                <label class="form-label">{{ __('common.reporter_name') }}</label>
                                                 <input type="text" readonly name="reporter_id" id='reporter_id'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
@@ -123,7 +123,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Designation</label>
+                                                <label class="form-label">{{ __('common.des_name') }}</label>
                                                 <input type="text" readonly name="DES_NAME" id='DES_NAME'
                                                     class="form-control" value="{{ $Designation }}">
                                                 <input type="hidden" id="designation_id" name="designation_id"
@@ -138,7 +138,7 @@
 
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Created Date and Time</label>
+                                                <label class="form-label">{{ __('common.created_date_time') }}</label>
                                                 <input type="text" readonly name="reported_date" id='reported_date'
                                                     class="form-control"
                                                     value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -147,7 +147,7 @@
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
-                                            <h5>Operating Management Details</h5>
+                                            <h5>{{ __('common.operating_management_details') }}</h5>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
@@ -200,14 +200,14 @@
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
-                                            <h5>Alert Details</h5>
+                                            <h5>{{ __('emergency.emg_alert_details') }}</h5>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Disaster Type</label>
+                                                <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
                                                 <select name="disaster" id="disaster" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select Disaste</option>
+                                                    <option value="">{{ __('emergency.select_disast_typ') }}</option>
                                                     @foreach ($typ_disaster as $disaster)
                                                         <option value="{{ encryptId($disaster->id) }}"
                                                             @if ($EmergencyData->disaster_type_id == $disaster->id) selected @endif>
@@ -220,7 +220,7 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Decription</label>
+                                                <label class="form-label require">{{ __('common.description') }}</label>
                                                 <textarea name="description" id="description" class="form-control">{{ $EmergencyData->description }}</textarea>
                                             </div>
                                         </div>
@@ -229,7 +229,7 @@
                                         <!-- Equipment and Usage -->
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <div class="container-bg p-9">
-                                                <h5>Equipment and its usage</h5>
+                                                <h5>{{ __('emergency.emg_equ_usa') }}</h5>
                                             </div>
 
                                             <div class="col-md-12">
@@ -239,7 +239,7 @@
                                         <!-- Procedures -->
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <div class="container-bg p-9">
-                                                <h5>Procedures To Follow</h5>
+                                                <h5>{{ __('emergency.emg_pro_fol') }}</h5>
                                             </div>
 
                                             <div class="col-md-12">
@@ -249,14 +249,14 @@
                                         <!-- Emergency Contact -->
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <div class="container-bg p-9">
-                                                <h5>Emergency Contact Details</h5>
+                                                <h5>{{ __('emergency.emg_contact_details') }}</h5>
                                             </div>
                                             <div class="col-md-12">
                                                 <table class="table table-bordered mb-0">
                                                     <thead class="table-light">
                                                         <tr>
-                                                            <th width="40%">Name</th>
-                                                            <th width="60%">Contact</th>
+                                                            <th width="40%">{{ __('common.name') }}</th>
+                                                            <th width="60%">{{ __('common.contact') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="contact_data"></tbody>
@@ -266,7 +266,7 @@
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
-                                            <h5>Employee Details</h5>
+                                            <h5>{{ __('common.employee_details') }}</h5>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
@@ -280,7 +280,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Employee</label>
+                                                <label class="form-label require">{{ __('common.employee') }}</label>
                                                 <select name="employee[]" id="employee" class="form-control select2"
                                                     multiple style="width: 100%">
                                                 </select>
@@ -342,7 +342,7 @@
 
                 return text.length > 0;
 
-            }, "Project Description is required");
+            });
 
 
             $.validator.addMethod("ckminlength", function(value, element, param) {
@@ -352,12 +352,12 @@
 
                 return text.length >= param;
 
-            }, "Minimum 5 characters required");
+            });
             $.validator.addMethod("ckmaxlength", function(value, element, param) {
                 let data = CKEDITOR.instances['description'].getData();
                 let text = $('<div>').html(data).text().trim();
                 return text.length <= param;
-            }, "Maximum 600 characters allowed");
+            });
 
             $('#emergencyEdit').validate({
                 ignore: ":hidden:not(#description)",
@@ -391,42 +391,42 @@
                 },
                 messages: {
                     cont_company: {
-                        required: "Company Name is required"
+                        required: "{{ __('administration.compname_req') }}"
                     },
                     cont_unit: {
-                        required: "Unit Name is required"
+                        required: "{{ __('administration.unitname_req') }}"
                     },
                     cont_location: {
-                        required: "Location Name is required"
+                        required: "{{ __('administration.location_name_req') }}"
                     },
                     cont_dept: {
-                        required: "Department Name is required"
+                        required: "{{ __('administration.department_name_req') }}"
                     },
                     disaster: {
-                        required: "Disaster is required"
+                        required: "{{ __('emergency.dis_typ_req') }}"
                     },
                     start_date: {
-                        required: "Start date is required"
+                        required: "{{ __('administration.startdate_req') }}"
                     },
                     end_date: {
-                        required: "End date is required"
+                        required: "{{ __('administration.enddate_req') }}"
                     },
                     start_time: {
-                        required: "Start time is required"
+                        required: "{{ __('administration.starttime_req') }}"
                     },
                     end_time: {
-                        required: "End time is required"
+                        required: "{{ __('administration.endtime_req') }}"
                     },
                     "employee[]": {
-                        required: "Employee is required"
+                        required: "{{ __('administration.employee_req') }}"
                     },
                     "department[]": {
-                        required: "Department is required"
+                        required: "{{ __('administration.department_req') }}"
                     },
                     description: {
-                        ckrequired: "Description is required",
-                        ckminlength: "Minimum 5 characters required",
-                        ckmaxlength: "Maximum 600 characters allowed"
+                        ckrequired: "{{ __('administration.description_req') }}",
+                        ckminlength: "{{ __('administration.ckdes_min') }}",
+                        ckmaxlength: "{{ __('administration.ckdes_max') }}"
                     }
                 },
                 errorElement: 'span',
@@ -464,8 +464,8 @@
                 if ($('.equip_box').length <= 1) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'At least one equipment is required',
-                        confirmButtonText: 'OK'
+                        title: "{{ __('emergency.atleast_one_equipment') }}",
+                        confirmButtonText: "{{ __('common.ok') }}"
                     });
                 } else {
                     $(this).closest('.equip_box').remove();
@@ -490,8 +490,8 @@
                 }
                 $('#cont_company').on('change', function() {
                     var cont_company = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     $('#department').empty();
                     $('#employee').empty();
 
@@ -503,8 +503,8 @@
                 });
                 $('#cont_location').on('change', function() {
                     var cont_location = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     $('#department').empty();
                     $('#employee').empty();
                     if (cont_location) {
@@ -515,7 +515,7 @@
                 });
                 $('#cont_unit').on('change', function() {
                     var cont_unit = $(this).val();
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     $('#department').empty();
                     $('#employee').empty();
                     if (cont_unit) {
@@ -575,7 +575,7 @@
                                 }));
                             });
                             if (response.result.length > 0) {
-                                $employeeSelect.append('<option value="all">-- Select All Employees --</option>');
+                                $employeeSelect.append('<option value="all">{{ __('common.select_all_dept') }}</option>');
                             }
 
                             $employeeSelect.trigger('change.select2');
@@ -606,13 +606,13 @@
                                 });
 
                                 if (data.length > 0) {
-                                    $department.append('<option value="all">-- Select All Departments --</option>');
+                                    $department.append('<option value="all">{{ __('common.select_all_emp') }}</option>');
                                 }
 
                                 $department.trigger('change');
                             },
                             error: function() {
-                                alert('Error fetching departments. Please try again.');
+                                alert("{{ __('common.er_fet_dep') }}");
                             }
                         });
                     } else {
@@ -629,7 +629,7 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_location').empty().append(
-                                    '<option value="">Select Location</option>');
+                                    '<option value="">{{ __('common.select_loc') }}</option>');
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedLocationId) ?
                                         'selected' : '';
@@ -641,11 +641,11 @@
                                     'change');
                                 if (callback) callback();
                                 $('#cont_location').append(
-                                    '<option value="">Select Location</option>');
+                                    '<option value="">{{ __('common.select_loc') }}</option>');
                             }
                         });
                     } else {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                     }
                 }
 
@@ -658,7 +658,7 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_unit').empty().append(
-                                    '<option value="">Select Unit</option>');
+                                    '<option value="">{{ __('common.select_unit') }}</option>');
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedUnitId) ?
                                         'selected' : '';
@@ -670,7 +670,7 @@
                             }
                         });
                     } else {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     }
                 }
 
@@ -683,7 +683,7 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_dept').empty().append(
-                                    '<option value="">Select Department</option>');
+                                    '<option value="">{{ __('common.select_dept') }}</option>');
                                 $.each(data, function(key, value) {
                                     var selected = (value.id ==
                                         preselectedDepartmentId) ? 'selected' : '';
@@ -695,7 +695,7 @@
                             }
                         });
                     } else {
-                        $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                        $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     }
                 }
                 $(document).on('change', '#disaster', function() {
@@ -748,7 +748,7 @@
                                 } else {
 
                                     equipmentHtml = `
-                                    <p>No equipment or usage steps found for this disaster type.</p>
+                                    <p>{{ __('emergency.emg_equ_usage_empty_disaster') }}</p>
                                 `;
                                 }
                                 $('#equipment_usage_data').html(equipmentHtml);
@@ -766,7 +766,7 @@
                                 } else {
                                     procedureHtml = `
                                     <p class="mb-0">
-                                        No procedure steps found for this disaster type.
+                                        {{ __('emergency.emg_procedure_empty_disaster') }}
                                     </p>
                                 `;
                                 }
@@ -786,7 +786,7 @@
                                     contactHtml = `
                                     <tr>
                                         <td colspan="2" class="text-center">
-                                            No emergency contact details found for this disaster type.
+                                            {{ __('emergency.emg_contact_empty_disaster') }}
                                         </td>
                                     </tr>
                                 `;

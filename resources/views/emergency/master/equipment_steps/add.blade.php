@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Usage of Equipment')
+@section('title', __('emergency.add_usg_equ'))
 @section('pageurl', admin_url('emergency/steps_equipment'))
 @section('content')
     <style>
@@ -37,10 +37,12 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('emergency/steps_equipment') }}">Usage of Equipment List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Usage of Equipment</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('emergency/steps_equipment') }}">{{ __('emergency.usg_equ_list') }}</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.add_usg_equ') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -56,10 +58,11 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Usage of Equipment</h5>
+                                            <h5 class="card-title">{{ __('emergency.add_usg_equ') }}</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back href="{{ admin_url('emergency/steps_equipment') }}"></x-button-back>
+                                            <x-button-back
+                                                href="{{ admin_url('emergency/steps_equipment') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>
@@ -71,10 +74,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4 m-1 mt-0 mb-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Equipment Type</label>
-                                                <select name="equipment_type" id="equipment_type" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">Select Equipment Type</option>
+                                                <label class="form-label require">{{ __('emergency.equ_typ') }}</label>
+                                                <select name="equipment_type" id="equipment_type"
+                                                    class=" form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('emergency.select_equ_typ') }}</option>
                                                     @foreach ($equipment_type as $equ)
                                                         <option value="{{ encryptId($equ->id) }}">
                                                             {{ $equ->equipment_type }}</option>
@@ -86,9 +89,9 @@
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
 
-                                                <h5>Steps for Using Equipment</h5>
+                                                <h5>{{ __('emergency.step_usg_equ') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i>{{ __('common.add_more') }}
                                                 </span>
                                             </div>
                                             <div class="col-md-12 mt-3 equ-box">
@@ -96,7 +99,7 @@
                                                     <div class="flex-grow-1">
                                                         <input type="text" name="equipment_steps[1]"
                                                             class="form-control equ-field"
-                                                            placeholder="Enter Usage of Equipment">
+                                                            placeholder="{{ __('emergency.enter_usg_equ') }}">
 
                                                     </div>
                                                     <button type="button" class="btn btn-danger delete-equ"
@@ -132,97 +135,95 @@
                 location.reload();
             });
         });
-        $(document).ready(function () {
+        $(document).ready(function() {
 
             $.validator.addMethod("uniqueEquipmentInForm", function(value, element) {
 
-            let currentVal = value.trim().toLowerCase();
-            let isDuplicate = false;
+                let currentVal = value.trim().toLowerCase();
+                let isDuplicate = false;
 
-            $('input[name^="equipment_steps["]').not(element).each(function() {
-                if ($(this).val().trim().toLowerCase() === currentVal) {
-                    isDuplicate = true;
-                    return false;
+                $('input[name^="equipment_steps["]').not(element).each(function() {
+                    if ($(this).val().trim().toLowerCase() === currentVal) {
+                        isDuplicate = true;
+                        return false;
+                    }
+                });
+
+                return !isDuplicate;
+
+            }, "{{ __('emergency.duplicate_usg_equ') }}");
+            $('#useequdata').validate({
+                rules: {
+                    equipment_type: {
+                        required: true,
+                    },
+                    'equipment_steps[1]': {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 100,
+                        uniqueEquipmentInForm: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+                        remote: {
+                            url: "{{ admin_url('emergency/steps_equipment/unique') }}",
+                            type: "post",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                equipment_steps: function() {
+                                    return $('input[name="equipment_steps[1]"]').val();
+                                },
+                                equipment_type: function() {
+                                    return $('#equipment_type').val();
+                                }
+                            }
+                        }
+                    }
+                },
+                messages: {
+                    equipment_type: {
+                        required: "{{ __('emergency.equ_typ_req') }}",
+                    },
+                    'equipment_steps[1]': {
+                        required: "{{ __('emergency.usg_equ_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueEquipmentInForm: "{{ __('emergency.duplicate_usg_equ') }}",
+                        remote: "{{ __('emergency.exist_usg_equ_for_equtyp') }}"
+                    }
+                },
+                errorElement: 'span',
+                errorPlacement: function(error, element) {
+                    error.addClass('invalid-feedback');
+                    if (element.hasClass('select2') || element.is('select')) {
+                        error.insertAfter(element.next('.select2-container'));
+                    } else {
+                        error.insertAfter(element);
+                    }
+                },
+                highlight: function(element) {
+                    $(element).addClass('is-invalid');
+                },
+                unhighlight: function(element) {
+                    $(element).removeClass('is-invalid');
                 }
             });
 
-            return !isDuplicate;
+            // Add More eque
+            let id = 1;
 
-        }, "Duplicate Usage of Equipment in the form");
-    $('#useequdata').validate({
-        rules: {
-            equipment_type: {
-                required: true,
-            },
-            'equipment_steps[1]': {
-                required: true,
-                minlength: 3,
-                maxlength: 100,
-                uniqueEquipmentInForm: true,
-                normalizer: function (value) {
-                    return $.trim(value);
-                },
-                remote: {
-                    url: "{{ admin_url('emergency/steps_equipment/unique') }}",
-                    type: "post",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        equipment_steps: function () {
-                            return $('input[name="equipment_steps[1]"]').val();
-                        },
-                        equipment_type: function () {
-                            return $('#equipment_type').val();
-                        }
-                    }
-                }
-            }
-        },
-        messages: {
-            equipment_type: {
-                required: "Equipment type is required",
-            },
-            'equipment_steps[1]': {
-                required: "Usage of Equipment is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 100 characters",
-                uniqueEquipmentInForm: "Duplicate Usage of Equipment in the form",
-                remote: "Usage of Equipment already exists for Equipment type"
-            }
-        },
-        errorElement: 'span',
-        errorElement: 'span',
-         errorPlacement: function (error, element) {
-            error.addClass('invalid-feedback');
-            
-            if (element.hasClass('select2') || element.is('select')) {
-                error.insertAfter(element.next('.select2-container'));
-            } else {
-                error.insertAfter(element);
-            }
-        },
-        highlight: function (element) {
-            $(element).addClass('is-invalid');
-        },
-        unhighlight: function (element) {
-            $(element).removeClass('is-invalid');
-        }
-    });
+            $('.addMorcerti').click(function() {
+                id++;
 
-    // Add More eque
-    let id = 1;
+                let inputName = `equipment_steps[${id}]`;
 
-    $('.addMorcerti').click(function () {
-        id++;
-
-        let inputName = `equipment_steps[${id}]`;
-
-        let inputGroup = `
+                let inputGroup = `
     <div class="col-md-12 mt-3 equ-box">
         <div class="d-flex gap-2">
             <div class="flex-grow-1">
                 <input type="text" name="${inputName}"
                     class="form-control equ-field"
-                    placeholder="Enter Usage of Equipment">
+                    placeholder="{{ __('emergency.enter_usg_equ') }}">
             </div>
             <button type="button" class="btn btn-danger delete-equ" style="height: 38px;">
                 <i class="fa fa-trash"></i>
@@ -231,52 +232,52 @@
     </div>
 `;
 
-        $('#equ-section').append(inputGroup);
+                $('#equ-section').append(inputGroup);
 
-        $(`input[name="${inputName}"]`).rules("add", {
-            required: true,
-            minlength: 3,
-            maxlength: 100,
-            uniqueEquipmentInForm: true,
-            normalizer: function (value) {
-                return $.trim(value);
-            },
-            remote: {
-                url: "{{ admin_url('emergency/steps_equipment/unique') }}",
-                type: "post",
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    equipment_steps: function () {
-                        return $(`input[name="${inputName}"]`).val();
+                $(`input[name="${inputName}"]`).rules("add", {
+                    required: true,
+                    minlength: 3,
+                    maxlength: 100,
+                    uniqueEquipmentInForm: true,
+                    normalizer: function(value) {
+                        return $.trim(value);
                     },
-                    equipment_type: function () {
-                        return $('#equipment_type').val();
+                    remote: {
+                        url: "{{ admin_url('emergency/steps_equipment/unique') }}",
+                        type: "post",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            equipment_steps: function() {
+                                return $(`input[name="${inputName}"]`).val();
+                            },
+                            equipment_type: function() {
+                                return $('#equipment_type').val();
+                            }
+                        }
+                    },
+                    messages: {
+                        required: "{{ __('emergency.usg_equ_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueEquipmentInForm: "{{ __('emergency.duplicate_usg_equ') }}",
+                        remote: "{{ __('emergency.exist_usg_equ_for_equtyp') }}"
                     }
-                }
-            },
-            messages: {
-                required: "Usage of Equipment is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 100 characters",
-                uniqueEquipmentInForm: "Duplicate Usage of Equipment in the form",
-                remote: "Usage of Equipment already exists for selected Equipment type"
-            }
-        });
-    });
-
-    // Delete eque
-    $(document).on('click', '.delete-equ', function () {
-        if ($('.equ-box').length > 1) {
-            $(this).closest('.equ-box').remove();
-        } else {
-            Swal.fire({
-                icon: 'warning',
-                title: 'At least one Usage of Equipment is required!',
-                confirmButtonText: 'OK'
+                });
             });
-        }
-    });
 
-});
+            // Delete eque
+            $(document).on('click', '.delete-equ', function() {
+                if ($('.equ-box').length > 1) {
+                    $(this).closest('.equ-box').remove();
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: "{{ __('emergency.atleast_one_usg_equ') }}",
+                        confirmButtonText: "{{ __('common.ok') }}"
+                    });
+                }
+            });
+
+        });
     </script>
 @endpush

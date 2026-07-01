@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 
-@section('title', 'PTW HIRA')
+@section('title', __('ptw.hira_title'))
 @section('pageurl', admin_url('ptw/hira_list'))
 
 @section('content')
@@ -29,9 +29,9 @@
                             <i class="bx bx-home-alt"></i>
                         </a>
                     </li>
-                    <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item active">HIRA</li>
+                    <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                    <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
+                    <li class="breadcrumb-item active">{{ __('ptw.hira') }}</li>
                 </ol>
             </nav>
         </div>
@@ -41,7 +41,7 @@
 
                 <!-- Header -->
                 <div class="card-header d-flex align-items-center">
-                    <h5 class="card-title">HIRA List</h5>
+                    <h5 class="card-title">{{ __('ptw.hira_list') }}</h5>
                     @php
                     $userType = Auth::user()->role ?? null;
                     @endphp
@@ -51,7 +51,7 @@
                             dataId=""
                             class="btn custom-add-btn"
                             href="{{ admin_url('ptw/hira_add') }}">
-                            Add HIRA
+                            {{ __('ptw.add_hira') }}
                         </x-button-add>
                     </div>
                     @endif
@@ -65,9 +65,9 @@
                                 <thead class="thead-primary">
                             <tr>
                                 <th>{{ __('common.sno') }}</th>
-                                <th>Permit Type</th>
-                                <th>HIRA Number</th>
-                                <th>Approval Status</th>
+                                <th>{{ __('ptw.col_permit_type') }}</th>
+                                <th>{{ __('ptw.label_hira_number') }}</th>
+                                <th>{{ __('ptw.col_approval_status') }}</th>
                                 <th>{{ __('common.created_date') }}</th>
                                 <th>{{ __('common.action') }}</th>
                             </tr>

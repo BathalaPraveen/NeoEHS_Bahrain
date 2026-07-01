@@ -5,16 +5,17 @@
     document.querySelector("html").setAttribute("data-menu-styles", "dark");
     document.querySelector("html").setAttribute("data-header-styles", "transparent");
   }
-  if (localStorage.xintrartl) {
+ if (localStorage.xintrartl) {
     let html = document.querySelector("html");
     html.setAttribute("dir", "rtl");
+
     document
-      .querySelector("#style")
-      ?.setAttribute(
-        "href",
-        "../assets/libs/bootstrap/css/bootstrap.rtl.min.css"
-      );
-  }
+        .querySelector("#style")
+        ?.setAttribute(
+            "href",
+            window.assetBase + "assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css"
+        );
+}
   if (localStorage.xintralayout) {
     let html = document.querySelector("html");
     html.setAttribute("data-nav-layout", "horizontal");

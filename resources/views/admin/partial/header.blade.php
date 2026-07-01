@@ -20,7 +20,26 @@
 
          <!-- Start::header-content-right -->
          <ul class="header-content-right">
+            <li class="header-element dropdown">
+                 <a href="javascript:void(0);" class="header-link dropdown-toggle" data-bs-toggle="dropdown"
+                     aria-expanded="false">
 
+                     <span class="fw-semibold">
+                         {{ $currentlanguage->native ?? 'Language' }}
+                     </span>
+                 </a>
+
+                 <ul class="dropdown-menu dropdown-menu-end">
+                     @foreach ($languageDetails as $lang)
+                         <li>
+                             <a class="dropdown-item"
+                                 href="{{ route('changeLang', ['lang' => $lang->short_name, 'lang_id' => encryptId($lang->id)]) }}">
+                                 {{ $lang->native }}
+                             </a>
+                         </li>
+                     @endforeach
+                 </ul>
+            </li>
 
              <!-- Start::header-element -->
              <li class="header-element header-theme-mode">

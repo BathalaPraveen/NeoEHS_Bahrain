@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Observation Category')
+@section('title', __('observation.bbs_cat'))
 @section('pageurl', admin_url('observation_category/list'))
 @section('content')
 <style>
@@ -26,8 +26,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
 
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">HSE Category</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('observation.hse_cat') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -45,7 +45,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">HSE Category List</h5>
+                                            <h5 class="card-title">{{ __('observation.hse_cat_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
 
@@ -64,8 +64,8 @@
                                         <thead class="thead-primary">
                                             <tr>
                                                <th>{{ __('common.sno') }}</th>
-                                                <th>HSE Category Id</th>
-                                                <th>Observation Category</th>
+                                                <th>{{ __('observation.hse_cat_id') }}</th>
+                                                <th>{{ __('observation.bbs_cat') }}</th>
                                                 <th>{{ __('common.created_date') }}</th>
                                                 <th>{{ __('common.action') }}</th>
                                         </thead>
@@ -87,7 +87,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add HSE Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('observation.add_hse') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -96,14 +96,14 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">HSE Category</label>
+                                <label class="form-label require">{{ __('observation.hse_cat') }}</label>
                                 <input type="text" name="hse_cat" id="hse_cat" class="form-control"
-                                    placeholder="Enter HSE Category">
+                                    placeholder="{{ __('observation.enter_hse') }}">
                             </div>
                             <div class="form-group form-input mb-2">
-                                <label class="form-label">HSE Category Description</label>
+                                <label class="form-label">{{ __('observation.hse_cat_des') }}</label>
                                 <input type="text" name="hse_cat_desc" id="hse_cat_desc" class="form-control"
-                                    placeholder="Enter HSE Category Description">
+                                    placeholder="{{ __('observation.enter_hse_des') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -120,7 +120,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit HSE Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('observation.edit_hse') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -129,11 +129,11 @@
                         @csrf
                         <input type="hidden" name="hse_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">HSE Category</label>
+                            <label class="form-label require">{{ __('observation.hse_cat') }}</label>
                             <input type="text" name="hse_cat" id="edit_hse_cat" class="form-control">
                         </div>
                         <div class="mb-2">
-                            <label class="form-label">HSE Category Description</label>
+                            <label class="form-label">{{ __('observation.hse_cat_des') }}</label>
                             <input type="text" name="hse_cat_desc" id="edit_hse_cat_desc" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -328,11 +328,11 @@
                     },
                     messages: {
                         hse_cat: {
-                            required: "HSE Category is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "HSE Category already exists"
+                            required: "{{ __('observation.hse_req') }}",
+                              minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('observation.bbs_cat_exits') }}"
 
                         },
                         // hse_cat_desc: {
@@ -375,11 +375,11 @@
                         $("#edit_hse_cat_desc").val(response.data.hse_cat_desc);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                       alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                     alert("{{ __('common.er_fet_data') }}");
                 }
             });
         });

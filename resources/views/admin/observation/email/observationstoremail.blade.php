@@ -63,56 +63,56 @@
         <table>
             <thead>
                 <tr>
-                    <th colspan="2">Observation Details</th>
+                    <th colspan="2">{{ __('observation.email_obs_details') }}</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Observation ID:</strong></td>
+                    <td><strong>{{ __('observation.obs_id') }}:</strong></td>
                     <td>{{ $details['obs_id'] }}</td>
                 </tr>
                     <tr>
-                        <td><strong>Reporter Name:</strong></td>
+                        <td><strong>{{ __('common.reporter_name') }}:</strong></td>
                         <td>{{ getUsername($details['obs_reporter_id']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Reporter Designation:</strong></td>
+                        <td><strong>{{ __('common.reporter_dis') }}:</strong></td>
                         <td>{{ getUserdesignation($details['obs_reporter_desg_id']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Reported Date & Time:</strong></td>
+                        <td><strong>{{ __('observation.reported_datetime') }}:</strong></td>
                         <td>{{ Displaydatetimeformat($details['obs_report_datetime']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Company:</strong></td>
+                        <td><strong>{{ __('common.company_name') }}:</strong></td>
                         <td>{{ getCompanyname($details['obs_comp_id']) }}</td>
                     </tr>
                 <tr>
-                    <td><strong>Location:</strong></td>
+                    <td><strong>{{ __('common.loc_name') }}:</strong></td>
                     <td>{{ getLocationname($details['obs_area_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Unit:</strong></td>
+                    <td><strong>{{ __('common.unit_name') }}:</strong></td>
                     <td>{{ getUnitname($details['obs_building_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Department:</strong></td>
+                    <td><strong>{{ __('common.dept_name') }}:</strong></td>
                     <td>{{ getDepartment($details['obs_dept_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Project:</strong></td>
+                    <td><strong>{{ __('common.project_name') }}:</strong></td>
                     <td>{{ getProjectname($details['obs_project_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>HSE Category:</strong></td>
+                    <td><strong>{{ __('observation.hse_cat') }}:</strong></td>
                     <td>{{ ($details['obs_cat_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Category Type:</strong></td>
+                    <td><strong>{{ __('observation.category_type') }}:</strong></td>
                     <td>{{ ($details['obs_type_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Risk Rating:</strong></td>
+                    <td><strong>{{ __('observation.risk_rating') }}:</strong></td>
                     <td>{{ ($details['obs_risk_id']) ?? '' }}</td>
                 </tr>
               
@@ -124,7 +124,7 @@
 
     <footer style="font-size: 14px; color: #666; text-align: center;">
         <a href="{{ admin_url($details['web_link']) }}">
-            <button class="success-button">View</button>
+            <button class="success-button">{{ __('observation.view_btn') }}</button>
         </a>
     </footer>
 </body>

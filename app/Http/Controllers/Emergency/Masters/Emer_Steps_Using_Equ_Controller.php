@@ -37,10 +37,10 @@ class Emer_Steps_Using_Equ_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('emergency/steps_equipment/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('emergency/steps_equipment/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -54,7 +54,7 @@ class Emer_Steps_Using_Equ_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $equipment_type  = $this->equipment_type->select('id', 'equipment_type')->where('status', '1')->get();
@@ -85,8 +85,8 @@ class Emer_Steps_Using_Equ_Controller extends Controller
                 'equipment_steps' => 'required',
             ];
             $messages = [
-                'equipment_type' => 'Please enter the Equipment Type',
-                'equipment_steps' => 'Please enter the Usage of Equipment',
+                'equipment_type' =>  __('emergency.enter_equ_typ'),
+                'equipment_steps' => __('emergency.enter_usg_equ'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -94,16 +94,16 @@ class Emer_Steps_Using_Equ_Controller extends Controller
             }
             try {
                 $this->equipment_steps->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('emergency/steps_equipment'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('emergency/steps_equipment'));
         }
     }
@@ -148,7 +148,7 @@ class Emer_Steps_Using_Equ_Controller extends Controller
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('emergency/steps_equipment'));
         }
     }
@@ -157,9 +157,9 @@ class Emer_Steps_Using_Equ_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->equipment_steps->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Usage of Equipment deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('emergency.deletescc_usg_equ')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -167,18 +167,18 @@ class Emer_Steps_Using_Equ_Controller extends Controller
         try {
             $allData = $this->equipment_steps->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Equipment Type',
-                'Steps To Follow',
+                __("emergency.equ_typ"),
+                __("emergency.step_to_follow"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Usage of Equipment Details",
+                'pagetitle' =>__("emergency.usg_equ_details"),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -189,12 +189,12 @@ class Emer_Steps_Using_Equ_Controller extends Controller
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('emergency.master.equipment_steps.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Usage of Equipment.pdf";
+            $filename = __('emergency.usg_equ').".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -205,12 +205,12 @@ class Emer_Steps_Using_Equ_Controller extends Controller
         try {
             $allData = $this->equipment_steps->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Equipment Type',
-                'Steps To Follow',
+                __("emergency.equ_typ"),
+                __("emergency.step_to_follow"),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -223,7 +223,7 @@ class Emer_Steps_Using_Equ_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Usage of Equipment.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('emergency.usg_equ').'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

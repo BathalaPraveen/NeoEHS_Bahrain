@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Emergency Alert PDF')
+@section('title', __('emergency.emg_act_pdf_title'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -96,27 +96,27 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    Emergency Alert 
+                    {{ __('emergency.emg_alert') }}
                 </td>
             </tr>
         </table>
         {{-- Basic Details Section --}}
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Emergency Alert - Basic Details</td>
+                <td colspan="4" class="section-header">{{ __('emergency.emg_alert_basic_details') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Emergency Alert ID</td>
+                <td class="label-cell">{{ __('emergency.emg_alert_id') }}</td>
                 <td class="value-cell">{{ $EmergencyData->alert_unique_id }}</td>
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('common.reporter_name') }}</td>
                 <td class="value-cell">{{ getUsername($EmergencyData->reporter_id) }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Reporter's Designation</td>
+                <td class="label-cell">{{ __('common.reporter_dis') }}</td>
                 <td class="value-cell">{{ getDesignationname($EmergencyData->reporter_designation_id) }}</td>
-                <td class="label-cell">Created Date and Time</td>
+                <td class="label-cell">{{ __('common.created_date_time') }}</td>
                 <td class="value-cell">
                     {{ Displaydatetimeformat($EmergencyData->created_date_time) }}
                 </td>
@@ -139,24 +139,24 @@
 
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Emergency Alert Details</td>
+                <td colspan="4" class="section-header">{{ __('emergency.emg_alert_details_view') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Department Name</td>
+                <td class="label-cell">{{ __('common.dept_list') }}</td>
                 <td class="value-cell">
                     {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $EmergencyData->department_groups))) }}
                 </td>
 
-                <td class="label-cell">Employee List</td>
+                <td class="label-cell">{{ __('administration.employee_list') }}</td>
                 <td class="value-cell">
                     {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $EmergencyData->employess))) }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Disaster Type</td>
+                <td class="label-cell">{{ __('emergency.disater_typ') }}</td>
                 <td class="value-cell">{{ getEmgcyDisastername($EmergencyData->disaster_type_id) }}</td>
-                <td class="label-cell">Description</td>
+                <td class="label-cell">{{ __('common.description') }}</td>
                 <td class="value-cell" colspan="3">
                     {!! $EmergencyData->description !!}
                 </td>
@@ -165,19 +165,19 @@
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Equipment and its usage
+                    {{ __('emergency.emg_equ_usa') }}
                 </td>
             </tr>
             <tr>
                 <td class="label-cell" style="width:40%;">
-                    Equipment Type
+                    {{ __('emergency.equ_typ') }}
                 </td>
                 <td class="label-cell"
                     style="width:5%; text-align:center;">
                     :
                 </td>
                 <td class="label-cell" style="width:55%;">
-                    Usage Steps
+                    {{ __('emergency.usg_steps') }}
                 </td>
             </tr>
             @if(count($equipmentUsage) > 0)
@@ -218,7 +218,7 @@
             @else
                 <tr>
                     <td colspan="3" style="text-align:center;">
-                        No equipment or usage steps found.
+                        {{ __('emergency.emg_equ_usa_empty') }}
                     </td>
                 </tr>
             @endif
@@ -226,7 +226,7 @@
         <table class="info-table">
             <tr>
                 <td class="section-header">
-                    Procedure Steps
+                    {{ __('emergency.pro_steps') }}
                 </td>
             </tr>
             @if(count($procedures) > 0)
@@ -240,7 +240,7 @@
             @else
                 <tr>
                     <td style="text-align:center;">
-                        No procedure steps found.
+                        {{ __('emergency.emg_pro_empty') }}
                     </td>
 
                 </tr>
@@ -249,19 +249,19 @@
         <table class="info-table">
             <tr>
                 <td colspan="3" class="section-header">
-                    Contact Details
+                    {{ __('emergency.emg_cont') }}
                 </td>
             </tr>
             <tr>
                 <td class="label-cell" style="width:40%;">
-                    Contact Name
+                     {{ __('emergency.emg_cont_name') }}
                 </td>
                 <td class="label-cell"
                     style="width:5%; text-align:center;">
                     :
                 </td>
                 <td class="label-cell" style="width:55%;">
-                    Contact Number
+                    {{ __('emergency.emg_cont_num') }}
                 </td>
             </tr>
             @if(count($contacts) > 0)
@@ -281,7 +281,7 @@
             @else
                 <tr>
                     <td colspan="3" style="text-align:center;">
-                        No emergency contact details found.
+                        {{ __('emergency.emg_cont_empty') }}
                     </td>
                 </tr>
             @endif
