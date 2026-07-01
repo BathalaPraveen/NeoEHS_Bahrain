@@ -1,12 +1,12 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Hira')
+@section('title', __('hira.view_hira'))
 @section('pageurl', admin_url('hira/list'))
 
 @section('content')
 
 @push('style')
 <style>
-    .container-bg {
+    /* .container-bg {
         background-color: #c8dcf0;
         padding: 12px 15px;
         border-radius: 5px;
@@ -18,7 +18,7 @@
         margin: 0;
         color: #203669;
         font-weight: 600;
-    }
+    } */
 
     .view-data-card {
         border: 1px solid #dee2e6;
@@ -135,8 +135,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Hira Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">Hira View</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('hira.hira_management') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('hira.hira_view') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -151,7 +151,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Hira View</h5>
+                                        <h5 class="card-title">{{ __('hira.hira_view') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('hira/list') }}"></x-button-back>
@@ -183,71 +183,71 @@
                                 <!-- Basic Details Section -->
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
-                                        <h5>Basic Details</h5>
+                                        <h5>{{ __('hira.basic_details') }}</h5>
                                     </div>
                                     <div class="row g-3">
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Hira ID</label>
+                                            <label class="form-label">{{ __('hira.label_hira_id') }}</label>
                                             <div class="view-data">{{ $hiraData->hirarc_unique_id }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reporter Name</label>
+                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
                                             <div class="view-data">{{ getUsername($hiraData->reporter_id) }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reporter's Designation</label>
+                                            <label class="form-label">{{ __('common.reporter_dis') }}</label>
                                             <div class="view-data">{{ getUserdesignation($hiraData->reporter_designation_id) }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reported Date and Time</label>
+                                            <label class="form-label">{{ __('common.created_date_time') }}</label>
                                             <div class="view-data">{{ Displaydatetimeformat($hiraData->reported_datetime) }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Company Name</label>
+                                            <label class="form-label">{{ __('common.company_name') }}</label>
                                             <div class="view-data">{{ getCompanyname(isset($hiraData->fk_company_id) ? $hiraData->fk_company_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Location</label>
+                                            <label class="form-label">{{ __('common.loc') }}</label>
                                             <div class="view-data">{{ getLocationname(isset($hiraData->fk_location_id) ? $hiraData->fk_location_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Unit Name</label>
+                                            <label class="form-label">{{ __('common.unit_name') }}</label>
                                             <div class="view-data">{{ getUnitname(isset($hiraData->fk_unit_id) ? $hiraData->fk_unit_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Department</label>
+                                            <label class="form-label">{{ __('common.dept_name') }}</label>
                                             <div class="view-data">{{ getDepartment(isset($hiraData->fk_department_id) ? $hiraData->fk_department_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Project</label>
+                                            <label class="form-label">{{ __('common.project_name') }}</label>
                                             <div class="view-data">{{ getProjectname(isset($hiraData->fk_project_id) ? $hiraData->fk_project_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Doc No</label>
+                                            <label class="form-label">{{ __('hira.label_doc_no') }}</label>
                                             <div class="view-data">{{ $hiraData->hira_no }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Review By</label>
+                                            <label class="form-label">{{ __('hira.label_review_by') }}</label>
                                             <div class="view-data">{{ getUsername($hiraData->review_by) }}</div>
                                         </div>
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label">Activity Details</label>
+                                            <label class="form-label">{{ __('hira.label_activity_details') }}</label>
                                             <div class="view-data" style="min-height: 100px;">{!! $hiraData->activity_details !!}</div>
                                         </div>
                                          <div class="col-md-4 form-input">
-                                            <label class="form-label">Issue No</label>
+                                            <label class="form-label">{{ __('hira.label_issue_no') }}</label>
                                             <div class="view-data">{{  $hiraData->hira_issue_no  }}</div>
                                         </div>
                                          <div class="col-md-4 form-input">
-                                            <label class="form-label">Issue Date</label>
+                                            <label class="form-label">{{ __('hira.label_issue_date') }}</label>
                                              <div class="view-data">{{ $hiraData->hira_issue_date ? Displaydateformat($hiraData->hira_issue_date) : '' }}</div>
                                         </div>
                                           <div class="col-md-4 form-input">
-                                            <label class="form-label">Revision No</label>
+                                            <label class="form-label">{{ __('hira.label_revision_no') }}</label>
                                             <div class="view-data">{{  $hiraData->hira_issue_no  }}</div>
                                         </div>
                                           <div class="col-md-4 form-input">
-                                            <label class="form-label">Revision Date</label>
+                                            <label class="form-label">{{ __('hira.label_revision_date') }}</label>
                                              <div class="view-data">{{ $hiraData->hira_revision_date ? Displaydateformat($hiraData->hira_revision_date) : '' }}</div>
                                         </div>
                                     </div>
@@ -262,19 +262,19 @@
                                         <table class="table table-bordered table-nowrap" id="risk_view_table">
                                             <thead class="table-light"  style="background-color: #c8dcf0;">
                                                 <tr>
-                                                    <th>HIRA No</th>
-                                                    <th>Department</th>
-                                                    <th>Activity</th>
-                                                    <th>Hazard</th>
-                                                    <th>S</th>
-                                                    <th>L</th>
-                                                    <th>RR</th>
-                                                    <th>Risk Level</th>
-                                                    <th>Latest Action</th>
-                                                    <th>Required Action</th>
-                                                    <th>Status</th>
-                                                    <th>Recommendation (ATAR)</th>
-                                                    <th>Send to ATAR</th>
+                                                    <th>{{ __('hira.label_hira_id') }}</th>
+                                                    <th>{{ __('common.dept_name') }}</th>
+                                                    <th>{{ __('hira.label_activity_details') }}</th>
+                                                    <th>{{ __('hira.label_hazard') }}</th>
+                                                    <th>{{ __('hira.abbr_severity') }}</th>
+                                                    <th>{{ __('hira.abbr_likelihood') }}</th>
+                                                    <th>{{ __('hira.abbr_risk_rate') }}</th>
+                                                    <th>{{ __('hira.label_risk_level') }}</th>
+                                                    <th>{{ __('hira.label_latest_action') }}</th>
+                                                    <th>{{ __('hira.label_required_action') }}</th>
+                                                    <th>{{ __('common.status') }}</th>
+                                                    <th>{{ __('hira.label_recommendation_atar') }}</th>
+                                                    <th>{{ __('hira.label_send_to_atar') }}</th>
                                                 </tr>
                                             </thead>
 
@@ -350,7 +350,7 @@
                                                     </tr>
                                                 @empty
                                                     <tr>
-                                                        <td colspan="12" class="text-center">No risk records found.</td>
+                                                        <td colspan="12" class="text-center">{{ __('hira.no_risk_records_found') }}</td>
                                                     </tr>
                                                 @endforelse
                                             </tbody>
@@ -362,40 +362,40 @@
                                    @if  ($approvolData->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
-                                        <h5>Plant Head Approval</h5>
+                                        <h5>{{ __('hira.reviewer_approval_details') }}</h5>
                                     </div>
                                     <div class="log-section">
                                         <div class="container-bg" style="background-color: #ffc107; border-left-color: #ff9800;">
-                                            <h5>Approval Details</h5>
+                                            <h5>{{ __('hira.approval_details') }}</h5>
                                         </div>
                                         @foreach ($approvolData as $log)
                                         <div class="row g-3">
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Reject By</label>
+                                                <label class="form-label">{{ __('hira.label_approved_reject_by') }}</label>
                                                 <div class="view-data">{{ getUsername($log->exec_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Reject Role By</label>
+                                                <label class="form-label">{{ __('hira.label_approved_reject_role_by') }}</label>
                                                 <div class="view-data">{{ getRoleName($log->exec_role_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Reject Designation By</label>
+                                                <label class="form-label">{{ __('hira.label_approved_reject_designation_by') }}</label>
                                                 <div class="view-data">{{ getUserdesignation($log->exec_des_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected Date & Time</label>
+                                                <label class="form-label">{{ __('hira.label_approved_rejected_date_time') }}</label>
                                                 <div class="view-data">{{ Displaydatetimeformat($log->exec_report_dt) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected Status</label>
+                                                <label class="form-label">{{ __('hira.label_approved_rejected_status') }}</label>
                                                 <div class="view-data"> @if ($log->hir_type_id == 2)
-                                                    <span class="badge bg-success">Approved</span>
+                                                    <span class="badge bg-success">{{ __('common.approved') }}</span>
                                                 @else
-                                                    <span class="badge bg-danger">Rejected</span>
+                                                    <span class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                 @endif </div>
                                             </div>
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Reason</label>
+                                                <label class="form-label">{{ __('common.reason') }}</label>
                                                 <div class="view-data">{!! $log->reason !!}</div>
                                             </div>
                                         </div>
@@ -407,40 +407,40 @@
                              @if ($finalapprovaldata->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
-                                        <h5>Final Approval</h5>
+                                        <h5>{{ __('hira.final_approval') }}</h5>
                                     </div>
                                     <div class="log-section">
                                         <div class="container-bg" style="background-color: #ffc107; border-left-color: #ff9800;">
-                                            <h5>Approval Details</h5>
+                                            <h5>{{ __('hira.approval_details') }}</h5>
                                         </div>
                                         @foreach ($finalapprovaldata as $log)
                                         <div class="row g-3">
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Reject By</label>
+                                                <label class="form-label">{{ __('hira.label_approved_reject_by') }}</label>
                                                 <div class="view-data">{{ getUsername($log->exec_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Reject Role By</label>
+                                                <label class="form-label">{{ __('hira.label_approved_reject_role_by') }}</label>
                                                 <div class="view-data">{{ getRoleName($log->exec_role_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Reject Designation By</label>
+                                                <label class="form-label">{{ __('hira.label_approved_reject_designation_by') }}</label>
                                                 <div class="view-data">{{ getUserdesignation($log->exec_des_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected Date & Time</label>
+                                                <label class="form-label">{{ __('hira.label_approved_rejected_date_time') }}</label>
                                                 <div class="view-data">{{ Displaydatetimeformat($log->exec_report_dt) }}</div>
                                             </div>
                                              <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected Status</label>
+                                                <label class="form-label">{{ __('hira.label_approved_rejected_status') }}</label>
                                                 <div class="view-data"> @if ($log->hir_type_id == 4)
-                                                    <span class="badge bg-success">Approved</span>
+                                                    <span class="badge bg-success">{{ __('common.approved') }}</span>
                                                 @else
-                                                    <span class="badge bg-danger">Rejected</span>
+                                                    <span class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                 @endif </div>
                                             </div>
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Reason</label>
+                                                <label class="form-label">{{ __('common.reason') }}</label>
                                                 <div class="view-data">{!! $log->reason !!}</div>
                                             </div>
                                         </div>
@@ -457,26 +457,26 @@
 
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
-                                        <h5>Reviewer Approval</h5>
+                                        <h5>{{ __('hira.reviewer_approval') }}</h5>
                                     </div>
                                     <div class="row g-3">
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Name</label>
+                                            <label class="form-label">{{ __('common.name') }}</label>
                                             <input type="text" readonly name="so_name" id='so_name' class="form-control" value="{{ getUsername(Auth::user()->id) }}">
                                             <input type="hidden" id="fk_hira_so_login_id" name="fk_hira_so_login_id" value="{{ Auth::user()->id; }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Designation</label>
+                                            <label class="form-label">{{ __('common.des_name') }}</label>
                                             <input type="text" readonly name="so_desg_name" id='hira_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
                                             <input type="hidden" id="fk_hira_des_id" name="fk_hira_des_id" value="{{ Auth::user()->designation_id }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Date and Time</label>
+                                            <label class="form-label">{{ __('common.date_time') }}</label>
                                             <input type="text" id="fk_hira_so_datetime" name="fk_hira_so_datetime" value="{{ Displaydatetimeformat(now()) }}" disabled class="form-control datepicker">
                                             <input type="hidden" id="fk_hira_so_role_id" name="fk_hira_so_role_id" value="{{ Auth::user()->role }}">
                                         </div>
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label require">Reason</label>
+                                            <label class="form-label require">{{ __('common.reason') }}</label>
                                             <textarea id="hira_approval_reason" class="form-control" name='hira_approval_reason' rows="4" cols="4"></textarea>
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
@@ -496,26 +496,26 @@
 
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
-                                        <h5>Verifier Approval</h5>
+                                        <h5>{{ __('hira.verifier_approval') }}</h5>
                                     </div>
                                     <div class="row g-3">
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Name</label>
+                                            <label class="form-label">{{ __('common.name') }}</label>
                                             <input type="text" readonly name="so_name" id='so_name' class="form-control" value="{{ getUsername(Auth::user()->id) }}">
                                             <input type="hidden" id="fk_hira_so_login_id" name="fk_hira_so_login_id" value="{{ Auth::user()->id; }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Designation</label>
+                                            <label class="form-label">{{ __('common.des_name') }}</label>
                                             <input type="text" readonly name="so_desg_name" id='hira_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
                                             <input type="hidden" id="fk_hira_des_id" name="fk_hira_des_id" value="{{ Auth::user()->designation_id }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Date and Time</label>
+                                            <label class="form-label">{{ __('common.date_time') }}</label>
                                             <input type="text" id="fk_hira_so_datetime" name="fk_hira_so_datetime" value="{{ Displaydatetimeformat(now()) }}" disabled class="form-control datepicker">
                                             <input type="hidden" id="fk_hira_so_role_id" name="fk_hira_so_role_id" value="{{ Auth::user()->role }}">
                                         </div>
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label require">Reason</label>
+                                            <label class="form-label require">{{ __('common.reason') }}</label>
                                             <textarea id="hira_approval_reason" class="form-control" name='hira_approval_reason' rows="4" cols="4"></textarea>
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
@@ -560,8 +560,8 @@
                         </div>
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change_img') }}</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>
@@ -629,9 +629,9 @@
                 messages: {
 
                     hira_approval_reason: {
-                        required: "{{ __('Reason required') }}",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed"
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}"
                     },
                 },
                 errorElement: 'span',

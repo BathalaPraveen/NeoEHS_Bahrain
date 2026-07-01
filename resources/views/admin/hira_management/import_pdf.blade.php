@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Hira Management PDF')
+@section('title', __('hira.hira_management_pdf'))
 @section('pdf')
 @php
    $hira_status = Hira_status;
@@ -55,7 +55,7 @@
 
                     {{ strip_tags($hira_status[$value->hirarc_flow_status]) ?? '-' }}
                 </td>
-               
+
 
             </tr>
             @php

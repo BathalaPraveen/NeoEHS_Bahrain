@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Hira Atar')
+@section('title', __('hira.view_hira_atar'))
 @section('pageurl', admin_url('hira_atar/list'))
 @push('style')
     <style>
@@ -14,7 +14,6 @@
             color: #495057;
             opacity: 1;
         }
-
         .btn-info,
         .btn-success,
         .btn-danger {
@@ -48,10 +47,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">ATAR[HIRA] Management</li>
+                            <li class="breadcrumb-item">{{ __('hira.atar_management') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('hira_atar/list') }}"
-                                    class="">ATAR[HIRA] Management List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">view</li>
+                                    class="">{{ __('hira.atar_hira_management_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('common.view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -65,7 +64,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">ATAR[HIRA] Management View</h5>
+                                            <h5 class="card-title">{{ __('hira.atar_hira_management_view') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('hira_atar/list') }}"></x-button-back>
@@ -103,9 +102,9 @@
                                                 <!-- Personal Details Card -->
                                                 <div class="col-12">
                                                     <div class="card p-3">
-                                                        <div class="container-bg p-9">
-                                                            <b>Basic Details</b>
-                                                        </div>
+                                                         <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('hira.basic_details') }}</label>
                                                         {{-- @dd($atarData); --}}
                                                         <div class="card-body p-0">
                                                             <div class="table-responsive table-bordered">
@@ -114,15 +113,14 @@
                                                                     <tbody>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>ATAR[HIRA] ID</b></td>
+                                                                                <b>{{ __('hira.atar_id') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 {{ $atarData->atar_id }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reporter
-                                                                                    Name</b></td>
+                                                                                <b>{{ __('common.reporter_name') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -135,8 +133,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reporter's
-                                                                                    Designation</b></td>
+                                                                                <b>{{ __('common.reporter_dis') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -147,8 +144,7 @@
                                                                                     value="{{ $atarData->atar_reporter_desg_id }}">
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reported
-                                                                                    Date and Time</b></td>
+                                                                                <b>{{ __('common.date_time') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -189,14 +185,14 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reported Date and Time</b></td>
+                                                                                <b>{{ __('common.created_date_time') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 {{ Displaydateformat($atarData->atar_report_datetime) }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Recommendations</b></td>
+                                                                                <b>{{ __('hira.label_recommendations') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -205,11 +201,11 @@
                                                                         </tr>
                                                                          <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Status</b></td>
+                                                                                <b>{{ __('common.status') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                              <td style="width: 75%; text-align: left;" colspan="4" >
-                                                                             {{ strip_tags(Hira_atar_status[$atarData->atar_app_status] ?? 'Unknown') }}
+                                                                             {{ strip_tags(Hira_atar_status[$atarData->atar_app_status] ?? __('hira.unknown')) }}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -222,13 +218,13 @@
                                                             $atarData->atar_app_status != 9 &&
                                                             $atarData->atar_app_status != 2)
                                                         <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>Assign / Re-Assign Log Details</b>
-                                                            </div>
+                                                        <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('hira.assign_reassign_log_details') }}</label>
                                                             <div class="card-header m-0 mt-2 "
                                                                 style="background: #e45454 !important;padding:10px;color:#ffffff;">
                                                                 <b>
-                                                                    Assign Details</b></div>
+                                                                    {{ __('hira.assign_details') }}</b></div>
                                                             <div class="card-body p-0">
                                                                 <div class="table-responsive table-bordered">
                                                                     @foreach ($atarlogstatus as $lgesc)
@@ -249,8 +245,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Assigned
-                                                                                            Person's Role</b></td>
+                                                                                        <b>{{ __('hira.assigned_person_role') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -262,8 +257,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Assigned
-                                                                                            Person's Designation</b></td>
+                                                                                        <b>{{ __('hira.assigned_person_designation') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -273,8 +267,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Assigned
-                                                                                            Date & Time</b></td>
+                                                                                        <b>{{ __('hira.assigned_date_time') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -297,7 +290,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Target Date for CA</b></td>
+                                                                                        <b>{{ __('hira.label_target_date_for_ca') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -309,8 +302,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Reason for
-                                                                                            Assign</b></td>
+                                                                                        <b>{{ __('hira.reason_for_assign') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -332,9 +324,9 @@
                                                             $atarData->atar_app_status != 10 &&
                                                             $hiracastatus->count() > 0)
                                                         <div class="card p-3 mb-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>Action Taken Log Details</b>
-                                                            </div>
+                                                            <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('hira.action_taken_log_details') }}</label>
                                                             @foreach ($hiracastatus as $status)
                                                                 <div
                                                                     class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
@@ -345,8 +337,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Assignee
-                                                                                            Name</b></td>
+                                                                                        <b>{{ __('hira.assignee_name') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -356,8 +347,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Assignee
-                                                                                            Role</b></td>
+                                                                                        <b>{{ __('hira.assignee_role') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -369,8 +359,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Assignee
-                                                                                            Designation</b></td>
+                                                                                        <b>{{ __('hira.assignee_designation') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -380,8 +369,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Submitted
-                                                                                            Date</b></td>
+                                                                                        <b>{{ __('hira.submitted_date') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -393,8 +381,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Description
-                                                                                            entered by Assignee</b></td>
+                                                                                        <b>{{ __('hira.description_entered_by_assignee') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -406,8 +393,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Uploaded
-                                                                                            Images</b></td>
+                                                                                        <b>{{ __('hira.uploaded_images') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>
@@ -446,7 +432,7 @@
                                                                                                     </div>
                                                                                                 @endforeach
                                                                                             @else
-                                                                                                <p>No images uploaded.</p>
+                                                                                                <p>{{ __('hira.no_images_uploaded') }}</p>
                                                                                             @endif
                                                                                         </div>
                                                                                     </td>
@@ -460,9 +446,9 @@
                                                     @endif
                                                     @if ($gethirafinalApproval->isNotEmpty())
                                                         <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>Approval Log Details</b>
-                                                            </div>
+                                                        <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('hira.approval_log_details') }}</label>
                                                             @foreach ($gethirafinalApproval as $finalapproval)
                                                                 <div
                                                                     class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
@@ -473,7 +459,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Status</b>
+                                                                                        <b>{{ __('common.status') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -481,16 +467,14 @@
                                                                                     <td
                                                                                         style="width: 25%; text-align: left;">
                                                                                         @if ($finalapproval->approval_type_id == 1)
-                                                                                            <span
-                                                                                                class="badge bg-success">Approved</span>
+                                                                                            <span class="badge bg-success">{{ __('common.approved') }}</span>
                                                                                         @else
-                                                                                            <span
-                                                                                                class="badge bg-danger">Rejected</span>
+                                                                                            <span class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                         @endif
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved/Rejected Date & Time</b>
+                                                                                        <b>{{ __('hira.label_approved_rejected_date_time') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -507,7 +491,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved/Rejected By</b>
+                                                                                        <b>{{ __('hira.label_approved_rejected_by') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -520,13 +504,10 @@
                                                                                             name="fk_atar_supervisor_des_id"
                                                                                             value="{{ $atarData->atar_reporter_desg_id }}">
                                                                                     </td>
-
                                                                                      @if ($finalapproval->approval_type_id == 1)
-
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            Approved
-                                                                                            Reason<b></b></td>
+                                                                                            <b>{{ __('common.app_res') }}</b></td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
                                                                                             :</td>
@@ -534,14 +515,11 @@
                                                                                             colspan="5">
                                                                                             {{ $finalapproval->fk_uh_app_desc }}
                                                                                         </td>
-
                                                                                 @endif
                                                                                 @if ($finalapproval->approval_type_id == 2)
-
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Rejected
-                                                                                                for Reason</b></td>
+                                                                                            <b>{{ __('common.rej_for_res') }}</b></td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
                                                                                             :</td>
@@ -549,13 +527,8 @@
                                                                                             colspan="5">
                                                                                             {{ $finalapproval->fk_uh_rej_desc }}
                                                                                         </td>
-
                                                                                 @endif
-
-
-
                                                                                 </tr>
-
                                                                             </tbody>
                                                                         </table>
                                                                     </div>
@@ -571,9 +544,9 @@
                                                         ($atarData->atar_app_status == 1 || $atarData->atar_app_status == 8) &&
                                                             ($user_id == 1 || array_intersect($userRoleId, $Permission['view_ad']) || array_intersect($userRoleId, $Permission['reviewer'])))
                                                         <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>Status Details</b>
-                                                            </div>
+                                                             <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('hira.status_details') }}</label>
                                                             <div class="card-body">
                                                                 <div class="row">
                                                                     <input type="hidden" id="atar_auto_id"
@@ -609,7 +582,7 @@
                                                                             checkSelect="select2" name="atar_app_statusS"
                                                                             id="atar_app_statusS" {{ $disabled }}
                                                                             style="width: 100%">
-                                                                            <option value="">Select Status</option>
+                                                                            <option value="">{{ __("common.select_status") }}</option>
                                                                             <option value="4"
                                                                                 {{ $atar_app_status_data == '4' ? 'selected' : '' }}>
                                                                                 Accept</option>
@@ -627,20 +600,19 @@
                                                                     @endif
                                                                     <div class="col-md-4  status_post">
                                                                         <div class="form-group form-input">
-                                                                           <label class="form-label require">Department Head </label>
+                                                                           <label class="form-label require">{{ __("hira.department_head") }}</label>
                                                                             <select class="form-control specificdh select2"
                                                                                 checkSelect="select2"
                                                                                 name="atar_assign_unit_id"
                                                                                 id="atar_assign_unit_id"
                                                                                 style="width: 100%">
-                                                                                <option value="">Select Department
-                                                                                    Head</option>
+                                                                                <option value="">{{ __("hira.select_department_head") }}</option>
                                                                             </select>
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-md-4 status_post">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">Target Date</label>
+                                                                            <label class="form-label require">{{ __("common.target_date") }}</label>
                                                                             <input type="text"
                                                                                 name="atar_assigner_target_date"
                                                                                 id="atar_assigner_target_date"
@@ -652,7 +624,7 @@
                                                                 </div>
                                                                 <div class="col-md-12 mt-2">
                                                                     <div class="form-group form-input">
-                                                                        <label class="form-label require">Remarks</label>
+                                                                        <label class="form-label require">{{ __("common.remarks") }}</label>
                                                                         <textarea id="assigner_desc" class="form-control" name='assigner_desc' rows="4" cols="4"></textarea>
                                                                         <span
                                                                             class="text-danger other_cert_start_date_error"
@@ -670,9 +642,9 @@
                                                             (array_intersect($userRoleId, $Permission['view_supadmin']) ||
                                                                 $user_id == $atarData->atar_assign_hod_id))
                                                         <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>Action Taken</b>
-                                                            </div>
+                                                            <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('common.action_taken') }}</label>
                                                             <div class="card-body">
                                                                 <div class="row">
                                                                     <div class="col-md-12">
@@ -690,8 +662,8 @@
                                                                             value="{{ $user->designation_id }}">
                                                                         <div class="form-group form-input">
                                                                             <label
-                                                                                class="form-label require">Description</label>
-                                                                            <textarea id="atar_assigner_desc" class="form-control" placeholder="Enter Description" name='atar_assigner_desc'
+                                                                                class="form-label require">{{ __("common.description") }}</label>
+                                                                            <textarea id="atar_assigner_desc" class="form-control" placeholder="{{ __("common.description") }}" name='atar_assigner_desc'
                                                                                 rows="4" cols="4"></textarea>
                                                                             <span
                                                                                 class="text-danger other_cert_start_date_error"
@@ -701,13 +673,12 @@
                                                                     <div class="col-md-12 mt-2 float-end">
                                                                         <span
                                                                             class="btn btn-xs btn-success float-end addMorcerti"><i
-                                                                                class="fa fa-plus-square"></i> Add
-                                                                                More</span>
+                                                                                class="fa fa-plus-square"></i> {{ __('common.add_more') }}</span>
                                                                     </div>
                                                                     <div class="col-md-12 competency-details">
                                                                         <div class="row">
                                                                             <div class="col-md-4 mt-2">
-                                                                                <label class="mb-2 require">Upload</label>
+                                                                                <label class="mb-2 require">{{ __("common.upload") }}</label>
                                                                                 <div class="form-group form-input">
                                                                                     <div class="fileinput fileinput-new"
                                                                                         data-provides="fileinput">
@@ -721,10 +692,9 @@
                                                                                             <span class="btn-file"
                                                                                                 style="display: inline-block;">
                                                                                                 <span
-                                                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                                    attachment</span>
+                                                                                                    class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                                                 <span
-                                                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                                    class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change_img') }}</span>
                                                                                                 <input type="file"
                                                                                                     name="useeafterfix[]"
                                                                                                     class="form-control other_competency_certi"
@@ -748,14 +718,14 @@
                                                         ($atarData->atar_app_status == 5 && array_intersect($userRoleId, $Permission['verifier'])) ||
                                                             ($atarData->atar_app_status == 5 &&array_intersect($userRoleId, $Permission['view_supadmin'])))
                                                         <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>Approve Details</b>
-                                                            </div>
+                                                        <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('common.app_doc') }}</label>
                                                             <div class="card-body">
                                                                 <div class="row">
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Name</label>
+                                                                            <label class="form-label">{{ __("common.name") }}</label>
                                                                             <input type="text" readonly name="so_name"
                                                                                 id='so_name' class="form-control"
                                                                                 value="{{ getUsername(Auth::user()->id) }}">
@@ -763,7 +733,7 @@
                                                                     </div>
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Designation</label>
+                                                                            <label class="form-label">{{ __("common.des_name") }}</label>
                                                                             <input type="text" readonly
                                                                                 name="so_desg_name" id='atar_by_des'
                                                                                 class="form-control"
@@ -772,7 +742,7 @@
                                                                     </div>
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Date and Time</label>
+                                                                            <label class="form-label">{{ __("common.date_time") }}</label>
                                                                             <input type="text" id="fk_atar_so_datetime"
                                                                                 name="fk_atar_so_datetime"
                                                                                 value="{{ Displaydatetimeformat(now()) }}"
@@ -784,8 +754,7 @@
                                                                         value="{{ $atarData->atar_reporter_id }}">
                                                                     <div class="col-md-12 mt-2">
                                                                         <div class="form-group form-input">
-                                                                            <label
-                                                                                class="form-label require">Reason</label>
+                                                                            <label class="form-label require">{{ __("common.reason") }}</label>
                                                                             <textarea id="atar_assign_hsse_desc" class="form-control" name='atar_assign_hsse_desc' rows="4"
                                                                                 cols="4"></textarea>
                                                                             <span
@@ -841,7 +810,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#atar_assign_unit_id').empty().append(
-                            '<option value="">Select Department Head</option>');
+                            '<option value="">{{ __("hira.select_department_head") }}</option>');
                         $.each(data, function(key, value) {
                             // console.log(JSON.stringify(value.id));
                             $('#atar_assign_unit_id').append('<option value="' + value.user_id + '">' + value
@@ -850,11 +819,11 @@
                         $('#atar_assign_unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department Head. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#atar_assign_unit_id').empty().append('<option value="">Select Department Head</option>');
+                $('#atar_assign_unit_id').empty().append('<option value="">{{ __("hira.select_department_head") }}</option>');
                 $('#atar_assign_unit_id').trigger('change.');
             }
         }
@@ -879,8 +848,8 @@
                         </div>
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                <span class="btn btn-sm btn-primary fileinput-new">{{ __("common.upload_attachment") }}</span>
+                                <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change_img') }}</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>
@@ -924,7 +893,6 @@
                         normalizer: function(value) {
                             return $.trim(value);
                         },
-
                     },
                     atar_risk_id: {
                         required: true
@@ -982,49 +950,48 @@
                 },
                 messages: {
                     atar_assigner_id: {
-                        required: "{{ __('Select Assignee') }}"
+                        required: "{{ __('hira.select_assignee') }}"
                     },
                     assigner_desc: {
-                        required: "{{ __('Remarks required') }}",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed",
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}",
                     },
                     atar_assign_unit_id: {
-                        required: "{{ __('Select Department Head') }}"
+                        required: "{{ __('hira.select_department_head') }}"
                     },
                     atar_assigner_target_date: {
-                        required: "{{ __('Select Target Date') }}"
+                        required: "{{ __('common.target_date') }}"
                     },
                     atar_app_statusS: {
-                        required: "{{ __('Select Status') }}"
+                        required: "{{ __('common.select_status') }}"
                     },
                     atar_assigner_desc: {
-                        required: "{{ __('Description required') }}",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed"
+                        required: "{{ __('common.des_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}"
                     },
                     assigner_description: {
-                        required: "{{ __('Description required') }}",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed"
+                        required: "{{ __('common.des_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}"
                     },
                     atar_assign_hsse_desc: {
-                        required: "{{ __('Reason required') }}",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed"
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}"
                     },
                     'useeafterfix[]': {
-                        required: "{{ __('Image upload is required') }}",
-                        extension: "Please upload a valid image (jpg, jpeg, png, gif, bmp).",
+                        required: "{{ __('common.image_upload_required') }}",
+                        extension: "{{ __('common.valid_image_only') }}",
                     },
                     atar_hsse_es_type_id: {
-                        required: "{{ __('Reason required') }}"
+                        required: "{{ __('common.res_req') }}"
                     },
                 },
                 errorElement: 'span',
                 errorPlacement: function(error, element) {
                     error.addClass('invalid-feedback');
-
                     if (element.hasClass('select2')) {
                         error.insertAfter(element.next('.select2')); // ✅ FIX
                     } else {
