@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Designation List')
+@section('title', __('training.des_list'))
 @section('pageurl', admin_url('trng/des/list'))
 @section('content')
 
@@ -25,10 +25,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                            <li class="breadcrumb-item" aria-current="page">HSE Induction</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Designation List</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('training.des_list') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -40,7 +40,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Designation List</h5>
+                                    <h5 class="card-title">{{ __('training.des_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                    <button class=" add popupwindow btn custom-add-btn" data-bs-toggle="modal"
@@ -57,7 +57,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Designation</th>
+                                            <th>{{ __('training.designation') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -75,7 +75,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Designation</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('training.des_add') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -84,9 +84,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Designation</label>
+                                <label class="form-label require">{{ __('training.designation') }}</label>
                                 <input type="text" name="des" id="des" class="form-control"
-                                    placeholder="Enter Designation">
+                                    placeholder="{{ __('training.enter_des') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align:center;">
@@ -103,7 +103,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Designation</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('training.des_edit') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -112,7 +112,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Designation</label>
+                            <label class="form-label require">{{ __('training.designation') }}</label>
                             <input type="text" name="des" id="editdes" class="form-control" required>
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -280,7 +280,7 @@
                         }
                         return regex.test(value);
                     },
-                    "Invalid format"
+                    "{{ __('training.val_invalid_format') }}"
                 );
                 $(formId).validate({
                     rules: {
@@ -311,11 +311,11 @@
                     },
                     messages: {
                         des: {
-                            required: "Designation is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Designation  already exists"
+                            required: "{{ __('training.val_des_required') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('training.val_des_exists') }}"
 
                         },
                     },
@@ -352,11 +352,11 @@
                         $("#editdes").val(response.data.designation);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('training.err_fetch_record') }}");
                 }
             });
         });

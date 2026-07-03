@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assignee List')
+@section('title', __('training.assignee_list'))
 @section('pageurl', admin_url('trng/tool/assigneelist'))
 @section('content')
 
@@ -13,9 +13,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">ToolBox Talk Meeting</li>
-                        <li class="breadcrumb-item active" aria-current="page">Assignee List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.toolbox_talk_meeting') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.assignee_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -27,7 +27,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Assignee List</h5>
+                                <h5 class="card-title">{{ __('training.assignee_list') }}</h5>
                             </div>
                             <div class="ms-auto">
                                 <x-button-back href="{{ admin_url('trng/tool/list') }}"></x-button-back>
@@ -43,11 +43,11 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Meeting ID</th>
-                                        <th>Employee ID</th>
-                                        <th>Employee Name</th>
-                                        <th>Signature Uploaded</th>
-                                        <th>Attendance</th>
+                                        <th>{{ __('training.meeting_id') }}</th>
+                                        <th>{{ __('training.employee_id') }}</th>
+                                        <th>{{ __('training.employee_name') }}</th>
+                                        <th>{{ __('training.signature_uploaded') }}</th>
+                                        <th>{{ __('training.attendance') }}</th>
                                     </tr>
                                 </thead>
                             </table>

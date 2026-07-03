@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Questions')
+@section('title', __('training.question_add'))
 @section('pageurl', admin_url('trng/question/list'))
 @section('content')
 
@@ -38,9 +38,9 @@
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
 
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">Master</li>
-                        <li class="breadcrumb-item active" aria-current="page">Add Question</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.question_add') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -57,7 +57,7 @@
 
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Add Question</h5>
+                                        <h5 class="card-title">{{ __('training.question_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/question/list') }}"></x-button-back>
@@ -79,11 +79,11 @@
                                             {{-- TYPE --}}
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Type</label>
+                                                    <label class="form-label require">{{ __('training.type') }}</label>
                                                     <select name="type" id="type" class="form-control select2" style="width: 100%">
-                                                        <option value="">Select Type</option>
-                                                        <option value="1">Visitor</option>
-                                                        <option value="2">Employee</option>
+                                                        <option value="">{{ __('training.select_type') }}</option>
+                                                        <option value="1">{{ __('training.visitor') }}</option>
+                                                        <option value="2">{{ __('common.employee') }}</option>
                                                     </select>
                                                     <span class="invalid-feedback" id="type_error"></span>
                                                 </div>
@@ -91,7 +91,7 @@
 
                                             {{-- QUESTIONS --}}
                                             <div class="col-md-12 mt-3">
-                                                <h5>Questions</h5>
+                                                <h5>{{ __('training.questions_section') }}</h5>
                                             </div>
 
                                             <table class="table table-bordered">
@@ -103,14 +103,14 @@
 
                                                             {{-- Heading row --}}
                                                             <div class="d-flex align-items-center justify-content-between mb-1">
-                                                                <label class="form-label require mb-0">Exam Question</label>
+                                                                <label class="form-label require mb-0">{{ __('training.exam_question') }}</label>
 
                                                                 <a href="javascript:void(0)"
                                                                     class="badge bg-primary add-image"
                                                                     data-option="0"
                                                                     data-bs-toggle="modal"
                                                                     data-bs-target="#optimgajax">
-                                                                    <i class="fa fa-plus-circle"></i> Add Image
+                                                                    <i class="fa fa-plus-circle"></i> {{ __('training.add_image') }}
                                                                 </a>
                                                             </div>
 
@@ -118,7 +118,7 @@
                                                             <input type="text"
                                                                 name="question"
                                                                 class="form-control"
-                                                                placeholder="Enter Exam Question">
+                                                                placeholder="{{ __('training.enter_exam_question') }}">
 
                                                             <input type="hidden" name="question_image" id="question_image">
 
@@ -138,7 +138,7 @@
                                                         <div class="mb-3">
                                                             {{-- Heading row --}}
                                                             <div class="d-flex align-items-center justify-content-between mb-1">
-                                                                <label class="form-label require mb-0">Option A</label>
+                                                                <label class="form-label require mb-0">{{ __('training.option_a') }}</label>
                                                                 <a href="javascript:void(0)"
                                                                     class="badge bg-primary add-image"
                                                                     data-option="1"
@@ -162,7 +162,7 @@
                                                                     name="options[1]"
                                                                     class="form-control"
                                                                     id="option_1"
-                                                                    placeholder="Enter Option A"
+                                                                    placeholder="{{ __('training.enter_option_a') }}"
                                                                     required>
                                                             </div>
 
@@ -179,7 +179,7 @@
                                                 <tr>
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-between mb-1">
-                                                            <label class="form-label require mb-0">Option B</label>
+                                                            <label class="form-label require mb-0">{{ __('training.option_b') }}</label>
 
                                                             <a href="javascript:void(0)"
                                                                 class="badge bg-primary add-image"
@@ -201,7 +201,7 @@
                                                             <input type="text"
                                                                 name="options[2]"
                                                                 class="form-control"
-                                                                placeholder="Enter Option B">
+                                                                placeholder="{{ __('training.enter_option_b') }}">
                                                         </div>
 
                                                         <input type="hidden" name="option_image[2]" id="option_image_hidden_2">
@@ -216,7 +216,7 @@
                                                 <tr>
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-between mb-1">
-                                                            <label class="form-label require mb-0">Option C</label>
+                                                            <label class="form-label require mb-0">{{ __('training.option_c') }}</label>
 
                                                             <a href="javascript:void(0)"
                                                                 class="badge bg-primary add-image"
@@ -238,7 +238,7 @@
                                                             <input type="text"
                                                                 name="options[3]"
                                                                 class="form-control"
-                                                                placeholder="Enter Option C">
+                                                                placeholder="{{ __('training.enter_option_c') }}">
                                                         </div>
 
                                                         <input type="hidden" name="option_image[3]" id="option_image_hidden_3">
@@ -251,7 +251,7 @@
                                                 <tr>
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-between mb-1">
-                                                            <label class="form-label require mb-0">Option D</label>
+                                                            <label class="form-label require mb-0">{{ __('training.option_d') }}</label>
 
                                                             <a href="javascript:void(0)"
                                                                 class="badge bg-primary add-image"
@@ -273,7 +273,7 @@
                                                             <input type="text"
                                                                 name="options[4]"
                                                                 class="form-control"
-                                                                placeholder="Enter Option D">
+                                                                placeholder="{{ __('training.enter_option_d') }}">
                                                         </div>
 
                                                         <input type="hidden" name="option_image[4]" id="option_image_hidden_4">
@@ -317,7 +317,7 @@
 
             {{-- MODAL HEADER --}}
             <div class="modal-header bg-primary">
-                <h5 class="modal-title text-white">Add Image</h5>
+                <h5 class="modal-title text-white">{{ __('training.add_image') }}</h5>
                 <button type="button"
                     class="btn-close btn-close-white"
                     data-bs-dismiss="modal"></button>
@@ -333,7 +333,7 @@
 
                         <div class="col-md-12 text-center">
 
-                            <label class="mb-2 require">Image Upload</label>
+                            <label class="mb-2 require">{{ __('training.image_upload') }}</label>
 
                             <div class="form-group form-input">
                                 <div class="fileinput fileinput-new"
@@ -348,10 +348,10 @@
                                     <div class="mt-3">
                                         <span class="btn-file">
                                             <span class="btn btn-sm btn-primary fileinput-new">
-                                                Upload Image
+                                                {{ __('training.upload_image_btn') }}
                                             </span>
                                             <span class="btn btn-sm btn-warning fileinput-exists">
-                                                Change
+                                                {{ __('training.change') }}
                                             </span>
 
                                             <input type="file"
@@ -379,7 +379,7 @@
                         <button type="button"
                             id="upload_img"
                             class="btn btn-primary">
-                            <i class="fa fa-upload"></i> Upload
+                            <i class="fa fa-upload"></i> {{ __('common.upload') }}
                         </button>
                     </div>
 
@@ -415,8 +415,8 @@
                 } else {
                     $(this).val('');
                     Swal.fire({
-                        title: "Error",
-                        text: "Please upload a valid image file (PNG, JPEG, JPG).",
+                        title: "{{ __('common.error') }}",
+                        text: "{{ __('training.val_image_valid_file') }}",
                         icon: "error",
 
                     });
@@ -433,11 +433,11 @@
                 }
                 return regex.test(value);
             },
-            "Invalid format"
+            "{{ __('training.val_invalid_format') }}"
         );
         $.validator.addMethod("noLeadingSpaces3", function(value, element) {
             return !/^\s{1,3}/.test(value);
-        }, "Please enter at least 3 characters");
+        }, "{{ __('training.val_no_leading_spaces') }}");
         $(document).on('click', '#resetform', function() {
             $('#questionadd .select2').val('');
             $('#questionadd .select2').trigger('change');
@@ -476,34 +476,34 @@
             },
             messages: {
                 "type": {
-                    required: "Type is Required"
+                    required: "{{ __('training.val_type_required') }}"
                 },
                 "question": {
-                    required: "Exam Question is Required",
-                    noLeadingSpaces3: "Please enter at least 3 characters"
+                    required: "{{ __('training.val_exam_question_required') }}",
+                    noLeadingSpaces3: "{{ __('training.val_no_leading_spaces') }}"
                 },
                 "options[1]": {
-                    required: "Option A is Required",
-                    noLeadingSpaces3: "Please enter at least 3 characters"
+                    required: "{{ __('training.val_option_a_required') }}",
+                    noLeadingSpaces3: "{{ __('training.val_no_leading_spaces') }}"
 
                 },
                 "options[2]": {
-                    required: "Option B is Required",
-                    noLeadingSpaces3: "Please enter at least 3 characters"
+                    required: "{{ __('training.val_option_b_required') }}",
+                    noLeadingSpaces3: "{{ __('training.val_no_leading_spaces') }}"
 
                 },
                 "options[3]": {
-                    required: "Option C is Required",
-                    noLeadingSpaces3: "Please enter at least 3 characters"
+                    required: "{{ __('training.val_option_c_required') }}",
+                    noLeadingSpaces3: "{{ __('training.val_no_leading_spaces') }}"
 
                 },
                 "options[4]": {
-                    required: "Option D is Required",
-                    noLeadingSpaces3: "Please enter at least 3 characters"
+                    required: "{{ __('training.val_option_d_required') }}",
+                    noLeadingSpaces3: "{{ __('training.val_no_leading_spaces') }}"
 
                 },
                 "correct_answer": {
-                    required: "Please select the correct answer"
+                    required: "{{ __('training.val_correct_answer_required') }}"
                 }
             },
 
@@ -544,7 +544,7 @@
 
             submitHandler: function(form) {
                 swal({
-                    title: "Please wait..",
+                    title: "{{ __('training.swal_please_wait') }}",
                     imageUrl: loadingImg,
                     showConfirmButton: false,
                     allowOutsideClick: false
@@ -608,19 +608,19 @@
         let path = $(this).data('path');
 
         if (!path) {
-            Swal.fire('Error', 'Image path not found', 'error');
+            Swal.fire("{{ __('common.error') }}", "{{ __('training.swal_img_path_not_found') }}", 'error');
             return;
         }
 
         Swal.fire({
-            title: 'Are you sure?',
-            text: 'This image will be permanently deleted!',
+            title: "{{ __('common.are_you_sure') }}",
+            text: "{{ __('training.swal_img_delete_text') }}",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it',
-            cancelButtonText: 'Cancel',
+            confirmButtonText: "{{ __('training.swal_yes_delete') }}",
+            cancelButtonText: "{{ __('common.cancel') }}",
             reverseButtons: true
         }).then((result) => {
 
@@ -646,16 +646,16 @@
                         }
 
                         Swal.fire(
-                            'Deleted!',
-                            'Image has been removed.',
+                            "{{ __('training.swal_deleted_title') }}",
+                            "{{ __('training.swal_img_removed') }}",
                             'success'
                         );
                     } else {
-                        Swal.fire('Error', 'Unable to delete image', 'error');
+                        Swal.fire("{{ __('common.error') }}", "{{ __('training.swal_img_delete_error') }}", 'error');
                     }
                 },
                 error: function() {
-                    Swal.fire('Error', 'Server error occurred', 'error');
+                    Swal.fire("{{ __('common.error') }}", "{{ __('training.swal_server_error') }}", 'error');
                 }
             });
 

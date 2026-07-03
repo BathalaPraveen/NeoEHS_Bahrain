@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View HSE Induction')
+@section('title', __('training.hse_induction_view'))
 @section('pageurl', admin_url('trng/hse/list'))
 
 @section('style')
@@ -24,9 +24,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">Training Management</li>
-                        <li class="breadcrumb-item">HSE Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">HSE Induction view</li>
+                        <li class="breadcrumb-item">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item">{{ __('training.hse_induction') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.hse_induction_view_bc') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -46,7 +46,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">View HSE Induction</h5>
+                                        <h5 class="card-title">{{ __('training.hse_induction_view') }}</h5>
                                     </div>
                                     <div class="ms-auto">
 
@@ -62,14 +62,14 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Reporter Details</b>
+                                            <b>{{ __('training.reporter_details') }}</b>
                                         </div>
 
                                         <div class="card-body p-0">
                                             <table class="table table-bordered mb-0">
                                                 <tbody>
                                                     <tr>
-                                                        <td width="20%"><b>Reporter</b></td>
+                                                        <td width="20%"><b>{{ __('training.reporter') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td width="25%">{{ getUsername($hseData->tr_reporter_id) }}</td>
 
@@ -79,7 +79,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Reported Date & Time</b></td>
+                                                        <td><b>{{ __('training.reported_date_time_short') }}</b></td>
                                                         <td>:</td>
                                                         <td colspan="4">{{ Displaydatetimeformat($hseData->tr_report_datetime) }}</td>
                                                     </tr>
@@ -93,7 +93,7 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Operating Management Details</b>
+                                            <b>{{ __('training.operating_mgmt_details') }}</b>
                                         </div>
 
                                         <div class="card-body p-0">
@@ -137,7 +137,7 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Induction Details</b>
+                                            <b>{{ __('training.induction_details') }}</b>
                                         </div>
 
                                         <div class="card-body p-0">
@@ -145,14 +145,14 @@
                                                 <tbody>
 
                                                     <tr>
-                                                        <td><b>Induction Title</b></td>
+                                                        <td><b>{{ __('training.induction_title') }}</b></td>
                                                         <td>:</td>
                                                         <td colspan="4">
                                                             {{ $hseData->tr_title ?? '-' }}
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td width="20%"><b>Faculty Name</b></td>
+                                                        <td width="20%"><b>{{ __('training.faculty_name') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td colspan="4">
                                                             {{ $hseData->tr_conducted_by ?? '-' }}
@@ -162,7 +162,7 @@
 
 
                                                     <tr>
-                                                        <td><b>Start Date</b></td>
+                                                        <td><b>{{ __('training.start_date') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ $hseData->tr_start_date
@@ -170,7 +170,7 @@
                                                         : '-' }}
                                                         </td>
 
-                                                        <td><b>End Date</b></td>
+                                                        <td><b>{{ __('training.end_date') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ $hseData->tr_end_date
@@ -181,12 +181,12 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Start Time</b></td>
+                                                        <td><b>{{ __('training.start_time') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ $hseData->tr_start_time ?? '-' }}
                                                         </td>
-                                                        <td><b>End Time</b></td>
+                                                        <td><b>{{ __('training.end_time') }}</b></td>
                                                         <td>:</td>
                                                         <td colspan="4">
                                                             {{ $hseData->tr_end_time ?? '-' }}
@@ -204,7 +204,7 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Employee Details</b>
+                                            <b>{{ __('training.employee_details') }}</b>
                                         </div>
 
                                         <div class="card-body p-0">
@@ -212,7 +212,7 @@
                                                 <tbody>
 
                                                     <tr>
-                                                        <td width="20%"><b>Unit</b></td>
+                                                        <td width="20%"><b>{{ __('training.unit') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td>
                                                             {{ !empty($viewUnits) ? implode(', ', $viewUnits) : '-' }}
@@ -220,7 +220,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Designation</b></td>
+                                                        <td><b>{{ __('training.designation') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ !empty($viewDesignations) ? implode(', ', $viewDesignations) : '-' }}
@@ -228,7 +228,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Employees</b></td>
+                                                        <td><b>{{ __('training.employee_name') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ !empty($viewEmployees) ? implode(', ', $viewEmployees) : '-' }}

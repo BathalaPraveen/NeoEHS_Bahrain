@@ -51,8 +51,8 @@ class MasterController extends Controller
                         ->addIndexColumn()
                         ->addColumn('type', function ($row) {
                             $type_person = [
-                                '1' => 'Visitor',
-                                '2' => 'Employee',
+                                '1' => __('training.visitor'),
+                                '2' => __('common.employee'),
                             ];
 
                             return $type_person[$row->type] ?? '-';
@@ -79,7 +79,7 @@ class MasterController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -93,12 +93,12 @@ class MasterController extends Controller
         try {
             $allData = $this->assessment->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Type',
-                'Question',
+                __('training.type'),
+                __('training.question_label'),
                 __("common.created_date"),
 
             ];
@@ -135,33 +135,34 @@ class MasterController extends Controller
         try {
             $allData = $this->assessment->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Type',
-                'Question',
+                __('training.type'),
+                __('training.question_label'),
                 __("common.created_date"),
 
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Question Details",
+                'pagetitle' => __('training.question_details_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Question.pdf";
             $mpdf->Output($filename, 'D');
@@ -192,7 +193,7 @@ class MasterController extends Controller
     public function uploadImage(Request $request)
     {
         if (!$request->hasFile('image')) {
-            return response()->json(['error' => 'No file'], 422);
+            return response()->json(['error' => __('training.no_file_selected')], 422);
         }
 
         $file = $request->file('image');
@@ -239,7 +240,7 @@ class MasterController extends Controller
 
         return response()->json([
             'status' => true,
-            'message' => 'Image deleted successfully'
+            'message' => __('training.image_deleted_success')
         ]);
     }
 
@@ -254,9 +255,9 @@ class MasterController extends Controller
             ];
 
             $messages = [
-                'question.required' => 'Please enter question',
-                'options.required'  => 'Please enter options',
-                'correct_answer.required'   => 'Please select correct answer',
+                'question.required' => __('training.val_enter_question'),
+                'options.required'  => __('training.val_enter_options'),
+                'correct_answer.required'   => __('training.val_select_correct_answer_msg'),
             ];
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -269,16 +270,16 @@ class MasterController extends Controller
 
             try {
                 $this->assessment->store();
-                Session::flash('success', 'Question created successfully!');
+                Session::flash('success', __('training.question_created_success'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, please try again!');
+                Session::flash('error', __('training.something_went_wrong_lower'));
             }
 
             return redirect(admin_url('trng/question/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong!');
+            Session::flash('error', __('training.something_went_wrong_short'));
             return redirect(admin_url('trng/question/list'));
         }
     }
@@ -318,12 +319,12 @@ class MasterController extends Controller
 
             $this->assessment->updates($id);
 
-            Session::flash('success', 'Question updated successfully!');
+            Session::flash('success', __('training.question_updated_success'));
             return redirect(admin_url('trng/question/list'));
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong!');
+            Session::flash('error', __('training.something_went_wrong_short'));
             return back();
         }
     }
@@ -334,9 +335,9 @@ class MasterController extends Controller
         try {
             $id = decryptId($request->id);
             $this->assessment->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Question deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('training.question_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -345,31 +346,32 @@ class MasterController extends Controller
         try {
             $allData = $this->ppe->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'PPE',
+                __('training.ppe_label'),
                 'Created Date'
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Question List",
+                'pagetitle' => __('training.question_list'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.ppe.import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "PPE.pdf";
             $mpdf->Output($filename, 'D');
@@ -382,11 +384,11 @@ class MasterController extends Controller
         try {
             $allData = $this->ppe->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'PPE',
+                __('training.ppe_label'),
                 'Created Date'
             ];
 
@@ -452,7 +454,7 @@ class MasterController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -469,7 +471,7 @@ class MasterController extends Controller
                 'ppe' => 'required',
             ];
             $messages = [
-                'ppe.required' => 'Please enter ppe',
+                'ppe.required' => __('training.val_enter_ppe_lower'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -477,16 +479,16 @@ class MasterController extends Controller
             }
             try {
                 $ppedata = $this->ppe->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('trng/ppe/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/ppe/list'));
         }
     }
@@ -497,7 +499,7 @@ class MasterController extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
     public function ppe_update(Request $request)
@@ -508,23 +510,23 @@ class MasterController extends Controller
                 'ppe' => 'required',
             ];
             $messages = [
-                'ppe.required' => 'Please enter PPE name',
+                'ppe.required' => __('training.val_enter_ppe_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->ppe->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/ppe/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('incident/event_relate/list'));
         }
     }
 
-     public function ppe_uniquecheck(Request $request)
+    public function ppe_uniquecheck(Request $request)
     {
         if ($request->ajax()) {
 
@@ -535,7 +537,7 @@ class MasterController extends Controller
             if (empty($editId)) {
                 $exists = $this->ppe->where('ppe', $ppe)->exists();
             } else {
-                $id = decryptId($editId); 
+                $id = decryptId($editId);
 
                 $exists = $this->ppe->where('ppe', $editppe)
                     ->where('id', '!=', $id)
@@ -550,9 +552,9 @@ class MasterController extends Controller
         try {
             $id = decryptId($request->id);
             $this->ppe->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'PPE deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('training.ppe_deleted_success_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -589,7 +591,7 @@ class MasterController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -606,7 +608,7 @@ class MasterController extends Controller
                 'des' => 'required',
             ];
             $messages = [
-                'des.required' => 'Please enter Designation',
+                'des.required' => __('training.val_enter_designation'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -614,16 +616,16 @@ class MasterController extends Controller
             }
             try {
                 $ppedata = $this->designation->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('trng/des/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/des/list'));
         }
     }
@@ -635,19 +637,19 @@ class MasterController extends Controller
                 'des' => 'required',
             ];
             $messages = [
-                'des.required' => 'Please enter Designation name',
+                'des.required' => __('training.val_enter_designation_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->designation->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/des/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/des/list'));
         }
     }
@@ -656,13 +658,13 @@ class MasterController extends Controller
         try {
             $id = decryptId($request->id);
             $this->designation->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Designation deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('training.designation_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
- public function des_uniquecheck(Request $request)
+    public function des_uniquecheck(Request $request)
     {
         if ($request->ajax()) {
 
@@ -690,7 +692,7 @@ class MasterController extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
 
@@ -699,31 +701,32 @@ class MasterController extends Controller
         try {
             $allData = $this->designation->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Designation',
-                'Created Date'
+                __('training.designation_label'),
+                __('common.created_date')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Designation List",
+                'pagetitle' => __('training.designation_list_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.designation.import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Designation.pdf";
             $mpdf->Output($filename, 'D');
@@ -736,12 +739,12 @@ class MasterController extends Controller
         try {
             $allData = $this->designation->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Designation',
-                'Created Date'
+                __('training.designation_label'),
+                __('common.created_date')
             ];
 
             $i = 1;
@@ -816,7 +819,7 @@ class MasterController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -838,10 +841,10 @@ class MasterController extends Controller
             ];
 
             $messages = [
-                'unit_id.required'       => 'Select Unit',
-                'desid_id.required'      => 'Select Designation',
-                'employee_name.required' => 'Please enter Employee Name',
-                'useeafterfix.required'  => 'Upload Signature',
+                'unit_id.required'       => __('administration.val_select_unit'),
+                'desid_id.required'      => __('training.val_select_designation'),
+                'employee_name.required' => __('training.val_enter_employee_name_msg'),
+                'useeafterfix.required'  => __('training.upload_signature'),
 
             ];
 
@@ -853,12 +856,12 @@ class MasterController extends Controller
                     ->withInput();
             }
             $id = $this->employee->store();
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('trng/emp/list'));
         } catch (\Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try again!');
+            Session::flash('error', __('training.something_went_wrong_retry'));
             return redirect()->back();
         }
     }
@@ -891,19 +894,19 @@ class MasterController extends Controller
             ];
 
             $messages = [
-                'unit_id.required'       => 'Select Unit',
-                'desid_id.required'      => 'Select Designation',
-                'employee_name.required' => 'Please enter Employee Name',
-                'useeafterfix.required'  => 'Upload Signature',
+                'unit_id.required'       => __('administration.val_select_unit'),
+                'desid_id.required'      => __('training.val_select_designation'),
+                'employee_name.required' => __('training.val_enter_employee_name_msg'),
+                'useeafterfix.required'  => __('training.upload_signature'),
 
             ];
             $this->employee->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/emp/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/emp/list'));
         }
     }
@@ -913,9 +916,9 @@ class MasterController extends Controller
         try {
             $id = decryptId($request->id);
             $this->employee->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => '  Employee deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('training.employee_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -944,33 +947,34 @@ class MasterController extends Controller
         try {
             $allData = $this->employee->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Name',
-                'Unit',
-                'Designation Name'
+                __('common.name'),
+                __('training.unit'),
+                __('common.des_name')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Designation List",
+                'pagetitle' => __('training.designation_list_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.employee.import_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $filename = "Employee.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
@@ -982,13 +986,13 @@ class MasterController extends Controller
         try {
             $allData = $this->employee->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Name',
-                'Unit',
-                'Designation Name'
+                __('common.name'),
+                __('training.unit'),
+                __('common.des_name')
             ];
 
             $i = 1;
@@ -1074,7 +1078,7 @@ class MasterController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -1091,7 +1095,7 @@ class MasterController extends Controller
                 'fed' => 'required',
             ];
             $messages = [
-                'fed.required' => 'Please enter Question',
+                'fed.required' => __('training.val_enter_question_cap'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -1099,16 +1103,16 @@ class MasterController extends Controller
             }
             try {
                 $feddata = $this->feedback->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('trng/fed/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/fed/list'));
         }
     }
@@ -1120,19 +1124,19 @@ class MasterController extends Controller
                 'fed' => 'required',
             ];
             $messages = [
-                'fed.required' => 'Please enter Question',
+                'fed.required' => __('training.val_enter_question_cap'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->feedback->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/fed/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/fed/list'));
         }
     }
@@ -1141,10 +1145,10 @@ class MasterController extends Controller
         try {
             $id = decryptId($request->id);
             $this->feedback->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Question deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('training.question_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function fed_edit($id)
@@ -1154,7 +1158,7 @@ class MasterController extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
 
@@ -1163,32 +1167,34 @@ class MasterController extends Controller
         try {
             $allData = $this->feedback->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Question',
-                'Created Date'
+                __('training.question_label'),
+                __('common.created_date')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Question List",
+                'pagetitle' => __('training.question_list'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+           $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.feedback.import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
+
             $filename = "Feedback Questions.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
@@ -1200,12 +1206,12 @@ class MasterController extends Controller
         try {
             $allData = $this->feedback->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Question',
-                'Created Date'
+                __('training.question_label'),
+                __('common.created_date')
             ];
 
             $i = 1;
@@ -1244,6 +1250,7 @@ class MasterController extends Controller
                 $record = $this->feedback->uniqueCheck($fed);
             } else {
                 $id = decryptId($id);
+
                 $record = $this->feedback->ExistuniqueCheck($fed, $id);
             }
             if ($record->count()) {

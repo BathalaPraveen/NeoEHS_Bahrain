@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assignee List')
+@section('title', __('training.assignee_list_title'))
 @section('pageurl', admin_url('trng/visitor/assignee/list'))
 @section('content')
 
@@ -13,9 +13,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">Visitor Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">Assignee List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.visitor_induction') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.assignee_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -27,7 +27,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Assignee List</h5>
+                                <h5 class="card-title">{{ __('training.assignee_list') }}</h5>
                             </div>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
@@ -42,7 +42,7 @@
                                         <div class="row">
 
                                             <div class="col-md-3 form-input">
-                                                <label class="form-label">Select Company</label>
+                                                <label class="form-label">{{ __('training.select_company') }}</label>
                                                 <select name="cont_company" id="cont_company" class=" form-control select2"
                                                     style="width: 100%">
                                                     <option value="">{{ __('common.select_comp') }}</option>
@@ -122,12 +122,12 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Induction ID</th>
-                                        <th>Visitor Name</th>
-                                        <th>Signature Uploaded</th>
-                                        <th>PPE</th>
-                                        <th>Allowed / Not Allowed</th>
-                                        <th>Remarks</th>
+                                        <th>{{ __('training.induction_id') }}</th>
+                                        <th>{{ __('training.visitor_name') }}</th>
+                                        <th>{{ __('training.signature_uploaded') }}</th>
+                                        <th>{{ __('training.ppe') }}</th>
+                                        <th>{{ __('training.allowed_not_allowed') }}</th>
+                                        <th>{{ __('training.remarks') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                     </tr>
                                 </thead>
@@ -167,7 +167,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value=""{{ __('common.select_unit') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_location').append('<option value="' + value.id + '">' +
                             value
@@ -176,11 +176,11 @@
                     $('#cont_location').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert("{{ __('common.er_fet_loc') }}");
                 }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value=""{{ __('common.select_unit') }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
@@ -192,7 +192,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_unit').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -200,11 +200,11 @@
                     $('#cont_unit').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert("{{ __('common.er_fet_unit') }}");
                 }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
@@ -217,7 +217,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_dept').append('<option value="' + value.id + '">' +
                             value
@@ -226,11 +226,11 @@
                     $('#cont_dept').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
+                    alert("{{ __('common.er_fet_dep') }}");
                 }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });

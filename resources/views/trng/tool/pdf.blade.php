@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title','Toolbox Talk Meeting PDF')
+@section('title', __('training.pdf_toolbox_title'))
 
 <style>
     @page {
@@ -51,7 +51,7 @@
     <table style="width:100%;margin-bottom:20px;">
         <tr>
             <td class="section-header">
-                Toolbox Talk Meeting DETAILS - {{ $hseData->tr_uni_id ?? '-' }}
+                {{ __('training.pdf_toolbox_details_header') }} - {{ $hseData->tr_uni_id ?? '-' }}
             </td>
         </tr>
     </table>
@@ -59,19 +59,19 @@
     {{-- ================= REPORTER DETAILS ================= --}}
     <table class="info-table">
         <tr>
-            <td colspan="4" class="section-header">Reporter Details</td>
+            <td colspan="4" class="section-header">{{ __('training.reporter_details') }}</td>
         </tr>
 
         <tr>
-            <td class="label-cell">Reporter</td>
+            <td class="label-cell">{{ __('training.reporter') }}</td>
             <td class="value-cell">{{ getUsername($hseData->tr_reporter_id) }}</td>
 
-            <td class="label-cell">Designation</td>
+            <td class="label-cell">{{ __('training.designation') }}</td>
             <td class="value-cell">{{getDesignationname( $hseData->tr_reporter_desg_id) }}</td>
         </tr>
 
         <tr>
-            <td class="label-cell">Reported Date & Time</td>
+            <td class="label-cell">{{ __('training.reported_date_time_short') }}</td>
             <td colspan="3">{{ Displaydatetimeformat($hseData->tr_report_datetime) }}</td>
         </tr>
     </table>
@@ -79,71 +79,72 @@
     {{-- ================= OPERATING MANAGEMENT DETAILS ================= --}}
     <table class="info-table">
         <tr>
-            <td colspan="4" class="section-header">Operating Management Details</td>
+            <td colspan="4" class="section-header">{{ __('common.operating_management_details') }}</td>
         </tr>
 
         <tr>
-            <td class="label-cell">Company</td>
+            <td class="label-cell">{{ __('training.company') }}</td>
             <td class="value-cell">{{ getCompanyname($hseData->tr_comp_id ?? '-') }}</td>
 
-            <td class="label-cell">Location</td>
+            <td class="label-cell">{{ __('training.location') }}</td>
             <td class="value-cell">{{ getLocationname($hseData->tr_area_id ?? '-') }}</td>
         </tr>
 
         <tr>
-            <td class="label-cell">Unit</td>
+            <td class="label-cell">{{ __('common.unit') }}</td>
             <td class="value-cell">{{ getUnitname($hseData->tr_unit_id ?? '-') }}</td>
 
-            <td class="label-cell">Department</td>
+            <td class="label-cell">{{ __('training.department') }}</td>
             <td class="value-cell">{{ getDepartment($hseData->tr_dept_id ?? '-') }}</td>
         </tr>
     </table>
 
-    {{-- ================= INDUCTION DETAILS ================= --}}
+    {{-- ================= MEETING DETAILS ================= --}}
     <table class="info-table">
         <tr>
-            <td colspan="4" class="section-header">Meeting Details</td>
+            <td colspan="4" class="section-header">{{ __('training.meeting_details') }}</td>
         </tr>
 
         <tr>
-            <td class="label-cell">Meeting Title</td>
+            <td class="label-cell">{{ __('training.meeting_title') }}</td>
             <td class="value-cell">{{ $hseData->tr_title ?? '-' }}</td>
 
-            <td class="label-cell">Faculty Name</td>
+            <td class="label-cell">{{ __('training.faculty_name') }}</td>
             <td class="value-cell">{{ $hseData->tr_conducted_by ?? '-' }}</td>
         </tr>
 
         <tr>
-            <td class="label-cell">Start Date</td>
+            <td class="label-cell">{{ __('common.start_date') }}</td>
             <td class="value-cell">
                 {{ $hseData->tr_start_date ? Displaydateformat($hseData->tr_start_date) : '-' }}
             </td>
 
-            <td class="label-cell">End Date</td>
+            <td class="label-cell">{{ __('common.end_date') }}</td>
             <td class="value-cell">
                 {{ $hseData->tr_end_date ? Displaydateformat($hseData->tr_end_date) : '-' }}
             </td>
         </tr>
 
         <tr>
-            <td class="label-cell">Start Time</td>
+            <td class="label-cell">{{ __('training.start_time') }}</td>
             <td class="value-cell">{{ $hseData->tr_start_time ?? '-' }}</td>
 
-            <td class="label-cell">End Time</td>
+            <td class="label-cell">{{ __('training.end_time') }}</td>
             <td class="value-cell">{{ $hseData->tr_end_time ?? '-' }}</td>
         </tr>
     </table>
+
     {{-- ================= EMPLOYEE DETAILS ================= --}}
     <table class="info-table">
         <tr>
-            <td colspan="4" class="section-header">Employee Details</td>
+            <td colspan="4" class="section-header">{{ __('common.employee_details') }}</td>
         </tr>
 
         <tr>
-            <td class="label-cell">Employee Name</td>
-            <td class="label-cell">Employee ID</td>
-            <td class="label-cell">Designation</td>
-            <td class="label-cell">Signature</td>
+            <td class="label-cell">{{ __('training.employee_name') }}</td>
+            <td class="label-cell">{{ __('training.employee_id') }}</td>
+            <td class="label-cell">{{ __('training.designation') }}</td>
+            <td class="label-cell">{{ __('training.signature') }}</td>
         </tr>
 
         @if(isset($internalEmployees) && count($internalEmployees) > 0)
@@ -181,7 +182,7 @@
 
         @else
         <tr>
-            <td colspan="4" style="text-align:center;">No Employee Records Found</td>
+            <td colspan="4" style="text-align:center;">{{ __('training.no_employee_records_found') }}</td>
         </tr>
         @endif
     </table>
@@ -190,13 +191,13 @@
     {{-- ================= OTHER EMPLOYEE DETAILS ================= --}}
     <table class="info-table">
         <tr>
-            <td colspan="3" class="section-header">Other Employee Details</td>
+            <td colspan="3" class="section-header">{{ __('training.other_employee_details') }}</td>
         </tr>
 
         <tr>
-            <td class="label-cell">Name</td>
-            <td class="label-cell">Phone Number</td>
-            <td class="label-cell">Remarks</td>
+            <td class="label-cell">{{ __('common.name') }}</td>
+            <td class="label-cell">{{ __('training.phone_number') }}</td>
+            <td class="label-cell">{{ __('common.remarks') }}</td>
         </tr>
 
         @if(isset($otherEmployees) && count($otherEmployees) > 0)
@@ -219,7 +220,7 @@
 
         @else
         <tr>
-            <td colspan="3" style="text-align:center;">No Other Employee Records Found</td>
+            <td colspan="3" style="text-align:center;">{{ __('training.no_other_employees_found') }}</td>
         </tr>
         @endif
     </table>

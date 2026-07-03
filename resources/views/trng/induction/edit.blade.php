@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Induction')
+@section('title', __('training.hse_induction_edit'))
 @section('pageurl', admin_url('trng/hse/list'))
 @section('content')
 <style>
@@ -50,9 +50,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">HSE Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">Induction Edit</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.induction_edit') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -69,7 +69,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title"> HSE Induction Edit</h5>
+                                        <h5 class="card-title">{{ __('training.hse_induction_edit') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/hse/list') }}"></x-button-back>
@@ -85,27 +85,27 @@
 
 
                                         <div class="container-bg">
-                                            <h5>Reporter Details</h5>
+                                            <h5>{{ __('training.reporter_details') }}</h5>
                                         </div>
 
 
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reporter</label>
+                                            <label class="form-label">{{ __('training.reporter') }}</label>
                                             <input type="text" readonly name="tr_reporter" id='tr_reporter'
                                                 class="form-control" value="{{ $username }}">
                                         </div>
 
 
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Reporter ID </label>
+                                            <label class="form-label">{{ __('training.reporter_id') }}</label>
                                             <input type="text" readonly name="tr_reporter_id" id='tr_reporter_id'
                                                 class="form-control" value="{{ $user_id }}">
                                         </div>
 
 
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Role ID </label>
+                                            <label class="form-label">{{ __('training.role_id') }}</label>
                                             <input type="text" readonly name="tr_reporter_role_id"
                                                 id='obs_reporter_id' class="form-control" value="{{ $user->role }}">
                                         </div>
@@ -117,7 +117,7 @@
                                                 class="form-control" value="{{ $Designation }}">
                                         </div>
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Position ID </label>
+                                            <label class="form-label">{{ __('training.position_id') }}</label>
                                             <input type="text" readonly name="user_desgination_id"
                                                 id='user_desgination_id' class="form-control"
                                                 value="{{ $user->designation_id }}">
@@ -125,7 +125,7 @@
 
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reported Date and Time</label>
+                                            <label class="form-label">{{ __('training.reported_date_time') }}</label>
                                             <input type="text" readonly name="tr_report_datetime" id='tr_report_datetime'
                                                 class="form-control"
                                                 value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -135,7 +135,7 @@
 
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg">
-                                            <h5>Operating Management Details</h5>
+                                            <h5>{{ __('training.operating_mgmt_details') }}</h5>
                                         </div>
 
                                         <div class="col-md-4 form-input">
@@ -192,33 +192,33 @@
 
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg">
-                                            <h5>Induction Details</h5>
+                                            <h5>{{ __('training.induction_details') }}</h5>
                                         </div>
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Faculty Name</label>
+                                            <label class="form-label require">{{ __('training.faculty_name') }}</label>
                                             <input
                                                 type="text"
                                                 name="tr_conducted_by"
                                                 id="tr_conducted_by"
                                                 class="form-control"
-                                                placeholder="Enter Faculty Name"
+                                                placeholder="{{ __('training.enter_faculty_name') }}"
                                                 value="{{ old('tr_conducted_by', $hseData->tr_conducted_by) }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Induction Title</label>
+                                            <label class="form-label require">{{ __('training.induction_title') }}</label>
                                             <input type="text"
                                                 name="tr_title"
                                                 id="tr_title"
                                                 class="form-control"
-                                                placeholder="Enter Induction Title"
+                                                placeholder="{{ __('training.enter_induction_title') }}"
 
                                                 value="{{ old('tr_title', $hseData->tr_title) }}">
 
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Start Date</label>
+                                                <label class="form-label require">{{ __('training.start_date') }}</label>
                                                 <input type="date" name="start_date" value="{{ $hseData->tr_start_date ?? '' }}"
 
                                                     id="start_date"
@@ -228,7 +228,7 @@
 
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">End Date</label>
+                                                <label class="form-label require">{{ __('training.end_date') }}</label>
                                                 <input type="date" name="end_date" id="end_date" value="{{ $hseData->tr_end_date ?? '' }}"
                                                     class="form-control end_date">
                                             </div>
@@ -236,7 +236,7 @@
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input clockpicker"
                                                 data-autoclose="true">
-                                                <label class="form-label require">Start Time</label>
+                                                <label class="form-label require">{{ __('training.start_time') }}</label>
                                                 <input type="text" name="start_time" id="start_time"
                                                     value="{{ $hseData->tr_start_time }}"
                                                     class="form-control">
@@ -245,14 +245,14 @@
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input clockpicker"
                                                 data-autoclose="true">
-                                                <label class="form-label require">End Time</label>
+                                                <label class="form-label require">{{ __('training.end_time') }}</label>
                                                 <input type="text" name="end_time" id="end_time"
                                                     value="{{ $hseData->tr_end_time }}"
                                                     class="form-control">
                                             </div>
                                         </div>
                                         <div class="col-md-4 form-input mt-2">
-                                            <label class="form-label require">Venue</label>
+                                            <label class="form-label require">{{ __('training.venue') }}</label>
                                             <input type="text"
                                                 name="tr_venue_desc"
                                                 id="tr_venue_desc"
@@ -265,7 +265,7 @@
 
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg">
-                                            <h5>Employee Details</h5>
+                                            <h5>{{ __('training.employee_details') }}</h5>
                                         </div>
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.unit_name') }}</label>
@@ -303,7 +303,7 @@
                                             value="{{ implode(',', $selectedEmpIds) }}">
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Employee Name</label>
+                                            <label class="form-label require">{{ __('training.employee_name') }}</label>
                                             <select name="tr_emp_ids[]" id="tr_emp_ids" class="form-control select2" multiple>
                                             </select>
 
@@ -519,7 +519,7 @@
                         console.log("Fetched Locations:", data);
                         console.log("Preselected Location ID:", preselectedLocationId);
 
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             console.log("Comparing:", value.id, "with", preselectedLocationId);
                             var selected = (String(value.id).trim() === String(preselectedLocationId).trim()) ? 'selected' : '';
@@ -531,7 +531,7 @@
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
             }
         }
 
@@ -542,7 +542,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedUnitId) ? 'selected' :
                                 '';
@@ -553,7 +553,7 @@
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
             }
         }
 
@@ -566,7 +566,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedDepartmentId) ?
                                 'selected' : '';
@@ -577,7 +577,7 @@
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
             }
         }
     });
@@ -587,7 +587,7 @@
     $.validator.addMethod("imageExtension", function(value, element) {
         if (!element.files || element.files.length === 0) return true;
         return ["image/jpeg", "image/png", "image/jpg"].includes(element.files[0].type);
-    }, "Only JPG, JPEG, and PNG files are allowed.");
+    }, "{{ __('training.val_image_extension') }}");
 
     $.validator.setDefaults({
         ignore: []
@@ -634,16 +634,16 @@
 
             let messages = {
                 cont_company: {
-                    required: "Select Company"
+                    required: "{{ __('training.val_select_company') }}"
                 },
                 cont_location: {
-                    required: "Select Location"
+                    required: "{{ __('training.val_select_location') }}"
                 },
                 cont_unit: {
-                    required: "Select Unit"
+                    required: "{{ __('training.val_select_unit') }}"
                 },
                 cont_dept: {
-                    required: "Select Department"
+                    required: "{{ __('training.val_select_dept') }}"
                 }
             };
 
@@ -703,37 +703,37 @@
 
                 Object.assign(messages, {
                     tr_conducted_by: {
-                        required: "Enter Faculty Name",
-                        minlength: "Minimum 3 characters"
+                        required: "{{ __('training.val_enter_faculty_name') }}",
+                        minlength: "{{ __('training.val_min_3_chars') }}"
 
                     },
                     tr_title: {
-                        required: "Enter Induction Title",
-                        minlength: "Minimum 3 characters"
+                        required: "{{ __('training.val_enter_induction_title') }}",
+                        minlength: "{{ __('training.val_min_3_chars') }}"
 
                     },
                     start_date: {
-                        required: "Select Start Date"
+                        required: "{{ __('training.val_select_start_date') }}"
                     },
                     end_date: {
-                        required: "Select End Date"
+                        required: "{{ __('training.val_select_end_date') }}"
                     },
                     start_time: {
-                        required: "Select Start Time"
+                        required: "{{ __('training.val_select_start_time') }}"
                     },
                     end_time: {
-                        required: "Select End Time",
+                        required: "{{ __('training.val_select_end_time') }}",
                         greaterThanStartTime: "End Date/Time must be greater than Start Date/Time"
                     },
 
                     tr_venue_desc: {
-                        required: "Enter Venue",
-                        minlength: "Minimum 3 characters"
+                        required: "{{ __('training.val_enter_venue') }}",
+                        minlength: "{{ __('training.val_min_3_chars') }}"
 
                     },
-                    "empunit[]": "Select at least one Unit",
-                    "tr_emp_des[]": "Select at least one Designation",
-                    "tr_emp_ids[]": "Select at least one Employee"
+                    "empunit[]": "{{ __('training.val_select_unit_one') }}",
+                    "tr_emp_des[]": "{{ __('training.val_select_designation_one') }}",
+                    "tr_emp_ids[]": "{{ __('training.val_select_employee_one') }}"
 
                 });
             }
@@ -758,7 +758,7 @@
                         required: !isDraft,
                         imageExtension: true,
                         messages: {
-                            required: "Signature Upload is Required"
+                            required: "{{ __('training.val_signature_required') }}"
                         }
                     });
                 });

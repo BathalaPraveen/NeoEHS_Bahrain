@@ -75,17 +75,17 @@ $sdate = $start_date . ' ' . $start_time . ' TO ' . $end_date . ' ' . $end_time;
                     <img src="{{ public_path('assets/pdf-images/logo-img.png') }}" style="width:20%;">
                 </div>
 
-                <h1>Certificate</h1>
-                <h4>OF</h4>
-                <h4>Completion of HSE Induction</h4>
+                <h1>{{ __('training.cert_title') }}</h1>
+                <h4>{{ __('training.cert_of') }}</h4>
+                <h4>{{ __('training.cert_completion') }}</h4>
             </div>
 
             {{-- Body --}}
             <div class="pm-certificate-block">
-                <p style="font-size:20px;">THIS CERTIFICATE IS PROUDLY PRESENTED TO:</p>
+                <p style="font-size:20px;">{{ __('training.cert_presented_to') }}</p>
                 <p class="border-bottom">{{ $empName->employee_name ?? '-' }}</p>
 
-                <p style="font-size:20px; margin-top:30px;">IN RECOGNITION OF HIS/HER COMPLETION OF INDUCTION, THE VISIT ALLOWS ACCESS FROM</p>
+                <p style="font-size:20px; margin-top:30px;">{{ __('training.cert_recognition') }}</p>
                 <p class="border-bottom">{{ $sdate }}</p>
             </div>
 
@@ -93,7 +93,7 @@ $sdate = $start_date . ' ' . $start_time . ' TO ' . $end_date . ' ' . $end_time;
             <div class="pm-certificate-footer" style="text-align:center; margin-top:30px;">
                 <img src="{{ public_path('assets/pdf-images/logo-img.png') }}" style="width:20%;">
                 <p style="font-size:18px; font-weight:bold; margin-top:10px;">
-                    This is a system generated certificate and does not need a signature.
+                    {{ __('training.cert_system_generated') }}
                 </p>
             </div>
         </div>

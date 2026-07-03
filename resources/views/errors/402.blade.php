@@ -1,5 +1,4 @@
 @extends('errors::customerrorlayout')
-
-@section('title', __('Payment Required'))
+@section('title', __('master.payreq'))
 @section('code', '402')
-@section('message', __('Payment Required'))
+@section('message', __('master.payreq'))

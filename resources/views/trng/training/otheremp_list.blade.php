@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
-@section('title', 'Other Employee List')
-@section('pageurl', admin_url('trng/training/otheremp'))
+@section('title', __('training.other_employee_list'))
+@section('pageurl', admin_url('trng/training/list'))
 @section('content')
 
 <div class="main-content app-content">
@@ -13,9 +13,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">HSE Training Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">Other Employee List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_training_management') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.other_employee_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -27,7 +27,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Other Employee List</h5>
+                                <h5 class="card-title">{{ __('training.other_employee_list') }}</h5>
                             </div>
                             <div class="ms-auto">
                                 <x-button-back href="{{ admin_url('trng/training/list') }}"></x-button-back>
@@ -44,11 +44,11 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Training ID</th>
-                                        <th>Employee Name</th>
-                                        <th>Phone Number</th>
-                                        <th>Remarks</th>
-                                        <th>Attendance</th>
+                                        <th>{{ __('training.training_id') }}</th>
+                                        <th>{{ __('training.employee_name') }}</th>
+                                        <th>{{ __('training.phone_number') }}</th>
+                                        <th>{{ __('common.remarks') }}</th>
+                                        <th>{{ __('training.attendance') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
                                 </thead>
@@ -209,10 +209,10 @@ $(document).on('click', '.open-ass-modal', function(e){
             ],
             language: {
                 paginate: {
-                    first: '<i title="{{ __('common.first ') }}" class="fa fa-angle-double-left" aria-hidden="true"></i>',
-                    last: '<i title="{{ __('common.last ') }}" class="fa fa-angle-double-right" aria-hidden="true"></i>',
-                    next: '<i title="{{ __('common.next ') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
-                    previous: '<i title="{{ __('common.previous ') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
+                    first: '<i title="{{ __('common.first') }}" class="fa fa-angle-double-left" aria-hidden="true"></i>',
+                    last: '<i title="{{ __('common.last') }}" class="fa fa-angle-double-right" aria-hidden="true"></i>',
+                    next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
+                    previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                 },
 
                 "info": "{{ __('common.dt_info') }}",

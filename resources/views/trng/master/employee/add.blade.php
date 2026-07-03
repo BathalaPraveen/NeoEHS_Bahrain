@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Employee')
+@section('title', __('training.emp_add'))
 @section('pageurl', admin_url('trng/emp/list'))
 @section('content')
 
@@ -37,10 +37,10 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">Master</li>
-                        <li class="breadcrumb-item" aria-current="page">HSE Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">Add Employee</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.emp_add') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -57,7 +57,7 @@
 
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Add Employee</h5>
+                                        <h5 class="card-title">{{ __('training.emp_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/emp/list') }}"></x-button-back>
@@ -80,9 +80,9 @@
 
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Employee Name</label>
+                                                    <label class="form-label require">{{ __('common.emp_name') }}</label>
                                                     <input type="text" name="employee_name" id="employee_name"
-                                                        class="form-control" placeholder="Enter Employee Name">
+                                                        class="form-control" placeholder="{{ __('common.enter_emp_name') }}">
                                                     <span class="invalid-feedback" id="employee_name_error"></span>
                                                 </div>
                                             </div>
@@ -118,26 +118,26 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-4 form-input d-none">
-                                                <label class="form-label require">Passport / Residency Number</label>
+                                                <label class="form-label require">{{ __('training.passport_residency_number') }}</label>
                                                 <input
                                                     type="text"
                                                     name="passport_number"
                                                     id="passport_number"
                                                     class="form-control"
-                                                    placeholder="Enter Passport / Residency Number">
+                                                    placeholder="{{ __('training.enter_passport_number') }}">
                                             </div>
                                             <div class="col-md-4 form-input d-none">
-                                                <label class="form-label require">Passport / Residency Expiry Date </label>
+                                                <label class="form-label require">{{ __('training.passport_expiry_date_label') }}</label>
                                                 <input
                                                     type="date"
                                                     name="passport_expiry_date"
                                                     id="passport_expiry_date"
                                                     class="form-control"
-                                                    placeholder="Enter Passport Expiry Date">
+                                                    placeholder="{{ __('training.enter_passport_expiry') }}">
                                             </div>
 
                                             <div class="col-md-4 mt-2">
-                                                <label class=" form-label mb-2 require">Upload Signature</label>
+                                                <label class=" form-label mb-2 require">{{ __('training.upload_signature') }}</label>
                                                 <div class="form-group form-input">
                                                     <div class="fileinput fileinput-new"
                                                         data-provides="fileinput">
@@ -150,10 +150,9 @@
                                                         <div style="margin-right: 5px;">
                                                             <span class="btn-file" style="display: inline-block;">
                                                                 <span
-                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                    attachment</span>
+                                                                    class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                 <span
-                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                    class="btn btn-sm btn-warning fileinput-exists">{{ __('training.change') }}</span>
                                                                 <input type="file" name="useeafterfix"
                                                                     class="form-control useeafterfix"
                                                                     accept="image/*"><br>
@@ -227,7 +226,7 @@
             let allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
 
             return allowedTypes.includes(file.type);
-        }, "Please upload a valid image file (PNG, JPEG, JPG)");
+        }, "{{ __('training.val_image_valid_file') }}");
 
 
 
@@ -276,25 +275,25 @@
             },
             messages: {
                 employee_name: {
-                    required: "Employee Name is Required",
-                    minlength: "Minimum 3 Characters are Required",
-                    remote: "Employee already exists for this Unit and Designation"
+                    required: "{{ __('training.val_emp_name_required') }}",
+                    minlength: "{{ __('training.val_min_3_chars_required') }}",
+                    remote: "{{ __('training.val_emp_already_exists') }}"
 
                 },
                 unit_id: {
-                    required: "Select Unit"
+                    required: "{{ __('training.val_select_unit') }}"
                 },
                 desid_id: {
-                    required: "Select Designation"
+                    required: "{{ __('training.val_select_designation') }}"
                 },
                 passport_number: {
-                    required: "Passport Number is Required"
+                    required: "{{ __('training.val_passport_required') }}"
                 },
                 passport_expiry_date: {
-                    required: "Passport Expiry Date is Required"
+                    required: "{{ __('training.val_passport_expiry_required') }}"
                 },
                 useeafterfix: {
-                    required: "Upload Signature"
+                    required: "{{ __('training.upload_signature') }}"
                 }
             },
             highlight: function(element) {

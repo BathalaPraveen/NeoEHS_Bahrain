@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Induction')
+@section('title', __('training.visitor_induction_add_title'))
 @section('pageurl', admin_url('trng/visitor/list'))
 @section('content')
 <style>
@@ -48,9 +48,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">Visitor Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">Add Visitor Induction</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.visitor_induction') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.visitor_induction_add_bc') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -67,7 +67,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Add Visitor Induction</h5>
+                                        <h5 class="card-title">{{ __('training.visitor_induction_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/visitor/list') }}"></x-button-back>
@@ -83,27 +83,27 @@
 
 
                                         <div class="container-bg">
-                                            <h5>Reporter Details</h5>
+                                            <h5>{{ __('training.reporter_details') }}</h5>
                                         </div>
 
 
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reporter</label>
+                                            <label class="form-label">{{ __('training.reporter') }}</label>
                                             <input type="text" readonly name="vst_reporter" id='vst_reporter'
                                                 class="form-control" value="{{ $username }}">
                                         </div>
 
 
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Reporter ID </label>
+                                            <label class="form-label">{{ __('training.reporter_id') }}</label>
                                             <input type="text" readonly name="vst_reporter_id" id='vst_reporter_id'
                                                 class="form-control" value="{{ $user_id }}">
                                         </div>
 
 
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Role ID </label>
+                                            <label class="form-label">{{ __('training.role_id') }}</label>
                                             <input type="text" readonly name="vst_reporter_role_id"
                                                 id='obs_reporter_id' class="form-control" value="{{ $user->role }}">
                                         </div>
@@ -115,7 +115,7 @@
                                                 class="form-control" value="{{ $Designation }}">
                                         </div>
                                         <div class="col-md-4 form-input" style="display:none;">
-                                            <label class="form-label">Position ID </label>
+                                            <label class="form-label">{{ __('training.position_id') }}</label>
                                             <input type="text" readonly name="user_desgination_id"
                                                 id='user_desgination_id' class="form-control"
                                                 value="{{ $user->designation_id }}">
@@ -123,7 +123,7 @@
 
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reported Date and Time</label>
+                                            <label class="form-label">{{ __('training.reported_date_time') }}</label>
                                             <input type="text" readonly name="vst_report_datetime" id='vst_report_datetime'
                                                 class="form-control"
                                                 value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -133,7 +133,7 @@
 
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg">
-                                            <h5>Operating Management Details</h5>
+                                            <h5>{{ __('training.operating_mgmt_details') }}</h5>
                                         </div>
 
                                         <div class="col-md-4 form-input">
@@ -189,44 +189,44 @@
 
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg">
-                                            <h5>Induction Details</h5>
+                                            <h5>{{ __('training.induction_details') }}</h5>
                                         </div>
 
                                         <div class="col-md-12">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Venue Description</label>
+                                                <label class="form-label require">{{ __('training.venue_description') }}</label>
                                                 <textarea
                                                     name="vst_venue_desc"
                                                     id="vst_venue_desc"
                                                     class="form-control"
                                                     rows="3"
-                                                    placeholder="Enter Venue Description"></textarea>
+                                                    placeholder="{{ __('training.enter_venue_description') }}"></textarea>
                                             </div>
                                         </div>
 
                                         <div class="col-md-12">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Induction Description</label>
+                                                <label class="form-label require">{{ __('training.induction_description') }}</label>
                                                 <textarea
                                                     name="vst_induction_desc"
                                                     id="vst_induction_desc"
                                                     class="form-control"
                                                     rows="3"
-                                                    placeholder="Enter Induction Description"></textarea>
+                                                    placeholder="{{ __('training.enter_induction_description') }}"></textarea>
                                             </div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Induction Conducted By</label>
+                                            <label class="form-label require">{{ __('training.induction_conducted_by') }}</label>
                                             <input
                                                 type="text"
                                                 name="vst_conducted_by"
                                                 id="vst_conducted_by"
                                                 class="form-control"
-                                                placeholder="Enter Induction Conducted By">
+                                                placeholder="{{ __('training.enter_induction_conducted_by') }}">
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Start Date</label>
+                                                <label class="form-label require">{{ __('training.start_date') }}</label>
                                                 <input type="date" name="start_date"
                                                     class="form-control start_date">
                                             </div>
@@ -234,7 +234,7 @@
 
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">End Date</label>
+                                                <label class="form-label require">{{ __('training.end_date') }}</label>
                                                 <input type="date" name="end_date"
                                                     class="form-control end_date">
                                             </div>
@@ -242,7 +242,7 @@
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input clockpicker"
                                                 data-autoclose="true">
-                                                <label class="form-label require">Start Time</label>
+                                                <label class="form-label require">{{ __('training.start_time') }}</label>
                                                 <input type="text" name="start_time"
                                                     id="start_time"
                                                     class="form-control">
@@ -251,7 +251,7 @@
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input clockpicker"
                                                 data-autoclose="true">
-                                                <label class="form-label require">End Time</label>
+                                                <label class="form-label require">{{ __('training.end_time') }}</label>
                                                 <input type="text" name="end_time"
                                                     id="end_time"
                                                     class="form-control">
@@ -261,9 +261,9 @@
 
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg p-2 mb-2 d-flex justify-content-between align-items-center">
-                                            <h5 class="mb-0">Visitor Details</h5>
+                                            <h5 class="mb-0">{{ __('training.visitor_details') }}</h5>
                                             <button type="button" class="btn btn-warning btn-sm addPersonInter text-black">
-                                                Add
+                                                {{ __('training.add') }}
                                             </button>
                                         </div>
                                         <div class="container mt-4">
@@ -274,11 +274,11 @@
                                             <table class="table table-bordered align-middle">
                                                 <thead class="table-light">
                                                     <tr>
-                                                        <th style="width:20%">Visitor Name</th>
-                                                        <th style="width:25%">Signature Upload</th>
-                                                        <th style="width:20%">PPE</th>
-                                                        <th style="width:20%">Allowed / Not Allowed</th>
-                                                        <th style="width:5%">Action</th>
+                                                        <th style="width:20%">{{ __('training.visitor_name') }}</th>
+                                                        <th style="width:25%">{{ __('training.signature_upload') }}</th>
+                                                        <th style="width:20%">{{ __('training.ppe') }}</th>
+                                                        <th style="width:20%">{{ __('training.allowed_not_allowed') }}</th>
+                                                        <th style="width:5%">{{ __('common.action') }}</th>
                                                     </tr>
                                                 </thead>
 
@@ -288,7 +288,7 @@
                                                     <tr>
                                                         <td>
                                                             <input type="text" name="vst_name[1]" class="form-control"
-                                                                placeholder="Enter Visitor Name">
+                                                                placeholder="{{ __('training.enter_visitor_name') }}">
                                                         </td>
 
                                                         <td>
@@ -302,10 +302,10 @@
                                                                     <div class="mt-1">
                                                                         <span class="btn-file">
                                                                             <span class="btn btn-sm btn-primary fileinput-new">
-                                                                                Upload Signature
+                                                                                {{ __('training.upload_signature') }}
                                                                             </span>
                                                                             <span class="btn btn-sm btn-warning fileinput-exists">
-                                                                                Change
+                                                                                {{ __('training.change') }}
                                                                             </span>
                                                                             <input type="file"
                                                                                 name="signatureUploaded[1]"
@@ -333,7 +333,7 @@
 
                                                             <div class="remarks d-none mt-2">
                                                                 <textarea name="remarks[1]" class="form-control"
-                                                                    placeholder="Enter Remarks"></textarea>
+                                                                    placeholder="{{ __('training.enter_remarks') }}"></textarea>
                                                             </div>
                                                         </td>
 
@@ -444,7 +444,7 @@
             var end = new
             Date(endDate + "T" + endTime24 + ":00");
             return end.getTime() > start.getTime();
-        }, "End Date/Time must be greater than Start Date/Time");
+        }, "{{ __('training.val_end_time_greater') }}");
 
 
 
@@ -460,7 +460,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_location').append('<option value="' + value.id + '">' +
                             value
@@ -469,11 +469,11 @@
                     $('#cont_location').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert("{{ __('common.er_fet_loc') }}");
                 }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
@@ -485,7 +485,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_unit').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -493,11 +493,11 @@
                     $('#cont_unit').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert("{{ __('common.er_fet_unit') }}");
                 }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
@@ -510,7 +510,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_dept').append('<option value="' + value.id + '">' +
                             value
@@ -519,11 +519,11 @@
                     $('#cont_dept').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
+                    alert("{{ __('common.er_fet_dep') }}");
                 }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });
@@ -577,16 +577,16 @@
 
             let messages = {
                 cont_company: {
-                    required: "Select Company"
+                    required: "{{ __('training.val_select_company') }}"
                 },
                 cont_location: {
-                    required: "Select Location"
+                    required: "{{ __('training.val_select_location') }}"
                 },
                 cont_unit: {
-                    required: "Select Unit"
+                    required: "{{ __('training.val_select_unit') }}"
                 },
                 cont_dept: {
-                    required: "Select Department"
+                    required: "{{ __('training.val_select_dept') }}"
                 }
             };
 
@@ -632,31 +632,31 @@
 
                 Object.assign(messages, {
                     vst_conducted_by: {
-                        required: "Enter Induction Conducted By",
-                        minlength: "Minimum 3 characters"
+                        required: "{{ __('training.val_enter_conducted_by') }}",
+                        minlength: "{{ __('common.validate_min_length') }}"
 
                     },
                     start_date: {
-                        required: "Select Start Date"
+                        required: "{{ __('training.val_select_start_date') }}"
                     },
                     end_date: {
-                        required: "Select End Date"
+                        required: "{{ __('training.val_select_end_date') }}"
                     },
                     start_time: {
-                        required: "Select Start Time"
+                        required: "{{ __('training.val_select_start_time') }}"
                     },
                     end_time: {
-                        required: "Select End Time"
+                        required: "{{ __('training.val_select_end_time') }}"
                     },
                     vst_venue_desc: {
-                        required: "Enter Venue Description",
-                        minlength: "Minimum 3 characters"
+                        required: "{{ __('training.val_enter_venue_desc') }}",
+                        minlength: "{{ __('common.validate_min_length') }}"
 
 
                     },
                     vst_induction_desc: {
-                        required: "Enter Induction Description",
-                        minlength: "Minimum 3 characters",
+                        required: "{{ __('training.val_enter_induction_desc') }}",
+                        minlength: "{{ __('common.validate_min_length') }}",
 
 
                     }
@@ -676,8 +676,8 @@
                             return $.trim(value);
                         },
                         messages: {
-                            required: "Visitor Name is required",
-                            minlength: "Minimum 3 characters"
+                            required: "{{ __('training.val_visitor_name_req') }}",
+                            minlength: "{{ __('common.validate_min_length') }}"
                         }
                     });
                 });
@@ -692,7 +692,7 @@
                         required: !isDraft,
                         imageExtension: true,
                         messages: {
-                            required: "Signature Upload is Required"
+                            required: "{{ __('training.val_signature_req') }}"
                         }
                     });
                 });
@@ -702,7 +702,7 @@
                     $(this).rules("add", {
                         required: true,
                         messages: {
-                            required: "Select PPE"
+                            required: "{{ __('training.val_select_ppe') }}"
                         }
                     });
                 });
@@ -728,7 +728,7 @@
                                 return $.trim(value);
                             },
                             messages: {
-                                required: "Enter Remarks"
+                                required: "{{ __('training.val_enter_remarks') }}"
                             }
                         });
                     }
@@ -766,7 +766,7 @@
             <tr>
                 <td>
                     <input type="text" name="vst_name[${rowCount}]"
-                        class="form-control" placeholder="Enter Visitor Name">
+                        class="form-control" placeholder="{{ __('training.enter_visitor_name') }}">
                 </td>
 
                 <td>
@@ -780,10 +780,10 @@
                             <div class="mt-1">
                                 <span class="btn-file">
                                     <span class="btn btn-sm btn-primary fileinput-new">
-                                        Upload Signature
+                                        {{ __('training.upload_signature') }}
                                     </span>
                                     <span class="btn btn-sm btn-warning fileinput-exists">
-                                        Change
+                                        {{ __('training.change') }}
                                     </span>
                                     <input type="file"
                                         name="signatureUploaded[${rowCount}]"
@@ -812,7 +812,7 @@
                     <div class="remarks d-none mt-2">
                         <textarea name="remarks[${rowCount}]"
                             class="form-control"
-                            placeholder="Enter Remarks"></textarea>
+                            placeholder="{{ __('training.enter_remarks') }}"></textarea>
                     </div>
                 </td>
 
@@ -836,8 +836,8 @@
             if (rowCount <= 1) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Warning',
-                    text: 'At least one visitor is required.',
+                    title: "{{ __('training.swal_warning') }}",
+                    text: "{{ __('training.swal_atleast_one_visitor') }}",
                 });
                 return;
             }

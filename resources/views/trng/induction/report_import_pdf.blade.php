@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'HSE Induction Report PDF')
+@section('title', __('training.pdf_hse_report'))
 @section('pdf')
 <div style="width:100%;">
     <table class="table" style="width:100%;border: 0.5px solid;">
@@ -96,8 +96,8 @@
                         $hours = intdiv($minutes, 60);
                         $mins = $minutes % 60;
 
-                        echo $hours . ' hour(s) ' . $mins . ' minute(s)';
-                        }
+                        echo $hours . ' ' . __('training.pdf_hour') . ' ' .
+                        $mins . ' ' . __('training.pdf_minute'); }
                         }
                         } catch (\Exception $e) {
                         echo '-';

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Toolbox Talk Meeting List')
+@section('title', __('training.toolbox_talk_meeting_list'))
 @section('pageurl', admin_url('trng/tool/list'))
 @section('content')
 
@@ -13,8 +13,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">Toolbox Talk Meeting List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.toolbox_talk_meeting_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -26,7 +26,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Toolbox Talk Meeting List</h5>
+                                <h5 class="card-title">{{ __('training.toolbox_talk_meeting_list') }}</h5>
                             </div>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('trng/tool/add') }}" dataId=""
@@ -43,7 +43,7 @@
                                         <div class="row">
 
                                             <div class="col-md-3 form-input">
-                                                <label class="form-label">Select Company</label>
+                                                <label class="form-label">{{ __('training.select_company') }}</label>
                                                 <select name="cont_company" id="cont_company" class=" form-control select2"
                                                     style="width: 100%">
                                                     <option value="">{{ __('common.select_comp') }}</option>
@@ -104,7 +104,7 @@
                                                 <select name="tr_app_status" id="tr_app_status"
                                                     class="form-control select2" style="width: 100%">
 
-                                                    <option value="">Select Status</option>
+                                                    <option value="">{{ __('training.select_status') }}</option>
 
                                                     @php
                                                     $trng_status_label = config('trng_status_label');
@@ -139,14 +139,14 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Induction ID</th>
+                                        <th>{{ __('training.induction_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
                                         <th>{{ __('common.start_date') }}</th>
                                         <th>{{ __('common.end_date') }}</th>
-                                        <th>Reported Date & Time </th>
+                                        <th>{{ __('training.reported_date_time_short') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -187,7 +187,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('training.val_select_location') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_location').append('<option value="' + value.id + '">' +
                             value
@@ -196,11 +196,11 @@
                     $('#cont_location').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert("{{ __('training.err_fetch_locations') }}");
                 }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value="">{{ __('training.val_select_location') }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
@@ -212,7 +212,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('training.val_select_unit') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_unit').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -220,11 +220,11 @@
                     $('#cont_unit').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert("{{ __('training.err_fetch_unit') }}");
                 }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __('training.val_select_unit') }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
@@ -237,7 +237,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __('training.val_select_dept') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_dept').append('<option value="' + value.id + '">' +
                             value
@@ -246,11 +246,11 @@
                     $('#cont_dept').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
+                    alert("{{ __('training.err_fetch_department') }}");
                 }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __('training.val_select_dept') }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });
@@ -522,19 +522,19 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
- 
+
             $('.end_date').datepicker('setStartDate', e.date);
         });
- 
+
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
- 
+
             $('.start_date').datepicker('setEndDate', e.date);
         });
- 
+
     });
 </script>
 @endpush

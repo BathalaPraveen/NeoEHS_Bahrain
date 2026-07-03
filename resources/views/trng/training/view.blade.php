@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View HSE Training')
+@section('title', __('training.hse_training_view'))
 @section('pageurl', admin_url('trng/training/list'))
 
 @section('style')
@@ -24,9 +24,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">Training Management</li>
-                        <li class="breadcrumb-item">HSE Training</li>
-                        <li class="breadcrumb-item active" aria-current="page">View HSE Training</li>
+                        <li class="breadcrumb-item">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item">{{ __('training.hse_training') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.hse_training_view') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -46,7 +46,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">View HSE Training</h5>
+                                        <h5 class="card-title">{{ __('training.hse_training_view') }}</h5>
                                     </div>
                                     <div class="ms-auto">
 
@@ -62,13 +62,13 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Reporter Details</b>
+                                            <b>{{ __('training.reporter_details') }}</b>
                                         </div>
                                         <div class="card-body p-0">
                                             <table class="table table-bordered mb-0">
                                                 <tbody>
                                                     <tr>
-                                                        <td width="20%"><b>Reporter</b></td>
+                                                        <td width="20%"><b>{{ __('training.reporter') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td width="25%">{{ getUsername($trData->tr_reporter_id) }}</td>
 
@@ -77,7 +77,7 @@
                                                         <td width="25%">{{getDesignationname( $trData->tr_reporter_desg_id) }}</td>
                                                     </tr>
                                                     <tr>
-                                                        <td><b>Reported Date & Time</b></td>
+                                                        <td><b>{{ __('training.reported_date_time_short') }}</b></td>
                                                         <td>:</td>
                                                         <td colspan="4">{{ Displaydatetimeformat($trData->tr_report_datetime) }}</td>
                                                     </tr>
@@ -91,20 +91,20 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Operating Management Details</b>
+                                            <b>{{ __('training.operating_mgmt_details') }}</b>
                                         </div>
 
                                         <div class="card-body p-0">
                                             <table class="table table-bordered mb-0">
                                                 <tbody>
                                                     <tr>
-                                                        <td width="20%"><b class="require">{{ __('common.company_name') }}</b></td>
+                                                        <td width="20%"><b class="">{{ __('common.company_name') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td width="25%">
                                                             {{ getCompanyname($trData->tr_comp_id ?? '-') }}
                                                         </td>
 
-                                                        <td width="20%"><b class="require">{{ __('common.loc_name') }}</b></td>
+                                                        <td width="20%"><b class="">{{ __('common.loc_name') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td width="25%">
                                                             {{ getLocationname($trData->tr_area_id ?? '-') }}
@@ -112,13 +112,13 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b class="require">{{ __('common.unit_name') }}</b></td>
+                                                        <td><b class="">{{ __('common.unit_name') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ getUnitname($trData->tr_unit_id ?? '-') }}
                                                         </td>
 
-                                                        <td><b class="require">{{ __('common.dept_name') }}</b></td>
+                                                        <td><b class="">{{ __('common.dept_name') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ getDepartment($trData->tr_dept_id ?? '-') }}
@@ -135,14 +135,14 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Trainng Details</b>
+                                            <b>{{ __('training.training_details') }}</b>
                                         </div>
 
                                         <div class="card-body p-0">
                                             <table class="table table-bordered mb-0">
                                                 <tbody>
                                                     <tr>
-                                                        <td width="20%"><b>Training Title</b></td>
+                                                        <td width="20%"><b>{{ __('training.training_title') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td colspan="4">
                                                             {{ $trData->tr_title ?? '-' }}
@@ -150,7 +150,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Faculty Name</b></td>
+                                                        <td><b>{{ __('training.faculty_name') }}</b></td>
                                                         <td>:</td>
                                                         <td colspan="4">
                                                             {{ $trData->tr_conducted_by ?? '-' }}
@@ -158,7 +158,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Start Date</b></td>
+                                                        <td><b>{{ __('common.start_date') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ $trData->tr_start_date
@@ -166,7 +166,7 @@
                                                         : '-' }}
                                                         </td>
 
-                                                        <td><b>End Date</b></td>
+                                                        <td><b>{{ __('common.end_date') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ $trData->tr_end_date
@@ -177,12 +177,12 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Start Time</b></td>
+                                                        <td><b>{{ __('training.start_time') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ $trData->tr_start_time ?? '-' }}
                                                         </td>
-                                                        <td><b>End Time</b></td>
+                                                        <td><b>{{ __('training.end_time') }}</b></td>
                                                         <td>:</td>
                                                         <td colspan="4">
                                                             {{ $trData->tr_end_time ?? '-' }}
@@ -199,7 +199,7 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Employee Details</b>
+                                            <b>{{ __('common.employee_details') }}</b>
                                         </div>
 
                                         <div class="card-body p-0">
@@ -207,7 +207,7 @@
                                                 <tbody>
 
                                                     <tr>
-                                                        <td width="20%"><b>Unit</b></td>
+                                                        <td width="20%"><b>{{ __('training.unit') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td>
                                                             {{ !empty($viewUnits) ? implode(', ', $viewUnits) : '-' }}
@@ -215,7 +215,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Designation</b></td>
+                                                        <td><b>{{ __('training.designation') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ !empty($viewDesignations) ? implode(', ', $viewDesignations) : '-' }}
@@ -223,7 +223,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Employees</b></td>
+                                                        <td><b>{{ __('training.employees') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             {{ !empty($viewEmployees) ? implode(', ', $viewEmployees) : '-' }}
@@ -240,7 +240,7 @@
                                     <div class="card p-3">
                                         <div class="card-header m-0"
                                             style="background:#203669;padding:10px;color:#fff;">
-                                            <b>Other Employee Details</b>
+                                            <b>{{ __('training.other_employee_details') }}</b>
                                         </div>
 
                                         <div class="card-body p-0">
@@ -248,7 +248,7 @@
                                                 <tbody>
 
                                                     <tr>
-                                                        <td width="20%"><b>Name</b></td>
+                                                        <td width="20%"><b>{{ __('common.name') }}</b></td>
                                                         <td width="5%">:</td>
                                                         <td>
                                                             @if(isset($otherList) && $otherList->count())
@@ -260,7 +260,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Phone Number</b></td>
+                                                        <td><b>{{ __('training.phone_number') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             @if(isset($otherList) && $otherList->count())
@@ -272,7 +272,7 @@
                                                     </tr>
 
                                                     <tr>
-                                                        <td><b>Remarks</b></td>
+                                                        <td><b>{{ __('common.remarks') }}</b></td>
                                                         <td>:</td>
                                                         <td>
                                                             @if(isset($otherList) && $otherList->count())

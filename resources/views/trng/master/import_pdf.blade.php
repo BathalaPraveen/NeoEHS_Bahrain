@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Question PDF')
+@section('title', __('training.question_pdf'))
 @section('pdf')
 <div style="width:100%;">
     <table class="table" style="width:100%;border: 0.5px solid;">
@@ -23,9 +23,9 @@
                 </td>
                 <td style='padding: 7px;border: 0.5px solid'>
                     @if($value->type == 1)
-                    Visitor
+                    {{ __('training.visitor') }}
                     @else
-                    Employee
+                    {{ __('common.employee') }}
                     @endif
                 </td>
 

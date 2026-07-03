@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assessment Q/A Master')
+@section('title', __('training.assessment_qa_master'))
 @section('pageurl', admin_url('trng/question/list'))
 @section('content')
 
@@ -13,9 +13,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Assessment Q/A</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('training.assessment_qa') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -27,7 +27,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Question List</h5>
+                                    <h5 class="card-title">{{ __('training.question_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                     <x-button-add href="{{ admin_url('trng/question/add') }}" dataId=""
@@ -44,8 +44,8 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Type</th>
-                                            <th>Question</th>
+                                            <th>{{ __('training.type') }}</th>
+                                            <th>{{ __('training.exam_question') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
