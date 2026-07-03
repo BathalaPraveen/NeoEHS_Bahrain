@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Questions')
+@section('title', __('training.question_add'))
 @section('pageurl', admin_url('trng/question/list'))
 @section('content')
 
@@ -27,7 +27,7 @@
                 }
                 return regex.test(value);
             },
-            "Invalid format"
+            "{{ __('training.val_invalid_format') }}"
         );
         $(document).on('click', '#resetform', function() {
             $('#locationadd .select2').val('');
@@ -64,14 +64,14 @@
             },
             messages: {
                 company_id: {
-                    required: "{{ __('Company Name is Required') }}",
+                    required: "{{ __('administration.compname_req') }}",
                 },
                 location_name: {
-                    required: "{{ __('Location Name is Required') }}",
+                    required: "{{ __('administration.location_name_req') }}",
                     minlength: "{{ __('common.validate_min_length') }}",
-                    maxlength: "Maximum Characters should not exceed 20",
-                    pattern: "The first three characters must be alphanumeric.",
-                    remote: "{{ __('Location Name should be unique') }}"
+                    maxlength: "{{ __('training.val_max_20_chars') }}",
+                    pattern: "{{ __('common.first_three_char') }}",
+                    remote: "{{ __('common.loc_name_unique') }}"
                 },
 
             },

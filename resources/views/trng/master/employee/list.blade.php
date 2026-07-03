@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Employee List')
+@section('title', __('training.emp_list'))
 @section('pageurl', admin_url('trng/emp/list'))
 @section('content')
 
@@ -13,10 +13,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                            <li class="breadcrumb-item" aria-current="page">HSE Induction</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Employee List</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('training.emp_list') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -28,7 +28,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Employee List</h5>
+                                    <h5 class="card-title">{{ __('training.emp_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                     <x-button-add href="{{ admin_url('trng/emp/add') }}" dataId=""
@@ -43,8 +43,8 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Name</th>
-                                            <th>Unit</th>
+                                            <th>{{ __('common.name') }}</th>
+                                            <th>{{ __('common.unit') }}</th>
                                             <th>{{ __('common.des_name') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>

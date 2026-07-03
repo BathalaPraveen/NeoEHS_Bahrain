@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'FeedBack Form')
+@section('title', __('training.feedback_details'))
 @section('pageurl', admin_url('trng/training/list'))
 
 @section('style')
@@ -24,9 +24,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">Training Management</li>
-                        <li class="breadcrumb-item">HSE Training</li>
-                        <li class="breadcrumb-item active" aria-current="page">Feedback Details</li>
+                        <li class="breadcrumb-item">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item">{{ __('training.hse_training') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.feedback_details') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -46,7 +46,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Feedback Details</h5>
+                                        <h5 class="card-title">{{ __('training.feedback_details') }}</h5>
                                     </div>
                                     <div class="ms-auto">
 
@@ -63,7 +63,7 @@
                                         <div class="card p-3">
                                             <div class="card-header m-0"
                                                 style="background:#203669;padding:10px;color:#fff;">
-                                                <b>Basic Details</b>
+                                                <b>{{ __('training.basic_details_section') }}</b>
                                             </div>
                                             <input type="hidden" name="fk_tr_ev_id" value="{{$emptrngData->tr_ev_auto_id}}">
                                             <input type="hidden" name="employee_type" value="{{$emptrngData->employee_type}}">
@@ -73,7 +73,7 @@
                                                 <table class="table table-bordered mb-0">
                                                     <tbody>
                                                         <tr>
-                                                            <td width="20%"><b>Reporter</b></td>
+                                                            <td width="20%"><b>{{ __('training.reporter') }}</b></td>
                                                             <td width="5%">:</td>
                                                             <td width="25%">{{ $username }}</td>
 
@@ -83,10 +83,10 @@
                                                         </tr>
 
                                                         <tr>
-                                                            <td><b>Reported Date & Time</b></td>
+                                                            <td><b>{{ __('training.reported_date_time_short') }}</b></td>
                                                             <td>:</td>
                                                             <td>{{ Displaydatetimeformat($currentDateTime) }}</td>
-                                                            <td width="20%"><b>Induction Conducted By</b></td>
+                                                            <td width="20%"><b>{{ __('training.induction_conducted_by') }}</b></td>
                                                             <td width="5%">:</td>
                                                             <td colspan="4">
                                                                 {{ $hseData->tr_conducted_by ?? '-' }}
@@ -122,7 +122,7 @@
 
 
                                                         <tr>
-                                                            <td><b>Start Date</b></td>
+                                                            <td><b>{{ __('common.start_date') }}</b></td>
                                                             <td>:</td>
                                                             <td>
                                                                 {{ $hseData->tr_start_date
@@ -130,7 +130,7 @@
                                                         : '-' }}
                                                             </td>
 
-                                                            <td><b>End Date</b></td>
+                                                            <td><b>{{ __('common.end_date') }}</b></td>
                                                             <td>:</td>
                                                             <td>
                                                                 {{ $hseData->tr_end_date
@@ -141,19 +141,19 @@
                                                         </tr>
 
                                                         <tr>
-                                                            <td><b>Start Time</b></td>
+                                                            <td><b>{{ __('training.start_time') }}</b></td>
                                                             <td>:</td>
                                                             <td>
                                                                 {{ $hseData->tr_start_time ?? '-' }}
                                                             </td>
-                                                            <td><b>End Time</b></td>
+                                                            <td><b>{{ __('training.end_time') }}</b></td>
                                                             <td>:</td>
                                                             <td colspan="4">
                                                                 {{ $hseData->tr_end_time ?? '-' }}
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td><b>Faculty Name</b></td>
+                                                            <td><b>{{ __('training.faculty_name') }}</b></td>
                                                             <td>:</td>
                                                             <td colspan="4">
                                                                 {{ $hseData->tr_venue_desc ?? '-' }}
@@ -173,7 +173,7 @@
                                         <div class="card p-3">
                                             <div class="card-header m-0 text-white"
                                                 style="background:#000;padding:12px 15px;border-radius:4px;">
-                                                <b>FEEDBACK DETAILS</b>
+                                                <b>{{ __('training.feedback_details_caps') }}</b>
                                             </div>
 
                                             <div class="card-body pt-3">
@@ -183,13 +183,13 @@
                                                     <table class="table table-bordered">
                                                         <thead class="table-dark">
                                                             <tr>
-                                                                <th>S.No</th>
-                                                                <th>Feedback Question</th>
-                                                                <th>Strongly Agree</th>
-                                                                <th>Agree</th>
-                                                                <th>Neutral</th>
-                                                                <th>Disagree</th>
-                                                                <th>Strongly Disagree</th>
+                                                                <th>{{ __('training.sno') }}</th>
+                                                                <th>{{ __('training.feedback_question') }}</th>
+                                                                <th>{{ __('training.strongly_agree') }}</th>
+                                                                <th>{{ __('training.agree') }}</th>
+                                                                <th>{{ __('training.neutral') }}</th>
+                                                                <th>{{ __('training.disagree') }}</th>
+                                                                <th>{{ __('training.strongly_disagree') }}</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -216,7 +216,7 @@
                                                             </tr>
                                                             @empty
                                                             <tr>
-                                                                <td colspan="7" class="text-center">No Feedback Questions Available</td>
+                                                                <td colspan="7" class="text-center">{{ __('training.no_feedback_questions') }}</td>
                                                             </tr>
                                                             @endforelse
                                                         </tbody>
@@ -225,8 +225,8 @@
 
                                                 {{-- Overall Rating --}}
                                                 <div class="form-group mt-4">
-                                                    <label class="require"><b>Overall Training Rating</b></label><br>
-                                                    @foreach(['Excellent','Good','Average','Poor','Very Poor'] as $key => $label)
+                                                    <label class="require"><b>{{ __('training.overall_training_rating') }}</b></label><br>
+                                                    @foreach([__('training.rating_excellent'), __('training.rating_good'), __('training.rating_average'), __('training.rating_poor'), __('training.rating_very_poor')] as $key => $label)
                                                     <label class="me-3">
                                                         <input type="radio"
                                                             name="tr_overall_rating"
@@ -241,7 +241,7 @@
 
                                                 {{-- Learnings --}}
                                                 <div class="form-group mt-3">
-                                                    <label class="require"><b>Three main aspects you learned</b></label>
+                                                    <label class="require"><b>{{ __('training.three_main_aspects') }}</b></label>
                                                     <textarea name="tr_learnings_desc"
                                                         class="form-control"
                                                         rows="3"
@@ -251,7 +251,7 @@
 
                                                 {{-- Other Comments --}}
                                                 <div class="form-group mt-3">
-                                                    <label class="require"><b>Other Comments</b></label>
+                                                    <label class="require"><b>{{ __('training.other_comments') }}</b></label>
                                                     <textarea name="other_comments"
                                                         class="form-control"
                                                         rows="3"
@@ -327,13 +327,13 @@
     },
     messages: {
         tr_overall_rating: {
-            required: "Overall Rating is Required"
+            required: "{{ __('training.val_overall_rating_req') }}"
         },
         tr_learnings_desc: {
-            required: "Three main aspects is Required"
+            required: "{{ __('training.val_three_aspects_req') }}"
         },
         other_comments: {
-            required: "Other Comments is Required"
+            required: "{{ __('training.val_other_comments_req') }}"
         }
     },
     errorPlacement: function(error, element) {

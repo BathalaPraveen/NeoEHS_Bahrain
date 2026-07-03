@@ -63,40 +63,40 @@
         <table>
             <thead>
                 <tr>
-                    <th colspan="2">Training Details</th>
+                    <th colspan="2">{{ __('trng.training_details') }}</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Training ID:</strong></td>
+                    <td><strong>{{ __('trng.training_id') }}:</strong></td>
                     <td>{{ $details['tr_uni_id'] }}</td>
                 </tr>
                     <tr>
-                        <td><strong>Reporter Name:</strong></td>
+                        <td><strong>{{ __('common.reporter_name') }}:</strong></td>
                         <td>{{ getUsername($details['tr_reporter_id']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Reporter Designation:</strong></td>
+                        <td><strong>{{ __('common.reporter_dis') }}:</strong></td>
                         <td>{{ getUserdesignation($details['tr_reporter_desg_id']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Reported Date & Time:</strong></td>
+                        <td><strong>{{ __('trng.reported_date_time_short') }}:</strong></td>
                         <td>{{ Displaydatetimeformat($details['tr_report_datetime']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>Company:</strong></td>
+                        <td><strong>{{ __('trng.company') }}:</strong></td>
                         <td>{{ getCompanyname($details['tr_comp_id']) }}</td>
                     </tr>
                 <tr>
-                    <td><strong>Location:</strong></td>
+                    <td><strong>{{ __('trng.location') }}:</strong></td>
                     <td>{{ getLocationname($details['tr_area_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Unit:</strong></td>
+                    <td><strong>{{ __('common.unit') }}:</strong></td>
                     <td>{{ getUnitname($details['tr_unit_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Department:</strong></td>
+                    <td><strong>{{ __('trng.department') }}:</strong></td>
                     <td>{{ getDepartment($details['tr_dept_id']) ?? '' }}</td>
                 </tr>
                 

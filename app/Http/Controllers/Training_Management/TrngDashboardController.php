@@ -85,7 +85,6 @@ class TrngDashboardController extends Controller
                 in_array(ROLE_SUPERADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_ADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_NORMALUSER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
 
@@ -121,7 +120,7 @@ class TrngDashboardController extends Controller
             return response()->json(['inductionCount' => $inductionCount]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function VisitorDisplayCardDashboard(Request $request)
@@ -139,7 +138,7 @@ class TrngDashboardController extends Controller
             return response()->json(['visitorCount' => $visitorCount]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function TrainingDisplayCardDashboard(Request $request)
@@ -158,7 +157,7 @@ class TrngDashboardController extends Controller
             return response()->json(['trainingCount' => $trainingCount]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function ToolDisplayCardDashboard(Request $request)
@@ -177,7 +176,7 @@ class TrngDashboardController extends Controller
             return response()->json(['toolCount' => $toolCount]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function HseAssigneeDisplayCardDashboard(Request $request)
@@ -195,7 +194,7 @@ class TrngDashboardController extends Controller
             return response()->json(['AssigneeCount' => $AssigneeCount]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function VisitorAssigneeDisplayCardDashboard(Request $request)
@@ -213,7 +212,7 @@ class TrngDashboardController extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function TrainingAssigneeDisplayCardDashboard(Request $request)
@@ -231,7 +230,7 @@ class TrngDashboardController extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function ToolAssigneeDisplayCardDashboard(Request $request)
@@ -249,7 +248,7 @@ class TrngDashboardController extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function inductionMonthCount(Request $request)
@@ -283,7 +282,7 @@ class TrngDashboardController extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'HSE Induction',
+                        'name' => __('training.hse_induction'),
                         'data' => $data
                     ]
                 ],
@@ -291,7 +290,7 @@ class TrngDashboardController extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function visitorMonthCount(Request $request)
@@ -324,7 +323,7 @@ class TrngDashboardController extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Visitor Induction',
+                        'name' => __('training.visitor_induction'),
                         'data' => $data
                     ]
                 ],
@@ -332,7 +331,7 @@ class TrngDashboardController extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function trainingMonthCount(Request $request)
@@ -365,7 +364,7 @@ class TrngDashboardController extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'HSE Training',
+                        'name' => __('training.hse_training'),
                         'data' => $data
                     ]
                 ],
@@ -373,7 +372,7 @@ class TrngDashboardController extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
     public function toolMonthCount(Request $request)
@@ -406,7 +405,7 @@ class TrngDashboardController extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Toolbox Talk Meeting',
+                        'name' => __('training.toolbox_talk_meeting_label'),
                         'data' => $data
                     ]
                 ],
@@ -414,7 +413,7 @@ class TrngDashboardController extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('training.swal_something_wrong')], 500);
         }
     }
 
@@ -493,7 +492,7 @@ class TrngDashboardController extends Controller
             report($ex);
 
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('training.swal_something_wrong')
             ], 500);
         }
     }
@@ -569,7 +568,7 @@ class TrngDashboardController extends Controller
             report($ex);
 
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('training.swal_something_wrong')
             ], 500);
         }
     }
@@ -645,7 +644,7 @@ class TrngDashboardController extends Controller
             report($ex);
 
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('training.swal_something_wrong')
             ], 500);
         }
     }
@@ -721,7 +720,7 @@ class TrngDashboardController extends Controller
             report($ex);
 
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('training.swal_something_wrong')
             ], 500);
         }
     }

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'HSE Induction Report')
+@section('title', __('training.hse_report_list'))
 @section('pageurl', admin_url('trng/hse/report_list'))
 @section('content')
 
@@ -13,8 +13,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">HSE Report List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.hse_report_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -26,7 +26,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">HSE Report List</h5>
+                                <h5 class="card-title">{{ __('training.hse_report_list') }}</h5>
                             </div>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
@@ -41,67 +41,45 @@
                                         <div class="row">
 
                                             <div class="col-md-3 form-input">
-                                                <label class="form-label">Select Company</label>
-                                                <select name="cont_company" id="cont_company" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <label class="form-label">{{ __('training.select_company') }}</label>
+                                                <select name="cont_company" id="cont_company" class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __('common.select_comp') }}</option>
                                                     @foreach ($companyList as $company)
-                                                    <option value="{{ encryptId($company->id) }}">
-                                                        {{ $company->company_name }}
-                                                    </option>
+                                                    <option value="{{ encryptId($company->id) }}">{{ $company->company_name }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
 
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.loc_name') }}</label>
-                                                <select name="cont_location" id="cont_location" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <select name="cont_location" id="cont_location" class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __('common.select_loc') }}</option>
-
                                                 </select>
                                             </div>
-
-
 
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.unit_name') }}</label>
-                                                <select name="cont_unit" id="cont_unit" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <select name="cont_unit" id="cont_unit" class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __('common.select_unit') }}</option>
-
                                                 </select>
                                             </div>
 
-
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.dept_name') }}</label>
-                                                <select name="cont_dept" id="cont_dept" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <select name="cont_dept" id="cont_dept" class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __('common.select_dept') }}</option>
-
                                                 </select>
                                             </div>
 
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
-                                                <input type="text" name="start_date" id="start_date"
-                                                    class="form-control start_date">
+                                                <input type="text" name="start_date" id="start_date" class="form-control start_date">
                                             </div>
-
 
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.end_date') }}</label>
-                                                <input type="text" name="end_date" id="end_date"
-                                                    class="form-control end_date">
+                                                <input type="text" name="end_date" id="end_date" class="form-control end_date">
                                             </div>
-
-                                          
-
-                                           
-
 
                                             <div class="col-md-12 mt-2">
                                                 <x-button-search class="me-2"></x-button-search>
@@ -121,14 +99,14 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Induction ID</th>
+                                        <th>{{ __('training.induction_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Start Date & Time</th>
-                                        <th>End Date & Time</th>
-                                        <th>Total Hours</th>
+                                        <th>{{ __('training.start_date_time') }}</th>
+                                        <th>{{ __('training.end_date_time') }}</th>
+                                        <th>{{ __('training.total_hours') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -142,7 +120,6 @@
     </div>
 </div>
 
-
 @stop
 @push('script')
 <script type="text/javascript">
@@ -150,124 +127,87 @@
         var firstTh = $('.datatable-list thead th:first');
         firstTh.removeClass('sorting_asc');
     });
-    $('#start_date').datepicker({
-        autoclose: true,
-        format: 'dd-mm-yyyy',
-        todayHighlight: true
-    });
 
-    $('#end_date').datepicker({
-        autoclose: true,
-        format: 'dd-mm-yyyy',
-        todayHighlight: true
-    });
+    $('#start_date').datepicker({ autoclose: true, format: 'dd-mm-yyyy', todayHighlight: true });
+    $('#end_date').datepicker({ autoclose: true, format: 'dd-mm-yyyy', todayHighlight: true });
+
     $(document).on('change', '#cont_company', function() {
         var companyId = $(this).val();
         if (companyId) {
             $.ajax({
                 url: "{{ admin_url('location/ajax-list') }}/" + companyId + "/0",
-                type: 'GET',
-                dataType: 'json',
+                type: 'GET', dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                     $.each(data, function(key, value) {
-                        $('#cont_location').append('<option value="' + value.id + '">' +
-                            value
-                            .name + '</option>');
+                        $('#cont_location').append('<option value="' + value.id + '">' + value.name + '</option>');
                     });
                     $('#cont_location').trigger('change.');
                 },
-                error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
-                }
+                error: function() { alert("{{ __('common.er_fet_loc') }}"); }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
+
     $(document).on('change', '#cont_location', function() {
         var locationId = $(this).val();
         if (locationId) {
             $.ajax({
                 url: "{{ admin_url('unit/ajax-list') }}/" + locationId + "/0",
-                type: 'GET',
-                dataType: 'json',
+                type: 'GET', dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     $.each(data, function(key, value) {
-                        $('#cont_unit').append('<option value="' + value.id + '">' + value
-                            .name + '</option>');
+                        $('#cont_unit').append('<option value="' + value.id + '">' + value.name + '</option>');
                     });
                     $('#cont_unit').trigger('change.');
                 },
-                error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
-                }
+                error: function() { alert("{{ __('common.er_fet_unit') }}"); }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
+
     $(document).on('change', '#cont_unit', function() {
         var departmentId = $(this).val();
         if (departmentId) {
             $.ajax({
                 url: "{{ admin_url('department/ajax-list') }}/" + departmentId + "/0",
-                type: 'GET',
-                dataType: 'json',
+                type: 'GET', dataType: 'json',
                 success: function(data) {
-                    $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     $.each(data, function(key, value) {
-                        $('#cont_dept').append('<option value="' + value.id + '">' +
-                            value
-                            .name + '</option>');
+                        $('#cont_dept').append('<option value="' + value.id + '">' + value.name + '</option>');
                     });
                     $('#cont_dept').trigger('change.');
                 },
-                error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
-                }
+                error: function() { alert("{{ __('common.er_fet_dep') }}"); }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });
+
     $(function() {
-        /* Datatable */
         var table = $('.datatable-list').DataTable({
-            autoWidth: false,
-            responsive: true,
-            processing: false,
-            serverSide: true,
-            searching: true,
-            ordering: true,
-            stateSave: true,
+            autoWidth: false, responsive: true, processing: false,
+            serverSide: true, searching: true, ordering: true, stateSave: true,
             dom: 'Bfrtip',
             layout: {
-                top2Start: 'buttons',
-                top2End: {
-                    search: {
-                        placeholder: ''
-                    }
-                },
-                topStart: '',
-                topEnd: '',
-                bottomStart: '',
-                bottomEnd: '',
-                bottom2Start: 'info',
-                bottom2End: 'paging'
+                top2Start: 'buttons', top2End: { search: { placeholder: '' } },
+                topStart: '', topEnd: '', bottomStart: '', bottomEnd: '',
+                bottom2Start: 'info', bottom2End: 'paging'
             },
             ajax: {
                 url: "{{ admin_url('trng/hse/report_list') }}",
                 type: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
-                        .attr('content')
-                },
+                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 data: function(d) {
                     d.cont_company = $('#cont_company').val();
                     d.cont_location = $('#cont_location').val();
@@ -275,56 +215,20 @@
                     d.cont_dept = $('#cont_dept').val();
                     d.start_date = $('#start_date').val();
                     d.end_date = $('#end_date').val();
-                  
                 }
             },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: true,
-                },
-                {
-                    data: 'tr_uni_id',
-                    name: 'tr_uni_id',
-                },
-                {
-                    data: 'company_name',
-                    name: 'company_name',
-                },
-                {
-                    data: 'location_name',
-                    name: 'location_name',
-                },
-                {
-                    data: 'unit_name',
-                    name: 'unit_name',
-                },
-                {
-                    data: 'department_name',
-                    name: 'department_name',
-                },
-                
-                {
-                    data: 'tr_start_datetime',
-                    name: 'tr_start_datetime',
-                },
-                {
-                    data: 'tr_end_datetime',
-                    name: 'tr_end_datetime',
-                },
-                {
-                    data: 'total_hours',
-                    name: 'total_hours',
-                },
-                {
-                    data: 'status',
-                    name: 'status',
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                },
+            columns: [
+                { data: 'DT_RowIndex', orderable: false, searchable: true },
+                { data: 'tr_uni_id', name: 'tr_uni_id' },
+                { data: 'company_name', name: 'company_name' },
+                { data: 'location_name', name: 'location_name' },
+                { data: 'unit_name', name: 'unit_name' },
+                { data: 'department_name', name: 'department_name' },
+                { data: 'tr_start_datetime', name: 'tr_start_datetime' },
+                { data: 'tr_end_datetime', name: 'tr_end_datetime' },
+                { data: 'total_hours', name: 'total_hours' },
+                { data: 'status', name: 'status' },
+                { data: 'action', name: 'action', orderable: false }
             ],
             language: {
                 paginate: {
@@ -333,44 +237,37 @@
                     next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                     previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                 },
-
                 "info": "{{ __('common.dt_info') }}",
                 "infoEmpty": "{{ __('common.dt_infoEmpty') }}",
                 "infoFiltered": "{{ __('common.dt_infoFiltered') }}",
             },
-            aLengthMenu: [
-                [10, 25, 50, 100],
-                [10, 25, 50, 100]
-            ],
-            buttons: [{
+            aLengthMenu: [[10, 25, 50, 100], [10, 25, 50, 100]],
+            buttons: [
+                {
                     extend: 'collection',
-                    text: "{{ __('common.export')}}",
-                    buttons: [{
+                    text: "{{ __('common.export') }}",
+                    buttons: [
+                        {
                             extend: 'pdf',
                             text: "{{ __('common.pdf') }}",
                             action: function(e, dt, button, config) {
                                 var searchValue = $('#datatable-list_filter input').val();
                                 cont_company = $('#cont_company').val();
-                                     cont_location = $('#cont_location').val();
+                                cont_location = $('#cont_location').val();
                                 cont_unit = $('#cont_unit').val();
                                 cont_dept = $('#cont_dept').val();
-                              
                                 start_date = $('#start_date').val();
                                 end_date = $('#end_date').val();
-                              
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
-                                window.location.href =
-                                    "{{ admin_url('trng/hse/report/export/pdf') }}" +
+                                window.location.href = "{{ admin_url('trng/hse/report/export/pdf') }}" +
                                     '?search=' + searchValue +
-                                     '&cont_company=' + cont_company +
+                                    '&cont_company=' + cont_company +
                                     '&cont_location=' + cont_location +
                                     '&cont_unit=' + cont_unit +
                                     '&cont_dept=' + cont_dept +
                                     '&start_date=' + start_date +
-                                    '&end_date=' + end_date ;
-                                   
-
+                                    '&end_date=' + end_date;
                             }
                         },
                         {
@@ -378,104 +275,45 @@
                             text: "{{ __('common.excel') }}",
                             action: function(e, dt, button, config) {
                                 var searchValue = $('#datatable-list_filter input').val();
-                                  cont_company = $('#cont_company').val();
+                                cont_company = $('#cont_company').val();
                                 cont_location = $('#cont_location').val();
                                 cont_unit = $('#cont_unit').val();
                                 cont_dept = $('#cont_dept').val();
-                              
                                 start_date = $('#start_date').val();
                                 end_date = $('#end_date').val();
-                               
-
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
-                                window.location.href =
-                                    "{{ admin_url('trng/hse/report/export/excel') }}" +
+                                window.location.href = "{{ admin_url('trng/hse/report/export/excel') }}" +
                                     '?search=' + searchValue +
-                                     '&cont_company=' + cont_company +
+                                    '&cont_company=' + cont_company +
                                     '&cont_location=' + cont_location +
                                     '&cont_unit=' + cont_unit +
                                     '&cont_dept=' + cont_dept +
                                     '&start_date=' + start_date +
-                                    '&end_date=' + end_date ;
-                                    
+                                    '&end_date=' + end_date;
                             }
-                        },
+                        }
                     ]
                 },
-                {
-                    "extend": 'pageLength',
-                    "text": "{{ __('common.show') }} 10 {{ __('common.records') }}"
-                }
+                { "extend": 'pageLength', "text": "{{ __('common.show') }} 10 {{ __('common.records') }}" }
             ],
-
         });
 
         table.on('length.dt', function(e, settings, len) {
             var text = "{{ __('common.show') }} " + len + " {{ __('common.records') }}";
             $('.buttons-page-length').find('span').text(text);
         });
-        $(document).on('click', '#searchform', function() {
-            table.draw();
-        });
-       $(document).on('click', '#resetform', function () {
 
+        $(document).on('click', '#searchform', function() { table.draw(); });
+
+        $(document).on('click', '#resetform', function() {
             $('#formsearch')[0].reset();
-
             $('.select2').val(null).trigger('change');
-
             $('#start_date').datepicker('update', '');
             $('#end_date').datepicker('update', '');
-
             table.draw();
         });
         
-
-        $(document).on('click', '.recordDelete', function() {
-    var id = $(this).data('id');
-    var login_id = $(this).data('login_id');
-
-    Swal.fire({
-        title: "Are you sure?",
-        text: "You want to delete",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Yes",
-        cancelButtonText: "No"
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // First, make the AJAX request
-            $.ajax({
-                url: "{{ admin_url('trng/hse/delete') }}",
-                type: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                data: {
-                    id: id,
-                    login_id: login_id
-                },
-                success: function(response) {
-                    // Now show the success alert
-                    Swal.fire({
-                        title: "Success",
-                        text: "HSE Induction has been deleted successfully",
-                        icon: "success",
-                        confirmButtonText: "OK",
-                        allowOutsideClick: false,
-                        allowEscapeKey: false
-                    }).then(() => {
-                        table.draw(); // refresh your table
-                    });
-                },
-                error: function(xhr) {
-                    Swal.fire("Error", xhr.responseJSON?.msg || "Something went wrong", "error");
-                }
-            });
-        }
-    });
-});
-
     });
 </script>
 @endpush

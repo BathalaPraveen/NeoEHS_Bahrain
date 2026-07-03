@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Employee')
+@section('title', __('training.emp_edit'))
 @section('pageurl', admin_url('trng/emp/list'))
 @section('content')
 
@@ -37,10 +37,10 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">Master</li>
-                        <li class="breadcrumb-item" aria-current="page">HSE Induction</li>
-                        <li class="breadcrumb-item active" aria-current="page">Edit Employee</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.emp_edit') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -57,7 +57,7 @@
 
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Edit Employee</h5>
+                                        <h5 class="card-title">{{ __('training.emp_edit') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/emp/list') }}"></x-button-back>
@@ -78,7 +78,7 @@
                                         <div class="row mt-3 ms-3">
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Employee Name</label>
+                                                    <label class="form-label require">{{ __('common.emp_name') }}</label>
                                                     <input type="text"
                                                         name="employee_name"
                                                         class="form-control"
@@ -93,7 +93,7 @@
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.unit_name') }}</label>
                                                     <select name="unit_id" class="form-control select2" id="unit_id">
-                                                        <option value="">Select Unit</option>
+                                                        <option value="">{{ __('training.val_select_unit') }}</option>
                                                         @foreach ($unitList as $unit)
                                                         <option value="{{ encryptId($unit->id) }}"
                                                             {{ $empData->unit == $unit->id ? 'selected' : '' }}>
@@ -108,7 +108,7 @@
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.des_name') }}</label>
                                                     <select name="desid_id" class="form-control select2" id="desid_id">
-                                                        <option value="">Select Designation</option>
+                                                        <option value="">{{ __('training.val_select_designation') }}</option>
                                                         @foreach ($desigList as $des)
                                                         <option value="{{ encryptId($des->id) }}"
                                                             {{ $empData->designation == $des->id ? 'selected' : '' }}>
@@ -121,7 +121,7 @@
                                             </div>
 
                                             <div class="col-md-4 mt-2">
-                                                <label class=" form-label mb-2 require">Upload Signature</label>
+                                                <label class=" form-label mb-2 require">{{ __('training.upload_signature') }}</label>
                                                 <div class="form-group form-input">
                                                     <div class="fileinput fileinput-new"
                                                         data-provides="fileinput">
@@ -135,10 +135,9 @@
                                                         <div style="margin-right: 5px;">
                                                             <span class="btn-file" style="display: inline-block;">
                                                                 <span
-                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                    attachment</span>
+                                                                    class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                 <span
-                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                    class="btn btn-sm btn-warning fileinput-exists">{{ __('training.change') }}</span>
                                                                 <input type="file" name="useeafterfix"
                                                                     class="form-control useeafterfix"
                                                                     accept="image/*"><br>
@@ -212,7 +211,7 @@
             let allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
 
             return allowedTypes.includes(file.type);
-        }, "Please upload a valid image file (PNG, JPEG, JPG)");
+        }, "{{ __('training.val_image_valid_file') }}");
 
 
 
@@ -253,19 +252,19 @@
             },
             messages: {
                 employee_name: {
-                    required: "Employee Name is Required",
-                    minlength: "Minimum 3 Characters are Required",
-                    remote: "Employee already exists for this Unit and Designation"
+                    required: "{{ __('training.val_emp_name_required') }}",
+                    minlength: "{{ __('training.val_min_3_chars_required') }}",
+                    remote: "{{ __('training.val_emp_already_exists') }}"
 
                 },
                 unit_id: {
-                    required: "Select Unit"
+                    required: "{{ __('training.val_select_unit') }}"
                 },
                 desid_id: {
-                    required: "Select Designation"
+                    required: "{{ __('training.val_select_designation') }}"
                 },
                 useeafterfix: {
-                    required: "Upload Signature"
+                    required: "{{ __('training.upload_signature') }}"
                 }
             },
             highlight: function(element) {

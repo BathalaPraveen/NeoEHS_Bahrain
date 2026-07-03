@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'HSE Training PDF')
+@section('title', __('training.pdf_hse_training'))
 @section('pdf')
 <div style="width:100%;">
     <table class="table" style="width:100%;border: 0.5px solid;">

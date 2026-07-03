@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assignee List')
+@section('title', __('training.assignee_list'))
 @section('pageurl', admin_url('trng/hse/assignlist'))
 @section('content')
 
@@ -13,9 +13,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">HSE Induction Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">Assignee List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction_management') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.assignee_list') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -27,7 +27,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Assignee List</h5>
+                                <h5 class="card-title">{{ __('training.assignee_list') }}</h5>
                             </div>
                             <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/hse/list') }}"></x-button-back>
@@ -43,12 +43,12 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Induction ID</th>
-                                        <th>Employee Name</th>
+                                        <th>{{ __('training.induction_id') }}</th>
+                                        <th>{{ __('training.employee_name') }}</th>
                                         <!-- <th>Passport Number</th> -->
-                                        <th>Unit</th>
-                                        <th>Designation</th>
-                                        <th>Attendance</th>
+                                        <th>{{ __('training.unit') }}</th>
+                                        <th>{{ __('training.designation') }}</th>
+                                        <th>{{ __('training.attendance') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                     </tr>
                                 </thead>

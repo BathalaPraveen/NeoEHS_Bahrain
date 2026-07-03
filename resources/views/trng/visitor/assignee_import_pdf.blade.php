@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Visitor PDF')
+@section('title', __('training.pdf_visitor_title'))
 @section('pdf')
 <div style="width:100%;">
     <table class="table" style="width:100%;border: 0.5px solid;">
@@ -44,7 +44,7 @@
                 </td>
 
                 <td style='padding: 7px;border: 0.5px solid;text-align:center'>
-                    {{ $value->is_allowed == 1 ? 'Allowed' : 'Not Allowed' }}
+                    {{ $value->is_allowed == 1 ? __('training.pdf_allowed') : __('training.pdf_not_allowed') }}
                 </td>
                  <td style='padding: 7px;border: 0.5px solid'>
                     {{  ($value->remarks) }}

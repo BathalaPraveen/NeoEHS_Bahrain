@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', ' ToolBox Talk Meeting PDF')
+@section('title', ' ' . __('training.pdf_toolbox_title'))
 @section('pdf')
 <div style="width:100%;">
     <table class="table" style="width:100%;border: 0.5px solid;">
@@ -50,9 +50,9 @@
                     @endphp
 
                     @if($attendance_method == 1)
-                    {{ $attendance_status == 1 ? 'Present' : 'Absent' }}
+                    {{ $attendance_status == 1 ? __('training.present') : __('training.absent') }}
                     @else
-                    Pending
+                    {{ __('training.pending') }}
                     @endif
                 </td>
 

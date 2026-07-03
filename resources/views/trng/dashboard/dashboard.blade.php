@@ -59,8 +59,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item " aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">Training Management Dashboard</li>
+                        <li class="breadcrumb-item " aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.training_management_dashboard') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -70,7 +70,7 @@
         <div class="card mainCard border-top border-0 border-4 border-primary">
             <div class="card-header">
                 <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                    <h5 class="card-title mb-0">Training Management Dashboard</h5>
+                    <h5 class="card-title mb-0">{{ __('training.learning_training_dashboard') }}</h5>
 
                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                 </div>
@@ -83,10 +83,10 @@
                         <div class="col-md-12">
                             <div class="row location-group-data">
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="company_id" class="form-label "> Name</label>
+                                    <label for="company_id" class="form-label ">{{ __('common.name') }}</label>
                                     <select name="company_id" id="company_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Company Name</option>
+                                        <option value="">{{ __('common.select_comp') }}</option>
                                         @foreach ($companyList as $company)
                                         <option value="{{ encryptId($company->id) }}">
                                             {{ $company->company_name }}
@@ -95,24 +95,24 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="location_id" class="form-label ">Location Name </label>
+                                    <label for="location_id" class="form-label ">{{ __('common.loc_name') }} </label>
                                     <select name="location_id" id="location_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Location Name</option>
+                                        <option value="">{{ __('common.select_loc') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="unit_id" class="form-label ">Unit Name </label>
+                                    <label for="unit_id" class="form-label ">{{ __('common.unit_name') }} </label>
                                     <select name="unit_id" id="unit_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Unit Name</option>
+                                        <option value="">{{ __('common.select_unit') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="department_id" class="form-label ">Department Name </label>
+                                    <label for="department_id" class="form-label ">{{ __('common.dept_name') }} </label>
                                     <select name="department_id" id="department_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Department Name</option>
+                                        <option value="">{{ __('common.select_dept') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
@@ -132,7 +132,7 @@
 
                                 <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                     <button type="submit" class="btn search-btn" id="searchBtn">
-                                        Search
+                                        {{ __('common.search') }}
                                     </button>
                                     <x-button-reset class="ms-1"></x-button-reset>
                                 </div>
@@ -155,12 +155,12 @@
                                         <div class="flex-grow-1">
                                             <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                 <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                    Total HSE Induction Total
+                                                    {{ __('training.total_hse_induction_card') }}
                                                 </p>
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="induction_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                     class="text-success font-14" id="induc_closure">0.00</span>%
                                             </p>
                                         </div>
@@ -179,12 +179,12 @@
                                         <div class="flex-grow-1">
                                             <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                 <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                    Total Visitor Induction
+                                                    {{ __('training.total_visitor_induction_card') }}
                                                 </p>
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="vst_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                     class="text-success font-14" id="vst_closer">0.00</span>%
                                             </p>
                                         </div>
@@ -203,12 +203,12 @@
                                         <div class="flex-grow-1">
                                             <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                 <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                    Total HSE Training
+                                                    {{ __('training.total_hse_training_card') }}
                                                 </p>
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="trng_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                     class="text-success font-14" id="trng_closer">0.00</span>%
                                             </p>
                                         </div>
@@ -227,12 +227,12 @@
                                         <div class="flex-grow-1">
                                             <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                 <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                    Total Toolbox Talk Meeting
+                                                    {{ __('training.total_toolbox_talk_card') }}
                                                 </p>
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="tool_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                     class="text-success font-14" id="tool_closer">0.00</span>%
                                             </p>
                                         </div>
@@ -253,12 +253,12 @@
                                         <div class="flex-grow-1">
                                             <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                 <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                    Total HSE Induction Assignee
+                                                    {{ __('training.total_hse_induction_assignee_card') }}
                                                 </p>
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="hse_assignee_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                     class="text-success font-14" id="hse_assignee_closer">0.00</span>%
                                             </p>
                                         </div>
@@ -277,12 +277,12 @@
                                         <div class="flex-grow-1">
                                             <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                 <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                    Total Visitor Assignee
+                                                    {{ __('training.total_visitor_assignee_card') }}
                                                 </p>
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="vst_assignee_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                     class="text-success font-14" id="vst_assignee_closer">0.00</span>%
                                             </p>
                                         </div>
@@ -301,12 +301,12 @@
                                         <div class="flex-grow-1">
                                             <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                 <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                    Total HSE Training Assignee
+                                                    {{ __('training.total_hse_training_assignee_card') }}
                                                 </p>
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="trng_assignee_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                     class="text-success font-14" id="trng_assignee_closer">0.00</span>%
                                             </p>
                                         </div>
@@ -325,12 +325,12 @@
                                         <div class="flex-grow-1">
                                             <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                 <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                    Total Toolbox Talk Assignee
+                                                    {{ __('training.total_toolbox_talk_assignee_card') }}
                                                 </p>
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="tool_assignee_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                     class="text-success font-14" id="tool_assignee_closer">0.00</span>%
                                             </p>
                                         </div>
@@ -353,7 +353,7 @@
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">HSE Induction Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('training.hse_induction_report_months') }}</h5>
                     </div>
                     <div class="card-body" id="inductionChart"></div>
                 </div>
@@ -362,7 +362,7 @@
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">HSE Induction - Based on Status</h5>
+                        <h5 class="card-title">{{ __('training.hse_induction_report_status') }}</h5>
                     </div>
                     <div class="card-body" id="hseStatus"></div>
                 </div>
@@ -372,7 +372,7 @@
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Visitor Induction Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('training.visitor_induction_report_months') }}</h5>
                     </div>
                     <div class="card-body" id="Visitorchart"></div>
                 </div>
@@ -381,7 +381,7 @@
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Visitor Induction - Based on Status</h5>
+                        <h5 class="card-title">{{ __('training.visitor_induction_report_status') }}</h5>
                     </div>
                     <div class="card-body" id="visitorStatus"></div>
                 </div>
@@ -391,7 +391,7 @@
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">HSE Training Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('training.hse_training_report_months') }}</h5>
                     </div>
                     <div class="card-body" id="trainingchart"></div>
                 </div>
@@ -400,7 +400,7 @@
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">HSE Training - Based on Status</h5>
+                        <h5 class="card-title">{{ __('training.hse_training_report_status') }}</h5>
                     </div>
                     <div class="card-body" id="trainingstatus"></div>
                 </div>
@@ -411,7 +411,7 @@
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Toolbox Talk Meeting Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('training.toolbox_talk_report_months') }}</h5>
                     </div>
                     <div class="card-body" id="toolchart"></div>
                 </div>
@@ -420,7 +420,7 @@
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Toolbox Talk Meeting - Based on Status</h5>
+                        <h5 class="card-title">{{ __('training.toolbox_talk_report_status') }}</h5>
                     </div>
                     <div class="card-body" id="toolstatus"></div>
                 </div>
@@ -431,7 +431,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Training Calendar</h5>
+                        <h5 class="card-title">{{ __('training.training_calendar') }}</h5>
                     </div>
                     <div class="card-body" id="trainingCalender"></div>
                 </div>
@@ -844,7 +844,7 @@
                 ) {
                     $('#inductionChart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -918,7 +918,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "HSE Induction"
+                                formatter: val => val + "{{ __('training.hse_induction') }}"
                             }
                         }
                     }
@@ -928,7 +928,7 @@
             },
             error: function(xhr, status, error) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#inductionChart').html("<div class='no-data'>Failed to load data</div>");
+                $('#inductionChart').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -974,7 +974,7 @@
 
                     $('#hseStatus').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -1045,7 +1045,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Hse Induction(s)"
+                                formatter: val => val + "{{ __('training.hse_induction_suffix') }}"
                             }
                         }
                     }
@@ -1055,7 +1055,7 @@
             },
             error: function(xhr) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#hseStatus').html("<div class='no-data'>Failed to load data</div>");
+                $('#hseStatus').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -1092,7 +1092,7 @@
                 ) {
                     $('#Visitorchart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -1165,7 +1165,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Visitor Induction"
+                                formatter: val => val + "{{ __('training.visitor_induction') }}"
                             }
                         }
                     }
@@ -1175,7 +1175,7 @@
             },
             error: function(xhr, status, error) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#Visitorchart').html("<div class='no-data'>Failed to load data</div>");
+                $('#Visitorchart').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -1221,7 +1221,7 @@
 
                     $('#visitorStatus').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -1300,7 +1300,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Visitor Induction(s)"
+                                formatter: val => val + "{{ __('training.visitor_induction_suffix') }}"
                             }
                         }
                     }
@@ -1310,7 +1310,7 @@
             },
             error: function(xhr) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#hseStatus').html("<div class='no-data'>Failed to load data</div>");
+                $('#hseStatus').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -1348,7 +1348,7 @@
                 ) {
                     $('#trainingchart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -1422,7 +1422,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "HSE Training"
+                                formatter: val => val + "{{ __('training.hse_training') }}"
                             }
                         }
                     }
@@ -1432,7 +1432,7 @@
             },
             error: function(xhr, status, error) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#trainingchart').html("<div class='no-data'>Failed to load data</div>");
+                $('#trainingchart').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -1469,7 +1469,7 @@
                 ) {
                     $('#toolchart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -1543,7 +1543,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Toolbox Talk Meeting"
+                                formatter: val => val + "{{ __('training.toolbox_talk_meeting_label') }}"
                             }
                         }
                     }
@@ -1553,7 +1553,7 @@
             },
             error: function(xhr, status, error) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#toolchart').html("<div class='no-data'>Failed to load data</div>");
+                $('#toolchart').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -1599,7 +1599,7 @@
 
                     $('#trainingstatus').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -1678,7 +1678,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Hse Training(s)"
+                                formatter: val => val + "{{ __('training.hse_training_suffix') }}"
                             }
                         }
                     }
@@ -1688,7 +1688,7 @@
             },
             error: function(xhr) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#trainingstatus').html("<div class='no-data'>Failed to load data</div>");
+                $('#trainingstatus').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -1734,7 +1734,7 @@
 
                     $('#toolstatus').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -1813,7 +1813,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Toolbox Talk Meetings(s)"
+                                formatter: val => val + "{{ __('training.toolbox_talk_suffix') }}"
                             }
                         }
                     }
@@ -1823,7 +1823,7 @@
             },
             error: function(xhr) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#toolstatus').html("<div class='no-data'>Failed to load data</div>");
+                $('#toolstatus').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -1859,7 +1859,7 @@
                 if (!events || events.length === 0) {
                     $('#trainingCalender').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -1908,7 +1908,7 @@
             error: function(xhr) {
                 console.error("Calendar error:", xhr.responseText);
                 $('#trainingCalender').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -1923,7 +1923,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#location_id').empty().append('<option value="">Select Location</option>');
+                    $('#location_id').empty().append('<option value="">{{ __('administration.val_select_location') }}</option>');
                     $.each(data, function(key, value) {
                         $('#location_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -1931,11 +1931,11 @@
                     $('#location_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert('{{ __('training.err_fetch_locations') }}');
                 }
             });
         } else {
-            $('#location_id').empty().append('<option value="">Select Location</option>');
+            $('#location_id').empty().append('<option value="">{{ __('administration.val_select_location') }}</option>');
             $('#location_id').trigger('change.');
         }
     });
@@ -1947,7 +1947,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                    $('#unit_id').empty().append('<option value="">{{ __('administration.val_select_unit') }}</option>');
                     $.each(data, function(key, value) {
                         $('#unit_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -1955,11 +1955,11 @@
                     $('#unit_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert('{{ __('training.err_fetch_unit') }}');
                 }
             });
         } else {
-            $('#unit_id').empty().append('<option value="">Select Unit</option>');
+            $('#unit_id').empty().append('<option value="">{{ __('administration.val_select_unit') }}</option>');
             $('#unit_id').trigger('change.');
         }
     });
@@ -1972,7 +1972,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#department_id').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __('administration.val_select_dept') }}</option>');
                     $.each(data, function(index, department) {
                         $('#department_id').append(
                             '<option value="' + department.id + '">' + department.name +
@@ -1983,11 +1983,11 @@
                 },
                 error: function(xhr, status, error) {
                     console.error("Error fetching departments:", status, error);
-                    alert('Error fetching Department. Please try again.');
+                    alert('{{ __('training.err_fetch_department') }}');
                 },
             });
         } else {
-            $('#department_id').empty().append('<option value="">Select Department</option>');
+            $('#department_id').empty().append('<option value="">{{ __('administration.val_select_dept') }}</option>');
             $('#department_id').trigger('change');
         }
     });
