@@ -10,7 +10,6 @@
     }
 </style>
 @endpush
-
 <div class="main-content app-content">
     <div class="container-fluid">
         <!--breadcrumb-->
@@ -21,32 +20,25 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-
                         <li class="breadcrumb-item" aria-current="page">Master</li>
                         <li class="breadcrumb-item" aria-current="page">Company Details</li>
                         <li class="breadcrumb-item active" aria-current="page">Company Details Add</li>
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
                                         <h5 class="card-title">Company Add</h5>
                                     </div>
                                     <div class="ms-auto">
-
                                         <x-button-back
                                             href="{{ admin_url('company/list') }}"></x-button-back>
                                     </div>
@@ -54,34 +46,25 @@
                             </div>
                             <hr />
                             <form id="companyadd" novalidate method="POST" action="{{ admin_url('company/add/submit') }}" autocomplete="off">
-
                                 <div class="p-4 border rounded">
                                     <div class="row g-3">
-
                                         @csrf
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.company_id') }}</label>
                                             <input type="text" name="company_id" class="form-control"
                                                 placeholder="Company ID" value="{{ getsequence('company') }}"
                                                 readonly>
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.company_name') }}</label>
                                             <input type="text" name="company_name" id="company_name"
                                                 class="form-control" placeholder="Company Name">
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.short_name') }}</label>
                                             <input type="text" name="short_name" class="form-control"
                                                 placeholder="Short Name">
                                         </div>
-
                                     </div>
                                 </div>
                                 <div class="row card-bottom d-flex">
@@ -91,7 +74,6 @@
                                         <x-button-submit></x-button-submit>
                                     </div>
                                 </div>
-
                             </form>
                         </div>
                     </div>
@@ -114,9 +96,7 @@
     dropdownParent: $('#risk_matrix_add_form').closest('.modal'),
     width: '100%'
 });
-
  $(function () {
-
     $.validator.addMethod(
         "pattern",
         function (value, element, regex) {
@@ -127,7 +107,6 @@
         },
         "Invalid format"
     );
-
     $('#companyadd').validate({
         rules: {
             company_name: {
@@ -184,6 +163,5 @@
         }
     });
 });
-
 </script>
 @endpush

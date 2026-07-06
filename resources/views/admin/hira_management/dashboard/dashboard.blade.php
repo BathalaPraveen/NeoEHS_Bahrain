@@ -7,28 +7,22 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
-
         }
-
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
-
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
-
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -40,7 +34,6 @@
             border-radius: 10px;
             font-size: 40px;
         }
-
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -106,7 +99,6 @@
                                             <option value="">{{ __('common.select_dept') }}</option>
                                         </select>
                                     </div>
-
                                     <div class="col-md-3 form-input">
                                         <label class="form-label require">{{ __('common.project_name') }}</label>
                                         <select name="fk_project_id" id="fk_project_id" class=" form-control select2"
@@ -119,7 +111,6 @@
                                             @endforeach
                                         </select>
                                     </div>
-
                                     <div class="col-md-3 mb-3 form-input">
                                         <div class="form-group form-input">
                                             <label class="form-label">{{ __('common.start_date') }}</label>
@@ -134,14 +125,12 @@
                                                 class="form-control end_date dates">
                                         </div>
                                     </div>
-
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
                                             {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -209,7 +198,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="row align-items-stretch">
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
@@ -273,7 +261,6 @@
             </div>
         </div>
     </div>
-
 @stop
 @push('script')
     <script type="text/javascript">
@@ -296,16 +283,10 @@
             HiraRiskMatrixChart();
             HiraAtarMonthCount();
             AtarStatusCount();
-
-
         });
-
         function HiraDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
             fk_project_id = "", start_date = "", end_date = "") {
-
             var url = "{{ admin_url('hira/dashboard/HiraDisplayCardDashboard') }}";
-
-
             $.ajax({
                 type: 'get',
                 url: url,
@@ -320,7 +301,6 @@
                 },
                 cache: false,
                 success: function(response) {
-
                     if (response.HiraCard) {
                         let rs = response.HiraCard;
                         let report_total = parseInt(rs.hira_total) || 0;
@@ -336,23 +316,18 @@
                         $('#atar_closure').html(atar_closure.toFixed(2));
                     }
                 },
-
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
                 }
             });
         }
-
-
         //plan  Monthwise HIRA
         var hiraMonthwisechart = null;
-
         function DisplayhiraMonthwiseCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             fk_project_id = "", start_date = "", end_date =
             "") {
             var url = "{{ admin_url('hira/dashboard/hiraMonthwise') }}";
             $('#hiraMonthwise').html('');
-
             if (hiraMonthwisechart) {
                 hiraMonthwisechart.destroy();
                 hiraMonthwisechart = null;
@@ -469,7 +444,6 @@
                             }
                         }
                     );
-
                     hiraMonthwisechart.render();
                 },
                 error: function(xhr) {
@@ -480,26 +454,19 @@
                 }
             });
         }
-
         //HIRA STATUS
         var hiraStatuschart = null;
-
         function HiraStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", fk_project_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('hira/dashboard/HiraStatusCount') }}";
-
             $('#hiraStatus').html("");
-
             if (hiraStatuschart) {
                 hiraStatuschart.destroy();
                 hiraStatuschart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
-
                 data: {
                     company_id: company_id,
                     location_id: location_id,
@@ -510,26 +477,20 @@
                     end_date: end_date
                 },
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count == 0)) {
                         $('#hiraStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
-
                     let container = document.querySelector("#hiraStatus");
-
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
-
                     hiraStatuschart = new ApexCharts(container, {
                         chart: {
                             type: 'pie',
@@ -555,10 +516,8 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     let selectedStatus =
                                         chartContext.w.globals.labels[config.dataPointIndex];
-
                                     let statusMap = {
                                         'Waiting to perform HIRA': 1,
                                         'Waiting for Reviewer Approval': 2,
@@ -567,11 +526,8 @@
                                         'Reviewer Rejected': -3,
                                         'HIRA Rejected': -4,
                                     };
-
                                     let hira_status = statusMap[selectedStatus];
-
                                     if (hira_status === undefined) return;
-
                                      let params = new URLSearchParams({
                                         hira_status: hira_status,
                                         company: company_id,
@@ -582,13 +538,11 @@
                                         start_date: start_date,
                                         end_date: end_date
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('hira/list') }}?" +
                                         params.toString();
                                 }
                             }
-
                         },
                         labels: labels,
                         series: values,
@@ -604,14 +558,9 @@
                             '#c0392b', // Reviewer Rejected (Dark Red)
                             '#2c3e50' // HIRA Rejected (Dark Gray/Black)
                         ]
-
                     });
-
-
-
                     hiraStatuschart.render();
                 },
-
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#hiraStatus').html(
@@ -620,27 +569,19 @@
                 }
             });
         }
-
-
         //HIRA LIKELIHOOD
         var hiraReportLikelihood = null;
-
         function HiraLikelihood(company_id = "", location_id = "", unit_id = "", department_id = "", fk_project_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('hira/dashboard/hiraReportLikelihood') }}";
-
             $('#hiraReportLikelihood').html("");
-
             if (hiraReportLikelihood) {
                 hiraReportLikelihood.destroy();
                 hiraReportLikelihood = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
-
                 data: {
                     company_id: company_id,
                     location_id: location_id,
@@ -651,27 +592,21 @@
                     end_date: end_date
                 },
                 success: function(response) {
-
                     let data = response.status_data || [];
                     console.log(data);
-
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count == 0)) {
                         $('#hiraReportLikelihood').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
-
                     let container = document.querySelector("#hiraReportLikelihood");
-
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
-
                     hiraReportLikelihood = new ApexCharts(container, {
                         chart: {
                             type: 'pie',
@@ -697,10 +632,8 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     let selectedStatus =
                                         chartContext.w.globals.labels[config.dataPointIndex];
-
                                     let statusMap = {
                                         '1': 1,
                                         '2': 2,
@@ -708,11 +641,8 @@
                                         '4': 4,
                                         '5': 5
                                     };
-
                                     let likelihood = statusMap[selectedStatus];
-
                                     if (likelihood === undefined) return;
-
                                     let params = new URLSearchParams({
                                         likelihood: likelihood,
                                         company: company_id,
@@ -723,13 +653,11 @@
                                         start_date: start_date,
                                         end_date: end_date
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('hira/list') }}?" +
                                         params.toString();
                                 }
                             }
-
                         },
                         labels: labels,
                         series: values,
@@ -745,14 +673,9 @@
                             '#c0392b',
                             '#2c3e50'
                         ]
-
                     });
-
-
-
                     hiraReportLikelihood.render();
                 },
-
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#hiraReportLikelihood').html(
@@ -761,26 +684,19 @@
                 }
             });
         }
-
         //HIRA SEVERITY
         var hiraReportSeverity = null;
-
         function HiraSeverity(company_id = "", location_id = "", unit_id = "", department_id = "", fk_project_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('hira/dashboard/hiraReportSeverity') }}";
-
             $('#hiraReportSeverity').html("");
-
             if (hiraReportSeverity) {
                 hiraReportSeverity.destroy();
                 hiraReportSeverity = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
-
                 data: {
                     company_id: company_id,
                     location_id: location_id,
@@ -791,27 +707,20 @@
                     end_date: end_date
                 },
                 success: function(response) {
-
                     let data = response.status_data || [];
-
-
                     if (!Array.isArray(data) || data.length === 0 || data.every(item => item.count == 0)) {
                         $('#hiraReportSeverity').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
-
                     let container = document.querySelector("#hiraReportSeverity");
-
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
-
                     hiraReportSeverity = new ApexCharts(container, {
                         chart: {
                             type: 'pie',
@@ -837,10 +746,8 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     let selectedStatus =
                                         chartContext.w.globals.labels[config.dataPointIndex];
-
                                     let statusMap = {
                                         '1': 1,
                                         '2': 2,
@@ -848,11 +755,8 @@
                                         '4': 4,
                                         '5': 5
                                     };
-
                                     let hiraReportSeverity = statusMap[selectedStatus];
-
                                     if (hiraReportSeverity === undefined) return;
-
                                     let params = new URLSearchParams({
                                         severity: hiraReportSeverity,
                                         company: company_id,
@@ -863,13 +767,11 @@
                                         start_date: start_date,
                                         end_date: end_date
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('hira/list') }}?" +
                                         params.toString();
                                 }
                             }
-
                         },
                         labels: labels,
                         series: values,
@@ -885,14 +787,9 @@
                             '#c0392b',
                             '#2c3e50'
                         ]
-
                     });
-
-
-
                     hiraReportSeverity.render();
                 },
-
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#hiraReportSeverity').html(
@@ -901,11 +798,7 @@
                 }
             });
         }
-
-
         var riskMatrixChart = null;
-
-
         function HiraRiskMatrixChart(
             company_id = "",
             location_id = "",
@@ -915,16 +808,12 @@
             start_date = "",
             end_date = ""
         ) {
-
             var url = "{{ admin_url('hira/dashboard/HiraRiskMatrixChart') }}";
-
             $('#riskAssessmentChart').html("");
-
             if (riskMatrixChart) {
                 riskMatrixChart.destroy();
                 riskMatrixChart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -938,10 +827,8 @@
                     end_date
                 },
                 success: function(response) {
-
                     let xaxis = response.xaxis || [];
                     let series = response.series || [];
-
                     // ✅ No data check
                     let hasAny = series.some(s => (s.data || []).some(v => Number(v) > 0));
                     if (!xaxis.length || !series.length || !hasAny) {
@@ -950,32 +837,26 @@
                         );
                         return;
                     }
-
                     let container = document.querySelector("#riskAssessmentChart");
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
-
                     riskMatrixChart = new ApexCharts(container, {
                         chart: {
                             type: 'heatmap',
                             height: 420,
-
                             // ✅ events MUST be here
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     if (config.seriesIndex == null || config.dataPointIndex == null)
                                         return;
-
                                     const likelihoodLabel =
                                         (config.w && config.w.globals && config.w.globals
                                             .seriesNames && config.w.globals.seriesNames[config
                                                 .seriesIndex]) ||
                                         (series && series[config.seriesIndex] && series[config
                                             .seriesIndex].name) || "";
-
                                     const riskType =
                                         (config.w && config.w.globals && config.w.globals
                                             .categoryLabels && config.w.globals.categoryLabels[
@@ -983,19 +864,13 @@
                                         (config.w && config.w.globals && config.w.globals.labels &&
                                             config.w.globals.labels[config.dataPointIndex]) ||
                                         (xaxis && xaxis[config.dataPointIndex]) || "";
-
-
-
                                     if (!riskType|| !likelihoodLabel) return;
-
                                     const riskMap = {
                                         "Low": 1,
                                         "Moderate": 2,
                                         "High": 3
                                         };
-
                                     const risktypeValue = riskMap[riskType] || "";
-
                                     let params = new URLSearchParams({
                                         risk_status: risktypeValue,
                                         likelihood: likelihoodLabel,
@@ -1007,12 +882,10 @@
                                         start_date: start_date,
                                         end_date: end_date
                                     });
-
                                     window.location.href = "{{ admin_url('hira/list') }}?" + params
                                         .toString();
                                 }
                             },
-
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1031,7 +904,6 @@
                                 }
                             }
                         },
-
                         title: {
                             align: 'left',
                             style: {
@@ -1040,14 +912,12 @@
                                 color: 'black'
                             }
                         },
-
                         dataLabels: {
                             enabled: true,
                             style: {
                                 colors: ['#000']
                             }
                         },
-
                         xaxis: {
                             categories: xaxis,
                             position: 'top',
@@ -1060,9 +930,7 @@
                                 }
                             }
                         },
-
                         series: series,
-
                         plotOptions: {
                             heatmap: {
                                 shadeIntensity: 0.5,
@@ -1096,15 +964,12 @@
                                 }
                             }
                         },
-
                         legend: {
                             show: false
                         }
                     });
-
                     riskMatrixChart.render();
                 },
-
                 error: function(xhr) {
                     console.error("Error fetching risk matrix chart:", xhr.responseText);
                     $('#riskAssessmentChart').html(
@@ -1113,10 +978,8 @@
                 }
             });
         }
-
         //atar barchart
         var atarMonthChart = null;
-
         function HiraAtarMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", fk_project_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('hira/dashboard/HiraAtarMonthchart') }}";
@@ -1237,7 +1100,6 @@
                             }
                         }
                     );
-
                     atarMonthChart.render();
                 },
                 error: function(xhr) {
@@ -1248,23 +1110,16 @@
                 }
             });
         }
-
-
         // ATAR Pie Chart
         var atarstatuschart = null;
-
         function AtarStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", fk_project_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('hira/dashboard/AtarStatusCount') }}";
-
             $('#atarStatus').html("");
-
             if (atarstatuschart) {
                 atarstatuschart.destroy();
                 atarstatuschart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -1277,26 +1132,20 @@
                     end_date: end_date
                 },
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#atarStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
-
                     let container = document.querySelector("#atarStatus");
-
                     if (!container) {
                         console.error("Chart container not found");
                         return;
                     }
-
                     atarstatuschart = new ApexCharts(container, {
                         chart: {
                             type: 'pie',
@@ -1322,10 +1171,8 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     let selectedStatus =
                                         chartContext.w.globals.labels[config.dataPointIndex];
-
                                     // ✅ Correct ATAR status mapping
                                     let statusMap = {
                                         'Pending': 1,
@@ -1337,11 +1184,8 @@
                                         'Overdue': 8,
                                         'Closed': 9,
                                     };
-
                                     let atar_status = statusMap[selectedStatus];
-
                                     if (!atar_status) return;
-
                                     let params = new URLSearchParams({
                                         atar_status: atar_status,
                                         company: company_id,
@@ -1351,7 +1195,6 @@
                                         start_date: start_date,
                                         end_date: end_date
                                     });
-
                                     // ✅ Redirect to ATAR list (change if your route is different)
                                     window.location.href =
                                         "{{ admin_url('hira_atar/list') }}?" +
@@ -1375,10 +1218,8 @@
                             '#27ae60'
                         ]
                     });
-
                     atarstatuschart.render();
                 },
-
                 error: function(xhr) {
                     console.error("Error fetching ATAR status chart:", xhr.responseText);
                     $('#atarStatus').html(
@@ -1387,8 +1228,6 @@
                 }
             });
         }
-
-
         $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -1465,11 +1304,8 @@
                 $('#department_id').trigger('change');
             }
         });
-
         // filter dashboard
-
         function filterDashboard() {
-
             let company_id = $("#company_id").val();
             let location_id = $("#location_id").val();
             let unit_id = $('#unit_id').val();
@@ -1477,31 +1313,22 @@
             let fk_project_id = $('#fk_project_id').val();
             let start_date = $('#start_date').val();
             let end_date = $('#end_date').val();
-
             // Audit cards
             HiraDisplayDashboardCards(company_id, location_id, unit_id, department_id, fk_project_id, start_date, end_date);
-
             // Audit month chart
             DisplayhiraMonthwiseCount(company_id, location_id, unit_id, department_id, fk_project_id, start_date, end_date);
             HiraLikelihood(company_id, location_id, unit_id, department_id, fk_project_id, start_date, end_date);
             HiraSeverity(company_id, location_id, unit_id, department_id, fk_project_id, start_date, end_date);
             HiraRiskMatrixChart(company_id, location_id, unit_id, department_id, fk_project_id, start_date, end_date);
-
             HiraAtarMonthCount(company_id, location_id, unit_id, department_id, fk_project_id, start_date, end_date);
             AtarStatusCount(company_id, location_id, unit_id, department_id, fk_project_id, start_date, end_date);
-
             HiraStatusCount(company_id, location_id, unit_id, department_id, fk_project_id, start_date, end_date);
-
-
         }
-
-
         $('#formsearch').submit(function(e) {
             e.preventDefault();
             searchApplied = true;
             filterDashboard();
         });
-
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val(null).trigger('change');
             $('#formsearch .date-reset').val('').trigger('change');
@@ -1511,22 +1338,17 @@
             searchApplied = false;
             filterDashboard();
         });
-
-
           let searchApplied = false;
         function cardRedirectUrl(url) {
-
             let form = $('<form>', {
                 method: 'POST',
                 action: url
             });
-
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
-
             if (searchApplied) {
                 let company_id = $('#company_id').val();
                 let location_id = $('#location_id').val();
@@ -1553,38 +1375,30 @@
                     form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
                 }
             }
-
             $('body').append(form);
             form.submit();
         }
-
-
         $('.hirareportcard').on('click', function() {
             cardRedirectUrl("{{ admin_url('hira/list') }}");
         });
         $('.atarcard').on('click', function() {
             cardRedirectUrl("{{ admin_url('hira_atar/list') }}");
         });
-
         $(document).ready(function () {
             $('.start_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function (e) {
-
                 $('.end_date').datepicker('setStartDate', e.date);
             });
-
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function (e) {
-
                 $('.start_date').datepicker('setEndDate', e.date);
             });
-
         });
     </script>
 @endpush

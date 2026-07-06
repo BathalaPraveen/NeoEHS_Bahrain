@@ -28,7 +28,6 @@
                     {{ __('common.employee') }}
                     @endif
                 </td>
-
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ ($value->question) }}
                 </td>

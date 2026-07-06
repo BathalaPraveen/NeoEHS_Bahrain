@@ -1,13 +1,10 @@
 @extends('admin.layouts.layout')
-@section('title', ' Edit Employee')
+@section('title', __('administration.employee_edit'))
 @section('pageurl', url('employee/list'))
 @section('content')
 <!-- Start::app-content -->
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
-
         <!--breadcrumb-->
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <div class="">
@@ -16,34 +13,27 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Employee Management</li>
-                        <li class="breadcrumb-item" aria-current="page">Employee </li>
-                        <li class="breadcrumb-item active" aria-current="page">Employee Edit</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.emp_manag') }}</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('employee/list') }}">{{ __('administration.employee_list') }}</a> </li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('administration.employee_edit') }}</li>
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
-
-
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
-                                        <h5 class="card-title">Employee Edit</h5>
+                                        <h5 class="card-title">{{ __('administration.employee_edit') }}</h5>
                                     </div>
                                     <div class="ms-auto">
-
                                         <x-button-back href="{{ admin_url('employee/list') }}"></x-button-back>
-
                                     </div>
                                 </div>
                             </div>
@@ -52,49 +42,49 @@
                                 @csrf
                                 <input type="hidden" name="id" id="id"
                                     value="{{ encryptId($employee->user_id) }}">
-
                                     <div>
                                         <div class="row g-3 border rounded m-3 p-2 pb-4">
-                                            <label for="" class="fw-bold p-2" style="background-color:#262b66; color:white;" id="card-header-box">Personal
-                                                Details</label>
+                                           <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{__('common.personal_details')}}</label>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.emp_id') }}</label>
                                                     <input type="text" name="emp_id" class="form-control"
-                                                        placeholder="Employee ID" value="{{ $employee->emp_id }}" readonly>
+                                                        placeholder="{{ __('common.emp_id') }}" value="{{ $employee->emp_id }}" readonly>
                                                 </div>
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.emp_name') }}</label>
                                                     <input type="text" name="emp_name" class="form-control"
-                                                        placeholder="Employee Name" value="{{ $employee->emp_name }}">
+                                                        placeholder="{{ __('common.emp_name') }}" value="{{ $employee->emp_name }}">
                                                 </div>
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Gender</label>
+                                                    <label class="form-label require">{{ __('common.gender') }}</label>
                                                     <select name="gender" id="gender" class="form-control select2"
                                                         style="width: 100%;">
-                                                        <option value="">Select Gender</option>
+                                                        <option value="">{{ __('common.select_gender') }}</option>
                                                         <option value="Male"
-                                                            {{ $employee->gender === 'Male' ? 'selected' : '' }}>Male
+                                                            {{ $employee->gender === 'Male' ? 'selected' : '' }}>{{ __('common.male') }}
                                                         </option>
                                                         <option value="Female"
-                                                            {{ $employee->gender === 'Female' ? 'selected' : '' }}>Female
+                                                            {{ $employee->gender === 'Female' ? 'selected' : '' }}>{{ __('common.female') }}
                                                         </option>
                                                         <option value="Other"
-                                                            {{ $employee->gender === 'Other' ? 'selected' : '' }}>Other
+                                                            {{ $employee->gender === 'Other' ? 'selected' : '' }}>{{ __('common.other') }}
                                                         </option>
                                                     </select>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Employee Type</label>
+                                                    <label class="form-label require">{{ __('administration.emp_type') }}</label>
                                                     <select name="employee_type" id="employee_type"
                                                         class=" form-control select2" style="width: 100%">
-                                                        <option value="">Employee Type</option>
+                                                        <option value="">{{ __('administration.select_emp_type') }}</option>
                                                         @foreach ($employeetype as $emptype)
                                                         <option value="{{ encryptId($emptype->id) }}"
                                                             @if ($employee->employee_type == $emptype->id) selected @endif>
@@ -128,7 +118,7 @@
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Past Experience</label>
+                                                    <label class="form-label require">{{ __('common.past_experience') }}</label>
                                                     <input type="text" name="experience"
                                                         id="experience" class="form-control"
                                                         value="{{($employee->experience) }}">
@@ -144,15 +134,15 @@
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Nationality</label>
+                                                    <label class="form-label require">{{ __('common.nationality') }}</label>
                                                     <select name="nationality" id="nationality" class="form-control select2"
                                                         style="width: 100%;">
-                                                        <option value="">Select Nationality</option>
+                                                        <option value="">{{ __('common.select_nationality') }}</option>
                                                         <option value="Indian"
-                                                            {{ $employee->nationality === 'Indian' ? 'selected' : '' }}>Indian
+                                                            {{ $employee->nationality === 'Indian' ? 'selected' : '' }}>{{ __('common.indian') }}
                                                         </option>
                                                         <option value="Other"
-                                                            {{ $employee->nationality === 'Other' ? 'selected' : '' }}>Other
+                                                            {{ $employee->nationality === 'Other' ? 'selected' : '' }}>{{ __('common.other') }}
                                                         </option>
                                                     </select>
                                                 </div>
@@ -184,8 +174,8 @@
                                         </div>
                                         <div>
                                             <div class="row g-3 border rounded mx-3 my-1 p-2 pb-4">
-                                                <label for="" class="fw-bold p-2" style="background-color:#262b66; color:white;" id="card-header-box">Location
-                                                    Details</label>
+                                               <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;" id="card-header-box">{{__('common.loc_details')}}</label>
                                                 <div class="col-md-4 mb-2">
                                                     <div class="form-group form-input">
                                                         <label class="form-label require">{{ __('common.company_name') }}</label>
@@ -245,9 +235,8 @@
                                                 </div>
                                             </div>
                                             <div class="row card-bottom d-flex">
-                                                <div class="col-12 mt-2 mb-3 text-end">
+                                                <div class="col-12 mt-2 mb-3 text-center">
                                                     <hr>
-                                            
                                                     <x-button-submit></x-button-submit>
                                                     <x-button-reset class=""></x-button-reset>
                                                 </div>
@@ -260,7 +249,8 @@
         </div>
     </div>
 </div>
-
+</div>
+</div>
 <!-- End::app-content -->
 @endsection
 @push('script')
@@ -289,7 +279,6 @@
                 $('#designation').trigger('change');
             });
         });
-
         function fetchdesignations(role, preselectedDesignationId, callback) {
             if (role) {
                 $.ajax({
@@ -299,7 +288,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#designation').empty().append(
-                            '<option value="">Select Designation Name</option>');
+                            '<option value="">{{ __('common.select_des') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedDesignationId) ?
                                 'selected' : '';
@@ -310,7 +299,7 @@
                     }
                 });
             } else {
-                $('#designation').empty().append('<option value="">Select Designation Name</option>');
+                $('#designation').empty().append('<option value="">{{ __('common.select_des') }}</option>');
             }
         }
     });
@@ -346,7 +335,6 @@
                 $('#department_id').trigger('change');
             });
         });
-
         function fetchLocations(company_id, preselectedLocationId, callback) {
             if (company_id) {
                 $.ajax({
@@ -356,7 +344,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#location_id').empty().append(
-                            '<option value="">Select Location</option>');
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedLocationId) ?
                                 'selected' : '';
@@ -367,10 +355,9 @@
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
             }
         }
-
         function fetchUnits(location_id, preselectedUnitId, callback) {
             if (location_id) {
                 $.ajax({
@@ -378,7 +365,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedUnitId) ? 'selected' :
                                 '';
@@ -389,10 +376,9 @@
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
             }
         }
-
         function fetchDepartments(unit_id, preselectedDepartmentId, callback) {
             if (unit_id) {
                 $.ajax({
@@ -402,7 +388,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#department_id').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedDepartmentId) ?
                                 'selected' : '';
@@ -413,7 +399,7 @@
                     }
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
             }
         }
     });
@@ -427,7 +413,6 @@
         },
         "Invalid format"
     );
-
     jQuery.validator.addMethod("strictEmail", function(value, element) {
         return this.optional(element) || /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value);
     }, "Please enter a valid email address");
@@ -443,7 +428,9 @@
                     required: true,
                     minlength: 3,
                     maxlength: 100,
-                    pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
                 },
                 email: {
                     required: true,
@@ -458,9 +445,7 @@
                             id: function() {
                                 return $('#id').val();
                             },
-
                             _token: "{{ csrf_token() }}"
-
                         }
                     }
                 },
@@ -508,65 +493,61 @@
                 project: {
                     required: true,
                 },
-
             },
             messages: {
                 emp_name: {
-                    required: "{{ __('Employee Name is Required') }}",
-                    minlength: "{{ __('common.validate_min_length') }}",
-                    maxlength: "Maximum Characters should not exceed 100",
-                    pattern: "The first three characters must be alphanumeric.",
+                    required: "{{ __('common.emp_name_req') }}",
+                    minlength:"{{ __('common.minchar') }}",
+                    maxlength: "{{ __('common.maxchar') }}",
                 },
                 email: {
-                    required: "{{ __('Employee Email is Required') }}",
-                    strictEmail: "Please enter a valid email address",
-                    remote: "{{ __('Email should be unique') }}"
+                    required: "{{ __('administration.email_req') }}",
+                    strictEmail:"{{ __('administration.valid_email') }}",
+                    remote:  "{{ __('administration.email_uniq') }}"
                 },
                 employee_type: {
-                    required: "{{ __('Employee Type is Required') }}",
+                    required: "{{ __('administration.select_emp_type') }}",
                 },
                 gender: {
-                    required: "{{ __('Gender is Required') }}",
+                    required: "{{ __('common.select_gender') }}",
                 },
                 joining_date: {
-                    required: "{{ __('Joining Date is Required') }}",
-
+                    required: "{{ __('administration.doj_req') }}",
                 },
                 dob: {
-                    required: "{{ __('Date Of Birth is Required') }}",
+                    required:  "{{ __('administration.dob_req') }}",
                 },
                 experience: {
-                    required: "{{ __('Experience is Required') }}",
-                    pattern: "Experience must a number",
-
+                    required: "{{ __('administration.experience_req') }}",
+                    pattern:  "{{ __('administration.experience_must_num') }}",
                 },
                 phone_number: {
-                    required: "{{ __('Phone Number is Required') }}",
-                    pattern: "{{ __('Phone Number must be exactly 10 digits') }}",
+                    required:"{{ __('common.ph_num_req') }}",
+                    pattern: "{{ __('common.ph_num_digits') }}",
                 },
                 nationality: {
-                    required: "{{ __('Select Nationality') }}",
+                    required: "{{ __('common.select_nationality') }}",
                 },
                 role: {
-                    required: "{{ __('Select Role') }}",
+                    required: "{{ __('common.select_role') }}",
                 },
                 designation: {
-                    required: "{{ __('Select Designation') }}",
+                    required:"{{ __('common.select_des') }}",
                 },
                 company: {
-                    required: "{{ __('Select Company') }}",
+                    required:  "{{ __('common.select_comp') }}",
                 },
                 location: {
-                    required: "{{ __('Select Location') }}",
+                    required:  "{{ __('common.select_loc') }}",
                 },
                 unit: {
-                    required: "{{ __('Select Unit') }}",
+                    required: "{{ __('common.select_unit') }}",
                 },
                 department: {
-                    required: "{{ __('Select Department') }}",
+                    required: "{{ __('common.select_dept') }}",
                 },
                 project: {
-                    required: "{{ __('Select Project') }}",
+                    required:"{{ __('common.select_proj') }}",
                 },
             },
             errorElement: 'span',
@@ -584,7 +565,6 @@
                     $(element).addClass('is-invalid');
                 }
             },
-
             unhighlight: function(element) {
                 if ($(element).hasClass('select2-hidden-accessible')) {
                     $(element)
@@ -595,11 +575,9 @@
                     $(element).removeClass('is-invalid');
                 }
             },
-
             submitHandler: function(form) {
                 console.log('test');
                 form.submit();
-
             },
             invalidHandler: function(event, validator) {
                 var errors = validator.numberOfInvalids();

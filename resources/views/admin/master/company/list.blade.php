@@ -1,22 +1,17 @@
 @extends('admin.layouts.layout')
 @section('title', 'Company List')
 @section('pageurl', admin_url('company/list'))
-
-
 @section('content')
     <div class="main-content app-content">
         <div class="container-fluid">
-
             <!--breadcrumb-->
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-
                 <div class="">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-
                             <li class="breadcrumb-item" aria-current="page">Master</li>
                             <li class="breadcrumb-item active" aria-current="page">Company</li>
                         </ol>
@@ -24,28 +19,22 @@
                 </div>
             </div>
             <!--end breadcrumb-->
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
-
                         <div class="card mainCard">
                             <div class="card-body">
                                 <div class="card-header">
-
                                     <div class="d-lg-flex align-items-center gap-3">
-
                                         <div class="position-relative">
                                             <h5 class="card-title">Company List</h5>
                                         </div>
                                         <div class="ms-auto">
-
                                             <x-button-add href="{{ admin_url('company/add') }}" dataId=""
                                                 class=""></x-button-add>
                                             {{-- <x-button-filter dataId="" class="search me-1"
                                                 href=""></x-button-filter> --}}
                                             <x-button-import href="{{ admin_url('company/import') }}"></x-button-import>
-
                                         </div>
                                     </div>
                                 </div>
@@ -72,17 +61,13 @@
                                     </table>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-
 @stop
-
 @push('script')
     <script type="text/javascript">
         $(document).ready(function() {

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Audit Report')
+@section('title', __('audit.audit_report'))
 @section('pageurl', admin_url('audit/audit_report/list'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Audit Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Audit Report</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('audit.audit_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('audit.audit_report') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -69,7 +69,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Audit Report List</h5>
+                                            <h5 class="card-title">{{ __('audit.audit_report_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                              <x-button-filter dataId="" class="search" href=""
@@ -129,10 +129,10 @@
                                         </div>
 
                                         <div class="col-md-3 mb-3 form-input">
-                                            <label class="form-label ">Audit Type</label>
+                                            <label class="form-label ">{{ __('audit.audit_type') }}</label>
                                             <select name="audit_type" id="audit_type" class=" form-control select2"
                                                 style="width: 100%">
-                                                <option value="">Select Audit Type</option>
+                                                <option value="">{{ __('audit.select_audit_type') }}</option>
                                                 @foreach ($audit_type as $audit_typ)
                                                     <option value="{{ encryptId($audit_typ->audit_id) }}">
                                                         {{ $audit_typ->audit_type }}</option>
@@ -159,7 +159,7 @@
                                                 <label class="form-label">{{ __('common.status') }}</label>
                                                 <select name="audit_status" id="audit_status"
                                                     class=" form-control select2" style="width: 100%">
-                                                    <option value="">Select Status</option>
+                                                    <option value="">{{ __('common.select_status') }}</option>
                                                     @foreach ($AuditStatus as $status)
                                                         <option value="{{ encryptId($status->status_id) }}">
                                                             {{ $status->status_text }}</option>
@@ -185,8 +185,8 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Audit ID</th>
-                                        <th>Audit Report Id</th>
+                                        <th>{{ __('audit.audit_id') }}</th>
+                                        <th>{{ __('audit.audit_report_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
@@ -233,7 +233,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -242,11 +242,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert("{{ __('common.er_fet_loc') }}");
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -258,7 +258,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -266,11 +266,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert("{{ __('common.er_fet_unit') }}");
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });

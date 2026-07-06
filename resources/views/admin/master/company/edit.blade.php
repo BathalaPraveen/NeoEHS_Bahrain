@@ -10,7 +10,6 @@
     }
 </style>
 @endpush
-
 <div class="main-content app-content">
     <div class="container-fluid">
         <!--breadcrumb-->
@@ -21,32 +20,25 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-
                         <li class="breadcrumb-item" aria-current="page">Master</li>
                         <li class="breadcrumb-item" aria-current="page">Company Details</li>
                         <li class="breadcrumb-item active" aria-current="page">Company Details Add</li>
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
                                         <h5 class="card-title">Company Add</h5>
                                     </div>
                                     <div class="ms-auto">
-
                                         <x-button-back
                                             href="{{ admin_url('company/list') }}"></x-button-back>
                                     </div>
@@ -58,27 +50,19 @@
                                 @csrf
                                 <input type="hidden" name="id" id="id"
                                     value="{{ encryptId($company->id) }}">
-
                                 <div class="p-4 border rounded">
                                     <div class="row g-3">
-
                                         @csrf
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.company_id') }}</label>
                                             <input type="text" name="company_id" class="form-control"
                                                 placeholder="Company ID" value="{{ $company->company_id }}" readonly>
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.company_name') }}</label>
                                             <input type="text" name="company_name" id="company_name"
                                                 class="form-control" placeholder="Company Name" value="{{ $company->company_name }}">
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.short_name') }}</label>
                                             <input type="text" name="short_name" class="form-control"
@@ -93,7 +77,6 @@
                                         <x-button-submit></x-button-submit>
                                     </div>
                                 </div>
-
                             </form>
                         </div>
                     </div>
@@ -118,7 +101,6 @@
             if (typeof param === "string") param = new RegExp(param);
             return param.test(value);
         }, "Invalid format.");
-
         $('#companyedit').validate({
             rules: {
                 company_name: {
@@ -162,7 +144,6 @@
                     pattern: "The first three characters must be alphanumeric."
                 },
             },
-
             errorElement: 'span',
             errorPlacement: function(error, element) {
                 error.addClass('invalid-feedback');

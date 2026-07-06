@@ -2,10 +2,8 @@
 @section('title', __('training.other_employee_list'))
 @section('pageurl', admin_url('trng/tool/otheremp'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <div class="">
                 <nav aria-label="breadcrumb">
@@ -20,7 +18,6 @@
                 </nav>
             </div>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
@@ -36,8 +33,6 @@
                     </div>
                     <div class="card-body">
                         <input type="hidden" name="training_auto_id" id="training_auto_id" value="{{$tr_auto_id}}">
-
-
                         <div class="table-responsive">
                             <table id="datatable-list"
                                 class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
@@ -59,23 +54,16 @@
         </div>
     </div>
 </div>
-
 <div class="modal fade" id="assessmentModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content" id="assessmentModalContent"></div>
     </div>
 </div>
-
-
 <div class="modal fade" id="feedbackModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content" id="feedbackModalContent"></div>
     </div>
 </div>
-
-
-
-
 @stop
 @push('script')
 <script type="text/javascript">
@@ -83,8 +71,6 @@
         var firstTh = $('.datatable-list thead th:first');
         firstTh.removeClass('sorting_asc');
     });
-
-   
     $(function() {
         var table = $('.datatable-list').DataTable({
             autoWidth: false,
@@ -118,8 +104,6 @@
                 },
                 data: function(d) {
                     d.training_auto_id = $('#training_auto_id').val();
-                   
-
                 }
             },
             columns: [{
@@ -131,7 +115,6 @@
                     data: 'tr_uni_id',
                     name: 'tr_uni_id',
                 },
-           
                 {
                     data: 'other_employee_name',
                     name: 'other_employee_name',
@@ -148,8 +131,6 @@
                     data: 'attendence_status',
                     name: 'attendence_status',
                 },
-
-
             ],
             language: {
                 paginate: {
@@ -158,7 +139,6 @@
                     next: '<i title="{{ __('common.next ') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                     previous: '<i title="{{ __('common.previous ') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                 },
-
                 "info": "{{ __('common.dt_info') }}",
                 "infoEmpty": "{{ __('common.dt_infoEmpty') }}",
                 "infoFiltered": "{{ __('common.dt_infoFiltered') }}",
@@ -176,14 +156,12 @@
                             action: function(e, dt, button, config) {
                                 var searchValue = $('#datatable-list_filter input').val();
                                 training_auto_id = $('#training_auto_id').val();
-                               
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
                                 window.location.href =
                                     "{{ admin_url('trng/tool/other/export/pdf') }}" +
                                     '?search=' + searchValue +
                                     '&training_auto_id=' + training_auto_id;
-                                   
                             }
                         },
                         {
@@ -192,14 +170,12 @@
                             action: function(e, dt, button, config) {
                                 var searchValue = $('#datatable-list_filter input').val();
                                 training_auto_id = $('#training_auto_id').val();
-                                                          
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
                                 window.location.href =
                                     "{{ admin_url('trng/tool/other/export/excel') }}" +
                                     '?search=' + searchValue +
                                     '&training_auto_id=' + training_auto_id ;
-                                   
                             }
                         },
                     ]
@@ -209,9 +185,7 @@
                     "text": "{{ __('common.show') }} 10 {{ __('common.records') }}"
                 }
             ],
-
         });
-
         table.on('length.dt', function(e, settings, len) {
             var text = "{{ __('common.show') }} " + len + " {{ __('common.records') }}";
             $('.buttons-page-length').find('span').text(text);
@@ -226,7 +200,6 @@
                 table.draw();
             }, 150);
         });
-
     });
 </script>
 @endpush

@@ -16,39 +16,39 @@
                     <tr>
                         <td colspan="4" align="center"
                             style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Audit HOD Approval Details</b>
+                            <b>{{ __('audit.audit_hod_approval_details') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approver Name</b>
+                           <b>{{ __('audit.approved_by') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['fk_uh_login_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approver Designation</b>
+                            <b>{{ __('audit.approver_designation') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             getUserdesignation($details['approver_des_id'] )}}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approved Date and Time</b>
+                            <b>{{ __('audit.approved_date_and_time') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             Displaydatetimeformat($details['fk_assigner_datetime']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approval Status</b>
+                            <b>{{ __('audit.approval_status') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             @if(isset($details['approval_type_id']) && $details['approval_type_id'] == 1)
-                            Approved
+                             {{ __('common.approved') }}
                             @else
-                            Rejected
+                            {{ __('common.rejected') }}
                             @endif
                         </td>
                     </tr>

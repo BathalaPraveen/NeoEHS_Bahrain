@@ -2,10 +2,8 @@
 @section('title', __('training.assessment_qa_master'))
 @section('pageurl', admin_url('trng/question/list'))
 @section('content')
-
       <div class="main-content app-content">
         <div class="container-fluid">
-
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -20,7 +18,6 @@
                     </nav>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -36,8 +33,6 @@
                             </div>
                         </div>
                         <div class="card-body">
-                         
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
@@ -89,7 +84,6 @@
                         bottom2Start: 'info',
                         bottom2End: 'paging'
                     },
-
                     ajax: {
                         url: "{{ admin_url('trng/question/list') }}",
                         type: 'POST',
@@ -97,7 +91,6 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
                                 .attr('content')
                         },
-                       
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -112,7 +105,6 @@
                             data: 'question',
                             name: 'question'
                         },
-                        
                         {
                             data: 'created_at',
                             name: 'created_at'
@@ -158,25 +150,21 @@
                                     text: '{{ __('common.excel') }}',
                                     action: function(e, dt, button, config) {
                                         var searchValue = $('#datatable-list_filter input').val();
-                                       
                                         status = $('#status').val();
                                         $(".dt-button").removeClass('processing');
                                         $('body').click();
                                       window.location.href =
                                             "{{ admin_url('trng/question/export/excel') }}" +
                                             '?search=' + searchValue;
-                                            
                                     }
                                 },
                             ]
                         },
-
                         {
                             "extend": 'pageLength',
                             "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                         }
                     ],
-
                 });
                 table.on('length.dt', function(e, settings, len) {
                     var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
@@ -193,9 +181,6 @@
                         table.draw();
                     }, 150);
                 });
-
-           
-       
             });
     </script>
     @endpush

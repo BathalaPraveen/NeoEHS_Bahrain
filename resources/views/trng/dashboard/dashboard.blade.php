@@ -1,7 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', 'Dashboard')
 @section('pageurl', admin_url('trng/dashboard'))
-
 @section('content')
 @push('style')
 <style>
@@ -9,28 +8,22 @@
         background-color: #4b65fb;
         color: #ffffff;
     }
-
     .custom-add-btn:hover {
         background-color: #9ea3ea !important;
         color: #ffffff;
     }
-
     .card-dashbaord {
         box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
-
     }
-
     .countclass {
         font-size: 30px;
         /* color: black; */
     }
-
     .dashboard_metric_name {
         font-weight: bold;
         /* color: #fff; */
         text-transform: uppercase;
     }
-
     .maindash-widgets-icons {
         width: 60px;
         height: 60px;
@@ -42,7 +35,6 @@
         border-radius: 10px;
         font-size: 40px;
     }
-
     .maindash-widgets-icons {
         background-image: linear-gradient(to bottom right, red, yellow);
         color: white;
@@ -51,7 +43,6 @@
 @endpush
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <div class="">
                 <nav aria-label="breadcrumb">
@@ -64,21 +55,16 @@
                     </ol>
                 </nav>
             </div>
-
         </div>
-
         <div class="card mainCard border-top border-0 border-4 border-primary">
             <div class="card-header">
                 <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
                     <h5 class="card-title mb-0">{{ __('training.learning_training_dashboard') }}</h5>
-
                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                 </div>
             </div>
-
             <div id="search" class="collapse">
                 <form action="" id="formsearch">
-
                     <div class="card-body">
                         <div class="col-md-12">
                             <div class="row location-group-data">
@@ -129,14 +115,12 @@
                                             class="form-control end_date dates">
                                     </div>
                                 </div>
-
                                 <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                     <button type="submit" class="btn search-btn" id="searchBtn">
                                         {{ __('common.search') }}
                                     </button>
                                     <x-button-reset class="ms-1"></x-button-reset>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -343,12 +327,9 @@
                             </div>
                         </div>
                     </div>
-
-
                 </div>
             </div>
         </div>
-
         <div class="row">
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
@@ -358,7 +339,6 @@
                     <div class="card-body" id="inductionChart"></div>
                 </div>
             </div>
-
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
@@ -377,7 +357,6 @@
                     <div class="card-body" id="Visitorchart"></div>
                 </div>
             </div>
-
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
@@ -396,7 +375,6 @@
                     <div class="card-body" id="trainingchart"></div>
                 </div>
             </div>
-
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
@@ -406,7 +384,6 @@
                 </div>
             </div>
         </div>
-
         <div class="row">
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
@@ -416,7 +393,6 @@
                     <div class="card-body" id="toolchart"></div>
                 </div>
             </div>
-
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
@@ -426,7 +402,6 @@
                 </div>
             </div>
         </div>
-
         <div class="row align-items-stretch">
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
@@ -437,19 +412,12 @@
                 </div>
             </div>
         </div>
-
     </div>
-
-
-
 </div>
-
 @endsection
-
 @push('script')
 <script type="text/javascript">
     $(document).ready(function() {
-
         $('#start_date').datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
@@ -460,7 +428,6 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-
         InductionDisplayDashboardCount();
         VisitorDisplayDashboardCount();
         TrainingDisplayDashboardCount();
@@ -478,19 +445,14 @@
         DisplayToolonthCount();
         DisplayToolBoxStatusCount();
         DisplayTrainingCalendar();
-
     });
-
-
     function filterDashboard() {
-
         let company_id = $("#company_id").val();
         let location_id = $("#location_id").val();
         let department_id = $('#department_id').val();
         let unit_id = $('#unit_id').val();
         let start_date = $('#start_date').val();
         let end_date = $('#end_date').val();
-
         // Observation
         InductionDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         VisitorDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
@@ -509,14 +471,9 @@
         DisplayToolonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayToolBoxStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayTrainingCalendar(company_id, location_id, unit_id, department_id, start_date, end_date);
-
     }
-
-
     function InductionDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/hse/inductionCount') }}";
-
         $.ajax({
             type: 'get',
             url: url,
@@ -530,14 +487,10 @@
             },
             cache: false,
             success: function(response) {
-
                 if (response.inductionCount) {
-
                     var StatusData = response.inductionCount;
-
                     var total = parseInt(StatusData['induction_total']) || 0;
                     var percentage = parseFloat(StatusData['induction_percentage']) || 0;
-
                     $('#induction_total').html(total);
                     $('#induc_closure').html(percentage.toFixed(2));
                 }
@@ -547,12 +500,8 @@
             }
         });
     }
-
     function VisitorDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/visitor/visitorCount') }}";
-
-
         $.ajax({
             type: 'get',
             url: url,
@@ -566,15 +515,10 @@
             },
             cache: false,
             success: function(response) {
-
-
                 if (response.visitorCount) {
-
                     var StatusData = response.visitorCount;
-
                     var total = parseInt(StatusData['vst_total']) || 0;
                     var percentage = parseFloat(StatusData['vst_percentage']) || 0;
-
                     $('#vst_total').html(total);
                     $('#vst_closer').html(percentage.toFixed(2));
                 }
@@ -584,11 +528,8 @@
             }
         });
     }
-
     function TrainingDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/training/trainingCount') }}";
-
         $.ajax({
             type: 'get',
             url: url,
@@ -602,15 +543,10 @@
             },
             cache: false,
             success: function(response) {
-
-
                 if (response.trainingCount) {
-
                     var StatusData = response.trainingCount;
-
                     var total = parseInt(StatusData['tr_total']) || 0;
                     var percentage = parseFloat(StatusData['tr_percentage']) || 0;
-
                     $('#trng_total').html(total);
                     $('#trng_closer').html(percentage.toFixed(2));
                 }
@@ -620,11 +556,8 @@
             }
         });
     }
-
     function ToolDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/tool/toolCount') }}";
-
         $.ajax({
             type: 'get',
             url: url,
@@ -638,16 +571,11 @@
             },
             cache: false,
             success: function(response) {
-
-
                 if (response.toolCount) {
                     console.log(response);
-
                     var StatusData = response.toolCount;
-
                     var total = parseInt(StatusData['tr_total']) || 0;
                     var percentage = parseFloat(StatusData['tr_percentage']) || 0;
-
                     $('#tool_total').html(total);
                     $('#tool_closer').html(percentage.toFixed(2));
                 }
@@ -657,11 +585,8 @@
             }
         });
     }
-
     function HseAssigneeDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/hse/assigneeCount') }}";
-
         $.ajax({
             type: 'get',
             url: url,
@@ -675,16 +600,11 @@
             },
             cache: false,
             success: function(response) {
-
-
                 if (response.AssigneeCount) {
                     console.log(response);
-
                     var StatusData = response.AssigneeCount;
-
                     var total = parseInt(StatusData['induction_assignee_total']) || 0;
                     var percentage = parseFloat(StatusData['induction_assignee_percentage']) || 0;
-
                     $('#hse_assignee_total').html(total);
                     $('#hse_assignee_closer').html(percentage.toFixed(2));
                 }
@@ -694,11 +614,8 @@
             }
         });
     }
-
     function VisitorAssigneeDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/visitor/assigneeCount') }}";
-
         $.ajax({
             type: 'get',
             url: url,
@@ -712,15 +629,10 @@
             },
             cache: false,
             success: function(response) {
-
-
                 if (response.visitorAssigneeCount) {
-
                     var StatusData = response.visitorAssigneeCount;
-
                     var total = parseInt(StatusData['visitor_assignee_total']) || 0;
                     var percentage = parseFloat(StatusData['visitor_assignee_percentage']) || 0;
-
                     $('#vst_assignee_total').html(total);
                     $('#vst_assignee_closer').html(percentage.toFixed(2));
                 }
@@ -730,14 +642,10 @@
                 console.log("Error:", error);
                 console.log("Response Text:", xhr.responseText);
             }
-
         });
     }
-
     function TrainingAssigneeDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/training/assigneeCount') }}";
-
         $.ajax({
             type: 'get',
             url: url,
@@ -751,15 +659,10 @@
             },
             cache: false,
             success: function(response) {
-
-
                 if (response.trngAssigneeCount) {
-
                     var StatusData = response.trngAssigneeCount;
-
                     var total = parseInt(StatusData['trng_assignee_total']) || 0;
                     var percentage = parseFloat(StatusData['trng_assignee_percentage']) || 0;
-
                     $('#trng_assignee_total').html(total);
                     $('#trng_assignee_closer').html(percentage.toFixed(2));
                 }
@@ -769,12 +672,9 @@
                 console.log("Error:", error);
                 console.log("Response Text:", xhr.responseText);
             }
-
         });
     }
-
     function ToolAssigneeDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/tool/assigneeCount') }}";
         $.ajax({
             type: 'get',
@@ -789,15 +689,10 @@
             },
             cache: false,
             success: function(response) {
-
-
                 if (response.toolAssigneeCount) {
-
                     var StatusData = response.toolAssigneeCount;
-
                     var total = parseInt(StatusData['tool_assignee_total']) || 0;
                     var percentage = parseFloat(StatusData['tool_assignee_percentage']) || 0;
-
                     $('#tool_assignee_total').html(total);
                     $('#tool_assignee_closer').html(percentage.toFixed(2));
                 }
@@ -807,23 +702,16 @@
                 console.log("Error:", error);
                 console.log("Response Text:", xhr.responseText);
             }
-
         });
     }
-
-
     let inductionMonthChart = null;
-
     function DisplayInductionMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/hse/inductionMonthCount') }}";
         $('#inductionChart').html('');
-
         if (inductionMonthChart) {
             inductionMonthChart.destroy();
             inductionMonthChart = null;
         }
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -849,7 +737,6 @@
                 `);
                     return;
                 }
-
                 inductionMonthChart = new ApexCharts(
                     document.querySelector("#inductionChart"), {
                         chart: {
@@ -874,12 +761,9 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-
                                     var months = formattedData.months || [];
                                     var counts = formattedData.series[0].data || [];
-
                                     if (!months[index] || counts[index] === 0) return;
-
                                     let params = new URLSearchParams({
                                         month: months[index],
                                         company_id: company_id,
@@ -889,12 +773,9 @@
                                         dashboard_start_date: start_date,
                                         dashboard_end_date: end_date,
                                         draft: 1,
-
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('trng/hse/list') }}?" + params.toString();
-
                                 }
                             }
                         },
@@ -923,7 +804,6 @@
                         }
                     }
                 );
-
                 inductionMonthChart.render();
             },
             error: function(xhr, status, error) {
@@ -932,9 +812,7 @@
             }
         });
     }
-
     let InductionStatusChart = null;
-
     function DisplayInductionStatusCount(
         company_id = "",
         location_id = "",
@@ -943,16 +821,12 @@
         start_date = "",
         end_date = ""
     ) {
-
         $('#hseStatus').html('');
-
         if (InductionStatusChart) {
             InductionStatusChart.destroy();
             InductionStatusChart = null;
         }
-
         var url = "{{ admin_url('trng/hse/inductionstatus') }}";
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -966,12 +840,10 @@
             },
             dataType: 'json',
             success: function(formattedData) {
-
                 if (!formattedData ||
                     !formattedData.series ||
                     formattedData.series.length === 0 ||
                     formattedData.series.every(v => v === 0)) {
-
                     $('#hseStatus').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
                         {{ __('common.no_data_found') }}
@@ -979,7 +851,6 @@
                 `);
                     return;
                 }
-
                 InductionStatusChart = new ApexCharts(
                     document.querySelector("#hseStatus"), {
                         chart: {
@@ -1001,15 +872,11 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-
                                     var statusArray = formattedData.statusKeys || [];
                                     var seriesArray = formattedData.series || [];
-
                                     if (!statusArray[index] || seriesArray[index] === 0) return;
-
                                     let params = new URLSearchParams({
                                         dashboard_status: statusArray[index], // numeric value
                                         company_id,
@@ -1019,14 +886,11 @@
                                         dashboard_start_date: start_date,
                                         dashboard_end_date: end_date,
                                         draft: 1,
-
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('trng/hse/list') }}?" + params.toString();
                                 }
                             }
-
                         },
                         labels: formattedData.labels,
                         series: formattedData.series,
@@ -1050,7 +914,6 @@
                         }
                     }
                 );
-
                 InductionStatusChart.render();
             },
             error: function(xhr) {
@@ -1059,19 +922,14 @@
             }
         });
     }
-
     let visitorMonthChart = null;
-
     function DisplayVisitorMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/visitor/visitorMonthCount') }}";
         $('#Visitorchart').html('');
-
         if (visitorMonthChart) {
             visitorMonthChart.destroy();
             visitorMonthChart = null;
         }
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -1097,7 +955,6 @@
                 `);
                     return;
                 }
-
                 visitorMonthChart = new ApexCharts(
                     document.querySelector("#Visitorchart"), {
                         chart: {
@@ -1122,12 +979,9 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-
                                     var months = formattedData.months || [];
                                     var counts = formattedData.series[0].data || [];
-
                                     if (!months[index] || counts[index] === 0) return;
-
                                     let params = new URLSearchParams({
                                         month: months[index],
                                         company_id: company_id,
@@ -1138,10 +992,8 @@
                                         dashboard_end_date: end_date,
                                         draft: 1,
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('trng/visitor/list') }}?" + params.toString();
-
                                 }
                             }
                         },
@@ -1170,7 +1022,6 @@
                         }
                     }
                 );
-
                 visitorMonthChart.render();
             },
             error: function(xhr, status, error) {
@@ -1179,9 +1030,7 @@
             }
         });
     }
-
     let VisitorStatusChart = null;
-
     function DisplayVisitorStatusCount(
         company_id = "",
         location_id = "",
@@ -1190,16 +1039,12 @@
         start_date = "",
         end_date = ""
     ) {
-
         $('#visitorStatus').html('');
-
         if (VisitorStatusChart) {
             VisitorStatusChart.destroy();
             VisitorStatusChart = null;
         }
-
         var url = "{{ admin_url('trng/visitor/visitorstatus') }}";
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -1213,12 +1058,10 @@
             },
             dataType: 'json',
             success: function(formattedData) {
-
                 if (!formattedData ||
                     !formattedData.series ||
                     formattedData.series.length === 0 ||
                     formattedData.series.every(v => v === 0)) {
-
                     $('#visitorStatus').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
                         {{ __('common.no_data_found') }}
@@ -1226,7 +1069,6 @@
                 `);
                     return;
                 }
-
                 VisitorStatusChart = new ApexCharts(
                     document.querySelector("#visitorStatus"), {
                         chart: {
@@ -1248,15 +1090,11 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-
                                     var statusArray = formattedData.statusKeys || [];
                                     var seriesArray = formattedData.series || [];
-
                                     if (!statusArray[index] || seriesArray[index] === 0) return;
-
                                     let params = new URLSearchParams({
                                         dashboard_status: statusArray[index],
                                         company_id,
@@ -1266,14 +1104,11 @@
                                         dashboard_start_date: start_date,
                                         dashboard_end_date: end_date,
                                         draft: 1,
-
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('trng/visitor/list') }}?" + params.toString();
                                 }
                             }
-
                         },
                         labels: formattedData.labels,
                         series: formattedData.series,
@@ -1305,7 +1140,6 @@
                         }
                     }
                 );
-
                 VisitorStatusChart.render();
             },
             error: function(xhr) {
@@ -1314,20 +1148,14 @@
             }
         });
     }
-
     let TrainingMonthChart = null;
-
     function DisplayTrainingMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/training/trainingMonthCount') }}";
-
         $('#trainingchart').html('');
-
         if (TrainingMonthChart) {
             TrainingMonthChart.destroy();
             TrainingMonthChart = null;
         }
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -1353,7 +1181,6 @@
                 `);
                     return;
                 }
-
                 TrainingMonthChart = new ApexCharts(
                     document.querySelector("#trainingchart"), {
                         chart: {
@@ -1378,12 +1205,9 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-
                                     var months = formattedData.months || [];
                                     var counts = formattedData.series[0].data || [];
-
                                     if (!months[index] || counts[index] === 0) return;
-
                                     let params = new URLSearchParams({
                                         month: months[index],
                                         company_id: company_id,
@@ -1393,12 +1217,9 @@
                                         dashboard_start_date: start_date,
                                         dashboard_end_date: end_date,
                                         draft: 1,
-
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('trng/training/list') }}?" + params.toString();
-
                                 }
                             }
                         },
@@ -1427,7 +1248,6 @@
                         }
                     }
                 );
-
                 TrainingMonthChart.render();
             },
             error: function(xhr, status, error) {
@@ -1437,18 +1257,13 @@
         });
     }
     let ToolMonthChart = null;
-
     function DisplayToolonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/tool/toolMonthCount') }}";
-
         $('#toolchart').html('');
-
         if (ToolMonthChart) {
             ToolMonthChart.destroy();
             ToolMonthChart = null;
         }
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -1474,7 +1289,6 @@
                 `);
                     return;
                 }
-
                 ToolMonthChart = new ApexCharts(
                     document.querySelector("#toolchart"), {
                         chart: {
@@ -1499,12 +1313,9 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-
                                     var months = formattedData.months || [];
                                     var counts = formattedData.series[0].data || [];
-
                                     if (!months[index] || counts[index] === 0) return;
-
                                     let params = new URLSearchParams({
                                         month: months[index],
                                         company_id: company_id,
@@ -1514,12 +1325,9 @@
                                         dashboard_start_date: start_date,
                                         dashboard_end_date: end_date,
                                         draft: 1,
-
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('trng/tool/list') }}?" + params.toString();
-
                                 }
                             }
                         },
@@ -1548,7 +1356,6 @@
                         }
                     }
                 );
-
                 ToolMonthChart.render();
             },
             error: function(xhr, status, error) {
@@ -1557,9 +1364,7 @@
             }
         });
     }
-
     let TrainingStatusChart = null;
-
     function DisplayTrainingStatusCount(
         company_id = "",
         location_id = "",
@@ -1568,16 +1373,12 @@
         start_date = "",
         end_date = ""
     ) {
-
         $('#trainingstatus').html('');
-
         if (TrainingStatusChart) {
             TrainingStatusChart.destroy();
             TrainingStatusChart = null;
         }
-
         var url = "{{ admin_url('trng/training/trainingstatus') }}";
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -1591,12 +1392,10 @@
             },
             dataType: 'json',
             success: function(formattedData) {
-
                 if (!formattedData ||
                     !formattedData.series ||
                     formattedData.series.length === 0 ||
                     formattedData.series.every(v => v === 0)) {
-
                     $('#trainingstatus').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
                         {{ __('common.no_data_found') }}
@@ -1604,7 +1403,6 @@
                 `);
                     return;
                 }
-
                 TrainingStatusChart = new ApexCharts(
                     document.querySelector("#trainingstatus"), {
                         chart: {
@@ -1626,15 +1424,11 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-
                                     var statusArray = formattedData.statusKeys || [];
                                     var seriesArray = formattedData.series || [];
-
                                     if (!statusArray[index] || seriesArray[index] === 0) return;
-
                                     let params = new URLSearchParams({
                                         dashboard_status: statusArray[index], // numeric value
                                         company_id,
@@ -1644,14 +1438,11 @@
                                         dashboard_start_date: start_date,
                                         dashboard_end_date: end_date,
                                         draft: 1,
-
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('trng/training/list') }}?" + params.toString();
                                 }
                             }
-
                         },
                         labels: formattedData.labels,
                         series: formattedData.series,
@@ -1683,7 +1474,6 @@
                         }
                     }
                 );
-
                 TrainingStatusChart.render();
             },
             error: function(xhr) {
@@ -1693,7 +1483,6 @@
         });
     }
     let ToolStatusChart = null;
-
     function DisplayToolBoxStatusCount(
         company_id = "",
         location_id = "",
@@ -1702,16 +1491,12 @@
         start_date = "",
         end_date = ""
     ) {
-
         $('#toolstatus').html('');
-
         if (ToolStatusChart) {
             ToolStatusChart.destroy();
             ToolStatusChart = null;
         }
-
         var url = "{{ admin_url('trng/tool/toolstatus') }}";
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -1726,12 +1511,10 @@
             dataType: 'json',
             success: function(formattedData) {
                 console.log(formattedData)
-
                 if (!formattedData ||
                     !formattedData.series ||
                     formattedData.series.length === 0 ||
                     formattedData.series.every(v => v === 0)) {
-
                     $('#toolstatus').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
                         {{ __('common.no_data_found') }}
@@ -1739,7 +1522,6 @@
                 `);
                     return;
                 }
-
                 ToolStatusChart = new ApexCharts(
                     document.querySelector("#toolstatus"), {
                         chart: {
@@ -1761,15 +1543,11 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-
                                     var statusArray = formattedData.statusKeys || [];
                                     var seriesArray = formattedData.series || [];
-
                                     if (!statusArray[index] || seriesArray[index] === 0) return;
-
                                     let params = new URLSearchParams({
                                         dashboard_status: statusArray[index], // numeric value
                                         company_id,
@@ -1779,14 +1557,11 @@
                                         dashboard_start_date: start_date,
                                         dashboard_end_date: end_date,
                                         draft: 1,
-
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('trng/tool/list') }}?" + params.toString();
                                 }
                             }
-
                         },
                         labels: formattedData.labels,
                         series: formattedData.series,
@@ -1818,7 +1593,6 @@
                         }
                     }
                 );
-
                 ToolStatusChart.render();
             },
             error: function(xhr) {
@@ -1827,21 +1601,15 @@
             }
         });
     }
-
     var trainingCalender = null;
-
     function DisplayTrainingCalendar(company_id = "", location_id = "", unit_id = "", department_id = "",
         start_date = "", end_date = "") {
-
         var url = "{{ admin_url('trng/dashboard/TrainingCalendar') }}";
-
         $('#trainingCalender').html('');
-
         if (trainingCalender) {
             trainingCalender.destroy();
             trainingCalender = null;
         }
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -1855,7 +1623,6 @@
             },
             dataType: 'json',
             success: function(events) {
-
                 if (!events || events.length === 0) {
                     $('#trainingCalender').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
@@ -1864,7 +1631,6 @@
                 `);
                     return;
                 }
-
                 trainingCalender = new FullCalendar.Calendar(
                     document.getElementById('trainingCalender'), {
                         initialView: 'dayGridMonth',
@@ -1884,7 +1650,6 @@
                         eventClick: function(info) {
                             info.jsEvent.preventDefault();
                             let clickedDate = info.event.startStr;
-
                             let params = new URLSearchParams({
                                 calendar_date: clickedDate,
                                 company: company_id,
@@ -1894,15 +1659,11 @@
                                 start_date: start_date,
                                 end_date: end_date,
                                 draft: 1,
-
                             });
-
                             window.location.href = info.event.url;
-
                         }
                     }
                 );
-
                 trainingCalender.render();
             },
             error: function(xhr) {
@@ -1913,8 +1674,6 @@
             }
         });
     }
-
-
     $(document).on('change', '#company_id', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -1991,19 +1750,12 @@
             $('#department_id').trigger('change');
         }
     });
-
     // filter dashboard
-
-
-
     $('#formsearch').submit(function(e) {
         e.preventDefault();
         filterDashboard();
         searchApplied = true;
-
     });
-
-
     $(document).on('click', '#resetform', function() {
         $('#formsearch .select2').val(null).trigger('change');
         $('#formsearch .date-reset').val('').trigger('change');
@@ -2013,24 +1765,16 @@
         filterDashboard();
         searchApplied = false;
     });
-
     let searchApplied = false;
-
     function cardRedirectUrl(url) {
-
         let token = $('meta[name="csrf-token"]').attr('content');
-
         let form = $('<form>', {
             method: 'POST',
             action: url
         });
-
         form.append('<input type="hidden" name="_token" value="' + token + '">');
-
         form.append('<input type="hidden" name="draft" value="1">');
-
         if (searchApplied) {
-
             form.append('<input type="hidden" name="company" value="' + $('#company_id').val() + '">');
             form.append('<input type="hidden" name="location" value="' + $('#location_id').val() + '">');
             form.append('<input type="hidden" name="department" value="' + $('#department_id').val() + '">');
@@ -2038,29 +1782,21 @@
             form.append('<input type="hidden" name="start_date" value="' + $('#start_date').val() + '">');
             form.append('<input type="hidden" name="end_date" value="' + $('#end_date').val() + '">');
         }
-
         $('body').append(form);
         form[0].submit();
     }
-
-
-
-
     $('.induction_total').on('click', function() {
         var url = "{{ admin_url('trng/hse/list') }}";
         cardRedirectUrl(url);
     });
-
     $('.vst_total').on('click', function() {
         var url = "{{ admin_url('trng/visitor/list') }}";
         cardRedirectUrl(url);
     });
-
     $('.trng_total').on('click', function() {
         var url = "{{ admin_url('trng/training/list') }}";
         cardRedirectUrl(url);
     });
-
     $('.tool_total').on('click', function() {
         var url = "{{ admin_url('trng/tool/list') }}";
         cardRedirectUrl(url);

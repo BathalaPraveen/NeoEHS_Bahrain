@@ -1,7 +1,6 @@
 @extends('admin.layouts.layout')
-@section('title', 'Employee view')
+@section('title', __('administration.emp_view'))
 @section('pageurl', admin_url('employee/list'))
-
 @section('style')
 <style>
     .require::after {
@@ -9,11 +8,8 @@
         color: red;
     }
 </style>
-
 @endsection
-
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
         <!--breadcrumb-->
@@ -24,47 +20,37 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">Employee Management</li>
-                        <li class="breadcrumb-item"><a href="{{ admin_url('employee/list') }}"
-                                class="">Employee</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Employee view</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.emp_manag') }}</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('employee/list') }}">{{ __('administration.employee_list') }}</a> </li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('administration.emp_view') }}</li>
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
                     <div class="card border-top border-0 border-4 border-primary">
-
-
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
-                                        <h5 class="card-title">Employee view</h5>
+                                        <h5 class="card-title">{{ __('administration.emp_view') }}</h5>
                                     </div>
                                     <div class="ms-auto">
-
                                         <x-button-back href="{{ admin_url('employee/list') }}"></x-button-back>
-
                                     </div>
                                 </div>
                             </div>
                             <hr />
-
                             <div class="row">
                                 <!-- Personal Details Card -->
                                 <div class="col-12">
                                     <div class="card p-3">
-                                        <div class="card-header m-0 "
-                                            style="background: #203669 !important;padding:10px;color:#ffffff;">
-                                            <b>Personal Details</b>
+                                        <div class="container-bg p-9">
+                                            <b>{{ __('common.personal_details') }}</b>
                                         </div>
                                         <div class="card-body p-0">
                                             <table class="table table-bordered" style="width: 100%; margin-bottom: 0;">
@@ -86,12 +72,12 @@
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td style="width: 20%; text-align: left;"><b>Gender</b></td>
+                                                        <td style="width: 20%; text-align: left;"><b>{{ __('common.gender') }}</b></td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
                                                             {{ isset($employee->gender) ? $employee->gender : '-' }}
                                                         </td>
-                                                        <td style="width: 20%; text-align: left;"><b>Employee Email</b>
+                                                        <td style="width: 20%; text-align: left;"><b>{{__('common.email')}}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
@@ -99,13 +85,13 @@
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td style="width: 20%; text-align: left;"><b>Joining Date</b>
+                                                        <td style="width: 20%; text-align: left;"><b>{{__('administration.joining_date')}}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
                                                             {{ $employee->joining_date ? Displaydateformat($employee->joining_date) : '-' }}
                                                         </td>
-                                                        <td style="width: 20%; text-align: left;"><b>Employee Type</b>
+                                                        <td style="width: 20%; text-align: left;"><b>{{ __('administration.emp_type') }}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
@@ -114,15 +100,14 @@
                                                     </tr>
                                                     <tr>
                                                         <td style="width: 20%; text-align: left;">
-                                                            <b>Date of Birth</b>
+                                                            <b>{{__('common.dob')}}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
                                                             {{ $employee->dob ? Displaydateformat($employee->dob) : '-' }}
                                                         </td>
-
                                                         <td style="width: 20%; text-align: left;">
-                                                            <b>Phone Number</b>
+                                                            <b>{{__('common.ph_num')}}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
@@ -131,15 +116,14 @@
                                                     </tr>
                                                     <tr>
                                                         <td style="width: 20%; text-align: left;">
-                                                            <b>Experience</b>
+                                                            <b>{{ __('common.past_experience') }}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
                                                             {{ isset($employee->experience) ? $employee->experience : '-' }}
                                                         </td>
-
                                                         <td style="width: 20%; text-align: left;">
-                                                            <b>Nationality</b>
+                                                            <b>{{ __('common.nationality') }}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
@@ -148,15 +132,14 @@
                                                     </tr>
                                                      <tr>
                                                         <td style="width: 20%; text-align: left;">
-                                                            <b>User Role</b>
+                                                            <b>{{ __('common.user_role')}}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
                                                             {{ getRoleName($employee->user_role) ?? '-' }}
                                                         </td>
- 
                                                         <td style="width: 20%; text-align: left;">
-                                                            <b>Designation</b>
+                                                            <b>{{ __('common.des_name')}}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
@@ -171,9 +154,8 @@
                                 <!-- Location Details Card -->
                                 <div class="col-12">
                                     <div class="card p-3">
-                                        <div class="card-header m-0 "
-                                            style="background: #203669 !important;padding:10px;color:#ffffff;">
-                                            <b>Location Details</b>
+                                        <div class="container-bg p-9">
+                                            <b>{{__('common.loc_details')}}</b>
                                         </div>
                                         <div class="card-body p-0">
                                             <table class="table table-bordered" style="width: 100%; margin-bottom: 0;">
@@ -234,9 +216,7 @@
     <!--end row-->
 </div>
 </div>
-
 @stop
-
 @push('script')
 <script type="text/javascript"></script>
 @endpush

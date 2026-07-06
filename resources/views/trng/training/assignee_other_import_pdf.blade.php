@@ -19,9 +19,6 @@
             @foreach ($content as $key => $value)
             <tr>
                 @php
-
-
-
                 @endphp
                 <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                     {{ $i }}
@@ -35,24 +32,20 @@
                   <td style='padding: 7px;border: 0.5px solid'>
                     {{($value->other_phone_number) }}
                 </td>
-               
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ ($value->other_remarks) }}
                 </td>
-                
                  <td style='padding:7px;border:0.5px solid;text-align:center'>
                     @php
                     $attendance_method = $value->img_attendance_submit_method;
                     $attendance_status = $value->tr_attendence_status;
                     @endphp
-
                     @if($attendance_method == 1)
                     {{ $attendance_status == 1 ? __('training.present') : __('training.absent') }}
                     @else
                     {{ __('training.pending') }}
                     @endif
 </td>
-
             </tr>
             @php
             $i++;

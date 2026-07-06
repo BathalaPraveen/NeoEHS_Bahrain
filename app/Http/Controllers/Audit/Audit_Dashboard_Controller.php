@@ -67,21 +67,21 @@ class Audit_Dashboard_Controller extends Controller
                 $masterLink = [
                     [
                         'link' => 'audit/audit_plan/list',
-                        'name' => 'audit plan',
+                        'name' => __('audit.audit_plan'),
                         'count' => gettotalCount('audit_plan'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                      [
                         'link' => 'audit/audit_report/list',
-                        'name' => 'audit report',
+                        'name' => __('audit.audit_report_label'),
                         'count' => gettotalCount('audit_report'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                      [
                         'link' => 'audit/atar/list',
-                        'name' => 'atar',
+                        'name' => __('audit.audit_atar'),
                         'count' => gettotalCount('audit_atar'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -132,7 +132,7 @@ class Audit_Dashboard_Controller extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('audit.something_went_wrong_short')], 500);
         }
     }
     public function AuditPlanMonth(Request $request)
@@ -166,7 +166,7 @@ class Audit_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('audit.something_went_wrong_short')], 500);
         }
     }
 
@@ -191,7 +191,7 @@ class Audit_Dashboard_Controller extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('audit.something_went_wrong_short')], 500);
         }
     }
 
@@ -232,7 +232,7 @@ class Audit_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $e) {
             report($e);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('audit.something_went_wrong_short')], 500);
         }
     }
 
@@ -260,7 +260,7 @@ class Audit_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('audit.something_went_wrong_short')
             ], 500);
         }
     }
@@ -297,7 +297,7 @@ class Audit_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('audit.something_went_wrong_short')], 500);
         }
     }
 public function AtarStatusCount(Request $request)
@@ -321,7 +321,7 @@ public function AtarStatusCount(Request $request)
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('audit.something_went_wrong_short')], 500);
         }
     }
 

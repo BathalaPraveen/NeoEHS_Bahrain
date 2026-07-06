@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', ' Audit Plan Add')
+@section('title', __('audit.audit_plan_add'))
 @section('pageurl', admin_url('audit/audit_plan/list'))
 @section('content')
     <style>
@@ -37,10 +37,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Audit Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('audit.audit_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('audit/audit_plan/list') }}" class="">Audit Plant</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Audit Plant Add</li>
+                                    href="{{ admin_url('audit/audit_plan/list') }}" class="">{{ __('audit.audit_plant') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('audit.audit_plan_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -54,7 +54,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Audit Plan</h5>
+                                            <h5 class="card-title">{{ __('audit.add_audit_plan') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('audit/audit_plan/list') }}"></x-button-back>
@@ -74,10 +74,10 @@
                                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                             <label for="" class="fw-bold p-2 bg-primary"
                                                                 style="color:white; font-size:18px;"
-                                                                id="card-header-box">Reporter Details</label>
+                                                                id="card-header-box">{{ __('audit.reporter_details') }}</label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Reporter Name</label>
+                                                                    <label class="form-label">{{ __('common.reporter_name') }}</label>
                                                                     <input type="text" readonly name="obs_reporter"
                                                                         id='obs_reporter' class="form-control"
                                                                         value="{{ $username }}">
@@ -85,7 +85,7 @@
                                                             </div>
                                                             <div class="col-md-4" style="display:none;">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Reporter ID </label>
+                                                                    <label class="form-label">{{ __('audit.reporter_id') }}</label>
                                                                     <input type="text" readonly name="obs_reporter_id"
                                                                         id='obs_reporter_id' class="form-control"
                                                                         value="{{ $user_id }}">
@@ -93,7 +93,7 @@
                                                             </div>
                                                             <div class="col-md-4" style="display:none;">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Role ID </label>
+                                                                    <label class="form-label">{{ __('audit.role_id') }}</label>
                                                                     <input type="text" readonly
                                                                         name="obs_reporter_role_id" id='obs_reporter_id'
                                                                         class="form-control" value="{{ $user->role }}">
@@ -110,7 +110,7 @@
                                                             </div>
                                                             <div class="col-md-4" style="display:none;">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Position ID </label>
+                                                                    <label class="form-label">{{ __('audit.position_id') }}</label>
                                                                     <input type="text" readonly
                                                                         name="user_desgination_id" id='user_desgination_id'
                                                                         class="form-control"
@@ -119,7 +119,7 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Reported Date and Time</label>
+                                                                    <label class="form-label">{{ __('audit.reported_date_time') }}</label>
                                                                     <input type="text" readonly
                                                                         name="obs_report_datetime" id='obs_reporter'
                                                                         class="form-control"
@@ -132,7 +132,7 @@
                                                         <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                             <label for="" class="fw-bold p-2 bg-primary"
                                                                 style="color:white; font-size:18px;"
-                                                                id="card-header-box">Operating Management Details</label>
+                                                                id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
                                                                     <label
@@ -186,13 +186,13 @@
                                                     <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style="color:white; font-size:18px;"
-                                                            id="card-header-box">Audit Details</label>
+                                                            id="card-header-box">{{ __('audit.audit_details') }}</label>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Audit Type</label>
+                                                                <label class="form-label require">{{ __('audit.audit_type') }}</label>
                                                                 <select name="audit_type" id="audit_type"
                                                                     class=" form-control select2" style="width: 100%">
-                                                                    <option value="">Select Audit Type</option>
+                                                                    <option value="">{{ __('audit.select_audit_type') }}</option>
                                                                     @foreach ($audit_types as $type)
                                                                         <option value="{{ encryptId($type->audit_id) }}">
                                                                             {{ $type->audit_type }}</option>
@@ -204,28 +204,28 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Standards</label>
+                                                                <label class="form-label require">{{ __('audit.standards') }}</label>
                                                                 <input type="text" name="standards" id='standards'
-                                                                    class="form-control" placeholder="Enter Standards">
+                                                                    class="form-control" placeholder="{{ __('audit.enter_standards') }}">
                                                                 <span class="text-danger standards_error"
                                                                     style="font-size: 12px;"></span>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Scope</label>
+                                                                <label class="form-label">{{ __('audit.scope') }}</label>
                                                                 <textarea name="scope" id="scope" ckedit="ckeditor"></textarea>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Objective</label>
+                                                                <label class="form-label">{{ __('audit.objective') }}</label>
                                                                 <textarea name="objective" id="objective" ckedit="ckeditor"></textarea>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Criteria</label>
+                                                                <label class="form-label">{{ __('audit.criteria') }}</label>
                                                                 <textarea name="criteria" id="criteria" ckedit="ckeditor"></textarea>
                                                             </div>
                                                         </div>
@@ -234,10 +234,10 @@
                                                         id="audit-operation-container">
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style="color:white; font-size:18px;" id="card-header-box">
-                                                            Audit Operation Details
+                                                            {{ __('audit.audit_operation_details') }}
                                                             <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                 id="">
-                                                                <i class="fa fa-plus-square"></i> Add More
+                                                                <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                             </span>
                                                         </label>
                                                         <div class="col-md-4 add-more-count">
@@ -275,7 +275,7 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group clockpicker" data-autoclose="true">
-                                                                <label class="form-label">Time</label>
+                                                                <label class="form-label">{{ __('audit.time') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="auditplans[0][time]">
                                                                 <span class="text-danger cert_end_date_error"
@@ -284,7 +284,7 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Auditor</label>
+                                                                <label class="form-label require">{{ __('audit.auditor') }}</label>
                                                                 <select name="auditplans[0][auditor][]" id="auditor"
                                                                     class="form-control select2" multiple
                                                                     style="width: 100%">
@@ -295,11 +295,11 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Lead Auditor</label>
+                                                                <label class="form-label require">{{ __('audit.lead_auditor') }}</label>
                                                                 <select name="auditplans[0][lead_auditor]"
                                                                     id="lead_auditor" class=" form-control select2"
                                                                     style="width: 100%">
-                                                                    <option value="">Select Lead Auditor</option>
+                                                                    <option value="">{{ __('audit.select_lead_auditor') }}</option>
                                                                 </select>
                                                                 <span class="text-danger lead_auditor_error"
                                                                     style="font-size: 12px;"></span>
@@ -307,7 +307,7 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Auditee</label>
+                                                                <label class="form-label require">{{ __('audit.auditee') }}</label>
                                                                 <select name="auditplans[0][auditee][]" id="auditee"
                                                                     class="form-control select2" multiple
                                                                     style="width: 100%">
@@ -318,18 +318,18 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Lead Auditee</label>
+                                                                <label class="form-label require">{{ __('audit.lead_auditee') }}</label>
                                                                 <select name="auditplans[0][lead_auditee]"
                                                                     id="lead_auditee" class=" form-control select2"
                                                                     style="width: 100%">
-                                                                    <option value="">Select Lead Auditee</option>
+                                                                    <option value="">{{ __('audit.select_lead_auditee') }}</option>
                                                                 </select>
                                                                 <span class="text-danger lead_auditee_error"
                                                                     style="font-size: 12px;"></span>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12 m-b-5">
-                                                            <label>Comment</label>
+                                                            <label>{{ __('audit.comment') }}</label>
                                                             <textarea cols="5" rows="2" class="form-control comment" name="auditplans[0][comment]" id="comment"></textarea>
                                                         </div>
                                                     </div>
@@ -412,7 +412,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -421,11 +421,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -439,7 +439,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -447,11 +447,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -471,7 +471,7 @@
 
                 success: function(data) {
 
-                    let options = '<option value="">Select Department</option>';
+                    let options = '<option value="">{{ __('common.select_dept') }}</option>';
 
                     $.each(data, function(key, value) {
                         options += `<option value="${value.id}">${value.name}</option>`;
@@ -488,7 +488,7 @@
                 },
 
                 error: function() {
-                    alert('Error fetching Department. Please try again.');
+                    alert('{{ __('common.er_fet_dep') }}');
                 }
             });
 
@@ -536,7 +536,7 @@
                     $auditeeSelect.trigger('change');
                 },
                 error: function() {
-                    console.log("Error fetching employee list");
+                    console.log("{{ __('common.er_fet_emp') }}");
                 }
             });
         }
@@ -560,7 +560,7 @@
             $('#auditor').on('change', function() {
                 let selectedOptions = $(this).find('option:selected');
                 let $leadAuditor = $('#lead_auditor');
-                $leadAuditor.empty().append('<option value="">Select Lead Auditor</option>');
+                $leadAuditor.empty().append('<option value="">{{ __('audit.select_lead_auditor') }}</option>');
                 selectedOptions.each(function() {
                     let val = $(this).val();
                     let text = $(this).data('name') || $(this).text();
@@ -572,7 +572,7 @@
             $('#auditee').on('change', function() {
                 let selectedOptions = $(this).find('option:selected');
                 let $leadAuditee = $('#lead_auditee');
-                $leadAuditee.empty().append('<option value="">Select Lead Auditee</option>');
+                $leadAuditee.empty().append('<option value="">{{ __('audit.select_lead_auditee') }}</option>');
                 selectedOptions.each(function() {
                     let val = $(this).val();
                     let text = $(this).data('name') || $(this).text();
@@ -588,7 +588,7 @@
                 let startDate = $(param).val();
                 if (!value || !startDate) return true;
                 return new Date(value) > new Date(startDate);
-            }, "End date must be after start date");
+            }, "{{ __('audit.end_date_after_start') }}");
 
             const baseConfig = {
                 ignore: [],
@@ -626,9 +626,9 @@
                 };
 
                 const messages = {
-                    cont_company: "Select Company",
-                    cont_unit: "Select Unit",
-                    cont_location: "Select Location"
+                    cont_company: "{{ __('audit.select_company_required') }}",
+                    cont_unit: "{{ __('audit.select_unit_required') }}",
+                    cont_location: "{{ __('audit.select_location_required') }}"
                 };
 
                 if (!isDraft) {
@@ -644,11 +644,11 @@
                         }
 
                     };
-                    messages["audit_type"] = "Please select an audit type";
+                    messages["audit_type"] = "{{ __('audit.select_audit_type_required') }}";
                     messages["standards"] = {
-                        required: "Please enter standards",
-                        minlength: "Standards must be at least 3 characters",
-                        maxlength: "Standards must not exceed 50 characters"
+                        required: "{{ __('audit.enter_standards_required') }}",
+                        minlength: "{{ __('audit.standards_min_length') }}",
+                        maxlength: "{{ __('audit.standards_max_length') }}"
                     };
                     $('[name^="auditplans"]').each(function() {
                         const name = $(this).attr('name');
@@ -657,37 +657,37 @@
                             rules[name] = {
                                 required: true
                             };
-                            messages[name] = "Please select a department";
+                            messages[name] = "{{ __('audit.select_department_required') }}";
                         } else if (name.includes('[start_date]')) {
                             rules[name] = {
                                 required: true
                             };
-                            messages[name] = "Please enter a start date";
+                            messages[name] = "{{ __('audit.enter_start_date_required') }}";
                         } else if (name.includes('[end_date]')) {
                             rules[name] = {
                                 required: true
                             };
-                            messages[name] = "Please enter an end date";
+                            messages[name] = "{{ __('audit.enter_end_date_required') }}";
                         } else if (name.includes('[auditor]')) {
                             rules[name] = {
                                 required: true
                             };
-                            messages[name] = "Please select an auditor";
+                            messages[name] = "{{ __('audit.select_auditor_required') }}";
                         } else if (name.includes('[lead_auditor]')) {
                             rules[name] = {
                                 required: true
                             };
-                            messages[name] = "Please select a lead auditor";
+                            messages[name] = "{{ __('audit.select_lead_auditor_required') }}";
                         } else if (name.includes('[auditee]')) {
                             rules[name] = {
                                 required: true
                             };
-                            messages[name] = "Please select an auditee";
+                            messages[name] = "{{ __('audit.select_auditee_required') }}";
                         } else if (name.includes('[lead_auditee]')) {
                             rules[name] = {
                                 required: true
                             };
-                            messages[name] = "Please select a lead auditee";
+                            messages[name] = "{{ __('audit.select_lead_auditee_required') }}";
                         }
                     });
                 }
@@ -741,14 +741,14 @@
                 }
 
                 Swal.fire({
-                    title: "Are you sure?",
-                    text: isDraft ? "Save as Draft?" : "Do you want to submit?",
+                    title: "{{ __('common.are_you_sure') }}",
+                    text: isDraft ? "{{ __('audit.save_as_draft') }}" : "{{ __('audit.submit_confirm') }}",
                     icon: "question",
                     showCancelButton: true,
                     confirmButtonColor: '#0cac1a',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes',
-                    cancelButtonText: 'No'
+                    confirmButtonText: '{{ __('common.yes') }}',
+                    cancelButtonText: '{{ __('common.no') }}'
                 }).then((result) => {
 
                     if (result.isConfirmed) {
@@ -771,8 +771,8 @@
             $('#auditor').empty().trigger('change');
             $('#auditee').empty().trigger('change');
 
-            $('#lead_auditor').empty().append('<option value="">Select Lead Auditor</option>');
-            $('#lead_auditee').empty().append('<option value="">Select Lead Auditee</option>');
+            $('#lead_auditor').empty().append('<option value="">{{ __('audit.select_lead_auditor') }}</option>');
+            $('#lead_auditee').empty().append('<option value="">{{ __('audit.select_lead_auditee') }}</option>');
 
             // ADD MORE ROWS
             $('.auditor-select').each(function () {
@@ -784,11 +784,11 @@
             });
 
             $('.lead-auditor-select').each(function () {
-                $(this).empty().append('<option value="">Select Lead Auditor</option>');
+                $(this).empty().append('<option value="">{{ __('audit.select_lead_auditor') }}</option>');
             });
 
             $('.lead-auditee-select').each(function () {
-                $(this).empty().append('<option value="">Select Lead Auditee</option>');
+                $(this).empty().append('<option value="">{{ __('audit.select_lead_auditee') }}</option>');
             });
 
         }
@@ -796,11 +796,11 @@
 
             // for add-more rows
             $('.cont-dept').each(function () {
-                $(this).empty().append('<option value="">Select Department</option>');
+                $(this).empty().append('<option value="">{{ __('common.select_dept') }}</option>');
             });
 
             // for first row
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
         }
         $(document).ready(function() {
             $('.clockpicker').clockpicker({
@@ -816,9 +816,9 @@
                 if (!unitId) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'Unit Required',
-                        text: 'Please select Unit first',
-                        confirmButtonText: 'OK'
+                        title: '{{ __('audit.unit_required') }}',
+                        text: '{{ __('audit.please_select_unit_first') }}',
+                        confirmButtonText: '{{ __('common.ok') }}'
                     });
                     return;
                 }
@@ -832,7 +832,7 @@
 
                     success: function(data) {
 
-                        let departmentOptions = '<option value="">Select Department</option>';
+                        let departmentOptions = '<option value="">{{ __('common.select_dept') }}</option>';
 
                         $.each(data, function(key, value) {
                             departmentOptions += '<option value="' + value.id + '">' +
@@ -895,7 +895,7 @@
             <div class="col-md-4 mb-2">
             <div class="form-group clockpicker">
 
-            <label class="form-label">Time</label>
+            <label class="form-label">{{ __('audit.time') }}</label>
 
             <input type="text"
             class="form-control"
@@ -907,7 +907,7 @@
             <div class="col-md-4 mb-2">
             <div class="form-group form-input">
 
-            <label class="form-label require">Auditor</label>
+            <label class="form-label require">{{ __('audit.auditor') }}</label>
 
             <select name="auditplans[${i}][auditor][]"
             class="form-control select2 auditor-select"
@@ -919,13 +919,13 @@
             <div class="col-md-4 mb-2">
             <div class="form-group form-input">
 
-            <label class="form-label require">Lead Auditor</label>
+            <label class="form-label require">{{ __('audit.lead_auditor') }}</label>
 
             <select name="auditplans[${i}][lead_auditor]"
             class="form-control select2 lead-auditor-select"
             style="width:100%">
 
-            <option value="">Select Lead Auditor</option>
+            <option value="">{{ __('audit.select_lead_auditor') }}</option>
 
             </select>
 
@@ -935,7 +935,7 @@
             <div class="col-md-4 mb-2">
             <div class="form-group form-input">
 
-            <label class="form-label require">Auditee</label>
+            <label class="form-label require">{{ __('audit.auditee') }}</label>
 
             <select name="auditplans[${i}][auditee][]"
             class="form-control select2 auditee-select"
@@ -949,13 +949,13 @@
             <div class="col-md-4 mb-2">
             <div class="form-group form-input">
 
-            <label class="form-label require">Lead Auditee</label>
+            <label class="form-label require">{{ __('audit.lead_auditee') }}</label>
 
             <select name="auditplans[${i}][lead_auditee]"
             class="form-control select2 lead-auditee-select"
             style="width:100%">
 
-            <option value="">Select Lead Auditee</option>
+            <option value="">{{ __('audit.select_lead_auditee') }}</option>
 
             </select>
 
@@ -963,7 +963,7 @@
             </div>
 
             <div class="col-md-12">
-            <label>Comment</label>
+            <label>{{ __('audit.comment') }}</label>
 
             <textarea
             class="form-control"
@@ -999,9 +999,9 @@
                 var $leadAuditeeSelect = $group.find('.lead-auditee-select');
 
                 // Clear all first
-                $leadAuditorSelect.empty().append('<option value="">Select Lead Auditor</option>').trigger(
+                $leadAuditorSelect.empty().append('<option value="">{{ __('audit.select_lead_auditor') }}</option>').trigger(
                     'change');
-                $leadAuditeeSelect.empty().append('<option value="">Select Lead Auditee</option>').trigger(
+                $leadAuditeeSelect.empty().append('<option value="">{{ __('audit.select_lead_auditee') }}</option>').trigger(
                     'change');
 
                 if (!deptId) return;
@@ -1021,7 +1021,7 @@
                         $auditeeSelect.empty().trigger('change');
 
                         // ADD DEFAULT OPTION (optional)
-                        $auditeeSelect.append('<option value="">Select Auditee</option>');
+                        $auditeeSelect.append('<option value="">{{ __('audit.select_auditee') }}</option>');
 
                         // Populate Auditor
                         $.each(response.result, function(index, employee) {
@@ -1043,7 +1043,7 @@
                         $auditeeSelect.trigger('change');
                     },
                     error: function() {
-                        console.log("Error fetching employee list");
+                        console.log("{{ __('common.er_fet_emp') }}");
                     }
                 });
             });
@@ -1053,7 +1053,7 @@
                 var $leadAuditorSelect = $group.find('.lead-auditor-select');
 
                 // Reset Lead Auditor
-                $leadAuditorSelect.empty().append('<option value="">Select Lead Auditor</option>');
+                $leadAuditorSelect.empty().append('<option value="">{{ __('audit.select_lead_auditor') }}</option>');
 
                 // Populate only from selected Auditor(s)
                 var selectedAuditors = $(this).val() || [];
@@ -1072,7 +1072,7 @@
                 var $leadAuditeeSelect = $group.find('.lead-auditee-select');
 
                 // Reset Lead Auditee
-                $leadAuditeeSelect.empty().append('<option value="">Select Lead Auditee</option>');
+                $leadAuditeeSelect.empty().append('<option value="">{{ __('audit.select_lead_auditee') }}</option>');
 
                 // Populate only from selected Auditee(s)
                 var selectedAuditees = $(this).val() || [];

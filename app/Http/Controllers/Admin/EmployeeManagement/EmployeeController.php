@@ -64,16 +64,29 @@ class EmployeeController extends Controller
             if ($request->ajax()) {
                 try {
                     $data =  $this->employee->list();
-                    // dd($data);
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('status', function ($row) {
                             if ($row->status == 1) {
-                                $text = "<span style='color:black;background-color:orange;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>Pending</span>";
-                            } else if ($row->status == 2) {
-                                $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Activated<span>";
-                            } else if ($row->status == 3) {
-                                $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >De-Activated<span>";
+                                $text = "<span style='color:black;background-color:orange;padding:5px 10px;cursor:pointer'
+                                            data-id='" . encryptId($row->id) . "'
+                                            data-type='1'>"
+                                            . __('common.pending') .
+                                        "</span>";
+                            } elseif ($row->status == 2) {
+                                $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer'
+                                            data-id='" . encryptId($row->id) . "'
+                                            data-type='0'>"
+                                            . __('administration.activated') .
+                                        "</span>";
+                            } elseif ($row->status == 3) {
+                                $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer'
+                                            data-id='" . encryptId($row->id) . "'
+                                            data-type='0'>"
+                                            . __('administration.deactivated') .
+                                        "</span>";
+                            } else {
+                                $text = '-';
                             }
 
                             return $text;
@@ -105,7 +118,7 @@ class EmployeeController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -176,26 +189,26 @@ class EmployeeController extends Controller
                 'department_name' => 'required',
             ];
             $messages = [
-                'emp_id.required' => 'Please Enter Employee ID',
-                'emp_name.required' => 'Please Enter Employee Name ',
-                'emp_name.string' => 'Employee name must be a string.',
-                'employee_type.required' => 'Please Select Employee Typ ',
-                'gender.required' => 'Please Select Gender',
-                'email.required' => 'Please Enter Email',
-                'email.email' => 'Email must be a valid email address.',
-                'dob.required' => 'Please Enter Date of Birth',
-                'joining_date.required' => 'Please Enter Joining Date',
-                'experience.required' => 'Please Enter Experience',
-                'phone_number.required' => 'Please Enter Phone Number',
-                'phone_number.digits' => 'Phone number must be exactly 10 digits.',
-                'nationality.required' => 'Please Select Nationality',
-                'role.required' => 'Please Select Role',
-                'designation.required' => 'Please Select Designation',
-                'company_id.required' => 'Please Select Company',
-                'project_id.required' => 'Please Select Project',
-                'location_id.required' => 'Please Select Location',
-                'unit_id.required' => 'Please Select Unit',
-                'department_name.required' => 'Please Enter Department Name',
+                'emp_id.required' =>__('administration.emp_id_req'),
+                'emp_name.required' => __('common.emp_name_req'),
+                'emp_name.string' => __('administration.emp_name_string'),
+                'employee_type.required' => __('administration.select_emp_type'),
+                'gender.required' => __('common.select_gender'),
+                'email.required' => __('administration.email_req'),
+                'email.email' => __('administration.valid_email'),
+                'dob.required' => __('administration.dob_req'),
+                'joining_date.required' =>  __('administration.doj_req'),
+                'experience.required' =>  __('administration.experience_req'),
+                'phone_number.required' =>__('common.ph_num_req'),
+                'phone_number.digits' =>__('common.ph_num_digits'),
+                'nationality.required' =>__('common.select_nationality'),
+                'role.required' => __('common.select_role'),
+                'designation.required' =>__('common.select_des'),
+                'company_id.required' =>  __('common.select_comp'),
+                'project_id.required' => __('common.select_proj'),
+                'location_id.required' =>__('common.select_loc'),
+                'unit_id.required' => __('common.select_unit'),
+                'department_name.required' => __('common.select_dept'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -207,15 +220,15 @@ class EmployeeController extends Controller
 
                 $employee = $this->employee->store($newUser->id);
                 // dd($employee);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('employee/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('employee/list'));
         }
     }
@@ -225,9 +238,9 @@ class EmployeeController extends Controller
             $id = decryptId($request->id);
             $this->User->deleterecord($id);
             $this->employee->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Emplopyee deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.emp_delete_succ')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function list(Request $request, $departmentId)
@@ -301,26 +314,26 @@ class EmployeeController extends Controller
                 'project' => 'required',
             ];
             $messages = [
-                'emp_id.required' => 'Please Enter Employee ID',
-                'emp_name.required' => 'Please Enter Employee Name ',
-                'emp_name.string' => 'Employee name must be a string.',
-                'employee_type.required' => 'Please Select Employee Typ ',
-                'gender.required' => 'Please Select Gender',
-                'email.required' => 'Please Enter Email',
-                'email.email' => 'Email must be a valid email address.',
-                'dob.required' => 'Please Enter Date of Birth',
-                'joining_date.required' => 'Please Enter Joining Date',
-                'experience.required' => 'Please Enter Experience',
-                'phone_number.required' => 'Please Enter Phone Number',
-                'phone_number.digits' => 'Phone number must be exactly 10 digits.',
-                'nationality.required' => 'Please Select Nationality',
-                'role.required' => 'Please Select Role',
-                'designation.required' => 'Please Select Designation',
-                'company.required' => 'Please Select Company',
-                'project.required' => 'Please Select Project',
-                'location.required' => 'Please Select Location',
-                'unit.required' => 'Please Select Unit',
-                'department.required' => 'Please Enter Department Name',
+                'emp_id.required' =>__('administration.emp_id_req'),
+                'emp_name.required' =>__('common.emp_name_req'),
+                'emp_name.string' => __('administration.emp_name_string'),
+                'employee_type.required' => __('administration.select_emp_type'),
+                'gender.required' => __('common.select_gender'),
+                'email.required' => __('administration.email_req'),
+                'email.email' => __('administration.valid_email'),
+                'dob.required' => __('administration.dob_req'),
+                'joining_date.required' => __('administration.doj_req'),
+                'experience.required' => __('administration.experience_req'),
+                'phone_number.required' => __('common.ph_num_req'),
+                'phone_number.digits' => __('common.ph_num_digits'),
+                'nationality.required' =>__('common.select_nationality'),
+                'role.required' =>__('common.select_role'),
+                'designation.required' =>__('common.select_des'),
+                'company.required' => __('common.select_comp'),
+                'project.required' => __('common.select_proj'),
+                'location.required' => __('common.select_loc'),
+                'unit.required' => __('common.select_unit'),
+                'department.required' => __('common.select_dept'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -328,11 +341,11 @@ class EmployeeController extends Controller
             }
             $userdataUpdate =  $this->User->userUpdate($id);
             $employee =  $this->employee->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('employee/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',__('common.something_went_wrong'));
             return redirect(admin_url('employee/list'));
         }
     }
@@ -342,19 +355,19 @@ class EmployeeController extends Controller
             $allData = $this->employee->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Id',
-                'Employee Name',
+                __("common.emp_id"),
+                __("common.emp_name"),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Project Name',
-                'User Role',
-                'Designation',
+                __("common.proj_name"),
+                __("common.user_role"),
+                __("administration.designation"),
                 __("common.status"),
                 __("common.created_date"),
             ];
@@ -368,15 +381,15 @@ class EmployeeController extends Controller
                 $export[] =  $data->location_name;
                 $export[] =  $data->unit_name;
                 $export[] =  $data->department_name;
-                $export[] =   $data->project_name;
-                $export[] =   $data->role_name;
-                $export[] =   $data->designation_name;
-                $export[] = $data->status == 1 ? 'Pending' : ($data->status == 2 ? 'Active' : ($data->status == 3 ? 'De-Active' : 'Unknown'));
+                $export[] =  $data->project_name;
+                $export[] =  $data->role_name;
+                $export[] =  $data->designation_name;
+                $export[] =  $data->status == 1 ? __('common.pending') : ($data->status == 2 ? __('administration.activated') : ($data->status == 3 ? __('administration.deactivated'):__('common.unknown')));
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Employee Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__("administration.employee") .'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -393,44 +406,47 @@ class EmployeeController extends Controller
 
             $allData = $this->employee->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error',  __('common.nodata'));
             }
               $header = [
                 __("common.sno"),
-                'Employee Id',
-                'Employee Name',
+                __("common.emp_id"),
+                __("common.emp_name"),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Project Name',
-                'User Role',
-                'Designation',
+                __("common.proj_name"),
+                __("common.user_role"),
+                __("administration.designation"),
                 __("common.status"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Employee Details",
+                'pagetitle' => __("common.employee_details"),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             // $mpdf->SetWatermarkImage(public_path('assets/images/logo-img.png'), 0.2, [100, 100], 'F');
             // $mpdf->showWatermarkImage = true;
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.employee.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Employee Master.pdf";
+            $filename =__("administration.employee") .".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -473,7 +489,7 @@ class EmployeeController extends Controller
     {
         // dd('hi');
         $employeeList = $this->employee
-            ->where('user_role', '14')
+            ->where('user_role', ROLE_DEPT_HEAD)
             ->where('department', $request->id)
             ->where('status', '2')
             ->where('trash', 'NO')
@@ -518,7 +534,7 @@ class EmployeeController extends Controller
             // Mail::to($Registration_email)
             // ->queue((new EmployeeRegisterEmail($details))->onQueue('email'));
             // dd("dfgdf");
-            return response()->json(['status' => 'success', 'msg' => 'Employee Activated'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.emp_activated_msg')], 200);
         } catch (Exception $ex) {
             dd($ex);
             // return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
@@ -527,15 +543,12 @@ class EmployeeController extends Controller
     public function employeedeActivate(Request $request)
     {
         $id = $request->id;
-        // dd( $id);
         try {
             $this->employee->employeedeActivate($id);
-
             $this->User->userActivate($id);
-
-            return response()->json(['status' => 'success', 'msg' => 'Employee De-Activated'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.emp_deactivated_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function passwordstore(Request $request)
@@ -547,8 +560,8 @@ class EmployeeController extends Controller
                 'confirm_password' => 'required',
             ];
             $messages = [
-                'password.required' => 'Please Enter Password',
-                'confirm_password.required' => 'Please Enter Confirm Password',
+                'password.required' => __('administration.password_req'),
+                'confirm_password.required' => __('administration.conf_password_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -556,15 +569,15 @@ class EmployeeController extends Controller
             }
             try {
                 $newUser = $this->User->passwordstore($id);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success',__('common.updated_success_msg'));
                 return redirect(admin_url('employee/list'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',__('common.something_went_wrong'));
             }
             return redirect(admin_url('employee/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',__('common.something_went_wrong'));
             return redirect(admin_url('employee/list'));
         }
     }

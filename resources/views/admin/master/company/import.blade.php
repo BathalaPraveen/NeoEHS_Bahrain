@@ -12,27 +12,21 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-
                             <li class="breadcrumb-item" aria-current="page">Master</li>
                             <li class="breadcrumb-item" aria-current="page">Company</li>
                             <li class="breadcrumb-item active" aria-current="page">Company Import</li>
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <!--end breadcrumb-->
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
-
-
                         <div class="card border-top border-0 border-4 border-primary">
                             <div class="card-body">
                                 <div class="card-header">
-
                                     <div class="d-lg-flex align-items-center justify-content-between gap-3">
-
                                         <div class="position-relative">
                                             <h5 class="card-title">Company Import</h5>
                                         </div>
@@ -42,7 +36,6 @@
                                                     href="{{ admin_url('company/sampledownload') }}"></x-button-download>
                                                 <x-button-back href="{{ admin_url('company/list') }}"></x-button-back>
                                             </div>
-
                                         </div>
                                     </div>
                                 </div>
@@ -83,7 +76,6 @@
             });
         });
         $(function() {
-
             $('#companyimport').validate({
                 rules: {
                     company_upload: {

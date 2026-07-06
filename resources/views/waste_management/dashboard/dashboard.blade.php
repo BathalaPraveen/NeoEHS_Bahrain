@@ -7,27 +7,22 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
         }
-
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
-
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
-
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -39,7 +34,6 @@
             border-radius: 10px;
             font-size: 40px;
         }
-
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -187,7 +181,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -210,26 +203,21 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.end_date').datepicker('setStartDate', e.date);
         });
-
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.start_date').datepicker('setEndDate', e.date);
         });
-
     });
         $(document).ready(function() {
             WasteDisplayDashboardCards();
             DisplayWasteStokeMonthCount();
             DisplayReportMonthCount();
         });
-
         function WasteDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('waste/dashboard/WasteDisplayCardDashboard') }}";
@@ -246,13 +234,10 @@
                 },
                 cache: false,
                 success: function(response) {
-
                     if (response.WasteCard) {
                         let rs = response.WasteCard;
-
                         let waste_total = parseInt(rs.waste_total) || 0;
                         let waste_closure = parseFloat(rs.waste_closing_percentage) || 0;
-
                         $('#waste_total').html(waste_total);
                         $('#waste_closure').html(waste_closure.toFixed(2));
                     }
@@ -264,7 +249,6 @@
         }
         // Waste Stoke  barchat
         var WasteStokeMonthChart = null;
-
         function DisplayWasteStokeMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date =
             "", end_date = "") {
@@ -394,11 +378,8 @@
                 }
             });
         }
-
-
         //Waste Report  barchat
         var WasteReportMonthChart = null;
-
         function DisplayReportMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('waste/dashboard/WasteReportMonthCount') }}";
@@ -529,7 +510,6 @@
                 }
             });
         }
-
         $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -631,7 +611,6 @@
             $('#formsearch .dates').trigger('change');
             filterDashboard();
         });
-
         function cardRedirectUrl(url) {
             let company_id = $('#company_id').val();
             let location_id = $('#location_id').val();

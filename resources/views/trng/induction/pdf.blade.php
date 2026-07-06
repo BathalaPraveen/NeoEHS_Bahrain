@@ -1,9 +1,7 @@
 @extends('admin.layouts.pdf-layout')
 @section('title', __('training.pdf_hse_induction'))
-
 <style>
     @page { margin-bottom: 80px; }
-
     .section-header {
         background-color: #203669;
         color: white;
@@ -12,13 +10,11 @@
         font-weight: bold;
         margin-bottom: 15px;
     }
-
     .info-table {
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 20px;
     }
-
     .info-table td {
         border: 1px solid black;
         padding: 8px;
@@ -26,20 +22,16 @@
         word-break: break-word;
         white-space: pre-wrap;
     }
-
     .label-cell {
         width: 25%;
         background-color: #f2f2f2;
         font-weight: bold;
     }
-
     .value-cell { width: 25%; }
     .full-value-cell { width: 75%; }
 </style>
-
 @section('pdf')
 <div style="width:100%;">
-
     {{-- ================= MAIN HEADER ================= --}}
     <table style="width:100%;margin-bottom:20px;">
         <tr>
@@ -48,7 +40,6 @@
             </td>
         </tr>
     </table>
-
     {{-- ================= REPORTER DETAILS ================= --}}
     <table class="info-table">
         <tr>
@@ -65,7 +56,6 @@
             <td colspan="3">{{ Displaydatetimeformat($hseData->tr_report_datetime) }}</td>
         </tr>
     </table>
-
     {{-- ================= OPERATING MANAGEMENT DETAILS ================= --}}
     <table class="info-table">
         <tr>
@@ -84,7 +74,6 @@
             <td class="value-cell">{{ getDepartment($hseData->tr_dept_id ?? '-') }}</td>
         </tr>
     </table>
-
     {{-- ================= INDUCTION DETAILS ================= --}}
     <table class="info-table">
         <tr>
@@ -113,7 +102,6 @@
             <td class="value-cell">{{ $hseData->tr_end_time ?? '-' }}</td>
         </tr>
     </table>
-
     {{-- ================= EMPLOYEE DETAILS ================= --}}
     <table class="info-table">
         <tr>
@@ -132,6 +120,5 @@
             <td colspan="2">{{ !empty($viewEmployees) ? implode(', ', $viewEmployees) : '-' }}</td>
         </tr>
     </table>
-
 </div>
 @endsection

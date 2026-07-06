@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Audit Plan')
+@section('title', __('audit.audit_plan_view'))
 @section('pageurl', admin_url('audit/audit_plan/list'))
 @push('style')
     <style>
@@ -47,10 +47,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Audit Management</li>
-                            <li class="breadcrumb-item"><a href="{{ admin_url('manage_document/list') }}"
-                                    class="">Audit Plan</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Audit Plan view</li>
+                            <li class="breadcrumb-item">{{ __('audit.audit_management') }}</li>
+                            <li class="breadcrumb-item"><a href="{{ admin_url('audit/audit_plan/list') }}"
+                                    class="">{{ __('audit.audit_plan') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('audit.audit_plan_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -64,7 +64,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Audit Plan View</h5>
+                                            <h5 class="card-title">{{ __('audit.audit_plan_view') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('audit/audit_plan/list') }}"></x-button-back>
@@ -80,7 +80,7 @@
                                             <div class="col-12">
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <b>Reporter Details</b>
+                                                        <b>{{ __('audit.reporter_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -89,15 +89,13 @@
                                                                     <tr>
 
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Reporter
-                                                                                Name</b></td>
+                                                                            <b>{{ __('common.reporter_name') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ getUsername($AuditPlanData->audit_reporter_id) }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Reporter's
-                                                                                Designation</b></td>
+                                                                            <b>{{ __('audit.reporter_designation') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ getDesignationname($AuditPlanData->audit_reporter_desg_id) }}
@@ -105,8 +103,7 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Reported Date
-                                                                                and Time</b></td>
+                                                                            <b>{{ __('audit.reported_date_time') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
                                                                             colspan="4">
@@ -120,7 +117,7 @@
                                                 </div>
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <b>Operating Management Details</b>
+                                                        <b>{{ __('common.operating_management_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -159,7 +156,7 @@
                                                 </div>
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <b>Audit Details</b>
+                                                        <b>{{ __('audit.audit_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -167,14 +164,14 @@
                                                                 <tbody>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Audit ID</b>
+                                                                            <b>{{ __('audit.audit_id') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $AuditPlanData->audit_id ? $AuditPlanData->audit_id : '-' }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Audit Type</b>
+                                                                            <b>{{ __('audit.audit_type') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
@@ -183,7 +180,7 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Standards</b>
+                                                                            <b>{{ __('audit.standards') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
@@ -194,7 +191,7 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Scope</b>
+                                                                            <b>{{ __('audit.scope') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
@@ -203,7 +200,7 @@
                                                                         </td>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Criteria</b>
+                                                                            <b>{{ __('audit.criteria') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
@@ -213,7 +210,7 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Objective</b>
+                                                                            <b>{{ __('audit.objective') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
@@ -229,7 +226,7 @@
                                                 @if (!empty($AuditOpertionalData) && count($AuditOpertionalData) > 0)
                                                     <div class="card p-3">
                                                         <div class="container-bg p-9">
-                                                            <b>Audit Operational Details</b>
+                                                            <b>{{ __('audit.audit_operational_details') }}</b>
                                                         </div>
                                                         <div class="card-body p-0 ">
                                                             @foreach ($AuditOpertionalData as $operdata)
@@ -238,7 +235,7 @@
                                                                         <tbody>
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Department</b>
+                                                                                    <b>{{ __('common.dept_name') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">:
                                                                                 </td>
@@ -246,7 +243,7 @@
                                                                                     {{ getDepartment($operdata->audit_dept_id) ?? '-' }}
                                                                                 </td>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Start Date</b>
+                                                                                    <b>{{ __('common.start_date') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -256,7 +253,7 @@
                                                                             </tr>
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>End Date</b>
+                                                                                    <b>{{ __('common.end_date') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -264,7 +261,7 @@
                                                                                     {{ Displaydateformat($operdata->end_date) ?? '-' }}
                                                                                 </td>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Time</b>
+                                                                                    <b>{{ __('audit.time') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -274,14 +271,14 @@
                                                                             </tr>
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Auditor</b></td>
+                                                                                    <b>{{ __('audit.auditor') }}</b></td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
                                                                                 <td style="width: 25%; text-align: left;">
                                                                                     {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $operdata->auditor))) }}
                                                                                 </td>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Lead Auditor</b></td>
+                                                                                    <b>{{ __('audit.lead_auditor') }}</b></td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
                                                                                 <td style="width: 25%; text-align: left;">
@@ -290,7 +287,7 @@
                                                                             </tr>
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Auditee</b>
+                                                                                    <b>{{ __('audit.auditee') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -298,7 +295,7 @@
                                                                                     {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $operdata->auditee))) }}
                                                                                 </td>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Lead Auditee</b>
+                                                                                    <b>{{ __('audit.lead_auditee') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -308,7 +305,7 @@
                                                                             </tr>
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Comment</b>
+                                                                                    <b>{{ __('audit.comment') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>

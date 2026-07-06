@@ -6,25 +6,19 @@
     .invalid-input {
         border: 1px solid red;
     }
-
-
-
     .btn-info {
         border-radius: 7px;
         color: white;
         background-color: rgb(10, 108, 255);
     }
-
     .btn-info:hover {
         color: white;
         background-color: rgb(10, 108, 255);
     }
-
     .btn-info:focus {
         color: white;
         background-color: rgb(10, 108, 255);
     }
-
     .fa {
         color: #fff !important;
         font-size: 13px;
@@ -54,18 +48,15 @@
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
                                         <h5 class="card-title">{{ __('training.visitor_induction_add') }}</h5>
                                     </div>
@@ -76,39 +67,27 @@
                             </div>
                             <hr />
                             <form id="visitoradd" novalidate method="POST" action="{{ admin_url('trng/visitor/add/submit') }}" autocomplete="off" enctype="multipart/form-data" novalidate>
-
                                 <div class="p-4 border rounded">
                                     @csrf
                                     <div class="row g-3">
-
-
                                         <div class="container-bg">
                                             <h5>{{ __('training.reporter_details') }}</h5>
                                         </div>
-
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">{{ __('training.reporter') }}</label>
                                             <input type="text" readonly name="vst_reporter" id='vst_reporter'
                                                 class="form-control" value="{{ $username }}">
                                         </div>
-
-
                                         <div class="col-md-4 form-input" style="display:none;">
                                             <label class="form-label">{{ __('training.reporter_id') }}</label>
                                             <input type="text" readonly name="vst_reporter_id" id='vst_reporter_id'
                                                 class="form-control" value="{{ $user_id }}">
                                         </div>
-
-
                                         <div class="col-md-4 form-input" style="display:none;">
                                             <label class="form-label">{{ __('training.role_id') }}</label>
                                             <input type="text" readonly name="vst_reporter_role_id"
                                                 id='obs_reporter_id' class="form-control" value="{{ $user->role }}">
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">{{ __('common.des_name') }}</label>
                                             <input type="text" readonly name="DES_NAME" id='DES_NAME'
@@ -120,22 +99,17 @@
                                                 id='user_desgination_id' class="form-control"
                                                 value="{{ $user->designation_id }}">
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label">{{ __('training.reported_date_time') }}</label>
                                             <input type="text" readonly name="vst_report_datetime" id='vst_report_datetime'
                                                 class="form-control"
                                                 value="{{ Displaydatetimeformat($currentDateTime) }}">
                                         </div>
-
                                     </div>
-
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg">
                                             <h5>{{ __('training.operating_mgmt_details') }}</h5>
                                         </div>
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.company_name') }}</label>
                                             <select name="cont_company" id="cont_company" class=" form-control select2"
@@ -151,8 +125,6 @@
                                             <span class="text-danger cont_company_error"
                                                 style="font-size: 12px;"></span>
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.loc_name') }}</label>
                                             <select name="cont_location" id="cont_location"
@@ -163,8 +135,6 @@
                                             <span class="text-danger cont_location_error"
                                                 style="font-size: 12px;"></span>
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.unit_name') }}</label>
                                             <select name="cont_unit" id="cont_unit" class=" form-control select2"
@@ -174,8 +144,6 @@
                                             </select>
                                             <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
                                         </div>
-
-
                                         <div class="col-md-4 form-input">
                                             <label class="form-label require">{{ __('common.dept_name') }}</label>
                                             <select name="cont_dept" id="cont_dept" class=" form-control select2"
@@ -186,12 +154,10 @@
                                             <span class="text-danger cont_dept_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg">
                                             <h5>{{ __('training.induction_details') }}</h5>
                                         </div>
-
                                         <div class="col-md-12">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('training.venue_description') }}</label>
@@ -203,7 +169,6 @@
                                                     placeholder="{{ __('training.enter_venue_description') }}"></textarea>
                                             </div>
                                         </div>
-
                                         <div class="col-md-12">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('training.induction_description') }}</label>
@@ -231,7 +196,6 @@
                                                     class="form-control start_date">
                                             </div>
                                         </div>
-
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('training.end_date') }}</label>
@@ -258,7 +222,6 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     <div class="row g-3" style="padding-top: 50px;">
                                         <div class="container-bg p-2 mb-2 d-flex justify-content-between align-items-center">
                                             <h5 class="mb-0">{{ __('training.visitor_details') }}</h5>
@@ -267,9 +230,6 @@
                                             </button>
                                         </div>
                                         <div class="container mt-4">
-
-
-
                                             <!-- Table -->
                                             <table class="table table-bordered align-middle">
                                                 <thead class="table-light">
@@ -281,16 +241,13 @@
                                                         <th style="width:5%">{{ __('common.action') }}</th>
                                                     </tr>
                                                 </thead>
-
                                                 <tbody class="visitor-wrapper">
-
                                                     <!-- FIRST ROW -->
                                                     <tr>
                                                         <td>
                                                             <input type="text" name="vst_name[1]" class="form-control"
                                                                 placeholder="{{ __('training.enter_visitor_name') }}">
                                                         </td>
-
                                                         <td>
                                                             <div class="form-group">
                                                                 <div class="fileinput fileinput-new" data-provides="fileinput">
@@ -298,7 +255,6 @@
                                                                         style="width: 200px; height: 150px;">
                                                                         <img src="{{ asset('assets/images/photo.png') }}">
                                                                     </div>
-
                                                                     <div class="mt-1">
                                                                         <span class="btn-file">
                                                                             <span class="btn btn-sm btn-primary fileinput-new">
@@ -315,7 +271,6 @@
                                                                 </div>
                                                             </div>
                                                         </td>
-
                                                         <td>
                                                             <select name="ppe[1][]" class="form-control select2" multiple>
                                                                 @foreach ($ppe as $key => $value)
@@ -323,37 +278,28 @@
                                                                 @endforeach
                                                             </select>
                                                         </td>
-
                                                         <td>
                                                             <select name="is_allowed[1]" class="form-control is_allowed">
                                                                 @foreach ($visitor_allowance as $key => $value)
                                                                 <option value="{{ $key }}">{{ $value }}</option>
                                                                 @endforeach
                                                             </select>
-
                                                             <div class="remarks d-none mt-2">
                                                                 <textarea name="remarks[1]" class="form-control"
                                                                     placeholder="{{ __('training.enter_remarks') }}"></textarea>
                                                             </div>
                                                         </td>
-
                                                         <td class="text-center">
                                                             <button type="button" class="btn btn-danger btn-sm removeRow">
                                                                 <i class="fa fa-trash"></i>
                                                             </button>
                                                         </td>
                                                     </tr>
-
                                                 </tbody>
                                             </table>
                                         </div>
                                     </div>
-
-
-
-
                                 </div>
-
                         </div>
                         <div class="row card-bottom d-flex">
                             <div class="col-12 mt-2 mb-3 text-center">
@@ -363,7 +309,6 @@
                                 <button type="button" id="drafted" attr_drft="0" class="btn btn-info">{{__('common.draft')}}</button>
                             </div>
                         </div>
-
                         </form>
                     </div>
                 </div>
@@ -375,8 +320,6 @@
 </div>
 @stop
 @push('script')
-
-
 <script type="text/javascript" nonce="projectcab">
     $(document).ready(function() {
         $('#resetform').on('click', function(e) {
@@ -394,7 +337,6 @@
                 $remarks.addClass('d-none');
             }
         });
-
         $('.clockpicker').clockpicker({
             autoclose: true,
             donetext: 'Done',
@@ -403,29 +345,22 @@
                 $('#meetingAdd').validate().element('#end_time');
             }
         });
-
         var today = new Date().toISOString().split('T')[0];
-
         $('.start_date, .end_date').attr('min', today);
-
         $(document).on('change', '.start_date', function() {
             var startDate = $(this).val();
-
             var endDateInput = $(this).closest('.row').find('.end_date');
             endDateInput.attr('min', startDate);
             endDateInput.val(startDate);
         });
-
         $.validator.addMethod("greaterThanStartTime", function(value, element) {
             var startDate = $('.start_date').val();
             var endDate = $('.end_date').val();
             var startTime = $('#start_time').val();
             var endTime = $('#end_time').val();
-
             if (!startDate || !endDate || !startTime || !endTime) {
                 return true;
             }
-
             function convertTo24Hour(timeStr) {
                 var match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
                 if (!match) return timeStr;
@@ -445,13 +380,7 @@
             Date(endDate + "T" + endTime24 + ":00");
             return end.getTime() > start.getTime();
         }, "{{ __('training.val_end_time_greater') }}");
-
-
-
     });
-
-
-
     $(document).on('change', '#cont_company', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -527,24 +456,18 @@
             $('#cont_dept').trigger('change.');
         }
     });
-
     $.validator.addMethod("imageExtension", function(value, element) {
         if (!element.files || element.files.length === 0) return true;
         return ["image/jpeg", "image/png", "image/jpg"].includes(element.files[0].type);
     }, "Only JPG, JPEG, and PNG files are allowed.");
-
     $.validator.setDefaults({
         ignore: []
     });
     $(document).ready(function() {
-
         function initializeValidation(isDraft) {
-
             if ($('#visitoradd').data('validator')) {
                 $('#visitoradd').validate().destroy();
             }
-
-
             var validator = $('#visitoradd').validate({
                 ignore: [],
                 errorElement: 'span',
@@ -559,7 +482,6 @@
                     $(element).removeClass('is-invalid');
                 }
             });
-
             let rules = {
                 cont_company: {
                     required: true
@@ -574,7 +496,6 @@
                     required: true
                 }
             };
-
             let messages = {
                 cont_company: {
                     required: "{{ __('training.val_select_company') }}"
@@ -589,7 +510,6 @@
                     required: "{{ __('training.val_select_dept') }}"
                 }
             };
-
             if (!isDraft) {
                 Object.assign(rules, {
                     vst_conducted_by: {
@@ -611,7 +531,6 @@
                     end_time: {
                         required: true,
                         greaterThanStartTime: true
-
                     },
                     vst_venue_desc: {
                         required: true,
@@ -619,7 +538,6 @@
                         normalizer: function(value) {
                             return $.trim(value);
                         },
-
                     },
                     vst_induction_desc: {
                         required: true,
@@ -629,12 +547,10 @@
                         },
                     }
                 });
-
                 Object.assign(messages, {
                     vst_conducted_by: {
                         required: "{{ __('training.val_enter_conducted_by') }}",
                         minlength: "{{ __('common.validate_min_length') }}"
-
                     },
                     start_date: {
                         required: "{{ __('training.val_select_start_date') }}"
@@ -651,23 +567,16 @@
                     vst_venue_desc: {
                         required: "{{ __('training.val_enter_venue_desc') }}",
                         minlength: "{{ __('common.validate_min_length') }}"
-
-
                     },
                     vst_induction_desc: {
                         required: "{{ __('training.val_enter_induction_desc') }}",
                         minlength: "{{ __('common.validate_min_length') }}",
-
-
                     }
                 });
             }
-
             validator.settings.rules = rules;
             validator.settings.messages = messages;
-
             if (!isDraft) {
-
                 $('input[name^="vst_name"]').each(function() {
                     $(this).rules("add", {
                         required: true,
@@ -681,13 +590,8 @@
                         }
                     });
                 });
-
-
-
                 $('input[name^="signatureUploaded"]').each(function() {
-
                     $(this).rules("remove");
-
                     $(this).rules("add", {
                         required: !isDraft,
                         imageExtension: true,
@@ -696,8 +600,6 @@
                         }
                     });
                 });
-
-
                 $('select[name^="ppe"]').each(function() {
                     $(this).rules("add", {
                         required: true,
@@ -706,20 +608,15 @@
                         }
                     });
                 });
-
-
                 $('select[name^="is_allowed"]').each(function() {
                     $(this).rules("add", {
                         required: true
                     });
                 });
-
                 $('textarea[name^="remarks"]').each(function() {
                     let allowVal = $(this).closest('tr')
                         .find('select[name^="is_allowed"]').val();
-
                     $(this).rules("remove");
-
                     if (allowVal == 2) {
                         $(this).rules("add", {
                             required: true,
@@ -735,40 +632,31 @@
                 });
             }
         }
-
         $("#drafted").on("click", function(e) {
             e.preventDefault();
             initializeValidation(true);
-
             if ($("#visitoradd").valid()) {
                 $("#action_type").val(0);
                 showSwal(this, document.getElementById('visitoradd'));
             }
         });
-
         $(".submit-buttons").on("click", function(e) {
             e.preventDefault();
-
             initializeValidation(false);
-
             if ($("#visitoradd").valid()) {
-
                 $("#action_type").val(1);
-
                 showSwal(this, document.getElementById('visitoradd'));
             }
         });
         let rowCount = 1;
         $(document).on('click', '.addPersonInter', function() {
             rowCount++;
-
             let html = `
             <tr>
                 <td>
                     <input type="text" name="vst_name[${rowCount}]"
                         class="form-control" placeholder="{{ __('training.enter_visitor_name') }}">
                 </td>
-
                 <td>
                     <div class="form-group">
                         <div class="fileinput fileinput-new" data-provides="fileinput">
@@ -776,7 +664,6 @@
                                 style="width: 200px; height: 150px;">
                                 <img src="{{ asset('assets/images/photo.png') }}">
                             </div>
-
                             <div class="mt-1">
                                 <span class="btn-file">
                                     <span class="btn btn-sm btn-primary fileinput-new">
@@ -793,7 +680,6 @@
                         </div>
                     </div>
                 </td>
-
                 <td>
                     <select name="ppe[${rowCount}][]" class="form-control select2" multiple>
                         @foreach ($ppe as $key => $value)
@@ -801,21 +687,18 @@
                         @endforeach
                     </select>
                 </td>
-
                 <td>
                     <select name="is_allowed[${rowCount}]" class="form-control is_allowed">
                         @foreach ($visitor_allowance as $key => $value)
                             <option value="{{ $key }}">{{ $value }}</option>
                         @endforeach
                     </select>
-
                     <div class="remarks d-none mt-2">
                         <textarea name="remarks[${rowCount}]"
                             class="form-control"
                             placeholder="{{ __('training.enter_remarks') }}"></textarea>
                     </div>
                 </td>
-
                 <td class="text-center">
                     <button type="button" class="btn btn-danger btn-sm removeRow">
                         <i class="fa fa-trash"></i>
@@ -823,16 +706,11 @@
                 </td>
             </tr>
             `;
-
             $('.visitor-wrapper').append(html);
-
             $('.select2').select2();
         });
-
         $(document).on('click', '.removeRow', function() {
-
             let rowCount = $('.visitor-wrapper tr').length;
-
             if (rowCount <= 1) {
                 Swal.fire({
                     icon: 'warning',
@@ -841,9 +719,7 @@
                 });
                 return;
             }
-
             let imageId = $(this).closest('tr').find('.image_id').val();
-
             if (imageId) {
                 $('<input>', {
                     type: 'hidden',
@@ -851,24 +727,17 @@
                     value: imageId
                 }).appendTo('form');
             }
-
             $(this).closest('tr').remove();
         });
-
         $(document).on('change', '.is_allowed', function() {
             let val = $(this).val();
             let remarksDiv = $(this).closest('td').find('.remarks_div');
-
             if (val == 0) {
                 remarksDiv.removeClass('d-none');
             } else {
                 remarksDiv.addClass('d-none');
             }
         });
-
-
-
-
     });
 </script>
 @endpush
