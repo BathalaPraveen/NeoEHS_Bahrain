@@ -16,32 +16,32 @@
                     <tr>
                         <td colspan="4" align="center"
                             style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Audit Reschedule Details</b>
+                            <b>{{ __('audit.audit_reschedule_details') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Reporter Name</b>
+                            <b>{{ __('common.reporter_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['fk_uh_login_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Reporter Designation</b>
+                            <b>{{ __('audit.reporter_designation') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             getUserdesignation($details['fk_uh_des_id'] )}}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approval Status</b>
+                            <b>{{ __('audit.approval_status') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             @if(isset($details['audit_type_id']) && $details['audit_type_id'] == 2)
-                            Approved
+                            {{ __('common.approved') }}
                             @else
-                            Requested for Rescheduling
+                            {{ __('audit.requested_for_rescheduling') }}
                             @endif
                         </td>
                     </tr>

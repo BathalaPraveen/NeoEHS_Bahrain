@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <style>
         .buttons {
             text-align: center;
             margin-top: 20px;
         }
-
         .success-button {
             padding: 10px 20px;
             font-size: 16px;
@@ -20,46 +18,37 @@
             color: white;
             margin-right: 5px;
         }
-
         .success-button:hover {
             background-color: #218838;
             box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
         }
-
         body {
             font-family: Arial, sans-serif;
         }
-
         .container {
             width: 80%;
             margin: auto;
             border: 1px solid #ccc;
             padding: 20px;
         }
-
         table {
             width: 100%;
             border-collapse: collapse;
         }
-
         th,
         td {
             border: 1px solid #ccc;
             padding: 8px;
             text-align: left;
         }
-
         th {
             background-color: #0056A7;
             color: white;
         }
     </style>
 </head>
-
 <body>
     <div class="container">
-        
-
         <table>
             <thead>
                 <tr>
@@ -99,13 +88,9 @@
                     <td><strong>{{ __('trng.department') }}:</strong></td>
                     <td>{{ getDepartment($details['tr_dept_id']) ?? '' }}</td>
                 </tr>
-                
             </tbody>
         </table>
     </div>
-
     <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
-
 </body>
-
 </html>

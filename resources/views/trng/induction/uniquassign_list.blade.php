@@ -2,10 +2,8 @@
 @section('title', __('training.assignee_list'))
 @section('pageurl', admin_url('trng/hse/list'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <div class="">
                 <nav aria-label="breadcrumb">
@@ -20,7 +18,6 @@
                 </nav>
             </div>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
@@ -35,7 +32,6 @@
                         </div>
                     </div>
                     <input type="hidden" name="training_auto_id" id="training_auto_id" value="{{ $tr_auto_id }}">
-
                     <div class="card-body">
                         <div class="table-responsive">
                             <table id="datatable-list"
@@ -60,13 +56,11 @@
         </div>
     </div>
 </div>
-
 <div class="modal fade" id="assessmentModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content" id="assessmentModalContent"></div>
     </div>
 </div>
-
 @stop
 @push('script')
 <script type="text/javascript">
@@ -74,9 +68,7 @@
         var firstTh = $('.datatable-list thead th:first');
         firstTh.removeClass('sorting_asc');
     });
-
     $(document).ready(function() {
-
         $(document).on('click', '.copy-link', function(e) {
             e.preventDefault();
             var url = $(this).data('url');
@@ -93,7 +85,6 @@
                 showConfirmButton: false
             });
         });
-
         $(document).on('click', '.open-upload-modal', function() {
             var employee_id = $(this).data('employee');
             var training_id = $(this).data('training');
@@ -104,7 +95,6 @@
             });
         });
     });
-
     $(function() {
         var table = $('.datatable-list').DataTable({
             autoWidth: false, responsive: true, processing: false,
@@ -199,12 +189,10 @@
                 { "extend": 'pageLength', "text": "{{ __('common.show') }} 10 {{ __('common.records') }}" }
             ],
         });
-
         table.on('length.dt', function(e, settings, len) {
             var text = "{{ __('common.show') }} " + len + " {{ __('common.records') }}";
             $('.buttons-page-length').find('span').text(text);
         });
-
         $(document).on('click', '#searchform', function() { table.draw(); });
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val('');

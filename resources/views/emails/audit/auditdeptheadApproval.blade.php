@@ -16,60 +16,60 @@
                     <tr>
                         <td colspan="4" align="center"
                             style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Audit Details</b>
+                            <b>{{ __('audit.audit_details') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Reporter Name</b>
+                            <b>{{ __('common.reporter_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['reporter_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Company</b>
+                            <b>{{ __('common.company_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             getCompanyname($details['audit_com_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Location</b>
+                           <b>{{ __('common.loc') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getLocationname($details['audit_spec_loc_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Unit</b>
+                            <b>{{ __('common.unit') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUnitname($details['audit_loc_id'])}}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approver Name</b>
+                            <b>{{ __('audit.approved_by') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             getUsername($details['fk_uh_login_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Description Entered by Approver</b>
+                            <b>{{ __('audit.approver_description') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             $details['fk_uh_app_desc']}}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approval Status</b>
+                           <b>{{ __('audit.approval_status') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             @if(isset($details['audit_type_id']) && $details['audit_type_id'] == 1)
-                            Approved
+                            {{ __('common.approved') }}
                             @else
-                            Rejected
+                            {{ __('common.rejected') }}
                             @endif
                         </td>
                     </tr>

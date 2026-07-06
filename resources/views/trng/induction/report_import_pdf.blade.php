@@ -19,15 +19,11 @@
             @foreach ($content as $key => $value)
             <tr>
                 @php
-
                 $trng_status_label = config('trng_status_label');
-
                 $current_date = now()->toDateString();
                 $start_date = $value->tr_start_date;
                 $end_date = $value->tr_end_date;
-
                 $stat = $value->tr_app_status;
-
                 if ($stat == 0) {
                 $status = $trng_status_label[0]; // Drafted
                 } elseif ($start_date && $start_date > $current_date) {
@@ -65,7 +61,6 @@
                         @endphp
                         {{ $startDate . ' & ' . $startTime }}
                     </td>
-
                     <td style='padding: 7px;border: 0.5px solid'>
                         @php
                         $endDate = $value->tr_end_date ? Displaydateformat($value->tr_end_date) : '';
@@ -73,7 +68,6 @@
                         @endphp
                         {{ $endDate . ' & ' . $endTime }}
                     </td>
-
                     <td style='padding: 7px;border: 0.5px solid'>
                         @php
                         try {
@@ -85,17 +79,14 @@
                         } else {
                         $startRaw = $value->tr_start_date . ' ' . $value->tr_start_time;
                         $endRaw = $value->tr_end_date . ' ' . $value->tr_end_time;
-
                         $start = \Carbon\Carbon::parse($startRaw);
                         $end = \Carbon\Carbon::parse($endRaw);
-
                         if ($end->lt($start)) {
                         echo '-';
                         } else {
                         $minutes = $start->diffInMinutes($end);
                         $hours = intdiv($minutes, 60);
                         $mins = $minutes % 60;
-
                         echo $hours . ' ' . __('training.pdf_hour') . ' ' .
                         $mins . ' ' . __('training.pdf_minute'); }
                         }
@@ -104,11 +95,9 @@
                         }
                         @endphp
                     </td>
-
                     <td style='padding: 7px;border: 0.5px solid'>
                         {{ strip_tags($status) }}
                     </td>
-
             </tr>
             @php
             $i++;

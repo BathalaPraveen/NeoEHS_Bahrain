@@ -2,7 +2,6 @@
 @section('title', __('training.emp_edit'))
 @section('pageurl', admin_url('trng/emp/list'))
 @section('content')
-
 <style>
     .input-group {
         display: flex;
@@ -10,7 +9,6 @@
         align-items: stretch;
         width: 100%;
     }
-
     .input-group .input-group-text {
         display: flex;
         align-items: center;
@@ -19,14 +17,11 @@
         line-height: 1.5;
         white-space: nowrap;
     }
-
     .input-group .form-check-input {
         margin-top: 0 !important;
         margin-right: 0 !important;
     }
 </style>
-
-
 <div class="main-content app-content">
     <div class="container-fluid">
         <!--breadcrumb-->
@@ -44,34 +39,28 @@
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
                                         <h5 class="card-title">{{ __('training.emp_edit') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/emp/list') }}"></x-button-back>
-
                                     </div>
                                 </div>
                             </div>
                             <hr />
                             <form id="emloyeeadd" novalidate method="POST"
                                 action="{{ admin_url('trng/emp/edit/submit') }}" autocomplete="off" enctype="multipart/form-data">
-
                                 <div class="p-4 border rounded">
                                     <div class="row g-3">
-
                                         @csrf
                                         <input type="hidden" id="id" name="id" value="{{$empData->id}}">
                                         <input type="hidden" id="other_img" name="other_img" value="{{$empData->upload_file}}">
@@ -83,12 +72,10 @@
                                                         name="employee_name"
                                                         class="form-control"
                                                             id="employee_name"
-
                                                         value="{{ $empData->employee_name}}">
                                                     <span class="invalid-feedback" id="employee_name_error"></span>
                                                 </div>
                                             </div>
-
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.unit_name') }}</label>
@@ -119,7 +106,6 @@
                                                     <span class="invalid-feedback" id="des_id_error"></span>
                                                 </div>
                                             </div>
-
                                             <div class="col-md-4 mt-2">
                                                 <label class=" form-label mb-2 require">{{ __('training.upload_signature') }}</label>
                                                 <div class="form-group form-input">
@@ -148,9 +134,7 @@
                                                     <span class="error fileuploaderror"></span>
                                                 </div><br>
                                             </div>
-
                                         </div>
-
                                     </div>
                                     <div class="row card-bottom d-flex">
                                         <div class="col-12 mb-3 text-end">
@@ -159,10 +143,7 @@
                                             <x-button-submit></x-button-submit>
                                         </div>
                                     </div>
-
-
                             </form>
-
                         </div>
                     </div>
                 </div>
@@ -171,11 +152,6 @@
     </div>
 </div>
 </div>
-
-
-
-
-
 @stop
 @push('script')
 <script type="text/javascript" nonce="projectcab">
@@ -184,11 +160,9 @@
             e.preventDefault();
             location.reload();
         });
-
         $("input[name='useeafterfix']").on('change', function(event) {
             let file = event.target.files[0];
             if (!file) return;
-
             let reader = new FileReader();
             reader.onload = function(e) {
                 $(".fileinput-preview img")
@@ -197,24 +171,15 @@
             };
             reader.readAsDataURL(file);
         });
-
     });
     $(function() {
-
-
         $.validator.addMethod("imageOnly", function(value, element) {
             if (this.optional(element)) return true;
-
             if (!element.files || !element.files.length) return false;
-
             let file = element.files[0];
             let allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
-
             return allowedTypes.includes(file.type);
         }, "{{ __('training.val_image_valid_file') }}");
-
-
-
         $('#emloyeeadd').validate({
             rules: {
                 employee_name: {
@@ -255,7 +220,6 @@
                     required: "{{ __('training.val_emp_name_required') }}",
                     minlength: "{{ __('training.val_min_3_chars_required') }}",
                     remote: "{{ __('training.val_emp_already_exists') }}"
-
                 },
                 unit_id: {
                     required: "{{ __('training.val_select_unit') }}"
@@ -285,8 +249,6 @@
                 form.submit();
             }
         });
-
-
     });
 </script>
 @endpush

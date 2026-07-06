@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Audit Report Approvals')
+@section('title', __('audit.audit_report_approvals'))
 @section('pageurl', admin_url('audit/audit_report/list'))
 @push('style')
     <style>
@@ -331,10 +331,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Audit Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('audit.audit_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('audit/audit_report/list') }}" class="">Audit Report</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Audit Report View</li>
+                                    href="{{ admin_url('audit/audit_report/list') }}" class="">{{ __('audit.audit_report') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('audit.audit_report_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -350,7 +350,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Audit Report</h5>
+                                            <h5 class="card-title">{{ __('audit.view_audit_report') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -370,7 +370,7 @@
                                                 <div class="card p-3">
                                                     <div class="card-header m-0 "
                                                         style="background: #203669 !important;padding:10px;color:#ffffff;">
-                                                        <b>Reporter Details</b>
+                                                        <b>{{ __('audit.reporter_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <table class="table table-bordered"
@@ -378,23 +378,19 @@
                                                             <tbody>
                                                                 <tr>
 
-                                                                    <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                            Name</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_name') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getUsername($AuditPlanData->audit_reporter_id) }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                            Designation</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('audit.reporter_designation') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getDesignationname($AuditPlanData->audit_reporter_desg_id) }}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reported
-                                                                            Date
-                                                                            and Time</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.reported_date_time') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;"
                                                                         colspan="4">
@@ -408,7 +404,7 @@
                                                 <div class="card p-3">
                                                     <div class="card-header m-0 "
                                                         style="background: #203669 !important;padding:10px;color:#ffffff;">
-                                                        <b>Operating Management Details</b>
+                                                        <b>{{ __('audit.operating_management_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <table class="table table-bordered"
@@ -446,7 +442,7 @@
                                                 <div class="card p-3">
                                                     <div class="card-header m-0 "
                                                         style="background: #203669 !important;padding:10px;color:#ffffff;">
-                                                        <b>Audit Details</b>
+                                                        <b>{{ __('audit.audit_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <table class="table table-bordered"
@@ -454,14 +450,14 @@
                                                             <tbody>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Audit ID</b>
+                                                                        <b>{{ __('audit.audit_id') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $AuditPlanData->audit_id ? $AuditPlanData->audit_id : '-' }}
                                                                     </td>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Audit Type</b>
+                                                                        <b>{{ __('audit.audit_type') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -470,7 +466,7 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Standards</b>
+                                                                        <b>{{ __('audit.standards') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;"
@@ -481,7 +477,7 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Scope</b>
+                                                                        <b>{{ __('audit.scope') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;"
@@ -491,7 +487,7 @@
                                                                     </td>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Criteria</b>
+                                                                        <b>{{ __('audit.criteria') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;"
@@ -502,7 +498,7 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Objective</b>
+                                                                        <b>{{ __('audit.objective') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;"
@@ -518,7 +514,7 @@
                                                 <div class="card p-2">
                                                     <div class="card-header m-0 "
                                                         style="background: #17a2b8 !important;padding:10px;color:#ffffff;">
-                                                        <b>Audit Report Form</b>
+                                                        <b>{{ __('audit.audit_report_form') }}</b>
                                                     </div>
                                                     <form method="POST" id="observationadd"
                                                         action="{{ admin_url('audit/getAuditreport_edit') }}"
@@ -531,16 +527,13 @@
                                                         <div class="card p-2">
                                                             <div class="card-header"
                                                                 style="background: #203669 !important;">
-                                                                <h5 class="mb-0" style="color: #ffff;">Required
-                                                                    Corrective Action</h5>
+                                                                <h5 class="mb-0" style="color: #ffff;">{{ __('audit.required_corrective_action') }}</h5>
                                                             </div>
                                                             {{-- @foreach ($audit_ca as $index => $capa)
                                                                                                     @dd(asset('/'.$capa->nc_image)); @endforeach --}}
                                                             <div class="card-body">
                                                                 <div class="form-group mb-4">
-                                                                    <label class="font-weight-bold">Are you sure you want
-                                                                        to require
-                                                                        corrective action?</label>
+                                                                    <label class="font-weight-bold">{{ __('common.confirm_corrective_action') }}</label>
                                                                     <div class="d-flex align-items-center mt-2">
                                                                         <div class="form-check form-check-inline">
                                                                             <input class="form-check-input" type="radio"
@@ -548,7 +541,7 @@
                                                                                 value="1"
                                                                                 {{ isset($AuditReportData->req_ca) && $AuditReportData->req_ca == 1 ? 'checked' : '' }}>
                                                                             <label class="form-check-label"
-                                                                                for="accIncOpt">Yes</label>
+                                                                                for="accIncOpt">{{ __('common.yes') }}</label>
                                                                         </div>
                                                                         <div class="form-check form-check-inline">
                                                                             <input class="form-check-input" type="radio"
@@ -556,7 +549,7 @@
                                                                                 value="2"
                                                                                 {{ isset($AuditReportData->req_ca) && $AuditReportData->req_ca == 2 ? 'checked' : '' }}>
                                                                             <label class="form-check-label"
-                                                                                for="accIncOptout">No</label>
+                                                                                for="accIncOptout">{{ __('common.no') }}</label>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -566,15 +559,15 @@
                                                                             id="capatab">
                                                                             <thead class="thead-light">
                                                                                 <tr>
-                                                                                    <th style="width:5%;">S.No</th>
-                                                                                    <th style="width:10%;">Non Conformity
+                                                                                    <th style="width:5%;">{{ __('common.sno') }}</th>
+                                                                                    <th style="width:10%;">{{ __('audit.non_conformity') }}
                                                                                     </th>
-                                                                                    <th style="width:20%;">Description</th>
-                                                                                    <th style="width:15%;">Image</th>
-                                                                                    <th style="width:5%;">Send Atar</th>
-                                                                                    <th style="width:15%;">Action By</th>
-                                                                                    <th style="width:10%;">Target Date</th>
-                                                                                    <th style="width:5%;">Action</th>
+                                                                                    <th style="width:20%;">{{ __('common.description') }}</th>
+                                                                                    <th style="width:15%;">{{ __('audit.image') }}</th>
+                                                                                    <th style="width:5%;">{{ __('audit.send_atar') }}</th>
+                                                                                    <th style="width:15%;">{{ __('common.action_by') }}</th>
+                                                                                    <th style="width:10%;">{{ __('common.target_date') }}</th>
+                                                                                    <th style="width:5%;">{{ __('common.action') }}</th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody class="capa" id="capabody">
@@ -601,7 +594,7 @@
                                                                                                             {{ $capa->nc_type == 0 ? 'checked' : '' }}>
                                                                                                         <label
                                                                                                             class="custom-control-label"
-                                                                                                            for="critical_{{ $row }}">Critical</label>
+                                                                                                            for="critical_{{ $row }}">{{ __('audit.critical') }}</label>
                                                                                                     </div>
                                                                                                     <div
                                                                                                         class="custom-control custom-radio">
@@ -614,7 +607,7 @@
                                                                                                             {{ $capa->nc_type == 1 ? 'checked' : '' }}>
                                                                                                         <label
                                                                                                             class="custom-control-label"
-                                                                                                            for="major_{{ $row }}">Major</label>
+                                                                                                            for="major_{{ $row }}">{{ __('audit.major') }}</label>
                                                                                                     </div>
                                                                                                     <div
                                                                                                         class="custom-control custom-radio">
@@ -627,7 +620,7 @@
                                                                                                             {{ $capa->nc_type == 2 ? 'checked' : '' }}>
                                                                                                         <label
                                                                                                             class="custom-control-label"
-                                                                                                            for="minor_{{ $row }}">Minor</label>
+                                                                                                            for="minor_{{ $row }}">{{ __('audit.minor') }}</label>
                                                                                                     </div>
                                                                                                 </div>
                                                                                             </td>
@@ -650,7 +643,7 @@
                                                                                                             class="table-upload-btn btn btn-sm btn-primary">
                                                                                                             <i
                                                                                                                 class="fas fa-camera"></i>
-                                                                                                            Upload
+                                                                                                            {{ __('common.upload') }}
                                                                                                         </span>
                                                                                                         <span
                                                                                                             class="table-file-name small text-muted ml-2"></span>
@@ -659,7 +652,7 @@
                                                                                                         class="table-image-preview mt-1">
                                                                                                         @if ($capa->nc_image)
                                                                                                             <img src="{{ asset($capa->nc_image) }}"
-                                                                                                                alt="Preview"
+                                                                                                                alt="{{ __('common.preview') }}"
                                                                                                                 class="img-thumbnail"
                                                                                                                 style="max-width: 100px;">
                                                                                                             <input
@@ -695,7 +688,7 @@
                                                                                                     name="corrective_preventive[{{ $row }}][action_by]"
                                                                                                     disabled>
                                                                                                     <option value="">
-                                                                                                        Select
+                                                                                                        {{ __('common.select') }}
                                                                                                     </option>
                                                                                                     @foreach ($employee as $emp_name)
                                                                                                         <option
@@ -747,7 +740,7 @@
                                                                                                         value="0">
                                                                                                     <label
                                                                                                         class="custom-control-label"
-                                                                                                        for="critical_1">Critical</label>
+                                                                                                        for="critical_1">{{ __('audit.critical') }}</label>
                                                                                                 </div>
                                                                                                 <div
                                                                                                     class="custom-control custom-radio">
@@ -758,7 +751,7 @@
                                                                                                         value="1">
                                                                                                     <label
                                                                                                         class="custom-control-label"
-                                                                                                        for="major_1">Major</label>
+                                                                                                        for="major_1">{{ __('audit.major') }}</label>
                                                                                                 </div>
                                                                                                 <div
                                                                                                     class="custom-control custom-radio">
@@ -770,7 +763,7 @@
                                                                                                         checked>
                                                                                                     <label
                                                                                                         class="custom-control-label"
-                                                                                                        for="minor_1">Minor</label>
+                                                                                                        for="minor_1">{{ __('audit.minor') }}</label>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </td>
@@ -789,7 +782,7 @@
                                                                                                         class="table-upload-btn btn btn-sm btn-primary">
                                                                                                         <i
                                                                                                             class="fas fa-camera"></i>
-                                                                                                        Upload
+                                                                                                        {{ __('common.upload') }}
                                                                                                     </span>
                                                                                                     <span
                                                                                                         class="table-file-name small text-muted ml-2"></span>
@@ -819,7 +812,7 @@
                                                                                                 name="corrective_preventive[1][action_by]"
                                                                                                 disabled>
                                                                                                 <option value="">
-                                                                                                    Select</option>
+                                                                                                    {{ __('common.select') }}</option>
                                                                                                 @foreach ($employee as $emp_name)
                                                                                                     <option
                                                                                                         value="{{ encryptId($emp_name->user_id) }}"
@@ -858,9 +851,7 @@
                                                         <div class="card mt-2">
                                                             <div class="card-header"
                                                                 style="background: #203669 !important;">
-                                                                <h5 class="mb-0" style="color: #ffff;">Recommendation
-                                                                    For Continual
-                                                                    Improvement</h5>
+                                                                <h5 class="mb-0" style="color: #ffff;">{{ __('audit.recommendation_for_continual_improvement') }}</h5>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="table-responsive">
@@ -868,10 +859,10 @@
                                                                         id="conimp_tab">
                                                                         <thead class="thead-light">
                                                                             <tr>
-                                                                                <th style="width:5%;">S.No</th>
-                                                                                <th style="width:60%;">Description</th>
-                                                                                <th style="width:20%;">Action By</th>
-                                                                                <th style="width:15%;">Action</th>
+                                                                                <th style="width:5%;">{{ __('common.sno') }}</th>
+                                                                                <th style="width:60%;">{{ __('common.description') }}</th>
+                                                                                <th style="width:20%;">{{ __('common.action_by') }}</th>
+                                                                                <th style="width:15%;">{{ __('common.action') }}</th>
                                                                                 <!-- <th style="width:15%;"></th> -->
                                                                             </tr>
                                                                         </thead>
@@ -900,7 +891,7 @@
                                                                                                 class="form-control select2"
                                                                                                 style="width: 100%">
                                                                                                 <option value="">
-                                                                                                    Select</option>
+                                                                                                    {{ __('common.select') }}</option>
                                                                                                 @foreach ($employee as $emp_name)
                                                                                                     <option
                                                                                                         value="{{ encryptId($emp_name->user_id) }}"
@@ -937,7 +928,7 @@
                                                                                             name="imp[1][imp_action_by]"
                                                                                             class="form-control select2"
                                                                                             style="width: 100%">
-                                                                                            <option value="">Select
+                                                                                            <option value="">{{ __('common.select') }}
                                                                                             </option>
                                                                                             @foreach ($employee as $emp_name)
                                                                                                 <option
@@ -969,7 +960,7 @@
                                                         <div class="card mt-2">
                                                             <div class="card-header"
                                                                 style="background: #203669 !important;">
-                                                                <h5 class="mb-0" style="color: #ffff;">Follow Up Action
+                                                                <h5 class="mb-0" style="color: #ffff;">{{ __('audit.follow_up_action') }}
                                                                 </h5>
                                                             </div>
                                                             <div class="card-body">
@@ -978,10 +969,10 @@
                                                                         id="folow_tab">
                                                                         <thead class="thead-light">
                                                                             <tr>
-                                                                                <th style="width:5%;">S.No</th>
-                                                                                <th style="width:60%;">Description</th>
-                                                                                <th style="width:20%;">Action By</th>
-                                                                                <th style="width:15%;">Action</th>
+                                                                                <th style="width:5%;">{{ __('common.sno') }}</th>
+                                                                                <th style="width:60%;">{{ __('common.description') }}</th>
+                                                                                <th style="width:20%;">{{ __('common.action_by') }}</th>
+                                                                                <th style="width:15%;">{{ __('common.action') }}</th>
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody class="con_improve" id="fol_act">
@@ -1009,7 +1000,7 @@
                                                                                                 class="form-control select2"
                                                                                                 style="width: 100%">
                                                                                                 <option value="">
-                                                                                                    Select</option>
+                                                                                                    {{ __('common.select') }}</option>
                                                                                                 @foreach ($employee as $emp_name)
                                                                                                     <option
                                                                                                         value="{{ encryptId($emp_name->user_id) }}"
@@ -1046,7 +1037,7 @@
                                                                                             class="form-control select2"
                                                                                             name="follow[1][follow_action_by]"
                                                                                             style="width: 100%">
-                                                                                            <option value="">Select
+                                                                                            <option value="">{{ __('common.select') }}
                                                                                             </option>
                                                                                             @foreach ($employee as $emp_name)
                                                                                                 <option
@@ -1081,7 +1072,7 @@
                                                         <div class="card mt-4">
                                                             <div class="card-header"
                                                                 style="background: #203669 !important;">
-                                                                <h5 class="mb-0" style="color: #ffff;">Overall Remark
+                                                                <h5 class="mb-0" style="color: #ffff;">{{ __('audit.overall_remark') }}
                                                                 </h5>
                                                             </div>
                                                             <div class="card-body">
@@ -1090,9 +1081,9 @@
                                                                         id="overall">
                                                                         <thead class="thead-light">
                                                                             <tr>
-                                                                                <th style="width:10%">S.No</th>
-                                                                                <th style="width:60%">Description</th>
-                                                                                <th style="width:30%">Attachments</th>
+                                                                                <th style="width:10%">{{ __('common.sno') }}</th>
+                                                                                <th style="width:60%">{{ __('common.description') }}</th>
+                                                                                <th style="width:30%">{{ __('common.attachments') }}</th>
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody class="overall_rem" id="overall_rem">
@@ -1106,8 +1097,7 @@
                                                                                         class="btn btn-sm btn-primary mb-2"
                                                                                         id="addinitimg">
                                                                                         <i class="fa fa-plus-circle"></i>
-                                                                                        Add
-                                                                                        Attachment
+                                                                                        {{ __('common.add_attachment') }}
                                                                                     </button>
                                                                                     <div class="file-upload-area">
                                                                                         <input type="file"
@@ -1146,8 +1136,7 @@
                                                                                                             <i
                                                                                                                 class="fa fa-file fa-3x text-muted"></i>
                                                                                                             <div>
-                                                                                                                {{ strtoupper($multiExt) }}
-                                                                                                                File</div>
+                                                                                                                {{ strtoupper($multiExt) }} {{ __('common.file') }}</div>
                                                                                                         </div>
                                                                                                     @endif
                                                                                                     <button type="button"
@@ -1258,7 +1247,7 @@
             var count = parseInt(length) + 1;
 
             function getEmployeeOptions() {
-                let options = '<option value="">Select</option>';
+                let options = '<option value="">{{ __('common.select') }}</option>';
                 $.each(employeeData, function(index, emp) {
                     if (emp.emp_name) {
                         options +=
@@ -1275,15 +1264,15 @@
                     <div class="form-group mb-0">
                         <div class="custom-control custom-radio">
                             <input type="radio" class="form-check-input" id="critical_${count}" name="corrective_preventive[${count}][non_con]" value="0">
-                            <label class="custom-control-label" for="critical_${count}">Critical</label>
+                            <label class="custom-control-label" for="critical_${count}">{{ __('audit.critical') }}</label>
                         </div>
                         <div class="custom-control custom-radio">
                             <input type="radio" class="form-check-input" id="major_${count}" name="corrective_preventive[${count}][non_con]" value="1">
-                            <label class="custom-control-label" for="major_${count}">Major</label>
+                            <label class="custom-control-label" for="major_${count}">{{ __('audit.major') }}</label>
                         </div>
                         <div class="custom-control custom-radio">
                             <input type="radio" class="form-check-input" id="minor_${count}" name="corrective_preventive[${count}][non_con]" value="2" checked>
-                            <label class="custom-control-label" for="minor_${count}">Minor</label>
+                            <label class="custom-control-label" for="minor_${count}">{{ __('audit.minor') }}</label>
                         </div>
                     </div>
                 </td>
@@ -1295,7 +1284,7 @@
                         <label class="table-upload-label">
                             <input type="file" class="table-upload-input valCls" accept="image/png, image/jpeg, image/jpg" name="corrective_preventive[${count}][image]" style="display:none;">
                             <span class="table-upload-btn btn btn-sm btn-primary">
-                                <i class="fas fa-camera"></i> Upload
+                                <i class="fas fa-camera"></i> {{ __('common.upload') }}
                             </span>
                             <span class="table-file-name small text-muted ml-2"></span>
                         </label>
@@ -1343,9 +1332,9 @@
             if (rowLen === 1) {
                 Swal.fire({
                     icon: "warning",
-                    title: "Warning",
-                    text: "Please fill out all added rows before deleting an existing one!",
-                    confirmButtonText: "OK",
+                    title: "{{ __('common.warning') }}",
+                    text: "{{ __('audit.delete_row_warning') }}",
+                    confirmButtonText: "{{ __('common.ok') }}",
                     confirmButtonColor: "#007bff"
                 });
                 return;
@@ -1357,13 +1346,13 @@
             }
 
             Swal.fire({
-                title: 'Are you sure?',
-                text: "Once deleted, you will not be able to recover this!",
+                title: "{{ __('common.are_you_sure') }}",
+                text: "{{ __('common.delete_warning') }}",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!',
+                confirmButtonText: "{{ __('common.yes_delete') }}",
                 showLoaderOnConfirm: true,
                 preConfirm: () => {
                     return $.ajax({
@@ -1377,10 +1366,18 @@
                         if (response.status === 'success') {
                             row.remove();
                         } else {
-                            Swal.fire('Error', 'Something went wrong while deleting!', 'error');
+                            Swal.fire(
+                                "{{ __('common.error') }}",
+                                "{{ __('common.delete_failed') }}",
+                                "error"
+                            );
                         }
                     }).catch(error => {
-                        Swal.fire('Error', 'Request failed.', 'error');
+                        Swal.fire(
+                            "{{ __('common.error') }}",
+                            "{{ __('common.request_failed') }}",
+                            "error"
+                        );
                     });
                 },
                 allowOutsideClick: () => !Swal.isLoading()
@@ -1391,7 +1388,7 @@
             var count = parseInt(length) + 1;
 
             function getEmployeeOptions() {
-                let options = '<option value="">Select</option>';
+                let options = '<option value="">{{ __('common.select') }}</option>';
                 $.each(employeeData, function(index, emp) {
                     if (emp.emp_name) {
                         options +=
@@ -1434,9 +1431,9 @@
             if (rowLen === 1) {
                 Swal.fire({
                     icon: "warning",
-                    title: "Warning",
-                    text: "Please fill out all added rows before deleting the last one!",
-                    confirmButtonText: "OK",
+                    title: "{{ __('common.warning') }}",
+                    text: "{{ __('audit.delete_last_row_warning') }}",
+                    confirmButtonText: "{{ __('common.ok') }}",
                     confirmButtonColor: "#007bff"
                 });
                 return;
@@ -1448,13 +1445,13 @@
             }
 
             Swal.fire({
-                title: 'Are you sure?',
-                text: "Once deleted, you will not be able to recover this!",
+                title: "{{ __('common.are_you_sure') }}",
+                text: "{{ __('common.delete_warning') }}",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!',
+                confirmButtonText: "{{ __('common.yes_delete') }}",
                 showLoaderOnConfirm: true,
                 preConfirm: () => {
                     return $.ajax({
@@ -1468,10 +1465,18 @@
                         if (response.status === 'success') {
                             row.remove();
                         } else {
-                            Swal.fire('Error', 'Something went wrong while deleting!', 'error');
+                            Swal.fire(
+                        "{{ __('common.error') }}",
+                        "{{ __('common.delete_failed') }}",
+                        "error"
+                    );
                         }
                     }).catch(error => {
-                        Swal.fire('Error', 'Request failed.', 'error');
+                        Swal.fire(
+                            "{{ __('common.error') }}",
+                            "{{ __('common.request_failed') }}",
+                            "error"
+                        );
                     });
                 },
                 allowOutsideClick: () => !Swal.isLoading()
@@ -1483,7 +1488,7 @@
             var count = parseInt(length) + 1;
 
             function getEmployeeOptions() {
-                let options = '<option value="">Select</option>';
+                let options = '<option value="">{{ __('common.select') }}</option>';
                 $.each(employeeData, function(index, emp) {
                     if (emp.emp_name) {
                         options +=
@@ -1529,9 +1534,9 @@
             if (rowLen === 1) {
                 Swal.fire({
                     icon: "warning",
-                    title: "Warning",
-                    text: "Please fill out all added rows before deleting the last one!",
-                    confirmButtonText: "OK",
+                    title: "{{ __('common.warning') }}",
+                    text: "{{ __('audit.delete_last_row_warning') }}",
+                    confirmButtonText: "{{ __('common.ok') }}",
                     confirmButtonColor: "#007bff"
                 });
                 return;
@@ -1543,13 +1548,13 @@
             }
 
             Swal.fire({
-                title: 'Are you sure?',
-                text: "Once deleted, you will not be able to recover this!",
+                title: "{{ __('common.are_you_sure') }}",
+                text: "{{ __('common.delete_warning') }}",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!',
+                confirmButtonText: "{{ __('common.yes_delete') }}",
                 showLoaderOnConfirm: true,
                 preConfirm: () => {
                     return $.ajax({
@@ -1563,10 +1568,18 @@
                         if (response.status === 'success') {
                             row.remove();
                         } else {
-                            Swal.fire('Error', 'Something went wrong while deleting!', 'error');
+                            Swal.fire(
+                                "{{ __('common.error') }}",
+                                "{{ __('common.delete_failed') }}",
+                                "error"
+                            );
                         }
                     }).catch(error => {
-                        Swal.fire('Error', 'Request failed.', 'error');
+                        Swal.fire(
+                            "{{ __('common.error') }}",
+                            "{{ __('common.request_failed') }}",
+                            "error"
+                        );
                     });
                 },
                 allowOutsideClick: () => !Swal.isLoading()
@@ -1589,14 +1602,14 @@
                                     id="imgUpload_${uniqueId}">
                                 <label for="imgUpload_${uniqueId}" class="file-upload-label">
                                     <i class="fas fa-cloud-upload-alt upload-icon"></i>
-                                    <span class="upload-text">Click to upload image</span>
-                                    <small class="file-requirements">(PNG or JPG, max 5MB)</small>
+                                    <span class="upload-text">{{ __('audit.click_upload_image') }}</span>
+                                    <small class="file-requirements">{{ __('audit.png_jpg_max') }}</small>
                                 </label>
                             </div>
 
                             <!-- Remove Button -->
                             <button type="button" class="removenewimageset btn btn-sm btn-danger position-absolute top-0 end-0 m-1"
-                                data-delid="${uniqueId}" title="Remove Section">
+                                data-delid="${uniqueId}" title="{{ __('common.remove_section') }}">
                                 <i class="fas fa-times"></i>
                             </button>
 
@@ -1626,7 +1639,7 @@
                             `<img src="${e.target.result}" class="img-thumbnail" style="width: 100%; height: 100px; object-fit: cover;">`
                         );
                     } else {
-                        previewContainer.html('<p class="text-danger">Selected file is not an image</p>');
+                        previewContainer.html('<p class="text-danger">{{ __("audit.selected_file_not_image") }}</p>');
                     }
                 };
                 reader.readAsDataURL(input.files[0]);
@@ -1635,7 +1648,7 @@
 
         document.addEventListener('change', function(e) {
             if (e.target.classList.contains('table-upload-input')) {
-                const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+                const fileName = e.target.files[0] ? e.target.files[0].name : "{{ __('audit.no_file_chosen') }}";
                 const container = e.target.closest('.table-file-upload');
                 if (container) {
                     container.querySelector('.table-file-name').textContent = fileName;
@@ -1697,7 +1710,7 @@
                 if (!correctiveAction) {
                     showError(
                         $("input[name='checkaccOptin']").last().parent(),
-                        "Please select Yes or No"
+                        "{{ __('audit.select_yes_no') }}"
                     );
                     scrollToFirstError();
                     return false;
@@ -1708,7 +1721,7 @@
                     $("#capabody tr").each(function() {
                         let desc = $(this).find("textarea[name*='[desc]']");
                         if (desc.length && !desc.val().trim()) {
-                            showError(desc, "Description is required");
+                            showError(desc, "{{ __('common.des_req') }}");
                             isValid = false;
                         }
 
@@ -1718,11 +1731,11 @@
                             let targetDate = $(this).find(".target_date");
 
                             if (actionBy.length && !actionBy.val()) {
-                                showError(actionBy, "Action By is required");
+                                showError(actionBy, "{{ __('audit.action_by_required') }}");
                                 isValid = false;
                             }
                             if (targetDate.length && !targetDate.val().trim()) {
-                                showError(targetDate, "Target Date is required");
+                                showError(targetDate, "{{ __('common.target_date_required') }}");
                                 isValid = false;
                             }
                         }
@@ -1732,11 +1745,11 @@
                     let desc = $(this).find("textarea[name*='[desc]']");
                     let actionBy = $(this).find("select[name*='[imp_action_by]']");
                     if (desc.length && !desc.val().trim()) {
-                        showError(desc, "Description is required");
+                        showError(desc, "{{ __('common.des_req') }}");
                         isValid = false;
                     }
                     if (actionBy.length && !actionBy.val()) {
-                        showError(actionBy, "Action By is required");
+                        showError(actionBy, "{{ __('audit.action_by_required') }}");
                         isValid = false;
                     }
                 });
@@ -1744,17 +1757,17 @@
                     let desc = $(this).find("textarea[name*='[desc]']");
                     let actionBy = $(this).find("select[name*='[follow_action_by]']");
                     if (desc.length && !desc.val().trim()) {
-                        showError(desc, "Description is required");
+                        showError(desc, "{{ __('common.des_req') }}");
                         isValid = false;
                     }
                     if (actionBy.length && !actionBy.val()) {
-                        showError(actionBy, "Action By is required");
+                        showError(actionBy, "{{ __('audit.action_by_required') }}");
                         isValid = false;
                     }
                 });
                 let overallDesc = $("textarea[name='overall[desc]']");
                 if (overallDesc.length && !overallDesc.val().trim()) {
-                    showError(overallDesc, "Overall Remark is required");
+                    showError(overallDesc, "{{ __('audit.overall_remark_required') }}");
                     isValid = false;
                 }
 
@@ -1790,14 +1803,14 @@
                 }
 
                 Swal.fire({
-                    title: "Are you sure?",
-                    text: isDraft ? "Save as Draft?" : "Do you want to submit?",
+                    title: "{{ __('common.are_you_sure') }}",
+                    text: isDraft ? "{{ __('audit.save_as_draft') }}" : "{{ __('audit.submit_confirm') }}",
                     icon: "question",
                     showCancelButton: true,
                     confirmButtonColor: '#0cac1a',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes',
-                    cancelButtonText: 'No'
+                    confirmButtonText: "{{ __('common.yes') }}",
+                    cancelButtonText: "{{ __('common.no') }}"
                 }).then((result) => {
 
                     if (result.isConfirmed) {

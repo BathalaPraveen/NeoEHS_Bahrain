@@ -40,7 +40,6 @@
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUserdesignation($details['atar_reporter_desig_id'] )}}</td>
                     </tr>
-
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.date_time') }}</b>
@@ -82,4 +81,3 @@
     </tr>
 </table>
 @stop
-

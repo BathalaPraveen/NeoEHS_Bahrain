@@ -1,14 +1,12 @@
 @extends('admin.layouts.layout')
 @section('title', __('training.view_attendance'))
 @section('pageurl', admin_url('trng/hse/list'))
-
 @section('style')
 <style>
     .require::after {
         content: ' *';
         color: red;
     }
-
     label.error {
         color: red;
         font-size: 13px;
@@ -17,9 +15,7 @@
     }
 </style>
 @endsection
-
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
         <!--breadcrumb-->
@@ -55,7 +51,6 @@
                             </div>
                             <hr />
                             <form method="POST" id="attendenceView" action="{{ admin_url('trng/hse/saveattendence') }}" enctype="multipart/form-data">
-
                                 <div class="row">
                                     <div class="col-12">
                                         <div class="card p-3">
@@ -123,7 +118,6 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     <div class="col-12 mt-4">
                                         <div class="card p-3">
                                             <div class="card-header m-0" style="background:#203669;padding:10px;color:#fff;">
@@ -146,14 +140,12 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     @csrf
                                     <div class="col-12 mt-4">
                                         <div class="card p-3">
                                             <div class="card-header m-0" style="background:#203669;padding:10px;color:#fff;">
                                                 <b>{{ __('training.attendance_report') }}</b>
                                             </div>
-
                                             <div id="by_system_section">
                                                 <table class="table table-bordered">
                                                     <thead>
@@ -191,7 +183,6 @@
                                                     </tbody>
                                                 </table>
                                             </div>
-
                                             <div id="by_manual_section" style="display:none" class="mt-3 ms-2">
                                                 @if($hseData->tr_file_path)
                                                 <a href="{{ asset('storage/' . $hseData->tr_file_path) }}" target="_blank">
@@ -219,7 +210,6 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     <div class="btn-submit-section d-flex justify-content-end mt-3 pe-3">
                                         <x-button-submit class="submit"></x-button-submit>
                                     </div>
@@ -232,13 +222,10 @@
     </div>
 </div>
 <!--end row-->
-
 @stop
-
 @push('script')
 <script type="text/javascript">
     $(document).ready(function() {
-
         function toggleAttendanceMethod() {
             var method = $('input[name="attendance_method"]:checked').val();
             if (method == '1') {
@@ -249,10 +236,8 @@
                 $('#by_manual_section').show();
             }
         }
-
         $('input[name="attendance_method"]').on('change', toggleAttendanceMethod);
         toggleAttendanceMethod();
-
         $("#attendenceView").validate({
             ignore: [],
             rules: {

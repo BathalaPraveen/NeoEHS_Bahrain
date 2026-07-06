@@ -2,10 +2,8 @@
 @section('title', __('training.hse_report_list'))
 @section('pageurl', admin_url('trng/hse/report_list'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <div class="">
                 <nav aria-label="breadcrumb">
@@ -19,7 +17,6 @@
                 </nav>
             </div>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
@@ -39,7 +36,6 @@
                                 <div class="card-body">
                                     <div class="col-md-12">
                                         <div class="row">
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('training.select_company') }}</label>
                                                 <select name="cont_company" id="cont_company" class="form-control select2" style="width: 100%">
@@ -49,50 +45,42 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.loc_name') }}</label>
                                                 <select name="cont_location" id="cont_location" class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __('common.select_loc') }}</option>
                                                 </select>
                                             </div>
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.unit_name') }}</label>
                                                 <select name="cont_unit" id="cont_unit" class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __('common.select_unit') }}</option>
                                                 </select>
                                             </div>
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.dept_name') }}</label>
                                                 <select name="cont_dept" id="cont_dept" class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __('common.select_dept') }}</option>
                                                 </select>
                                             </div>
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
                                                 <input type="text" name="start_date" id="start_date" class="form-control start_date">
                                             </div>
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.end_date') }}</label>
                                                 <input type="text" name="end_date" id="end_date" class="form-control end_date">
                                             </div>
-
                                             <div class="col-md-12 mt-2">
                                                 <x-button-search class="me-2"></x-button-search>
                                                 <x-button-reset class=""></x-button-reset>
                                             </div>
-
                                         </div>
                                     </div>
                                 </div>
                             </form>
                             <hr>
                         </div>
-
                         <div class="table-responsive">
                             <table id="datatable-list"
                                 class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
@@ -119,7 +107,6 @@
         </div>
     </div>
 </div>
-
 @stop
 @push('script')
 <script type="text/javascript">
@@ -127,10 +114,8 @@
         var firstTh = $('.datatable-list thead th:first');
         firstTh.removeClass('sorting_asc');
     });
-
     $('#start_date').datepicker({ autoclose: true, format: 'dd-mm-yyyy', todayHighlight: true });
     $('#end_date').datepicker({ autoclose: true, format: 'dd-mm-yyyy', todayHighlight: true });
-
     $(document).on('change', '#cont_company', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -151,7 +136,6 @@
             $('#cont_location').trigger('change.');
         }
     });
-
     $(document).on('change', '#cont_location', function() {
         var locationId = $(this).val();
         if (locationId) {
@@ -172,7 +156,6 @@
             $('#cont_unit').trigger('change.');
         }
     });
-
     $(document).on('change', '#cont_unit', function() {
         var departmentId = $(this).val();
         if (departmentId) {
@@ -193,7 +176,6 @@
             $('#cont_dept').trigger('change.');
         }
     });
-
     $(function() {
         var table = $('.datatable-list').DataTable({
             autoWidth: false, responsive: true, processing: false,
@@ -298,14 +280,11 @@
                 { "extend": 'pageLength', "text": "{{ __('common.show') }} 10 {{ __('common.records') }}" }
             ],
         });
-
         table.on('length.dt', function(e, settings, len) {
             var text = "{{ __('common.show') }} " + len + " {{ __('common.records') }}";
             $('.buttons-page-length').find('span').text(text);
         });
-
         $(document).on('click', '#searchform', function() { table.draw(); });
-
         $(document).on('click', '#resetform', function() {
             $('#formsearch')[0].reset();
             $('.select2').val(null).trigger('change');
@@ -313,7 +292,6 @@
             $('#end_date').datepicker('update', '');
             table.draw();
         });
-        
     });
 </script>
 @endpush

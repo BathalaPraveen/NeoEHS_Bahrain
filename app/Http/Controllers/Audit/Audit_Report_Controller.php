@@ -91,7 +91,7 @@ class Audit_Report_Controller extends Controller
                             $auditors = explode(',', $row->auditor);
                             $auditees = explode(',', $row->auditee);
                             $btn = '';
-                            $btn .= ' <a href="' . admin_url('audit/report/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
+                            $btn .= ' <a href="' . admin_url('audit/report/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="' . __('common.view') . '">
                             <i class="fa-solid fa-square-check"></i>
                             </a>';
                             if (
@@ -102,22 +102,22 @@ class Audit_Report_Controller extends Controller
                                     in_array($empId, $auditors) || in_array($empId, $auditees)
                                 )
                             ) {
-                                $btn .= ' <a href="' . admin_url('audit/ca_report/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
+                                $btn .= ' <a href="' . admin_url('audit/ca_report/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="' . __('common.edit') . '">
                                             <i class="fa-solid  fa-clipboard-list text-orange"></i>
                                         </a>';
                             }
                             if (($row->audit_plan_app_status == 10 || $row->audit_plan_app_status == 7) && (in_array($empId, $auditors) || in_array($empId, $auditees) || $user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) ) {
-                                $btn .= ' <a href="' . admin_url('audit/ca_report_edit/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="Edit">
+                                $btn .= ' <a href="' . admin_url('audit/ca_report_edit/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="' . __('common.edit') . '">
                                 <i class="fa-solid fa-clipboard-list text-orange"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->audit_plan_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->audit_plan_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
                             // if (CheckUserPermission('pdf') ) {
-                            $btn .= ' <a href="' . admin_url('audit/report/pdf/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="PDF">
+                            $btn .= ' <a href="' . admin_url('audit/report/pdf/' . encryptId($row->audit_plan_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
@@ -131,7 +131,7 @@ class Audit_Report_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -167,9 +167,9 @@ class Audit_Report_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->audit_report->deletereport($id);
-            return response()->json(['status' => 'success', 'msg' => 'Audit Report  deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('audit.audit_report_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -177,19 +177,19 @@ class Audit_Report_Controller extends Controller
         try {
             $allData = $this->audit_report->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Audit ID',
-                'Audit Report ID',
+                __('audit.audit_id'),
+                __('audit.audit_report_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
                 __("common.start_date"),
                 __("common.end_date"),
-                'Status',
+                __('common.status'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -207,7 +207,7 @@ class Audit_Report_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Audit Report.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('audit.audit_report_xlsx_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -222,40 +222,41 @@ class Audit_Report_Controller extends Controller
         try {
             $allData = $this->audit_report->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Audit ID',
-                'Audit Report ID',
+                __('audit.audit_id'),
+                __('audit.audit_report_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
                 __("common.start_date"),
                 __("common.end_date"),
-                'Status',
+                __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Audit Report Details",
+                'pagetitle' => __('audit.audit_report_pdf_details_pagetitle'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('audit_management.audit_report.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Audit Report.pdf";
+            $filename = __('audit.audit_report_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -396,12 +397,12 @@ class Audit_Report_Controller extends Controller
             $id = $request->input('nc_id');
             if ($id) {
                 $this->atar->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('audit.contractor_deleted_success')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('audit.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('audit.error_occurred_retry')], 500);
         }
     }
     public function recmd_deleteone(Request $request)
@@ -410,12 +411,12 @@ class Audit_Report_Controller extends Controller
             $id = $request->input('nc_oth_details_id');
             if ($id) {
                 $this->atar_other->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('audit.contractor_deleted_success')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('audit.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('audit.error_occurred_retry')], 500);
         }
     }
         public function getAuditreport(Request $request)
@@ -474,7 +475,7 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_role' => $user_role,
                     'updated_by' => Auth::id(),
                 ];
-                  
+
 
                     $verifierrole = $Permission['verifier'];
                     $verifiers = getVerifiers($verifierrole); // returns array of objects or IDs
@@ -485,7 +486,7 @@ class Audit_Report_Controller extends Controller
 
                     $officer_email = array_unique((array)$assignedUsers);
                     Mail::to($officer_email)->queue(new AuditAtarEmail($item));
-                    $message = 'Waiting for Verifier Approval, Details Are Follows:';
+                    $message = __('audit.waiting_verifier_approval_mail_msg');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
@@ -493,7 +494,7 @@ class Audit_Report_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title' => $message,
-                            'message' => 'Waiting for Verifier Approval and Audit Form Submitted',
+                            'message' => __('audit.waiting_verifier_approval_notif_msg'),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;',
@@ -514,7 +515,7 @@ class Audit_Report_Controller extends Controller
                         $assignedUsers = getUseremail(array_merge((array)$actiontakenby));
                         $officer_email = array_unique((array)$assignedUsers);
                         Mail::to($officer_email)->queue(new AuditAtarEmail($item));
-                        $message = 'CA has been Created, Details Are Follows:';
+                        $message = __('audit.ca_created_mail_msg');
                         $img = asset('assets/images/notifcation.png');
                         $notificationData = [
                             'notification_type' => 1,
@@ -522,7 +523,7 @@ class Audit_Report_Controller extends Controller
                             'notification_message' => $message,
                             'mobile_notification' => json_encode([
                                 'title' => $message,
-                                'message' => 'CA has been Created. ' . Displaydateformat($target_date) . ' is the Target Date.',
+                                'message' => __('audit.ca_created_notif_msg') . ' ' . Displaydateformat($target_date) . ' ' . __('audit.target_date_is'),
                                 'icon' => $img,
                                 'module' => 1,
                                 'style' => 'font-size: 1rem;',
@@ -534,7 +535,7 @@ class Audit_Report_Controller extends Controller
                         notificationSave($notificationData);
                     }
                 $data = $this->audit_report->find($planId)->update($auditNcFormUpdateData);
-                Session::flash('success', 'Success! Audit Plan CA Created Successfully.');
+                Session::flash('success', __('audit.ca_created_success'));
                 return redirect(admin_url('audit/audit_report/list'));
             } else if ($request->action_type == '1') {
                 $auditNcFormUpdateData = [
@@ -544,15 +545,15 @@ class Audit_Report_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 $this->audit_report->find($planId)->update($auditNcFormUpdateData);
-                Session::flash('success', 'Success! Audit Plan CA Drafted Successfully.');
+                Session::flash('success', __('audit.ca_drafted_success'));
                 return redirect(admin_url('audit/audit_report/list'));
             } else {
-                Session::flash('success', 'Warning! Audit Report CA Not Created.');
+                Session::flash('success', __('audit.ca_not_created_warning'));
                 return redirect(admin_url('audit/audit_report/list'));
             }
         } catch (Exception $error) {
             dd($error);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
@@ -619,7 +620,7 @@ class Audit_Report_Controller extends Controller
                 $assignedUsers = getUseremail(array_merge((array)$verifier_ids));
                 $officer_email = array_unique((array)$assignedUsers);
                 Mail::to($officer_email)->queue(new AuditAtarEmail($item));
-                $message = 'Audit - Waiting for Approval, Details Are Follows:';
+                $message = __('audit.audit_waiting_approval_mail_msg');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = [
                     'notification_type' => 1,
@@ -627,7 +628,7 @@ class Audit_Report_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode([
                         'title' => $message,
-                        'message' => 'Waiting for Approval and Audit Form Updated',
+                        'message' => __('audit.waiting_approval_form_updated_notif_msg'),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;',
@@ -654,7 +655,7 @@ class Audit_Report_Controller extends Controller
 
                     Mail::to($officer_email)->queue(new AuditAtarEmail($item));
 
-                    $message = 'CA has been Updated, Details Are Follows:';
+                    $message = __('audit.ca_updated_mail_msg');
                     $img = asset('assets/images/notifcation.png');
 
                     $notificationData = [
@@ -663,7 +664,7 @@ class Audit_Report_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title' => $message,
-                            'message' => 'CA has been Updated. ' . Displaydateformat($target_date) . ' is the Target Date.',
+                            'message' => __('audit.ca_updated_notif_msg') . ' ' . Displaydateformat($target_date) . ' ' . __('audit.target_date_is'),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;',
@@ -675,7 +676,7 @@ class Audit_Report_Controller extends Controller
                     notificationSave($notificationData);
                 }
                 $data = $this->audit_report->find($planId)->update($auditNcFormUpdateData);
-                Session::flash('success', 'Success! Audit Plan CA Created Successfully.');
+                Session::flash('success', __('audit.ca_created_success'));
                 return redirect(admin_url('audit/audit_report/list'));
             } else if ($request->action_type == '1') {
                 $auditNcFormUpdateData = [
@@ -685,29 +686,29 @@ class Audit_Report_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 $this->audit_report->find($planId)->update($auditNcFormUpdateData);
-                Session::flash('success', 'Success! Audit Plan CA Drafted Successfully.');
+                Session::flash('success', __('audit.ca_drafted_success'));
                 return redirect(admin_url('audit/audit_report/list'));
             } else {
-                Session::flash('success', 'Warning! Audit Report CA Not Created.');
+                Session::flash('success', __('audit.ca_not_created_warning'));
                 return redirect(admin_url('audit/audit_report/list'));
             }
         } catch (Exception $error) {
             dd($error);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
     public function saveStatus(Request $request)
     {
         $id = $request->audit_plan_auto_id;
-       
+
         $audit_fk_id = $request->audit_fk_id;
         try {
             $rules = [
                 'audit_plan_approve_res' => 'required|string|max:255',
             ];
             $messages = [
-                'audit_plan_approve_res.required' => 'Remarks is required.',
+                'audit_plan_approve_res.required' => __('audit.remarks_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -739,7 +740,7 @@ class Audit_Report_Controller extends Controller
                 // dd($request);
                 $notfid = $details['audit_fk_id'];
                 if ($details['approval_type_id'] == 1) {
-                    $message = 'Audit Plan "Approved"  and is Waiting for "Auditor Approval / Reschedule Request"';
+                    $message = __('audit.plan_approved_waiting_auditor_mail_msg');
                     // $Assigner = array([$getnextapprover['auditor'], $getnextapprover['auditee']]);
                     $Assigner = [$getnextapprover['auditor'], $getnextapprover['auditee']];
                     $assignedUsers = array_unique(
@@ -747,7 +748,7 @@ class Audit_Report_Controller extends Controller
                     );
                      $webLink = admin_url('audit/report/' . encryptId(value: $id));
                 } else {
-                    $message = 'Audit Plan has "Rejected"';
+                    $message = __('audit.plan_rejected_mail_msg');
                     $Assigner = array($request->reporter_id);
                     $assignedUsers = array_unique(
                         array_merge($Assigner)
@@ -757,11 +758,11 @@ class Audit_Report_Controller extends Controller
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new AuditDeptHeadApproval($details));
                 $img = asset('assets/images/notifcation.png');
-                $notificationMessage = getUsername($details['fk_uh_login_id']) . ' has ';
+                $notificationMessage = getUsername($details['fk_uh_login_id']) . ' ' . __('audit.notif_has_fragment') . ' ';
                 if ($details['approval_type_id'] == 1) {
-                    $notificationMessage .= 'Approved and is Waiting for Auditor Approval / Reschedule Request';
+                    $notificationMessage .= __('audit.notif_approved_waiting_auditor');
                 } else {
-                    $notificationMessage .= 'Rejected';
+                    $notificationMessage .= __('common.rejected');
                 }
                 $notificationData = [
                     'notification_type' => 1,
@@ -779,15 +780,15 @@ class Audit_Report_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('audit/audit_report/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
@@ -800,7 +801,7 @@ class Audit_Report_Controller extends Controller
                 'audit_sched_approve_res' => 'required|string|max:255',
             ];
             $messages = [
-                'audit_sched_approve_res.required' => 'Remarks is required.',
+                'audit_sched_approve_res.required' => __('audit.remarks_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -823,19 +824,19 @@ class Audit_Report_Controller extends Controller
                 $getnextapprover = $this->audit_report->find($details['fk_audit_plan_id']);
                 $notfid = $details['fk_audit_plan_id'];
                 if ($details['audit_type_id'] == 2) {
-                    $message = 'Audit Plan has been "Approved by the Lead Auditor/Auditee" Details are as follows:';
+                    $message = __('audit.plan_approved_lead_auditor_mail_msg');
                 } else {
-                    $message = 'Request for Audit Reschedule, Details are as follows:';
+                    $message = __('audit.request_reschedule_mail_msg');
                 }
                 $officer_email = getsingleUseremail($details['created_by']);
                 Mail::to($officer_email)->queue(new Auditshedulerequest($details));
                 $img = asset('assets/images/notifcation.png');
                 $notificationMessage = getUsername($details['fk_uh_login_id']);
                 if ($details['audit_type_id'] == 2) {
-                    $notificationMessage .= 'Audit Plan has been "Approved by the Lead Auditor/Auditee"';
+                    $notificationMessage .= __('audit.notif_plan_approved_lead_auditor');
                     $assigned_user = implode(',', [$notifyto->auditor, $notifyto->auditee]);
                 } else {
-                    $notificationMessage .= 'Request for Audit Reschedule';
+                    $notificationMessage .= __('audit.notif_request_reschedule');
                     $assigned_user = $notifyto->created_by;
                 }
                 $notificationData = [
@@ -854,15 +855,15 @@ class Audit_Report_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('audit/audit_report/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
@@ -875,7 +876,7 @@ class Audit_Report_Controller extends Controller
                 'sched_approve_res' => 'required|string|max:255',
             ];
             $messages = [
-                'sched_approve_res.required' => 'Remarks is required.',
+                'sched_approve_res.required' => __('audit.remarks_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -902,20 +903,20 @@ class Audit_Report_Controller extends Controller
                 // Notification
                 $notfid = $details['fk_audit_plan_id'];
                 if ($rescheduleAction === "Reschedule") {
-                    $message = 'Audit Plan has been "Rescheduled" Details are as follows:';
+                    $message = __('audit.plan_rescheduled_mail_msg');
                     $officer_email = getUseremail([$notifyto['auditor'], $notifyto['auditee']]);
                     Mail::to($officer_email)->queue(new AuditReshedule($details));
                 } else {
-                    $message = 'Rejected for Rescheduling';
+                    $message = __('audit.rejected_for_rescheduling');
                     $officer_email = getUseremail([$notifyto['auditor'], $notifyto['auditee']]);
                     Mail::to($officer_email)->queue(new AuditResheduleReject($details));
                 }
                 $img = asset('assets/images/notifcation.png');
                 $notificationMessage = getUsername($details['fk_uh_login_id']);
                 if ($rescheduleAction === "Reschedule") {
-                    $notificationMessage .= 'Audit Plan has been "Rescheduled" from start date ' . $request->pre_start_date . ' to ' . $request->start_date . ' and end date ' .  $request->pre_end_date  .  ' to ' .  $request->end_date;
+                    $notificationMessage .= __('audit.notif_rescheduled_prefix') . ' ' . $request->pre_start_date . ' ' . __('audit.notif_to') . ' ' . $request->start_date . ' ' . __('audit.notif_and_end_date') . ' ' .  $request->pre_end_date  .  ' ' . __('audit.notif_to') . ' ' .  $request->end_date;
                 } else {
-                    $notificationMessage .= 'Rejected for Rescheduling';
+                    $notificationMessage .= __('audit.rejected_for_rescheduling');
                 }
                 $notificationData = [
                     'notification_type' => 1,
@@ -933,15 +934,15 @@ class Audit_Report_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('audit/audit_report/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
@@ -955,7 +956,7 @@ class Audit_Report_Controller extends Controller
                 'audit_hod_approve_res' => 'required|string|max:255',
             ];
             $messages = [
-                'audit_hod_approve_res.required' => 'Remarks is required.',
+                'audit_hod_approve_res.required' => __('audit.remarks_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -985,10 +986,10 @@ class Audit_Report_Controller extends Controller
 
                 $notid = $details['fk_audit_plan_id'];
                 if ($request->approve == "Approve") {
-                    $message = 'Audit plan has been Approved by the Verifier, Waiting For Approver Approval. Details are as follows:';
+                    $message = __('audit.plan_approved_verifier_waiting_approver_mail_msg');
                     $assigned_user = implode(',', $approver_ids);
                 } else {
-                    $message = 'Audit Plan has been Rejected by the Verifier, Details are as follows:';
+                    $message = __('audit.plan_rejected_verifier_mail_msg');
                     $assigned_user = implode(',', [$notifyto['auditor'], $notifyto['auditee']]);
                 }
                 $officer_email = getUseremail([$assigned_user]);
@@ -996,9 +997,9 @@ class Audit_Report_Controller extends Controller
                 $img = asset('assets/images/notifcation.png');
                 $notificationMessage = getUsername($details['fk_uh_login_id']);
                 if ($request->approve == "Approve") {
-                    $notificationMessage .= ' Audit plan has been Approved by the Verifier';
+                    $notificationMessage .= ' ' . __('audit.notif_plan_approved_verifier');
                 } else {
-                    $notificationMessage .= ' Audit Plan has been Rejected by the Verifier';
+                    $notificationMessage .= ' ' . __('audit.notif_plan_rejected_verifier');
                 }
                 $notificationData = [
                     'notification_type' => 1,
@@ -1016,15 +1017,15 @@ class Audit_Report_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('audit/audit_report/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
@@ -1038,7 +1039,7 @@ class Audit_Report_Controller extends Controller
                 'audit_plant_hd_approve_res' => 'required|string|max:255',
             ];
             $messages = [
-                'audit_plant_hd_approve_res.required' => 'Remarks is required.',
+                'audit_plant_hd_approve_res.required' => __('audit.remarks_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -1067,10 +1068,10 @@ class Audit_Report_Controller extends Controller
                 }, $verifiers);
                 $notid = $details['fk_audit_plan_id'];
                 if ($request->approve == "Approve") {
-                    $message = 'Audit plan has been Approved by the Approver. Details are as follows:';
+                    $message = __('audit.plan_approved_approver_mail_msg');
                     $assigned_user = implode(',', [$notifyto['auditor'], $notifyto['auditee']]);
                 } else {
-                    $message = 'Audit Plan has been Rejected by the Approver, Details are as follows:';
+                    $message = __('audit.plan_rejected_approver_mail_msg');
                     $assigned_user = implode(',', $verifier_ids);
                 }
                 $officer_email = getUseremail([$assigned_user]);
@@ -1078,9 +1079,9 @@ class Audit_Report_Controller extends Controller
                 $img = asset('assets/images/notifcation.png');
                 $notificationMessage = getUsername($details['fk_uh_login_id']);
                 if ($request->approve == "Approve") {
-                    $notificationMessage .= 'Audit plan has been Approved by the Approver';
+                    $notificationMessage .= __('audit.notif_plan_approved_approver');
                 } else {
-                    $notificationMessage .= 'Audit Plan has been Rejected by the Approver';
+                    $notificationMessage .= __('audit.notif_plan_rejected_approver');
                 }
                 $notificationData = [
                     'notification_type' => 1,
@@ -1098,15 +1099,15 @@ class Audit_Report_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('audit/audit_report/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('audit/audit_report/list'));
         }
     }
@@ -1142,21 +1143,22 @@ class Audit_Report_Controller extends Controller
                 'audit_ca' => $audit_ca,
                 'audit_other_recom_rep' => $audit_other_recom_rep,
                 'audit_other_folow_rep' => $audit_other_folow_rep,
-                'pagetitle' => "Audit Report",
+                'pagetitle' => __('audit.audit_report_pdf_pagetitle'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('audit_management.audit_report.action_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Audit Report.pdf";
+            $filename = __('audit.audit_report_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

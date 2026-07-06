@@ -2,13 +2,6 @@
 @section('title', __('training.question_add'))
 @section('pageurl', admin_url('trng/question/list'))
 @section('content')
-
-
-
-
-
-    
-
 @stop
 @push('script')
 <script type="text/javascript" nonce="projectcab">
@@ -60,7 +53,6 @@
                         }
                     }
                 },
-
             },
             messages: {
                 company_id: {
@@ -73,7 +65,6 @@
                     pattern: "{{ __('common.first_three_char') }}",
                     remote: "{{ __('common.loc_name_unique') }}"
                 },
-
             },
             errorElement: 'span',
             errorPlacement: function(error, element) {
@@ -88,7 +79,6 @@
             },
             submitHandler: function(form) {
                 form.submit();
-
             },
             invalidHandler: function(event, validator) {
                 var errors = validator.numberOfInvalids();

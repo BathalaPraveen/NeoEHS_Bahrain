@@ -21,7 +21,6 @@
                 <td style='padding: 7px;border: 0.5px solid'>{{ $value->employee_name }}</td>
                 <td style='padding: 7px;border: 0.5px solid;text-align:center'>{{ $value->unit_name }}</td>
                 <td style='padding: 7px;border: 0.5px solid'>{{ $value->design_name }}</td>
-
                 <td style='padding:7px;border:0.5px solid;text-align:center'>
                     @php
                     $attendance_method = $value->img_attendance_submit_method;
@@ -33,7 +32,6 @@
                         {{ __('training.pending') }}
                     @endif
                 </td>
-
                 <td style='padding:7px;border:0.5px solid;text-align:center'>
                     @php $employee_status_drop = config('employee_status_drop'); @endphp
                     {{ strip_tags($employee_status_drop[$value->main_status] ?? '-') }}

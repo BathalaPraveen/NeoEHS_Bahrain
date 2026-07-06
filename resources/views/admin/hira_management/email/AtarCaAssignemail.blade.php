@@ -47,7 +47,6 @@
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['atar_assign_unit_id']) }}</td>
                     </tr>
-
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.date_time') }}</b>
@@ -83,7 +82,6 @@
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getDepartment($details['atar_department_id']) }}</td>
                     </tr>
-
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('hira.label_target_date_complete_ca') }}</b>
@@ -97,4 +95,3 @@
     </tr>
 </table>
 @stop
-

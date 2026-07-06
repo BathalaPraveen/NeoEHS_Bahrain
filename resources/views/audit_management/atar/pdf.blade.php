@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'ATAR PDF')
+@section('title', __('audit.atar_pdf'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">
@@ -19,11 +19,11 @@
             @foreach ($content as $key => $value)
                 @php
                     if ($value->nc_type == 0) {
-                        $text = "<span data-id='" . encryptId($value->nc_id) . "' data-type='1'>Critical</span>";
+                        $text = "<span data-id='" . encryptId($value->nc_id) . "' data-type='1'>" . __('audit.critical') . "</span>";
                     } elseif ($value->nc_type == 1) {
-                        $text = "<span data-id='" . encryptId($value->nc_id) . "' data-type='0'>Major</span>";
+                        $text = "<span data-id='" . encryptId($value->nc_id) . "' data-type='0'>" . __('audit.major') . "</span>";
                     } elseif ($value->nc_type == 2) {
-                        $text = "<span data-id='" . encryptId($value->nc_id) . "' data-type='0'>Minor</span>";
+                        $text = "<span data-id='" . encryptId($value->nc_id) . "' data-type='0'>" . __('audit.minor') . "</span>";
                     } else {
                         $text = '';
                     }

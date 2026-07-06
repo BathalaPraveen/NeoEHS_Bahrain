@@ -2,14 +2,11 @@
 @section('title', __('training.ppe_list'))
 @section('pageurl', admin_url('trng/ppe/list'))
 @section('content')
-
-
 <style>
     .custom-add-btn {
         background-color: #4b65fb;
         color: #ffffff;
     }
-
     .custom-add-btn:hover {
         background-color: #9ea3ea !important;
         color: #ffffff;
@@ -17,7 +14,6 @@
 </style>
       <div class="main-content app-content">
         <div class="container-fluid">
-
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -33,7 +29,6 @@
                     </nav>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -49,8 +44,6 @@
                             </div>
                         </div>
                         <div class="card-body">
-                         
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
@@ -70,7 +63,6 @@
             </div>
         </div>
     </div>
-
       <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
@@ -122,7 +114,6 @@
             </div>
         </div>
     </div>
-
     @stop
     @push('script')
     <script type="text/javascript" nonce="projectcab">
@@ -154,7 +145,6 @@
                         bottom2Start: 'info',
                         bottom2End: 'paging'
                     },
-
                     ajax: {
                         url: "{{ admin_url('trng/ppe/list') }}",
                         type: 'POST',
@@ -162,7 +152,6 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
                                 .attr('content')
                         },
-                       
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -173,7 +162,6 @@
                             data: 'ppe',
                             name: 'ppe'
                         },
-                       
                         {
                             data: 'created_at',
                             name: 'created_at'
@@ -207,14 +195,11 @@
                                     text: '{{ __('common.pdf') }}',
                                     action: function(e, dt, button, config) {
                                         var searchValue = $('#datatable-list_filter input').val();
-                                       
-
                                         $(".dt-button").removeClass('processing');
                                         $('body').click();
                                         window.location.href =
                                             "{{ admin_url('trng/ppe/pdf') }}" +
                                             '?search=' + searchValue ;
-                                            
                                     }
                                 },
                                 {
@@ -231,18 +216,15 @@
                                         window.location.href =
                                             "{{ admin_url('trng/ppe/excel') }}" +
                                             '?search=' + searchValue;
-                                            
                                     }
                                 },
                             ]
                         },
-
                         {
                             "extend": 'pageLength',
                             "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                         }
                     ],
-
                 });
                 table.on('length.dt', function(e, settings, len) {
                     var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
@@ -259,11 +241,9 @@
                         table.draw();
                     }, 150);
                 });
-
          $(document).on('click', '.recordDelete', function () {
             var id = $(this).data('id');
             var login_id = $(this).data('login_id');
-
             Swal.fire({
                 title: "{{ __('common.are_you_sure') }}",
                 text: "{{ __('common.swal_delete_confirm_text') ?? 'You want to delete' }}",
@@ -272,9 +252,7 @@
                 confirmButtonText: "{{ __('common.delete') }}",
                 cancelButtonText: "{{ __('common.no') }}"
             }).then((result) => {
-
                 if (result.isConfirmed) {
-
                     $.ajax({
                         url: "{{ admin_url('trng/ppe/delete') }}",
                         type: 'POST',
@@ -285,9 +263,7 @@
                             id: id,
                             login_id: login_id
                         },
-
                         success: function (response) {
-
                             Swal.fire({
                                 title: "{{ __('training.swal_delete_success_title') }}",
                                 text: response.msg || "{{ __('training.ppe_deleted_success') }}",
@@ -296,10 +272,8 @@
                                 allowOutsideClick: false,
                                 allowEscapeKey: false
                             });
-
                             table.draw();
                         },
-
                         error: function (xhr) {
                             Swal.fire(
                                 "{{ __('common.error') }}",
@@ -311,15 +285,8 @@
                 }
             });
         });
-
-                  
-       
       });
-
-            
         $(document).ready(function() {
-
-
             function validateForms(formId) {
                             $.validator.addMethod(
                     "pattern",
@@ -352,7 +319,6 @@
                                     return $('#edit_id').val();
                                 },
                                 _token: '{{ csrf_token() }}'
-
                             }
                         }
                         },
@@ -364,7 +330,6 @@
                             maxlength: "{{ __('common.maxchar') }}",
                             pattern: "{{ __('common.first_three_char') }}",
                             remote: "{{ __('training.val_ppe_exists') }}"
-
                         },
                     },
                     errorElement: 'span',
@@ -386,7 +351,6 @@
             validateForms("#ppeadd");
             validateForms("#ppeedit");
         });
-
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({

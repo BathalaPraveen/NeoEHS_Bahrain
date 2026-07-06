@@ -2,14 +2,11 @@
 @section('title', __('training.des_list'))
 @section('pageurl', admin_url('trng/des/list'))
 @section('content')
-
-
 <style>
     .custom-add-btn {
         background-color: #4b65fb;
         color: #ffffff;
     }
-
     .custom-add-btn:hover {
         background-color: #9ea3ea !important;
         color: #ffffff;
@@ -17,7 +14,6 @@
 </style>
       <div class="main-content app-content">
         <div class="container-fluid">
-
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -33,7 +29,6 @@
                     </nav>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -49,8 +44,6 @@
                             </div>
                         </div>
                         <div class="card-body">
-                         
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
@@ -70,7 +63,6 @@
             </div>
         </div>
     </div>
-
       <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
@@ -123,7 +115,6 @@
             </div>
         </div>
     </div>
-
     @stop
     @push('script')
     <script type="text/javascript" nonce="projectcab">
@@ -155,7 +146,6 @@
                         bottom2Start: 'info',
                         bottom2End: 'paging'
                     },
-
                     ajax: {
                         url: "{{ admin_url('trng/des/list') }}",
                         type: 'POST',
@@ -163,7 +153,6 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
                                 .attr('content')
                         },
-                       
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -174,7 +163,6 @@
                             data: 'designation',
                             name: 'designation'
                         },
-                       
                         {
                             data: 'created_at',
                             name: 'created_at'
@@ -211,7 +199,6 @@
                                         location_id = $('#location_id').val();
                                         company_id = $('#company_id').val();
                                         location_name = $('#location_name').val();
-
                                         $(".dt-button").removeClass('processing');
                                         $('body').click();
                                         window.location.href =
@@ -237,13 +224,11 @@
                                 },
                             ]
                         },
-
                         {
                             "extend": 'pageLength',
                             "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                         }
                     ],
-
                 });
                 table.on('length.dt', function(e, settings, len) {
                     var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
@@ -260,17 +245,8 @@
                         table.draw();
                     }, 150);
                 });
-
-             
-
-                  
-       
             });
-
-            
         $(document).ready(function() {
-
-
             function validateForms(formId) {
                             $.validator.addMethod(
                     "pattern",
@@ -303,10 +279,8 @@
                                     return $('#edit_id').val();
                                 },
                                 _token: '{{ csrf_token() }}'
-
                             }
                         }
-                            
                         },
                     },
                     messages: {
@@ -316,7 +290,6 @@
                             maxlength: "{{ __('common.maxchar') }}",
                             pattern: "{{ __('common.first_three_char') }}",
                             remote: "{{ __('training.val_des_exists') }}"
-
                         },
                     },
                     errorElement: 'span',
@@ -338,7 +311,6 @@
             validateForms("#desadd");
             validateForms("#desedit");
         });
-
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({

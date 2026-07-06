@@ -1,15 +1,10 @@
-
 @extends('admin.layouts.pdf-layout')
-@section('title','Employee Management PDF')
-
+@section('title',__('administration.emp_pdf'))
 @section('pdf')
-
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">
             <thead>
                 <tr style="background-color: #f2f2f2;">
-
-
                     @foreach ($header as $key => $value)
                         <td style='padding: 7px;border: 0.5px solid;font-weight:bold;text-align:center;'>
                             {{ $value }}
@@ -17,15 +12,10 @@
                     @endforeach
                 </tr>
             </thead>
-
-
-
             <tbody>
-
                 @php
                     $i = 1;
                 @endphp
-
                 @foreach ($content as $key => $value)
                     <tr>
                         <td style='padding: 7px;border: 0.5px solid;text-align:center'>
@@ -34,7 +24,6 @@
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->emp_id }}
                         </td>
-
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->emp_name }}
                         </td>
@@ -59,12 +48,17 @@
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{$value->designation_name}}
                         </td>
-
-                        <td style='padding: 7px;border: 0.5px solid'>
-
+                        <td style="padding: 7px; border: 0.5px solid;">
                             @php
-                                $status = $value->status == 1 ? 'Active' : 'In-Active';
+                                $status = $value->status == 1
+                                    ? __('common.pending')
+                                    : ($value->status == 2
+                                        ? __('administration.activated')
+                                        : ($value->status == 3
+                                            ? __('administration.deactivated')
+                                            : __('common.unknown')));
                             @endphp
+
                             {{ $status }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>

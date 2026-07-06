@@ -2,10 +2,8 @@
 @section('title', __('training.emp_list'))
 @section('pageurl', admin_url('trng/emp/list'))
 @section('content')
-
       <div class="main-content app-content">
         <div class="container-fluid">
-
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -21,7 +19,6 @@
                     </nav>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -88,7 +85,6 @@
                         bottom2Start: 'info',
                         bottom2End: 'paging'
                     },
-
                     ajax: {
                         url: "{{ admin_url('trng/emp/list') }}",
                         type: 'POST',
@@ -96,7 +92,6 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
                                 .attr('content')
                         },
-                       
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -111,12 +106,10 @@
                             data: 'unit',
                             name: 'unit'
                         },
-                        
                         {
                             data: 'induction_designation',
                             name: 'induction_designation'
                         },
-                    
                         {
                             data: 'action',
                             name: 'action',
@@ -149,7 +142,6 @@
                                         location_id = $('#location_id').val();
                                         company_id = $('#company_id').val();
                                         location_name = $('#location_name').val();
-
                                         $(".dt-button").removeClass('processing');
                                         $('body').click();
                                         window.location.href =
@@ -177,13 +169,11 @@
                                 },
                             ]
                         },
-
                         {
                             "extend": 'pageLength',
                             "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                         }
                     ],
-
                 });
                 table.on('length.dt', function(e, settings, len) {
                     var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
@@ -200,10 +190,6 @@
                         table.draw();
                     }, 150);
                 });
-
-           
-                  
-       
             });
     </script>
     @endpush
