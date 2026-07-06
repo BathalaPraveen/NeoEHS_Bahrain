@@ -58,7 +58,6 @@
                                             ? __('administration.deactivated')
                                             : __('common.unknown')));
                             @endphp
-
                             {{ $status }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
