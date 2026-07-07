@@ -278,3 +278,49 @@
   }
   localStorageBackup();
 })();
+ function getCalendarDirection() {
+      return window.isRtl ? 'rtl' : 'ltr';
+  }
+  function getCalendarLocale() {
+      return window.isRtl ? 'ar' : 'en';
+  }
+  function rtlAdjust(categories, series) {
+      if (!window.isRtl) return { categories, series };
+      return {
+          categories: [...categories].reverse(),
+          series: series.map(s => ({ ...s, data: [...s.data].reverse() }))
+      };
+  }
+  // ===== Force ApexCharts toolbar position in RTL (works across all dashboards) =====
+// ===== Force ApexCharts toolbar position in RTL (works across all dashboards) =====
+function fixApexToolbarRTL() {
+    if (!window.isRtl) return;
+    document.querySelectorAll('.apexcharts-toolbar').forEach(function (toolbar) {
+        toolbar.style.setProperty('left', '0px', 'important');
+        toolbar.style.setProperty('right', 'auto', 'important');
+    });
+}
+
+// Wait until <body> exists before observing it
+document.addEventListener('DOMContentLoaded', function () {
+    const apexToolbarObserver = new MutationObserver(fixApexToolbarRTL);
+    apexToolbarObserver.observe(document.body, { childList: true, subtree: true });
+});
+
+// ===== Global month-name translator =====
+
+function translateMonths(categories) {
+    if (!categories) return categories;
+
+    return categories.map(month =>
+        window.MONTH_TRANSLATIONS[month] || month
+    );
+}
+
+function getApexLocaleConfig() {
+    return {
+        locales: [window.APEX_LOCALE],
+        defaultLocale: window.APEX_LOCALE.name
+    };
+}
+

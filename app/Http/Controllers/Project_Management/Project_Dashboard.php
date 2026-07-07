@@ -125,7 +125,7 @@ class Project_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Project',
+                        'name' =>  __('project.project'),
                         'data' => $data
                     ]
                 ],
@@ -188,7 +188,7 @@ class Project_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Tasks',
+                        'name' => __('project.pro_task'),
                         'data' => $data
                     ]
                 ],
