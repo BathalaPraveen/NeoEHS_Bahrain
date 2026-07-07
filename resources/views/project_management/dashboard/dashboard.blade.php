@@ -267,10 +267,10 @@
             // Reset UI
 
             $('#project_pending_count').html(
-                'Closure Percentage <span class="text-success font-14">0.00</span>%'
+               '{{ __("common.cls_perc") }} <span class="text-success font-14">0.00</span>%'
             );
             $('#task_pending_count').html(
-                'Closure Percentage <span class="text-success font-14">0.00</span>%'
+                '{{ __("common.cls_perc") }} <span class="text-success font-14">0.00</span>%'
             );
 
             $.ajax({
@@ -372,15 +372,21 @@
                     projectCalendar = new FullCalendar.Calendar(
                         document.getElementById('projectCalendar'), {
                             initialView: 'dayGridMonth',
+                            direction: getCalendarDirection(),
+                            locale: getCalendarLocale(),
                             height: 'auto',          // 👈 KEY
                             expandRows: true,        // fill available space
                             contentHeight: 'auto',   // no internal scroll
                             aspectRatio: 1.8,        // optional: controls height/width ratio
-                            headerToolbar: {
-                                left: 'prev,next today',
-                                center: 'title',
-                                right: ''
-                            },
+                            headerToolbar: window.isRtl ? {
+                                    left: '',
+                                    center: 'title',
+                                    right: 'prev,next today'
+                                } : {
+                                    left: 'prev,next today',
+                                    center: 'title',
+                                    right: ''
+                                },
                             events: events,
                             eventClick: function(info) {
                                 info.jsEvent.preventDefault();
@@ -463,6 +469,7 @@
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -470,15 +477,15 @@
                                         },
                                     export: {
                                         csv: {
-                                            filename: "Project_Report",
+                                            filename: "{{ __('project.project_month_csv_file') }}",
                                             headerCategory: "Status",
-                                            headerValue: "Count"
+                                            headerValue: "{{ __('common.total') }}"
                                         },
                                         svg: {
-                                            filename: "Project_Report"
+                                            filename: "{{ __('project.project_month_svg_file') }}"
                                         },
                                         png: {
-                                            filename: "Project_Report"
+                                            filename: "{{ __('project.project_month_png_file') }}"
                                         }
                                     },
                                 },
@@ -510,7 +517,10 @@
                             },
                             series: formattedData.series,
                             xaxis: {
-                                categories: formattedData.categories
+                                categories: translateMonths(formattedData.categories)
+                            },
+                            yaxis: {
+                                opposite: window.isRtl
                             },
                             plotOptions: {
                                 bar: {
@@ -527,7 +537,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " Projects"
+                                    formatter: val => val + " {{ __('project.project') }}"
                                 }
                             }
                         }
@@ -584,7 +594,16 @@
                         return;
                     }
 
-                    let labels = response.status_data.map(item => item.status);
+                    const statusLabels = {
+                        'Scheduled': "{{ __('project.project_status_scheduled') }}",
+                        'In Progress': "{{ __('project.project_status_in_progress') }}",
+                        'Completed': "{{ __('project.project_status_completed') }}",
+                        'Overdue': "{{ __('project.project_status_overdue') }}"
+                    };
+
+                    let labels = response.status_data.map(item =>
+                        statusLabels[item.status] || item.status
+                    );
                     let values = response.status_data.map(item => Number(item.count));
 
                     let statusMap = {
@@ -599,6 +618,7 @@
                             chart: {
                                 type: 'pie',
                                 height: 300,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -606,15 +626,15 @@
                                         },
                                     export: {
                                         csv: {
-                                            filename: "Project_Status",
-                                            headerCategory: "Status",
-                                            headerValue: "Count"
+                                            filename: "{{ __('project.project_status_csv_file') }}",
+                                            headerCategory:  "{{ __('common.status') }}",
+                                            headerValue: "{{ __('common.total') }}"
                                         },
                                         svg: {
-                                            filename: "Project_Status"
+                                            filename: "{{ __('project.project_status_svg_file') }}"
                                         },
                                         png: {
-                                            filename: "Project_Status"
+                                            filename: "{{ __('project.project_status_png_file') }}"
                                         }
                                     },
                                 },
@@ -645,12 +665,13 @@
                             labels: labels,
                             series: values,
                             legend: {
-                                position: 'bottom'
+                                position: 'bottom',
+                                inverseOrder: window.isRtl
                             },
                             colors: ['#3498db', '#f1c40f', '#2ecc71', '#e74c3c'],
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " Projects"
+                                    formatter: val => val + " {{ __('project.project') }}"
                                 }
                             }
                         }
@@ -716,6 +737,7 @@
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -723,15 +745,15 @@
                                         },
                                     export: {
                                         csv: {
-                                            filename: "Task_Report",
-                                            headerCategory: "Status",
-                                            headerValue: "Count"
+                                            filename: "{{ __('project.task_month_csv_file') }}",
+                                            headerCategory:  "{{ __('common.month') }}",
+                                            headerValue: "{{ __('common.total') }}"
                                         },
                                         svg: {
-                                            filename: "Task_Report"
+                                            filename: "{{ __('project.task_month_svg_file') }}"
                                         },
                                         png: {
-                                            filename: "Task_Report"
+                                            filename: "{{ __('project.task_month_png_file') }}"
                                         }
                                     },
                                 },
@@ -764,7 +786,10 @@
                             },
                             series: formattedData.series,
                             xaxis: {
-                                categories: formattedData.categories
+                                categories: translateMonths(formattedData.categories)
+                            },
+                            yaxis: {
+                                opposite: window.isRtl
                             },
                             plotOptions: {
                                 bar: {
@@ -781,7 +806,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " Tasks"
+                                    formatter: val => val + " {{ __('project.pro_task') }}"
                                 }
                             }
                         }
@@ -837,7 +862,20 @@
                         return;
                     }
 
-                    let labels = response.status_data.map(v => v.status);
+                    const taskStatusLabels = {
+                        'Pending': "{{ __('project.task_status_pending') }}",
+                        'Irrelevant': "{{ __('project.task_status_irrelevant') }}",
+                        'Approved & Closed': "{{ __('project.task_status_approved_closed') }}",
+                        'CA Pending': "{{ __('project.task_status_ca_pending') }}",
+                        'Waiting for Approval': "{{ __('project.task_status_waiting_approval') }}",
+                        'Rejected': "{{ __('project.task_status_rejected') }}",
+                        'Overdue': "{{ __('project.task_status_overdue') }}",
+                        'Closed': "{{ __('project.task_status_closed') }}"
+                    };
+
+                    let labels = response.status_data.map(v =>
+                        taskStatusLabels[v.status] || v.status
+                    );
                     let values = response.status_data.map(v => Number(v.count));
 
                     // Task status mapping (based on your system)
@@ -857,6 +895,7 @@
                             chart: {
                                 type: 'pie',
                                 height: '300',
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -864,15 +903,15 @@
                                         },
                                     export: {
                                         csv: {
-                                            filename: "Task_Status",
-                                            headerCategory: "Status",
-                                            headerValue: "Count"
+                                            filename:  "{{ __('project.task_status_csv_file') }}",
+                                            headerCategory: "{{ __('common.status') }}",
+                                            headerValue: "{{ __('common.total') }}"
                                         },
                                         svg: {
-                                            filename: "Task_Status"
+                                            filename: "{{ __('project.task_status_svg_file') }}"
                                         },
                                         png: {
-                                            filename: "Task_Status"
+                                            filename: "{{ __('project.task_status_png_file') }}"
                                         }
                                     },
                                 },
@@ -904,7 +943,8 @@
                             series: values,
                             legend: {
                                 position: 'bottom',
-                                fontSize: '13px'
+                                fontSize: '13px',
+                                inverseOrder: window.isRtl
                             },
                             colors: [
                                 '#f39c12', // Pending
@@ -918,7 +958,7 @@
                             ],
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " Tasks"
+                                    formatter: val => val + " {{ __('project.pro_task') }}"
                                 }
                             }
                         }

@@ -69,7 +69,7 @@
                                             <x-button-filter dataId="" class="search" href=""
                                                 style="margin-right: 2px;"></x-button-filter>
                                             @if (CheckUserPermission('add'))
-                                                <x-button-add dataId="" class="add btn btn-primary"
+                                                <x-button-add dataId="" class="add btn"
                                                     href="{{ admin_url('audit/add') }}" style="margin-left: 2px;">{{ __('common.add') }}
                                                 </x-button-add>
                                             @endif
@@ -487,7 +487,7 @@
                     table.draw();
                 }, 150);
             });
-            
+
         });
     </script>
 @endpush
