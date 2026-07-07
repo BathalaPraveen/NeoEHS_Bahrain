@@ -19,7 +19,7 @@
                 </nav>
             </div>
         </div>
-        <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
+            <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
             <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
             <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
             <input type="hidden" class="" name="dashboard_department" id="dashboard_department"
