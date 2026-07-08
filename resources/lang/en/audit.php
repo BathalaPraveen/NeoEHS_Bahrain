@@ -256,4 +256,57 @@ return [
     'audit_plant_head_rejected_subject' => 'Audit Plan has been rejected by the Plant Head. Details are as follows:',
     'audit_plan_updated_subject' => 'Audit Plan has been updated and waiting for Department Head Approval, details are as follows:',
     'audit_rescheduled_subject' => 'Audit Plan has been rescheduled. Details are as follows:',
+    // Audit Plan Month Chart
+    'audit_plan_month_csv_file' => 'Audit Plan Report Based on Months',
+    'audit_plan_month_svg_file' => 'Audit Plan Report Based on Months',
+    'audit_plan_month_png_file' => 'Audit Plan Report Based on Months',
+    'audit_plan_count' => 'Audit Plan Count',
+    // Audit Plan Status Pie Chart
+    'audit_plan_status_csv_file' => 'Overall Audit Status',
+    'audit_plan_status_svg_file' => 'Overall Audit Status',
+    'audit_plan_status_png_file' => 'Overall Audit Status',
+    // Audit Report Month Chart
+    'audit_report_month_csv_file' => 'Audit Report Based on Months',
+    'audit_report_month_svg_file' => 'Audit Report Based on Months',
+    'audit_report_month_png_file' => 'Audit Report Based on Months',
+    'audit_report_count' => 'Audit Report Count',
+    // Audit Report Status Pie Chart
+    'audit_report_status_csv_file' => 'Audit Report Based on Status',
+    'audit_report_status_svg_file' => 'Audit Report Based on Status',
+    'audit_report_status_png_file' => 'Audit Report Based on Status',
+    // ATAR Month Chart
+    'atar_month_csv_file' => 'ATAR Report Based on Months',
+    'atar_month_svg_file' => 'ATAR Report Based on Months',
+    'atar_month_png_file' => 'ATAR Report Based on Months',
+    'atar_count' => 'ATAR Count',
+    // ATAR Status Pie Chart
+    'atar_status_csv_file' => 'ATAR Status',
+    'atar_status_svg_file' => 'ATAR Status',
+    'atar_status_png_file' => 'ATAR Status',
+    // Tooltip
+    'audit_reports' => 'Audit Reports',
+    // Audit Report Status
+    'waiting_for_audit_plan_approval' => 'Waiting For Audit Plan Approval',
+    'audit_plan_rejected' => 'Audit Plan Rejected',
+    'auditor_approval_request_reschedule' => 'Auditor Approval/Request Reschedule',
+    'waiting_for_reschedule' => 'Waiting For Reschedule',
+    'waiting_for_reschedule_approval' => 'Waiting For Reschedule Approval',
+    'waiting_for_audit_report' => 'Waiting For Audit Report',
+    'audit_report_drafted' => 'Audit Report Drafted',
+    'waiting_for_department_head_approval' => 'Waiting For Department Head Approval',
+    'waiting_for_plant_head_approval' => 'Waiting For Plant Head Approval',
+    'department_head_approval_rejected' => 'Department Head Approval Rejected',
+    'audit_report_completed' => 'Audit Report Completed',
+    'plant_head_approval_rejected' => 'Plant Head Approval Rejected',
+    // ATAR Status
+    'ca_pending' => 'CA Pending',
+    'ca_closed' => 'CA Closed',
+    'ca_rejected' => 'CA Rejected',
+    'month' => 'Month',
+    'count' => 'Count',
+    'drafted' => 'Drafted',
+    'waiting_for_approval' => 'Waiting for Approval',
+    'approved' => 'Approved',
+    'rejected' => 'Rejected',
+    'overdue' => 'Overdue',
 ];

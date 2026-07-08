@@ -108,4 +108,19 @@ return [
     'emg_updated_by' => ':user ने :date को एक आपातकालीन चेतावनी अद्यतन की। रिपोर्ट की तिथि एवं समय: :datetime',
     'emg_mail_created' => 'नई आपातकालीन चेतावनी बनाई गई है। विवरण निम्नलिखित हैं:',
     'emg_mail_updated' => 'आपातकालीन चेतावनी अद्यतन की गई है। विवरण निम्नलिखित हैं:',
+        // Emergency Month Report
+    'emergency_month_csv_file' => 'महीनों के आधार पर आपातकालीन रिपोर्ट',
+    'emergency_month_svg_file' => 'महीनों के आधार पर आपातकालीन रिपोर्ट',
+    'emergency_month_png_file' => 'महीनों के आधार पर आपातकालीन रिपोर्ट',
+    // Emergency Type Pie Report
+    'emergency_type_csv_file' => 'प्रकार के आधार पर आपातकालीन रिपोर्ट',
+    'emergency_type_svg_file' => 'प्रकार के आधार पर आपातकालीन रिपोर्ट',
+    'emergency_type_png_file' => 'प्रकार के आधार पर आपातकालीन रिपोर्ट',
+    // Emergency Type Month Report
+    'emergency_type_month_csv_file' => 'महीनों के आधार पर आपातकालीन प्रकार की रिपोर्ट',
+    'emergency_type_month_svg_file' => 'महीनों के आधार पर आपातकालीन प्रकार की रिपोर्ट',
+    'emergency_type_month_png_file' => 'महीनों के आधार पर आपातकालीन प्रकार की रिपोर्ट',
+    // Tooltip
+    'emergency' => 'आपातकाल',
+    'emergencies' => 'आपातकाल',
 ];

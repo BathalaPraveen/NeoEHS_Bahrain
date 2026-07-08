@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Observation;
-
 use Exception;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -12,7 +10,6 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Observation\Observation_Category_Model;
 use App\Models\Admin\Observation\Observation_Model;
-
 class Observation_Dashboard extends Controller
 {
     private $unit;
@@ -20,7 +17,6 @@ class Observation_Dashboard extends Controller
     private $company;
     private $observation_category;
     private $observation;
-
     public function __construct()
     {
         $this->unit                 = new Unit();
@@ -29,13 +25,10 @@ class Observation_Dashboard extends Controller
         $this->observation_category = new Observation_Category_Model();
         $this->observation          = new Observation_Model();
     }
-
-    
     public function index(Request $request)
     {
         if (Auth::check()) {
             $data = [];
-
             if (
                 in_array(ROLE_SUPERADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_ADMIN,      getUserRoleId(Auth::id())) ||
@@ -53,11 +46,9 @@ class Observation_Dashboard extends Controller
                         'icon_color' => 'text-primary',
                     ],
                 ];
-
                 $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
                 $locationList = $this->location->select('id', 'location_name')->where('status', '1')->get();
                 $unitList     = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
                 $data = [
                     'companyList'  => $companyList,
                     'locationList' => $locationList,
@@ -65,11 +56,9 @@ class Observation_Dashboard extends Controller
                     'masterLink'   => $masterLink,
                 ];
             }
-
             return view('admin.observation.dashboard', $data);
         }
     }
-
     public function ObservationDisplayCardDashboard(Request $request)
     {
         try {
@@ -79,15 +68,12 @@ class Observation_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date    = $request->input('start_date');
             $end_date      = $request->input('end_date');
-
             $ObservationStatus = $this->observation->getObservationcount(
                 $company_id, $location_id, $unit_id, $department_id, $start_date, $end_date
             );
-
             return response()->json([
                 'ObservationStatus' => $ObservationStatus,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json([
@@ -95,7 +81,6 @@ class Observation_Dashboard extends Controller
             ], 500);
         }
     }
-
     public function ObservationMonthCount(Request $request)
     {
         try {
@@ -105,21 +90,17 @@ class Observation_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date    = $request->input('start_date');
             $end_date      = $request->input('end_date');
-
             $rows = $this->observation
                 ->Observationmonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month');
-
             $categories = [];
             $data       = [];
             $months     = [];
-
             for ($m = 1; $m <= 12; $m++) {
                 $categories[] = Carbon::create()->month($m)->format('F');
                 $months[]     = $m;
                 $data[]       = isset($rows[$m]) ? (int) $rows[$m]->count : 0;
             }
-
             return response()->json([
                 'categories' => $categories,
                 'series'     => [
@@ -131,7 +112,6 @@ class Observation_Dashboard extends Controller
                 ],
                 'months' => $months,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json([
@@ -148,15 +128,12 @@ class Observation_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date    = $request->input('start_date');
             $end_date      = $request->input('end_date');
-
             $statusData = $this->observation->ObservationStatusCount(
                 $company_id, $location_id, $unit_id, $department_id, $start_date, $end_date
             );
-
             return response()->json([
                 'status_data' => $statusData,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json([
@@ -164,7 +141,6 @@ class Observation_Dashboard extends Controller
             ], 500);
         }
     }
-
     public function ObservationCategoryMonthChart(Request $request)
     {
         try {
@@ -174,15 +150,12 @@ class Observation_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date    = $request->input('start_date');
             $end_date      = $request->input('end_date');
-
             $statusData = $this->observation->ObservationCategoryMonthChart(
                 $company_id, $location_id, $unit_id, $department_id, $start_date, $end_date
             );
-
             return response()->json([
                 'status_data' => $statusData,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json([

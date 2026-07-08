@@ -256,4 +256,57 @@ return [
     'audit_plant_head_rejected_subject' => 'ऑडिट योजना को प्लांट हेड द्वारा अस्वीकृत किया गया है। विवरण निम्नानुसार हैं:',
     'audit_plan_updated_subject' => 'ऑडिट योजना अपडेट की गई है और विभागाध्यक्ष की स्वीकृति की प्रतीक्षा में है। विवरण निम्नानुसार हैं:',
     'audit_rescheduled_subject' => 'ऑडिट योजना पुनर्निर्धारित की गई है। विवरण निम्नानुसार हैं:',
+    // Audit Plan Month Chart
+    'audit_plan_month_csv_file' => 'महीनों के आधार पर ऑडिट योजना रिपोर्ट',
+    'audit_plan_month_svg_file' => 'महीनों के आधार पर ऑडिट योजना रिपोर्ट',
+    'audit_plan_month_png_file' => 'महीनों के आधार पर ऑडिट योजना रिपोर्ट',
+    'audit_plan_count' => 'ऑडिट योजना की संख्या',
+    // Audit Plan Status Pie Chart
+    'audit_plan_status_csv_file' => 'समग्र ऑडिट स्थिति',
+    'audit_plan_status_svg_file' => 'समग्र ऑडिट स्थिति',
+    'audit_plan_status_png_file' => 'समग्र ऑडिट स्थिति',
+    // Audit Report Month Chart
+    'audit_report_month_csv_file' => 'महीनों के आधार पर ऑडिट रिपोर्ट',
+    'audit_report_month_svg_file' => 'महीनों के आधार पर ऑडिट रिपोर्ट',
+    'audit_report_month_png_file' => 'महीनों के आधार पर ऑडिट रिपोर्ट',
+    'audit_report_count' => 'ऑडिट रिपोर्ट की संख्या',
+    // Audit Report Status Pie Chart
+    'audit_report_status_csv_file' => 'स्थिति के आधार पर ऑडिट रिपोर्ट',
+    'audit_report_status_svg_file' => 'स्थिति के आधार पर ऑडिट रिपोर्ट',
+    'audit_report_status_png_file' => 'स्थिति के आधार पर ऑडिट रिपोर्ट',
+    // ATAR Month Chart
+    'atar_month_csv_file' => 'महीनों के आधार पर ATAR रिपोर्ट',
+    'atar_month_svg_file' => 'महीनों के आधार पर ATAR रिपोर्ट',
+    'atar_month_png_file' => 'महीनों के आधार पर ATAR रिपोर्ट',
+    'atar_count' => 'ATAR की संख्या',
+    // ATAR Status Pie Chart
+    'atar_status_csv_file' => 'ATAR स्थिति',
+    'atar_status_svg_file' => 'ATAR स्थिति',
+    'atar_status_png_file' => 'ATAR स्थिति',
+    // Tooltip
+    'audit_reports' => 'ऑडिट रिपोर्ट',
+    // Audit Report Status
+    'waiting_for_audit_plan_approval' => 'ऑडिट योजना की स्वीकृति की प्रतीक्षा में',
+    'audit_plan_rejected' => 'ऑडिट योजना अस्वीकृत',
+    'auditor_approval_request_reschedule' => 'ऑडिटर स्वीकृति / पुनर्निर्धारण अनुरोध',
+    'waiting_for_reschedule' => 'पुनर्निर्धारण की प्रतीक्षा में',
+    'waiting_for_reschedule_approval' => 'पुनर्निर्धारण स्वीकृति की प्रतीक्षा में',
+    'waiting_for_audit_report' => 'ऑडिट रिपोर्ट की प्रतीक्षा में',
+    'audit_report_drafted' => 'ऑडिट रिपोर्ट का मसौदा तैयार',
+    'waiting_for_department_head_approval' => 'विभागाध्यक्ष की स्वीकृति की प्रतीक्षा में',
+    'waiting_for_plant_head_approval' => 'प्लांट प्रमुख की स्वीकृति की प्रतीक्षा में',
+    'department_head_approval_rejected' => 'विभागाध्यक्ष की स्वीकृति अस्वीकृत',
+    'audit_report_completed' => 'ऑडिट रिपोर्ट पूर्ण',
+    'plant_head_approval_rejected' => 'प्लांट प्रमुख की स्वीकृति अस्वीकृत',
+    // ATAR Status
+    'ca_pending' => 'CA लंबित',
+    'ca_closed' => 'CA बंद',
+    'ca_rejected' => 'CA अस्वीकृत',
+    'month' => 'माह',
+    'count' => 'संख्या',
+    'drafted' => 'मसौदा',
+    'waiting_for_approval' => 'स्वीकृति की प्रतीक्षा में',
+    'approved' => 'स्वीकृत',
+    'rejected' => 'अस्वीकृत',
+    'overdue' => 'समय-सीमा पार',
 ];

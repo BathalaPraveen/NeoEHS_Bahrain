@@ -1,19 +1,15 @@
 <?php
-
 return [
-
     /*
     |--------------------------------------------------------------------------
     | PTW (Permit to Work) English Language File
     |--------------------------------------------------------------------------
     */
-
     // -------------------------------------------------------------------------
     // Page Titles & Section Headings
     // -------------------------------------------------------------------------
     'dashboard'                     => 'PTW Dashboard',
     'ptw'                           => 'PTW',
-
     // Category
     'category'                      => 'Category',
     'category_list'                 => 'Category List',
@@ -23,7 +19,6 @@ return [
     'ptw_category_req'              => 'Category is required',
     'ptw_category_fir_req'          => 'First character must be a letter',
     'ptw_category_uniq_req'         => 'This Category already exists.',
-
     // Check Points
     'check_points'                  => 'Check Points',
     'check_points_list'             => 'Check Points List',
@@ -36,7 +31,6 @@ return [
     'check_point_exists'            => 'Check Point already exists for this category',
     'duplicate_check_point'         => 'Duplicate check point in the form',
     'required_status_req'           => 'Required status is required',
-
     // HIRA
     'hira'                          => 'HIRA',
     'hira_list'                     => 'HIRA List',
@@ -48,7 +42,6 @@ return [
     'hira_updated_notification'     => 'HIRA has been updated, details are as follows',
     'hira_status_success'           => 'HIRA :status successfully!',
     'hira_master'                   => 'HIRA Master',
-
     // GWP
     'gwp'                           => 'PTW GWP',
     'gwp_list'                      => 'GWP - Risk Control Measures List',
@@ -63,7 +56,6 @@ return [
     'hira_created_by'               => ':user has created a HIRA on :date and Reported Date & Time :datetime',
     'hira_updated_by'               => ':user has updated a HIRA on :date and Reported Date & Time :datetime',
     'hira_status_by'                => ':user has :status HIRA on :datetime',
-
     // HIWP
     'hiwp'                          => 'PTW HIWP',
     'hiwp_list'                     => 'HIWP - Risk Control Measures List',
@@ -74,7 +66,6 @@ return [
     'hiwt_risk_control'             => 'HIWT - Risk Control',
     'hiwt_master'                   => 'HIWT Master',
     'hiwt_updated_success'          => 'HIWT updated successfully',
-
     // HWP
     'hwp_list'                      => 'HWP - Risk Control Measures List',
     'add_hwp'                       => 'Add HWP – Risk Control Measures',
@@ -83,7 +74,6 @@ return [
     'hwp_master' => 'HWP Master',
     'hwp_risk_control' => 'HWP - Risk Control',
     'hwp_updated_success' => 'HWP updated successfully',
-
     // LWP
     'lwp'                           => 'PTW LWP',
     'lwp_list'                      => 'LWP - Risk Control Measures List',
@@ -102,7 +92,6 @@ return [
     'safety_meeting_task_pdf'       => 'Safety Meeting Task Details PDF',
     'ptw_hiwp'                      => 'PTW HIWP',
     'hiwp_risk_control'             => 'HIWP - Risk Control Measures',
-
     // General Permit
     'general_permit_list'           => 'General Permit List',
     'add_general_permit'            => 'Add General Work Permit',
@@ -128,7 +117,6 @@ return [
     'general_approver_rejected' => 'General Permit Approver has been Rejected',
     'general_final_closed' => 'General Permit Final Approver has been Closed',
     'general_final_stopped' => 'General Permit Final Approver has been Stopped Permit',
-
     // Excavation Permit
     'excavation_permit_list'        => 'Excavation Permit List',
     'excavation_work_permit'        => 'Excavation Work Permit',
@@ -161,7 +149,6 @@ return [
     ':user has closed an Excavation Permit. Date of Permit: :date and Closed Date & Time: :datetime',
     'excavation_stopped_by' =>
     ':user has stopped an Excavation Permit. Date of Permit: :date and Stopped Date & Time: :datetime',
-
     // Height Permit
     'height_permit_list'            => 'Height Permit List',
     'add_height_permit'             => 'Add Height Work Permit',
@@ -189,10 +176,8 @@ return [
     'height_approver_rejected_by' => ':user has rejected a Height Permit. Date of Permit: :date and Rejected Date & Time: :datetime',
     'height_closed_by' => ':user has closed a Height Permit. Date of Permit: :date and Closed Date & Time: :datetime',
     'height_stopped_by' => ':user has stopped a Height Permit. Date of Permit: :date and Stopped Date & Time: :datetime',
-
     'close_permit' => 'Close Permit',
     'stop_permit' => 'Stop Permit',
-
     'permit_id' => 'Permit ID',
     'project' => 'Project',
     'applied_by' => 'Applied By',
@@ -201,7 +186,6 @@ return [
     'reviewed_datetime' => 'Reviewed Date & Time',
     'approved_by' => 'Approved By',
     'approved_datetime' => 'Approved Date & Time',
-
     // Hot Permit
     'hot_permit_list'               => 'Hot Permit List',
     'add_hot_permit'                => 'Add Hot Work Permit',
@@ -228,7 +212,6 @@ return [
     'hot_final_stopped' => 'Hot Permit Final Approver has been Stopped Permit',
     'hot_closed_by' => ':user has closed a Hot Permit. Date of Permit: :date and Closed Date & Time: :datetime',
     'hot_stopped_by' => ':user has stopped a Hot Permit. Date of Permit: :date and Stopped Date & Time: :datetime',
-
     // Lifting Permit
     'lifting_permit_list'           => 'Lifting Permit List',
     'lifting_permit'                => 'Lifting Permit',
@@ -255,7 +238,6 @@ return [
     'lifting_final_stopped' => 'Lifting Permit Final Approver has been Stopped Permit',
     'lifting_stopped_by' => ':user has stopped a Lifting Permit. Date of Permit: :date and Stopped Date & Time: :datetime',
     'lifting_permit_list_excel' => 'Lifting Permit List',
-
     // Night Permit
     'night_permit_list'             => 'Night Permit List',
     'add_night_permit'              => 'Add Night Work Permit',
@@ -281,13 +263,10 @@ return [
     'night_closed_by' => ':user has closed a Night Permit. Date of Permit: :date and Closed Date & Time: :datetime',
     'night_final_stopped' => 'Night Permit Final Approver has been Stopped Permit',
     'night_stopped_by' => ':user has stopped a Night Permit. Date of Permit: :date and Stopped Date & Time: :datetime',
-
     // GTW
     'gtw'                           => 'PTW GTW',
-
     // Safety Meeting
     'gwt_pdf_title'                 => 'GWP List PDF',
-
     // -------------------------------------------------------------------------
     // View Page – Section Headings  (NEW)
     // -------------------------------------------------------------------------
@@ -304,7 +283,6 @@ return [
     'section_reviewer_approval'     => 'Permit Reviewer Approval',
     'section_approver_approval'     => 'Permit Approver Approval',
     'section_permit_closure'        => 'Permit Closure',
-
     // -------------------------------------------------------------------------
     // View Page – Field Labels  (NEW)
     // -------------------------------------------------------------------------
@@ -324,7 +302,6 @@ return [
     'label_reopen_reason'           => 'Reopen Reason',
     'label_closed_reason'           => 'Closed Reason',
     'label_stopped_reason'          => 'Stopped Reason',
-
     // -------------------------------------------------------------------------
     // View Page – Status Badges  (NEW)
     // -------------------------------------------------------------------------
@@ -333,7 +310,6 @@ return [
     'badge_reopened'                => 'Reopened',
     'badge_close_permit'            => 'Close Permit',
     'badge_stop_permit'             => 'Stop Permit',
-
     // -------------------------------------------------------------------------
     // View Page – Inline Messages  (NEW)
     // -------------------------------------------------------------------------
@@ -341,7 +317,6 @@ return [
     'no_documents_available'        => 'No documents available',
     'breadcrumb_excavation_list'    => 'Excavation Permit List',
     'breadcrumb_view_excavation'    => 'View Excavation Permit',
-
     // -------------------------------------------------------------------------
     // Breadcrumb Labels
     // -------------------------------------------------------------------------
@@ -357,7 +332,6 @@ return [
     'edit_lwp_breadcrumb'           => 'Edit LWP',
     'add_hira_breadcrumb'           => 'Add Hira',
     'edit_hira_breadcrumb'          => 'Edit Hira',
-
     // -------------------------------------------------------------------------
     // Form Labels
     // -------------------------------------------------------------------------
@@ -402,7 +376,6 @@ return [
     'label_risk_control_measures'   => 'Risk Control Measures',
     'label_work_activity'           => 'Work / Activity',
     'category_details' => 'Category Details',
-
     // -------------------------------------------------------------------------
     // Table Column Headers
     // -------------------------------------------------------------------------
@@ -426,7 +399,6 @@ return [
     'col_foreman_contractor'        => 'Foreman / Contractor Name',
     'col_skilled_workers'           => 'Skilled Workers',
     'col_unskilled_workers'         => 'Unskilled Workers',
-    'col_hira_number'               => 'HIRA Number',
     'col_yes_no_na'                 => 'Yes / No / NA',
     'col_remarks'                   => 'Remarks',
     'col_evidence'                  => 'Evidence',
@@ -434,7 +406,6 @@ return [
     'col_risk_control_measures'     => 'Risk Control Measures',
     'col_work_activity'             => 'Work / Activity',
     'col_image_document'            => 'Image / Document',
-
     // -------------------------------------------------------------------------
     // Placeholder Texts
     // -------------------------------------------------------------------------
@@ -451,7 +422,6 @@ return [
     'placeholder_approval_reason'   => 'Enter approval / rejection reason',
     'placeholder_contact_number'    => 'Enter contact number',
     'placeholder_vehicle_number'    => 'Enter vehicle number',
-
     // -------------------------------------------------------------------------
     // Select / Dropdown Options
     // -------------------------------------------------------------------------
@@ -471,7 +441,6 @@ return [
     'select_permit_type'            => 'Select Permit Type',
     'option_yes'                    => 'Yes',
     'option_no'                     => 'No',
-
     // -------------------------------------------------------------------------
     // Buttons
     // -------------------------------------------------------------------------
@@ -492,14 +461,12 @@ return [
     'btn_close_permit'              => 'Close Permit',
     'btn_stop_permit'               => 'Stop Permit',
     'btn_change'                    => 'Change',
-
     // -------------------------------------------------------------------------
     // Flash / Session Messages
     // -------------------------------------------------------------------------
     'permit_created'                => 'Permit created successfully!',
     'permit_updated'                => 'Permit Updated successfully!',
     'something_went_wrong'          => 'Something went wrong, Please try after sometimes!',
-
     // -------------------------------------------------------------------------
     // JSON / AJAX Response Messages
     // -------------------------------------------------------------------------
@@ -520,7 +487,6 @@ return [
     'hot_deleted'                   => 'Hot Permit deleted successfully',
     'lifting_deleted'               => 'Lifting Permit deleted successfully',
     'night_deleted'                 => 'Night Permit deleted successfully',
-
     // -------------------------------------------------------------------------
     // Validation Messages
     // -------------------------------------------------------------------------
@@ -557,7 +523,6 @@ return [
     'val_unskilled_workers_required' => 'Unskilled Workers is required',
     'val_foreman_required' => 'Foreman Name is required',
     'val_valid_number' => 'Enter valid number',
-
     // -------------------------------------------------------------------------
     // SweetAlert / JS Confirmation Messages
     // -------------------------------------------------------------------------
@@ -582,7 +547,6 @@ return [
     'swal_error_fetch_location'     => 'Error fetching locations. Please try again.',
     'swal_error_fetch_unit'         => 'Error fetching unit. Please try again.',
     'at_least_one_check_point'      => 'At least one Check Point is required!',
-
     // -------------------------------------------------------------------------
     // Dashboard
     // -------------------------------------------------------------------------
@@ -590,8 +554,6 @@ return [
     'closure_percentage'            => 'Closure Percentage',
     'no_data_found'                 => 'No Data Found',
     'failed_to_load_data'           => 'Failed to load data',
-
-    'val_risk_control_required'     => 'Risk control measures is required',
     'min_5_char'                    => 'Minimum 5 characters required',
     'val_required_status'           => 'Select Required Status',
     'val_precaution_required'       => 'Precaution is required',
@@ -633,18 +595,15 @@ return [
     'no_image'                      => 'No Image',
     'valid_image_only'              => 'Please select a valid image file',
     'val_min_one_equipment'         => 'At least one equipment is required',
-
     // -------------------------------------------------------------------------
     // Upload / file input labels
     // -------------------------------------------------------------------------
     'upload_attachment'             => 'Upload attachment',
     'btn_change_attachment'         => 'Change',
     'file_accept_note'              => 'Accepts only PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG files',
-
     // -------------------------------------------------------------------------
     // Permit Email Subjects
     // -------------------------------------------------------------------------
-
     'excavation_approver_mail_approved' => 'PTW Excavation Approver has been Approved, details are as follows :',
     'excavation_approver_mail_rejected' => 'PTW Excavation Approver has been Rejected, details are as follows :',
     'excavation_final_mail_closed' => 'PTW Excavation Final Approver has been Closed, details are as follows :',
@@ -697,4 +656,61 @@ return [
     'night_final_mail_stopped' => 'PTW Night Final Approver has been Stopped, details are as follows :',
     'night_approver_mail_approved' => 'PTW Night Approver has been Approved, details are as follows :',
     'night_approver_mail_rejected' => 'PTW Night Approver has been Rejected, details are as follows :',
+    'general_permit_month_csv_file' => 'General_Permit_Monthwise',
+    'general_permit_month_svg_file' => 'General_Permit_Monthwise',
+    'general_permit_month_png_file' => 'General_Permit_Monthwise',
+    'general_permit_status_csv_file' => 'General_Permit_Status',
+    'general_permit_status_svg_file' => 'General_Permit_Status',
+    'general_permit_status_png_file' => 'General_Permit_Status',
+    'hot_permit_month_csv_file' => 'Hot_Permit_Monthwise',
+    'hot_permit_month_svg_file' => 'Hot_Permit_Monthwise',
+    'hot_permit_month_png_file' => 'Hot_Permit_Monthwise',
+    'hot_permit_status_csv_file' => 'Hot_Permit_Status',
+    'hot_permit_status_svg_file' => 'Hot_Permit_Status',
+    'hot_permit_status_png_file' => 'Hot_Permit_Status',
+    'height_permit_month_csv_file' => 'Height_Permit_Monthwise',
+    'height_permit_month_svg_file' => 'Height_Permit_Monthwise',
+    'height_permit_month_png_file' => 'Height_Permit_Monthwise',
+    'height_permit_status_csv_file' => 'Height_Permit_Status',
+    'height_permit_status_svg_file' => 'Height_Permit_Status',
+    'height_permit_status_png_file' => 'Height_Permit_Status',
+    'lifting_permit_month_csv_file' => 'Lifting_Permit_Monthwise',
+    'lifting_permit_month_svg_file' => 'Lifting_Permit_Monthwise',
+    'lifting_permit_month_png_file' => 'Lifting_Permit_Monthwise',
+    'lifting_permit_status_csv_file' => 'Lifting_Permit_Status',
+    'lifting_permit_status_svg_file' => 'Lifting_Permit_Status',
+    'lifting_permit_status_png_file' => 'Lifting_Permit_Status',
+    'night_permit_month_csv_file' => 'Night_Permit_Monthwise',
+    'night_permit_month_svg_file' => 'Night_Permit_Monthwise',
+    'night_permit_month_png_file' => 'Night_Permit_Monthwise',
+    'night_permit_status_csv_file' => 'Night_Permit_Status',
+    'night_permit_status_svg_file' => 'Night_Permit_Status',
+    'night_permit_status_png_file' => 'Night_Permit_Status',
+    'excavation_permit_month_csv_file' => 'Excavation_Permit_Monthwise',
+    'excavation_permit_month_svg_file' => 'Excavation_Permit_Monthwise',
+    'excavation_permit_month_png_file' => 'Excavation_Permit_Monthwise',
+    'excavation_permit_status_csv_file' => 'Excavation_Permit_Status',
+    'excavation_permit_status_svg_file' => 'Excavation_Permit_Status',
+    'excavation_permit_status_png_file' => 'Excavation_Permit_Status',
+    'general_permit_count' => 'General Permit Count',
+    'hot_permit_count' => 'Hot Permit Count',
+    'height_permit_count' => 'Height Permit Count',
+    'lifting_permit_count' => 'Lifting Permit Count',
+    'night_permit_count' => 'Night Permit Count',
+    'excavation_permit_count' => 'Excavation Permit Count',
+    'general_permit' => 'General Permit',
+    'hot_permit' => 'Hot Permit',
+    'height_permit' => 'Height Permit',
+    'night_permit' => 'Night Permit',
+    'excavation_permit' => 'Excavation Permit',
+    'drafted' => 'Drafted',
+    'reviewer_pending' => 'Reviewer Pending',
+    'permit_reopen_stopped' => 'Permit Reopen/Stopped',
+    'permit_closed' => 'Permit Closed',
+    'approver_approval_pending' => 'Approver - Approval Pending',
+    'permit_rejected_by_reviewer' => 'Permit Rejected By Reviewer',
+    'permit_approved_by_approver' => 'Permit Approved By Approver',
+    'permit_rejected_by_approver' => 'Permit Rejected By Approver',
+    'reopen_reviewer_not_reviewed' => 'Reopen - Reviewer Not Reviewed',
+    'reopen_approver_not_approved' => 'Reopen - Approver Not Approved',
 ];

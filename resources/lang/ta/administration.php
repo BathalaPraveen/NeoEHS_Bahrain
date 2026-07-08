@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     //Role
     'role' => 'பங்கு',
     'role_name' => 'பங்கு பெயர்',
@@ -17,7 +15,6 @@ return [
     'role_import' => 'பங்கு இறக்குமதி',
     'role_file' => 'பங்கு கோப்பு',
     'role_delete_msg' => 'இந்த பங்கை நீக்க விரும்புகிறீர்களா?',
-
     //Employee
     'employee' => 'பணியாளர்',
     'emp_manag' => 'பணியாளர் மேலாண்மை',
@@ -80,11 +77,9 @@ return [
     'deactivated' => 'செயலிழக்கச் செய்யப்பட்டது',
     'emp_name_string' => 'பணியாளர் பெயர் உரை வடிவில் இருக்க வேண்டும்',
     'emp_delete_succ' => 'பணியாளர் வெற்றிகரமாக நீக்கப்பட்டார்',
-
     //Notification
     'notification' => 'அறிவிப்பு',
     'notification_list' => 'அறிவிப்பு பட்டியல்',
-
     'administration' => 'நிர்வாகம்',
     'oper_mang' => 'செயல்பாட்டு மேலாண்மை',
     'complist' => 'நிறுவன பட்டியல்',
@@ -105,7 +100,6 @@ return [
     'comp' => 'நிறுவனம்',
     'compdetails' => 'நிறுவன விவரங்கள்',
     'compdeleted_success' => 'நிறுவனம் வெற்றிகரமாக நீக்கப்பட்டது',
-
     'unitname_req' => 'அலகு பெயர் அவசியம்',
     'unit_deletemsg' => 'அலகு வெற்றிகரமாக நீக்கப்பட்டது',
     'unit_details' => 'அலகு விவரங்கள்',
@@ -129,7 +123,6 @@ return [
     'loc_upload_fail' => 'இருப்பிடம் பதிவேற்றம் தோல்வியடைந்தது',
     'ckdes_min' => 'குறைந்தபட்சம் 5 எழுத்துகள் தேவை',
     'ckdes_max' => 'அதிகபட்சம் 600 எழுத்துகள் மட்டுமே அனுமதிக்கப்படும்',
-
     'designation' => 'பதவி',
     'desig_list' => 'பதவி பட்டியல்',
     'desig_add' => 'பதவி சேர்க்க',
@@ -145,7 +138,6 @@ return [
     'desig_upload_fail' => 'பதவி பதிவேற்றம் தோல்வியடைந்தது',
     'desig_delete_msg' => 'பதவி வெற்றிகரமாக நீக்கப்பட்டது',
     'desig_details' => 'பதவி விவரங்கள்',
-
     //UserProfile
     'user_profile' => 'பயனர் சுயவிவரம்',
     'profile_sett' => 'சுயவிவர அமைப்புகள்',
@@ -202,7 +194,6 @@ return [
     'project_upl_succ' => 'திட்டம் வெற்றிகரமாக பதிவேற்றப்பட்டது',
     'project_upl_fail' => 'திட்டம் பதிவேற்றம் தோல்வியடைந்தது',
     'project_delete_succ' => 'திட்டம் வெற்றிகரமாக நீக்கப்பட்டது',
-
     'access_control' => 'அணுகல் கட்டுப்பாடு',
     'user_role_add' => 'பயனர் பங்கு சேர்க்க',
     'user_role_edit' => 'பயனர் பங்கு திருத்த',
@@ -211,7 +202,6 @@ return [
     'role_id' => 'பங்கு ஐடி',
     'inactivate_btn' => 'செயலிழக்கச் செய்',
     'activate_btn' => 'செயல்படுத்து',
-
     'role_id_required' => 'தயவுசெய்து பயனர் பங்கு ஐடியை உள்ளிடவும்',
     'role_name_required' => 'தயவுசெய்து பயனர் பங்கு பெயரை உள்ளிடவும்',
     'role_added_success' => 'பயனர் பங்கு வெற்றிகரமாக சேர்க்கப்பட்டது!',
@@ -222,9 +212,7 @@ return [
     'user_role_pdf' => 'பயனர் பங்கு PDF',
     'user_role_view_title' => 'பயனர் பங்கு பார்வை',
     'user_role_view_heading' => 'பயனர் பங்கு பார்வை',
-
     'permission_updated_success' => 'பயனர் பங்கு அனுமதிகள் வெற்றிகரமாக புதுப்பிக்கப்பட்டன!',
-
     'user_permission' => 'பயனர் அனுமதி',
     'users_breadcrumb' => 'பயனர்கள்',
     'permission' => 'அனுமதி',
@@ -232,7 +220,6 @@ return [
     'menu' => 'மெனு',
     'select_role_required' => 'தயவுசெய்து ஒரு பங்கைத் தேர்ந்தெடுக்கவும்',
     'upload_error_log' => 'பதிவேற்றப் பிழை பதிவு',
-
     'upload_log_list' => 'பதிவேற்ற பதிவு பட்டியல்',
     'module_name' => 'தொகுதி பெயர்',
     'upload_by' => 'பதிவேற்றியவர்',
@@ -242,7 +229,6 @@ return [
     'upload_log_view' => 'பதிவேற்ற பதிவு பார்வை',
     'upload_log' => 'பதிவேற்ற பதிவு',
     'admin_settings_updated' => 'நிர்வாக அமைப்புகள் வெற்றிகரமாக புதுப்பிக்கப்பட்டன!',
-
     'contractor_id_required' => 'ஒப்பந்ததாரர் ஐடி அவசியம்.',
     'contractor_name_required' => 'ஒப்பந்ததாரர் பெயர் அவசியம்.',
     'gender_required' => 'தயவுசெய்து பாலினத்தைத் தேர்ந்தெடுக்கவும்.',
@@ -324,7 +310,6 @@ return [
     'select_location_name' => 'இடப் பெயரைத் தேர்ந்தெடுக்கவும்',
     'select_unit_name' => 'அலகுப் பெயரைத் தேர்ந்தெடுக்கவும்',
     'select_department_name' => 'துறை பெயரைத் தேர்ந்தெடுக்கவும்',
-
     'contractor_edit' => 'ஒப்பந்ததாரர் திருத்தம்',
     'contractor_id_unique' => 'ஒப்பந்ததாரர் ஐடி தனித்துவமானதாக இருக்க வேண்டும்',
     'contractor_id_min_3_digits' => 'ஒப்பந்ததாரர் ஐடி குறைந்தது 3 இலக்கங்கள் இருக்க வேண்டும்',
@@ -335,16 +320,13 @@ return [
     'delete_certificate_confirm' => 'இந்தச் சான்றிதழை உண்மையாகவே நீக்க விரும்புகிறீர்களா?',
     'certificate_deleted_success' => 'சான்றிதழ் வெற்றிகரமாக நீக்கப்பட்டது.',
     'unable_delete_certificate' => 'சான்றிதழை நீக்க முடியவில்லை.',
-
     'activate_deactivate_contractor' => 'ஒப்பந்ததாரரை செயல்படுத்து / செயலிழக்கச் செய்',
     'activate_contractor' => 'ஒப்பந்ததாரரை செயல்படுத்து',
     'deactivate_contractor' => 'ஒப்பந்ததாரரை செயலிழக்கச் செய்',
     'do_you_want_activate_contractor' => 'ஒப்பந்ததாரரை செயல்படுத்த விரும்புகிறீர்களா?',
     'do_you_want_deactivate_contractor' => 'ஒப்பந்ததாரரை செயலிழக்கச் செய்ய விரும்புகிறீர்களா?',
     'contractor_activation_failed' => 'ஒப்பந்ததாரரை செயல்படுத்த முடியவில்லை.',
-
     'contractor_management_pdf' => 'ஒப்பந்ததாரர் மேலாண்மை PDF',
-
     'contractor_view' => 'ஒப்பந்ததாரர் பார்வை',
     'view_pdf' => 'PDF-ஐ காண்க',
     'new_contractor_added_subject' => 'புதிய ஒப்பந்ததாரர் சேர்க்கப்பட்டுள்ளார், விவரங்கள் பின்வருமாறு:',

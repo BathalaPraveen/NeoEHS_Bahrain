@@ -417,92 +417,14 @@ class TrngDashboardController extends Controller
         }
     }
 
-    public function inductionStatusCount(Request $request)
-    {
-        try {
+  public function inductionStatusCount(Request $request)
+{
+    try {
 
-            $trng_status_label = config('trng_status_label');
+        $trng_status_label = config('trng_status_label');
 
-            $rows = $this->hse_induction
-                ->getInductionStatusCounts(
-                    $request->company_id,
-                    $request->location_id,
-                    $request->unit_id,
-                    $request->department_id,
-                    $request->start_date,
-                    $request->end_date
-                );
-
-            $current_date = now()->toDateString();
-
-            $grouped = [];
-
-            foreach ($rows as $row) {
-
-                $start_date = $row->tr_start_date;
-                $end_date   = $row->tr_end_date;
-                $stat       = $row->tr_app_status;
-
-                if ($stat == 0) {
-                    $statusId = 0;
-                } elseif ($start_date && $start_date > $current_date) {
-                    $statusId = 1;
-                } elseif (
-                    $start_date && $end_date &&
-                    $current_date >= $start_date &&
-                    $current_date <= $end_date
-                ) {
-                    $statusId = 4;
-                } elseif ($end_date && $current_date > $end_date) {
-                    $statusId = 3;
-                } else {
-                    $statusId = 2;
-                }
-
-                // Count
-                if (!isset($grouped[$statusId])) {
-                    $grouped[$statusId] = 1;
-                } else {
-                    $grouped[$statusId]++;
-                }
-            }
-
-            $labels = [];
-            $series = [];
-            $statusKeys = [];
-
-            foreach ($grouped as $statusId => $count) {
-
-                // Remove HTML label tags for chart display
-                $labels[] = strip_tags($trng_status_label[$statusId]);
-                $series[] = $count;
-                $statusKeys[] = $statusId; // numeric value for redirect
-            }
-
-            return response()->json([
-                'labels' => $labels,
-                'series' => $series,
-                'statusKeys' => $statusKeys
-            ]);
-        } catch (\Exception $ex) {
-
-            // For debugging if needed:
-            // dd($ex->getMessage());
-
-            report($ex);
-
-            return response()->json([
-                'error' => __('training.swal_something_wrong')
-            ], 500);
-        }
-    }
-    public function visitorStatusCount(Request $request)
-    {
-        try {
-
-            $visitor_status = config('visitor_status');
-
-            $rows = $this->visitor->getVisitorStatusCounts(
+        $rows = $this->hse_induction
+            ->getInductionStatusCounts(
                 $request->company_id,
                 $request->location_id,
                 $request->unit_id,
@@ -511,67 +433,154 @@ class TrngDashboardController extends Controller
                 $request->end_date
             );
 
-            $current_date = now()->toDateString();
+        $current_date = now()->toDateString();
 
-            $grouped = [];
+        $grouped = [];
 
-            foreach ($rows as $row) {
+        foreach ($rows as $row) {
 
-                $start_date = $row->vst_start_date;
-                $end_date   = $row->vst_end_date;
-                $stat       = $row->vst_app_status;
+            $start_date = $row->tr_start_date;
+            $end_date   = $row->tr_end_date;
+            $stat       = $row->tr_app_status;
 
-                if ($stat == 0) {
-                    $statusId = 0;
-                } elseif ($start_date && $start_date > $current_date) {
-                    $statusId = 1;
-                } elseif (
-                    $start_date && $end_date &&
-                    $current_date >= $start_date &&
-                    $current_date <= $end_date
-                ) {
-                    $statusId = 4;
-                } elseif ($end_date && $current_date > $end_date) {
-                    $statusId = 3;
-                } else {
-                    $statusId = 2;
-                }
-
-                if (!isset($grouped[$statusId])) {
-                    $grouped[$statusId] = 1;
-                } else {
-                    $grouped[$statusId]++;
-                }
+            if ($stat == 0) {
+                $statusId = 0;
+            } elseif ($start_date && $start_date > $current_date) {
+                $statusId = 1;
+            } elseif (
+                $start_date && $end_date &&
+                $current_date >= $start_date &&
+                $current_date <= $end_date
+            ) {
+                $statusId = 4;
+            } elseif ($end_date && $current_date > $end_date) {
+                $statusId = 3;
+            } else {
+                $statusId = 2;
             }
 
-            $labels = [];
-            $series = [];
-            $statusKeys = [];
-
-            foreach ($grouped as $statusId => $count) {
-
-
-                $labels[] = strip_tags($visitor_status[$statusId]);
-                $series[] = $count;
-                $statusKeys[] = $statusId;
+            if (!isset($grouped[$statusId])) {
+                $grouped[$statusId] = 1;
+            } else {
+                $grouped[$statusId]++;
             }
-
-            return response()->json([
-                'labels' => $labels,
-                'series' => $series,
-                'statusKeys' => $statusKeys
-            ]);
-        } catch (\Exception $ex) {
-
-
-
-            report($ex);
-
-            return response()->json([
-                'error' => __('training.swal_something_wrong')
-            ], 500);
         }
+
+        $statusLabels = [
+            0 => __('training.drafted'),
+            1 => __('training.scheduled'),
+            2 => __('training.irrelevant'),
+            3 => __('training.completed'),
+            4 => __('training.in_progress'),
+            8 => __('training.overdue'),
+        ];
+
+        $labels = [];
+        $series = [];
+        $statusKeys = [];
+
+        foreach ($grouped as $statusId => $count) {
+            $labels[] = $statusLabels[$statusId] ?? __('training.unknown');
+            $series[] = $count;
+            $statusKeys[] = $statusId;
+        }
+
+        return response()->json([
+            'labels' => $labels,
+            'series' => $series,
+            'statusKeys' => $statusKeys
+        ]);
+    } catch (\Exception $ex) {
+
+
+
+        report($ex);
+
+        return response()->json([
+            'error' => __('training.swal_something_wrong')
+        ], 500);
     }
+}
+   public function visitorStatusCount(Request $request)
+{
+    try {
+
+        $visitor_status = config('visitor_status');
+
+        $rows = $this->visitor->getVisitorStatusCounts(
+            $request->company_id,
+            $request->location_id,
+            $request->unit_id,
+            $request->department_id,
+            $request->start_date,
+            $request->end_date
+        );
+
+        $current_date = now()->toDateString();
+
+        $grouped = [];
+
+        foreach ($rows as $row) {
+
+            $start_date = $row->vst_start_date;
+            $end_date   = $row->vst_end_date;
+            $stat       = $row->vst_app_status;
+
+            if ($stat == 0) {
+                $statusId = 0;
+            } elseif ($start_date && $start_date > $current_date) {
+                $statusId = 1;
+            } elseif (
+                $start_date && $end_date &&
+                $current_date >= $start_date &&
+                $current_date <= $end_date
+            ) {
+                $statusId = 4;
+            } elseif ($end_date && $current_date > $end_date) {
+                $statusId = 3;
+            } else {
+                $statusId = 2;
+            }
+
+            if (!isset($grouped[$statusId])) {
+                $grouped[$statusId] = 1;
+            } else {
+                $grouped[$statusId]++;
+            }
+        }
+
+        $statusLabels = [
+            0 => __('training.drafted'),
+            1 => __('training.scheduled'),
+            2 => __('training.irrelevant'),
+            3 => __('training.completed'),
+            4 => __('training.in_progress'),
+        ];
+
+        $labels = [];
+        $series = [];
+        $statusKeys = [];
+
+        foreach ($grouped as $statusId => $count) {
+            $labels[] = $statusLabels[$statusId] ?? __('training.unknown');
+            $series[] = $count;
+            $statusKeys[] = $statusId;
+        }
+
+        return response()->json([
+            'labels' => $labels,
+            'series' => $series,
+            'statusKeys' => $statusKeys
+        ]);
+    } catch (\Exception $ex) {
+
+        report($ex);
+
+        return response()->json([
+            'error' => __('training.swal_something_wrong')
+        ], 500);
+    }
+}
     public function trainingStatusCount(Request $request)
     {
         try {
@@ -598,7 +607,6 @@ class TrngDashboardController extends Controller
                 $stat       = $row->tr_app_status;
                 $attendance = $row->img_attendance_submit_method;
 
-
                 if ($stat == 0) {
                     $statusId = 0;
                 } elseif ($start_date > $current_date) {
@@ -620,14 +628,23 @@ class TrngDashboardController extends Controller
                 }
             }
 
+            // ✅ Define status labels with translations (Direct method - Recommended)
+            $statusLabels = [
+                0 => __('training.drafted'),
+                1 => __('training.scheduled'),
+                2 => __('training.irrelevant'),
+                3 => __('training.completed'),
+                4 => __('training.in_progress'),
+                8 => __('training.overdue'),
+            ];
+
             $labels = [];
             $series = [];
             $statusKeys = [];
 
             foreach ($grouped as $statusId => $count) {
-
-
-                $labels[] = strip_tags($trng_status_label[$statusId]);
+                // ✅ Use $statusLabels instead of $trng_status_label
+                $labels[] = $statusLabels[$statusId] ?? __('training.unknown');
                 $series[] = $count;
                 $statusKeys[] = $statusId;
             }
@@ -638,8 +655,6 @@ class TrngDashboardController extends Controller
                 'statusKeys' => $statusKeys
             ]);
         } catch (\Exception $ex) {
-
-
 
             report($ex);
 
@@ -696,17 +711,26 @@ class TrngDashboardController extends Controller
                 }
             }
 
+            $statusLabels = [
+                0 => __('training.drafted'),
+                1 => __('training.scheduled'),
+                2 => __('training.irrelevant'),
+                3 => __('training.completed'),
+                4 => __('training.in_progress'),
+                8 => __('training.overdue'),
+            ];
+
             $labels = [];
             $series = [];
             $statusKeys = [];
 
             foreach ($grouped as $statusId => $count) {
-
-
-                $labels[] = strip_tags($visitor_status[$statusId]);
+                $labels[] = $statusLabels[$statusId] ?? __('training.unknown');
                 $series[] = $count;
                 $statusKeys[] = $statusId;
             }
+
+
 
             return response()->json([
                 'labels' => $labels,
@@ -714,8 +738,6 @@ class TrngDashboardController extends Controller
                 'statusKeys' => $statusKeys
             ]);
         } catch (\Exception $ex) {
-
-
 
             report($ex);
 
@@ -775,7 +797,6 @@ class TrngDashboardController extends Controller
 
             return response()->json($events);
 
-            // return response()->json($events);
         } catch (\Exception $ex) {
             return response()->json([], 500);
         }

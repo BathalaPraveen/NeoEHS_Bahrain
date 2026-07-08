@@ -1,13 +1,10 @@
 <?php
-
 return [
-
     /*
     |--------------------------------------------------------------------------
     | HIRA (Hazard Identification & Risk Assessment) Arabic Language File
     |--------------------------------------------------------------------------
     */
-
     // -------------------------------------------------------------------------
     // Page Titles / Headings
     // -------------------------------------------------------------------------
@@ -22,7 +19,6 @@ return [
     'hira_details'                  => 'تفاصيل هيرا',
     'hira_breadcrumb'               => 'هيرا',
     'master'                        => 'الإدارة الرئيسية',
-
     'atar_management_view'          => 'عرض إدارة أتار (هيرا)',
     'atar_management'               => 'إدارة أتار (هيرا)',
     'atar_list'                     => 'قائمة أتار الخاصة بهيرا',
@@ -32,27 +28,23 @@ return [
     'hira_atar_ca_details'          => 'تفاصيل الإجراء التصحيحي لأتار هيرا',
     'view_hira_atar'                => 'عرض أتار هيرا',
     'hira_atar_ca_assigned_details' => 'تفاصيل تعيين الإجراء التصحيحي لأتار هيرا',
-
     'risk_matrix_list'              => 'قائمة مصفوفة المخاطر',
     'add_risk_matrix'                => 'إضافة مصفوفة مخاطر',
     'edit_risk_matrix'               => 'تعديل مصفوفة المخاطر',
     'risk_matrix'                    => 'مصفوفة المخاطر',
     'risk_assessment_report'         => 'تقرير تقييم المخاطر',
-
     'approval_details'              => 'تفاصيل الموافقة',
     'basic_details'                 => 'التفاصيل الأساسية',
     'final_approval'                => 'الموافقة النهائية',
     'reviewer_approval'             => 'موافقة المراجع',
     'reviewer_approval_details'     => 'تفاصيل موافقة المراجع',
     'verifier_approval'             => 'موافقة المدقق',
-
     'hira_based_on_months'          => 'هيرا - حسب الأشهر',
     'hira_based_on_status'          => 'هيرا - حسب الحالة',
     'hira_atar_based_on_month'      => 'أتار هيرا - حسب الشهر',
     'hira_atar_based_on_status'     => 'أتار هيرا - حسب الحالة',
     'hira_report_based_on_likelihood' => 'تقرير هيرا - حسب الاحتمالية',
     'hira_report_based_on_severity' => 'تقرير هيرا - حسب الشدة',
-
     // -------------------------------------------------------------------------
     // Field Labels
     // -------------------------------------------------------------------------
@@ -90,7 +82,6 @@ return [
     'label_position_id'             => 'رقم المنصب',
     'label_role_id'                 => 'رقم الدور',
     'label_reporter_id'             => 'رقم مقدم البلاغ',
-
     // Table headers (HIRA risk grid)
     'label_hazard'                  => 'الخطر',
     'label_risk_level'              => 'مستوى المخاطر',
@@ -101,19 +92,15 @@ return [
     'abbr_severity'                 => 'ش',
     'abbr_likelihood'               => 'ا',
     'abbr_risk_rate'                => 'م.خ',
-
     // Select / dropdown options
     'select_reviewer'               => 'اختر المراجع',
-
     // Placeholder texts
     'placeholder_recommendation'    => 'أدخل التوصية',
-
     // -------------------------------------------------------------------------
     // Section Headers (Add/Edit form)
     // -------------------------------------------------------------------------
     'hse_observer_details'          => 'تفاصيل مراقب السلامة والصحة والبيئة',
     'btn_add_row'                   => '+ إضافة صف',
-
     // -------------------------------------------------------------------------
     // JS / AJAX Validation Messages (Add/Edit risk form)
     // -------------------------------------------------------------------------
@@ -141,7 +128,6 @@ return [
     'val_latest_action_required'    => 'آخر إجراء مطلوب',
     'val_recommendation_required'   => 'التوصية مطلوبة',
     'val_required_action_required'  => 'الإجراء المطلوب مطلوب',
-
     // -------------------------------------------------------------------------
     // Validation Messages
     // -------------------------------------------------------------------------
@@ -154,7 +140,6 @@ return [
     'val_project_required'          => 'المشروع مطلوب.',
     'val_likelihood_required'       => 'يرجى إدخال الاحتمالية',
     'val_severity_required'         => 'يرجى إدخال الشدة',
-
     // -------------------------------------------------------------------------
     // Flash / Session Messages
     // -------------------------------------------------------------------------
@@ -165,7 +150,6 @@ return [
     'something_went_wrong_retry_later' => 'حدث خطأ ما، يرجى المحاولة مرة أخرى لاحقًا!',
     'something_went_wrong_try_again_later' => 'حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا.',
     'something_went_wrong_try_again' => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
-
     // -------------------------------------------------------------------------
     // Notification / Email Messages
     // -------------------------------------------------------------------------
@@ -175,7 +159,6 @@ return [
     'hira_created_by'               => 'قام :user بإنشاء هيرا جديد بتاريخ :date والتاريخ والوقت المُبلَّغ عنه :datetime',
     'hira_atar_overdue_notification' => 'أتار هيرا متأخر أبلغ عنه :reporter تم تعيينه إلى :assignee. كان التاريخ المستهدف السابق :date. يرجى تحديث التاريخ المستهدف وإعادة تعيين الموظف.',
     'hira_atar_assigned_to'         => 'قام :user بتعيين إجراء تصحيحي إلى :assignee والتاريخ المستهدف لإكمال الإجراء التصحيحي :date',
-
     // -------------------------------------------------------------------------
     // SweetAlert / JS Confirmation Messages
     // -------------------------------------------------------------------------
@@ -183,7 +166,6 @@ return [
     'swal_risk_row_delete'          => 'سيتم حذف صف المخاطر هذا.',
     'swal_will_be_removed'          => 'سيتم إزالة هذا.',
     'swal_please_wait'              => 'يرجى الانتظار..',
-
     // -------------------------------------------------------------------------
     // PDF / Excel File Names (kept as-is — actual filenames on disk)
     // -------------------------------------------------------------------------
@@ -191,12 +173,10 @@ return [
     'hira_management_pdf_filename'  => 'hira_management.pdf',
     'hira_management_pdf_filename_capital' => 'Hira_Management.pdf',
     'risk_matrix_pdf_filename'      => 'Risk Matrix.pdf',
-
     'view_hira' => 'عرض هيرا',
     'no_risk_records_found' => 'لم يتم العثور على سجلات مخاطر.',
     'risk_details' => 'تفاصيل المخاطر',
     'final_approval_details' => 'تفاصيل الموافقة النهائية',
-
     'assign_reassign_log_details' => 'تفاصيل سجل التعيين / إعادة التعيين',
     'assign_details' => 'تفاصيل التعيين',
     'assigned_person_role' => 'دور الشخص المُعيَّن',
@@ -268,4 +248,33 @@ return [
     'verifier_approved_subject' => 'قام المدقق بـ"الموافقة" على بند الإجراء و"إغلاق" هيرا، التفاصيل كما يلي:',
     'verifier_rejected_subject' => 'قام المدقق بـ"رفض" بند الإجراء:',
     'new_hira_updated_subject' => 'تم تحديث هيرا جديد، التفاصيل كما يلي:',
+    'hira_monthwise_file' => 'HIRA حسب الشهر',
+    'hira_status_file' => 'حالة HIRA',
+    'hira_likelihood_file' => 'احتمالية HIRA',
+    'hira_severity_file' => 'شدة HIRA',
+    'risk_assessment_matrix_file' => 'مصفوفة تقييم المخاطر',
+    'hira_atar_monthwise_file' => 'HIRA ATAR حسب الشهر',
+    'atar_status_file' => 'حالة ATAR',
+    'month' => 'الشهر',
+    'status' => 'الحالة',
+    'count' => 'العدد',
+    'hira_count' => 'عدد HIRA',
+    'atar_count' => 'عدد ATAR',
+    'waiting_to_perform_hira' => 'بانتظار تنفيذ HIRA',
+    'waiting_for_reviewer_approval' => 'بانتظار موافقة المراجع',
+    'reviewer_approved' => 'وافق المراجع',
+    'hira_completed' => 'تم إكمال HIRA',
+    'reviewer_rejected' => 'رفض المراجع',
+    'hira_rejected' => 'تم رفض HIRA',
+    'pending' => 'قيد الانتظار',
+    'irrelevant' => 'غير ذي صلة',
+    'approved_closed' => 'تمت الموافقة والإغلاق',
+    'ca_pending' => 'الإجراء التصحيحي قيد الانتظار',
+    'waiting_for_approval' => 'بانتظار الموافقة',
+    'rejected' => 'مرفوض',
+    'overdue' => 'متأخر',
+    'closed' => 'مغلق',
+    'low' => 'منخفض',
+    'moderate' => 'متوسط',
+    'high' => 'مرتفع',
 ];

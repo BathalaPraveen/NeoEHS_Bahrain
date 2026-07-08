@@ -1,5 +1,4 @@
 <?php
-
 return [
     //Role
     'role' => 'Peranan',
@@ -16,7 +15,6 @@ return [
     'role_import' => 'Import Peranan',
     'role_file' => 'Fail Peranan',
     'role_delete_msg' => 'Adakah anda mahu memadam Peranan?',
-
     //Employee
     'employee' => 'Pekerja',
     'emp_manag' => 'Pengurusan Pekerja',
@@ -79,11 +77,9 @@ return [
     'deactivated' => 'Dinyahaktifkan',
     'emp_name_string' => 'Nama pekerja mestilah dalam bentuk teks',
     'emp_delete_succ' => 'Pekerja berjaya dipadam',
-
     //Notification
     'notification' => 'Pemberitahuan',
     'notification_list' => 'Senarai Pemberitahuan',
-
     'administration' => 'Pentadbiran',
     'oper_mang' => 'Pengurusan Operasi',
     'complist' => 'Senarai Syarikat',
@@ -104,7 +100,6 @@ return [
     'comp' => 'Syarikat',
     'compdetails' => 'Butiran Syarikat',
     'compdeleted_success' => 'Syarikat berjaya dipadam',
-
     'unitname_req' => 'Nama Unit diperlukan',
     'unit_deletemsg' => 'Unit berjaya dipadam',
     'unit_details' => 'Butiran Unit',
@@ -128,7 +123,6 @@ return [
     'loc_upload_fail' => 'Muat naik lokasi gagal',
     'ckdes_min' => 'Minimum 5 aksara diperlukan',
     'ckdes_max' => 'Maksimum 600 aksara dibenarkan',
-
     'designation' => 'Jawatan',
     'desig_list' => 'Senarai Jawatan',
     'desig_add' => 'Tambah Jawatan',
@@ -144,7 +138,6 @@ return [
     'desig_upload_fail' => 'Muat naik Jawatan gagal',
     'desig_delete_msg' => 'Jawatan berjaya dipadam',
     'desig_details' => 'Butiran Jawatan',
-
     //UserProfile
     'user_profile' => 'Profil Pengguna',
     'profile_sett' => 'Tetapan Profil',
@@ -201,7 +194,6 @@ return [
     'project_upl_succ' => 'Projek berjaya dimuat naik',
     'project_upl_fail' => 'Muat naik projek gagal',
     'project_delete_succ' => 'Projek berjaya dipadam',
-
     'access_control' => 'Kawalan Akses',
     'user_role_add' => 'Tambah Peranan Pengguna',
     'user_role_edit' => 'Edit Peranan Pengguna',
@@ -210,7 +202,6 @@ return [
     'role_id' => 'ID Peranan',
     'inactivate_btn' => 'Nyahaktifkan',
     'activate_btn' => 'Aktifkan',
-
     'role_id_required' => 'Sila masukkan ID Peranan Pengguna',
     'role_name_required' => 'Sila masukkan Nama Peranan Pengguna',
     'role_added_success' => 'Peranan Pengguna berjaya ditambah!',
@@ -218,13 +209,10 @@ return [
     'role_status_changed' => 'Status Peranan Pengguna berjaya diubah',
     'role_deleted_success' => 'Peranan Pengguna berjaya dipadam',
     'role_details_pdf' => 'Butiran Peranan Pengguna',
-
     'user_role_pdf' => 'PDF Peranan Pengguna',
     'user_role_view_title' => 'Paparan Peranan Pengguna',
     'user_role_view_heading' => 'Lihat Peranan Pengguna',
-
     'permission_updated_success' => 'Kebenaran Peranan Pengguna berjaya dikemas kini!',
-
     'user_permission' => 'Kebenaran Pengguna',
     'users_breadcrumb' => 'Pengguna',
     'permission' => 'Kebenaran',
@@ -232,7 +220,6 @@ return [
     'menu' => 'Menu',
     'select_role_required' => 'Sila pilih Peranan',
     'upload_error_log' => 'Log Ralat Muat Naik',
-
     'upload_log_list' => 'Senarai Log Muat Naik',
     'module_name' => 'Nama Modul',
     'upload_by' => 'Dimuat Naik Oleh',
@@ -323,7 +310,6 @@ return [
     'select_location_name' => 'Pilih Nama Lokasi',
     'select_unit_name' => 'Pilih Nama Unit',
     'select_department_name' => 'Pilih Nama Jabatan',
-
     'contractor_edit' => 'Edit Kontraktor',
     'contractor_id_unique' => 'ID Kontraktor mestilah unik.',
     'contractor_id_min_3_digits' => 'ID Kontraktor mestilah sekurang-kurangnya 3 digit.',
@@ -334,18 +320,14 @@ return [
     'delete_certificate_confirm' => 'Adakah anda benar-benar mahu memadam sijil ini?',
     'certificate_deleted_success' => 'Sijil berjaya dipadam.',
     'unable_delete_certificate' => 'Tidak dapat memadam sijil.',
-
     'activate_deactivate_contractor' => 'Aktif/Nyahaktif Kontraktor',
     'activate_contractor' => 'Aktifkan Kontraktor',
     'deactivate_contractor' => 'Nyahaktifkan Kontraktor',
     'do_you_want_activate_contractor' => 'Adakah anda mahu mengaktifkan Kontraktor?',
     'do_you_want_deactivate_contractor' => 'Adakah anda mahu menyahaktifkan Kontraktor?',
     'contractor_activation_failed' => 'Pengaktifan Kontraktor gagal.',
-
     'contractor_management_pdf' => 'PDF Pengurusan Kontraktor',
-
     'contractor_view' => 'Paparan Kontraktor',
     'view_pdf' => 'Lihat PDF',
     'new_contractor_added_subject' => 'Kontraktor Baharu Ditambah, butirannya adalah seperti berikut:',
-
 ];

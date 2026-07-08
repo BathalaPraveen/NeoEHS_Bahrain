@@ -114,4 +114,19 @@ return [
     // Mail
     'emg_mail_created' => 'புதிய அவசர எச்சரிக்கை உருவாக்கப்பட்டுள்ளது. விவரங்கள் பின்வருமாறு:',
     'emg_mail_updated' => 'அவசர எச்சரிக்கை புதுப்பிக்கப்பட்டுள்ளது. விவரங்கள் பின்வருமாறு:',
+    // Emergency Month Report
+    'emergency_month_csv_file' => 'மாதங்களின் அடிப்படையிலான அவசரநிலை அறிக்கை',
+    'emergency_month_svg_file' => 'மாதங்களின் அடிப்படையிலான அவசரநிலை அறிக்கை',
+    'emergency_month_png_file' => 'மாதங்களின் அடிப்படையிலான அவசரநிலை அறிக்கை',
+    // Emergency Type Report
+    'emergency_type_csv_file' => 'வகையின் அடிப்படையிலான அவசரநிலை அறிக்கை',
+    'emergency_type_svg_file' => 'வகையின் அடிப்படையிலான அவசரநிலை அறிக்கை',
+    'emergency_type_png_file' => 'வகையின் அடிப்படையிலான அவசரநிலை அறிக்கை',
+    // Emergency Type Month Report
+    'emergency_type_month_csv_file' => 'மாதங்களின் அடிப்படையிலான அவசரநிலை வகை அறிக்கை',
+    'emergency_type_month_svg_file' => 'மாதங்களின் அடிப்படையிலான அவசரநிலை வகை அறிக்கை',
+    'emergency_type_month_png_file' => 'மாதங்களின் அடிப்படையிலான அவசரநிலை வகை அறிக்கை',
+    // Tooltip
+    'emergency' => 'அவசரநிலை',
+    'emergencies' => 'அவசரநிலைகள்',
 ];

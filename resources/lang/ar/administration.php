@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     // Role
     'role' => 'الدور',
     'role_name' => 'اسم الدور',
@@ -17,7 +15,6 @@ return [
     'role_import' => 'استيراد الأدوار',
     'role_file' => 'ملف الأدوار',
     'role_delete_msg' => 'هل تريد حذف الدور؟',
-
     // Employee
     'employee' => 'الموظف',
     'emp_manag' => 'إدارة الموظفين',
@@ -80,11 +77,9 @@ return [
     'deactivated' => 'تم التعطيل',
     'emp_name_string' => 'يجب أن يكون اسم الموظف نصًا',
     'emp_delete_succ' => 'تم حذف الموظف بنجاح',
-
     // Notification
     'notification' => 'الإشعارات',
     'notification_list' => 'قائمة الإشعارات',
-
     'administration' => 'الإدارة',
     'oper_mang' => 'إدارة التشغيل',
     'complist' => 'قائمة الشركات',
@@ -105,7 +100,6 @@ return [
     'comp' => 'الشركة',
     'compdetails' => 'تفاصيل الشركة',
     'compdeleted_success' => 'تم حذف الشركة بنجاح',
-
     'unitname_req' => 'اسم الوحدة مطلوب',
     'unit_deletemsg' => 'تم حذف الوحدة بنجاح',
     'unit_details' => 'تفاصيل الوحدة',
@@ -127,10 +121,8 @@ return [
     'loc_delete_msg' => 'تم حذف الموقع بنجاح',
     'loc_upload_succ' => 'تم رفع الموقع بنجاح',
     'loc_upload_fail' => 'فشل رفع الموقع',
-
     'ckdes_min' => 'الحد الأدنى 5 أحرف',
     'ckdes_max' => 'الحد الأقصى 600 حرف',
-
     'designation' => 'المسمى الوظيفي',
     'desig_list' => 'قائمة المسميات الوظيفية',
     'desig_add' => 'إضافة مسمى وظيفي',
@@ -188,7 +180,6 @@ return [
     'no_new_notify' => 'لا توجد إشعارات جديدة',
     'profile' => 'الملف الشخصي',
     'logout' => 'تسجيل الخروج',
-
     'projectlist' => 'قائمة المشاريع',
     'project' => 'المشروع',
     'project_details' => 'تفاصيل المشروع',
@@ -203,7 +194,6 @@ return [
     'project_upl_succ' => 'تم رفع المشروع بنجاح',
     'project_upl_fail' => 'فشل في رفع المشروع',
     'project_delete_succ' => 'تم حذف المشروع بنجاح',
-
     'access_control' => 'التحكم في الوصول',
     'user_role_add' => 'إضافة دور مستخدم',
     'user_role_edit' => 'تعديل دور المستخدم',
@@ -212,7 +202,6 @@ return [
     'role_id' => 'معرف الدور',
     'inactivate_btn' => 'تعطيل',
     'activate_btn' => 'تفعيل',
-
     'role_id_required' => 'يرجى إدخال معرف دور المستخدم',
     'role_name_required' => 'يرجى إدخال اسم دور المستخدم',
     'role_added_success' => 'تمت إضافة دور المستخدم بنجاح!',
@@ -220,13 +209,10 @@ return [
     'role_status_changed' => 'تم تغيير حالة دور المستخدم',
     'role_deleted_success' => 'تم حذف دور المستخدم بنجاح',
     'role_details_pdf' => 'تفاصيل دور المستخدم',
-
     'user_role_pdf' => 'PDF دور المستخدم',
     'user_role_view_title' => 'عرض دور المستخدم',
     'user_role_view_heading' => 'عرض دور المستخدم',
-
     'permission_updated_success' => 'تم تحديث صلاحيات دور المستخدم بنجاح!',
-
     'user_permission' => 'صلاحيات المستخدم',
     'users_breadcrumb' => 'المستخدمون',
     'permission' => 'الصلاحية',
@@ -234,7 +220,6 @@ return [
     'menu' => 'القائمة',
     'select_role_required' => 'يرجى اختيار الدور',
     'upload_error_log' => 'سجل أخطاء الرفع',
-
     'upload_log_list' => 'قائمة سجلات الرفع',
     'module_name' => 'اسم الوحدة',
     'upload_by' => 'تم الرفع بواسطة',
@@ -244,7 +229,6 @@ return [
     'upload_log_view' => 'عرض سجل الرفع',
     'upload_log' => 'سجل الرفع',
     'admin_settings_updated' => 'تم تحديث إعدادات المسؤول بنجاح!',
-
     'contractor_id_required' => 'معرف المقاول مطلوب.',
     'contractor_name_required' => 'اسم المقاول مطلوب.',
     'gender_required' => 'يرجى اختيار الجنس.',
@@ -326,7 +310,6 @@ return [
     'select_location_name' => 'اختر اسم الموقع',
     'select_unit_name' => 'اختر اسم الوحدة',
     'select_department_name' => 'اختر اسم القسم',
-
     'contractor_edit' => 'تعديل المقاول',
     'contractor_id_unique' => 'يجب أن يكون معرف المقاول فريدًا',
     'contractor_id_min_3_digits' => 'يجب أن يتكون معرف المقاول من 3 أرقام على الأقل',
@@ -337,16 +320,13 @@ return [
     'delete_certificate_confirm' => 'هل تريد حقًا حذف هذه الشهادة؟',
     'certificate_deleted_success' => 'تم حذف الشهادة بنجاح.',
     'unable_delete_certificate' => 'تعذر حذف الشهادة.',
-
     'activate_deactivate_contractor' => 'تفعيل / تعطيل المقاول',
     'activate_contractor' => 'تفعيل المقاول',
     'deactivate_contractor' => 'تعطيل المقاول',
     'do_you_want_activate_contractor' => 'هل تريد تفعيل المقاول؟',
     'do_you_want_deactivate_contractor' => 'هل تريد تعطيل المقاول؟',
     'contractor_activation_failed' => 'فشل في تفعيل المقاول.',
-
     'contractor_management_pdf' => 'PDF إدارة المقاولين',
-
     'contractor_view' => 'عرض المقاول',
     'view_pdf' => 'عرض PDF',
     'new_contractor_added_subject' => 'تمت إضافة مقاول جديد، والتفاصيل كما يلي:',

@@ -1,9 +1,6 @@
 <?php
-
 return [
-
     'emg_manag' => 'إدارة الطوارئ',
-
     // Disaster Type
     'disater_typ' => 'نوع الكارثة',
     'disater_list' => 'قائمة أنواع الكوارث',
@@ -14,7 +11,6 @@ return [
     'enter_dis_typ' => 'أدخل نوع الكارثة',
     'dis_typ_details' => 'تفاصيل نوع الكارثة',
     'dis_typ_deletemsg' => 'تم حذف نوع الكارثة بنجاح',
-
     // Equipment Type
     'equ_typ' => 'نوع المعدات',
     'equ_typlist' => 'قائمة أنواع المعدات',
@@ -25,7 +21,6 @@ return [
     'equ_typ_exist' => 'نوع المعدات موجود بالفعل',
     'equ_typ_deletemsg' => 'تم حذف نوع المعدات بنجاح',
     'equ_typ_details' => 'تفاصيل نوع المعدات',
-
     // Protective Equipment
     'pro_equ' => 'معدات الحماية',
     'pro_equlist' => 'قائمة معدات الحماية',
@@ -34,7 +29,6 @@ return [
     'select_disast_typ' => 'اختر نوع الكارثة',
     'pro_equ_details' => 'تفاصيل معدات الحماية',
     'pro_equ_deletemsg' => 'تم حذف معدات الحماية بنجاح',
-
     // Usage of Equipment
     'usg_equ_list' => 'قائمة استخدام المعدات',
     'step_to_follow' => 'الخطوات الواجب اتباعها',
@@ -51,7 +45,6 @@ return [
     'usg_equ_details' => 'تفاصيل استخدام المعدات',
     'usg_equ' => 'استخدام المعدات',
     'usg_steps' => 'خطوات الاستخدام',
-
     // Procedure to Follow
     'pro_to_follow_list' => 'قائمة الإجراءات الواجب اتباعها',
     'pro_to_follow' => 'الإجراءات الواجب اتباعها',
@@ -66,7 +59,6 @@ return [
     'pro_to_follow_details' => 'تفاصيل الإجراء',
     'pro_steps' => 'خطوات الإجراء',
     'pro_to_follow_deletesucc' => 'تم حذف الإجراء بنجاح',
-
     // Emergency Contact
     'emg_contact' => 'جهة اتصال الطوارئ',
     'emg_contact_list' => 'قائمة جهات اتصال الطوارئ',
@@ -76,7 +68,6 @@ return [
     'emg_contact_exist' => 'رقم الاتصال موجود بالفعل',
     'emg_contact_details' => 'تفاصيل جهة اتصال الطوارئ',
     'emg_cont_delete_success' => 'تم حذف جهة اتصال الطوارئ بنجاح',
-
     // Emergency Alert
     'emg_alert_list' => 'قائمة تنبيهات الطوارئ',
     'emg_alert' => 'تنبيه الطوارئ',
@@ -87,35 +78,49 @@ return [
     'emg_alert_details' => 'تفاصيل التنبيه',
     'emg_alert_details_view' => 'تفاصيل تنبيه الطوارئ',
     'emg_alert_basic_details' => 'تنبيه الطوارئ - التفاصيل الأساسية',
-
     'emg_equ_usa' => 'المعدات وطريقة استخدامها',
     'emg_pro_fol' => 'الإجراءات الواجب اتباعها',
-
     'emg_equ_usa_empty' => 'لم يتم العثور على معدات أو خطوات استخدام.',
     'emg_pro_empty' => 'لم يتم العثور على خطوات للإجراءات.',
-
     'emg_cont' => 'تفاصيل الاتصال',
     'emg_cont_name' => 'اسم جهة الاتصال',
     'emg_cont_num' => 'رقم جهة الاتصال',
     'emg_cont_empty' => 'لم يتم العثور على بيانات اتصال للطوارئ.',
-
     'emg_pdf_title' => 'ملف PDF لتفاصيل تنبيه الطوارئ',
     'emg_act_pdf_title' => 'ملف PDF لتنبيه الطوارئ',
-
     'emg_dashboard' => 'لوحة تحكم الطوارئ',
     'emg' => 'الطوارئ',
-
     'emg_rep_bas_month' => 'تقرير الطوارئ حسب الأشهر',
     'emg_rep_bas_ty' => 'تقرير الطوارئ حسب النوع',
     'emg_ty_rep_bas_month' => 'تقرير أنواع الطوارئ حسب الأشهر',
-
     'emg_notf_cre_message' => 'تم إنشاء تنبيه طوارئ جديد',
     'emg_notf_update_message' => 'تم تحديث تنبيه الطوارئ',
-
     'emg_pdf_act_file_name' => 'تنبيه_الطوارئ.pdf',
     'emg_pdf_file_name' => 'تنبيه_الطوارئ.pdf',
     'emg_excel_file_name' => 'تنبيه الطوارئ',
-
     'emg_alert_delete' => 'تم حذف تنبيه الطوارئ بنجاح',
-
+    'emg_equ_usage_empty_disaster' => 'لم يتم العثور على معدات أو خطوات استخدام لهذا النوع من الكوارث.',
+    'emg_contact_empty_disaster' => 'لم يتم العثور على بيانات اتصال للطوارئ لهذا النوع من الكوارث.',
+    'emg_procedure_empty_disaster' => 'لم يتم العثور على خطوات للإجراءات لهذا النوع من الكوارث.',
+    'emg_report_file' => 'تقرير_الطوارئ',
+    'atleast_one_equipment' => 'يجب إضافة معدة واحدة على الأقل.',
+    'emg_created_by' => 'قام :user بإنشاء تنبيه طوارئ بتاريخ :date ووقت الإبلاغ :datetime',
+    'emg_updated_by' => 'قام :user بتحديث تنبيه الطوارئ بتاريخ :date ووقت الإبلاغ :datetime',
+    'emg_mail_created' => 'تم إنشاء تنبيه طوارئ جديد، والتفاصيل كما يلي:',
+    'emg_mail_updated' => 'تم تحديث تنبيه الطوارئ، والتفاصيل كما يلي:',
+    // Emergency Month Report
+    'emergency_month_csv_file' => 'تقرير الطوارئ حسب الأشهر',
+    'emergency_month_svg_file' => 'تقرير الطوارئ حسب الأشهر',
+    'emergency_month_png_file' => 'تقرير الطوارئ حسب الأشهر',
+    // Emergency Type Report
+    'emergency_type_csv_file' => 'تقرير الطوارئ حسب النوع',
+    'emergency_type_svg_file' => 'تقرير الطوارئ حسب النوع',
+    'emergency_type_png_file' => 'تقرير الطوارئ حسب النوع',
+    // Emergency Type Month Report
+    'emergency_type_month_csv_file' => 'تقرير أنواع الطوارئ حسب الأشهر',
+    'emergency_type_month_svg_file' => 'تقرير أنواع الطوارئ حسب الأشهر',
+    'emergency_type_month_png_file' => 'تقرير أنواع الطوارئ حسب الأشهر',
+    // Tooltip
+    'emergency' => 'طوارئ',
+    'emergencies' => 'حالات الطوارئ',
 ];

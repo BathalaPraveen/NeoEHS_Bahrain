@@ -180,7 +180,6 @@ return [
     'not_allowed'                    => 'Non autorisé',
     'visitor_induction_view'         => 'Voir l’induction des visiteurs',
     'no_visitors_found'              => 'Aucun visiteur trouvé',
-
     'training_id'                    => 'ID de la formation',
     'employee_id'                    => 'ID de l’employé',
     'phone_number'                   => 'Numéro de téléphone',
@@ -200,7 +199,6 @@ return [
     'pdf_hse_training_details'       => 'Détails de la formation HSE',
     'pdf_hse_employee_details'       => 'Détails des employés HSE',
     'pdf_hse_training_other_employee' => 'Détails des autres employés de la formation HSE',
-
     'hse_training'                   => 'Formation HSE',
     'hse_training_list'              => 'Liste des formations HSE',
     'hse_training_management'        => 'Gestion des formations HSE',
@@ -216,7 +214,6 @@ return [
     'trainng_details'                => 'Détails de la formation',
     'enter_training_title'           => 'Saisissez le titre de la formation',
     'enter_phone_number'             => 'Saisissez le numéro de téléphone',
-
     'induction_id_col'               => 'ID de l’induction',
     'reported_date_time_col'         => 'Date et heure du signalement',
     'click_add_to_enter'             => 'Cliquez sur « Ajouter » pour saisir les informations.',
@@ -320,7 +317,6 @@ return [
     'enter_question'                     => 'Saisissez la question',
     'val_question_required'              => 'La question est obligatoire',
     'val_feedback_question_exists'       => 'Cette question de retour existe déjà',
-
     'ppe_list'                           => 'Liste des EPI',
     'ppe_pdf'                            => 'PDF des EPI',
     'add_ppe'                            => 'Ajouter un EPI',
@@ -329,7 +325,6 @@ return [
     'val_ppe_required'                   => 'L’EPI est obligatoire',
     'val_ppe_exists'                     => 'Cet EPI existe déjà',
     'ppe_deleted_success'                => 'L’EPI a été supprimé avec succès',
-
     'question_add'                       => 'Ajouter une question',
     'question_edit'                      => 'Modifier la question',
     'questions_section'                  => 'Questions',
@@ -358,22 +353,18 @@ return [
     'val_option_d_required'              => 'L’option D est obligatoire',
     'val_correct_answer_required'        => 'Veuillez sélectionner la bonne réponse',
     'val_max_20_chars'                   => 'Le nombre maximal de caractères ne doit pas dépasser 20',
-
     'swal_img_delete_text'               => 'Cette image sera supprimée définitivement !',
     'swal_img_removed'                   => 'L’image a été supprimée.',
     'swal_img_delete_error'              => 'Impossible de supprimer l’image',
     'swal_img_path_not_found'            => 'Chemin de l’image introuvable',
     'swal_server_error'                  => 'Une erreur du serveur est survenue',
     'swal_please_wait'                   => 'Veuillez patienter...',
-
     'assessment_qa_master'               => 'Gestionnaire des questions/réponses d’évaluation',
     'assessment_qa'                      => 'Questions/Réponses d’évaluation',
     'question_list'                      => 'Liste des questions',
     'question_pdf'                       => 'PDF des questions',
-
     'training_management_dashboard'      => 'Tableau de bord de la gestion des formations',
     'learning_training_dashboard'        => 'Tableau de bord de la gestion de l’apprentissage et des formations',
-
     'total_hse_induction_card'           => 'Nombre total d’inductions HSE',
     'total_visitor_induction_card'       => 'Nombre total d’inductions des visiteurs',
     'total_hse_training_card'            => 'Nombre total de formations HSE',
@@ -382,7 +373,6 @@ return [
     'total_visitor_assignee_card'        => 'Nombre total de participants aux inductions des visiteurs',
     'total_hse_training_assignee_card'   => 'Nombre total de participants aux formations HSE',
     'total_toolbox_talk_assignee_card'   => 'Nombre total de participants aux réunions Toolbox Talk',
-
     'hse_induction_report_months'        => 'Rapport des inductions HSE - Par mois',
     'hse_induction_report_status'        => 'Inductions HSE - Par statut',
     'visitor_induction_report_months'    => 'Rapport des inductions des visiteurs - Par mois',
@@ -391,48 +381,37 @@ return [
     'hse_training_report_status'         => 'Formations HSE - Par statut',
     'toolbox_talk_report_months'         => 'Rapport des réunions Toolbox Talk - Par mois',
     'toolbox_talk_report_status'         => 'Réunions Toolbox Talk - Par statut',
-
     'training_calendar'                  => 'Calendrier des formations',
     'toolbox_talk_meeting_label'         => 'Réunion Toolbox Talk',
     'hse_induction_suffix'               => 'Induction(s) HSE',
     'visitor_induction_suffix'           => 'Induction(s) des visiteurs',
     'hse_training_suffix'                => 'Formation(s) HSE',
     'toolbox_talk_suffix'                => 'Réunion(s) Toolbox Talk',
-
     'question_label'                     => 'Question',
     'ppe_label'                          => 'EPI',
     'designation_label'                  => 'Fonction',
     'question_details_title'             => 'Détails de la question',
     'designation_list_title'             => 'Liste des fonctions',
-
     'no_file_selected'                   => 'Aucun fichier sélectionné',
     'image_deleted_success'              => 'Image supprimée avec succès',
-
     'val_enter_question'                 => 'Veuillez saisir une question',
     'val_enter_options'                  => 'Veuillez saisir les options',
     'val_select_correct_answer_msg'      => 'Veuillez sélectionner la bonne réponse',
-
     'question_created_success'           => 'Question créée avec succès !',
     'question_updated_success'           => 'Question mise à jour avec succès !',
     'question_deleted_success'           => 'Question supprimée avec succès',
-
     'val_enter_ppe_lower'                => 'Veuillez saisir un EPI',
     'val_enter_ppe_name'                 => 'Veuillez saisir le nom de l’EPI',
     'ppe_deleted_success_msg'            => 'EPI supprimé avec succès',
-
     'val_enter_designation'              => 'Veuillez saisir une fonction',
     'val_enter_designation_name'         => 'Veuillez saisir le nom de la fonction',
     'designation_deleted_success'        => 'Fonction supprimée avec succès',
-
     'val_enter_employee_name_msg'        => 'Veuillez saisir le nom de l’employé',
     'employee_deleted_success'           => 'Employé supprimé avec succès',
-
     'val_enter_question_cap'             => 'Veuillez saisir une question',
-
     'something_went_wrong_lower'         => 'Une erreur est survenue, veuillez réessayer !',
     'something_went_wrong_short'         => 'Une erreur est survenue !',
     'something_went_wrong_retry'         => 'Une erreur est survenue, veuillez réessayer !',
-
     'toolbox_talk_meeting_list'          => 'Liste des réunions Toolbox Talk',
     'meeting_details'                    => 'Détails de la réunion',
     'meeting_title'                      => 'Titre de la réunion',
@@ -443,4 +422,20 @@ return [
     'toolbox_meeting'                    => 'Réunion Toolbox Talk',
     'add_toolbox_meeting'                => 'Ajouter une réunion Toolbox Talk',
     'toolbox_deleted_success'            => 'La réunion Toolbox Talk a été supprimée avec succès',
+    'new_toolbox_talk_meeting_created_subject' => 'Une nouvelle réunion Toolbox Talk a été créée. Les détails sont les suivants :',
+    'new_training_created_subject' => 'Une nouvelle formation a été créée. Les détails sont les suivants :',
+    'hse_induction_count' => 'Nombre d\'inductions HSE',
+    'training_count' => 'Nombre de formations',
+    'toolbox_count' => 'Nombre de Toolbox Talks',
+    'visitor_count' => 'Nombre de visiteurs',
+    'drafted' => 'Brouillon',
+    'scheduled' => 'Planifié',
+    'irrelevant' => 'Non pertinent',
+    'completed' => 'Terminé',
+    'in_progress' => 'En cours',
+    'overdue' => 'En retard',
+    'assessment_pending' => 'Évaluation en attente',
+    'assessment_cleared' => 'Évaluation réussie',
+    'assessment_failed' => 'Évaluation échouée',
+    'assessment_submitted' => 'Évaluation soumise',
 ];

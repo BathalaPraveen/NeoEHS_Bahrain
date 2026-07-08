@@ -1,5 +1,4 @@
 <?php
-
 return [
     // Role
     'role' => 'Rôle',
@@ -16,7 +15,6 @@ return [
     'role_import' => 'Importer des rôles',
     'role_file' => 'Fichier des rôles',
     'role_delete_msg' => 'Voulez-vous supprimer ce rôle ?',
-
     // Employee
     'employee' => 'Employé',
     'emp_manag' => 'Gestion des employés',
@@ -79,11 +77,9 @@ return [
     'deactivated' => 'Désactivé',
     'emp_name_string' => 'Le nom de l’employé doit être une chaîne de caractères',
     'emp_delete_succ' => 'Employé supprimé avec succès',
-
     // Notification
     'notification' => 'Notification',
     'notification_list' => 'Liste des notifications',
-
     'administration' => 'Administration',
     'oper_mang' => 'Gestion opérationnelle',
     'complist' => 'Liste des entreprises',
@@ -104,7 +100,6 @@ return [
     'comp' => 'Entreprise',
     'compdetails' => 'Détails de l’entreprise',
     'compdeleted_success' => 'Entreprise supprimée avec succès',
-
     'unitname_req' => 'Le nom de l’unité est obligatoire',
     'unit_deletemsg' => 'Unité supprimée avec succès',
     'unit_details' => 'Détails de l’unité',
@@ -128,7 +123,6 @@ return [
     'loc_upload_fail' => 'Échec de l’importation de l’emplacement',
     'ckdes_min' => 'Minimum 5 caractères requis',
     'ckdes_max' => 'Maximum 600 caractères autorisés',
-
     'designation' => 'Désignation',
     'desig_list' => 'Liste des désignations',
     'desig_add' => 'Ajouter une désignation',
@@ -144,7 +138,6 @@ return [
     'desig_upload_fail' => 'Échec de l’importation de la désignation',
     'desig_delete_msg' => 'Désignation supprimée avec succès',
     'desig_details' => 'Détails de la désignation',
-
     // User Profile
     'user_profile' => 'Profil utilisateur',
     'profile_sett' => 'Paramètres du profil',
@@ -201,7 +194,6 @@ return [
     'project_upl_succ' => 'Projet importé avec succès',
     'project_upl_fail' => 'Échec de l’importation du projet',
     'project_delete_succ' => 'Projet supprimé avec succès',
-
     'access_control' => 'Contrôle d’accès',
     'user_role_add' => 'Ajouter un rôle utilisateur',
     'user_role_edit' => 'Modifier le rôle utilisateur',
@@ -210,7 +202,6 @@ return [
     'role_id' => 'ID du rôle',
     'inactivate_btn' => 'Désactiver',
     'activate_btn' => 'Activer',
-
     'role_id_required' => 'Veuillez saisir l’ID du rôle utilisateur',
     'role_name_required' => 'Veuillez saisir le nom du rôle utilisateur',
     'role_added_success' => 'Rôle utilisateur ajouté avec succès !',
@@ -218,13 +209,10 @@ return [
     'role_status_changed' => 'Le statut du rôle utilisateur a été modifié',
     'role_deleted_success' => 'Rôle utilisateur supprimé avec succès',
     'role_details_pdf' => 'Détails du rôle utilisateur',
-
     'user_role_pdf' => 'PDF du rôle utilisateur',
     'user_role_view_title' => 'Vue du rôle utilisateur',
     'user_role_view_heading' => 'Détails du rôle utilisateur',
-
     'permission_updated_success' => 'Les permissions du rôle utilisateur ont été mises à jour avec succès !',
-
     'user_permission' => 'Permissions utilisateur',
     'users_breadcrumb' => 'Utilisateurs',
     'permission' => 'Permission',
@@ -232,7 +220,6 @@ return [
     'menu' => 'Menu',
     'select_role_required' => 'Veuillez sélectionner un rôle',
     'upload_error_log' => 'Journal des erreurs d’importation',
-
     'upload_log_list' => 'Liste des journaux d’importation',
     'module_name' => 'Nom du module',
     'upload_by' => 'Importé par',
@@ -242,7 +229,6 @@ return [
     'upload_log_view' => 'Voir le journal d’importation',
     'upload_log' => 'Journal d’importation',
     'admin_settings_updated' => 'Les paramètres administrateur ont été mis à jour avec succès !',
-
     'contractor_id_required' => 'L’ID du sous-traitant est requis.',
     'contractor_name_required' => 'Le nom du sous-traitant est requis.',
     'gender_required' => 'Veuillez sélectionner le sexe.',
@@ -324,7 +310,6 @@ return [
     'select_location_name' => 'Sélectionnez l’emplacement',
     'select_unit_name' => 'Sélectionnez l’unité',
     'select_department_name' => 'Sélectionnez le département',
-
     'contractor_edit' => 'Modifier le sous-traitant',
     'contractor_id_unique' => 'L’ID du sous-traitant doit être unique',
     'contractor_id_min_3_digits' => 'L’ID du sous-traitant doit comporter au moins 3 chiffres',
@@ -335,16 +320,13 @@ return [
     'delete_certificate_confirm' => 'Voulez-vous vraiment supprimer ce certificat ?',
     'certificate_deleted_success' => 'Certificat supprimé avec succès.',
     'unable_delete_certificate' => 'Impossible de supprimer le certificat.',
-
     'activate_deactivate_contractor' => 'Activer/Désactiver le sous-traitant',
     'activate_contractor' => 'Activer le sous-traitant',
     'deactivate_contractor' => 'Désactiver le sous-traitant',
     'do_you_want_activate_contractor' => 'Voulez-vous activer ce sous-traitant ?',
     'do_you_want_deactivate_contractor' => 'Voulez-vous désactiver ce sous-traitant ?',
     'contractor_activation_failed' => 'Échec de l’activation du sous-traitant.',
-
     'contractor_management_pdf' => 'PDF de gestion des sous-traitants',
-
     'contractor_view' => 'Voir le sous-traitant',
     'view_pdf' => 'Voir le PDF',
     'new_contractor_added_subject' => 'Un nouveau sous-traitant a été ajouté. Les détails sont les suivants :',

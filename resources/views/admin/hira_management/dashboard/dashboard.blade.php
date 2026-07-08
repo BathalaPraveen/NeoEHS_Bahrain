@@ -359,11 +359,13 @@
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     hiraMonthwisechart = new ApexCharts(
                         document.querySelector("#hiraMonthwise"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -371,15 +373,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Hira_Monthwise",
-                                            headerCategory: "Month",
-                                            headerValue: "Hira Count"
+                                            filename: "{{ __('hira.hira_monthwise_file') }}",
+                                            headerCategory: "{{ __('hira.month') }}",
+                                            headerValue: "{{ __('hira.hira_count') }}"
                                         },
                                         svg: {
-                                            filename: "Hira_Monthwise"
+                                            filename: "{{ __('hira.hira_monthwise_file') }}"
                                         },
                                         png: {
-                                            filename: "Hira_Monthwise"
+                                            filename: "{{ __('hira.hira_monthwise_file') }}"
                                         }
                                     }
                                 },
@@ -387,11 +389,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                          let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -406,9 +407,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -416,6 +417,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -484,7 +486,15 @@
                         );
                         return;
                     }
-                    let labels = data.map(item => item.status);
+                    let hiraStatusLabels = {
+                        'Waiting to perform HIRA': "{{ __('hira.waiting_to_perform_hira') }}",
+                        'Waiting for Reviewer Approval': "{{ __('hira.waiting_for_reviewer_approval') }}",
+                        'Reviewer Approved': "{{ __('hira.reviewer_approved') }}",
+                        'HIRA Completed': "{{ __('hira.hira_completed') }}",
+                        'Reviewer Rejected': "{{ __('hira.reviewer_rejected') }}",
+                        'HIRA Rejected': "{{ __('hira.hira_rejected') }}"
+                    };
+                    let labels = data.map(item => hiraStatusLabels[item.status] || item.status);
                     let values = data.map(item => Number(item.count));
                     let container = document.querySelector("#hiraStatus");
                     if (!container) {
@@ -495,6 +505,7 @@
                         chart: {
                             type: 'pie',
                             height: 300,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -502,15 +513,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Hira_Status",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('hira.hira_status_file') }}",
+                                        headerCategory: "{{ __('hira.status') }}",
+                                        headerValue: "{{ __('hira.count') }}"
                                     },
                                     svg: {
-                                        filename: "Hira_Status"
+                                        filename: "{{ __('hira.hira_status_file') }}"
                                     },
                                     png: {
-                                        filename: "Hira_Status"
+                                        filename: "{{ __('hira.hira_status_file') }}"
                                     }
                                 }
                             },
@@ -519,12 +530,12 @@
                                     let selectedStatus =
                                         chartContext.w.globals.labels[config.dataPointIndex];
                                     let statusMap = {
-                                        'Waiting to perform HIRA': 1,
-                                        'Waiting for Reviewer Approval': 2,
-                                        'Reviewer Approved': 3,
-                                        'HIRA Completed': 4,
-                                        'Reviewer Rejected': -3,
-                                        'HIRA Rejected': -4,
+                                        "{{ __('hira.waiting_to_perform_hira') }}": 1,
+                                        "{{ __('hira.waiting_for_reviewer_approval') }}": 2,
+                                        "{{ __('hira.reviewer_approved') }}": 3,
+                                        "{{ __('hira.hira_completed') }}": 4,
+                                        "{{ __('hira.reviewer_rejected') }}": -3,
+                                        "{{ __('hira.hira_rejected') }}": -4,
                                     };
                                     let hira_status = statusMap[selectedStatus];
                                     if (hira_status === undefined) return;
@@ -611,6 +622,7 @@
                         chart: {
                             type: 'pie',
                             height: 300,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -618,15 +630,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Hira_Likelihood",
-                                        headerCategory: "Hira_Likelihood",
-                                        headerValue: "Count"
+                                        filename: "{{ __('hira.hira_likelihood_file') }}",
+                                        headerCategory: "{{ __('hira.likelihood') }}",
+                                        headerValue: "{{ __('hira.count') }}"
                                     },
                                     svg: {
-                                        filename: "Hira_Likelihood"
+                                        filename: "{{ __('hira.hira_likelihood_file') }}"
                                     },
                                     png: {
-                                        filename: "Hira_Likelihood"
+                                        filename: "{{ __('hira.hira_likelihood_file') }}"
                                     }
                                 }
                             },
@@ -725,6 +737,7 @@
                         chart: {
                             type: 'pie',
                             height: 300,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -732,15 +745,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Hira_Severity",
-                                        headerCategory: "Hira_Severity",
-                                        headerValue: "Count"
+                                        filename: "{{ __('hira.hira_severity_file') }}",
+                                        headerCategory: "{{ __('hira.severity') }}",
+                                        headerValue: "{{ __('hira.count') }}"
                                     },
                                     svg: {
-                                        filename: "Hira_Severity"
+                                        filename: "{{ __('hira.hira_severity_file') }}"
                                     },
                                     png: {
-                                        filename: "Hira_Severity"
+                                        filename: "{{ __('hira.hira_severity_file') }}"
                                     }
                                 }
                             },
@@ -827,7 +840,12 @@
                     end_date
                 },
                 success: function(response) {
-                    let xaxis = response.xaxis || [];
+                    let riskLabels = {
+                        'Low': "{{ __('hira.low') }}",
+                        'Moderate': "{{ __('hira.moderate') }}",
+                        'High': "{{ __('hira.high') }}"
+                    };
+                    let xaxis = (response.xaxis || []).map(label => riskLabels[label] || label);
                     let series = response.series || [];
                     // ✅ No data check
                     let hasAny = series.some(s => (s.data || []).some(v => Number(v) > 0));
@@ -842,10 +860,12 @@
                         console.error("Chart container not found");
                         return;
                     }
+                    let adjusted = rtlAdjust(xaxis, series);
                     riskMatrixChart = new ApexCharts(container, {
                         chart: {
                             type: 'heatmap',
                             height: 420,
+                            ...getApexLocaleConfig(),
                             // ✅ events MUST be here
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -855,7 +875,7 @@
                                         (config.w && config.w.globals && config.w.globals
                                             .seriesNames && config.w.globals.seriesNames[config
                                                 .seriesIndex]) ||
-                                        (series && series[config.seriesIndex] && series[config
+                                        (adjusted.series && adjusted.series[config.seriesIndex] && adjusted.series[config
                                             .seriesIndex].name) || "";
                                     const riskType =
                                         (config.w && config.w.globals && config.w.globals
@@ -863,13 +883,13 @@
                                                 config.dataPointIndex]) ||
                                         (config.w && config.w.globals && config.w.globals.labels &&
                                             config.w.globals.labels[config.dataPointIndex]) ||
-                                        (xaxis && xaxis[config.dataPointIndex]) || "";
+                                        (adjusted.categories && adjusted.categories[config.dataPointIndex]) || "";
                                     if (!riskType|| !likelihoodLabel) return;
                                     const riskMap = {
-                                        "Low": 1,
-                                        "Moderate": 2,
-                                        "High": 3
-                                        };
+                                        "{{ __('hira.low') }}": 1,
+                                        "{{ __('hira.moderate') }}": 2,
+                                        "{{ __('hira.high') }}": 3
+                                    };
                                     const risktypeValue = riskMap[riskType] || "";
                                     let params = new URLSearchParams({
                                         risk_status: risktypeValue,
@@ -893,13 +913,13 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Risk_Assessment_Matrix"
+                                        filename: "{{ __('hira.risk_assessment_matrix_file') }}"
                                     },
                                     svg: {
-                                        filename: "Risk_Assessment_Matrix"
+                                        filename: "{{ __('hira.risk_assessment_matrix_file') }}"
                                     },
                                     png: {
-                                        filename: "Risk_Assessment_Matrix"
+                                        filename: "{{ __('hira.risk_assessment_matrix_file') }}"
                                     }
                                 }
                             }
@@ -919,7 +939,7 @@
                             }
                         },
                         xaxis: {
-                            categories: xaxis,
+                            categories: adjusted.categories,
                             position: 'top',
                             labels: {
                                 show: true,
@@ -930,7 +950,7 @@
                                 }
                             }
                         },
-                        series: series,
+                        series: adjusted.series,
                         plotOptions: {
                             heatmap: {
                                 shadeIntensity: 0.5,
@@ -1015,11 +1035,13 @@
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     atarMonthChart = new ApexCharts(
                         document.querySelector("#atarmonthwise"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -1027,15 +1049,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "HIRA_ATAR_Monthwise",
-                                            headerCategory: "Month",
-                                            headerValue: "ATAR Count"
+                                            filename: "{{ __('hira.hira_atar_monthwise_file') }}",
+                                            headerCategory: "{{ __('hira.month') }}",
+                                            headerValue: "{{ __('hira.atar_count') }}"
                                         },
                                         svg: {
-                                            filename: "HIRA_ATAR_Monthwise"
+                                            filename: "{{ __('hira.hira_atar_monthwise_file') }}"
                                         },
                                         png: {
-                                            filename: "HIRA_ATAR_Monthwise"
+                                            filename: "{{ __('hira.hira_atar_monthwise_file') }}"
                                         }
                                     }
                                 },
@@ -1043,11 +1065,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location_id: location_id,
                                             unit_id: unit_id,
@@ -1062,9 +1083,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -1072,6 +1093,7 @@
                             },
                            yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -1139,7 +1161,17 @@
                         );
                         return;
                     }
-                    let labels = data.map(item => item.status);
+                    let atarStatusLabels = {
+                        'Pending': "{{ __('hira.pending') }}",
+                        'Irrelevant': "{{ __('hira.irrelevant') }}",
+                        'Approved & Closed': "{{ __('hira.approved_closed') }}",
+                        'CA Pending': "{{ __('hira.ca_pending') }}",
+                        'Waiting For Approval': "{{ __('hira.waiting_for_approval') }}",
+                        'Rejected': "{{ __('hira.rejected') }}",
+                        'Overdue': "{{ __('hira.overdue') }}",
+                        'Closed': "{{ __('hira.closed') }}"
+                    };
+                    let labels = data.map(item => atarStatusLabels[item.status] || item.status);
                     let values = data.map(item => Number(item.count));
                     let container = document.querySelector("#atarStatus");
                     if (!container) {
@@ -1150,6 +1182,7 @@
                         chart: {
                             type: 'pie',
                             height: 300,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1157,15 +1190,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "ATAR_Status",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('hira.atar_status_file') }}",
+                                        headerCategory: "{{ __('hira.status') }}",
+                                        headerValue: "{{ __('hira.count') }}"
                                     },
                                     svg: {
-                                        filename: "ATAR_Status"
+                                        filename: "{{ __('hira.atar_status_file') }}"
                                     },
                                     png: {
-                                        filename: "ATAR_Status"
+                                        filename: "{{ __('hira.atar_status_file') }}"
                                     }
                                 }
                             },
@@ -1175,14 +1208,14 @@
                                         chartContext.w.globals.labels[config.dataPointIndex];
                                     // ✅ Correct ATAR status mapping
                                     let statusMap = {
-                                        'Pending': 1,
-                                        'Irrelevant': 2,
-                                        'Approved & Closed': 3,
-                                        'CA Pending': 4,
-                                        'Waiting For Approval': 5,
-                                        'Rejected': 7,
-                                        'Overdue': 8,
-                                        'Closed': 9,
+                                        "{{ __('hira.pending') }}": 1,
+                                        "{{ __('hira.irrelevant') }}": 2,
+                                        "{{ __('hira.approved_closed') }}": 3,
+                                        "{{ __('hira.ca_pending') }}": 4,
+                                        "{{ __('hira.waiting_for_approval') }}": 5,
+                                        "{{ __('hira.rejected') }}": 7,
+                                        "{{ __('hira.overdue') }}": 8,
+                                        "{{ __('hira.closed') }}": 9,
                                     };
                                     let atar_status = statusMap[selectedStatus];
                                     if (!atar_status) return;

@@ -108,4 +108,19 @@ return [
     'emg_updated_by' => ':user telah mengemas kini Amaran Kecemasan pada :date dan Tarikh & Masa Laporan: :datetime',
     'emg_mail_created' => 'Amaran Kecemasan baharu telah dicipta. Butirannya adalah seperti berikut:',
     'emg_mail_updated' => 'Amaran Kecemasan telah dikemas kini. Butirannya adalah seperti berikut:',
+        // Emergency Month Report
+    'emergency_month_csv_file' => 'Laporan Kecemasan Berdasarkan Bulan',
+    'emergency_month_svg_file' => 'Laporan Kecemasan Berdasarkan Bulan',
+    'emergency_month_png_file' => 'Laporan Kecemasan Berdasarkan Bulan',
+    // Emergency Type Pie Report
+    'emergency_type_csv_file' => 'Laporan Kecemasan Berdasarkan Jenis',
+    'emergency_type_svg_file' => 'Laporan Kecemasan Berdasarkan Jenis',
+    'emergency_type_png_file' => 'Laporan Kecemasan Berdasarkan Jenis',
+    // Emergency Type Month Report
+    'emergency_type_month_csv_file' => 'Laporan Jenis Kecemasan Berdasarkan Bulan',
+    'emergency_type_month_svg_file' => 'Laporan Jenis Kecemasan Berdasarkan Bulan',
+    'emergency_type_month_png_file' => 'Laporan Jenis Kecemasan Berdasarkan Bulan',
+    // Tooltip
+    'emergency' => 'Kecemasan',
+    'emergencies' => 'Kecemasan',
 ];

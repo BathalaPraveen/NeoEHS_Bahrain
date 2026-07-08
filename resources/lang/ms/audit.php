@@ -256,4 +256,57 @@ return [
     'audit_plant_head_rejected_subject' => 'Pelan Audit telah ditolak oleh Ketua Loji. Butiran adalah seperti berikut:',
     'audit_plan_updated_subject' => 'Pelan Audit telah dikemas kini dan sedang menunggu kelulusan Ketua Jabatan. Butiran adalah seperti berikut:',
     'audit_rescheduled_subject' => 'Pelan Audit telah dijadualkan semula. Butiran adalah seperti berikut:',
+    // Audit Plan Month Chart
+    'audit_plan_month_csv_file' => 'Laporan Pelan Audit Berdasarkan Bulan',
+    'audit_plan_month_svg_file' => 'Laporan Pelan Audit Berdasarkan Bulan',
+    'audit_plan_month_png_file' => 'Laporan Pelan Audit Berdasarkan Bulan',
+    'audit_plan_count' => 'Bilangan Pelan Audit',
+    // Audit Plan Status Pie Chart
+    'audit_plan_status_csv_file' => 'Status Keseluruhan Audit',
+    'audit_plan_status_svg_file' => 'Status Keseluruhan Audit',
+    'audit_plan_status_png_file' => 'Status Keseluruhan Audit',
+    // Audit Report Month Chart
+    'audit_report_month_csv_file' => 'Laporan Audit Berdasarkan Bulan',
+    'audit_report_month_svg_file' => 'Laporan Audit Berdasarkan Bulan',
+    'audit_report_month_png_file' => 'Laporan Audit Berdasarkan Bulan',
+    'audit_report_count' => 'Bilangan Laporan Audit',
+    // Audit Report Status Pie Chart
+    'audit_report_status_csv_file' => 'Laporan Audit Berdasarkan Status',
+    'audit_report_status_svg_file' => 'Laporan Audit Berdasarkan Status',
+    'audit_report_status_png_file' => 'Laporan Audit Berdasarkan Status',
+    // ATAR Month Chart
+    'atar_month_csv_file' => 'Laporan ATAR Berdasarkan Bulan',
+    'atar_month_svg_file' => 'Laporan ATAR Berdasarkan Bulan',
+    'atar_month_png_file' => 'Laporan ATAR Berdasarkan Bulan',
+    'atar_count' => 'Bilangan ATAR',
+    // ATAR Status Pie Chart
+    'atar_status_csv_file' => 'Status ATAR',
+    'atar_status_svg_file' => 'Status ATAR',
+    'atar_status_png_file' => 'Status ATAR',
+    // Tooltip
+    'audit_reports' => 'Laporan Audit',
+    // Audit Report Status
+    'waiting_for_audit_plan_approval' => 'Menunggu Kelulusan Pelan Audit',
+    'audit_plan_rejected' => 'Pelan Audit Ditolak',
+    'auditor_approval_request_reschedule' => 'Kelulusan Juruaudit / Permintaan Penjadualan Semula',
+    'waiting_for_reschedule' => 'Menunggu Penjadualan Semula',
+    'waiting_for_reschedule_approval' => 'Menunggu Kelulusan Penjadualan Semula',
+    'waiting_for_audit_report' => 'Menunggu Laporan Audit',
+    'audit_report_drafted' => 'Draf Laporan Audit',
+    'waiting_for_department_head_approval' => 'Menunggu Kelulusan Ketua Jabatan',
+    'waiting_for_plant_head_approval' => 'Menunggu Kelulusan Ketua Loji',
+    'department_head_approval_rejected' => 'Kelulusan Ketua Jabatan Ditolak',
+    'audit_report_completed' => 'Laporan Audit Selesai',
+    'plant_head_approval_rejected' => 'Kelulusan Ketua Loji Ditolak',
+    // ATAR Status
+    'ca_pending' => 'CA Belum Selesai',
+    'ca_closed' => 'CA Ditutup',
+    'ca_rejected' => 'CA Ditolak',
+    'month' => 'Bulan',
+    'count' => 'Bilangan',
+    'drafted' => 'Draf',
+    'waiting_for_approval' => 'Menunggu Kelulusan',
+    'approved' => 'Diluluskan',
+    'rejected' => 'Ditolak',
+    'overdue' => 'Lewat Tempoh',
 ];

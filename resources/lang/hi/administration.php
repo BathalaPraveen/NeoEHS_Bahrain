@@ -1,5 +1,4 @@
 <?php
-
 return [
     //Role
     'role' => 'भूमिका',
@@ -16,7 +15,6 @@ return [
     'role_import' => 'भूमिका आयात',
     'role_file' => 'भूमिका फ़ाइल',
     'role_delete_msg' => 'क्या आप इस भूमिका को हटाना चाहते हैं?',
-
     //Employee
     'employee' => 'कर्मचारी',
     'emp_manag' => 'कर्मचारी प्रबंधन',
@@ -79,11 +77,9 @@ return [
     'deactivated' => 'निष्क्रिय',
     'emp_name_string' => 'कर्मचारी का नाम एक स्ट्रिंग होना चाहिए',
     'emp_delete_succ' => 'कर्मचारी सफलतापूर्वक हटाया गया',
-
     //Notification
     'notification' => 'सूचना',
     'notification_list' => 'सूचना सूची',
-
     'administration' => 'प्रशासन',
     'oper_mang' => 'संचालन प्रबंधन',
     'complist' => 'कंपनी सूची',
@@ -104,7 +100,6 @@ return [
     'comp' => 'कंपनी',
     'compdetails' => 'कंपनी विवरण',
     'compdeleted_success' => 'कंपनी सफलतापूर्वक हटाई गई',
-
     'unitname_req' => 'यूनिट का नाम आवश्यक है',
     'unit_deletemsg' => 'यूनिट सफलतापूर्वक हटाई गई',
     'unit_details' => 'यूनिट विवरण',
@@ -126,10 +121,8 @@ return [
     'loc_delete_msg' => 'स्थान सफलतापूर्वक हटाया गया',
     'loc_upload_succ' => 'स्थान सफलतापूर्वक अपलोड किया गया',
     'loc_upload_fail' => 'स्थान अपलोड विफल रहा',
-
     'ckdes_min' => 'कम से कम 5 अक्षर आवश्यक हैं',
     'ckdes_max' => 'अधिकतम 600 अक्षरों की अनुमति है',
-
     'designation' => 'पदनाम',
     'desig_list' => 'पदनाम सूची',
     'desig_add' => 'पदनाम जोड़ें',
@@ -201,7 +194,6 @@ return [
     'project_upl_succ' => 'परियोजना सफलतापूर्वक अपलोड की गई',
     'project_upl_fail' => 'परियोजना अपलोड विफल रहा',
     'project_delete_succ' => 'परियोजना सफलतापूर्वक हटाई गई',
-
     'access_control' => 'प्रवेश नियंत्रण',
     'user_role_add' => 'उपयोगकर्ता भूमिका जोड़ें',
     'user_role_edit' => 'उपयोगकर्ता भूमिका संपादित करें',
@@ -210,7 +202,6 @@ return [
     'role_id' => 'भूमिका आईडी',
     'inactivate_btn' => 'निष्क्रिय करें',
     'activate_btn' => 'सक्रिय करें',
-
     'role_id_required' => 'कृपया उपयोगकर्ता भूमिका आईडी दर्ज करें',
     'role_name_required' => 'कृपया उपयोगकर्ता भूमिका का नाम दर्ज करें',
     'role_added_success' => 'उपयोगकर्ता भूमिका सफलतापूर्वक जोड़ी गई!',
@@ -218,13 +209,10 @@ return [
     'role_status_changed' => 'उपयोगकर्ता भूमिका की स्थिति बदल दी गई',
     'role_deleted_success' => 'उपयोगकर्ता भूमिका सफलतापूर्वक हटाई गई',
     'role_details_pdf' => 'उपयोगकर्ता भूमिका विवरण',
-
     'user_role_pdf' => 'उपयोगकर्ता भूमिका PDF',
     'user_role_view_title' => 'उपयोगकर्ता भूमिका देखें',
     'user_role_view_heading' => 'उपयोगकर्ता भूमिका विवरण',
-
     'permission_updated_success' => 'उपयोगकर्ता भूमिका की अनुमतियाँ सफलतापूर्वक अपडेट की गईं!',
-
     'user_permission' => 'उपयोगकर्ता अनुमति',
     'users_breadcrumb' => 'उपयोगकर्ता',
     'permission' => 'अनुमति',
@@ -232,7 +220,6 @@ return [
     'menu' => 'मेनू',
     'select_role_required' => 'कृपया भूमिका चुनें',
     'upload_error_log' => 'अपलोड त्रुटि लॉग',
-
     'upload_log_list' => 'अपलोड लॉग सूची',
     'module_name' => 'मॉड्यूल नाम',
     'upload_by' => 'अपलोड किया गया द्वारा',
@@ -242,7 +229,6 @@ return [
     'upload_log_view' => 'अपलोड लॉग देखें',
     'upload_log' => 'अपलोड लॉग',
     'admin_settings_updated' => 'एडमिन सेटिंग्स सफलतापूर्वक अपडेट की गईं!',
-
     'contractor_id_required' => 'ठेकेदार आईडी आवश्यक है।',
     'contractor_name_required' => 'ठेकेदार का नाम आवश्यक है।',
     'gender_required' => 'कृपया लिंग चुनें।',
@@ -324,7 +310,6 @@ return [
     'select_location_name' => 'स्थान का नाम चुनें',
     'select_unit_name' => 'यूनिट का नाम चुनें',
     'select_department_name' => 'विभाग का नाम चुनें',
-
     'contractor_edit' => 'ठेकेदार संपादित करें',
     'contractor_id_unique' => 'ठेकेदार आईडी अद्वितीय होनी चाहिए',
     'contractor_id_min_3_digits' => 'ठेकेदार आईडी कम से कम 3 अंकों की होनी चाहिए',
@@ -335,18 +320,14 @@ return [
     'delete_certificate_confirm' => 'क्या आप वास्तव में इस प्रमाणपत्र को हटाना चाहते हैं?',
     'certificate_deleted_success' => 'प्रमाणपत्र सफलतापूर्वक हटा दिया गया।',
     'unable_delete_certificate' => 'प्रमाणपत्र हटाने में असमर्थ।',
-
     'activate_deactivate_contractor' => 'ठेकेदार सक्रिय/निष्क्रिय करें',
     'activate_contractor' => 'ठेकेदार सक्रिय करें',
     'deactivate_contractor' => 'ठेकेदार निष्क्रिय करें',
     'do_you_want_activate_contractor' => 'क्या आप ठेकेदार को सक्रिय करना चाहते हैं?',
     'do_you_want_deactivate_contractor' => 'क्या आप ठेकेदार को निष्क्रिय करना चाहते हैं?',
     'contractor_activation_failed' => 'ठेकेदार सक्रियण विफल रहा।',
-
     'contractor_management_pdf' => 'ठेकेदार प्रबंधन PDF',
-
     'contractor_view' => 'ठेकेदार विवरण देखें',
     'view_pdf' => 'PDF देखें',
     'new_contractor_added_subject' => 'नया ठेकेदार जोड़ा गया है, विवरण निम्नानुसार हैं:',
-
 ];
