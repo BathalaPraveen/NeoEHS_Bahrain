@@ -324,3 +324,16 @@ function getApexLocaleConfig() {
     };
 }
 
+function prepareMonthChartData(formattedData) {
+    let categories = translateMonths(formattedData.categories);
+    let series = formattedData.series;
+    let months = formattedData.months || [];
+
+    if (window.isRtl) {
+        categories = [...categories].reverse();
+        series = series.map(s => ({ ...s, data: [...s.data].reverse() }));
+        months = [...months].reverse();
+    }
+
+    return { categories, series, months };
+}
