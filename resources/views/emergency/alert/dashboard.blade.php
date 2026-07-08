@@ -7,17 +7,14 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
 
         }
-
         .countclass {
             font-size: 30px;
             /* color: black; */
@@ -298,6 +295,7 @@
                         chart: {
                             type: 'bar',
                             height: 320,
+                             ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -305,15 +303,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "{{ __('emergency.emg_report_file') }}",
-                                        headerCategory: "{{ __('common.status') }}",
-                                        headerValue: "{{ __('common.count') }}"
+                                        filename: "{{ __('emergency.emergency_month_csv_file') }}",
+                                        headerCategory: "{{ __('common.month') }}",
+                                        headerValue: "{{ __('common.total') }}"
                                     },
                                     svg: {
-                                        filename: "{{ __('emergency.emg_report_file') }}"
+                                        filename: "{{ __('emergency.emergency_month_svg_file') }}"
                                     },
                                     png: {
-                                        filename: "{{ __('emergency.emg_report_file') }}"
+                                        filename: "{{ __('emergency.emergency_month_png_file') }}"
                                     }
                                 }
                             },
@@ -340,7 +338,10 @@
                         },
                         series: formattedData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                                categories: translateMonths(formattedData.categories)
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -357,7 +358,9 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + " Emergency"
+                                formatter: function(val) {
+                                    return val + " {{ __('emergency.emergency') }}";
+                                }
                             }
                         }
                     });
@@ -403,6 +406,7 @@
                         chart: {
                             type: 'pie',
                             height: 300,
+                             ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -410,15 +414,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Emergency_Disaster_Type",
+                                        filename: "{{ __('emergency.emergency_type_csv_file') }}",
                                         headerCategory: "{{ __('common.status') }}",
-                                        headerValue: "{{ __('common.count') }}"
+                                        headerValue: "{{ __('common.total') }}"
                                     },
                                     svg: {
-                                        filename: "Emergency_Disaster_Type"
+                                        filename: "{{ __('emergency.emergency_type_svg_file') }}"
                                     },
                                     png: {
-                                        filename: "Emergency_Disaster_Type"
+                                        filename: "{{ __('emergency.emergency_type_png_file') }}"
                                     }
                                 }
                             },
@@ -448,7 +452,9 @@
                         colors: ['#3498db', '#f1c40f', '#2ecc71', '#e74c3c'],
                         tooltip: {
                             y: {
-                                formatter: val => val + " Emergency"
+                                formatter: function(val) {
+                                    return val + " {{ __('emergency.emergency') }}";
+                                }
                             }
                         }
                     });
@@ -493,9 +499,23 @@
                         chart: {
                             type: 'bar',
                             height: 420,
+                             ...getApexLocaleConfig(),
                             stacked: true,
                             toolbar: {
-                                show: true
+                                show: true,
+                                export: {
+                                    csv: {
+                                        filename: "{{ __('emergency.emergency_type_month_csv_file') }}",
+                                        headerCategory: "{{ __('common.month') }}",
+                                        headerValue: "{{ __('common.total') }}"
+                                    },
+                                    svg: {
+                                        filename: "{{ __('emergency.emergency_type_month_svg_file') }}"
+                                    },
+                                    png: {
+                                        filename: "{{ __('emergency.emergency_type_month_png_file') }}"
+                                    }
+                                }
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
@@ -532,8 +552,12 @@
                             }
                         },
                         series: response.series,
+
                         xaxis: {
-                            categories: response.months
+                                categories: translateMonths(response.months)
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -555,7 +579,9 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + " Emergencies"
+                                formatter: function(val) {
+                                    return val + " {{ __('emergency.emergencies') }}";
+                                }
                             }
                         }
                     });
@@ -585,7 +611,7 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert("{{ __('common.error_fetch_locations') }}");
                     }
                 });
             } else {
@@ -637,7 +663,7 @@
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        alert("{{ __('common.error_fetch_department') }}");
                     },
                 });
             } else {
