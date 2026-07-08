@@ -71,7 +71,7 @@ class DepartmentController extends Controller
                         ->make(true);
                     return $datatables;
                 } catch (Exception $ex) {
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -117,11 +117,11 @@ class DepartmentController extends Controller
                 'department_name' => 'required',
             ];
             $messages = [
-                'department_id.required' => 'Please enter Department ID',
-                'company_id.required' => 'Please Select Company ',
-                'location_id.required' => 'Please Select Location ',
-                'unit_id.required' => 'Please Select Unit',
-                'department_name.required' => 'Please Enter Department Name',
+                'department_id.required' => __('administration.deptid_req'),
+                'company_id.required' => __('administration.compname_req'),
+                'location_id.required' => __('administration.location_name_req'),
+                'unit_id.required' => __('administration.unitname_req'),
+                'department_name.required' =>__('administration.deptname_req')
 
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -130,14 +130,14 @@ class DepartmentController extends Controller
             }
             try {
                 $this->department->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('department/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('department/list'));
         }
     }
@@ -174,22 +174,22 @@ class DepartmentController extends Controller
                 'department_name' => 'required',
             ];
             $messages = [
-                'department_id.required' => 'Please enter Department ID',
-                'company_id.required' => 'Please Select Company ',
-                'location_id.required' => 'Please Select Location ',
-                'unit_id.required' => 'Please Select Unit',
-                'department_name.required' => 'Please Enter Department Name',
+                'department_id.required' => __('administration.deptid_req'),
+                'company_id.required' => __('administration.compname_req'),
+                'location_id.required' => __('administration.location_name_req'),
+                'unit_id.required' => __('administration.unitname_req'),
+                'department_name.required' => __('administration.deptname_req')
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->department->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('department/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('department/list'));
         }
     }
@@ -199,10 +199,10 @@ class DepartmentController extends Controller
         try {
             $id = decryptId($request->id);
             $this->department->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Department deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.deptdelete_msg')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -212,15 +212,15 @@ class DepartmentController extends Controller
         try {
             $allData = $this->department->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Department Id',
-                'Company Name',
-                'Location Name',
-                'Unit Name',
-                'Department Name',
+                __("common.dept_id"),
+                __("common.company_name"),
+                __("common.loc_name"),
+                __("common.unit_name"),
+                __("common.dept_name"),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -236,7 +236,7 @@ class DepartmentController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Department Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('common.dept').'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -251,36 +251,40 @@ class DepartmentController extends Controller
         try {
             $allData = $this->department->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Department Id',
-                'Company Name',
-                'Location Name',
-                'Unit Name',
-                'Department Name',
+                __("common.dept_id"),
+                __("common.company_name"),
+                __("common.loc_name"),
+                __("common.unit_name"),
+                __("common.dept_name"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Department Details",
+                'pagetitle' => __('administration.dept_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.master.department.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Department Master.pdf";
+            $filename = __('common.dept').".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -299,7 +303,7 @@ class DepartmentController extends Controller
                 'department_upload' => 'required',
             ];
             $messages = [
-                'department_upload.required' => 'Please upload a file',
+                'department_upload.required' => "{{ __('common.please_upload_file) }}",
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -339,11 +343,11 @@ class DepartmentController extends Controller
             }
             $insert_data['log_id'] = $insert_id;
             $insert_data['Uploded_by'] = Auth::user()->toArray();
-            Session::flash('success', __('Department uploaded sucessfully'));
+            Session::flash('success', __('administration.dept_upld_succ'));
             return redirect(admin_url('department/list'));
         } catch (Exception $ex) {
             // dd($ex);
-            Session::flash('error', __('Department upload failed'));
+            Session::flash('error', __('administration.dept_upld_fail'));
             return redirect(admin_url('department/list'));
         }
     }

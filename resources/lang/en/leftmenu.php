@@ -16,7 +16,7 @@ return [
     'master' => 'Master',
     'employee_list' => 'List Employee',
     'designation' => 'Designation',
-    'contractor_management' => 'Contractor\nManagement',
+    'contractor_management' => 'Contractor Management',
     'contractor_list' => 'List Contractor',
     'contractor_add' => 'Add Contractor',
     'observation' => 'Observation',

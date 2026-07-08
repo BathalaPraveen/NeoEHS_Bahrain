@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'User Role view')
+@section('title', __('administration.user_role_view_title'))
 @section('pageurl', admin_url('administration/role/list'))
 
 @section('style')
@@ -24,11 +24,11 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item " aria-current="page">Administrator</li>
-
-                        <li class="breadcrumb-item"><a href="{{ admin_url('admininistration/role/list') }}"
-                                class="">User Role</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">User Role view</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.oper_mang') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.access_control') }}</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('administration/role/list') }}">{{ __('common.user_role_list') }}</a> </li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('administration.user_role_view_title') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -47,19 +47,19 @@
                             <div class="d-lg-flex align-items-center gap-3">
 
                                 <div class="position-relative">
-                                    <h5 class="card-title">User Role View</h5>
+                                    <h5 class="card-title">{{ __('administration.user_role_view_heading') }}</h5>
                                 </div>
                                 <div class="ms-auto">
 
-                                    <a href="{{ admin_url('administration/role/list') }}" data-bs-toggle="tooltip" title="Back"
+                                    <a href="{{ admin_url('administration/role/list') }}" data-bs-toggle="tooltip" title="{{ __('common.back') }}"
                                         class="btn btn-primary">
-                                        Back
+                                        {{ __('common.back') }}
                                     </a>
                                 </div>
                             </div>
                             <hr />
                             <div class="card-header card-header-inner">
-                                <h5>User Role Details</h5>
+                                <h5>{{ __('administration.role_details_pdf') }}</h5>
                             </div>
 
                             <div class="p-4 border rounded">
@@ -67,12 +67,11 @@
 
 
                                     <div class="col-md-4 form-input">
-                                        <label for="designation_id" class="form-label font-weight-bold">User Role ID</label>
+                                        <label for="designation_id" class="form-label font-weight-bold">{{ __('administration.user_role_id_label') }}</label>
                                         <div>{{ $role->role_id }}</div>
                                     </div>
                                     <div class="col-md-4 form-input">
-                                        <label for="designation_name" class="form-label font-weight-bold">User Role
-                                            Name</label>
+                                        <label for="designation_name" class="form-label font-weight-bold">{{ __('administration.user_role_name_label') }}</label>
                                         <div>{{ $role->role_name }}</div>
                                     </div>
 

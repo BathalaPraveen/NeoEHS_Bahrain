@@ -64,11 +64,11 @@ class ContractorController extends Controller
                         })
                          ->addColumn('status', function ($row) {
                             if ($row->status == 1) {
-                                $text = "<span style='color:black;background-color:orange;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>Pending</span>";
+                                $text = "<span style='color:black;background-color:orange;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>" . __('common.pending') . "</span>";
                             } else if ($row->status == 2) {
-                                $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Activated<span>";
+                                $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >" . __('administration.activated') . "<span>";
                             } else if ($row->status == 3) {
-                                $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >De-Activated<span>";
+                                $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >" . __('administration.deactivated') . "<span>";
                             }
 
                             return $text;
@@ -76,16 +76,16 @@ class ContractorController extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                                $btn = '<a href="' . admin_url('contractor/view/' . encryptId($row->id)) . '"   class="" title="View"><i class="fa-solid fa-eye"></i></a> ';
+                                $btn = '<a href="' . admin_url('contractor/view/' . encryptId($row->id)) . '"   class="" title="' . __('common.view') . '"><i class="fa-solid fa-eye"></i></a> ';
                             }
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('contractor/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('contractor/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                               $btn .= '<a href="' . admin_url('contractor/list/' . encryptId($row->id)) . '" class="emplStatus">
                                         <i class="fa-solid fa-user-check" style="color:green;"></i>
                                         </a>';
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->user_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->user_id) . '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                                 return $btn;
                             }
 
@@ -98,7 +98,7 @@ class ContractorController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -168,34 +168,34 @@ class ContractorController extends Controller
                 'competency_certi.*' => 'mimes:jpg,jpeg,png,pdf|max:2048',
             ];
             $messages = [
-                'cont_id.required' => 'Contractor ID is required.',
-                'cont_name.required' => 'Contractor name is required.',
-                'cont_gender.required' => 'Please select the gender.',
-                'cont_dob.required' => 'Please provide the date of birth.',
-                'cont_email_id.required' => 'Email ID is required.',
-                'cont_phone_no.required' => 'Phone number is required.',
-                'cont_phone_no.digits_between' => 'Phone number must be between 10 and 15 digits.',
-                'cont_special.required' => 'Specialization is required.',
-                'cont_designation.required' => 'Designation is required.',
-                'cont_id_type.required' => 'ID type is required.',
-                'cont_id_number.required' => 'ID number is required.',
-                'cont_address.required' => 'Address is required.',
-                'cont_city.required' => 'City is required.',
-                'cont_country.required' => 'Country is required.',
-                'cont_postal_code.required' => 'Postal code is required.',
-                'cont_nationality.required' => 'Nationality is required.',
-                'cont_company.required' => 'Company is required.',
-                'cont_location.required' => 'Location is required.',
-                'cont_unit.required' => 'Unit is required.',
-                'cont_dept.required' => 'Department is required.',
-                'cert_name.required' => 'Competency Certificate Name is required.',
-                'cert_start_date.required' => 'Start Date is required.',
-                'cert_end_date.required' => 'End Date is required.',
-                'cert_end_date.after_or_equal' => 'End Date must be on or after the Start Date.',
-                'cert_status.required' => 'Please select the status.',
-                'competency_certi.required' => 'Please upload at least one competency certificate.',
-                'competency_certi.*.mimes' => 'Only JPG, JPEG, PNG, and PDF files are allowed.',
-                'competency_certi.*.max' => 'Each file must not exceed 2MB.',
+                'cont_id.required' => __('administration.contractor_id_required'),
+                'cont_name.required' => __('administration.contractor_name_required'),
+                'cont_gender.required' => __('administration.gender_required'),
+                'cont_dob.required' => __('administration.dob_required'),
+                'cont_email_id.required' => __('administration.email_id_required'),
+                'cont_phone_no.required' => __('administration.phone_required'),
+                'cont_phone_no.digits_between' => __('administration.phone_digits_required'),
+                'cont_special.required' => __('administration.specialization_required'),
+                'cont_designation.required' => __('administration.designation_required'),
+                'cont_id_type.required' => __('administration.id_type_required'),
+                'cont_id_number.required' => __('administration.id_number_required'),
+                'cont_address.required' => __('administration.address_required'),
+                'cont_city.required' => __('administration.city_required'),
+                'cont_country.required' => __('administration.country_required'),
+                'cont_postal_code.required' => __('administration.postal_code_required'),
+                'cont_nationality.required' => __('administration.nationality_required'),
+                'cont_company.required' => __('administration.company_required'),
+                'cont_location.required' => __('administration.location_required'),
+                'cont_unit.required' => __('administration.unit_required'),
+                'cont_dept.required' => __('administration.department_required'),
+                'cert_name.required' => __('administration.cert_name_required'),
+                'cert_start_date.required' => __('administration.cert_start_date_required'),
+                'cert_end_date.required' => __('administration.cert_end_date_required'),
+                'cert_end_date.after_or_equal' => __('administration.cert_end_date_after'),
+                'cert_status.required' => __('administration.cert_status_required'),
+                'competency_certi.required' => __('administration.competency_certi_required'),
+                'competency_certi.*.mimes' => __('administration.competency_certi_mimes'),
+                'competency_certi.*.max' => __('administration.competency_certi_max'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -252,7 +252,7 @@ class ContractorController extends Controller
                 Mail::to($officer_email)->queue(new ContractorEmail($details));
                 // Notification
                 $notfid = $details['id'];
-                $message = 'New Contractor has been created';
+                $message = __('administration.new_contractor_notification');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 2,
@@ -260,7 +260,7 @@ class ContractorController extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['created_by']) . ' has created a New Contractor on ' . displaydateformat($details['created_at']),
+                        'message' => getUsername($details['created_by']) . ' ' . __('administration.user_created_contractor_on') . ' ' . displaydateformat($details['created_at']),
                         'icon' => $img,
                         'module' => 2,
                         'style' => 'font-size: 1rem;'
@@ -273,15 +273,15 @@ class ContractorController extends Controller
                 if (!$file && !$file2) {
                     throw new Exception("No competency certificate files uploaded.");
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('contractor/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('contractor/list'));
         }
     }
@@ -354,26 +354,26 @@ class ContractorController extends Controller
                 'cont_dept' => 'required|string|max:255',
             ];
             $messages = [
-                'cont_id.required' => 'Contractor ID is required.',
-                'cont_name.required' => 'Contractor name is required.',
-                'cont_gender.required' => 'Please select the gender.',
-                'cont_dob.required' => 'Please provide the date of birth.',
-                'cont_email_id.required' => 'Email ID is required.',
-                'cont_phone_no.required' => 'Phone number is required.',
-                'cont_phone_no.digits_between' => 'Phone number must be between 10 and 15 digits.',
-                'cont_special.required' => 'Specialization is required.',
-                'cont_designation.required' => 'Designation is required.',
-                'cont_id_type.required' => 'ID type is required.',
-                'cont_id_number.required' => 'ID number is required.',
-                'cont_address.required' => 'Address is required.',
-                'cont_city.required' => 'City is required.',
-                'cont_country.required' => 'Country is required.',
-                'cont_postal_code.required' => 'Postal code is required.',
-                'cont_nationality.required' => 'Nationality is required.',
-                'cont_company.required' => 'Company is required.',
-                'cont_location.required' => 'Location is required.',
-                'cont_unit.required' => 'Unit is required.',
-                'cont_dept.required' => 'Department is required.',
+                'cont_id.required' => __('administration.contractor_id_required'),
+                'cont_name.required' => __('administration.contractor_name_required'),
+                'cont_gender.required' => __('administration.gender_required'),
+                'cont_dob.required' => __('administration.dob_required'),
+                'cont_email_id.required' => __('administration.email_id_required'),
+                'cont_phone_no.required' => __('administration.phone_required'),
+                'cont_phone_no.digits_between' => __('administration.phone_digits_required'),
+                'cont_special.required' => __('administration.specialization_required'),
+                'cont_designation.required' => __('administration.designation_required'),
+                'cont_id_type.required' => __('administration.id_type_required'),
+                'cont_id_number.required' => __('administration.id_number_required'),
+                'cont_address.required' => __('administration.address_required'),
+                'cont_city.required' => __('administration.city_required'),
+                'cont_country.required' => __('administration.country_required'),
+                'cont_postal_code.required' => __('administration.postal_code_required'),
+                'cont_nationality.required' => __('administration.nationality_required'),
+                'cont_company.required' => __('administration.company_required'),
+                'cont_location.required' => __('administration.location_required'),
+                'cont_unit.required' => __('administration.unit_required'),
+                'cont_dept.required' => __('administration.department_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -428,12 +428,12 @@ class ContractorController extends Controller
             //         $this->competency->deleteonerecord($id); // Call the delete function for each ID
             //     }
             // }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('contractor/list'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('contractor/list'));
         }
     }
@@ -461,12 +461,12 @@ class ContractorController extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->competency->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('administration.contractor_deleted_success')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('administration.contractor_not_found')], 404);
             }
         } catch (\Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('common.error_occurred_try_later')], 500);
         }
     }
    public function deleteall(Request $request)
@@ -477,9 +477,9 @@ class ContractorController extends Controller
             $this->User->ContractorDeActivate($Contractor->user_id);
             $this->contractor->deleteallrecord($id);
             $this->competency->deleteallrecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.contractor_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -487,7 +487,7 @@ class ContractorController extends Controller
         try {
             $allData = $this->contractor->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found_alt'));
             }
             $header = [
                 __("common.sno"),
@@ -511,12 +511,12 @@ class ContractorController extends Controller
                 $export[] =  getLocationname($data->cont_location);
                 $export[] =  getUnitname($data->cont_unit);
                 $export[] =  getDepartment($data->cont_dept);
-                $export[] = $data->status == 1 ? 'Pending' : ($data->status == 2 ? 'Active' : ($data->status == 3 ? 'De-Active' : 'Unknown'));
+                $export[] = $data->status == 1 ? __('common.pending') : ($data->status == 2 ? __('common.active') : ($data->status == 3 ? __('common.deactive') : __('common.unknown')));
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Contractor.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('administration.contractor_label') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -531,12 +531,12 @@ class ContractorController extends Controller
         try {
             $allData = $this->contractor->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found_alt'));
             }
             $header = [
                 __("common.sno"),
-                'Contractor Id',
-                'Contractor Name',
+                __("common.contract_id"),
+                __("common.contract_name"),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
@@ -547,7 +547,7 @@ class ContractorController extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Contractor Details",
+                'pagetitle' => __('administration.contractor_details'),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -563,7 +563,7 @@ class ContractorController extends Controller
             $view = view('contractor.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Contractor Data.pdf";
+            $filename = __('administration.contractor_data') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -597,10 +597,10 @@ class ContractorController extends Controller
             $Registration_email = getUseremail([$details['user_id']]);
             Mail::to($Registration_email)
                 ->queue(new ContractorActivationEmail($details));
-            return response()->json(['status' => 'success', 'msg' => 'Contractor Activated'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.contractor_activated')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -610,10 +610,10 @@ class ContractorController extends Controller
         try {
             $this->contractor->ContractorDeActivate($id);
             $this->User->ContractorDeActivate($id);
-            return response()->json(['status' => 'success', 'msg' => 'Contractor De-Activated'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.contractor_deactivated')], 200);
         } catch (Exception $ex) {
             dd( $ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -627,8 +627,8 @@ class ContractorController extends Controller
                 'confirm_password' => 'required',
             ];
             $messages = [
-                'password.required' => 'Please Enter Password',
-                'confirm_password.required' => 'Please Enter Confirm Password',
+                'password.required' => __('administration.enter_password_required'),
+                'confirm_password.required' => __('administration.enter_confirm_password_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -636,15 +636,15 @@ class ContractorController extends Controller
             }
             try {
                 $newUser = $this->User->contractorpasswordupdate($id);
-                Session::flash('success', 'Your data has been Upadated successfully!');
+                Session::flash('success', __('administration.password_updated_typo'));
                 return redirect(admin_url('contractor/list'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('contractor/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('contractor/list'));
         }
     }

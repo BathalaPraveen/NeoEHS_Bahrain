@@ -71,7 +71,7 @@ class UnitController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
 
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -113,10 +113,10 @@ class UnitController extends Controller
                 'unit_name' => 'required',
             ];
             $messages = [
-                'unit_id.required' => 'Please enter Unit ID',
-                'location_id.required' => 'Please Select Location ',
-                'company_id.required' => 'Please Select Company ',
-                'unit_name.required' => 'Please Enter Unit Name',
+                'unit_id.required' => __('administration.unitid_req'),
+                'location_id.required' =>__('administration.location_name_req'),
+                'company_id.required' =>__('administration.compname_req'),
+                'unit_name.required' =>__('administration.unitname_req')
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -124,14 +124,14 @@ class UnitController extends Controller
             }
             try {
                 $this->unit->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success',__('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',  __('common.something_went_wrong'));
             }
             return redirect(admin_url('unit/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',  __('common.something_went_wrong'));
             return redirect(admin_url('unit/list'));
         }
     }
@@ -165,22 +165,21 @@ class UnitController extends Controller
                 'unit_name' => 'required',
             ];
             $messages = [
-                'unit_id.required' => 'Please enter Unit ID',
-                'location_id.required' => 'Please Select Location ',
-                'company_id.required' => 'Please Select Company ',
-                'unit_name.required' => 'Please Enter Unit Name',
-
+                'unit_id.required' =>  __('administration.unitid_req'),
+                'location_id.required' =>__('administration.location_name_req'),
+                'company_id.required' => __('administration.compname_req'),
+                'unit_name.required' => __('administration.unitname_req')
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->unit->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('unit/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('unit/list'));
         }
     }
@@ -190,10 +189,10 @@ class UnitController extends Controller
         try {
             $id = decryptId($request->id);
             $this->unit->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Unit deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.unit_deletemsg')], 200);
         } catch (Exception $ex) {
             report($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -201,14 +200,14 @@ class UnitController extends Controller
         try {
             $allData = $this->unit->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Unit Id',
-                'Company',
-                'Location',
-                'Unit Name',
+                __("common.unit_id"),
+                __("common.company_name"),
+                __("common.loc_name"),
+                __("common.unit_name"),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -224,7 +223,7 @@ class UnitController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Unit Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('common.unit').'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -240,36 +239,40 @@ class UnitController extends Controller
         try {
             $allData = $this->unit->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error',__('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Unit Id',
-                'Company',
-                'Location',
-                'Unit Name',
+                __("common.unit_id"),
+                __("common.company_name"),
+                __("common.loc_name"),
+                __("common.unit_name"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Unit Details",
+                'pagetitle' => __("administration.unit_details"),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.master.unit.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
 
-            $filename = "Unit Master.pdf";
+            $filename =__('common.unit'). ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -288,7 +291,7 @@ class UnitController extends Controller
                 'unit_upload' => 'required',
             ];
             $messages = [
-                'unit_upload.required' => 'Please upload a file',
+                'unit_upload.required' =>  "{{ __('common.please_upload_file) }}",
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -329,10 +332,10 @@ class UnitController extends Controller
 
             $insert_data['log_id'] = $insert_id;
             $insert_data['Uploded_by'] = Auth::user()->toArray();
-            Session::flash('success', __('Unit uploaded sucessfully'));
+            Session::flash('success', __('administration.unit_upld_succ'));
             return redirect(admin_url('unit/list'));
         } catch (Exception $ex) {
-            Session::flash('error', __('Unit upload failed'));
+            Session::flash('error', __('administration.unit_upld_fail'));
             return redirect(admin_url('unit/list'));
         }
     }

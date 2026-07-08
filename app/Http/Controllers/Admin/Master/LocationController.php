@@ -70,7 +70,7 @@ class LocationController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' =>__('common.tryafter')], 406);
                 }
             }
         }
@@ -104,14 +104,12 @@ class LocationController extends Controller
     {
         try {
             $rules = [
-                'location_id' => 'required',
                 'company_id' => 'required',
                 'location_name' => 'required',
             ];
             $messages = [
-                'location_id.required' => 'Please enter Location ID',
-                'company_id.required' => 'Please enter Company Name',
-                'location_name.required' => 'Please enter Location Name',
+                'company_id.required' => __('administration.ent_compname'),
+                'location_name.required' => __('administration.location_name_req'),
 
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -120,14 +118,14 @@ class LocationController extends Controller
             }
             try {
                 $this->location->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success',__('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('location/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('location/list'));
         }
     }
@@ -152,14 +150,12 @@ class LocationController extends Controller
         try {
             $id = decryptId($request->id);
             $rules = [
-                'location_id' => 'required',
                 'company_id' => 'required',
                 'location_name' => 'required',
             ];
             $messages = [
-                'location_id.required' => 'Please enter Location ID',
-                'company_id.required' => 'Please enter Company Name',
-                'location_name.required' => 'Please enter Location Name',
+                'company_id.required' =>  __('administration.ent_compname'),
+                'location_name.required' =>  __('administration.location_name_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -170,7 +166,7 @@ class LocationController extends Controller
             return redirect(admin_url('location/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('location/list'));
         }
     }
@@ -180,10 +176,10 @@ class LocationController extends Controller
         try {
             $id = decryptId($request->id);
             $this->location->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Location deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.loc_delete_msg')], 200);
         } catch (Exception $ex) {
             report($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -191,13 +187,13 @@ class LocationController extends Controller
         try {
             $allData = $this->location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Location ID',
-                'Company Name',
-                'Location Name',
+                __("common.loc_id"),
+                __("common.company_name"),
+                __("common.loc_name"),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -212,7 +208,7 @@ class LocationController extends Controller
 
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Location Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('common.loc').'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -226,34 +222,38 @@ class LocationController extends Controller
         try {
             $allData = $this->location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error',__('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Location ID',
-                'Company Name',
-                'Location Name',
+                __("common.loc_id"),
+                __("common.company_name"),
+                __("common.loc_name"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Location Details",
+                'pagetitle' => "{{ __('administration.loc_details) }}",
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.master.location.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Location Master.pdf";
+            $filename = __('common.loc').".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -292,7 +292,7 @@ class LocationController extends Controller
                 'location_upload' => 'required',
             ];
             $messages = [
-                'location_upload.required' => 'Please upload a file',
+                'location_upload.required' => "{{ __('common.please_upload_file) }}",
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -332,10 +332,10 @@ class LocationController extends Controller
             }
             $insert_data['log_id'] = $insert_id;
             $insert_data['Uploded_by'] = Auth::user()->toArray();
-            Session::flash('success', __('Location uploaded sucessfully'));
+            Session::flash('success', __('administration.loc_upload_succ'));
             return redirect(admin_url('location/list'));
         } catch (Exception $ex) {
-            Session::flash('error', __('Location upload failed'));
+            Session::flash('error', __('administration.loc_upload_fail'));
             return redirect(admin_url('location/list'));
         }
     }

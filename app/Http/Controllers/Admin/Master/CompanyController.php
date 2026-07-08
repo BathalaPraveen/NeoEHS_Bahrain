@@ -75,7 +75,7 @@ class CompanyController extends Controller
                         ->make(true);
                     return $datatables;
                 } catch (Exception $ex) {
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -103,14 +103,12 @@ class CompanyController extends Controller
     {
         try {
             $rules = [
-                'company_id' => 'required',
                 'company_name' => 'required',
                 'short_name' => 'required',
             ];
             $messages = [
-                'company_id.required' => 'Please enter Company ID',
-                'company_name.required' => 'Please enter Company Name',
-                'short_name.required' => 'Please enter Short Name',
+                'company_name.required' =>__('administration.ent_compname'),
+                'short_name.required' => __('administration.ent_shortname'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -118,14 +116,14 @@ class CompanyController extends Controller
             }
             try {
                 $company = $this->company->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',__('common.something_went_wrong'));
             }
             return redirect(admin_url('company/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('company/list'));
         }
     }
@@ -148,26 +146,23 @@ class CompanyController extends Controller
         try {
             $id = decryptId($request->id);
             $rules = [
-                'company_id' => 'required',
                 'company_name' => 'required',
                 'short_name' => 'required',
             ];
             $messages = [
-                'company_id.required' => 'Please enter Company ID',
-                'company_name.required' => 'Please enter Company Name',
-                'short_name.required' => 'Please enter Short Name',
-
+                'company_name.required' =>__('administration.ent_compname'),
+                'short_name.required' => __('administration.ent_shortname'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->company->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('company/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('company/list'));
         }
     }
@@ -195,10 +190,10 @@ class CompanyController extends Controller
         try {
             $id = decryptId($request->id);
             $this->company->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Company deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.compdeleted_success')], 200);
         } catch (Exception $ex) {
 
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function Import(Request $request)
@@ -214,7 +209,7 @@ class CompanyController extends Controller
                 'company_upload' => 'required',
             ];
             $messages = [
-                'company_upload.required' => 'Please upload a file',
+                'company_upload.required' => "{{ __('common.please_upload_file) }}",
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -256,11 +251,11 @@ class CompanyController extends Controller
             }
             $insert_data['log_id'] = $insert_id;
             $insert_data['Uploded_by'] = Auth::user()->toArray();
-            Session::flash('success', __('Company uploaded sucessfully'));
+            Session::flash('success', __('administration.comp_upld_succ'));
             return redirect(admin_url('company/list'));
         } catch (Exception $ex) {
             // dd($ex);
-            Session::flash('error', __('Company upload failed'));
+            Session::flash('error', __('administration.comp_upld_fail'));
             return redirect(admin_url('company/list'));
         }
     }
@@ -269,13 +264,13 @@ class CompanyController extends Controller
         try {
             $allData = $this->company->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Company ID',
-                'Company Name',
-                'Short Name',
+                __("common.company_id"),
+                __("common.company_name"),
+                __("common.short_name"),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -289,7 +284,7 @@ class CompanyController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Company Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('administration.comp').'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -304,33 +299,38 @@ class CompanyController extends Controller
         try {
             $allData = $this->company->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error',  __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Company ID',
-                'Company Name',
-                'Short Name',
+                __("common.company_id"),
+                __("common.company_name"),
+                __("common.short_name"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Company Details",
+                'pagetitle' =>__("administration.compdetails"),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.master.company.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Company Master.pdf";
+            $filename = __('administration.comp').".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
 

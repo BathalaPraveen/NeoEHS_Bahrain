@@ -48,10 +48,10 @@ class ProjectController extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                            $btn .= '<a href="' . admin_url('project/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('project/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                            $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -63,8 +63,7 @@ class ProjectController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -91,7 +90,7 @@ class ProjectController extends Controller
                 'project_upload' => 'required',
             ];
             $messages = [
-                'project_upload.required' => 'Please upload a file',
+                'project_upload.required' => "{{ __('common.please_upload_file) }}",
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -131,11 +130,11 @@ class ProjectController extends Controller
             }
             $insert_data['log_id'] = $insert_id;
             $insert_data['Uploded_by'] = Auth::user()->toArray();
-            Session::flash('success', __('Project uploaded sucessfully'));
+            Session::flash('success', __('administration.project_upl_succ'));
             return redirect(admin_url('project/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', __('Project upload failed'));
+            Session::flash('error', __('administration.project_upl_fail'));
             return redirect(admin_url('project/list'));
         }
     }
@@ -157,8 +156,8 @@ class ProjectController extends Controller
                 'project_name' => 'required',
             ];
             $messages = [
-                'project_id.required' => 'Please enter Project ID',
-                'project_name.required' => 'Please enter Project Name',
+                'project_id.required' => __('administration.enter_projectid'),
+                'project_name.required' => __('administration.enter_projectname')
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -166,16 +165,16 @@ class ProjectController extends Controller
             }
             try {
                 $project = $this->Project->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 //   dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('project/list'));
         } catch (Exception $ex) {
 
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('project/list'));
         }
     }
@@ -202,19 +201,19 @@ class ProjectController extends Controller
                 'project_name' => 'required',
             ];
             $messages = [
-                'project_id.required' => 'Please enter Project ID',
-                'project_name.required' => 'Please enter Project Name',
+                'project_id.required' => __('administration.enter_projectid'),
+                'project_name.required' => __('administration.enter_projectname')
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->Project->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('project/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('project/list'));
         }
     }
@@ -240,24 +239,23 @@ class ProjectController extends Controller
         try {
             $id = decryptId($request->id);
             $this->Project->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Project deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.project_delete_succ')], 200);
         } catch (Exception $ex) {
 
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
     {
         try {
-            // dd("dkjn");
             $allData = $this->Project->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Project ID',
-                'Project Name',
+                __("common.project_id"),
+                __("common.proj_name"),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -270,7 +268,7 @@ class ProjectController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Project Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('administration.project') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -285,32 +283,37 @@ class ProjectController extends Controller
         try {
             $allData = $this->Project->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error',  __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Project ID',
-                'Project Name',
+                __("common.project_id"),
+                __("common.proj_name"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Project Details",
+                'pagetitle' => __('administration.project_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+           $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.master.project.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Project Master.pdf";
+            $filename = __('administration.project') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
