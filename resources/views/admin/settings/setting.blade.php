@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Settings')
+@section('title', __('administration.settings'))
 @section('pageurl', url('settings'))
 
 @push('style')
@@ -34,14 +34,14 @@
                                     <i class="bx bx-home-alt"></i>
                                 </a>
                             </li>
-                            <li class="breadcrumb-item">Settings</li>
+                            <li class="breadcrumb-item">{{ __('administration.settings') }}</li>
                             <li class="breadcrumb-item active" aria-current="page">
-                                Admin Settings
+                               {{__('administration.admin_settings')}}
                             </li>
                         </ol>
                     </nav>
                     <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#add">
-                        <i class="bx bx-shield-quarter me-1"></i> 2FA Settings
+                        <i class="bx bx-shield-quarter me-1"></i> {{ __('administration.2fa_settings') }}
                     </button>
                 </div>
             </div>
@@ -51,7 +51,7 @@
                         <div class="modal-header bg-primary text-white">
                             <h5 class="modal-title">
                                 <i class="bx bx-shield-quarter me-2"></i>
-                                Two Factor Authentication Settings
+                                {{__('administration.2fa_authsetting')}}
                             </h5>
                             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                         </div>
@@ -60,14 +60,14 @@
                                 @csrf
                                 <div class="mb-3">
                                     <label class="form-label fw-bold mb-3">
-                                        Enable Two Factor Authentication
+                                       {{__('administration.enable_two_factor_auth')}}
                                     </label>
                                     <div class="d-flex gap-4">
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="two_factor" id="enable2fa"
                                                 value="1" {{ $tfa == 1 ? 'checked' : '' }}>
                                             <label class="form-check-label text-success fw-bold" for="enable2fa">
-                                                Enable
+                                               {{__('administration.enable')}}
                                             </label>
                                         </div>
                                         <div class="form-check">
@@ -75,14 +75,14 @@
                                                 value="0" {{ $tfa == 0 ? 'checked' : '' }}>
 
                                             <label class="form-check-label text-danger fw-bold" for="disable2fa">
-                                                Disable
+                                                {{ __('administration.disable') }}
                                             </label>
                                         </div>
 
                                     </div>
 
                                     <small class="text-muted mt-2 d-block">
-                                        When enabled, users must verify OTP during login.
+                                      {{__('administration.enable_otp_msg')}}
                                     </small>
                                 </div>
 
@@ -101,20 +101,20 @@
                 <div class="col-xl-12 mx-auto">
                     <div class="card custom-card">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="card-title mb-0">Slider Images Setting</h5>
+                            <h5 class="card-title mb-0">{{ __('administration.slider_img_set') }}</h5>
                             <a href="{{ admin_url('home') }}" class="btn btn-primary" data-bs-toggle="tooltip"
-                                title="Back">Back</a>
+                                title="Back">{{ __('common.back') }}</a>
                         </div>
 
                         <div class="card-body">
                             <ul class="nav nav-pills nav-fill mb-3" role="tablist">
                                 <li class="nav-item">
                                     <a class="nav-link active" data-bs-toggle="tab" href="#homepage-image"
-                                        role="tab">HomePage Images</a>
+                                        role="tab">{{ __('administration.homepage_img') }}</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link" data-bs-toggle="tab" href="#loginpage-image"
-                                        role="tab">LoginPage Images</a>
+                                        role="tab">{{ __('administration.loginpage_img') }}</a>
                                 </li>
 
                             </ul>
@@ -128,9 +128,8 @@
                                         <input type="hidden" name="id" value="1">
 
                                         <div class="d-flex justify-content-between mb-3">
-                                            <label class="form-label">Home Page Images</label>
-                                            <button type="button" class="btn btn-sm btn-primary addImage">Add
-                                                More</button>
+                                            <label class="form-label">{{ __('administration.homepage_img') }}</label>
+                                            <button type="button" class="btn btn-sm btn-primary addImage">{{__('common.add_more')}}</button>
                                         </div>
 
                                         <div class="row g-3 fileuploadrow">
@@ -152,17 +151,17 @@
                                                         <div class="d-flex mt-2">
                                                             @if ($upload->file_path)
                                                                 <button type="button"
-                                                                    class="btn btn-sm btn-danger me-2 deleteFilecheck">Remove</button>
+                                                                    class="btn btn-sm btn-danger me-2 deleteFilecheck">{{ __('common.remove') }}</button>
                                                             @endif
                                                             <div class="btn-file">
                                                                 <button type="button"
-                                                                    class="btn btn-sm btn-warning">Change</button>
+                                                                    class="btn btn-sm btn-warning">{{ __('administration.change') }}</button>
                                                                 <input type="file" name="photos[]"
                                                                     class="initialfilerequire" accept="image/*">
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <p class="small text-muted">Accepts only JPG, JPEG, PNG files</p>
+                                                    <p class="small text-muted">{{ __('administration.acceptimgs') }}</p>
                                                 </div>
                                             @endforeach
                                         </div>
@@ -170,8 +169,8 @@
                                         <div class="mt-4">
                                             <hr>
                                             <div class="d-flex justify-content-end gap-2">
-                                                <button type="reset" class="btn btn-danger">Reset</button>
-                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                                <button type="reset" class="btn btn-danger">{{ __('common.reset') }}</button>
+                                                <button type="submit" class="btn btn-primary">{{ __('common.submit') }}</button>
                                             </div>
                                         </div>
                                     </form>
@@ -185,9 +184,8 @@
                                         <input type="hidden" name="id" value="1">
 
                                         <div class="d-flex justify-content-between mb-3">
-                                            <label class="form-label">Login Page Images</label>
-                                            <button type="button" class="btn btn-sm btn-primary addImage">Add
-                                                More</button>
+                                            <label class="form-label">{{ __('administration.loginpage_img') }}</label>
+                                            <button type="button" class="btn btn-sm btn-primary addImage">{{__('common.add_more')}}</button>
                                         </div>
 
                                         <div class="row g-3 fileuploadrow">
@@ -210,17 +208,17 @@
                                                         <div class="d-flex mt-2">
                                                             @if ($upload->file_path)
                                                                 <button type="button"
-                                                                    class="btn btn-sm btn-danger me-2 deleteFilecheck">Remove</button>
+                                                                    class="btn btn-sm btn-danger me-2 deleteFilecheck">{{__('common.remove')}}</button>
                                                             @endif
                                                             <div class="btn-file">
                                                                 <button type="button"
-                                                                    class="btn btn-sm btn-warning">Change</button>
+                                                                    class="btn btn-sm btn-warning">{{ __('administration.change') }}</button>
                                                                 <input type="file" name="photos[]"
                                                                     class="initialfilerequire" accept="image/*">
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <p class="small text-muted">Accepts only JPG, JPEG, PNG files</p>
+                                                    <p class="small text-muted">{{ __('administration.acceptimgs') }}</p>
                                                 </div>
                                             @endforeach
                                         </div>
@@ -228,8 +226,8 @@
                                         <div class="mt-4">
                                             <hr>
                                             <div class="d-flex justify-content-end gap-2">
-                                                <button type="reset" class="btn btn-danger">Reset</button>
-                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                                <button type="reset" class="btn btn-danger">{{ __('common.reset') }}</button>
+                                                <button type="submit" class="btn btn-primary">{{ __('common.submit') }}</button>
                                             </div>
                                         </div>
                                     </form>
@@ -256,9 +254,9 @@
                         <button type="button" class="btn btn-sm btn-primary fileinput-new">Select Image</button>
                         <input type="file" name="photos[]" accept="image/*">
                     </div>
-                    <button type="button" class="btn btn-sm btn-danger deleteFile">Delete</button>
+                    <button type="button" class="btn btn-sm btn-danger deleteFile">{{ __('common.delete') }}</button>
                 </div>
-                <p class="upload-mini-txt small text-muted">Accepts only JPG, JPEG, PNG files</p>
+                <p class="upload-mini-txt small text-muted">{{ __('administration.acceptimgs') }}</p>
             </div>
         </div>`;
 
@@ -267,8 +265,8 @@
             if (count >= maxImages) {
                 Swal.fire({
                     icon: 'error',
-                    title: 'Limit Reached',
-                    text: 'You can upload a maximum of 5 images.'
+                    title: "{{ __('administration.limit_reached') }}",
+                    text: "{{ __('administration.max_img') }}"
                 });
             } else {
                 $(this).closest('.tab-pane').find('.fileuploadrow').append(uploadHtml);
@@ -284,21 +282,21 @@
             const parent = row.closest('.fileuploadrow');
             if (parent.find('.col-md-3').length > 1) {
                 Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'Do you really want to delete this image?',
+                    title: "{{ __('common.are_you_sure') }}",
+                    text: "{{ __('administration.doyou_delete_img') }}",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, delete it!',
+                    confirmButtonText: "{{ __('common.yes') }}",
                 }).then((result) => {
                     if (result.isConfirmed) {
                         row.remove();
-                        Swal.fire('Deleted!', 'The image has been removed.', 'success');
+                        Swal.fire('Deleted!', "{{ __('administration.img_removed') }}", 'success');
                     }
                 });
             } else {
-                Swal.fire('Error', 'At least one image is required.', 'info');
+                Swal.fire('Error', "{{ __('administration.atleastone_img') }}", 'info');
             }
         });
 
