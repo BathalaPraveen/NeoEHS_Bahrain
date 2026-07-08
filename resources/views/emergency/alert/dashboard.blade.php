@@ -13,19 +13,16 @@
         }
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
-
         }
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
-
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
-
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -37,7 +34,6 @@
             border-radius: 10px;
             font-size: 40px;
         }
-
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -117,14 +113,12 @@
                                                 class="form-control end_date dates">
                                         </div>
                                     </div>
-
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
                                             {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -210,23 +204,17 @@
             DisplayEmergencyMonthCount();
             EmergencyDisplayStatusCount();
             EmergencyTypeMonthReport();
-
         });
-
         function EmergencyDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('emergency/dashboard/EmergencyDisplayCardDashboard') }}";
-
             // Reset UI
-
             $('#emergency_pending_count').html(
-                '{{ __("common.cls_perc") }} <span class="text-success font-14">0.00</span>%'
+                '{{ __('common.cls_perc') }} <span class="text-success font-14">0.00</span>%'
             );
             $('#task_pending_count').html(
-                '{{ __("common.cls_perc") }} <span class="text-success font-14">0.00</span>%'
+                '{{ __('common.cls_perc') }} <span class="text-success font-14">0.00</span>%'
             );
-
             $.ajax({
                 type: 'get',
                 url: url,
@@ -241,27 +229,21 @@
                 cache: false,
                 success: function(response) {
                     console.log(response);
-
                     /* ---------------- emergency CARD ---------------- */
                     if (response.EmergencyStatus) {
                         let ps = response.EmergencyStatus;
-
                         let emergencyTotal = parseInt(ps.emergency_total) || 0;
-
                         $('#emergency_total').html(emergencyTotal);
                     }
-
                 },
                 error: function(xhr, status, error) {
                     console.error("Error fetching data: ", error);
                 }
             });
         }
-
         var emergencyMonthChart = null; // owns #emergencyMonth
         var emergencyTypeMonthChart = null; // owns #emergencyMonthReport
         var emergencyStatusChart = null; // owns #emergencyStatus
-
         function DisplayEmergencyMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('emergency/dashboard/EmergencyMonthCount') }}";
@@ -288,14 +270,15 @@
                             0)) {
                         $('#emergencyMonth').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
-                            );
+                        );
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     emergencyMonthChart = new ApexCharts(document.querySelector("#emergencyMonth"), {
                         chart: {
                             type: 'bar',
                             height: 320,
-                             ...getApexLocaleConfig(),
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -319,11 +302,10 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
-                                    if (!months[index] || count === 0) return;
+                                    let count = chartData.series[0].data[index];
+                                    if (!chartData.months[index] || count === 0) return;
                                     let params = new URLSearchParams({
-                                        dashboard_month: months[index],
+                                        dashboard_month: chartData.months[index],
                                         company: company_id,
                                         location: location_id,
                                         unit: unit_id,
@@ -336,9 +318,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                                categories: translateMonths(formattedData.categories)
+                            categories: chartData.categories,
                         },
                         yaxis: {
                             opposite: window.isRtl
@@ -368,11 +350,11 @@
                 },
                 error: function(xhr) {
                     $('#emergencyMonth').html(
-                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>");
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
+                    );
                 }
             });
         }
-
         function EmergencyDisplayStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('emergency/dashboard/EmergencyStatusCount') }}";
@@ -397,7 +379,7 @@
                     if (!response || !response.status_data || response.status_data.length === 0) {
                         $('#emergencyStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
-                            );
+                        );
                         return;
                     }
                     let labels = response.status_data.map(item => item.disaster_type);
@@ -406,7 +388,7 @@
                         chart: {
                             type: 'pie',
                             height: 300,
-                             ...getApexLocaleConfig(),
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -463,11 +445,10 @@
                 error: function() {
                     $('#emergencyStatus').html(
                         "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
-                        );
+                    );
                 }
             });
         }
-
         function EmergencyTypeMonthReport(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
             "", end_date = "") {
             var url = "{{ admin_url('emergency/dashboard/EmergencyTypeMonthReport') }}";
@@ -492,14 +473,19 @@
                     if (!response || !response.series || response.series.length === 0) {
                         $('#emergencyMonthReport').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
-                            );
+                        );
                         return;
                     }
+                    let chartData = prepareMonthChartData({
+                        categories: response.months,
+                        series: response.series,
+                        months: response.months
+                    });
                     emergencyTypeMonthChart = new ApexCharts(document.querySelector("#emergencyMonthReport"), {
                         chart: {
                             type: 'bar',
                             height: 420,
-                             ...getApexLocaleConfig(),
+                            ...getApexLocaleConfig(),
                             stacked: true,
                             toolbar: {
                                 show: true,
@@ -519,8 +505,8 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-                                    let selectedMonth = response.months[config.dataPointIndex];
-                                    let disaster_type_id = response.series[config.seriesIndex]
+                                    let selectedMonth = chartData.months[config.dataPointIndex];
+                                    let disaster_type_id = chartData.series[config.seriesIndex]
                                         .disaster_type_id;
                                     let monthMap = {
                                         January: 1,
@@ -551,10 +537,9 @@
                                 }
                             }
                         },
-                        series: response.series,
-
+                        series: chartData.series,
                         xaxis: {
-                                categories: translateMonths(response.months)
+                            categories: chartData.categories
                         },
                         yaxis: {
                             opposite: window.isRtl
@@ -590,11 +575,10 @@
                 error: function() {
                     $('#emergencyMonthReport').html(
                         "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.failed_load_data') }}</div>"
-                        );
+                    );
                 }
             });
         }
-
         $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -603,7 +587,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                        $('#location_id').empty().append(
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -627,7 +612,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                        $('#unit_id').empty().append(
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -671,7 +657,6 @@
                 $('#department_id').trigger('change');
             }
         });
-
         // filter dashboard
         function filterDashboard() {
             let company_id = $("#company_id").val();
@@ -685,33 +670,22 @@
             DisplayEmergencyMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             EmergencyDisplayStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             EmergencyTypeMonthReport(company_id, location_id, unit_id, department_id, start_date, end_date);
-
         }
-
-
         $('#formsearch').submit(function(e) {
             e.preventDefault();
             filterDashboard();
             searchApplied = true;
         });
-
         $(document).on('click', '#resetform', function() {
-
             $('#formsearch .select2').val(null).trigger('change');
-
             $('#formsearch .date-reset').val('').trigger('change');
-
             $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
             $('#start_date').val('');
             $('#end_date').val('');
-
-
             filterDashboard();
             searchApplied = false;
         });
-
         let searchApplied = false;
-
         function cardRedirectUrl(url) {
             let form = $('<form>', {
                 method: 'POST',
@@ -751,30 +725,24 @@
             $('body').append(form);
             form.submit();
         }
-
         $('.emergency_total').on('click', function() {
             cardRedirectUrl("{{ admin_url('emergency/alert') }}");
         });
-
         $(document).ready(function() {
             $('.start_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
-
                 $('.end_date').datepicker('setStartDate', e.date);
             });
-
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
-
                 $('.start_date').datepicker('setEndDate', e.date);
             });
-
         });
     </script>
 @endpush

@@ -1,19 +1,15 @@
 <?php
-
 return [
-
     /*
     |--------------------------------------------------------------------------
     | PTW (Permit to Work) Arabic Language File
     |--------------------------------------------------------------------------
     */
-
     // -------------------------------------------------------------------------
     // Page Titles & Section Headings
     // -------------------------------------------------------------------------
     'dashboard'                     => 'لوحة تحكم تصاريح العمل',
     'ptw'                           => 'تصريح العمل',
-
     // Category
     'category'                      => 'الفئة',
     'category_list'                 => 'قائمة الفئات',
@@ -23,7 +19,6 @@ return [
     'ptw_category_req'              => 'الفئة مطلوبة',
     'ptw_category_fir_req'          => 'يجب أن يبدأ الحرف الأول بحرف',
     'ptw_category_uniq_req'         => 'هذه الفئة موجودة بالفعل.',
-
     // Check Points
     'check_points'                  => 'نقاط الفحص',
     'check_points_list'             => 'قائمة نقاط الفحص',
@@ -36,7 +31,6 @@ return [
     'check_point_exists'            => 'نقطة الفحص هذه موجودة بالفعل لهذه الفئة',
     'duplicate_check_point'         => 'نقطة فحص مكررة في النموذج',
     'required_status_req'           => 'الحالة المطلوبة إلزامية',
-
     // HIRA
     'hira'                          => 'تحديد المخاطر وتقييمها (HIRA)',
     'hira_list'                     => 'قائمة HIRA',
@@ -48,7 +42,6 @@ return [
     'hira_updated_notification'     => 'تم تحديث HIRA، التفاصيل كما يلي',
     'hira_status_success'           => 'تم :status HIRA بنجاح!',
     'hira_master'                   => 'إدارة HIRA',
-
     // GWP
     'gwp'                           => 'تصريح العمل العام (GWP)',
     'gwp_list'                      => 'قائمة GWP - إجراءات التحكم بالمخاطر',
@@ -63,7 +56,6 @@ return [
     'hira_created_by'               => 'قام :user بإنشاء HIRA بتاريخ :date والتاريخ والوقت المُبلَّغ عنه :datetime',
     'hira_updated_by'               => 'قام :user بتحديث HIRA بتاريخ :date والتاريخ والوقت المُبلَّغ عنه :datetime',
     'hira_status_by'                => 'قام :user بـ :status HIRA بتاريخ ووقت :datetime',
-
     // HIWP
     'hiwp'                          => 'تصريح العمل بالارتفاعات (HIWP)',
     'hiwp_list'                     => 'قائمة HIWP - إجراءات التحكم بالمخاطر',
@@ -74,7 +66,6 @@ return [
     'hiwt_risk_control'             => 'HIWT - التحكم بالمخاطر',
     'hiwt_master'                   => 'إدارة HIWT',
     'hiwt_updated_success'          => 'تم تحديث HIWT بنجاح',
-
     // HWP
     'hwp_list'                      => 'قائمة HWP - إجراءات التحكم بالمخاطر',
     'add_hwp'                       => 'إضافة HWP – إجراءات التحكم بالمخاطر',
@@ -83,7 +74,6 @@ return [
     'hwp_master' => 'إدارة HWP',
     'hwp_risk_control' => 'HWP - التحكم بالمخاطر',
     'hwp_updated_success' => 'تم تحديث HWP بنجاح',
-
     // LWP
     'lwp'                           => 'تصريح العمل بالسوائل (LWP)',
     'lwp_list'                      => 'قائمة LWP - إجراءات التحكم بالمخاطر',
@@ -102,7 +92,6 @@ return [
     'safety_meeting_task_pdf'       => 'ملف PDF لتفاصيل مهام اجتماع السلامة',
     'ptw_hiwp'                      => 'تصريح العمل بالارتفاعات (HIWP)',
     'hiwp_risk_control'             => 'HIWP - إجراءات التحكم بالمخاطر',
-
     // General Permit
     'general_permit_list'           => 'قائمة التصريح العام',
     'add_general_permit'            => 'إضافة تصريح عمل عام',
@@ -128,7 +117,6 @@ return [
     'general_approver_rejected' => 'تم رفض معتمد التصريح العام',
     'general_final_closed' => 'قام المعتمد النهائي للتصريح العام بالإغلاق',
     'general_final_stopped' => 'قام المعتمد النهائي للتصريح العام بإيقاف التصريح',
-
     // Excavation Permit
     'excavation_permit_list'        => 'قائمة تصريح الحفر',
     'excavation_work_permit'        => 'تصريح عمل الحفر',
@@ -161,7 +149,6 @@ return [
     'قام :user بإغلاق تصريح حفر. تاريخ التصريح: :date وتاريخ ووقت الإغلاق: :datetime',
     'excavation_stopped_by' =>
     'قام :user بإيقاف تصريح حفر. تاريخ التصريح: :date وتاريخ ووقت الإيقاف: :datetime',
-
     // Height Permit
     'height_permit_list'            => 'قائمة تصريح العمل بالارتفاعات',
     'add_height_permit'             => 'إضافة تصريح عمل بالارتفاعات',
@@ -189,10 +176,8 @@ return [
     'height_approver_rejected_by' => 'قام :user برفض تصريح عمل بالارتفاعات. تاريخ التصريح: :date وتاريخ ووقت الرفض: :datetime',
     'height_closed_by' => 'قام :user بإغلاق تصريح عمل بالارتفاعات. تاريخ التصريح: :date وتاريخ ووقت الإغلاق: :datetime',
     'height_stopped_by' => 'قام :user بإيقاف تصريح عمل بالارتفاعات. تاريخ التصريح: :date وتاريخ ووقت الإيقاف: :datetime',
-
     'close_permit' => 'إغلاق التصريح',
     'stop_permit' => 'إيقاف التصريح',
-
     'permit_id' => 'رقم التصريح',
     'project' => 'المشروع',
     'applied_by' => 'مقدم الطلب',
@@ -201,7 +186,6 @@ return [
     'reviewed_datetime' => 'تاريخ ووقت المراجعة',
     'approved_by' => 'تمت الموافقة بواسطة',
     'approved_datetime' => 'تاريخ ووقت الموافقة',
-
     // Hot Permit
     'hot_permit_list'               => 'قائمة تصريح العمل الساخن',
     'add_hot_permit'                => 'إضافة تصريح عمل ساخن',
@@ -228,7 +212,6 @@ return [
     'hot_final_stopped' => 'قام المعتمد النهائي لتصريح العمل الساخن بإيقاف التصريح',
     'hot_closed_by' => 'قام :user بإغلاق تصريح عمل ساخن. تاريخ التصريح: :date وتاريخ ووقت الإغلاق: :datetime',
     'hot_stopped_by' => 'قام :user بإيقاف تصريح عمل ساخن. تاريخ التصريح: :date وتاريخ ووقت الإيقاف: :datetime',
-
     // Lifting Permit
     'lifting_permit_list'           => 'قائمة تصريح عمل الرفع',
     'lifting_permit'                => 'تصريح عمل الرفع',
@@ -255,7 +238,6 @@ return [
     'lifting_final_stopped' => 'قام المعتمد النهائي لتصريح عمل الرفع بإيقاف التصريح',
     'lifting_stopped_by' => 'قام :user بإيقاف تصريح عمل رفع. تاريخ التصريح: :date وتاريخ ووقت الإيقاف: :datetime',
     'lifting_permit_list_excel' => 'قائمة تصريح عمل الرفع',
-
     // Night Permit
     'night_permit_list'             => 'قائمة تصريح العمل الليلي',
     'add_night_permit'              => 'إضافة تصريح عمل ليلي',
@@ -281,13 +263,10 @@ return [
     'night_closed_by' => 'قام :user بإغلاق تصريح عمل ليلي. تاريخ التصريح: :date وتاريخ ووقت الإغلاق: :datetime',
     'night_final_stopped' => 'قام المعتمد النهائي لتصريح العمل الليلي بإيقاف التصريح',
     'night_stopped_by' => 'قام :user بإيقاف تصريح عمل ليلي. تاريخ التصريح: :date وتاريخ ووقت الإيقاف: :datetime',
-
     // GTW
     'gtw'                           => 'تصريح العمل العام (GTW)',
-
     // Safety Meeting
     'gwt_pdf_title'                 => 'ملف PDF لقائمة GWP',
-
     // -------------------------------------------------------------------------
     // View Page – Section Headings  (NEW)
     // -------------------------------------------------------------------------
@@ -304,7 +283,6 @@ return [
     'section_reviewer_approval'     => 'موافقة مراجع التصريح',
     'section_approver_approval'     => 'موافقة معتمد التصريح',
     'section_permit_closure'        => 'إغلاق التصريح',
-
     // -------------------------------------------------------------------------
     // View Page – Field Labels  (NEW)
     // -------------------------------------------------------------------------
@@ -324,7 +302,6 @@ return [
     'label_reopen_reason'           => 'سبب إعادة الفتح',
     'label_closed_reason'           => 'سبب الإغلاق',
     'label_stopped_reason'          => 'سبب الإيقاف',
-
     // -------------------------------------------------------------------------
     // View Page – Status Badges  (NEW)
     // -------------------------------------------------------------------------
@@ -333,7 +310,6 @@ return [
     'badge_reopened'                => 'أُعيد فتحه',
     'badge_close_permit'            => 'إغلاق التصريح',
     'badge_stop_permit'             => 'إيقاف التصريح',
-
     // -------------------------------------------------------------------------
     // View Page – Inline Messages  (NEW)
     // -------------------------------------------------------------------------
@@ -341,7 +317,6 @@ return [
     'no_documents_available'        => 'لا توجد مستندات متاحة',
     'breadcrumb_excavation_list'    => 'قائمة تصريح الحفر',
     'breadcrumb_view_excavation'    => 'عرض تصريح الحفر',
-
     // -------------------------------------------------------------------------
     // Breadcrumb Labels
     // -------------------------------------------------------------------------
@@ -357,7 +332,6 @@ return [
     'edit_lwp_breadcrumb'           => 'تعديل LWP',
     'add_hira_breadcrumb'           => 'إضافة Hira',
     'edit_hira_breadcrumb'          => 'تعديل Hira',
-
     // -------------------------------------------------------------------------
     // Form Labels
     // -------------------------------------------------------------------------
@@ -402,7 +376,6 @@ return [
     'label_risk_control_measures'   => 'إجراءات التحكم بالمخاطر',
     'label_work_activity'           => 'العمل / النشاط',
     'category_details' => 'تفاصيل الفئة',
-
     // -------------------------------------------------------------------------
     // Table Column Headers
     // -------------------------------------------------------------------------
@@ -426,7 +399,6 @@ return [
     'col_foreman_contractor'        => 'اسم المقاول / رئيس العمال',
     'col_skilled_workers'           => 'العمال المهرة',
     'col_unskilled_workers'         => 'العمال غير المهرة',
-    'col_hira_number'               => 'رقم HIRA',
     'col_yes_no_na'                 => 'نعم / لا / غير منطبق',
     'col_remarks'                   => 'ملاحظات',
     'col_evidence'                  => 'دليل',
@@ -434,7 +406,6 @@ return [
     'col_risk_control_measures'     => 'إجراءات التحكم بالمخاطر',
     'col_work_activity'             => 'العمل / النشاط',
     'col_image_document'            => 'صورة / مستند',
-
     // -------------------------------------------------------------------------
     // Placeholder Texts
     // -------------------------------------------------------------------------
@@ -451,7 +422,6 @@ return [
     'placeholder_approval_reason'   => 'أدخل سبب الموافقة / الرفض',
     'placeholder_contact_number'    => 'أدخل رقم الاتصال',
     'placeholder_vehicle_number'    => 'أدخل رقم المركبة',
-
     // -------------------------------------------------------------------------
     // Select / Dropdown Options
     // -------------------------------------------------------------------------
@@ -471,7 +441,6 @@ return [
     'select_permit_type'            => 'اختر نوع التصريح',
     'option_yes'                    => 'نعم',
     'option_no'                     => 'لا',
-
     // -------------------------------------------------------------------------
     // Buttons
     // -------------------------------------------------------------------------
@@ -492,14 +461,12 @@ return [
     'btn_close_permit'              => 'إغلاق التصريح',
     'btn_stop_permit'               => 'إيقاف التصريح',
     'btn_change'                    => 'تغيير',
-
     // -------------------------------------------------------------------------
     // Flash / Session Messages
     // -------------------------------------------------------------------------
     'permit_created'                => 'تم إنشاء التصريح بنجاح!',
     'permit_updated'                => 'تم تحديث التصريح بنجاح!',
     'something_went_wrong'          => 'حدث خطأ ما، يرجى المحاولة مرة أخرى بعد قليل!',
-
     // -------------------------------------------------------------------------
     // JSON / AJAX Response Messages
     // -------------------------------------------------------------------------
@@ -520,7 +487,6 @@ return [
     'hot_deleted'                   => 'تم حذف تصريح العمل الساخن بنجاح',
     'lifting_deleted'               => 'تم حذف تصريح عمل الرفع بنجاح',
     'night_deleted'                 => 'تم حذف تصريح العمل الليلي بنجاح',
-
     // -------------------------------------------------------------------------
     // Validation Messages
     // -------------------------------------------------------------------------
@@ -557,7 +523,6 @@ return [
     'val_unskilled_workers_required' => 'العمال غير المهرة مطلوبون',
     'val_foreman_required' => 'اسم رئيس العمال مطلوب',
     'val_valid_number' => 'أدخل رقمًا صحيحًا',
-
     // -------------------------------------------------------------------------
     // SweetAlert / JS Confirmation Messages
     // -------------------------------------------------------------------------
@@ -582,7 +547,6 @@ return [
     'swal_error_fetch_location'     => 'خطأ في جلب المواقع. يرجى المحاولة مرة أخرى.',
     'swal_error_fetch_unit'         => 'خطأ في جلب الوحدة. يرجى المحاولة مرة أخرى.',
     'at_least_one_check_point'      => 'مطلوبة نقطة فحص واحدة على الأقل!',
-
     // -------------------------------------------------------------------------
     // Dashboard
     // -------------------------------------------------------------------------
@@ -590,8 +554,6 @@ return [
     'closure_percentage'            => 'نسبة الإغلاق',
     'no_data_found'                 => 'لا توجد بيانات',
     'failed_to_load_data'           => 'فشل تحميل البيانات',
-
-    'val_risk_control_required'     => 'إجراءات التحكم بالمخاطر مطلوبة',
     'min_5_char'                    => 'الحد الأدنى المطلوب 5 أحرف',
     'val_required_status'           => 'اختر الحالة المطلوبة',
     'val_precaution_required'       => 'الاحتياط مطلوب',
@@ -633,18 +595,15 @@ return [
     'no_image'                      => 'لا توجد صورة',
     'valid_image_only'              => 'يرجى اختيار ملف صورة صالح',
     'val_min_one_equipment'         => 'مطلوبة معدة واحدة على الأقل',
-
     // -------------------------------------------------------------------------
     // Upload / file input labels
     // -------------------------------------------------------------------------
     'upload_attachment'             => 'تحميل مرفق',
     'btn_change_attachment'         => 'تغيير',
     'file_accept_note'              => 'يقبل فقط ملفات PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG',
-
     // -------------------------------------------------------------------------
     // Permit Email Subjects
     // -------------------------------------------------------------------------
-
     'excavation_approver_mail_approved' => 'تمت موافقة معتمد تصريح الحفر، التفاصيل كما يلي:',
     'excavation_approver_mail_rejected' => 'تم رفض معتمد تصريح الحفر، التفاصيل كما يلي:',
     'excavation_final_mail_closed' => 'قام المعتمد النهائي لتصريح الحفر بالإغلاق، التفاصيل كما يلي:',
@@ -697,4 +656,68 @@ return [
     'night_final_mail_stopped' => 'قام المعتمد النهائي لتصريح العمل الليلي بالإيقاف، التفاصيل كما يلي:',
     'night_approver_mail_approved' => 'تمت موافقة معتمد تصريح العمل الليلي، التفاصيل كما يلي:',
     'night_approver_mail_rejected' => 'تم رفض معتمد تصريح العمل الليلي، التفاصيل كما يلي:',
+    // Status Labels
+    'approver_approval_pending' => 'بانتظار موافقة المعتمد',
+    'drafted' => 'مسودة',
+    'permit_approved_by_approver' => 'تمت الموافقة على التصريح من قبل المعتمد',
+    'permit_closed' => 'تم إغلاق التصريح',
+    'permit_rejected_by_approver' => 'تم رفض التصريح من قبل المعتمد',
+    'permit_rejected_by_reviewer' => 'تم رفض التصريح من قبل المراجع',
+    'permit_reopen_stopped' => 'إعادة فتح / إيقاف التصريح',
+    'reopen_approver_not_approved' => 'إعادة الفتح - بانتظار موافقة المعتمد',
+    'reopen_reviewer_not_reviewed' => 'إعادة الفتح - لم تتم مراجعة المراجع',
+    'reviewer_pending' => 'بانتظار المراجعة',
+    // General Permit
+    'general_permit' => 'التصريح العام',
+    'general_permit_count' => 'عدد التصاريح العامة',
+    'general_permit_month_csv_file' => 'تقرير التصريح العام حسب الأشهر',
+    'general_permit_month_svg_file' => 'تقرير التصريح العام حسب الأشهر',
+    'general_permit_month_png_file' => 'تقرير التصريح العام حسب الأشهر',
+    'general_permit_status_csv_file' => 'تقرير حالة التصريح العام',
+    'general_permit_status_svg_file' => 'تقرير حالة التصريح العام',
+    'general_permit_status_png_file' => 'تقرير حالة التصريح العام',
+    // Hot Permit
+    'hot_permit' => 'تصريح الأعمال الساخنة',
+    'hot_permit_count' => 'عدد تصاريح الأعمال الساخنة',
+    'hot_permit_month_csv_file' => 'تقرير تصريح الأعمال الساخنة حسب الأشهر',
+    'hot_permit_month_svg_file' => 'تقرير تصريح الأعمال الساخنة حسب الأشهر',
+    'hot_permit_month_png_file' => 'تقرير تصريح الأعمال الساخنة حسب الأشهر',
+    'hot_permit_status_csv_file' => 'تقرير حالة تصريح الأعمال الساخنة',
+    'hot_permit_status_svg_file' => 'تقرير حالة تصريح الأعمال الساخنة',
+    'hot_permit_status_png_file' => 'تقرير حالة تصريح الأعمال الساخنة',
+    // Height Permit
+    'height_permit' => 'تصريح العمل على ارتفاع',
+    'height_permit_count' => 'عدد تصاريح العمل على ارتفاع',
+    'height_permit_month_csv_file' => 'تقرير تصريح العمل على ارتفاع حسب الأشهر',
+    'height_permit_month_svg_file' => 'تقرير تصريح العمل على ارتفاع حسب الأشهر',
+    'height_permit_month_png_file' => 'تقرير تصريح العمل على ارتفاع حسب الأشهر',
+    'height_permit_status_csv_file' => 'تقرير حالة تصريح العمل على ارتفاع',
+    'height_permit_status_svg_file' => 'تقرير حالة تصريح العمل على ارتفاع',
+    'height_permit_status_png_file' => 'تقرير حالة تصريح العمل على ارتفاع',
+    // Lifting Permit
+    'lifting_permit_count' => 'عدد تصاريح الرفع',
+    'lifting_permit_month_csv_file' => 'تقرير تصريح الرفع حسب الأشهر',
+    'lifting_permit_month_svg_file' => 'تقرير تصريح الرفع حسب الأشهر',
+    'lifting_permit_month_png_file' => 'تقرير تصريح الرفع حسب الأشهر',
+    'lifting_permit_status_csv_file' => 'تقرير حالة تصريح الرفع',
+    'lifting_permit_status_svg_file' => 'تقرير حالة تصريح الرفع',
+    'lifting_permit_status_png_file' => 'تقرير حالة تصريح الرفع',
+    // Night Permit
+    'night_permit' => 'تصريح العمل الليلي',
+    'night_permit_count' => 'عدد تصاريح العمل الليلي',
+    'night_permit_month_csv_file' => 'تقرير تصريح العمل الليلي حسب الأشهر',
+    'night_permit_month_svg_file' => 'تقرير تصريح العمل الليلي حسب الأشهر',
+    'night_permit_month_png_file' => 'تقرير تصريح العمل الليلي حسب الأشهر',
+    'night_permit_status_csv_file' => 'تقرير حالة تصريح العمل الليلي',
+    'night_permit_status_svg_file' => 'تقرير حالة تصريح العمل الليلي',
+    'night_permit_status_png_file' => 'تقرير حالة تصريح العمل الليلي',
+    // Excavation Permit
+    'excavation_permit' => 'تصريح الحفر',
+    'excavation_permit_count' => 'عدد تصاريح الحفر',
+    'excavation_permit_month_csv_file' => 'تقرير تصريح الحفر حسب الأشهر',
+    'excavation_permit_month_svg_file' => 'تقرير تصريح الحفر حسب الأشهر',
+    'excavation_permit_month_png_file' => 'تقرير تصريح الحفر حسب الأشهر',
+    'excavation_permit_status_csv_file' => 'تقرير حالة تصريح الحفر',
+    'excavation_permit_status_svg_file' => 'تقرير حالة تصريح الحفر',
+    'excavation_permit_status_png_file' => 'تقرير حالة تصريح الحفر',
 ];

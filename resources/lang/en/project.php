@@ -1,5 +1,4 @@
 <?php
-
 return [
     'project_management' => 'Project Management',
     //Disaster Type
@@ -86,5 +85,28 @@ return [
     'project_mail_updated' => 'Project has been Updated, details are as follows :',
     'project_task_created_mail' => 'New Project Task has been created, details are as follows :',
     'project_approval_pending_mail' => 'Approval has been Pending, details are as follows :',
-
+    'project_month_csv_file' => 'Project Report Based on Months',
+    'project_month_svg_file' => 'Project Report Based on Months',
+    'project_month_png_file' => 'Project Report Based on Months',
+    'project_status_csv_file' => 'Project Report Based on Status',
+    'project_status_svg_file' => 'Project Report Based on Status',
+    'project_status_png_file' => 'Project Report Based on Status',
+    'task_month_csv_file' => 'Task Report Based on Months',
+    'task_month_svg_file' => 'Task Report Based on Months',
+    'task_month_png_file' => 'Task Report Based on Months',
+    'task_status_csv_file' => 'Task Report Based on Status',
+    'task_status_svg_file' => 'Task Report Based on Status',
+    'task_status_png_file' => 'Task Report Based on Status',
+    'project_status_scheduled' => 'Scheduled',
+    'project_status_in_progress' => 'In Progress',
+    'project_status_completed' => 'Completed',
+    'project_status_overdue' => 'Overdue',
+    'task_status_pending' => 'Pending',
+    'task_status_irrelevant' => 'Irrelevant',
+    'task_status_approved_closed' => 'Approved & Closed',
+    'task_status_ca_pending' => 'CA Pending',
+    'task_status_waiting_approval' => 'Waiting for Approval',
+    'task_status_rejected' => 'Rejected',
+    'task_status_overdue' => 'Overdue',
+    'task_status_closed' => 'Closed',
 ];

@@ -192,7 +192,7 @@
                                                 <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="trng_total">
                                                 </h4>
                                             </div>
-                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
+                                            <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}<span
                                                     class="text-success font-14" id="trng_closer">0.00</span>%
                                             </p>
                                         </div>
@@ -737,23 +737,25 @@
                 `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
                 inductionMonthChart = new ApexCharts(
                     document.querySelector("#inductionChart"), {
                         chart: {
                             type: 'bar',
                             height: 350,
+                            ...getApexLocaleConfig(),
                             stacked: true,
                             toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
-                                        filename: "HSEInduction_Count"
+                                        filename: "{{ __('training.hse_induction_count') }}"
                                     },
                                     svg: {
-                                        filename: "HSEInduction_Count"
+                                        filename: "{{ __('training.hse_induction_count') }}"
                                     },
                                     png: {
-                                        filename: "HSEInduction_Count"
+                                        filename: "{{ __('training.hse_induction_count') }}"
                                     }
                                 }
                             },
@@ -761,11 +763,10 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    var months = formattedData.months || [];
-                                    var counts = formattedData.series[0].data || [];
-                                    if (!months[index] || counts[index] === 0) return;
+                                    let count = chartData.series[0].data[index];
+                                    if (!chartData.months[index] || count === 0) return;
                                     let params = new URLSearchParams({
-                                        month: months[index],
+                                        month: chartData.months[index],
                                         company_id: company_id,
                                         location_id: location_id,
                                         unit_id: unit_id,
@@ -779,9 +780,12 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                            categories: chartData.categories,
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -791,7 +795,7 @@
                         },
                         legend: {
                             position: 'bottom',
-                            horizontalAlign: 'center'
+                            inverseOrder: window.isRtl
                         },
                         colors: ['hsl(273, 88%, 38%)', '#7dbb7f', '#53c1be', '#ffd966', '#4a90e2', '#eb2f96', '#b6d7a8', '#f4cccc', '#a2c4c9', '#e06666'],
                         dataLabels: {
@@ -856,17 +860,18 @@
                         chart: {
                             type: 'pie',
                             height: 350,
-                           toolbar: {
+                            ...getApexLocaleConfig(),
+                            toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
-                                        filename: "HSEInduction_Count"
+                                        filename: "{{ __('training.hse_induction_count') }}"
                                     },
                                     svg: {
-                                        filename: "HSEInduction_Count"
+                                        filename: "{{ __('training.hse_induction_count') }}"
                                     },
                                     png: {
-                                        filename: "HSEInduction_Count"
+                                        filename: "{{ __('training.hse_induction_count') }}"
                                     }
                                 }
                             },
@@ -901,8 +906,7 @@
                         },
                         legend: {
                             position: 'bottom',
-                            horizontalAlign: 'center',
-                            fontSize: '12px'
+                            inverseOrder: window.isRtl
                         },
                         dataLabels: {
                             enabled: true
@@ -955,23 +959,25 @@
                 `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
                 visitorMonthChart = new ApexCharts(
                     document.querySelector("#Visitorchart"), {
                         chart: {
                             type: 'bar',
                             height: 350,
+                            ...getApexLocaleConfig(),
                             stacked: true,
-                           toolbar: {
+                            toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
-                                        filename: "Visitor_Count"
+                                        filename: "{{ __('training.visitor_count') }}"
                                     },
                                     svg: {
-                                        filename: "Visitor_Count"
+                                        filename: "{{ __('training.visitor_count') }}"
                                     },
                                     png: {
-                                        filename: "Visitor_Count"
+                                        filename: "{{ __('training.visitor_count') }}"
                                     }
                                 }
                             },
@@ -979,11 +985,10 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    var months = formattedData.months || [];
-                                    var counts = formattedData.series[0].data || [];
-                                    if (!months[index] || counts[index] === 0) return;
+                                    let count = chartData.series[0].data[index];
+                                    if (!chartData.months[index] || count === 0) return;
                                     let params = new URLSearchParams({
-                                        month: months[index],
+                                        month: chartData.months[index],
                                         company_id: company_id,
                                         location_id: location_id,
                                         unit_id: unit_id,
@@ -997,9 +1002,12 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                            categories: chartData.categories,
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -1009,7 +1017,7 @@
                         },
                         legend: {
                             position: 'bottom',
-                            horizontalAlign: 'center'
+                            inverseOrder: window.isRtl
                         },
                         colors: ['hsl(0, 90%, 48%)', '#7dbb7f', '#53c1be', '#ffd966', '#4a90e2', '#eb2f96', '#b6d7a8', '#f4cccc', '#a2c4c9', '#e06666'],
                         dataLabels: {
@@ -1074,17 +1082,18 @@
                         chart: {
                             type: 'pie',
                             height: 350,
-                           toolbar: {
+                            ...getApexLocaleConfig(),
+                            toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
-                                        filename: "Visitor_Count"
+                                        filename: "{{ __('training.visitor_count') }}"
                                     },
                                     svg: {
-                                        filename: "Visitor_Count"
+                                        filename: "{{ __('training.visitor_count') }}"
                                     },
                                     png: {
-                                        filename: "Visitor_Count"
+                                        filename: "{{ __('training.visitor_count') }}"
                                     }
                                 }
                             },
@@ -1127,8 +1136,7 @@
                         },
                         legend: {
                             position: 'bottom',
-                            horizontalAlign: 'center',
-                            fontSize: '12px'
+                            inverseOrder: window.isRtl
                         },
                         dataLabels: {
                             enabled: true
@@ -1181,23 +1189,25 @@
                 `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
                 TrainingMonthChart = new ApexCharts(
                     document.querySelector("#trainingchart"), {
                         chart: {
                             type: 'bar',
                             height: 350,
+                            ...getApexLocaleConfig(),
                             stacked: true,
                             toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
-                                        filename: "Training_Count"
+                                        filename: "{{ __('training.training_count') }}"
                                     },
                                     svg: {
-                                        filename: "Training_Count"
+                                        filename: "{{ __('training.training_count') }}"
                                     },
                                     png: {
-                                        filename: "Training_Count"
+                                        filename: "{{ __('training.training_count') }}"
                                     }
                                 }
                             },
@@ -1205,11 +1215,10 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    var months = formattedData.months || [];
-                                    var counts = formattedData.series[0].data || [];
-                                    if (!months[index] || counts[index] === 0) return;
+                                    let count = chartData.series[0].data[index];
+                                    if (!chartData.months[index] || count === 0) return;
                                     let params = new URLSearchParams({
-                                        month: months[index],
+                                        month: chartData.months[index],
                                         company_id: company_id,
                                         location_id: location_id,
                                         unit_id: unit_id,
@@ -1223,9 +1232,12 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                            categories: chartData.categories,
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -1235,7 +1247,7 @@
                         },
                         legend: {
                             position: 'bottom',
-                            horizontalAlign: 'center'
+                            inverseOrder: window.isRtl
                         },
                         colors: ['hsl(345, 88%, 38%)', '#7dbb7f', '#53c1be', '#ffd966', '#4a90e2', '#eb2f96', '#b6d7a8', '#f4cccc', '#a2c4c9', '#e06666'],
                         dataLabels: {
@@ -1289,23 +1301,25 @@
                 `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
                 ToolMonthChart = new ApexCharts(
                     document.querySelector("#toolchart"), {
                         chart: {
                             type: 'bar',
                             height: 375,
+                            ...getApexLocaleConfig(),
                             stacked: true,
-                           toolbar: {
+                            toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
-                                        filename: "Toolbox_Count"
+                                        filename: "{{ __('training.toolbox_count') }}"
                                     },
                                     svg: {
-                                        filename: "Toolbox_Count"
+                                        filename: "{{ __('training.toolbox_count') }}"
                                     },
                                     png: {
-                                        filename: "Toolbox_Count"
+                                        filename: "{{ __('training.toolbox_count') }}"
                                     }
                                 }
                             },
@@ -1313,11 +1327,10 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    var months = formattedData.months || [];
-                                    var counts = formattedData.series[0].data || [];
-                                    if (!months[index] || counts[index] === 0) return;
+                                     let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                     let params = new URLSearchParams({
-                                        month: months[index],
+                                        month: chartData.months[index],
                                         company_id: company_id,
                                         location_id: location_id,
                                         unit_id: unit_id,
@@ -1331,9 +1344,12 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                            categories: chartData.categories,
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -1343,7 +1359,7 @@
                         },
                         legend: {
                             position: 'bottom',
-                            horizontalAlign: 'center'
+                            inverseOrder: window.isRtl
                         },
                         colors: ['hsl(345, 12%, 26%)', '#7dbb7f', '#53c1be', '#ffd966', '#4a90e2', '#eb2f96', '#b6d7a8', '#f4cccc', '#a2c4c9', '#e06666'],
                         dataLabels: {
@@ -1408,17 +1424,18 @@
                         chart: {
                             type: 'pie',
                             height: 350,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 export: {
                                     csv: {
-                                        filename: "Training_Count"
+                                        filename: "{{ __('training.training_count') }}"
                                     },
                                     svg: {
-                                        filename: "Training_Count"
+                                        filename: "{{ __('training.training_count') }}"
                                     },
                                     png: {
-                                        filename: "Training_Count"
+                                        filename: "{{ __('training.training_count') }}"
                                     }
                                 }
                             },
@@ -1461,8 +1478,7 @@
                         },
                         legend: {
                             position: 'bottom',
-                            horizontalAlign: 'center',
-                            fontSize: '12px'
+                            inverseOrder: window.isRtl
                         },
                         dataLabels: {
                             enabled: true
@@ -1527,17 +1543,20 @@
                         chart: {
                             type: 'pie',
                             height: 350,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 export: {
-                                    csv: {
-                                        filename: "Toolbox_Count"
-                                    },
-                                    svg: {
-                                        filename: "Toolbox_Count"
-                                    },
-                                    png: {
-                                        filename: "Toolbox_Count"
+                                    export: {
+                                        csv: {
+                                            filename: "{{ __('training.toolbox_count') }}"
+                                        },
+                                        svg: {
+                                            filename: "{{ __('training.toolbox_count') }}"
+                                        },
+                                        png: {
+                                            filename: "{{ __('training.toolbox_count') }}"
+                                        }
                                     }
                                 }
                             },
@@ -1580,8 +1599,7 @@
                         },
                         legend: {
                             position: 'bottom',
-                            horizontalAlign: 'center',
-                            fontSize: '12px'
+                            inverseOrder: window.isRtl
                         },
                         dataLabels: {
                             enabled: true
@@ -1634,11 +1652,18 @@
                 trainingCalender = new FullCalendar.Calendar(
                     document.getElementById('trainingCalender'), {
                         initialView: 'dayGridMonth',
+                        direction: getCalendarDirection(),
+                        locale: getCalendarLocale(),
                         height: 'auto',
+                        ...getApexLocaleConfig(),
                         expandRows: true,
                         contentHeight: 'auto',
                         aspectRatio: 1.8,
-                        headerToolbar: {
+                        headerToolbar: window.isRtl ? {
+                            left: '',
+                            center: 'title',
+                            right: 'prev,next today'
+                        } : {
                             left: 'prev,next today',
                             center: 'title',
                             right: ''
@@ -1682,7 +1707,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#location_id').empty().append('<option value="">{{ __('administration.val_select_location') }}</option>');
+                    $('#location_id').empty().append('<option value="">{{ __("administration.val_select_location") }}</option>');
                     $.each(data, function(key, value) {
                         $('#location_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -1690,11 +1715,11 @@
                     $('#location_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('{{ __('training.err_fetch_locations') }}');
+                    alert('{{ __("training.err_fetch_locations") }}');
                 }
             });
         } else {
-            $('#location_id').empty().append('<option value="">{{ __('administration.val_select_location') }}</option>');
+            $('#location_id').empty().append('<option value="">{{ __("administration.val_select_location") }}</option>');
             $('#location_id').trigger('change.');
         }
     });
@@ -1706,7 +1731,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#unit_id').empty().append('<option value="">{{ __('administration.val_select_unit') }}</option>');
+                    $('#unit_id').empty().append('<option value="">{{ __("administration.val_select_unit") }}</option>');
                     $.each(data, function(key, value) {
                         $('#unit_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -1714,11 +1739,11 @@
                     $('#unit_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('{{ __('training.err_fetch_unit') }}');
+                    alert('{{ __("training.err_fetch_unit") }}');
                 }
             });
         } else {
-            $('#unit_id').empty().append('<option value="">{{ __('administration.val_select_unit') }}</option>');
+            $('#unit_id').empty().append('<option value="">{{ __("administration.val_select_unit") }}</option>');
             $('#unit_id').trigger('change.');
         }
     });
@@ -1731,7 +1756,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#department_id').empty().append(
-                        '<option value="">{{ __('administration.val_select_dept') }}</option>');
+                        '<option value="">{{ __("administration.val_select_dept") }}</option>');
                     $.each(data, function(index, department) {
                         $('#department_id').append(
                             '<option value="' + department.id + '">' + department.name +
@@ -1742,11 +1767,11 @@
                 },
                 error: function(xhr, status, error) {
                     console.error("Error fetching departments:", status, error);
-                    alert('{{ __('training.err_fetch_department') }}');
+                    alert('{{ __("training.err_fetch_department") }}');
                 },
             });
         } else {
-            $('#department_id').empty().append('<option value="">{{ __('administration.val_select_dept') }}</option>');
+            $('#department_id').empty().append('<option value="">{{ __("administration.val_select_dept") }}</option>');
             $('#department_id').trigger('change');
         }
     });

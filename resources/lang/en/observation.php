@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     // =========================================================
     // Observation TYPE (Masters)
     // =========================================================
@@ -14,7 +12,6 @@ return [
     'bbs_typ_exist'     => 'Observation Type already exists',
     'bbs_typ_details'   => 'Observation Type Details',
     'bbs_act_deletemsg' => 'Observation Type deleted successfully',
-
     // =========================================================
     // HSE CATEGORY (Masters)
     // =========================================================
@@ -30,7 +27,6 @@ return [
     'bbs_cat_exits'    => 'HSE Category already exists',
     'hse_details'      => 'HSE Category Details',
     'bbs_hse_deletemsg' => 'HSE Category deleted successfully',
-
     // =========================================================
     // MODULE — Page Titles & Breadcrumbs
     // =========================================================
@@ -44,7 +40,6 @@ return [
     'bbs_monthwise' => 'Observation Monthwise',
     'bbs_status' => 'Observation Status',
     'bbs_category_count' => 'Observation Category Count',
-
     // =========================================================
     // SECTION HEADERS
     // =========================================================
@@ -56,7 +51,6 @@ return [
     'action_taken_log_details' => 'Action Taken Log Details',
     'verifier_approval_log'    => 'Verifier Approval Log Details',
     'approver_approval_log'    => 'Approver - Approval Log Details',
-
     // =========================================================
     // BASIC DETAIL FIELDS
     // =========================================================
@@ -66,7 +60,6 @@ return [
     'reported_datetime' => 'Reported Date and Time',
     'role_id' => 'Role ID',
     'position_id' => 'Position ID',
-
     // =========================================================
     // Observation DETAIL FIELDS
     // =========================================================
@@ -75,7 +68,6 @@ return [
     'risk_rating'  => 'Risk Rating',
     // 'obs_desc'     => 'Observation Description',
     'bbs_description' => 'Observation Description',
-
     // =========================================================
     // SELECT / PLACEHOLDER OPTIONS
     // =========================================================
@@ -86,7 +78,6 @@ return [
     'select_responsible_person' => 'Select Responsible Person',
     'select_status'             => 'Select Status',
     'select_main_status'        => 'Select Main Status',
-
     // =========================================================
     // LIST — FILTER / TABLE LABELS
     // =========================================================
@@ -94,7 +85,6 @@ return [
     'main_status'            => 'Main Status',
     'reported_date_time_col' => 'Reported Date & Time',
     'target_date_ca'         => 'Target Date for CA',
-
     // =========================================================
     // RISK RATING VALUES
     // =========================================================
@@ -102,7 +92,6 @@ return [
     'risk_medium' => 'Medium',
     'risk_high'   => 'High',
     'risk_unknown' => 'Unknown',
-
     // =========================================================
     // IMAGE / ATTACHMENT
     // =========================================================
@@ -112,7 +101,6 @@ return [
     'uploaded_files'      => 'Uploaded Files',
     'pdf_file'            => 'PDF File',
     'document_link'       => 'Document',
-
     // =========================================================
     // ASSIGN SECTION FIELDS
     // =========================================================
@@ -122,7 +110,6 @@ return [
     'assigned_date_time'           => 'Assigned Date & Time',
     'reason_for_assign'            => 'Reason for Assign',
     'enter_reason_for_assign'      => 'Enter Reason for Assign',
-
     // =========================================================
     // ACTION TAKEN SECTION FIELDS
     // =========================================================
@@ -132,7 +119,6 @@ return [
     'submitted_date'       => 'Submitted Date',
     'desc_by_assignee'     => 'Description entered by Assignee',
     'enter_action_desc'    => 'Enter Action Description',
-
     // =========================================================
     // APPROVAL SECTION FIELDS
     // =========================================================
@@ -143,21 +129,18 @@ return [
     'approved_reason'        => 'Approved Reason',
     'enter_approval_remarks' => 'Enter Approval Remarks',
     'enter_rejection_reason' => 'Enter Rejection Reason',
-
     // =========================================================
     // STATUS LABELS
     // =========================================================
     'status_approved' => 'Approved',
     'status_rejected' => 'Rejected',
     'closure_pct'     => 'Closure Percentage',
-
     // =========================================================
     // DASHBOARD CHART LABELS
     // =========================================================
     'chart_monthly'          => 'Observation Report - Based on Months',
     'chart_status'           => 'Observation Report - Based on Status',
     'chart_category_monthly' => 'Observation Category Report - Based on Months',
-
     // =========================================================
     // VALIDATION MESSAGES
     // =========================================================
@@ -169,7 +152,6 @@ return [
     'obs_desc_min'       => 'Minimum 5 characters required',
     'obs_desc_max'       => 'Maximum 600 characters allowed',
     'obs_image_req'      => 'Please upload image',
-
     // Store / Update validation messages
     'val_company_req'    => 'Company Name is required.',
     'val_location_req'   => 'Location Name is required.',
@@ -182,19 +164,15 @@ return [
     'val_obs_desc_req'   => 'Observation Description is required.',
     'val_obs_desc_max'   => 'Observation Description must not exceed 1000 characters.',
     'val_obs_desc_min'   => 'Observation Description atleast 5 characters',
-
     // saveStatus validation
     'val_risk_req'         => 'Risk Rating is required.',
     'val_assignee_req'     => 'Assignee is required.',
     'val_target_date_req'  => 'Target Date is required.',
     'val_remarks_req'      => 'Remarks is required.',
-
     // saveCADetails validation
     'val_ca_desc_req'      => 'Description is required.',
-
     // saveApproveDetails / saveFinalApproveDetails validation
     'val_approve_desc_req' => 'Description is required.',
-
     // =========================================================
     // CONFIRMATION / SWEETALERT MESSAGES
     // =========================================================
@@ -209,7 +187,6 @@ return [
     'update_bbs_msg'       => 'Do you want to update this Observation?',
     'bbs_inactive_msg'     => 'Do you want to In-Activate this Observation?',
     'bbs_active_msg'       => 'Do you want to Activate this Observation?',
-
     // =========================================================
     // SUCCESS / INFO MESSAGES
     // =========================================================
@@ -224,7 +201,6 @@ return [
     'bbs_status_updated'     => 'Your data has been Updated successfully!',
     'bbs_ca_updated'         => 'Your data has been updated successfully!',
     'bbs_overdue_processed'  => 'Overdue Observation processed successfully!',
-
     // =========================================================
     // ERROR / WARNING MESSAGES
     // =========================================================
@@ -234,19 +210,16 @@ return [
     'something_went_wrong_retry' => 'Something went wrong. Please try again.',
     'something_went_wrong_later' => 'Something went wrong. Please try again later.',
     'something_went_wrong_ca'    => 'Something went wrong, Please try again later!',
-
     // =========================================================
     // FILE UPLOAD MESSAGES
     // =========================================================
     'file_upload_invalid'   => 'Only image and PDF files are allowed',
     'file_upload_size'      => 'File size exceeds the limit',
     'no_images_uploaded'    => 'No images uploaded.',
-
     // =========================================================
     // DELETE MESSAGES
     // =========================================================
     'bbs_deleted_success'   => 'Observation deleted successfully',
-
     // =========================================================
     // NOTIFICATION MESSAGES
     // =========================================================
@@ -263,10 +236,8 @@ return [
     'notif_approver_approved_suffix'      => 'Approved and Closed',
     'notif_approver_rejected_suffix'      => 'Rejected',
     'notif_bbs_overdue'                   => 'The Observation is overdue. Please update the target date.',
-
     // Dashboard
     'dashboard_bbs_series_name'           => 'Observation',
-
     // =========================================================
     // PDF EXPORT
     // =========================================================
@@ -277,8 +248,6 @@ return [
     'bbs_details_title' => 'Observation Details',
     'filename_bbs'      => 'Observation',
     'filename_obs'      => 'observation',
-
-
     // =========================================================
     // EMAIL TEMPLATES
     // =========================================================
@@ -287,7 +256,6 @@ return [
     'email_supervisor_details' => 'Supervisor Assigned Details',
     'email_epc_approval'       => 'EPC E&S Manager Approval Details',
     'email_pc_approval'        => 'PC/OE - HSSE Manager Approval Details',
-
     'epc'                     => 'EPC',
     'category_type'           => 'Category Type',
     'target_date_ca_complete' => 'Target Date to complete CA',
@@ -295,7 +263,6 @@ return [
     'desc_by_approver'        => 'Description entered by Approver',
     'desc_by_final_approver'  => 'Description entered by Final Approver',
     'view_btn'                => 'View',
-
     // notification messages
     'new_bbs_created' => ' has created a New Observation on ',
     'reported_datetime_msg' => ' and Reported Date & Time ',
@@ -307,7 +274,6 @@ return [
     'assigned_to_text' => ' was assigned to ',
     'previous_target_date_text' => '. The previous target date was ',
     'update_target_date_text' => '. Please update the target date and reassign the employee.',
-
     // CSV Export Headers
     'csv_month' => 'Month',
     'csv_bbs_count' => 'Observation Count',
@@ -319,6 +285,22 @@ return [
     'csv_reporter' => 'Reporter',
     'csv_assignee' => 'Assignee',
     'csv_target_date' => 'Target Date',
-
-
+    'assignee_req' => 'Select Assignee',
+    'remarks_req'  => 'Remarks required',
+    'epc_es_manager_approval_subject' => 'EPC E&S Manager has been waiting to approve, details are as follows :',
+    'new_observation_created_subject' => 'New Observation has been created, details are as follows :',
+    'epc_es_manager_approved_waiting_hse_approval_subject' => 'EPC E&S Manager has been "Approved" the action item and "Waiting for HSE Manager Approval" and the Observation details are as follows:',
+    'epc_es_manager_rejected_action_item_subject' => 'EPC E&S Manager has been "Rejected" the action item :',
+    'hsse_manager_approved_closed_observation_subject' => 'PC/OE - HSSE Manager has been "Approved" the action item and "Closed" the Observation, details are as follows:',
+    'hsse_manager_rejected_action_item_subject' => 'PC/OE - HSSE Manager has been "Rejected" the action item :',
+    'ca_activity_assigned_subject' => 'Activity of the CA has been assigned, details are as follows :',
+    'drafted' => 'Drafted',
+    'waiting_for_supervisor_action' => 'Waiting for Supervisor Action',
+    'observation_closed' => 'Observation Closed',
+    'epc_es_manager_approval' => 'EPC E&S Manager Approval',
+    'epc_es_manager_rejected' => 'EPC E&S Manager Rejected',
+    'pc_oe_hsse_manager_approval' => 'PC/OE - HSSE Manager Approval',
+    'pc_oe_hsse_manager_rejected' => 'PC/OE - HSSE Manager Rejected',
+    'overdue' => 'Overdue',
+    'pending' => 'Pending',
 ];

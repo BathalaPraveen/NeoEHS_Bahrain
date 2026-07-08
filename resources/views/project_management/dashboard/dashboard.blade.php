@@ -7,28 +7,22 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
-
         }
-
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
-
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
-
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -40,7 +34,6 @@
             border-radius: 10px;
             font-size: 40px;
         }
-
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -120,14 +113,12 @@
                                                 class="form-control end_date dates">
                                         </div>
                                     </div>
-
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
                                             {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -259,20 +250,15 @@
             DisplayTaskMonthCount();
             DisplayTaskStatusCount();
         });
-
         function ProjectDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",start_date = "", end_date = "") {
-
             var url = "{{ admin_url('project_management/dashboard/ProjectDisplayCardDashboard') }}";
-
             // Reset UI
-
             $('#project_pending_count').html(
                '{{ __("common.cls_perc") }} <span class="text-success font-14">0.00</span>%'
             );
             $('#task_pending_count').html(
                 '{{ __("common.cls_perc") }} <span class="text-success font-14">0.00</span>%'
             );
-
             $.ajax({
                 type: 'get',
                 url: url,
@@ -287,18 +273,14 @@
                 cache: false,
                 success: function(response) {
                     console.log(response);
-
                     /* ---------------- PROJECT CARD ---------------- */
                     if (response.ProjectStatus) {
                         let ps = response.ProjectStatus;
-
                         let projectTotal = parseInt(ps.project_total) || 0;
                         let projectCompleted = parseInt(ps.project_pending_count) || 0;
-
                         let projectClosure = projectTotal > 0 ?
                             ((projectCompleted / projectTotal) * 100).toFixed(2) :
                             '0.00';
-
                         $('#project_total').html(projectTotal);
                         $('#project_pending_count').html(
                             'Closure Percentage <span class="text-success font-14">' +
@@ -306,18 +288,14 @@
                             '</span>%'
                         );
                     }
-
                     /* ---------------- TASK CARD ---------------- */
                     if (response.TaskStatus) {
                         let ts = response.TaskStatus;
-
                         let taskTotal = parseInt(ts.task_total) || 0;
                         let taskCompleted = parseInt(ts.task_pending_count) || 0;
-
                         let taskClosure = taskTotal > 0 ?
                             ((taskCompleted / taskTotal) * 100).toFixed(2) :
                             '0.00';
-
                         $('#task_total').html(taskTotal);
                         $('#task_pending_count').html(
                             'Closure Percentage <span class="text-success font-14">' +
@@ -331,21 +309,15 @@
                 }
             });
         }
-
         var projectCalendar = null;
-
         function DisplayProjectCalendar(company_id = "", location_id = "", unit_id = "", department_id = "",
         start_date = "", end_date = "") {
-
             var url = "{{ admin_url('project_management/dashboard/ProjectCalendar') }}";
-
             $('#projectCalendar').html('');
-
             if (projectCalendar) {
                 projectCalendar.destroy();
                 projectCalendar = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -359,7 +331,6 @@
                 },
                 dataType: 'json',
                 success: function(events) {
-
                     if (!events || events.length === 0) {
                         $('#projectCalendar').html(`
                 <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
@@ -368,7 +339,6 @@
             `);
                         return;
                     }
-
                     projectCalendar = new FullCalendar.Calendar(
                         document.getElementById('projectCalendar'), {
                             initialView: 'dayGridMonth',
@@ -391,7 +361,6 @@
                             eventClick: function(info) {
                                 info.jsEvent.preventDefault();
                                 let clickedDate = info.event.startStr;
-
                                 let params = new URLSearchParams({
                                     calendar_date: clickedDate,
                                     company: company_id,
@@ -401,14 +370,12 @@
                                     start_date: start_date,
                                     end_date: end_date,
                                 });
-
                                 window.location.href =
                                     "{{ admin_url('project_management/project/list') }}" +
                                     info.event.id + '?' + params.toString();
                             }
                         }
                     );
-
                     projectCalendar.render();
                 },
                 error: function(xhr) {
@@ -419,23 +386,17 @@
                 }
             });
         }
-
         var projectMonthChart = null;
-
         function DisplayProjectMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
         start_date = "", end_date = "") {
-
             var url = "{{ admin_url('project_management/dashboard/ProjectMonthCount') }}";
-
             // Clear container
             $('#projectMonth').html('');
-
             // Destroy old chart if exists
             if (projectMonthChart) {
                 projectMonthChart.destroy();
                 projectMonthChart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -449,7 +410,6 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
-
                     // No data case
                     if (
                         !formattedData ||
@@ -463,7 +423,7 @@
                     `);
                         return;
                     }
-
+                    let chartData = prepareMonthChartData(formattedData);
                     projectMonthChart = new ApexCharts(
                         document.querySelector("#projectMonth"), {
                             chart: {
@@ -493,14 +453,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-
-                                        if (!months[index] || count === 0) return;
-
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -508,16 +464,15 @@
                                             start_date: start_date,
                                             end_date: end_date,
                                         });
-
                                         window.location.href =
                                             "{{ admin_url('project_management/project/list') }}?" +
                                             params.toString();
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: translateMonths(formattedData.categories)
+                                categories: chartData.categories
                             },
                             yaxis: {
                                 opposite: window.isRtl
@@ -542,7 +497,6 @@
                             }
                         }
                     );
-
                     projectMonthChart.render();
                 },
                 error: function(xhr) {
@@ -553,25 +507,19 @@
                 }
             });
         }
-
         var projectStatusChart = null;
-
         function ProjectDisplayStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
         start_date = "", end_date = "") {
-
             var url = "{{ admin_url('project_management/dashboard/ProjectStatusCount') }}";
-
             // Reset UI
             $('#projectStatus').html(
                 ""
             );
-
             // Destroy old chart
             if (projectStatusChart) {
                 projectStatusChart.destroy();
                 projectStatusChart = null;
             }
-
             $.ajax({
                 type: 'get',
                 url: url,
@@ -586,33 +534,28 @@
                 cache: false,
                 success: function(response) {
                     console.log(response);
-
                     if (!response || !response.status_data || response.status_data.length === 0) {
                         $('#projectStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     const statusLabels = {
                         'Scheduled': "{{ __('project.project_status_scheduled') }}",
                         'In Progress': "{{ __('project.project_status_in_progress') }}",
                         'Completed': "{{ __('project.project_status_completed') }}",
                         'Overdue': "{{ __('project.project_status_overdue') }}"
                     };
-
                     let labels = response.status_data.map(item =>
                         statusLabels[item.status] || item.status
                     );
                     let values = response.status_data.map(item => Number(item.count));
-
                     let statusMap = {
                         'Scheduled': 1,
                         'In Progress': 2,
                         'Completed': 3,
                         'Overdue': 4
                     };
-
                     projectStatusChart = new ApexCharts(
                         document.querySelector("#projectStatus"), {
                             chart: {
@@ -640,12 +583,9 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
-
                                         let project_status = statusMap[selectedStatus] ?? '';
-
                                         let params = new URLSearchParams({
                                             project_status: project_status,
                                             company: company_id,
@@ -655,7 +595,6 @@
                                             start_date: start_date,
                                             end_date: end_date,
                                         });
-
                                         window.location.href =
                                             "{{ admin_url('project_management/project/list') }}?" +
                                             params.toString();
@@ -676,7 +615,6 @@
                             }
                         }
                     );
-
                     projectStatusChart.render();
                 },
                 error: function(xhr, status, error) {
@@ -687,23 +625,17 @@
                 }
             });
         }
-
         var taskMonthChart = null;
-
         function DisplayTaskMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
         start_date = "", end_date = "") {
-
             var url = "{{ admin_url('project_management/dashboard/TaskMonthCount') }}";
-
             // Clear container
             $('#taskMonthChart').html('');
-
             // Destroy old chart if exists
             if (taskMonthChart) {
                 taskMonthChart.destroy();
                 taskMonthChart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -717,7 +649,6 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
-
                     // No data case (SAME AS PROJECT)
                     if (
                         !formattedData ||
@@ -731,7 +662,7 @@
             `);
                         return;
                     }
-
+                    let chartData = prepareMonthChartData(formattedData);
                     taskMonthChart = new ApexCharts(
                         document.querySelector("#taskMonthChart"), {
                             chart: {
@@ -759,17 +690,12 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-
-                                        if (!months[index] || count === 0) return;
-
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -777,16 +703,15 @@
                                             start_date: start_date,
                                             end_date: end_date,
                                         });
-
                                         window.location.href =
                                             "{{ admin_url('project_management/task/list') }}?" +
                                             params.toString();
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: translateMonths(formattedData.categories)
+                                categories: chartData.categories
                             },
                             yaxis: {
                                 opposite: window.isRtl
@@ -811,7 +736,6 @@
                             }
                         }
                     );
-
                     taskMonthChart.render();
                 },
                 error: function(xhr) {
@@ -822,25 +746,19 @@
                 }
             });
         }
-
         var taskStatusChart = null;
-
         function DisplayTaskStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
         start_date = "", end_date = "") {
-
             let url = "{{ admin_url('project_management/dashboard/TaskStatusCount') }}";
-
             // Loading UI
             $('#taskStatus').html(
                 ""
             );
-
             // Destroy old chart
             if (taskStatusChart) {
                 taskStatusChart.destroy();
                 taskStatusChart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -854,14 +772,12 @@
                 },
                 dataType: 'json',
                 success: function(response) {
-
                     if (!response || !response.status_data || response.status_data.length === 0) {
                         $('#taskStatus').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     const taskStatusLabels = {
                         'Pending': "{{ __('project.task_status_pending') }}",
                         'Irrelevant': "{{ __('project.task_status_irrelevant') }}",
@@ -872,12 +788,10 @@
                         'Overdue': "{{ __('project.task_status_overdue') }}",
                         'Closed': "{{ __('project.task_status_closed') }}"
                     };
-
                     let labels = response.status_data.map(v =>
                         taskStatusLabels[v.status] || v.status
                     );
                     let values = response.status_data.map(v => Number(v.count));
-
                     // Task status mapping (based on your system)
                     let statusMap = {
                         'Pending': 1,
@@ -889,7 +803,6 @@
                         'Overdue': 8,
                         'Closed': 9
                     };
-
                     taskStatusChart = new ApexCharts(
                         document.querySelector("#taskStatus"), {
                             chart: {
@@ -917,12 +830,9 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-
                                         let selectedStatus =
                                             chartContext.w.globals.labels[config.dataPointIndex];
-
                                         let task_status = statusMap[selectedStatus] ?? '';
-
                                         let params = new URLSearchParams({
                                             task_status: task_status,
                                             company: company_id,
@@ -932,7 +842,6 @@
                                             start_date: start_date,
                                             end_date: end_date,
                                         });
-
                                         window.location.href =
                                             "{{ admin_url('project_management/task/list') }}?" +
                                             params.toString();
@@ -963,7 +872,6 @@
                             }
                         }
                     );
-
                     taskStatusChart.render();
                 },
                 error: function(xhr) {
@@ -974,10 +882,6 @@
                 }
             });
         }
-
-
-
-
         $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -1054,56 +958,37 @@
                 $('#department_id').trigger('change');
             }
         });
-
         // filter dashboard
-
         function filterDashboard() {
-
             let company_id = $("#company_id").val();
             let location_id = $("#location_id").val();
             let unit_id = $('#unit_id').val();
             let department_id = $('#department_id').val();
             let start_date = $('#start_date').val();
             let end_date = $('#end_date').val();
-
             // Project cards
             ProjectDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             DisplayProjectCalendar(company_id, location_id, unit_id, department_id, start_date, end_date);
-
             // Project month chart
             DisplayProjectMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
             ProjectDisplayStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
-
             DisplayTaskMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
             DisplayTaskStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-
         }
-
-
         $('#formsearch').submit(function(e) {
             e.preventDefault();
             filterDashboard();
             searchApplied = true;
         });
-
         $(document).on('click', '#resetform', function() {
-
             $('#formsearch .select2').val(null).trigger('change');
-
             $('#formsearch .date-reset').val('').trigger('change');
-
             $('#formsearch .checkbox-reset').prop('checked', false).trigger('change');
             $('#start_date').val('');
             $('#end_date').val('');
-
-
             filterDashboard();
             searchApplied = false;
         });
-
         let searchApplied = false;
         function cardRedirectUrl(url) {
             let form = $('<form>', {
@@ -1144,34 +1029,27 @@
             $('body').append(form);
             form.submit();
         }
-
         $('.project_total').on('click', function() {
             cardRedirectUrl("{{ admin_url('project_management/project/list') }}");
         });
-
         $('.task_total').on('click', function() {
             cardRedirectUrl("{{ admin_url('project_management/task/list') }}");
         });
-
         $(document).ready(function () {
             $('.start_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function (e) {
-
                 $('.end_date').datepicker('setStartDate', e.date);
             });
-
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function (e) {
-
                 $('.start_date').datepicker('setEndDate', e.date);
             });
-
         });
     </script>
 @endpush

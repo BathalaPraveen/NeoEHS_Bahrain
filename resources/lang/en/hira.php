@@ -1,13 +1,10 @@
 <?php
-
 return [
-
     /*
     |--------------------------------------------------------------------------
     | HIRA (Hazard Identification & Risk Assessment) Language File
     |--------------------------------------------------------------------------
     */
-
     // -------------------------------------------------------------------------
     // Page Titles / Headings
     // -------------------------------------------------------------------------
@@ -22,7 +19,6 @@ return [
     'hira_details'                  => 'Hira Details',
     'hira_breadcrumb'               => 'HIRA',
     'master'                        => 'Master',
-
     'atar_management_view'          => 'ATAR[HIRA] Management View',
     'atar_management'               => 'ATAR[HIRA] Management',
     'atar_list'                     => 'HIRA ATAR List',
@@ -32,27 +28,23 @@ return [
     'hira_atar_ca_details'          => 'Hira Atar CA Details',
     'view_hira_atar'                => 'View Hira Atar',
     'hira_atar_ca_assigned_details' => 'Hira Atar CA Assigned Details',
-
     'risk_matrix_list'              => 'Risk Matrix List',
     'add_risk_matrix'                => 'Add Risk Matrix',
     'edit_risk_matrix'               => 'Edit Risk Matrix',
     'risk_matrix'                    => 'Risk Matrix',
     'risk_assessment_report'         => 'Risk Assessment Report',
-
     'approval_details'              => 'Approval Details',
     'basic_details'                 => 'Basic Details',
     'final_approval'                => 'Final Approval',
     'reviewer_approval'             => 'Reviewer Approval',
     'reviewer_approval_details'     => 'Reviewer Approval Details',
     'verifier_approval'             => 'Verifier Approval',
-
     'hira_based_on_months'          => 'HIRA - Based on Months',
     'hira_based_on_status'          => 'HIRA - Based on Status',
     'hira_atar_based_on_month'      => 'HIRA ATAR - Based on Month',
     'hira_atar_based_on_status'     => 'HIRA ATAR - Based on Status',
     'hira_report_based_on_likelihood' => 'HIRA Report - Based on Likelihood',
     'hira_report_based_on_severity' => 'HIRA Report - Based on Severity',
-
     // -------------------------------------------------------------------------
     // Field Labels
     // -------------------------------------------------------------------------
@@ -90,7 +82,6 @@ return [
     'label_position_id'             => 'Position ID',
     'label_role_id'                 => 'Role ID',
     'label_reporter_id'             => 'Reporter ID',
-
     // Table headers (HIRA risk grid)
     'label_hazard'                  => 'Hazard',
     'label_risk_level'              => 'Risk Level',
@@ -101,19 +92,15 @@ return [
     'abbr_severity'                 => 'S',
     'abbr_likelihood'               => 'L',
     'abbr_risk_rate'                => 'RR',
-
     // Select / dropdown options
     'select_reviewer'               => 'Select Reviewer',
-
     // Placeholder texts
     'placeholder_recommendation'    => 'Enter Recommendation',
-
     // -------------------------------------------------------------------------
     // Section Headers (Add/Edit form)
     // -------------------------------------------------------------------------
     'hse_observer_details'          => 'HSE Observer Details',
     'btn_add_row'                   => '+ Add Row',
-
     // -------------------------------------------------------------------------
     // JS / AJAX Validation Messages (Add/Edit risk form)
     // -------------------------------------------------------------------------
@@ -141,7 +128,6 @@ return [
     'val_latest_action_required'    => 'Latest Action required',
     'val_recommendation_required'   => 'Recommendation is required',
     'val_required_action_required'  => 'Required Action required',
-
     // -------------------------------------------------------------------------
     // Validation Messages
     // -------------------------------------------------------------------------
@@ -154,7 +140,6 @@ return [
     'val_project_required'          => 'Project is required.',
     'val_likelihood_required'       => 'Please enter Likelihood',
     'val_severity_required'         => 'Please enter Severity',
-
     // -------------------------------------------------------------------------
     // Flash / Session Messages
     // -------------------------------------------------------------------------
@@ -165,7 +150,6 @@ return [
     'something_went_wrong_retry_later' => 'Something went wrong, Please try again later!',
     'something_went_wrong_try_again_later' => 'Something went wrong. Please try again later.',
     'something_went_wrong_try_again' => 'Something went wrong. Please try again.',
-
     // -------------------------------------------------------------------------
     // Notification / Email Messages
     // -------------------------------------------------------------------------
@@ -175,7 +159,6 @@ return [
     'hira_created_by'               => ':user has created a New Hira on :date and Reported Date & Time :datetime',
     'hira_atar_overdue_notification' => 'An overdue HIRA ATAR reported by :reporter was assigned to :assignee. The previous target date was :date. Please update the target date and reassign the employee.',
     'hira_atar_assigned_to'         => ':user has been assigned CA to :assignee and Target Date to complete CA :date',
-
     // -------------------------------------------------------------------------
     // SweetAlert / JS Confirmation Messages
     // -------------------------------------------------------------------------
@@ -183,7 +166,6 @@ return [
     'swal_risk_row_delete'          => 'This Risk row will be deleted.',
     'swal_will_be_removed'          => 'This will be removed.',
     'swal_please_wait'              => 'Please wait..',
-
     // -------------------------------------------------------------------------
     // PDF / Excel File Names
     // -------------------------------------------------------------------------
@@ -191,12 +173,10 @@ return [
     'hira_management_pdf_filename'  => 'hira_management.pdf',
     'hira_management_pdf_filename_capital' => 'Hira_Management.pdf',
     'risk_matrix_pdf_filename'      => 'Risk Matrix.pdf',
-
     'view_hira' => 'View HIRA',
     'no_risk_records_found' => 'No risk records found.',
     'risk_details' => 'Risk Details',
     'final_approval_details' => 'Final Approval Details',
-
     'assign_reassign_log_details' => 'Assign / Re-Assign Log Details',
     'assign_details' => 'Assign Details',
     'assigned_person_role' => "Assigned Person's Role",
@@ -268,4 +248,33 @@ return [
     'verifier_approved_subject' => 'Verifier has been "Approved" the action item and "Closed" the Hira, details are as follows:',
     'verifier_rejected_subject' => 'Verifier has been "Rejected" the action item :',
     'new_hira_updated_subject' => 'New Hira has been Updated, details are as follows :',
+    'hira_monthwise_file' => 'HIRA Monthwise',
+    'hira_status_file' => 'HIRA Status',
+    'hira_likelihood_file' => 'HIRA Likelihood',
+    'hira_severity_file' => 'HIRA Severity',
+    'risk_assessment_matrix_file' => 'Risk Assessment Matrix',
+    'hira_atar_monthwise_file' => 'HIRA ATAR Monthwise',
+    'atar_status_file' => 'ATAR Status',
+    'month' => 'Month',
+    'status' => 'Status',
+    'count' => 'Count',
+    'hira_count' => 'HIRA Count',
+    'atar_count' => 'ATAR Count',
+    'waiting_to_perform_hira' => 'Waiting to Perform HIRA',
+    'waiting_for_reviewer_approval' => 'Waiting for Reviewer Approval',
+    'reviewer_approved' => 'Reviewer Approved',
+    'hira_completed' => 'HIRA Completed',
+    'reviewer_rejected' => 'Reviewer Rejected',
+    'hira_rejected' => 'HIRA Rejected',
+    'pending' => 'Pending',
+    'irrelevant' => 'Irrelevant',
+    'approved_closed' => 'Approved & Closed',
+    'ca_pending' => 'CA Pending',
+    'waiting_for_approval' => 'Waiting for Approval',
+    'rejected' => 'Rejected',
+    'overdue' => 'Overdue',
+    'closed' => 'Closed',
+    'low' => 'Low',
+    'moderate' => 'Moderate',
+    'high' => 'High',
 ];

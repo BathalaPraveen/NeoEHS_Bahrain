@@ -256,4 +256,57 @@ return [
     'audit_plant_head_rejected_subject' => 'Le plan d’audit a été rejeté par le responsable d’usine. Les détails sont les suivants :',
     'audit_plan_updated_subject' => 'Le plan d’audit a été mis à jour et est en attente de l’approbation du chef de département. Les détails sont les suivants :',
     'audit_rescheduled_subject' => 'Le plan d’audit a été reprogrammé. Les détails sont les suivants :',
+    // Audit Plan Month Chart
+    'audit_plan_month_csv_file' => 'Rapport du plan d’audit par mois',
+    'audit_plan_month_svg_file' => 'Rapport du plan d’audit par mois',
+    'audit_plan_month_png_file' => 'Rapport du plan d’audit par mois',
+    'audit_plan_count' => 'Nombre de plans d’audit',
+    // Audit Plan Status Pie Chart
+    'audit_plan_status_csv_file' => 'Statut global de l’audit',
+    'audit_plan_status_svg_file' => 'Statut global de l’audit',
+    'audit_plan_status_png_file' => 'Statut global de l’audit',
+    // Audit Report Month Chart
+    'audit_report_month_csv_file' => 'Rapport d’audit par mois',
+    'audit_report_month_svg_file' => 'Rapport d’audit par mois',
+    'audit_report_month_png_file' => 'Rapport d’audit par mois',
+    'audit_report_count' => 'Nombre de rapports d’audit',
+    // Audit Report Status Pie Chart
+    'audit_report_status_csv_file' => 'Rapport d’audit par statut',
+    'audit_report_status_svg_file' => 'Rapport d’audit par statut',
+    'audit_report_status_png_file' => 'Rapport d’audit par statut',
+    // ATAR Month Chart
+    'atar_month_csv_file' => 'Rapport ATAR par mois',
+    'atar_month_svg_file' => 'Rapport ATAR par mois',
+    'atar_month_png_file' => 'Rapport ATAR par mois',
+    'atar_count' => 'Nombre d’ATAR',
+    // ATAR Status Pie Chart
+    'atar_status_csv_file' => 'Statut ATAR',
+    'atar_status_svg_file' => 'Statut ATAR',
+    'atar_status_png_file' => 'Statut ATAR',
+    // Tooltip
+    'audit_reports' => 'Rapports d’audit',
+    // Audit Report Status
+    'waiting_for_audit_plan_approval' => 'En attente de l’approbation du plan d’audit',
+    'audit_plan_rejected' => 'Plan d’audit rejeté',
+    'auditor_approval_request_reschedule' => 'Approbation de l’auditeur / Demande de replanification',
+    'waiting_for_reschedule' => 'En attente de replanification',
+    'waiting_for_reschedule_approval' => 'En attente de l’approbation de la replanification',
+    'waiting_for_audit_report' => 'En attente du rapport d’audit',
+    'audit_report_drafted' => 'Rapport d’audit enregistré en brouillon',
+    'waiting_for_department_head_approval' => 'En attente de l’approbation du chef de département',
+    'waiting_for_plant_head_approval' => 'En attente de l’approbation du responsable de l’usine',
+    'department_head_approval_rejected' => 'Approbation du chef de département rejetée',
+    'audit_report_completed' => 'Rapport d’audit terminé',
+    'plant_head_approval_rejected' => 'Approbation du responsable de l’usine rejetée',
+    // ATAR Status
+    'ca_pending' => 'AC en attente',
+    'ca_closed' => 'AC clôturée',
+    'ca_rejected' => 'AC rejetée',
+    'month' => 'Mois',
+    'count' => 'Nombre',
+    'drafted' => 'Brouillon',
+    'waiting_for_approval' => 'En attente d’approbation',
+    'approved' => 'Approuvé',
+    'rejected' => 'Rejeté',
+    'overdue' => 'En retard',
 ];

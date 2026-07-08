@@ -145,7 +145,7 @@ class Hira_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Hira',
+                        'name' => __('hira.hira_count'),
                         'data' => $data
                     ]
                 ],
@@ -296,7 +296,7 @@ class Hira_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'HIRA ATAR',
+                        'name' => __('hira.atar_count'),
                         'data' => $data
                     ]
                 ],
@@ -339,7 +339,5 @@ public function AtarStatusCount(Request $request)
             return response()->json(['error' => __('hira.something_went_wrong')], 500);
         }
     }
-
-
 
 }

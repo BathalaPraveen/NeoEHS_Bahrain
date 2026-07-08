@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     //Role
     'role' => 'Role',
     'role_name' => 'Role Name',
@@ -17,7 +15,6 @@ return [
     'role_import' => 'Role Import',
     'role_file' => 'Role File',
     'role_delete_msg' => 'Do you want to delete the Role',
-
     //Employee
     'employee' => 'Employee',
     'emp_manag' => 'Employee Management',
@@ -80,11 +77,9 @@ return [
     'deactivated' => 'De-Activated',
     'emp_name_string' => 'Employee name must be a string',
     'emp_delete_succ' => 'Emplopyee deleted successfully',
-
     //Notification
     'notification' => 'Notification',
     'notification_list' => 'Notification List',
-
     'administration' => 'Administration',
     'oper_mang' => 'Operating Management',
     'complist' => 'Company List',
@@ -105,7 +100,6 @@ return [
     'comp' => 'Company',
     'compdetails' => 'Company Details',
     'compdeleted_success' => 'Company deleted successfully',
-
     'unitname_req' => 'Unit Name is Required',
     'unit_deletemsg' => 'Unit deleted successfully',
     'unit_details' => 'Unit Details',
@@ -127,10 +121,8 @@ return [
     'loc_delete_msg' => 'Location deleted successfully',
     'loc_upload_succ' => 'Location uploaded sucessfully',
     'loc_upload_fail' => 'Location upload failed',
-
     'ckdes_min' => 'Minimum 5 characters required',
     'ckdes_max' => 'Maximum 600 characters allowed',
-
     'designation' => 'Designation',
     'desig_list' => 'Designation List',
     'desig_add' => 'Designation Add',
@@ -146,7 +138,6 @@ return [
     'desig_upload_fail' => 'Designation uploaded Failed',
     'desig_delete_msg' => 'Designation deleted successfully',
     'desig_details' => 'Designation Details',
-
     //UserProfile
     'user_profile' => 'User Profile',
     'profile_sett' => 'Profile Settings',
@@ -203,7 +194,6 @@ return [
     'project_upl_succ' => 'Project uploaded sucessfully',
     'project_upl_fail' => 'Project uploaded failed',
     'project_delete_succ' => 'Project deleted successfully',
-
     'access_control' => 'Access Control',
     'user_role_add' => 'User Role Add',
     'user_role_edit' => 'User Role Edit',
@@ -212,7 +202,6 @@ return [
     'role_id' => 'Role ID',
     'inactivate_btn' => 'In-Activate',
     'activate_btn' => 'Activate',
-
     'role_id_required' => 'Please enter User Role ID',
     'role_name_required' => 'Please enter User Role Name',
     'role_added_success' => 'User Role added successfully!',
@@ -220,14 +209,10 @@ return [
     'role_status_changed' => 'User Role status changed',
     'role_deleted_success' => 'User Role deleted successfully',
     'role_details_pdf' => 'User Role Details',
-
-
     'user_role_pdf' => 'User Role PDF',
     'user_role_view_title' => 'User Role view',
     'user_role_view_heading' => 'User Role View',
-
     'permission_updated_success' => 'User Role Permission successfully updated!',
-
     'user_permission' => 'User Permission',
     'users_breadcrumb' => 'Users',
     'permission' => 'Permission',
@@ -235,7 +220,6 @@ return [
     'menu' => 'Menu',
     'select_role_required' => 'Please select Role',
     'upload_error_log' => 'Upload Error Log',
-
     'upload_log_list' => 'Upload Log List',
     'module_name' => 'Module Name',
     'upload_by' => 'Upload By',
@@ -245,7 +229,6 @@ return [
     'upload_log_view' => 'Upload Log View',
     'upload_log' => 'Upload Log',
     'admin_settings_updated' => 'Admin Settings updated Successfully!',
-
     'contractor_id_required' => 'Contractor ID is required.',
     'contractor_name_required' => 'Contractor name is required.',
     'gender_required' => 'Please select the gender.',
@@ -327,7 +310,6 @@ return [
     'select_location_name' => 'Select Location Name',
     'select_unit_name' => 'Select Unit Name',
     'select_department_name' => 'Select Department Name',
-
     'contractor_edit' => 'Contractor Edit',
     'contractor_id_unique' => 'Contractor ID must be unique',
     'contractor_id_min_3_digits' => 'Contractor ID must be at least 3 digits',
@@ -338,18 +320,14 @@ return [
     'delete_certificate_confirm' => 'Do you really want to delete this Certificate?',
     'certificate_deleted_success' => 'Certificate deleted successfully.',
     'unable_delete_certificate' => 'Unable to delete certificate.',
-
     'activate_deactivate_contractor' => 'Activate/Deactivate Contractor',
     'activate_contractor' => 'Activate Contractor',
     'deactivate_contractor' => 'De-Activate Contractor',
     'do_you_want_activate_contractor' => 'Do You want to Activate Contractor',
     'do_you_want_deactivate_contractor' => 'Do You want to De-Activate Contractor',
     'contractor_activation_failed' => 'Contractor Activation Failed.',
-
     'contractor_management_pdf' => 'Contractor Management PDF',
-
     'contractor_view' => 'Contractor View',
     'view_pdf' => 'View PDF',
     'new_contractor_added_subject' => 'New Contractor Added, details are as follows :',
-
 ];

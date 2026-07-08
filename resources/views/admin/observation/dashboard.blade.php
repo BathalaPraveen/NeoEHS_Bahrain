@@ -7,28 +7,22 @@
         background-color: #4b65fb;
         color: #ffffff;
     }
-
     .custom-add-btn:hover {
         background-color: #9ea3ea !important;
         color: #ffffff;
     }
-
     .card-dashbaord {
         box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
-
     }
-
     .countclass {
         font-size: 30px;
         /* color: black; */
     }
-
     .dashboard_metric_name {
         font-weight: bold;
         /* color: #fff; */
         text-transform: uppercase;
     }
-
     .maindash-widgets-icons {
         width: 60px;
         height: 60px;
@@ -40,7 +34,6 @@
         border-radius: 10px;
         font-size: 40px;
     }
-
     .maindash-widgets-icons {
         background-image: linear-gradient(to bottom right, red, yellow);
         color: white;
@@ -120,14 +113,12 @@
                                             class="form-control end_date dates">
                                     </div>
                                 </div>
-
                                 <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                     <button type="submit" class="btn search-btn" id="searchBtn">
                                         {{ __('common.search') }}
                                     </button>
                                     <x-button-reset class="ms-1"></x-button-reset>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -217,12 +208,9 @@
         ObservationStatusCount();
         ObservationCategoryMonthChart();
     });
-
     function ObservationDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
         start_date = "", end_date = "") {
-
         var url = "{{ admin_url('observation/dashboard/ObservationDisplayCardDashboard') }}";
-
         // Reset UI
         $.ajax({
             type: 'get',
@@ -237,27 +225,20 @@
             },
             cache: false,
             success: function(response) {
-
                 if (response.ObservationStatus) {
-
                     let ps = response.ObservationStatus;
-
                     let observation_total = parseInt(ps.observation_total) || 0;
                     let closingPercentage = parseFloat(ps.observation_closing_percentage) || 0;
-
                     $('#observation_total').html(observation_total);
                     $('#observation_closer').html(closingPercentage.toFixed(2));
                 }
             },
-
             error: function(xhr, status, error) {
                 console.error("Error fetching data: ", error);
             }
         });
     }
-
     var ObservationMonthchart = null;
-
     function DisplayObservationMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
         var url = "{{ admin_url('observation/dashboard/ObservationMonthCount') }}";
         $('observation_month').html('');
@@ -288,16 +269,17 @@
                     $('#observation_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
                                {{ __('common.no_data_found') }}
-
                             </div>
                         `);
                     return;
                 }
+              let chartData = prepareMonthChartData(formattedData);
                 ObservationMonthchart = new ApexCharts(
                     document.querySelector("#observation_month"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -321,11 +303,10 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
-                                    if (!months[index] || count === 0) return;
+                                 let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                     let params = new URLSearchParams({
-                                        dashboard_month: months[index],
+                                        month: chartData.months[index],
                                         company: company_id,
                                         location: location_id,
                                         unit: unit_id,
@@ -339,23 +320,16 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                        categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
                             }
                         },
                         yaxis: {
-                            min: 0,
-                            tickAmount: maxValue <= 5 ? maxValue : 6,
-                            forceNiceScale: true,
-                            labels: {
-                                formatter: function(val) {
-                                    return Number.isInteger(val) ? val : '';
-                                }
-                            }
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -364,7 +338,8 @@
                             }
                         },
                         legend: {
-                            position: 'bottom'
+                            position: 'bottom',
+                            inverseOrder: window.isRtl
                         },
                         colors: ['#536bf5'],
                         dataLabels: {
@@ -372,12 +347,11 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "BBS"
+                                formatter: val => val + "{{ __('observation.bbs_d') }}"
                             }
                         }
                     }
                 );
-
                 ObservationMonthchart.render();
             },
             error: function(xhr) {
@@ -388,24 +362,17 @@
             }
         });
     }
-
     var Observationstatuschart = null;
-
     function ObservationStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('observation/dashboard/ObservationStatusCount') }}";
-
         $('#observation_status').html("");
-
         if (Observationstatuschart) {
             Observationstatuschart.destroy();
             Observationstatuschart = null;
         }
-
         $.ajax({
             type: 'GET',
             url: url,
-
             data: {
                 company_id: company_id,
                 location_id: location_id,
@@ -415,33 +382,50 @@
                 end_date: end_date,
             },
             success: function(response) {
-
                 let data = response.status_data || [];
-
-                let labels = data.map(item => item.status);
+                let labels = data.map(item => {
+                    switch (item.status) {
+                        case 'Drafted':
+                            return "{{ __('observation.drafted') }}";
+                        case 'Waiting for Supervisor Action':
+                            return "{{ __('observation.waiting_for_supervisor_action') }}";
+                        case 'Observation Closed':
+                            return "{{ __('observation.observation_closed') }}";
+                        case 'Pending':
+                            return "{{ __('observation.pending') }}";
+                        case 'EPC E&S Manager Approval':
+                            return "{{ __('observation.epc_es_manager_approval') }}";
+                        case 'EPC E&S Manager Rejected':
+                            return "{{ __('observation.epc_es_manager_rejected') }}";
+                        case 'Overdue':
+                            return "{{ __('observation.overdue') }}";
+                        case 'PC/OE - HSSE Manager Approval':
+                            return "{{ __('observation.pc_oe_hsse_manager_approval') }}";
+                        case 'PC/OE - HSSE Manager Rejected':
+                            return "{{ __('observation.pc_oe_hsse_manager_rejected') }}";
+                        default:
+                            return item.status;
+                    }
+                });
                 let values = data.map(item => Number(item.count));
                 let statusIds = data.map(item => item.status_id);
                 let total = values.reduce((a, b) => a + b, 0);
-
                 if (total === 0) {
                     $('#observation_status').html(
                         "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                     );
                     return;
                 }
-
-
                 let container = document.querySelector("#observation_status");
-
                 if (!container) {
                     console.error("Chart container not found");
                     return;
                 }
-
                 Observationstatuschart = new ApexCharts(container, {
                     chart: {
                         type: 'pie',
                         height: 340,
+                        ...getApexLocaleConfig(),
                         toolbar: {
                             show: true,
                             tools: {
@@ -455,21 +439,16 @@
                                 },
                                 svg: {
                                     filename: "{{ __('observation.bbs_status') }}"
-
                                 },
                                 png: {
                                     filename: "{{ __('observation.bbs_status') }}"
-
                                 }
                             }
                         },
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
-
                                 let selectedStatusId = statusIds[config.dataPointIndex];
-
                                 if (selectedStatusId === undefined) return;
-
                                 let params = new URLSearchParams({
                                     app_status: selectedStatusId,
                                     company: company_id,
@@ -479,18 +458,20 @@
                                     start_date: start_date,
                                     end_date: end_date,
                                 });
-
                                 window.location.href =
                                     "{{ admin_url('observation/list') }}?" +
                                     params.toString();
                             }
                         }
-
                     },
                     labels: labels,
                     series: values,
                     legend: {
-                        position: 'bottom'
+                        position: 'bottom',
+                        legend: {
+                            position: 'bottom',
+                            inverseOrder: window.isRtl
+                        },
                     },
                     colors: [
                         '#95a5a6', // Drafted (Grey)
@@ -503,14 +484,9 @@
                         '#1abc9c', // PC/OE - HSSE Manager Approval (Teal)
                         '#e67e22' // PC/OE - HSSE Manager Rejected (Dark Orange)
                     ]
-
                 });
-
-
-
                 Observationstatuschart.render();
             },
-
             error: function(xhr) {
                 console.error("Error fetching status chart:", xhr.responseText);
                 $('#observation_status').html(
@@ -519,22 +495,16 @@
             }
         });
     }
-
     let observation_categoryMonthChart = null;
-
     function ObservationCategoryMonthChart(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-
         var url = "{{ admin_url('observation/dashboard/ObservationCategoryMonthChart') }}";
-
         // Clear container
         $('#observation_category').html('');
-
         // Destroy old chart if exists
         if (observation_categoryMonthChart) {
             observation_categoryMonthChart.destroy();
             observation_categoryMonthChart = null;
         }
-
         $.ajax({
             type: 'GET',
             url: url,
@@ -549,11 +519,7 @@
             dataType: 'json',
             success: function(response) {
                 let formattedData = response.status_data;
-
-                console.log(formattedData);
-
                 let hasData = formattedData.series.some(s => s.data.some(v => v > 0));
-
                 if (!hasData) {
                     $('#observation_category').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
@@ -562,14 +528,14 @@
                         `);
                     return;
                 }
-
-
                 // Create new chart and save to global variable
+                let chartData = prepareMonthChartData(formattedData);
                 observation_categoryMonthChart = new ApexCharts(
                     document.querySelector("#observation_category"), {
                         chart: {
                             type: 'bar',
                             height: 350,
+                            ...getApexLocaleConfig(),
                             stacked: true,
                             toolbar: {
                                 show: true,
@@ -587,21 +553,15 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
-                                    const monthIndex = config.dataPointIndex;
-                                    const seriesIndex = config.seriesIndex;
-
+                                    const monthIndex = chartData.dataPointIndex;
+                                    const seriesIndex = chartData.seriesIndex;
                                     if (monthIndex < 0 || seriesIndex < 0) return;
-
                                     const selectedSeries = formattedData.series[seriesIndex];
                                     const categoryId = selectedSeries.category_id;
                                     const value = selectedSeries.data[monthIndex];
-
                                     // Convert month index to month number (Jan=1, Feb=2...)
                                     const monthNumber = monthIndex + 1;
-
                                     if (!categoryId || value === 0) return;
-
                                     let params = new URLSearchParams({
                                         dashboard_month: monthNumber, // ✅ INTEGER month
                                         dashboard_category: categoryId, // ✅ REAL category ID
@@ -612,16 +572,17 @@
                                         start_date: start_date || '',
                                         end_date: end_date || ''
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('observation/list') }}?" + params.toString();
                                 }
                             }
-
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                            categories: chartData.categories
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -630,10 +591,8 @@
                             }
                         },
                         legend: {
-                            show: true,
                             position: 'bottom',
-                            horizontalAlign: 'center',
-                            showForSingleSeries: true
+                            inverseOrder: window.isRtl
                         },
                         colors: ['hsl(273, 88%, 38%)', '#7dbb7f', '#53c1be', '#ffd966', '#4a90e2',
                             '#eb2f96', '#b6d7a8', '#f4cccc', '#a2c4c9', '#e06666'
@@ -641,28 +600,23 @@
                         dataLabels: {
                             enabled: true,
                             formatter: function(val, opts) {
-
                                 const seriesIndex = opts.seriesIndex;
                                 const dataPointIndex = opts.dataPointIndex;
                                 const total = opts.w.globals.stackedSeriesTotals[dataPointIndex];
-
                                 // Show only on top stack
                                 if (seriesIndex === opts.w.globals.series.length - 1) {
                                     return total > 0 ? total : '';
                                 }
-
                                 return '';
                             }
                         },
-
                         tooltip: {
                             y: {
-                                formatter: val => val + " BBS"
+                                formatter: val => val + "{{ __('observation.bbs_d') }}"
                             }
                         }
                     }
                 );
-
                 observation_categoryMonthChart.render();
             },
             error: function(xhr, status, error) {
@@ -671,8 +625,6 @@
             }
         });
     }
-
-
     $(document).on('change', '#company_id', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -748,30 +700,24 @@
             $('#department_id').trigger('change');
         }
     });
-
     // filter dashboard
     function filterDashboard() {
-
         let company_id = $("#company_id").val();
         let location_id = $("#location_id").val();
         let unit_id = $('#unit_id').val();
         let department_id = $('#department_id').val();
         let start_date = $('#start_date').val();
         let end_date = $('#end_date').val();
-
         ObservationDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayObservationMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         ObservationStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         ObservationCategoryMonthChart(company_id, location_id, unit_id, department_id, start_date, end_date);
     }
-
-
     $('#formsearch').submit(function(e) {
         e.preventDefault();
         filterDashboard();
         searchApplied = true;
     });
-
     $(document).on('click', '#resetform', function() {
         $('#formsearch .select2').val(null).trigger('change');
         $('#formsearch .date-reset').val('').trigger('change');
@@ -781,9 +727,7 @@
         filterDashboard();
         searchApplied = false;
     });
-
     let searchApplied = false;
-
     function cardRedirectUrl(url) {
         let form = $('<form>', {
             method: 'POST',
@@ -823,7 +767,6 @@
         $('body').append(form);
         form.submit();
     }
-
     $('.observation_total').on('click', function() {
         cardRedirectUrl("{{ admin_url('observation/list') }}");
     });
@@ -833,19 +776,15 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function(e) {
-
             $('.end_date').datepicker('setStartDate', e.date);
         });
-
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function(e) {
-
             $('.start_date').datepicker('setEndDate', e.date);
         });
-
     })
 </script>
 @endpush

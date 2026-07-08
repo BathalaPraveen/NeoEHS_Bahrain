@@ -1,5 +1,4 @@
 <?php
-
 return [
     'emg_manag' => 'Emergency Management',
     //Disaster Type
@@ -109,4 +108,19 @@ return [
     'emg_updated_by' => ':user has updated an Emergency Alert on :date and Reported Date & Time :datetime',
     'emg_mail_created' => 'New Emergency Alert has been Updated, details are as follows :',
     'emg_mail_updated' => 'Emergency Alert has been Updated, details are as follows :',
+    // Emergency Month Report
+    'emergency_month_csv_file' => 'Emergency Report Based on Months',
+    'emergency_month_svg_file' => 'Emergency Report Based on Months',
+    'emergency_month_png_file' => 'Emergency Report Based on Months',
+    // Emergency Type Pie Report
+    'emergency_type_csv_file' => 'Emergency Report Based on Type',
+    'emergency_type_svg_file' => 'Emergency Report Based on Type',
+    'emergency_type_png_file' => 'Emergency Report Based on Type',
+    // Emergency Type Month Report
+    'emergency_type_month_csv_file' => 'Emergency Type Report Based on Months',
+    'emergency_type_month_svg_file' => 'Emergency Type Report Based on Months',
+    'emergency_type_month_png_file' => 'Emergency Type Report Based on Months',
+    // Tooltip
+    'emergency' => 'Emergency',
+    'emergencies' => 'Emergencies',
 ];
