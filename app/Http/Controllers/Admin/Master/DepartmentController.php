@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -20,19 +18,14 @@ use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Department;
 use App\Models\User;
 use App\Models\UploadLog;
-
-
 class DepartmentController extends Controller
 {
-
     private $company;
     private $user;
     private $department;
     private $location;
     private $unit;
     private $uploadlog;
-
-
     public function __construct()
     {
         $this->company = new Company();
@@ -42,7 +35,6 @@ class DepartmentController extends Controller
         $this->department = new Department();
         $this->uploadlog = new UploadLog();
     }
-
     public function index(Request $request)
     {
         if (Auth::check()) {
@@ -122,7 +114,6 @@ class DepartmentController extends Controller
                 'location_id.required' => __('administration.location_name_req'),
                 'unit_id.required' => __('administration.unitname_req'),
                 'department_name.required' => __('administration.deptname_req')
-
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -141,7 +132,6 @@ class DepartmentController extends Controller
             return redirect(admin_url('department/list'));
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -161,7 +151,6 @@ class DepartmentController extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -193,7 +182,6 @@ class DepartmentController extends Controller
             return redirect(admin_url('department/list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -205,8 +193,6 @@ class DepartmentController extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -252,8 +238,7 @@ class DepartmentController extends Controller
             report($ex);
         }
     }
-
-    public function ExportPdf(Request $request)
+     public function ExportPdf(Request $request)
     {
         try {
             $allData = $this->department->exportdata();
@@ -280,11 +265,12 @@ class DepartmentController extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.master.department.pdf', $data);
             $html = $view->render();

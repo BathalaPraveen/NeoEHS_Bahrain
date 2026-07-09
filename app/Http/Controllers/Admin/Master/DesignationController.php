@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -17,7 +15,6 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use App\Models\UserRole;
 use App\Jobs\Admin\Master\ImportDesginationJob;
-
 class DesignationController extends Controller
 {
     private $uploadlog;
@@ -311,11 +308,12 @@ class DesignationController extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.master.designation.pdf', $data);
             $html = $view->render();

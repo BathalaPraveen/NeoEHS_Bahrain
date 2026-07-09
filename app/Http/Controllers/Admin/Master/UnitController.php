@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -20,8 +18,6 @@ use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Department;
 use App\Models\User;
 use App\Models\UploadLog;
-
-
 class UnitController extends Controller
 {
     private $company;
@@ -30,10 +26,8 @@ class UnitController extends Controller
     private $Department;
     private $unit;
     private $uploadlog;
-
     public function __construct()
     {
-
         $this->company = new Company();
         $this->user = new User();
         $this->Department = new Department();
@@ -41,7 +35,6 @@ class UnitController extends Controller
         $this->location = new Location();
         $this->uploadlog = new UploadLog();
     }
-
     public function index(Request $request)
     {
         if (Auth::check()) {
@@ -70,7 +63,6 @@ class UnitController extends Controller
                         ->make(true);
                     return $datatables;
                 } catch (Exception $ex) {
-
                     return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
@@ -183,7 +175,6 @@ class UnitController extends Controller
             return redirect(admin_url('unit/list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -216,7 +207,6 @@ class UnitController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->unit_id;
@@ -236,12 +226,10 @@ class UnitController extends Controller
                     $exportData
                 );
         } catch (Exception $ex) {
-
             report($ex);
         }
     }
-
-    public function ExportPdf(Request $request)
+     public function ExportPdf(Request $request)
     {
         try {
             $allData = $this->unit->exportdata();
@@ -267,18 +255,18 @@ class UnitController extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.master.unit.pdf', $data);
             $html = $view->render();
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-
             $filename = __('common.unit') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
@@ -336,7 +324,6 @@ class UnitController extends Controller
                 dispatch(new ImportUnitJob($details));
                 //    dispatch((new ImportUnitJob($details))->onQueue('unit'));
             }
-
             $insert_data['log_id'] = $insert_id;
             $insert_data['Uploded_by'] = Auth::user()->toArray();
             Session::flash('success', __('administration.unit_upld_succ'));
@@ -346,13 +333,11 @@ class UnitController extends Controller
             return redirect(admin_url('unit/list'));
         }
     }
-
     public function list(Request $request, $locationId)
     {
         $locationId = decryptId($locationId);
         $id = decryptId($request->id);
         $unit = $this->unit->ajaxList($locationId, $id);
-
         return response()->json($unit);
     }
     public function DownloadSample(Request $request)
@@ -363,7 +348,6 @@ class UnitController extends Controller
         //return Response::download($filePath, $customFileName);
         return redirect(url($filePath));
     }
-
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -377,7 +361,6 @@ class UnitController extends Controller
                 $id = decryptId($id);
                 $record = $this->unit->ExistuniqueCheck($unit_name, $location_id, $company_id, $id);
             }
-
             if ($record->count()) {
                 return Response::json(false);
             }

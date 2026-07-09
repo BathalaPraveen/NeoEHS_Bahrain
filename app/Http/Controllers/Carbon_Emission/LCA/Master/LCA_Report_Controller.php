@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Carbon_Emission\LCA\Master;
 use Illuminate\Support\Carbon;
 use App\Http\Controllers\Controller;
@@ -16,14 +15,11 @@ use Str;
 use App\Models\Carbon_Emission\Lca\Master\Carbon_Lca_Uom_Model;
 use App\Models\Carbon_Emission\Lca\Master\Carbon_Lca_Product_Model;
 use App\Models\Carbon_Emission\Lca\Master\Carbon_Lca_Report_Model;
-
 class LCA_Report_Controller extends Controller
 {
-
     private $carbon_lca_uom;
     private $product;
     private $report;
-
     public function __construct()
     {
         $this->carbon_lca_uom = new Carbon_Lca_Uom_Model;
@@ -143,7 +139,6 @@ class LCA_Report_Controller extends Controller
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $uomList  = $this->carbon_lca_uom->select('id', 'uom')->where('status', '1')->get();
             $reportdata = $this->report->find($id);
-
             $data = array(
                 'uomList' => $uomList,
                 'reportdata' => $reportdata,
@@ -226,7 +221,6 @@ class LCA_Report_Controller extends Controller
             dd($ex);
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -264,7 +258,6 @@ class LCA_Report_Controller extends Controller
                 $export[] =  getFinancialYear($data->year);
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
-
                 $i++;
             }
             $writer = SimpleExcelWriter::streamDownload('LCA Report.xlsx')
@@ -302,7 +295,6 @@ class LCA_Report_Controller extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';

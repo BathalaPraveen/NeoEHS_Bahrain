@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Carbon_Emission\LCA\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -15,14 +13,10 @@ use Response;
 use Str;
 use App\Models\Carbon_Emission\Lca\Master\Carbon_Lca_Uom_Model;
 use App\Models\Carbon_Emission\Lca\Master\Carbon_Lca_Product_Model;
-
-
 class ProductController extends Controller
 {
-
     private $carbon_lca_uom;
     private $product;
-
     public function __construct()
     {
         $this->carbon_lca_uom = new Carbon_Lca_Uom_Model;
@@ -68,7 +62,6 @@ class ProductController extends Controller
         );
         return view('carbon_emission.lca.product.list', $data);
     }
-
     public function Add(Request $request)
     {
         try {
@@ -91,7 +84,6 @@ class ProductController extends Controller
             $messages = [
                 'uom_id.required' => 'Please enter UOM Name',
                 'product.required' => 'Please enter Product Name',
-
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -125,7 +117,6 @@ class ProductController extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -151,7 +142,6 @@ class ProductController extends Controller
             return redirect(admin_url('carbon/lca/product/list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -184,7 +174,6 @@ class ProductController extends Controller
                 $export[] =  $data->product;
                 $export[] =  Displaydateformat($data->created_at);
                 $exportData[] = $export;
-
                 $i++;
             }
             $writer = SimpleExcelWriter::streamDownload('LCA Product Master.xlsx')
@@ -220,7 +209,6 @@ class ProductController extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -240,7 +228,6 @@ class ProductController extends Controller
         $product = $this->product->ajaxList($uomId, $id);
         return response()->json($product);
     }
-
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {

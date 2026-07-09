@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\ContractorManagement;
-
 use Response;
 use Exception;
 use App\Models\Admin\Master\Unit;
@@ -12,7 +10,6 @@ use App\Models\Admin\Master\Company;
 use App\Models\Admin\Master\Location;
 use App\Models\UserRole;
 use App\Models\Admin\Master\Designation;
-
 use App\Models\Admin\EmployeeManagement\EmployeeType;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -26,7 +23,6 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use App\Models\User;
 use App\Mail\ContractorActivationEmail;
-
 class ContractorController extends Controller
 {
     private $company;
@@ -38,7 +34,6 @@ class ContractorController extends Controller
     private $Designation;
     private $EmployeeType;
     private $User;
-
     public function __construct()
     {
         $this->company = new Company();
@@ -71,7 +66,6 @@ class ContractorController extends Controller
                             } else if ($row->status == 3) {
                                 $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >" . __('administration.deactivated') . "<span>";
                             }
-
                             return $text;
                         })
                         ->addColumn('action', function ($row) {
@@ -211,7 +205,6 @@ class ContractorController extends Controller
                 if (!File::exists($destinationPath)) {
                     File::makeDirectory($destinationPath, 0777, true);
                 }
-
                 // Loop 1
                 if ($file && is_array($file)) {
                     foreach ($file as $files) {
@@ -223,7 +216,6 @@ class ContractorController extends Controller
                         $this->competency->store_certident($contractor_id, $fileName, $fileExt, $fileSize, $filePath);
                     }
                 }
-
                 // Loop 2
                 if ($file2 && is_array($file2)) {
                     foreach ($file2 as $index => $files2) {
@@ -235,7 +227,6 @@ class ContractorController extends Controller
                         $this->competency->store_othercertident($contractor_id, $index, $fileName, $fileExt, $fileSize, $filePath);
                     }
                 }
-
                 // mail
                 $details = [
                     'id' => $contractor->id,
@@ -300,11 +291,9 @@ class ContractorController extends Controller
             if ($record->count()) {
                 return Response::json(false);
             }
-
             return response()->json(true);
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -318,7 +307,6 @@ class ContractorController extends Controller
                 'competencyCertificates' => $certificates['competencyCertificates'],
                 'otherCertificates' => $certificates['otherCertificates'],
             ];
-
             return view('contractor.edit', $data);
         } catch (Exception $error) {
             report($error->getMessage());
@@ -328,7 +316,6 @@ class ContractorController extends Controller
     {
         // dd($request);
         // dd($request->all(), $request->file('competency_certi'));
-
         try {
             $contractor_id = decryptId($request->contractor_id);
             $user_id = $request->user_id;
@@ -457,7 +444,6 @@ class ContractorController extends Controller
     public function deleteone(Request $request)
     {
         try {
-
             $id = $request->input('id');
             if ($id) {
                 $this->competency->deleteonerecord($id);
@@ -528,11 +514,10 @@ class ContractorController extends Controller
                     $exportData
                 );
         } catch (Exception $ex) {
-
             report($ex);
         }
     }
-    public function ExportPdf(Request $request)
+   public function ExportPdf(Request $request)
     {
         try {
             $allData = $this->contractor->exportdata();
@@ -556,11 +541,13 @@ class ContractorController extends Controller
                 'pagetitle' => __('administration.contractor_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -568,6 +555,8 @@ class ContractorController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('contractor.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('administration.contractor_data') . '.pdf';
             $mpdf->Output($filename, 'D');
@@ -576,7 +565,6 @@ class ContractorController extends Controller
             dd($ex);
         }
     }
-
     public function getContractor(Request $request)
     {
         $contractorList = $this->contractor
@@ -609,7 +597,6 @@ class ContractorController extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function contractorDeActivate(Request $request)
     {
         $id = $request->login_id;
@@ -622,11 +609,9 @@ class ContractorController extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function passwordstore(Request $request)
     {
         try {
-
             $id = $request->id;
             $rules = [
                 'password' => 'required',

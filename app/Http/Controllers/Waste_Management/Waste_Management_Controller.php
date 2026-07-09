@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Waste_Management;
-
 use Session;
 use Exception;
 use DataTables;
@@ -11,7 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Waste_Management\Waste_Management_Model;
@@ -24,9 +21,6 @@ use App\Models\Waste_Management\Vendor_Master_Model;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use App\Models\Admin\EmployeeManagement\Employee;
-
-
-
 class Waste_Management_Controller extends Controller
 {
     private $waste_management;
@@ -42,10 +36,8 @@ class Waste_Management_Controller extends Controller
     private $dept;
     private $waste_category;
     private $company;
-
     public function __construct()
     {
-
         $this->waste_management = new Waste_Management_Model();
         $this->waste_management_report = new Waste_Management_Report_Model();
         $this->type = new Waste_Type_Master_Model();
@@ -71,7 +63,6 @@ class Waste_Management_Controller extends Controller
                         ->addColumn('disposed_date', function ($row) {
                             return Displaydateformat($row->disposed_date);
                         })
-
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             // if (CheckUserPermission('view')) {
@@ -80,7 +71,6 @@ class Waste_Management_Controller extends Controller
                             // }
                             return $btn;
                         })
-
                         // ->rawColumns(['action','atar_report_datetime','atar_risk_id','status_text','fk_atar_new_target_datetime'])
                         ->rawColumns(['action', 'disposed_date',])
                         ->setFilteredRecords($data['total_records'])
@@ -120,10 +110,8 @@ class Waste_Management_Controller extends Controller
             'end_date' => $request->get('end_date'),
             'month' => $request->get('month'),
         );
-
         return view('waste_management.waste_management.list', $data);
     }
-
     public function getsubcategory($cat_id)
     {
         $subcategory = $this->subcategory
@@ -131,7 +119,6 @@ class Waste_Management_Controller extends Controller
             ->where('was_sub_cat_status', '1')
             ->where('was_cat_id', $cat_id)
             ->get();
-
         return response()->json($subcategory, 200);
     }
     public function getwastetype($cat_id, $subcat_id)
@@ -142,7 +129,6 @@ class Waste_Management_Controller extends Controller
             ->where('was_waste_type_category', $cat_id)
             ->where('was_waste_type_subcategory', $subcat_id)
             ->get();
-
         return response()->json($wastetype, 200);
     }
     public function getwastetypes(Request $request)
@@ -161,7 +147,6 @@ class Waste_Management_Controller extends Controller
         $wasteTypes = $query->get();
         return response()->json($wasteTypes, 200);
     }
-
     public function report_list(Request $request)
     {
         if (Auth::check()) {
@@ -211,7 +196,6 @@ class Waste_Management_Controller extends Controller
             'start_date' => $request->get('start_date'),
             'end_date' => $request->get('end_date'),
             'month' => $request->get('month'),
-
         );
         return view('waste_management.waste_management.reportlist', $data);
     }
@@ -286,7 +270,6 @@ class Waste_Management_Controller extends Controller
     public function Disreport_store(Request $request)
     {
         try {
-
             try {
                 $this->waste_management_report->store();
                 Session::flash('success', 'Your data has been created successfully!');
@@ -309,10 +292,8 @@ class Waste_Management_Controller extends Controller
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
-
             $DisposalData = $this->waste_management->find($id);
             $id =  $DisposalData->disposal_auto_id;
-
            $companys  = $this->company->select('id', 'company_name')->where('status', '1')
                 ->where('id', $DisposalData->disposal_comp_id)
                 ->get();
@@ -339,7 +320,6 @@ class Waste_Management_Controller extends Controller
                 ->first();
             $vendor_name = $this->vendor->select('vendor_auto_id', 'vendor_name')->where('vendor_status', 'Y')
                 ->get();
-
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $quantity = $DisposalData->disposal_quantity;
             $data = array(
@@ -387,7 +367,6 @@ class Waste_Management_Controller extends Controller
             //     return redirect()->back()->withErrors($validator)->withInput();
             // }
             $userdataUpdate =  $this->waste_management->updatewaste($id, $disposed);
-
             $details = [
                 'disposal_id' => $complianceData->disposal_id,
                 'disposal_reporter_type_id' => $complianceData->disposal_reporter_type_id,
@@ -397,8 +376,6 @@ class Waste_Management_Controller extends Controller
                 'disposal_reporter_id' => $complianceData->disposal_reporter_id,
                 'updated_at' => $complianceData->updated_at,
             ];
-
-
             // Notification
             // $notfid = $id;
             // $message = 'Waste Management has been updated';
@@ -420,9 +397,7 @@ class Waste_Management_Controller extends Controller
             //     'assigned_user' =>  Auth::id(),
             //     'updated_by' => Auth::id(),
             // );
-
             // notificationSave($notificationData);
-
             Session::flash('success', 'Your data has been updated successfully!');
             return redirect(admin_url('waste_management/disposal'));
         } catch (Exception $ex) {
@@ -432,7 +407,6 @@ class Waste_Management_Controller extends Controller
             return redirect(admin_url('waste_management/disposal'));
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -473,12 +447,10 @@ class Waste_Management_Controller extends Controller
             report($ex);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
             $allData = $this->waste_management->exportdata();
-
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -518,7 +490,6 @@ class Waste_Management_Controller extends Controller
             report($ex);
         }
     }
-
     public function report_exportExcel(Request $request)
     {
         try {
@@ -562,7 +533,6 @@ class Waste_Management_Controller extends Controller
             report($ex);
         }
     }
-
     public function report_exportPdf(Request $request)
     {
         try {
@@ -586,7 +556,6 @@ class Waste_Management_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => "Waste Management Report",
             );
-
             $property = [
                 'tempDir' => 'public/pdf/temp/',
                 'mode' => 'c',

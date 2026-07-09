@@ -202,7 +202,6 @@ class Policy_Version_Controller extends Controller
             report($ex);
         }
     }
-
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {

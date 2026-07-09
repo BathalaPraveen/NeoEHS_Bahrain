@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Policy_Management;
-
 use Exception;
 use Carbon\Carbon;
 use App\Models\User;
@@ -18,10 +16,8 @@ class Policy_Dashboard_Controller extends Controller
     private $unit;
     private $location;
     private $company;
-
     private $policy;
     private $assignpolicy;
-
     public function __construct()
     {
         $this->User = new User();
@@ -42,7 +38,6 @@ class Policy_Dashboard_Controller extends Controller
                 in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
-
             ) {
                 $masterLink = [
                     [
@@ -60,23 +55,18 @@ class Policy_Dashboard_Controller extends Controller
                         'icon_color' => 'text-primary',
                     ]
                 ];
-
                 $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
-
                 $data = [
                     'masterLink' => $masterLink,
                     'companyList' => $companyList,
-
                 ];
             }
             return view('policy_management.dashboard.dashboard', $data);
         }
     }
-
     public function PolicyDisplayCardDashboard(Request $request)
     {
         try {
-
             $company_id    = $request->input('company_id');
             $location_id   = $request->input('location_id');
             $unit_id       = $request->input('unit_id');
@@ -89,7 +79,6 @@ class Policy_Dashboard_Controller extends Controller
             $AssignPolicyCard = $this->assignpolicy->getAssignPolicyCardStatus(
                 $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
             );
-
             return response()->json([
                 'PolicyCard' => $PolicyCard,
                 'AssignPolicyCard' => $AssignPolicyCard,
@@ -108,7 +97,6 @@ class Policy_Dashboard_Controller extends Controller
             $department_id       = $request->department_id;
             $start_date = $request->input('start_date');
             $end_date = $request->input('end_date');
-
             $rows = $this->policy->getpolicymonthwise($company_id, $location_id, $unit_id,$department_id, $start_date , $end_date )
                 ->keyBy('month'); // important
             $categories = [];
@@ -144,18 +132,15 @@ public function PolicyStatus(Request $request)
             $department_id = $request->department_id;
             $start_date       = $request->start_date;
             $end_date       = $request->end_date;
-
             $statusData = $this->policy->getPolicyStatusCount(
                 $company_id,
                 $location_id,
                 $unit_id,
                 $department_id,$start_date, $end_date
             );
-
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
@@ -172,22 +157,17 @@ public function PolicyStatus(Request $request)
             $department_id = $request->department_id;
             $start_date       = $request->start_date;
             $end_date       = $request->end_date;
-
-
             $rows = $this->assignpolicy
                 ->getassignpolicyByMonth($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date  )
                 ->keyBy('month');
-
             $categories = [];
             $data = [];
             $months = [];
-
             for ($m = 1; $m <= 12; $m++) {
                 $categories[] = Carbon::create()->month($m)->format('F');
                 $months[] = $m;
                 $data[] = isset($rows[$m]) ? (int)$rows[$m]->count : 0;
             }
-
             return response()->json([
                 'categories' => $categories,
                 'series' => [
@@ -203,8 +183,6 @@ public function PolicyStatus(Request $request)
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
-
    public function AssignStatus(Request $request)
     {
         try {
@@ -214,18 +192,15 @@ public function PolicyStatus(Request $request)
             $department_id = $request->department_id;
             $start_date       = $request->start_date;
             $end_date       = $request->end_date;
-
             $statusData = $this->assignpolicy->getAssignStatusCount(
                 $company_id,
                 $location_id,
                 $unit_id,
                 $department_id,$start_date, $end_date
             );
-
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
@@ -233,5 +208,4 @@ public function PolicyStatus(Request $request)
             ], 500);
         }
     }
-
 }

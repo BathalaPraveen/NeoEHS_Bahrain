@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\safety_meeting;
-
 use Exception;
 use Carbon\Carbon;
 use App\Models\User;
@@ -19,7 +17,6 @@ use Illuminate\Support\Facades\Session;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\safety_meeting\Meeting_Model;
 use App\Models\safety_meeting\Meeting_Task_Model;
-
 class Meeting_Dashboard extends Controller
 {
     private $User;
@@ -29,7 +26,6 @@ class Meeting_Dashboard extends Controller
     private $meeting;
     private $location;
     private $company;
-
     public function __construct()
     {
         $this->User = new User();
@@ -52,9 +48,7 @@ class Meeting_Dashboard extends Controller
                 in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
-
             ) {
-
             $masterLink = [
                     [
                         'link' => 'meeting/list',
@@ -71,7 +65,6 @@ class Meeting_Dashboard extends Controller
                         'icon_color' => 'text-primary',
                     ],
                 ];
-
                 $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
                 $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
                 $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
@@ -85,7 +78,6 @@ class Meeting_Dashboard extends Controller
             return view('safety_meeting.dashboard', $data);
         }
     }
-
     public function MeetingDisplayCardDashboard(Request $request)
     {
         try {
@@ -95,22 +87,17 @@ class Meeting_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
-
             $MeetingStatus = $this->meeting->getMeetingcount(
                 $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
             );
-
             return response()->json([
                 'MeetingStatus' => $MeetingStatus,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function TaskDisplayCardDashboard(Request $request)
     {
         try {
@@ -120,21 +107,17 @@ class Meeting_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
             $TaskStatus = $this->task_meeting->getMeetingCard(
                 $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
             );
-
             return response()->json([
                 'TaskStatus' => $TaskStatus,
             ]);
-
         } catch (\Exception $ex) {
             report($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function MeetingCalendar(Request $request)
     {
         try {
@@ -146,15 +129,12 @@ class Meeting_Dashboard extends Controller
                 $request->start_date,
              $request->end_date
             );
-
             return response()->json($events);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json([], 500);
         }
     }
-
     public function MeetingMonthCount(Request $request)
     {
         try {
@@ -164,8 +144,6 @@ class Meeting_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
-
             $rows = $this->meeting->Meetingmonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
                 ->keyBy('month'); // important
             $categories = [];
@@ -191,7 +169,6 @@ class Meeting_Dashboard extends Controller
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function MeetingStatusCount(Request $request)
     {
         try {
@@ -201,19 +178,16 @@ class Meeting_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
             $statusData = $this->meeting->taskStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
             // dd(  $request);
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function TaskStatusCount(Request $request)
     {
         try {
@@ -223,19 +197,16 @@ class Meeting_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
             $statusData = $this->task_meeting->taskStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
             // dd(  $request);
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function TaskMonthCount(Request $request)
     {
         try {
@@ -245,8 +216,6 @@ class Meeting_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
-
             $rows = $this->task_meeting->taskmonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
                 ->keyBy('month'); // important
             $categories = [];
@@ -272,5 +241,4 @@ class Meeting_Dashboard extends Controller
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
 }

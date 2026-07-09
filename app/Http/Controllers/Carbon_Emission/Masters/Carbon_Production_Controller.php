@@ -70,7 +70,6 @@ class Carbon_Production_Controller extends Controller
         }
         return view('carbon_emission.master.production.list', $data);
     }
-
     public function Production_Add()
     {
         try {
@@ -83,8 +82,6 @@ class Carbon_Production_Controller extends Controller
             report($ex);
         }
     }
-
-
     public function Production_Store(Request $request)
     {
         try {
@@ -119,7 +116,6 @@ class Carbon_Production_Controller extends Controller
             return redirect(admin_url('carbon/production/list'));
         }
     }
-
     public function Production_Edit(Request $request)
     {
         try {
@@ -136,7 +132,6 @@ class Carbon_Production_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function Production_Update(Request $request)
     {
         try {
@@ -171,7 +166,6 @@ class Carbon_Production_Controller extends Controller
             return redirect(admin_url('carbon/production/list'));
         }
     }
-
     public function Production_Delete(Request $request)
     {
         try {
@@ -183,7 +177,6 @@ class Carbon_Production_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function Production_ExportPdf(Request $request)
     {
         try {
@@ -260,7 +253,6 @@ class Carbon_Production_Controller extends Controller
             report($ex);
         }
     }
-
     public function checkProductionUnique(Request $request)
     {
         if ($request->ajax()) {
@@ -275,7 +267,6 @@ class Carbon_Production_Controller extends Controller
                     ->where('year', $year)
                     ->where('status', '1')
                     ->exists();
-
             } else {
                 $exists = $this->carbon_production
                     ->where('country_id', $country)
@@ -285,7 +276,6 @@ class Carbon_Production_Controller extends Controller
                     ->where('id', '!=', $id)
                     ->exists();
             }
-
             return response()->json(!$exists);
         }
     }

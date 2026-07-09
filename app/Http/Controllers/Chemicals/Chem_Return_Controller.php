@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Chemicals;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -42,12 +40,8 @@ class Chem_Return_Controller extends Controller
     private $issue_details;
     private $return_details;
     private $company;
-
-
-
     public function __construct()
     {
-
         $this->stock = new Chem_Stock_Model();
         $this->unit = new Unit();
         $this->location = new Location();
@@ -62,7 +56,6 @@ class Chem_Return_Controller extends Controller
         $this->employee = new Employee();
         $this->company = new Company();
     }
-
     public function return_list(Request $request)
     {
         if (Auth::check()) {
@@ -115,7 +108,6 @@ class Chem_Return_Controller extends Controller
         );
         return view('chemical.return.list', $data);
     }
-
    public function return_Add()
     {
         try {
@@ -156,7 +148,6 @@ class Chem_Return_Controller extends Controller
     public function getchemdataall(Request $request)
     {
         $id = $request->subcatId;
-
         $chemical = $this->chem_details
             ->select(
                 CHE_DETAILS .'.*',
@@ -171,10 +162,8 @@ class Chem_Return_Controller extends Controller
             ->get();
         return response()->json($chemical);
     }
-
     public function getReturnData(Request $request)
     {
-
         $subcat_Id = $request->input('subcatId');
         $employeeId = $request->input('employee_id');
         $results = DB::table(CHE_ISSUE_DETAILS .' as I')
@@ -195,8 +184,6 @@ class Chem_Return_Controller extends Controller
             ->get();
         return response()->json($results);
     }
-
-
    public function getEmployee(Request $request)
     {
         $user_id = Auth::id();
@@ -219,8 +206,6 @@ class Chem_Return_Controller extends Controller
         }
         return response()->json($employeeList);
     }
-
-
   public function  return_store(Request $request)
     {
         try {
@@ -258,7 +243,6 @@ class Chem_Return_Controller extends Controller
                             $existingQtyReturned = $existing->qty_returned;
                             $existingChemId = $existing->fk_chemdetails_id;
                             $newQtyReturned = $existingQtyReturned + $return_quantity;
-
                             $chemData = $this->chem_details->select('balance_quantity')->where('id', $existingChemId)->first();
                             if ($chemData) {
                                 $balance = $chemData->balance_quantity;
@@ -304,7 +288,6 @@ class Chem_Return_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -341,7 +324,6 @@ class Chem_Return_Controller extends Controller
             dd($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -386,8 +368,6 @@ class Chem_Return_Controller extends Controller
             report($ex);
         }
     }
-
-
     public function exportPdf(Request $request)
     {
         try {
@@ -433,7 +413,6 @@ class Chem_Return_Controller extends Controller
             report($ex);
         }
     }
-
     // unusable
     public function usable_list(Request $request)
     {
@@ -441,7 +420,6 @@ class Chem_Return_Controller extends Controller
             if ($request->ajax()) {
                 try {
                     $data = $this->return_details->usable_list();
-
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('latest_created', function ($row) {
@@ -488,7 +466,6 @@ class Chem_Return_Controller extends Controller
         }
         return view('chemical.return.unusable_list',$data);
     }
-
        public function usable_view(Request $request)
     {
         try {
@@ -511,7 +488,6 @@ class Chem_Return_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function usable_pdf(Request $request)
     {
         try {
@@ -548,7 +524,6 @@ class Chem_Return_Controller extends Controller
             dd($ex);
         }
     }
-
     public function unusable_ExportExcel(Request $request)
     {
         try {
@@ -593,8 +568,6 @@ class Chem_Return_Controller extends Controller
             report($ex);
         }
     }
-
-
     public function unusable_exportPdf(Request $request)
     {
         try {

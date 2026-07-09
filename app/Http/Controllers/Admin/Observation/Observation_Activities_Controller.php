@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Observation;
-
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Observation\Observation_Activities_Model;
 use Illuminate\Http\Request;
@@ -12,17 +10,13 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Observation_Activities_Controller extends Controller
 {
     private $observation_activities;
-
     public function __construct()
     {
         $this->observation_activities = new Observation_Activities_Model();
     }
-
-
     public function index(Request $request)
     {
         if (Auth::check()) {
@@ -49,7 +43,6 @@ class Observation_Activities_Controller extends Controller
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
                         ->make(true);
-
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
@@ -60,26 +53,20 @@ class Observation_Activities_Controller extends Controller
                 }
             }
         }
-
         $data = [
             'delete_url' => admin_url('type_of_activities/delete'),
         ];
-
         return view('admin.observation.observation_activities.list', $data);
     }
-
-
     public function Store(Request $request)
     {
         try {
             $rules    = ['hse_type' => 'required'];
             $messages = ['hse_type.required' => __('observation.bbs_typ_req')];
-
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             try {
                 $this->observation_activities->store();
                 // Fixed: Store = created, not updated
@@ -89,7 +76,6 @@ class Observation_Activities_Controller extends Controller
                 report($ex);
                 Session::flash('error', __('common.something_went_wrong'));
             }
-
             return redirect(admin_url('type_of_activities/list'));
         } catch (Exception $ex) {
             dd($ex);
@@ -97,12 +83,9 @@ class Observation_Activities_Controller extends Controller
             return redirect(admin_url('type_of_activities/list'));
         }
     }
-
-
     public function edit($id)
     {
         $data = $this->observation_activities->where('hse_id', '=', $id)->first();
-
         if ($data) {
             $encrypted_id = encryptId($data->hse_id);
             return response()->json([
@@ -111,26 +94,21 @@ class Observation_Activities_Controller extends Controller
                 'encrypted_id' => $encrypted_id,
             ]);
         }
-
         return response()->json([
             'success' => false,
             'message' => __('common.data_not_found'),
         ]);
     }
-
-
     public function update(Request $request)
     {
         try {
             $id       = decryptId($request->hse_id);
             $rules    = ['hse_type' => 'required'];
             $messages = ['hse_type.required' => __('observation.bbs_typ_req')];
-
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             $this->observation_activities->updates($id);
             Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('type_of_activities/list'));
@@ -140,8 +118,6 @@ class Observation_Activities_Controller extends Controller
             return redirect(admin_url('type_of_activities/list'));
         }
     }
-
-
     public function Delete(Request $request)
     {
         try {
@@ -158,7 +134,6 @@ class Observation_Activities_Controller extends Controller
             ], 406);
         }
     }
-
     public function ExportPdf(Request $request)
     {
         try {
@@ -166,45 +141,38 @@ class Observation_Activities_Controller extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.data_not_found'));
             }
-
             $header = [
                 __('common.sno'),
                 __('observation.bbs_typ'),
                 __('common.created_date'),
             ];
-
             $data = [
                 'header'    => $header,
                 'content'   => $allData,
                 'pagetitle' => __('observation.bbs_typ_details'),
             ];
-
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ];
-
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText('KBL', 0.2, 45);
+            $mpdf->SetWatermarkText('NEOEHS', 0.2, 45);
             $mpdf->showWatermarkText = true;
-
             $view = view('admin.observation.observation_activities.pdf', $data);
             $html = $view->render();
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-
             $filename = __('observation.bbs_typ');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
         }
     }
-
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -212,7 +180,6 @@ class Observation_Activities_Controller extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.data_not_found'));
             }
-
             $header = [
                 __('common.sno'),
                 __('observation.bbs_typ'),
@@ -235,7 +202,6 @@ class Observation_Activities_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload(__('observation.bbs_typ') . '.xlsx')
                 ->addHeader($header)
                 ->addRows($exportData);
@@ -243,15 +209,12 @@ class Observation_Activities_Controller extends Controller
             report($ex);
         }
     }
-
-
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $hse_type      = trim($request->hse_type);
             $edit_hse_type = trim($request->edit_hse_type);
             $editId        = $request->edit_id;
-
             if (empty($editId)) {
                 $exists = $this->observation_activities->where('hse_type', $hse_type)->exists();
             } else {
@@ -261,7 +224,6 @@ class Observation_Activities_Controller extends Controller
                     ->where('hse_id', '!=', $id)
                     ->exists();
             }
-
             return response()->json(!$exists);
         }
     }

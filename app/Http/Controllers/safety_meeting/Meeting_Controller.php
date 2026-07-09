@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\safety_meeting;
 use Illuminate\Support\Facades\Session;
 use DataTables;
@@ -27,7 +26,6 @@ use App\Mail\Safety_Meeting\SafetyMeetingStoreAndUpdateEmail;
 use App\Mail\Safety_Meeting\MeetingTaskAssEmail;
 use App\Mail\Safety_Meeting\MeetingTaskCaEmail;
 use App\Mail\Safety_Meeting\MeetingAppEmail;
-
 use App\Models\Admin\Master\Company;
 use Illuminate\Support\Facades\DB;
 use Exception;
@@ -35,7 +33,6 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use App\Mail\Safety_Meeting\CronTaskEmail;
-
 class Meeting_Controller extends Controller
 {
     private $meeting;
@@ -52,7 +49,6 @@ class Meeting_Controller extends Controller
     private $meet_status;
     private $company;
     private $task_ca_log;
-
     public function __construct()
     {
         $this->meeting = new Meeting_Model();
@@ -102,7 +98,6 @@ class Meeting_Controller extends Controller
                             ) {
                                 $btn .= '<a href="' . admin_url('meeting/edit/' . encryptId($row->meeting_id)) . '?action=edit" title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
-
                             // Re-assign Button
                             if (
                                 $user_type == isAdmin() && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
@@ -111,21 +106,17 @@ class Meeting_Controller extends Controller
                             ) {
                                 $btn .= '<a href="' . admin_url('meeting/edit/' . encryptId($row->meeting_id)) . '?action=reassign"  title="Re-assign"><i class="fa fa-exchange-alt"></i></a>';
                             }
-
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('meeting/view/' . encryptId($row->meeting_id)) . '" class="" title="View">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-
                             // if (CheckUserPermission('pdf')) {
                                 $btn .= '<a href="' . admin_url('meeting/pdf/' . encryptId($row->meeting_id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
-
                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->meeting_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
-
                             if (
                                ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 $attendanceStatus != "1" &&
@@ -133,14 +124,12 @@ class Meeting_Controller extends Controller
                             ) {
                                 $btn .= ' <a href="' . admin_url('meeting/addAttendance/' . encryptId($row->meeting_id)) . '" title="Mark Attendance"><i class="fas fa-id-card"></i></a>';
                             }
-
                             if (
                                ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
                                 $btn .= ' <a href="' . admin_url('meeting/assigntask/' . encryptId($row->meeting_id)) . '" title="Assign Task"><i class="fas fa-tasks"></i></a>';
                             }
-
                             return $btn;
                         })
                         ->addColumn('titileStat1', function ($row) {
@@ -191,11 +180,9 @@ class Meeting_Controller extends Controller
                 'calendar_date' => $request->get('calendar_date'),
                 'delete_url' => admin_url('meeting/delete'),
             );
-
             return view('safety_meeting.list', $data);
         }
     }
-
     public function Add_Meetig()
     {
         try {
@@ -222,7 +209,6 @@ class Meeting_Controller extends Controller
             dd($ex);
         }
     }
-
  public function getMultEmp(Request $request)
     {
         $encryptedIds = $request->empIds;
@@ -245,7 +231,6 @@ class Meeting_Controller extends Controller
                 'start_time' => 'required',
                 'end_time' => 'required',
             ];
-
             $messages = [
                 'cont_company.required' => 'Company is required.',
                 'cont_unit.required' => 'unit is required.',
@@ -263,7 +248,6 @@ class Meeting_Controller extends Controller
             try {
                 $meeitng_data = $this->meeting->store();
                 $employeeRows = $this->meet_employee->insert($meeitng_data['empdata']);
-
                 $details = [
                         'meeting_id' => $meeitng_data['meetingdata']['meeting_id'],
                         'meeting_unique_id' => $meeitng_data['meetingdata']['meeting_unique_id'],
@@ -286,11 +270,9 @@ class Meeting_Controller extends Controller
                 $emplist  = is_array($meeitng_data['meetingdata']['emplist'])
                             ? $meeitng_data['meetingdata']['emplist']
                             : explode(',', $meeitng_data['meetingdata']['emplist']);
-
                 $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new SafetyMeetingStoreAndUpdateEmail($details));
-
                 $notfid = $meeitng_data['meetingdata']['meeting_id'];
                 $message = 'New Safety Meeting has been created';
                 $img = asset('assets/images/notifcation.png');
@@ -323,7 +305,6 @@ class Meeting_Controller extends Controller
             return redirect(admin_url('meeting/list'));
         }
     }
-
     public function edit(Request $request, $meeting_id)
     {
         try {
@@ -356,14 +337,12 @@ class Meeting_Controller extends Controller
                 'decryptedDepartments' => $decryptedDepartments,
                 'action' => $action,
             ];
-
             return view('safety_meeting.edit', $data);
         } catch (Exception $error) {
             dd($error);
             report($error->getMessage());
         }
     }
-
      public function update(Request $request)
     {
         try {
@@ -378,7 +357,6 @@ class Meeting_Controller extends Controller
                 'start_time' => 'required',
                 'end_time' => 'required',
             ];
-
             $messages = [
                 'cont_company.required' => 'Company is required.',
                 'cont_unit.required' => 'unit is required.',
@@ -397,7 +375,6 @@ class Meeting_Controller extends Controller
                 $meeitng_data = $this->meeting->updates();
                 $this->meet_employee->where('fk_meeting_id', $meeitng_data['meetingdata']->meeting_id)->delete();
                 $this->meet_employee->insert($meeitng_data['empdata']);
-
                 $notfid = $meeitng_data['meetingdata']['meeting_id'];
                 $message = 'Safety Meeting has been updated';
                 $img = asset('assets/images/notifcation.png');
@@ -423,7 +400,6 @@ class Meeting_Controller extends Controller
                 $emplist  = is_array($meeitng_data['meetingdata']['emplist'])
                             ? $meeitng_data['meetingdata']['emplist']
                             : explode(',', $meeitng_data['meetingdata']['emplist']); // convert string to array if CSV
-
                 $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new SafetyMeetingStoreAndUpdateEmail($details));
@@ -468,7 +444,6 @@ class Meeting_Controller extends Controller
         ];
         return view('safety_meeting.view', $data);
     }
-
     public function attendance(Request $request)
     {
         $id = decryptId($request->meeting_id);
@@ -486,11 +461,9 @@ class Meeting_Controller extends Controller
             'MeetingData' => $MeetingData,
             'attendanceData' => $attendanceData,
             'ATTENDANCE_OPTIONS' => $ATTENDANCE_OPTIONS,
-
         ];
         return view('safety_meeting.attendance', $data);
     }
-
     public function att_store(Request $request)
     {
         try {
@@ -504,7 +477,6 @@ class Meeting_Controller extends Controller
         }
         return redirect(admin_url('meeting/list'));
     }
-
     public function pdf(Request $request)
     {
         try {
@@ -535,7 +507,6 @@ class Meeting_Controller extends Controller
             dd($ex);
         }
     }
-
     public function getEmployee(Request $request)
     {
         $plantId = $request->companyId;
@@ -546,7 +517,6 @@ class Meeting_Controller extends Controller
             ->get();
         return response()->json($employeeList);
     }
-
     public function meeting_exportPdf(Request $request)
     {
         try {
@@ -554,7 +524,6 @@ class Meeting_Controller extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
-
             $header = [
                 'S No',
                 'Meeting ID',
@@ -567,7 +536,6 @@ class Meeting_Controller extends Controller
                 'End Date',
                 'Status',
             ];
-
             $data = array(
                 'header' => $header,
                 'content' => $allData,
@@ -594,7 +562,6 @@ class Meeting_Controller extends Controller
             report($ex);
         }
     }
-
     public function meeting_ExportExcel(Request $request)
     {
         try {
@@ -603,7 +570,6 @@ class Meeting_Controller extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
-
             $header = [
                 'S No',
                 'Meeting ID',
@@ -621,9 +587,7 @@ class Meeting_Controller extends Controller
                 $currentDateandTime = date("d-m-Y H:i:s");
                 $TRA_TH_START_DATE_TIME = Displaydatetimeformat($data->theorystartdttime);
                 $TRA_TH_END_DATE_TIME = Displaydatetimeformat($data->theoryenddttime);
-
                 $attendance_status = $data->attendance_status ?? null;
-
                 if (
                     $currentDateandTime >= $TRA_TH_START_DATE_TIME &&
                     $currentDateandTime <= $TRA_TH_END_DATE_TIME
@@ -667,7 +631,6 @@ class Meeting_Controller extends Controller
             report($ex);
         }
     }
-
     public function meeting_delete(Request $request)
     {
         try {
@@ -678,7 +641,6 @@ class Meeting_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     // task details
     public function assigntask(Request $request)
     {
@@ -709,10 +671,6 @@ class Meeting_Controller extends Controller
             dd($ex);
         }
     }
-
-
-
-
     public function task_store(Request $request)
     {
         try {
@@ -737,7 +695,6 @@ class Meeting_Controller extends Controller
                 $emplist  = is_array($task['assigned_to'])
                             ? $task['assigned_to']
                             : explode(',', $task['assigned_to']);
-
                 $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
@@ -778,8 +735,6 @@ class Meeting_Controller extends Controller
         }
         return redirect(admin_url('meeting/list'));
     }
-
-
     public function task_list(Request $request)
     {
         if (Auth::check()) {
@@ -852,7 +807,6 @@ class Meeting_Controller extends Controller
                 'delete_url' => admin_url('meeting/task/delete'),
             );
         }
-
         return view('meeting_task.list', $data);
     }
    public function task_view(Request $request)
@@ -891,7 +845,6 @@ class Meeting_Controller extends Controller
             'currentDateTime' => $currentDateTime,
             'atarPermission' => $atarPermission,
         ];
-
         return view('meeting_task.view', $data);
     }
     public function actionTaken(Request $request)
@@ -1139,8 +1092,6 @@ class Meeting_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
-
        public function task_exportPdf(Request $request)
     {
         try {
@@ -1187,7 +1138,6 @@ class Meeting_Controller extends Controller
             report($ex);
         }
     }
-
     public function task_ExportExcel(Request $request)
     {
         try {
@@ -1207,7 +1157,6 @@ class Meeting_Controller extends Controller
                 'Assigned Person',
                 'Target Date',
                 'Status',
-
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -1247,7 +1196,6 @@ class Meeting_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function taskdata_delete(Request $request)
     {
         try {
@@ -1259,7 +1207,6 @@ class Meeting_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
 public function task_overdue_status_update()
 {
     try {
@@ -1322,5 +1269,4 @@ public function task_overdue_status_update()
     }
     return redirect(admin_url('meeting/list'));
 }
-
 }

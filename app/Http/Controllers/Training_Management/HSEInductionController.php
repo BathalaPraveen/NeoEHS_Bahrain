@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Training_Management;
-
 use Session;
 use DateTime;
 use Response;
@@ -21,9 +19,6 @@ use App\Models\Training_Management\HSEInduction;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Storage;
-
-
-
 use App\Models\Admin\Master\Designation;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -36,7 +31,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Models\Training_Management\HSEEmployee;
 use App\Models\Training_Management\Master\InductionEmployee;
-
 class HSEInductionController extends Controller
 {
     private $company;
@@ -49,15 +43,10 @@ class HSEInductionController extends Controller
     private $visitor_details;
     private $hse_induction;
     private $hse_employee;
-
-
     private $emp_designation;
     private $employee;
-
-
     public function __construct()
     {
-
         $this->company = new Company();
         $this->unit = new Unit();
         $this->location = new Location();
@@ -86,19 +75,13 @@ class HSEInductionController extends Controller
                         ->addColumn('tr_end_date', function ($row) {
                             return Displaydateformat($row->tr_end_date);
                         })
-
-
                         ->addColumn('status', function ($row) {
-
                             $trng_status_label = config('trng_status_label');
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->tr_start_date;
                             $end_date     = $row->tr_end_date;
-
                             $stat = $row->tr_app_status;
                             $is_edit = 1;
-
                             if ($stat == 0) {
                                 $status = $trng_status_label[0]; // Drafted
                             } elseif ($start_date && $start_date > $current_date) {
@@ -112,21 +95,16 @@ class HSEInductionController extends Controller
                             } else {
                                 $status = $trng_status_label[2]; // Irrelevant
                             }
-
                             return $status;
                         })
-
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             $trng_status_label = config('trng_status_label');
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->tr_start_date;
                             $end_date     = $row->tr_end_date;
-
                             $stat = $row->tr_app_status;
                             $is_edit = 1;
-
                             if ($stat == 0) {
                                 $status = $trng_status_label[0]; // Drafted
                             } elseif ($start_date && $start_date > $current_date) {
@@ -140,8 +118,6 @@ class HSEInductionController extends Controller
                             } else {
                                 $status = $trng_status_label[2]; // Irrelevant
                             }
-
-
                             if (CheckUserPermission('view') && $stat != 0) {
                                 $btn .= ' <a href="' . admin_url('trng/hse/view/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('common.view') . '">
                                     <i class="fa-solid fa-eye"></i>
@@ -155,7 +131,6 @@ class HSEInductionController extends Controller
                                             <i class="fa-solid fa-trash text-danger"></i>
                                         </a>';
                             }
-
                             $btn .= ' <a href="' . admin_url('trng/hse/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                     <i class="fas fa-file-pdf text-info"></i>
                                     </a>';
@@ -169,7 +144,6 @@ class HSEInductionController extends Controller
                                     <i class="fas fa-id-card text-info"></i>
                                     </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'tr_report_datetime', 'status', 'tr_start_date', 'tr_end_date'])
@@ -187,14 +161,11 @@ class HSEInductionController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
             'delete_url' => admin_url('trng/hse/delete'),
-
-
         );
         return view('trng.induction.list', $data);
     }
@@ -219,8 +190,6 @@ class HSEInductionController extends Controller
             foreach ($empdesList as $row) {
                 $desOptions[$row->id] = $row->designation;
             }
-
-
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -232,7 +201,6 @@ class HSEInductionController extends Controller
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
             );
-
             return view('trng.induction.add', $data);
         } catch (Exception $ex) {
             dd($ex);
@@ -242,9 +210,7 @@ class HSEInductionController extends Controller
     public function Store(Request $request)
     {
         try {
-
             if ($request->action_type != 0) {
-
                 $rules = [
                     'cont_company'     => 'required',
                     'cont_location'    => 'required',
@@ -253,7 +219,6 @@ class HSEInductionController extends Controller
                     'tr_conducted_by'  => 'required',
                     'tr_venue_desc'    => 'required',
                 ];
-
                 $messages = [
                     'cont_company.required'    => __('administration.compname_req'),
                     'cont_location.required'   => __('administration.location_name_req'),
@@ -263,14 +228,12 @@ class HSEInductionController extends Controller
                     'tr_venue_desc.required'   => __('training.val_enter_venue'),
                 ];
             } else {
-
                 $rules = [
                     'cont_company'  => 'required',
                     'cont_location' => 'required',
                     'cont_unit'     => 'required',
                     'cont_dept'     => 'required',
                 ];
-
                 $messages = [
                     'cont_company.required'  => __('administration.compname_req'),
                     'cont_location.required' => __('administration.location_name_req'),
@@ -278,20 +241,16 @@ class HSEInductionController extends Controller
                     'cont_dept.required'     => __('administration.department_name_req'),
                 ];
             }
-
             $validator = Validator::make($request->all(), $rules, $messages);
-
             if ($validator->fails()) {
                 // dd($validator->errors()->all());
                 return redirect()->back()
                     ->withErrors($validator)
                     ->withInput();
             }
-
             // Store data
             $data = $this->hse_induction->store();
             $this->hse_employee->store($data);
-
             Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('trng/hse/list'));
         } catch (\Exception $ex) {
@@ -300,7 +259,6 @@ class HSEInductionController extends Controller
             return redirect(admin_url('trng/hse/list'));
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -316,27 +274,21 @@ class HSEInductionController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
             foreach ($empunitList as $row) {
                 $unitOptions[$row->id] = $row->unit_name;
             }
             foreach ($empdesList as $row) {
                 $desOptions[$row->id] = $row->designation;
             }
-
             $selectedEmpUnits = $hseData->tr_emp_unit_id
                 ? explode(',', $hseData->tr_emp_unit_id)
                 : [];
-
             $selectedEmpDesigs = $hseData->tr_emp_desig_id
                 ? explode(',', $hseData->tr_emp_desig_id)
                 : [];
-
             $selectedEmpIds = $hseData->tr_emp_ids
                 ? explode(',', $hseData->tr_emp_ids)
                 : [];
-
-
             $data = array(
                 'companyList' => $companyList,
                 'username' => $username,
@@ -363,7 +315,6 @@ class HSEInductionController extends Controller
         try {
             $id = decryptId($request->id);
             if ($request->action_type != 0) {
-
                 $rules = [
                     'cont_company'     => 'required',
                     'cont_location'    => 'required',
@@ -373,7 +324,6 @@ class HSEInductionController extends Controller
                     'tr_venue_desc'    => 'required',
                     'tr_title'     => 'required',
                 ];
-
                 $messages = [
                     'cont_company.required'    => __('administration.compname_req'),
                     'cont_location.required'   => __('administration.location_name_req'),
@@ -384,14 +334,12 @@ class HSEInductionController extends Controller
                     'tr_title.required'        => __('training.val_enter_induction_title'),
                 ];
             } else {
-
                 $rules = [
                     'cont_company'  => 'required',
                     'cont_location' => 'required',
                     'cont_unit'     => 'required',
                     'cont_dept'     => 'required',
                 ];
-
                 $messages = [
                     'cont_company.required'  => __('administration.compname_req'),
                     'cont_location.required' => __('administration.location_name_req'),
@@ -405,7 +353,6 @@ class HSEInductionController extends Controller
             }
             $this->hse_induction->updateEmployee($id);
             $this->hse_employee->updateDetails($id);
-
             Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/hse/list'));
         } catch (Exception $ex) {
@@ -430,41 +377,33 @@ class HSEInductionController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
             foreach ($empunitList as $row) {
                 $unitOptions[$row->id] = $row->unit_name;
             }
             foreach ($empdesList as $row) {
                 $desOptions[$row->id] = $row->designation;
             }
-
             $selectedEmpUnits = $hseData->tr_emp_unit_id
                 ? explode(',', $hseData->tr_emp_unit_id)
                 : [];
-
             $selectedEmpDesigs = $hseData->tr_emp_desig_id
                 ? explode(',', $hseData->tr_emp_desig_id)
                 : [];
-
             $selectedEmpIds = $hseData->tr_emp_ids
                 ? explode(',', $hseData->tr_emp_ids)
                 : [];
-
             $viewUnits = $this->unit
                 ->whereIn('id', $selectedEmpUnits)
                 ->pluck('unit_name')
                 ->toArray();
-
             $viewDesignations = $this->emp_designation
                 ->whereIn('id', $selectedEmpDesigs)
                 ->pluck('designation')
                 ->toArray();
-
             $viewEmployees = $this->induction_employee
                 ->whereIn('id', $selectedEmpIds)
                 ->pluck('employee_name')
                 ->toArray();
-
             $data = array(
                 'companyList' => $companyList,
                 'username' => $username,
@@ -511,8 +450,6 @@ class HSEInductionController extends Controller
                 'hseData' => $hseData,
                 'empindData' => $empindData,
                 'attendanceMethod' => $attendanceMethod,
-
-
             );
             return view('trng/induction/attenceview', $data);
         } catch (Exception $error) {
@@ -520,20 +457,16 @@ class HSEInductionController extends Controller
             report($error->getMessage());
         }
     }
-
     public function saveAttendence()
     {
         try {
-
             $request = request();
             $attendanceMethod = $request->attendance_method;
-
             if ($attendanceMethod == 1) {
                 $this->hse_employee->saveSystemAttendance();
             } else {
                 $this->hse_employee->saveManualAttendance();
             }
-
             return redirect(admin_url('trng/hse/list'))
                 ->with('success', __('training.attendance_submitted'));
         } catch (\Exception $e) {
@@ -542,15 +475,11 @@ class HSEInductionController extends Controller
                 ->with('error', __('training.attendance_submit_failed'));
         }
     }
-
-
     public function getempdetails(Request $request)
     {
         $designationIds = $request->designation;
-
         return (getinductionempdetails($designationIds));
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -566,41 +495,33 @@ class HSEInductionController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
             foreach ($empunitList as $row) {
                 $unitOptions[$row->id] = $row->unit_name;
             }
             foreach ($empdesList as $row) {
                 $desOptions[$row->id] = $row->designation;
             }
-
             $selectedEmpUnits = $hseData->tr_emp_unit_id
                 ? explode(',', $hseData->tr_emp_unit_id)
                 : [];
-
             $selectedEmpDesigs = $hseData->tr_emp_desig_id
                 ? explode(',', $hseData->tr_emp_desig_id)
                 : [];
-
             $selectedEmpIds = $hseData->tr_emp_ids
                 ? explode(',', $hseData->tr_emp_ids)
                 : [];
-
             $viewUnits = $this->unit
                 ->whereIn('id', $selectedEmpUnits)
                 ->pluck('unit_name')
                 ->toArray();
-
             $viewDesignations = $this->emp_designation
                 ->whereIn('id', $selectedEmpDesigs)
                 ->pluck('designation')
                 ->toArray();
-
             $viewEmployees = $this->induction_employee
                 ->whereIn('id', $selectedEmpIds)
                 ->pluck('employee_name')
                 ->toArray();
-
             $data = array(
                 'companyList' => $companyList,
                 'username' => $username,
@@ -616,7 +537,6 @@ class HSEInductionController extends Controller
                 'viewEmployees' => $viewEmployees,
                 'pagetitle' => __('training.pdf_hse_induction'),
             );
-
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
@@ -672,15 +592,11 @@ class HSEInductionController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $trng_status_label = config('trng_status_label');
-
                 $current_date = now()->toDateString();
                 $start_date   = $data->tr_start_date;
                 $end_date     = $data->tr_end_date;
-
                 $stat = $data->tr_app_status;
-
                 if ($stat == 0) {
                     $status = $trng_status_label[0]; // Drafted
                 } elseif ($start_date && $start_date > $current_date) {
@@ -746,11 +662,12 @@ class HSEInductionController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.induction.import_pdf', $data);
             $html = $view->render();
@@ -769,56 +686,41 @@ class HSEInductionController extends Controller
         if ($request->ajax()) {
             try {
                 $did = decryptId($id);
-
                 $data = $this->hse_employee->assignee_list($did);
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
-
                     ->addColumn('created_at', function ($row) {
                         return Displaydateformat($row->created_at);
                     })
-
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
                             return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
                         return __('training.pending');
                     })
-
                     ->addColumn('status', function ($row) {
                         $employee_status_drop = config('employee_status_drop');
                         return $employee_status_drop[$row->main_status] ?? '-';
                     })
                     ->addColumn('action', function ($row) {
-
                         $btn = '';
                         $tr_attendence_status = $row->tr_attendence_status;
                         $attendance_method   = $row->img_attendance_submit_method;
                         $assessment_method   = $row->img_assessment_submit_method;
                         $as_file_path        = $row->as_file_path;
-
-
                         $main_id  = encryptId($row->tr_auto_id);
                         $fk_employee_id     = encryptId($row->fk_employee_id);
                         $emp_ind_id = encryptId($row->id);
-
                         $url = admin_url('trng/login/training/' . $fk_employee_id . '/' . $main_id);
-
-
                         if (empty($assessment_method)) {
-
                             $btn .= ' <a href="javascript:void(0);"
                                     class="copy-link"
                                     title="' . __('training.swal_copied_title') . '"
                                     data-url="' . $url . '">
                                     <i class="fas fa-copy text-info"></i>
                                 </a>';
-
                             $btn .= '<a href="javascript:void(0);"
                             class="open-upload-modal"
                             data-employee="' . $row->fk_employee_id . '"
@@ -826,7 +728,6 @@ class HSEInductionController extends Controller
                             <i class="fas fa-clipboard-check text-info"></i>
                             </a>';
                         } elseif ($assessment_method == 1) {
-
                             $btn .= ' <a href="javascript:void(0);"
                                     class="copy-link"
                                     title="' . __('training.swal_copied_title') . '"
@@ -834,7 +735,6 @@ class HSEInductionController extends Controller
                                     <i class="fas fa-copy text-info"></i>
                                 </a>';
                         } elseif ($assessment_method == 2) {
-
                             $btn .= '<a href="javascript:void(0);"
                             class="open-upload-modal"
                             data-employee="' . $row->fk_employee_id . '"
@@ -842,26 +742,20 @@ class HSEInductionController extends Controller
                             <i class="fas fa-clipboard-check text-info"></i>
                             </a>';
                         }
-
                         if ($row->main_status == 3) {
                             $btn .= ' <a href="' . admin_url('trng/hse/assessment_pdf/' . $fk_employee_id . '/' . $main_id) . '"
                                 title="' . __('training.pdf_assessment') . '">
                                 <i class="fas fa-file-pdf text-info"></i>
                             </a>';
                         }
-
-
                         if (!empty($as_file_path)) {
                             $btn .= ' <a href="' . admin_url('trng/certificate/download/' . $fk_employee_id . '/' . $main_id) . '"
                                 title="' . __('training.download_certificate') . '">
                                 <i class="fas fa-certificate text-info"></i>
                             </a>';
                         }
-
                         return $btn;
                     })
-
-
                     ->rawColumns(['action', 'created_at', 'attendence_status', 'status'])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -876,21 +770,17 @@ class HSEInductionController extends Controller
                 ], 500);
             }
         }
-
         $companyList = $this->company->CompanyList();
-
         return view('trng.induction.uniquassign_list', [
             'tr_auto_id'  => $id,
             'companyList' => $companyList,
         ]);
     }
-
     public function addAssessmentImage($employee_id, $training_id)
     {
         try {
             $training_id = decryptId($training_id);
             $employee_id = decryptId($employee_id);
-
             $employeeData = $this->hse_employee->addAssessmentImage($employee_id, $training_id);
             return view('trng.induction.add_assessment_image', compact(
                 'training_id',
@@ -905,36 +795,27 @@ class HSEInductionController extends Controller
     public function SaveAssessmentImgae(Request $request)
     {
         try {
-
             $request->validate([
                 'training_id' => 'required',
                 'employee_id' => 'required',
                 'assessment_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             ]);
-
             $employee = HseEmployee::where('fk_training_id', $request->training_id)
                 ->where('fk_employee_id', $request->employee_id)
                 ->first();
-
             $imageData = null;
-
             if ($request->hasFile('assessment_image')) {
-
                 $file = $request->file('assessment_image');
-
                 $fileExt  = $file->getClientOriginalExtension();
                 $fileSize = $file->getSize();
                 $fileType = $file->getClientMimeType();
-
                 if ($employee && $employee->as_file_path) {
                     if (Storage::disk('public')->exists($employee->as_file_path)) {
                         Storage::disk('public')->delete($employee->as_file_path);
                     }
                 }
-
                 $fileName = Str::uuid() . '.' . $fileExt;
                 $path = $file->storeAs('assessment_image', $fileName, 'public');
-
                 $imageData = [
                     'filename'  => $fileName,
                     'filetype'  => $fileType,
@@ -943,7 +824,6 @@ class HSEInductionController extends Controller
                     'file_path' => $path,
                 ];
             }
-
             (new HseEmployee())->SaveAssessmentImage(
                 array_merge(
                     [
@@ -953,13 +833,11 @@ class HSEInductionController extends Controller
                     $imageData ?? []
                 )
             );
-
             return response()->json([
                 'status'  => true,
                 'message' => __('training.swal_img_upload_success'),
             ]);
         } catch (\Exception $e) {
-
             return response()->json([
                 'status'  => false,
                 'message' => __('training.swal_img_upload_fail'),
@@ -1000,8 +878,6 @@ class HSEInductionController extends Controller
             dd($ex);
         }
     }
-
-
     public function Report(Request $request)
     {
         if (Auth::check()) {
@@ -1022,48 +898,34 @@ class HSEInductionController extends Controller
                         })
                         ->addColumn('total_hours', function ($row) {
                             try {
-
                                 if (
                                     empty($row->tr_start_date) || empty($row->tr_start_time) ||
                                     empty($row->tr_end_date)   || empty($row->tr_end_time)
                                 ) {
                                     return '-';
                                 }
-
                                 // combine date + time
                                 $startRaw = $row->tr_start_date . ' ' . $row->tr_start_time;
                                 $endRaw   = $row->tr_end_date . ' ' . $row->tr_end_time;
-
                                 // use Carbon for calculation
                                 $start = \Carbon\Carbon::parse($startRaw);
                                 $end   = \Carbon\Carbon::parse($endRaw);
-
                                 if ($end->lt($start)) return '-';
-
                                 // total minutes difference
                                 $minutes = $start->diffInMinutes($end);
-
                                 $hours = intdiv($minutes, 60);
                                 $mins  = $minutes % 60;
-
                                 return $hours . ' ' . __('training.pdf_hour') . ' ' . $mins . ' ' . __('training.pdf_minute');
                             } catch (\Exception $e) {
                                 return '-';
                             }
                         })
-
-
-
                         ->addColumn('status', function ($row) {
-
                             $trng_status_label = config('trng_status_label');
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->tr_start_date;
                             $end_date     = $row->tr_end_date;
-
                             $stat = $row->tr_app_status;
-
                             if ($stat == 0) {
                                 $status = $trng_status_label[0]; // Drafted
                             } elseif ($start_date && $start_date > $current_date) {
@@ -1075,10 +937,8 @@ class HSEInductionController extends Controller
                             } else {
                                 $status = $trng_status_label[2]; // Irrelevant
                             }
-
                             return $status;
                         })
-
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             $stat = $row->tr_app_status;
@@ -1090,8 +950,6 @@ class HSEInductionController extends Controller
                                     <i class="fa-solid fa-eye"></i>
                                     </a>';
                             }
-
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'tr_report_datetime', 'status', 'tr_start_datetime', 'tr_end_datetime', 'total_hours'])
@@ -1109,7 +967,6 @@ class HSEInductionController extends Controller
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
@@ -1117,38 +974,28 @@ class HSEInductionController extends Controller
         );
         return view('trng.induction.report', $data);
     }
-
     public function visitor_list(Request $request)
     {
         if ($request->ajax()) {
             try {
-
                 $data = $this->hse_employee->induction_list();
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
-
                     ->addColumn('created_at', function ($row) {
                         return Displaydateformat($row->created_at);
                     })
-
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
                             return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
                         return __('training.pending');
                     })
-
                     ->addColumn('status', function ($row) {
                         $employee_status_drop = config('employee_status_drop');
                         return $employee_status_drop[$row->main_status] ?? '-';
                     })
-
-
                     ->rawColumns(['created_at', 'attendence_status', 'status'])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -1163,19 +1010,15 @@ class HSEInductionController extends Controller
             }
         }
         $companyList = $this->company->CompanyList();
-
         return view('trng.induction.assignee_list', [
             'companyList' => $companyList,
         ]);
     }
-
     public function UniqueAssignee_ExportExcel(Request $request)
     {
         try {
             $id = decryptId($request->training_auto_id);
-
             $allData = $this->hse_employee->exportdata($id);
-            // dd($allData);
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.no_data_found'));
             }
@@ -1194,7 +1037,6 @@ class HSEInductionController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $attendance_method = $data->img_attendance_submit_method;
                 $attendance_status = $data->tr_attendence_status;
                 $employee_status_drop = config('employee_status_drop');
@@ -1213,11 +1055,9 @@ class HSEInductionController extends Controller
                 if (app()->getLocale() == 'ar') {
                     $export = array_reverse($export);
                 }
-
                 $exportData[] = $export;
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload(__('training.assignee_list') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -1227,13 +1067,11 @@ class HSEInductionController extends Controller
             report($ex);
         }
     }
-    public function UniqueAssignee_ExportPdf(Request $request)
+   public function UniqueAssignee_ExportPdf(Request $request)
     {
         $id = decryptId($request->training_auto_id);
-
         try {
             $allData = $this->hse_employee->exportdata($id);
-            // dd($allData);
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.no_data_found'));
             }
@@ -1255,11 +1093,12 @@ class HSEInductionController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.induction.assignee_unique_import_pdf', $data);
             $html = $view->render();
@@ -1295,7 +1134,6 @@ class HSEInductionController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $attendance_method = $data->img_attendance_submit_method;
                 $attendance_status = $data->tr_attendence_status;
                 $employee_status_drop = config('employee_status_drop');
@@ -1352,11 +1190,12 @@ class HSEInductionController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.induction.assignee_import_pdf', $data);
             $html = $view->render();
@@ -1370,11 +1209,9 @@ class HSEInductionController extends Controller
             report($ex);
         }
     }
-
     public function report_exportExcel(Request $request)
     {
         try {
-
             $allData = $this->hse_induction->exportdata();
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.no_data_found'));
@@ -1391,19 +1228,13 @@ class HSEInductionController extends Controller
                 __('training.total_hours'),
                 __('common.status'),
             ];
-
-
             $i = 1;
             foreach ($allData as $data) {
-
                 $trng_status_label = config('trng_status_label');
-
                 $current_date = now()->toDateString();
                 $start_date   = $data->tr_start_date;
                 $end_date     = $data->tr_end_date;
-
                 $stat = $data->tr_app_status;
-
                 if ($stat == 0) {
                     $status = $trng_status_label[0]; // Drafted
                 } elseif ($start_date && $start_date > $current_date) {
@@ -1415,7 +1246,6 @@ class HSEInductionController extends Controller
                 } else {
                     $status = $trng_status_label[2]; // Irrelevant
                 }
-
                 $export = [];
                 $export[] = $i;
                 $export[] = $data->tr_uni_id;
@@ -1423,55 +1253,43 @@ class HSEInductionController extends Controller
                 $export[] = getLocationname($data->tr_area_id);
                 $export[] = getUnitname($data->tr_unit_id);
                 $export[] = getDepartment($data->tr_dept_id);
-
                 // ✅ Start Date & Time
                 $startDate = $data->tr_start_date ? Displaydateformat($data->tr_start_date) : '';
                 $startTime = $data->tr_start_time ?? '';
                 $export[] = $startDate . ' & ' . $startTime;
-
                 // ✅ End Date & Time
                 $endDate = $data->tr_end_date ? Displaydateformat($data->tr_end_date) : '';
                 $endTime = $data->tr_end_time ?? '';
                 $export[] = $endDate . ' & ' . $endTime;
-
                 try {
-
                     if (
                         empty($data->tr_start_date) || empty($data->tr_start_time) ||
                         empty($data->tr_end_date)   || empty($data->tr_end_time)
                     ) {
                         $totalHours = '-';
                     } else {
-
                         $startRaw = $data->tr_start_date . ' ' . $data->tr_start_time;
                         $endRaw   = $data->tr_end_date . ' ' . $data->tr_end_time;
-
                         $start = \Carbon\Carbon::parse($startRaw);
                         $end   = \Carbon\Carbon::parse($endRaw);
-
                         if ($end->lt($start)) {
                             $totalHours = '-';
                         } else {
                             $minutes = $start->diffInMinutes($end);
                             $hours = intdiv($minutes, 60);
                             $mins  = $minutes % 60;
-
                             $totalHours = $hours . ' ' . __('training.pdf_hour') . ' ' . $mins . ' ' . __('training.pdf_minute');
                         }
                     }
                 } catch (\Exception $e) {
                     $totalHours = '-';
                 }
-
                 $export[] = $totalHours;
-
                 // ✅ Status
                 $export[] = strip_tags($status);
-
                 $exportData[] = $export;
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload(__('training.pdf_hse_report') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -1481,7 +1299,7 @@ class HSEInductionController extends Controller
             report($ex);
         }
     }
-    public function report_exportPdf(Request $request)
+     public function report_exportPdf(Request $request)
     {
         try {
             $allData = $this->hse_induction->exportdata();
@@ -1501,7 +1319,6 @@ class HSEInductionController extends Controller
                 __('training.total_hours'),
                 __('common.status'),
             ];
-
             $data = array(
                 'header' => $header,
                 'content' => $allData,
@@ -1511,11 +1328,12 @@ class HSEInductionController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.induction.report_import_pdf', $data);
             $html = $view->render();

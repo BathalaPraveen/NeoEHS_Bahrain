@@ -59,7 +59,6 @@ class Carbon_SubCategory_Controller extends Controller
         }
         return view('carbon_emission.master.subcategory.list', $data);
     }
-
     public function Sub_Add()
     {
         try {
@@ -72,7 +71,6 @@ class Carbon_SubCategory_Controller extends Controller
             report($ex);
         }
     }
-
     public function Sub_Store(Request $request)
     {
         try {
@@ -101,7 +99,6 @@ class Carbon_SubCategory_Controller extends Controller
             return redirect(admin_url('carbon/subcat/list'));
         }
     }
-
     public function Sub_Edit(Request $request)
     {
         try {
@@ -120,7 +117,6 @@ class Carbon_SubCategory_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function Sub_Update(Request $request)
     {
         try {
@@ -143,7 +139,6 @@ class Carbon_SubCategory_Controller extends Controller
             return redirect(admin_url('carbon/subcat/list'));
         }
     }
-
     public function Sub_Delete(Request $request)
     {
         try {
@@ -155,7 +150,6 @@ class Carbon_SubCategory_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function SubRow_Delete(Request $request)
     {
         try {
@@ -167,11 +161,9 @@ class Carbon_SubCategory_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function SubuniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             $sub_cat = trim($request->sub_cat);
             $category = decryptId($request->cat_id);
             $id = $request->id ?? null;
@@ -189,7 +181,6 @@ class Carbon_SubCategory_Controller extends Controller
             return response()->json(!$exists);
         }
     }
-
     public function Sub_ExportPdf(Request $request)
     {
         try {

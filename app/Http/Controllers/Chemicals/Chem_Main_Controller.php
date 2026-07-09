@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Chemicals;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -23,7 +21,6 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
 use Exception;
-
 class Chem_Main_Controller extends Controller
 {
     private $stock;
@@ -36,8 +33,6 @@ class Chem_Main_Controller extends Controller
     private $chemical;
     private $chem_details;
     private $company;
-
-
     public function __construct()
     {
         $this->company = new Company();
@@ -88,7 +83,6 @@ class Chem_Main_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -131,7 +125,6 @@ class Chem_Main_Controller extends Controller
             $user = Auth::user();
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
-
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -173,7 +166,6 @@ class Chem_Main_Controller extends Controller
             ->get();
         return response()->json($chemical);
     }
-
     public function stock_store(Request $request)
     {
         try {
@@ -183,7 +175,6 @@ class Chem_Main_Controller extends Controller
                 'cont_location' => 'required',
                 'cont_dept' => 'required',
                 'supplier' => 'required',
-
                 'chemical.*' => 'required',
                 'category.*' => 'required',
                 'subcategory.*' => 'required',
@@ -191,7 +182,6 @@ class Chem_Main_Controller extends Controller
                 'purchase_date.*' => 'required|date',
                 'expiry_date.*' => 'required|date'
             ];
-
             $messages = [
                 'cont_company.required' => 'company is required.',
                 'cont_unit.required' => 'Unit is required.',
@@ -203,7 +193,6 @@ class Chem_Main_Controller extends Controller
                 'quantity.*.required' => 'Quantity is required.',
                 'purchase_date.*.required' => 'Purchase date is required.',
                 'expiry_date.*.required' => 'Expiry date is required.',
-
                 'waste.quantity_to_dispose.required' => 'Quantity to dispose is required.',
                 'waste.vendor_name.required' => 'Vendor Name is required.',
             ];
@@ -282,7 +271,6 @@ class Chem_Main_Controller extends Controller
             report($error->getMessage());
         }
     }
-
    public function stock_update(Request $request)
     {
         try {
@@ -304,7 +292,6 @@ class Chem_Main_Controller extends Controller
                 $chem_detail_id = $chemDetailIds[$index] ?? null;
                 $purchase_date = $purchase_date_raw ? DBdateformat($purchase_date_raw) : null;
                 $expiry_date = $expiry_date_raw ? DBdateformat($expiry_date_raw) : null;
-
                 $this->chem_details->updates(
                     $chem_detail_id,
                     $cat,
@@ -488,7 +475,6 @@ class Chem_Main_Controller extends Controller
             report($ex);
         }
     }
-
      public function chem_list(Request $request)
     {
         if (Auth::check()) {
@@ -555,12 +541,10 @@ class Chem_Main_Controller extends Controller
                 'chemical' => $chemical,
                 'dashboard_obsstatus' => $request->get('dashboard_obsstatus'),
                 'dashboardriskrating' => $request->get('dashboardriskrating'),
-
             );
         }
         return view('chemical.stock.chem_list', $data);
     }
-
     public function chem_ExportExcel(Request $request)
     {
         try {
@@ -577,7 +561,6 @@ class Chem_Main_Controller extends Controller
                 'Total Quantity',
                 'Purchase Date',
                 'Expiry Date',
-
             ];
             $i = 1;
             foreach ($allData as $data) {

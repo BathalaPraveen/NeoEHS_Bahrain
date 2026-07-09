@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Waste_Management;
 use App\Models\Waste_Management\UOM_Master_Model;
 use App\Http\Controllers\Controller;
@@ -11,7 +10,6 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Waste_Uom extends Controller
 {
     private $waste_uom;
@@ -35,11 +33,9 @@ class Waste_Uom extends Controller
                             $btn .= '<a href="#" class="edit-btn" data-id="' . $row->was_uom_id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
-
                             $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->was_uom_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -128,7 +124,6 @@ class Waste_Uom extends Controller
             $this->waste_uom->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'UOM deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -184,7 +179,6 @@ class Waste_Uom extends Controller
                 __("common.created_date"),
             ];
             $i = 1;
-
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
@@ -203,5 +197,4 @@ class Waste_Uom extends Controller
             report($ex);
         }
     }
-
 }

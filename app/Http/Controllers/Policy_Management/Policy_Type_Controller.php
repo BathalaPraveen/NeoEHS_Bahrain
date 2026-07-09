@@ -55,7 +55,6 @@ class Policy_Type_Controller extends Controller
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
-
         }
         $CategoryList  = $this->poli_cat->where('status', '1')->get();
         $data = array(

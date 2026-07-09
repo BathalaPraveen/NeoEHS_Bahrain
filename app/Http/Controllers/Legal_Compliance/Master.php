@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Legal_Compliance;
-
 use App\Models\Legal_Compliance\Master\Legal_Compliance_Model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -12,7 +10,6 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Master extends Controller
 {
     private $typeof_compliance;
@@ -53,7 +50,6 @@ class Master extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -133,7 +129,6 @@ class Master extends Controller
             $this->typeof_compliance->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Type of Legal Compliance deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }

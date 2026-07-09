@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Cron;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -12,17 +11,12 @@ use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Admin\Employee;
 use Exception;
-
 use App\Models\Admin\EmployeeManagement\EmployeeTemp;
-
 class CronController extends Controller
 {
     private $user;
     private $emp_temp;
     private $employee;
-
-
-
     public function __construct()
     {
         $this->user = new User();
@@ -40,7 +34,6 @@ class CronController extends Controller
                 '--timeout' => 600,
                 '--max-jobs' => 10,
             ];
-
             $exitCode = Artisan::call('queue:work', $options);
             Session::invalidate();
             return response()->json(['message' => 'Queue High work command executed successfully',  'exit_code' => $exitCode]);
@@ -49,7 +42,6 @@ class CronController extends Controller
             return response()->json(['message' => 'No jobs in the high queue to process', 'exit_code' => 0]);
         }
     }
-
     public function queueDefault()
     {
         $queueLength = Queue::size('default');
@@ -61,7 +53,6 @@ class CronController extends Controller
                 '--timeout' => 600,
                 '--max-jobs' => 10,
             ];
-
             $exitCode = Artisan::call('queue:work', $options);
             Session::invalidate();
             return response()->json(['message' => 'Queue Default work command executed successfully',  'exit_code' => $exitCode]);
@@ -70,7 +61,6 @@ class CronController extends Controller
             return response()->json(['message' => 'No jobs in the default queue to process', 'exit_code' => 0]);
         }
     }
-
     public function queueEmail()
     {
         $queueLength = Queue::size('email');
@@ -82,7 +72,6 @@ class CronController extends Controller
                 '--timeout' => 600,
                 '--max-jobs' => 10,
             ];
-
             $exitCode = Artisan::call('queue:work', $options);
             Session::invalidate();
             return response()->json(['message' => 'Queue Email work command executed successfully',  'exit_code' => $exitCode]);
@@ -91,5 +80,4 @@ class CronController extends Controller
             return response()->json(['message' => 'No jobs in the email queue to process', 'exit_code' => 0]);
         }
     }
-
 }

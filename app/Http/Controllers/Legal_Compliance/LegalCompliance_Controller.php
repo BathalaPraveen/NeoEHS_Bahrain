@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Legal_Compliance;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -23,7 +21,6 @@ use Illuminate\Support\Str;
 use App\Models\Legal_Compliance\LegalEscalation_log;
 use App\Models\Legal_Compliance\LegalApproval_log;
 use App\Models\Admin\EmployeeManagement\Employee;
-
 use App\Models\Legal_Compliance\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -33,8 +30,6 @@ use App\Mail\Legal\CronLegalEmail;
 use App\Mail\Legal\LegalComplianceEmail;
 use App\Mail\Legal\LegalComplianceUpdateEmail;
 use App\Mail\Legal\LegalCaAssignEmail;
-
-
 class   LegalCompliance_Controller extends Controller
 {
     private $legal_compliance;
@@ -48,20 +43,16 @@ class   LegalCompliance_Controller extends Controller
     private $LegalEscalation_log;
     private $LegalApproval_log;
     private $StatusMain;
-
     public function __construct()
     {
-
         $this->legal_compliance = new Legal_Compliance_Model();
         $this->company = new Company();
         $this->unit = new Unit();
         $this->location = new Location();
-
         $this->typeof_compliance = new Legal_Compliance_Master_Model();
         $this->EmployeeType = new EmployeeType();
         $this->Legal_compliance_images = new Legal_compliance_images();
         $this->employee = new Employee();
-
         $this->LegalEscalation_log = new LegalEscalation_log();
         $this->LegalApproval_log = new LegalApproval_log();
         $this->StatusMain = new StatusMain();
@@ -134,7 +125,7 @@ class   LegalCompliance_Controller extends Controller
             'end_date' => $request->get('end_date'),
             'month' => $request->get('month'),
             'opertional_status' => $request->get('opertional_status'),
-            'delete_url' => admin_url('legal_compliance/delete') 
+            'delete_url' => admin_url('legal_compliance/delete')
         );
         return view('legal_compliance.list', $data);
     }
@@ -496,7 +487,6 @@ class   LegalCompliance_Controller extends Controller
             report($ex);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -543,7 +533,6 @@ class   LegalCompliance_Controller extends Controller
             report($ex);
         }
     }
-
     public function saveStatus(Request $request)
     {
         $id = $request->atar_auto_id;
@@ -563,7 +552,6 @@ class   LegalCompliance_Controller extends Controller
                 $data = $this->legal_compliance->legalstatus($id);
                 $details = $this->LegalEscalation_log->legalstatus($id);
                 $legalcompliancedata = $this->legal_compliance->find($id);
-
                 $details = [
                     'atar_id' => $legalcompliancedata->atar_id,
                     'atar_reporter_id' => $legalcompliancedata->atar_reporter_id,
@@ -626,7 +614,6 @@ class   LegalCompliance_Controller extends Controller
             return redirect(admin_url('legal_compliance/list'));
         }
     }
-
     public function saveFinalApproveDetails(Request $request)
     {
         $id = $request->atar_auto_id;
@@ -664,25 +651,19 @@ class   LegalCompliance_Controller extends Controller
                 // Notification
                 $approvaldata = $this->LegalApproval_log->find($ca_log_id);
                 $notfid = $id;
-
                 if ($details['atar_app_status'] == 3) {
-
                     // APPROVED  send to Employees
                     $mulEmp = $legalcompliancedata->mul_emp ?? '';
                     $assignedUsers = !empty($mulEmp) ? explode(',', $mulEmp) : [];
-
                     $message = 'Legal Compliance has been "Approved"';
-
                 } else {
                     //rejected send to Admin,Superadmin
                     $superAdmins = getMulEmpIds($Permission['view_supadmin']);
                     $ads = getMulEmpIds($Permission['view_ad']);
-
                     $assignedUsers = array_unique(array_merge(
                         is_array($superAdmins) ? $superAdmins : [$superAdmins],
                         is_array($ads) ? $ads : [$ads]
                     ));
-
                     $message = 'Legal Compliance has been "Rejected"';
                 }
                 $img = asset('assets/images/notifcation.png');
@@ -692,7 +673,6 @@ class   LegalCompliance_Controller extends Controller
                         Displaydatetimeformat($approvaldata->created_at) .
                         ' | Renewal Date: ' .
                         Displaydateformat($legalcompliancedata->atar_hsse_date);
-
                 } else {
                     $notificationMessage = getUsername($approvaldata->fk_uh_login_id) .
                         ' has Rejected Legal Compliance on ' .
@@ -730,7 +710,6 @@ class   LegalCompliance_Controller extends Controller
             return redirect(admin_url('legal_compliance/list'));
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -767,7 +746,6 @@ class   LegalCompliance_Controller extends Controller
             dd($ex);
         }
     }
-
     public function task_overdue_status_update()
     {
         try {
@@ -802,7 +780,6 @@ class   LegalCompliance_Controller extends Controller
                     ));
                     $assignedUser = implode(',', $allUsers);
                     $officer_email = getUseremail($allUsers);
-
                     // Send email
                     Mail::to($officer_email)->queue(new CronLegalEmail($taskDetails));
                     // Send notification

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Waste_Management;
 use App\Models\Waste_Management\Vendor_Master_Model;
 use App\Models\Waste_Management\Main_Category_Master_Model;
@@ -12,12 +11,10 @@ use App\Models\Admin\Master\Location;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Auth;
-
 use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Waste_Vendor extends Controller
 {
     private $waste_vendor;
@@ -25,7 +22,6 @@ class Waste_Vendor extends Controller
     private $location;
     private $unit;
     private $waste_category;
-
     public function __construct()
     {
         $this->waste_vendor = new Vendor_Master_Model();
@@ -55,7 +51,6 @@ class Waste_Vendor extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             // }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -66,7 +61,6 @@ class Waste_Vendor extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -82,7 +76,6 @@ class Waste_Vendor extends Controller
             'unit' => $request->get('unit'),
             'department' => $request->get('department'),
             'delete_url' => admin_url('waste_vendor/delete'),
-
         );
         return view('waste_management.waste_vendor.list',$data);
     }
@@ -99,7 +92,6 @@ class Waste_Vendor extends Controller
             $Designation = getUserdesignation($user_id);
             $Desig_id=getdesignationid($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-
             $data = array(
                  'mainCategories'=> $categoryList,
                 'companyList' => $companyList,
@@ -117,7 +109,6 @@ class Waste_Vendor extends Controller
             report($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -155,7 +146,6 @@ class Waste_Vendor extends Controller
             $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $categoryList  = $this->waste_category->select('was_main_cat_id', 'was_main_cat_name')->where('was_main_cat_status', '1')->get();
-
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
@@ -210,7 +200,6 @@ class Waste_Vendor extends Controller
             $this->waste_vendor->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Vendor deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -280,7 +269,6 @@ class Waste_Vendor extends Controller
                 __("common.created_date"),
             ];
             $i = 1;
-
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
@@ -306,5 +294,4 @@ class Waste_Vendor extends Controller
             report($ex);
         }
     }
-
 }

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Safety_Management;
-
 use Session;
 use DateTime;
 use Response;
@@ -27,8 +25,6 @@ use App\Models\Safety_Models\Safety_Ppe_Return_Model;
 use App\Models\Safety_Models\Safety_Ppe_Issue_Model;
 use App\Models\Safety_Models\Safety_Ppe_Supplier_Model;
 use Illuminate\Support\Facades\DB;
-
-
 class Safety_Ppe_Return_Controller extends Controller
 {
     private $stock;
@@ -44,12 +40,8 @@ class Safety_Ppe_Return_Controller extends Controller
     private $issue_details;
     private $return_details;
     private $company;
-
-
-
     public function __construct()
     {
-
         $this->stock = new Safety_Ppe_Stock_Model();
         $this->unit = new Unit();
         $this->location = new Location();
@@ -64,7 +56,6 @@ class Safety_Ppe_Return_Controller extends Controller
         $this->employee = new Employee();
         $this->company = new Company();
     }
-
     public function return_list(Request $request)
     {
         if (Auth::check()) {
@@ -94,7 +85,6 @@ class Safety_Ppe_Return_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -117,7 +107,6 @@ class Safety_Ppe_Return_Controller extends Controller
         );
         return view('safety.return.list', $data);
     }
-
     public function return_Add()
     {
         try {
@@ -149,14 +138,12 @@ class Safety_Ppe_Return_Controller extends Controller
                 'category' => $category,
                 'equipment' => $equipment,
             );
-
             return view('safety.return.add', $data);
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
         }
     }
-
     public function getequipdataall(Request $request)
     {
         $id = $request->subcatId;
@@ -174,7 +161,6 @@ class Safety_Ppe_Return_Controller extends Controller
             ->get();
         return response()->json($equipment);
     }
-
     public function getReturnData(Request $request)
     {
         $subcat_Id = $request->input('subcatId');
@@ -197,10 +183,6 @@ class Safety_Ppe_Return_Controller extends Controller
             ->get();
         return response()->json($results);
     }
-
-
-
-
     public function getEmployee(Request $request)
     {
         $user_id = Auth::id();
@@ -222,7 +204,6 @@ class Safety_Ppe_Return_Controller extends Controller
         }
         return response()->json($employeeList);
     }
-
     public function return_store(Request $request)
     {
         try {
@@ -269,7 +250,6 @@ class Safety_Ppe_Return_Controller extends Controller
             return redirect()->back()->with('error', 'Something went wrong. Please try again.');
         }
     }
-
   public function view(Request $request)
     {
         try {
@@ -292,10 +272,8 @@ class Safety_Ppe_Return_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function Pdf(Request $request)
     {
-
         try {
             $emp_id = decryptId($request->emp_id);
             $listreturndata = $this->return_details->getreturndata($emp_id);
@@ -330,8 +308,6 @@ class Safety_Ppe_Return_Controller extends Controller
             dd($ex);
         }
     }
-
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -376,8 +352,6 @@ class Safety_Ppe_Return_Controller extends Controller
             report($ex);
         }
     }
-
-
     public function exportPdf(Request $request)
     {
         try {
@@ -402,7 +376,6 @@ class Safety_Ppe_Return_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => "Equipment Return Details",
             );
-
             $property = [
                 'tempDir' => 'public/pdf/temp/',
                 'mode' => 'c',
@@ -424,7 +397,6 @@ class Safety_Ppe_Return_Controller extends Controller
             report($ex);
         }
     }
-
     public function usable_list(Request $request)
     {
         if (Auth::check()) {
@@ -472,12 +444,10 @@ class Safety_Ppe_Return_Controller extends Controller
                 'department' => $request->get('department'),
                 'start_date' => $request->get('start_date'),
                 'end_date' => $request->get('end_date')
-
             );
         }
         return view('safety.return.unusable_list',$data);
     }
-
       public function usable_view(Request $request)
     {
         try {
@@ -500,10 +470,8 @@ class Safety_Ppe_Return_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function usable_pdf(Request $request)
     {
-
         try {
             $emp_id = decryptId($request->emp_id);
             $listunusabledata = $this->return_details->getunusabledata($emp_id);
@@ -538,7 +506,6 @@ class Safety_Ppe_Return_Controller extends Controller
             dd($ex);
         }
     }
-
     public function unusable_ExportExcel(Request $request)
     {
         try {
@@ -584,7 +551,6 @@ class Safety_Ppe_Return_Controller extends Controller
             report($ex);
         }
     }
-
     public function unusable_exportPdf(Request $request)
     {
         try {

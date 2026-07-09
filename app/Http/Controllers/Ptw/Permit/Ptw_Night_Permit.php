@@ -1198,7 +1198,7 @@ class Ptw_Night_Permit extends Controller
         }
     }
 
-    public function ExportPdf(Request $request)
+      public function ExportPdf(Request $request)
     {
         try {
             // dd($request);
@@ -1225,16 +1225,16 @@ class Ptw_Night_Permit extends Controller
                 'PTW_STATUS' => $PTW_STATUS,
                 'pagetitle' => __('ptw.night_permit_list'),
             );
-
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('ptw.permit.night.pdf', $data);
             $html = $view->render();

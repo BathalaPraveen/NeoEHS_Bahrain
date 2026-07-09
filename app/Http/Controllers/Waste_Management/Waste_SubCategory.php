@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Waste_Management;
 use App\Models\Waste_Management\Sub_Category_Master_Model;
 use App\Models\Waste_Management\Main_Category_Master_Model;
@@ -12,7 +11,6 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Waste_SubCategory extends Controller
 {
     private $waste_subcategory;
@@ -29,7 +27,6 @@ class Waste_SubCategory extends Controller
                 try {
                     $data =  $this->waste_subcategory->list();
                     $datatables = Datatables::of($data['data'])
-
                         ->addIndexColumn()
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
@@ -50,7 +47,6 @@ class Waste_SubCategory extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -74,7 +70,6 @@ class Waste_SubCategory extends Controller
     }
     public function Edit(Request $request)
     {
-
         try {
             $id = decryptId($request->was_sub_cat_id);
             $query = $this->waste_subcategory
@@ -125,7 +120,6 @@ class Waste_SubCategory extends Controller
             return redirect(admin_url('waste_subcategory/list'));
         }
     }
-
     public function update(Request $request)
     {
         try {
@@ -158,7 +152,6 @@ class Waste_SubCategory extends Controller
             $this->waste_subcategory->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Sub Category deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -169,7 +162,6 @@ class Waste_SubCategory extends Controller
             $this->waste_subcategory->deleterecordsub($id);
             return response()->json(['status' => 'success', 'msg' => 'Sub Category deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -225,7 +217,6 @@ class Waste_SubCategory extends Controller
                 __("common.created_date"),
             ];
             $i = 1;
-
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
@@ -244,25 +235,19 @@ class Waste_SubCategory extends Controller
             report($ex);
         }
     }
-
     public function SubCategoryUniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             $name = trim($request->name);
             $mainCategoryId = decryptId($request->main_category_id);
             $id = $request->id ?? null;
-
             $query = $this->waste_subcategory
                 ->whereRaw('LOWER(was_sub_cat_name) = ?', [strtolower($name)])
                 ->where('was_cat_id', $mainCategoryId);
-
             if ($id) {
                 $query->where('was_sub_cat_id', '!=', $id);
             }
-
             return response()->json(!$query->exists());
         }
     }
-
 }

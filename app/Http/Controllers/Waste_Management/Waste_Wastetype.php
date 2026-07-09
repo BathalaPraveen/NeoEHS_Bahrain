@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Waste_Management;
 use App\Models\Waste_Management\Sub_Category_Master_Model;
 use App\Models\Waste_Management\Main_Category_Master_Model;
@@ -13,7 +12,6 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Waste_Wastetype extends Controller
 {
     private $waste_subcategory;
@@ -39,17 +37,13 @@ class Waste_Wastetype extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-
-
                          $btn .= '<a href="' . admin_url('waste_was_type/edit/' . encryptId($row->was_waste_type_category) . '/' . encryptId($row->was_waste_type_subcategory)) . '" class="" title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
-
                           $btn .= '<a href="javascript:void(0);" class="recordDelete1"
                                     data-category ="' . encryptId($row->was_waste_type_category) . '"
                                     data-subcategory ="' . encryptId($row->was_waste_type_subcategory) . '"
                                     title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                     </a>';
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -61,12 +55,10 @@ class Waste_Wastetype extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
         }
-        
         $data = array(
             'delete_url' => admin_url('waste_was_type/delete'),
         );
@@ -100,7 +92,6 @@ class Waste_Wastetype extends Controller
     }
     public function Edit(Request $request, $mainCatId, $subCatId)
     {
-
         try {
             $decryptedMainCatId = decryptId($mainCatId);
             $decryptedSubCatId = decryptId($subCatId);
@@ -112,7 +103,6 @@ class Waste_Wastetype extends Controller
             }
             if($decryptedSubCatId){
             $query->where('was_waste_type_subcategory', $decryptedSubCatId);
-
             }
             $waste_subcategorys = $query->get()->toArray();
             $categoryList  = $this->waste_category->select('was_main_cat_id', 'was_main_cat_name')->where('was_main_cat_status', '1')->get();
@@ -158,7 +148,6 @@ class Waste_Wastetype extends Controller
             return redirect(admin_url('waste_was_type/list'));
         }
     }
-
     public function update(Request $request)
     {
         try {
@@ -186,19 +175,15 @@ class Waste_Wastetype extends Controller
     }
     public function Delete(Request $request)
     {
-
         try {
             $category_id = decryptId($request->category);
             $subcategory_id = decryptId($request->subcategory);
-
             $this->waste_wastetype->deleterecord($category_id,$subcategory_id);
             return response()->json(['status' => 'success', 'msg' => 'Waste Type deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -253,7 +238,6 @@ class Waste_Wastetype extends Controller
                 __("common.created_date"),
             ];
             $i = 1;
-
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
@@ -280,9 +264,7 @@ public function delete_wastetyp(Request $request)
             $this->waste_wastetype->deleterecordtype($id);
             return response()->json(['status' => 'success', 'msg' => 'Waste Type deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
 }

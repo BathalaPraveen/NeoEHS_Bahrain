@@ -1,13 +1,7 @@
 <?php
-
-
 namespace App\Http\Controllers\API;
-
-
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller as Controller;
-
-
 class BaseController extends Controller
 {
     /**
@@ -22,11 +16,8 @@ class BaseController extends Controller
             'message' => $message,
             'data'    => $result,
         ];
-
         return response()->json($response, 200);
     }
-
-
     /**
      * return error response.
      *
@@ -34,13 +25,11 @@ class BaseController extends Controller
      */
     public function sendError($error, $errorMessages = [], $code = 404)
     {
-
     	$response = [
             'success' => false,
             'message' => $error,
             'data' => $errorMessages,
         ];
-
         return response()->json($response, $code);
     }
 }

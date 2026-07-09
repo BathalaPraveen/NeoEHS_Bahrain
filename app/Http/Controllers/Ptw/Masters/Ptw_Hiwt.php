@@ -166,9 +166,7 @@ class Ptw_Hiwt extends Controller
     public function exportPdf(Request $request)
     {
         try {
-            // dd($request);
             $allData = $this->ptw->exportdata();
-
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.nodata'));
             }
@@ -182,16 +180,16 @@ class Ptw_Hiwt extends Controller
                 'content' => $allData,
                 'pagetitle' => __("ptw.hiwt_risk_control"),
             );
-
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('ptw.master.hiwt.export_pdf', $data);
             $html = $view->render();
@@ -201,14 +199,10 @@ class Ptw_Hiwt extends Controller
             $filename = __("ptw.hiwt_master") . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-
             report($ex);
         }
     }
 
-    /* =========================
-       UPDATE
-    ========================= */
     public function update(Request $request)
     {
         $id = decryptId($request->gwt_id);
