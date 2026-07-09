@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Training_Management;
-
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Master\Designation;
@@ -20,9 +18,6 @@ use App\Models\Training_Management\Master\Feedback;
 use Exception;
 use DataTables;
 use Response;
-
-
-
 class MasterController extends Controller
 {
     private $assessment;
@@ -31,7 +26,6 @@ class MasterController extends Controller
     private $employee;
     private $unit;
     private $feedback;
-
     public function __construct()
     {
         $this->assessment = new Assessment();
@@ -54,21 +48,17 @@ class MasterController extends Controller
                                 '1' => __('training.visitor'),
                                 '2' => __('common.employee'),
                             ];
-
                             return $type_person[$row->type] ?? '-';
                         })
-
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             $btn .= '<a href="' . admin_url('trng/question/question_edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
-
                             $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
-
                             return $btn;
                         })
                         ->rawColumns(['action'])
@@ -100,7 +90,6 @@ class MasterController extends Controller
                 __('training.type'),
                 __('training.question_label'),
                 __("common.created_date"),
-
             ];
             if (app()->getLocale() == 'ar') {
                 $header = array_reverse($header);
@@ -108,15 +97,10 @@ class MasterController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $export = [];
-
                 $export[] = $i;
-
                 $export[] = ($data->type == 1) ? 'Visitor' : 'Employee';
-
                 $export[] = $data->question;
-
                 $export[] = !empty($data->created_at)
                     ? Displaydateformat($data->created_at)
                     : '';
@@ -124,7 +108,6 @@ class MasterController extends Controller
                     $export = array_reverse($export);
                 }
                 $exportData[] = $export;
-
                 $i++;
             }
             $writer = SimpleExcelWriter::streamDownload('Question.xlsx')
@@ -148,7 +131,6 @@ class MasterController extends Controller
                 __('training.type'),
                 __('training.question_label'),
                 __("common.created_date"),
-
             ];
             $data = array(
                 'header' => $header,
@@ -159,11 +141,12 @@ class MasterController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.import_pdf', $data);
             $html = $view->render();
@@ -179,7 +162,6 @@ class MasterController extends Controller
     }
     public function Add(Request $request)
     {
-
         try {
             return view('trng.master.add');
         } catch (Exception $ex) {
@@ -188,41 +170,32 @@ class MasterController extends Controller
     }
     public function add_image(Request $request)
     {
-
         try {
             return view('trng.master.add_img');
         } catch (Exception $ex) {
             report($ex);
         }
     }
-
     public function uploadImage(Request $request)
     {
         if (!$request->hasFile('image')) {
             return response()->json(['error' => __('training.no_file_selected')], 422);
         }
-
         $file = $request->file('image');
-
         // Folder
         $destinationPath = public_path('storage/questions');
-
         if (!File::exists($destinationPath)) {
             File::makeDirectory($destinationPath, 0777, true, true);
         }
-
         // File details
         $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
         $fileExt  = $file->getClientOriginalExtension();
         $fileSize = $file->getSize();
         $fileType = $file->getMimeType();
-
         // Move file
         $file->move($destinationPath, $fileName);
-
         // Path to store in DB / hidden input
         $filePath = 'storage/questions/' . $fileName;
-
         return response()->json([
             'path' => $filePath,                     // DB + hidden field
             'url'  => asset($filePath),              // Preview
@@ -231,49 +204,39 @@ class MasterController extends Controller
             'type' => $fileType
         ]);
     }
-
     public function imagedelete(Request $request)
     {
         $request->validate([
             'path' => 'required|string'
         ]);
-
         $fullPath = public_path($request->path);
-
         if (File::exists($fullPath)) {
             File::delete($fullPath);
         }
-
         return response()->json([
             'status' => true,
             'message' => __('training.image_deleted_success')
         ]);
     }
-
     public function store(Request $request)
     {
         try {
-
             $rules = [
                 'question' => 'required',
                 'options'  => 'required|array|min:1',
                 'correct_answer'   => 'required',
             ];
-
             $messages = [
                 'question.required' => __('training.val_enter_question'),
                 'options.required'  => __('training.val_enter_options'),
                 'correct_answer.required'   => __('training.val_select_correct_answer_msg'),
             ];
-
             $validator = Validator::make($request->all(), $rules, $messages);
-
             if ($validator->fails()) {
                 return redirect()->back()
                     ->withErrors($validator)
                     ->withInput();
             }
-
             try {
                 $this->assessment->store();
                 Session::flash('success', __('training.question_created_success'));
@@ -281,7 +244,6 @@ class MasterController extends Controller
                 report($ex);
                 Session::flash('error', __('training.something_went_wrong_lower'));
             }
-
             return redirect(admin_url('trng/question/list'));
         } catch (Exception $ex) {
             report($ex);
@@ -289,13 +251,11 @@ class MasterController extends Controller
             return redirect(admin_url('trng/question/list'));
         }
     }
-
     public function question_edit(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $AsssessmentData = $this->assessment->find($id);
-
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $desigList  = $this->designation->select('id', 'designation')->where('designation_status', '1')->get();
             $data = array(
@@ -309,22 +269,16 @@ class MasterController extends Controller
             report($error->getMessage());
         }
     }
-
     public function update(Request $request)
     {
         try {
-
             $id = decryptId($request->id);
-
             $rules = [
                 'question' => 'required',
                 'correct_answer' => 'required',
             ];
-
             Validator::make($request->all(), $rules)->validate();
-
             $this->assessment->updates($id);
-
             Session::flash('success', __('training.question_updated_success'));
             return redirect(admin_url('trng/question/list'));
         } catch (\Exception $ex) {
@@ -334,8 +288,6 @@ class MasterController extends Controller
             return back();
         }
     }
-
-
     public function Delete(Request $request)
     {
         try {
@@ -346,8 +298,7 @@ class MasterController extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
-    public function ppe_ExportPdf(Request $request)
+   public function ppe_ExportPdf(Request $request)
     {
         try {
             $allData = $this->ppe->exportdata();
@@ -357,7 +308,7 @@ class MasterController extends Controller
             $header = [
                 __("common.sno"),
                 __('training.ppe_label'),
-                'Created Date'
+               __("common.created_date")
             ];
             $data = array(
                 'header' => $header,
@@ -368,11 +319,12 @@ class MasterController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.ppe.import_pdf', $data);
             $html = $view->render();
@@ -403,13 +355,9 @@ class MasterController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $export = [];
-
                 $export[] = $i;
-
                 $export[] = $data->ppe;
-
                 $export[] = !empty($data->created_at)
                     ? Displaydateformat($data->created_at)
                     : '';
@@ -417,10 +365,8 @@ class MasterController extends Controller
                     $export = array_reverse($export);
                 }
                 $exportData[] = $export;
-
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload('PPE.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -430,9 +376,6 @@ class MasterController extends Controller
             report($ex);
         }
     }
-
-
-
     public function ppe_list(Request $request)
     {
         if (Auth::check()) {
@@ -441,7 +384,6 @@ class MasterController extends Controller
                     $data =  $this->ppe->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
-
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
@@ -450,11 +392,9 @@ class MasterController extends Controller
                             $btn .= '<a href="#" class="edit-btn" data-id="' . $row->id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
-
                             $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
-
                             return $btn;
                         })
                         ->rawColumns(['action'])
@@ -474,7 +414,6 @@ class MasterController extends Controller
         );
         return view('trng.master.ppe.list', $data);
     }
-
     public function ppe_store(Request $request)
     {
         try {
@@ -536,25 +475,20 @@ class MasterController extends Controller
             return redirect(admin_url('incident/event_relate/list'));
         }
     }
-
     public function ppe_uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-
             $ppe = trim($request->ppe);
             $editppe = trim($request->editppe);
             $editId = $request->edit_id;
-
             if (empty($editId)) {
                 $exists = $this->ppe->where('ppe', $ppe)->exists();
             } else {
                 $id = decryptId($editId);
-
                 $exists = $this->ppe->where('ppe', $editppe)
                     ->where('id', '!=', $id)
                     ->exists();
             }
-
             return response()->json(!$exists);
         }
     }
@@ -568,7 +502,6 @@ class MasterController extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     //  designation
     public function des_list(Request $request)
     {
@@ -578,7 +511,6 @@ class MasterController extends Controller
                     $data =  $this->designation->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
-
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
@@ -587,11 +519,9 @@ class MasterController extends Controller
                             $btn .= '<a href="#" class="edit-btn" data-id="' . $row->id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
-
                             $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
-
                             return $btn;
                         })
                         ->rawColumns(['action'])
@@ -611,7 +541,6 @@ class MasterController extends Controller
         );
         return view('trng.master.designation.list', $data);
     }
-
     public function des_store(Request $request)
     {
         try {
@@ -674,25 +603,20 @@ class MasterController extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function des_uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-
             $des = trim($request->des);
             $editdes = trim($request->editdes);
             $editId = $request->edit_id;
-
             if (empty($editId)) {
                 $exists = $this->designation->where('designation', $des)->exists();
             } else {
                 $id = decryptId($editId);
-
                 $exists = $this->designation->where('designation', $editdes)
                     ->where('id', '!=', $id)
                     ->exists();
             }
-
             return response()->json(!$exists);
         }
     }
@@ -706,8 +630,7 @@ class MasterController extends Controller
             return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
-
-    public function des_ExportPdf(Request $request)
+     public function des_ExportPdf(Request $request)
     {
         try {
             $allData = $this->designation->exportdata();
@@ -728,11 +651,12 @@ class MasterController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.designation.import_pdf', $data);
             $html = $view->render();
@@ -763,13 +687,9 @@ class MasterController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $export = [];
-
                 $export[] = $i;
-
                 $export[] = $data->designation;
-
                 $export[] = !empty($data->created_at)
                     ? Displaydateformat($data->created_at)
                     : '';
@@ -777,10 +697,8 @@ class MasterController extends Controller
                     $export = array_reverse($export);
                 }
                 $exportData[] = $export;
-
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload('Designation.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -790,11 +708,7 @@ class MasterController extends Controller
             report($ex);
         }
     }
-
-
-
     //  employee
-
     public function employee_list(Request $request)
     {
         if (Auth::check()) {
@@ -803,7 +717,6 @@ class MasterController extends Controller
                     $data =  $this->employee->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
-
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
@@ -813,8 +726,6 @@ class MasterController extends Controller
                         ->addColumn('induction_designation', function ($row) {
                             return getinduction_designation($row->designation);
                         })
-
-
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
@@ -848,24 +759,19 @@ class MasterController extends Controller
     {
         // dd("SDds");
         try {
-
             $rules = [
                 'unit_id'        => 'required',
                 'desid_id'       => 'required',
                 'employee_name'  => 'required|min:3',
                 'useeafterfix'   => 'required|image|mimes:jpg,jpeg,png|max:2048',
             ];
-
             $messages = [
                 'unit_id.required'       => __('administration.val_select_unit'),
                 'desid_id.required'      => __('training.val_select_designation'),
                 'employee_name.required' => __('training.val_enter_employee_name_msg'),
                 'useeafterfix.required'  => __('training.upload_signature'),
-
             ];
-
             $validator = Validator::make($request->all(), $rules, $messages);
-
             if ($validator->fails()) {
                 return redirect()->back()
                     ->withErrors($validator)
@@ -881,11 +787,9 @@ class MasterController extends Controller
             return redirect()->back();
         }
     }
-
     public function employee_add(Request $request)
     {
         try {
-
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $desigList  = $this->designation->select('id', 'designation')->where('designation_status', '1')->get();
             $data = array(
@@ -897,7 +801,6 @@ class MasterController extends Controller
             report($ex);
         }
     }
-
     public function employee_update(Request $request)
     {
         try {
@@ -908,13 +811,11 @@ class MasterController extends Controller
                 'employee_name'  => 'required|min:3',
                 'useeafterfix'   => 'required|image|mimes:jpg,jpeg,png|max:2048',
             ];
-
             $messages = [
                 'unit_id.required'       => __('administration.val_select_unit'),
                 'desid_id.required'      => __('training.val_select_designation'),
                 'employee_name.required' => __('training.val_enter_employee_name_msg'),
                 'useeafterfix.required'  => __('training.upload_signature'),
-
             ];
             $this->employee->updates($id);
             Session::flash('success', __('common.updated_success_msg'));
@@ -926,7 +827,6 @@ class MasterController extends Controller
             return redirect(admin_url('trng/emp/list'));
         }
     }
-
     public function employee_delete(Request $request)
     {
         try {
@@ -937,13 +837,11 @@ class MasterController extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function employee_edit(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $empData = $this->employee->find($id);
-
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $desigList  = $this->designation->select('id', 'designation')->where('designation_status', '1')->get();
             $data = array(
@@ -957,8 +855,7 @@ class MasterController extends Controller
             report($error->getMessage());
         }
     }
-
-    public function employee_ExportPdf(Request $request)
+   public function employee_ExportPdf(Request $request)
     {
         try {
             $allData = $this->employee->exportdata();
@@ -980,11 +877,12 @@ class MasterController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.employee.import_pdf', $data);
             $html = $view->render();
@@ -1016,24 +914,17 @@ class MasterController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $export = [];
-
                 $export[] = $i;
-
                 $export[] = $data->employee_name;
-
                 $export[] =  getUnitname($data->unit);
-
                 $export[] = getinduction_designation($data->designation);
                 if (app()->getLocale() == 'ar') {
                     $export = array_reverse($export);
                 }
                 $exportData[] = $export;
-
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload('Employee.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -1062,9 +953,7 @@ class MasterController extends Controller
             return Response::json(true);
         }
     }
-
     //  feedback master
-
     public function fed_list(Request $request)
     {
         if (Auth::check()) {
@@ -1073,25 +962,19 @@ class MasterController extends Controller
                     $data =  $this->feedback->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
-
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-
                             $btn .= '<a href="javascript:void(0);" class="edit-feedback" data-id="' . $row->id . '" data-bs-toggle="modal" data-bs-target="#editModal">
             <i class="fa-solid fa-pen-to-square text-info"></i>
         </a>';
-
-
                             $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                 <i class="fa-solid fa-trash text-danger"></i>
              </a>';
-
                             return $btn;
                         })
-
                         ->rawColumns(['action'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
@@ -1109,7 +992,6 @@ class MasterController extends Controller
         );
         return view('trng.master.feedback.list', $data);
     }
-
     public function fed_store(Request $request)
     {
         try {
@@ -1183,8 +1065,7 @@ class MasterController extends Controller
             return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
-
-    public function fed_ExportPdf(Request $request)
+  public function fed_ExportPdf(Request $request)
     {
         try {
             $allData = $this->feedback->exportdata();
@@ -1205,18 +1086,18 @@ class MasterController extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('trng.master.feedback.import_pdf', $data);
             $html = $view->render();
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-
             $filename = "Feedback Questions.pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
@@ -1241,13 +1122,9 @@ class MasterController extends Controller
             $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $export = [];
-
                 $export[] = $i;
-
                 $export[] = $data->question;
-
                 $export[] = !empty($data->created_at)
                     ? Displaydateformat($data->created_at)
                     : '';
@@ -1255,10 +1132,8 @@ class MasterController extends Controller
                     $export = array_reverse($export);
                 }
                 $exportData[] = $export;
-
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload('Questions.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -1277,7 +1152,6 @@ class MasterController extends Controller
                 $record = $this->feedback->uniqueCheck($fed);
             } else {
                 $id = decryptId($id);
-
                 $record = $this->feedback->ExistuniqueCheck($fed, $id);
             }
             if ($record->count()) {

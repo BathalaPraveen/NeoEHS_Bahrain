@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Chemicals;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -39,8 +37,6 @@ class Chem_Issue_Controller extends Controller
     private $issue_details;
     private $employee;
     private $company;
-
-
     public function __construct()
     {
         $this->company = new Company();
@@ -56,7 +52,6 @@ class Chem_Issue_Controller extends Controller
         $this->issue_details = new Chem_Issue_Model();
         $this->employee = new Employee();
     }
-
   public function issue_list(Request $request)
     {
         if (Auth::check()) {
@@ -148,10 +143,8 @@ class Chem_Issue_Controller extends Controller
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-
         }
     }
-
     public function getchemdataall(Request $request)
     {
         $id = $request->subcatId;
@@ -169,7 +162,6 @@ class Chem_Issue_Controller extends Controller
             ->get();
         return response()->json($chemical);
     }
-
     public function  issue_store(Request $request)
     {
         try {
@@ -182,7 +174,6 @@ class Chem_Issue_Controller extends Controller
                 'chemical.*.required' => 'Chemical is required.',
                 'category.*.required' => 'Category is required.',
                 'subcategory.*.required' => 'Subcategory is required.',
-
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -203,8 +194,6 @@ class Chem_Issue_Controller extends Controller
             return redirect(admin_url('chemical/issue/list'));
         }
     }
-
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -249,7 +238,6 @@ class Chem_Issue_Controller extends Controller
             report($ex);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -295,7 +283,6 @@ class Chem_Issue_Controller extends Controller
             report($ex);
         }
     }
-
     public function getEmployee(Request $request)
     {
         $deptId = $request->empId;
@@ -306,7 +293,6 @@ class Chem_Issue_Controller extends Controller
             ->get();
         return response()->json($employeeList);
     }
-
     public function view(Request $request)
     {
         try {
@@ -345,7 +331,6 @@ public function Pdf(Request $request)
                 'catname' => $catname ?? null,
                 'subcatname' => $subcatname ?? null,
                 'pagetitle' => 'Issued Chemical Details',
-
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -367,4 +352,3 @@ public function Pdf(Request $request)
         }
     }
 }
-

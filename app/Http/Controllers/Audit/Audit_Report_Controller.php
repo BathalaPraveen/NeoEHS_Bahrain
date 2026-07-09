@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Audit;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -32,7 +30,6 @@ use App\Mail\Audit\AuditAtarEmail;
 use App\Mail\Audit\AuditHodApproval;
 use App\Mail\Audit\AuditPlantHeadApproval;
 use App\Models\Admin\Master\Company;
-
 class Audit_Report_Controller extends Controller
 {
     private $audit_plan;
@@ -224,7 +221,7 @@ class Audit_Report_Controller extends Controller
             dd($ex);
         }
     }
-    public function exportPdf(Request $request)
+     public function exportPdf(Request $request)
     {
         try {
             $allData = $this->audit_report->exportdata();
@@ -252,11 +249,12 @@ class Audit_Report_Controller extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('audit_management.audit_report.pdf', $data);
             $html = $view->render();
@@ -289,17 +287,13 @@ class Audit_Report_Controller extends Controller
             $verifier_ids = array_map(function ($verifiers) {
                 return is_object($verifiers) ? $verifiers->user_id : $verifiers;
             }, $verifiers);
-
             $Auditfkid = $AuditReportData->audit_fk_id;
             $AuditPlanData = $this->audit_plan->find($Auditfkid);
-
             $approverrole = $Permission['approve'];
             $approvers = getApprovers($approverrole);
             $approver_ids = array_map(function ($approvers) {
                 return $approvers->user_id;
             }, $approvers);
-
-
             $Aupprovar_type_id = $AuditPlanData->audit_reporter_type_id ?? '';
             $AuditorApprovalDetails = $this->auditapproval_log->getapprovaldata($audit_plan_auto_id);
             $CaDetails = $this->atar->getplanautodata($audit_plan_auto_id);
@@ -437,7 +431,6 @@ class Audit_Report_Controller extends Controller
             $AuditPlanData = $this->audit_report->find($planId)->update([
                 'req_ca' => $req_ca
             ]);
-
             if ($req_ca == 1) {
                 $ca_ids = $this->atar->corrective_preventive($request);
             }
@@ -482,15 +475,12 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_role' => $user_role,
                     'updated_by' => Auth::id(),
                 ];
-
-
                 $verifierrole = $Permission['verifier'];
                 $verifiers = getVerifiers($verifierrole); // returns array of objects or IDs
                 $verifier_ids = array_map(function ($verifiers) {
                     return is_object($verifiers) ? $verifiers->user_id : $verifiers;
                 }, $verifiers);
                 $assignedUsers = getUseremail(array_merge((array)$verifier_ids));
-
                 $officer_email = array_unique((array)$assignedUsers);
                 Mail::to($officer_email)->queue(new AuditAtarEmail($item));
                 $message = __('audit.waiting_verifier_approval_mail_msg');
@@ -646,25 +636,18 @@ class Audit_Report_Controller extends Controller
                 ];
                 notificationSave($notificationData);
                 foreach ($actionItems as $item) {
-
                     $actionby_id = $item['action_by'] ?? null;
                     $actiontakenby = decryptId($actionby_id);
                     $target_date = $item['target_date'] ?? null;
                     $nc_id = $nc_ids[$key] ?? ($item['nc_id'] ?? null);
-
                     if (!$actionby_id || !$target_date) {
                         continue;
                     }
-
                     $assignedUsers = getUseremail(array_merge((array)$actiontakenby));
-
                     $officer_email = array_unique((array)$assignedUsers);
-
                     Mail::to($officer_email)->queue(new AuditAtarEmail($item));
-
                     $message = __('audit.ca_updated_mail_msg');
                     $img = asset('assets/images/notifcation.png');
-
                     $notificationData = [
                         'notification_type' => 1,
                         'module_type' => 6,
@@ -708,7 +691,6 @@ class Audit_Report_Controller extends Controller
     public function saveStatus(Request $request)
     {
         $id = $request->audit_plan_auto_id;
-
         $audit_fk_id = $request->audit_fk_id;
         try {
             $rules = [
@@ -984,13 +966,11 @@ class Audit_Report_Controller extends Controller
                 ];
                 $notifyto = $this->audit_report->find($id);
                 $auditplandata = $this->audit_plan->getplandata($audit_fk_id);
-
                 $verifierrole = $Permission['approve'];
                 $approvers = getApprovers($verifierrole);
                 $approver_ids = array_map(function ($approvers) {
                     return $approvers->user_id;
                 }, $approvers);
-
                 $notid = $details['fk_audit_plan_id'];
                 if ($request->approve == "Approve") {
                     $message = __('audit.plan_approved_verifier_waiting_approver_mail_msg');
@@ -1067,7 +1047,6 @@ class Audit_Report_Controller extends Controller
                     'fk_assigner_datetime' => $data->fk_assigner_datetime,
                 ];
                 $notifyto = $this->audit_report->find($id);
-
                 $verifierrole = $Permission['verifier'];
                 $verifiers = getVerifiers($verifierrole); // returns array of objects or IDs
                 $verifier_ids = array_map(function ($verifiers) {

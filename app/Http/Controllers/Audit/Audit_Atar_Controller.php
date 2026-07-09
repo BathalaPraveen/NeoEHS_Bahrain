@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Audit;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -32,7 +30,6 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
 use App\Models\Admin\Master\Department;
-
 class Audit_Atar_Controller extends Controller
 {
     private $audit_plan;
@@ -46,13 +43,10 @@ class Audit_Atar_Controller extends Controller
     private $StatusMain;
     private $atar;
     private $company;
-
     private $employee;
-
     private $auditescalation_log;
     public function __construct()
     {
-
         $this->audit_plan = new Audit_Plan_Model();
         $this->audit_report = new Audit_Report_Model();
         $this->atar = new Audit_CA_Model();
@@ -82,14 +76,12 @@ class Audit_Atar_Controller extends Controller
                         ->addColumn('target_date', function ($row) {
                             return Displaydateformat($row->target_date);
                         })
-
                         ->editColumn('status_text', function ($row) {
                             return $row->status_text;
                         })
                         ->addColumn('action_by', function ($row) {
                             return getUsername($row->action_by);
                         })
-
                         ->addColumn('nc_type', function ($row) {
                             $text = '';
                             if ($row->nc_type == 0) {
@@ -101,7 +93,6 @@ class Audit_Atar_Controller extends Controller
                             }
                             return $text;
                         })
-
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
@@ -109,7 +100,6 @@ class Audit_Atar_Controller extends Controller
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-
                             // if (CheckUserPermission('pdf')) {
                             $btn .= ' <a href="' . admin_url('audit/atar/pdf/' . encryptId($row->nc_id)) . '" class="" title="' . __('audit.pdf_title') . '">
                                     <i class="fas fa-file-pdf"></i>
@@ -163,7 +153,6 @@ class Audit_Atar_Controller extends Controller
         );
         return view('audit_management.atar.list', $data);
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -223,7 +212,7 @@ class Audit_Atar_Controller extends Controller
             return redirect()->back()->with('error', __('audit.report_generation_error'));
         }
     }
-    public function exportPdf(Request $request)
+     public function exportPdf(Request $request)
     {
         try {
             $allData = $this->atar->exportdata();
@@ -252,11 +241,12 @@ class Audit_Atar_Controller extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('audit_management.atar.pdf', $data);
             $html = $view->render();
@@ -363,7 +353,6 @@ class Audit_Atar_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function saveCADetails(Request $request)
     {
         try {
@@ -471,7 +460,6 @@ class Audit_Atar_Controller extends Controller
                     $message = __('audit.approver_rejected_mail_msg');
                     $assigned_user = $getCaData['action_by'];
                 }
-
                 $details = [
                     'approval_type_id' => $data['approval_type_id'],
                     'fk_uh_login_id' => $data['fk_uh_login_id'], //aprovaldoneby
@@ -479,7 +467,6 @@ class Audit_Atar_Controller extends Controller
                     'fk_uh_app_desc' => $data['fk_uh_app_desc'],
                     'fk_assigner_login_id' => $data['fk_assigner_login_id'], //Actiontakendoneby
                 ];
-
                 $officer_email = getUseremail([$assigned_user]);
                 Mail::to($officer_email)->queue(new ATARApprovalEmail($details));
                 $img = asset('assets/images/notifcation.png');
@@ -517,15 +504,12 @@ class Audit_Atar_Controller extends Controller
             return redirect(admin_url('audit/atar/list'));
         }
     }
-
     public function overdue_update(Request $request)
     {
         try {
             $ca_id = $request->nc_id;
             $action_by = decryptId($request->action_by);
-
             $this->atar->overdue_update($request);
-
             $img = asset('assets/images/notifcation.png');
             $targetDate = Displaydateformat($request->target_date);
             $message = __('audit.atar_assigned_notif_title');
@@ -545,9 +529,7 @@ class Audit_Atar_Controller extends Controller
                 'assigned_user' => $action_by,
                 'updated_by' => Auth::id(),
             ];
-
             notificationSave($notificationData);
-
             Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('audit/atar/list'));
         } catch (Exception $error) {
@@ -556,7 +538,6 @@ class Audit_Atar_Controller extends Controller
             return redirect(admin_url('audit/atar/list'));
         }
     }
-
     public function task_overdue_status_update()
     {
         try {

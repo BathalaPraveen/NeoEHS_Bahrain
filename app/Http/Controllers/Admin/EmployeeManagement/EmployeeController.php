@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\EmployeeManagement;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -24,7 +22,6 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Admin\EmployeeManagement\EmployeeType;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EmployeeRegisterEmail;
-
 class EmployeeController extends Controller
 {
     private $company;
@@ -393,7 +390,7 @@ class EmployeeController extends Controller
             report($ex);
         }
     }
-    public function ExportPdf(Request $request)
+     public function ExportPdf(Request $request)
     {
         try {
             $allData = $this->employee->exportdata();
@@ -425,13 +422,14 @@ class EmployeeController extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             // $mpdf->SetWatermarkImage(public_path('assets/images/logo-img.png'), 0.2, [100, 100], 'F');
             // $mpdf->showWatermarkImage = true;
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.employee.pdf', $data);
             $html = $view->render();

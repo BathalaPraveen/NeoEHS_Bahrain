@@ -487,7 +487,7 @@ class Emergency_Alert_Controller extends Controller
         ]);
     }
 
-    public function emergency_exportPdf(Request $request)
+   public function emergency_exportPdf(Request $request)
     {
         try {
             $allData = $this->emergency_alert->exportdata();
@@ -510,18 +510,20 @@ class Emergency_Alert_Controller extends Controller
                 'pagetitle' => __('emergency.emg_alert'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('emergency.alert.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('emergency.emg_pdf_file_name');
             $mpdf->Output($filename, 'D');

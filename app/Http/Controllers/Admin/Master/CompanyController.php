@@ -1,20 +1,16 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\File;
-
 use Str;
 use Illuminate\Support\Facades\Auth;
 use Session;
 use Exception;
 use DataTables;
 use Response;
-
 use App\Models\Admin\Master\Company;
 use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
@@ -22,22 +18,16 @@ use App\Models\Admin\Master\Department;
 use App\Models\User;
 use App\Models\UploadLog;
 use App\Jobs\Admin\Master\ImportCompanyJob;
-
-
 class CompanyController extends Controller
 {
-
     private $company;
     private $unit;
     private $location;
     private $department;
     private $user;
     private $uploadlog;
-
-
     public function __construct()
     {
-
         $this->company = new Company();
         $this->unit = new Unit();
         $this->location = new Location();
@@ -45,8 +35,6 @@ class CompanyController extends Controller
         $this->user = new User();
         $this->uploadlog = new UploadLog();
     }
-
-
     public function index(Request $request)
     {
         if (Auth::check()) {
@@ -98,7 +86,6 @@ class CompanyController extends Controller
             report($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -127,7 +114,6 @@ class CompanyController extends Controller
             return redirect(admin_url('company/list'));
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -184,7 +170,6 @@ class CompanyController extends Controller
             return Response::json(true);
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -192,7 +177,6 @@ class CompanyController extends Controller
             $this->company->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => __('administration.compdeleted_success')], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
@@ -239,13 +223,11 @@ class CompanyController extends Controller
                     'created_by' => $user_id,
                 );
                 $insert_id =  $this->uploadlog->create($insert_data)->id;
-
                 $details = [
                     "user_id" => $user_id,
                     "log_id" => $insert_id,
                     "path" => $path,
                 ];
-
                 dispatch(job: new ImportCompanyJob($details));
                 //    dispatch((new ImportCompanyJob($details))->onQueue('company'));
             }
@@ -297,11 +279,10 @@ class CompanyController extends Controller
                     $exportData
                 );
         } catch (Exception $ex) {
-
             report($ex);
         }
     }
-    public function ExportPdf(Request $request)
+   public function ExportPdf(Request $request)
     {
         try {
             $allData = $this->company->exportdata();
@@ -326,11 +307,12 @@ class CompanyController extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.master.company.pdf', $data);
             $html = $view->render();
@@ -340,7 +322,6 @@ class CompanyController extends Controller
             $filename = __('administration.comp') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-
             report($ex);
         }
     }

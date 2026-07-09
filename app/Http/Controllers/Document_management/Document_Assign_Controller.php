@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Document_management;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -28,8 +26,6 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\Document_Management\AssignDocumentEmail;
 use App\Models\Document_management\Document_Assign_Model;
 use App\Mail\Document_Management\AssignDocUpdateEmail;
-
-
 class Document_Assign_Controller extends Controller
 {
     private $manage_document;
@@ -37,12 +33,10 @@ class Document_Assign_Controller extends Controller
     private $location;
     private $unit;
     private $company;
-
     private $EmployeeType;
     private $document_type;
     private $employee;
     private $AssignStatus;
-
     public function __construct()
     {
         $this->manage_document = new Document_Manage_Model();
@@ -86,11 +80,9 @@ class Document_Assign_Controller extends Controller
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-
                             if (CheckUserPermission('edit') && ($role == ROLE_SUPERADMIN || $role == ROLE_ADMIN)){
                             $btn .= '<a href="' . admin_url('assign_document/edit/' . encryptId($row->doc_assign_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
-
                             if (CheckUserPermission('delete') && ($role == ROLE_SUPERADMIN || $role == ROLE_ADMIN)){
                             $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->doc_assign_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
@@ -101,7 +93,6 @@ class Document_Assign_Controller extends Controller
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'doc_assign_report_datetime', 'status_text'])
@@ -119,7 +110,6 @@ class Document_Assign_Controller extends Controller
         // global $ass_status_drop_doc;
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
         $document_type  = $this->document_type->select('doc_document_id', 'doc_document_type')->where('doc_document_status', '1')->get();
         $AssignDocStatus  = $this->AssignStatus
         ->select('status_id', 'status_text')
@@ -211,7 +201,6 @@ class Document_Assign_Controller extends Controller
             }
             try {
                 $id = $this->assign_document->store();
-
                 $document_type = $this->document_type->find($id->doc_assign_doctype_id);
                 $manage_document = $this->manage_document->find($id->doc_assign_docname_id);
                 // $employee = $this->employee->find($id->doc_assign_emp_id);
@@ -231,11 +220,9 @@ class Document_Assign_Controller extends Controller
                     ];
                     $officer_email = getUseremail([$details['doc_assign_reporter_id'], $details['doc_assign_emp_id']]);
                     Mail::to($officer_email)->queue(new AssignDocumentEmail($details));
-
                     $notfid = $id['doc_assign_docname_id'];
                     $message = 'Document has been Assigned';
                     $img = asset('assets/images/notifcation.png');
-
                     $notificationData = array(
                         'notification_type' => 1,
                         'module_type' => 4,
@@ -347,7 +334,6 @@ class Document_Assign_Controller extends Controller
                 ];
                 $officer_email = getMultiUseremail( $employees);
                 Mail::to($officer_email)->queue(new AssignDocUpdateEmail($details));
-
                 // Notification
                 $notfid = $id;
                 $message = 'Assign Document has been updated';
@@ -371,7 +357,6 @@ class Document_Assign_Controller extends Controller
                         'assigned_user' =>implode(',', $employees),
                         'updated_by' => Auth::id(),
                     );
-
                     notificationSave($notificationData);
                 }
             }
@@ -508,7 +493,6 @@ class Document_Assign_Controller extends Controller
     }
     public function Pdf(Request $request)
     {
-
         try {
             $doc_auto_id = decryptId($request->doc_assign_auto_id);
             $asigndocdata = $this->assign_document->find($doc_auto_id);

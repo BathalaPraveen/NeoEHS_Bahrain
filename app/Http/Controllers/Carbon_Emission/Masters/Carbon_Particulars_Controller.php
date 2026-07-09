@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Carbon_Emission\Masters;
-
 use App\Models\Carbon_Emission\Masters\Carbon_Sub_Category_Data;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -15,13 +13,9 @@ use App\Models\Carbon_Emission\Masters\Carbon_Country_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Location_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Uom_Model;
 use Illuminate\Http\JsonResponse;
-
-
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
-
 class Carbon_Particulars_Controller extends Controller
 {
     private $carbon_subcatdata;
@@ -31,8 +25,6 @@ class Carbon_Particulars_Controller extends Controller
     private $carbon_country;
     private $carbon_location;
     private $carbon_uom;
-
-
     public function __construct(
         Carbon_Sub_Category_Data $carbon_subcatdata,
         Carbon_Category_Master $carbon_cat,
@@ -81,7 +73,6 @@ class Carbon_Particulars_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -108,7 +99,6 @@ class Carbon_Particulars_Controller extends Controller
             report($ex);
         }
     }
-
     public function getSubcategories($category_id): JsonResponse
     {
         try {
@@ -157,15 +147,12 @@ class Carbon_Particulars_Controller extends Controller
     {
         try {
             $locationId = decryptId($carbonlocationId);
-
             $carbon_particularList = $this->particular
                 ->select('id', 'particular')
                 ->where('status', '1')
                 ->where('state_id', $locationId)
                 ->where('subcategorydata_id', $subcategorydataId)
                 ->get();
-
-
             return response()->json([
                 'status' => true,
                 'carbon_particularList' => $carbon_particularList
@@ -178,8 +165,6 @@ class Carbon_Particulars_Controller extends Controller
             ], 500);
         }
     }
-
-
     public function getparticulardetails($id): JsonResponse
     {
         try {
@@ -220,7 +205,6 @@ class Carbon_Particulars_Controller extends Controller
             ], 500);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -239,7 +223,6 @@ class Carbon_Particulars_Controller extends Controller
                 'activity_value' => 'required',
                 'description' => 'required'
             ];
-
             $messages = [
                 'category.required' => 'Please Select Category',
                 'subcategory.required' => 'Please Select Sub Category',
@@ -250,13 +233,10 @@ class Carbon_Particulars_Controller extends Controller
                 'particular.min' => 'Minimum 3 characters required',
                 'particular.max' => 'Maximum 50 characters allowed',
             ];
-
             $validator = Validator::make($request->all(), $rules, $messages);
-
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             try {
                 $this->particular->store();
                 Session::flash('success', 'Your data has been created successfully!');
@@ -265,7 +245,6 @@ class Carbon_Particulars_Controller extends Controller
                 report($ex);
                 Session::flash('error', 'Something went wrong, Please try after sometime!');
             }
-
             return redirect(admin_url('carbon/particulars/list'));
         } catch (Exception $ex) {
             report($ex);
@@ -291,7 +270,6 @@ class Carbon_Particulars_Controller extends Controller
                 'activity_value' => 'required',
                 'description' => 'required'
             ];
-
             $messages = [
                 'category.required' => 'Please Select Category',
                 'subcategory.required' => 'Please Select Sub Category',
@@ -306,7 +284,6 @@ class Carbon_Particulars_Controller extends Controller
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             try {
                 $this->particular->updates();
                 Session::flash('success', 'Your data has been Updated successfully!');
@@ -322,8 +299,6 @@ class Carbon_Particulars_Controller extends Controller
             return redirect(admin_url('carbon/particulars/list'));
         }
     }
-
-
     public function Edit(Request $request)
     {
         try {
@@ -344,8 +319,6 @@ class Carbon_Particulars_Controller extends Controller
             report($error->getMessage());
         }
     }
-
-
     public function Delete(Request $request)
     {
         try {
@@ -356,7 +329,6 @@ class Carbon_Particulars_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -400,7 +372,6 @@ class Carbon_Particulars_Controller extends Controller
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -443,8 +414,6 @@ class Carbon_Particulars_Controller extends Controller
             report($ex);
         }
     }
-
-
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -454,7 +423,6 @@ class Carbon_Particulars_Controller extends Controller
             $particular = decryptId($request->particular);
             $id = $request->id ?? null;
             if (!$id) {
-
                 $exists = $this->particular->where('particular', $particular)
                     ->where('category_id', $category)
                     ->where('subcategory_id', $subcategory)

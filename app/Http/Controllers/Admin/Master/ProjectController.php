@@ -1,11 +1,7 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-
-
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Auth;
@@ -18,23 +14,17 @@ use App\Models\Admin\Master\Project;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use App\Jobs\Admin\Master\ImportProjectJob;
-
 class ProjectController extends Controller
 {
-
     private $Project;
     private $uploadlog;
-
-
     public function __construct()
     {
         $this->Project = new Project();
         $this->uploadlog = new UploadLog();
     }
-
     public function index(Request $request)
     {
-
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
@@ -44,7 +34,6 @@ class ProjectController extends Controller
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
-
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
@@ -72,11 +61,9 @@ class ProjectController extends Controller
         $data = array(
             'ProjectList' => $ProjectList,
             'delete_url' => admin_url('project/delete')
-
         );
         return view('admin.master.project.list', $data);
     }
-
     public function Import(Request $request)
     {
         $data = array();
@@ -120,7 +107,6 @@ class ProjectController extends Controller
                     'created_by' => $user_id,
                 );
                 $insert_id =  $this->uploadlog->create($insert_data)->id;
-
                 $details = [
                     "user_id" => $user_id,
                     "log_id" => $insert_id,
@@ -138,10 +124,8 @@ class ProjectController extends Controller
             return redirect(admin_url('project/list'));
         }
     }
-
     public function Add(Request $request)
     {
-
         try {
             return view('admin.master.project.add');
         } catch (Exception $ex) {
@@ -173,12 +157,10 @@ class ProjectController extends Controller
             }
             return redirect(admin_url('project/list'));
         } catch (Exception $ex) {
-
             Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('project/list'));
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -241,7 +223,6 @@ class ProjectController extends Controller
             $this->Project->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => __('administration.project_delete_succ')], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
@@ -284,7 +265,6 @@ class ProjectController extends Controller
             report($ex);
         }
     }
-
     public function ExportPdf(Request $request)
     {
         try {
@@ -309,11 +289,12 @@ class ProjectController extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.master.project.pdf', $data);
             $html = $view->render();
@@ -326,7 +307,6 @@ class ProjectController extends Controller
             report($ex);
         }
     }
-
     public function DownloadSample(Request $request)
     {
         $filedetails =  exportsamplefile('project');

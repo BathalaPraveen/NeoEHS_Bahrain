@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Hira_management;
 use App\Models\Admin\Hira_management\Risk_Master_Model;
 use App\Http\Controllers\Controller;
@@ -11,7 +10,6 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class RiskmatrixController extends Controller
 {
     private $risk_master;
@@ -42,7 +40,6 @@ class RiskmatrixController extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -57,10 +54,8 @@ class RiskmatrixController extends Controller
                 }
             }
         }
-
         $severity = ['' => __('hira.label_select_severity'), '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
         $likelihood = ['' => __('hira.label_select_likelihood'), '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-
          $data = array(
             'severity' => $severity,
             'likelihood' => $likelihood,
@@ -141,7 +136,6 @@ class RiskmatrixController extends Controller
             $this->risk_master->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => __('hira.risk_matrix_deleted_successfully')], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' =>  __('common.tryafter')], 406);
         }
     }
@@ -173,7 +167,7 @@ class RiskmatrixController extends Controller
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.hira_management.risk_master.exportpdf', $data);
             $html = $view->render();
@@ -182,7 +176,6 @@ class RiskmatrixController extends Controller
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
-
         }
     }
     public function ExportExcel(Request $request)
@@ -226,28 +219,21 @@ class RiskmatrixController extends Controller
             report($ex);
         }
     }
-
     public function uniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             $severity   = $request->severity;
             $likelihood = $request->likelihood;
             $id         = $request->id;
-
             $query =$this->risk_master->where('severity', $severity)->where('likelihood', $likelihood);
-
             if (!empty($id)) {
                 $id = decryptId($id);
                 $query->where('risk_rate_auto_id', '!=', $id);
             }
-
             if ($query->exists()) {
                 return response()->json(false);
             }
-
             return response()->json(true);
         }
     }
-
 }

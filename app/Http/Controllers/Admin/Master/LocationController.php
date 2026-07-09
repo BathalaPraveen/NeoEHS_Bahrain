@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -20,18 +18,14 @@ use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Department;
 use App\Models\User;
 use App\Models\UploadLog;
-
-
 class LocationController extends Controller
 {
-
     private $company;
     private $user;
     private $department;
     private $unit;
     private $location;
     private $uploadlog;
-
     public function __construct()
     {
         $this->company = new Company();
@@ -87,7 +81,6 @@ class LocationController extends Controller
         );
         return view('admin.master.location.list', $data);
     }
-
     public function Add(Request $request)
     {
         try {
@@ -110,7 +103,6 @@ class LocationController extends Controller
             $messages = [
                 'company_id.required' => __('administration.ent_compname'),
                 'location_name.required' => __('administration.location_name_req'),
-
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -144,7 +136,6 @@ class LocationController extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -170,7 +161,6 @@ class LocationController extends Controller
             return redirect(admin_url('location/list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -212,7 +202,6 @@ class LocationController extends Controller
                     $export = array_reverse($export);
                 }
                 $exportData[] = $export;
-
                 $i++;
             }
             $writer = SimpleExcelWriter::streamDownload(__('common.loc') . '.xlsx')
@@ -249,11 +238,12 @@ class LocationController extends Controller
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.master.location.pdf', $data);
             $html = $view->render();
@@ -269,7 +259,6 @@ class LocationController extends Controller
     public function list(Request $request, $companyId)
     {
         $companyId = decryptId($companyId);
-
         $id = decryptId($request->id);
         $locations = $this->location->ajaxList($companyId, $id);
         // dd(   $locations);
@@ -277,12 +266,9 @@ class LocationController extends Controller
     }
     public function DownloadSample(Request $request)
     {
-
         $filedetails =  exportsamplefile('location');
-
         $filePath = $filedetails->sample_file;
         $customFileName = $filedetails->file_name;
-
         //return Response::download($filePath, $customFileName);
         return redirect(url($filePath));
     }
@@ -318,7 +304,6 @@ class LocationController extends Controller
                 $file->move($uploadpath, $filenewname);
                 $path = $uploadpath . "/" . $filenewname;
                 $user_id = Auth::id();
-
                 $insert_data = array(
                     'upload_type' => 1,
                     'upload_status' => 0,

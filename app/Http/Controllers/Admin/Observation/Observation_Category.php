@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Observation;
-
 use App\Models\Admin\Observation\Observation_Category_Model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -12,17 +10,13 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Observation_Category extends Controller
 {
     private $observation_category;
-
     public function __construct()
     {
         $this->observation_category = new Observation_Category_Model();
     }
-
-
     public function index(Request $request)
     {
         if (Auth::check()) {
@@ -49,7 +43,6 @@ class Observation_Category extends Controller
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
                         ->make(true);
-
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
@@ -60,25 +53,20 @@ class Observation_Category extends Controller
                 }
             }
         }
-
         $data = [
             'delete_url' => admin_url('observation_category/delete'),
         ];
-
         return view('admin.observation.observation_category.list', $data);
     }
-
     public function Store(Request $request)
     {
         try {
             $rules    = ['hse_cat' => 'required'];
             $messages = ['hse_cat.required' => __('observation.hse_req')];
-
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             try {
                 $this->observation_category->store();
                 Session::flash('success', __('common.created_success_msg'));
@@ -87,7 +75,6 @@ class Observation_Category extends Controller
                 report($ex);
                 Session::flash('error', __('common.something_went_wrong'));
             }
-
             return redirect(admin_url('observation_category/list'));
         } catch (Exception $ex) {
             dd($ex);
@@ -95,12 +82,9 @@ class Observation_Category extends Controller
             return redirect(admin_url('observation_category/list'));
         }
     }
-
-
     public function edit($id)
     {
         $data = $this->observation_category->where('hse_id', '=', $id)->first();
-
         if ($data) {
             $encrypted_id = encryptId($data->hse_id);
             return response()->json([
@@ -109,14 +93,11 @@ class Observation_Category extends Controller
                 'encrypted_id' => $encrypted_id,
             ]);
         }
-
         return response()->json([
             'success' => false,
             'message' => __('common.data_not_found'),
         ]);
     }
-
-
     public function update(Request $request)
     {
         try {
@@ -124,12 +105,10 @@ class Observation_Category extends Controller
             $rules    = ['hse_cat' => 'required'];
             // Fixed: was hardcoded 'Please enter Observation Type'
             $messages = ['hse_cat.required' => __('observation.hse_req')];
-
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             $this->observation_category->updates($id);
             Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('observation_category/list'));
@@ -139,8 +118,6 @@ class Observation_Category extends Controller
             return redirect(admin_url('observation_category/list'));
         }
     }
-
-
     public function Delete(Request $request)
     {
         try {
@@ -157,8 +134,6 @@ class Observation_Category extends Controller
             ], 406);
         }
     }
-
-
     public function exportPdf(Request $request)
     {
         try {
@@ -167,38 +142,33 @@ class Observation_Category extends Controller
                 // Fixed: was hardcoded 'No data found'
                 return redirect()->back()->with('error', __('observation.no_data_found'));
             }
-
             $header = [
                 __('common.sno'),
                 __('observation.hse_cat_id'),
                 __('observation.hse_cat'),
                 __('common.created_date'),
             ];
-
             $data = [
                 'header'    => $header,
                 'content'   => $allData,
                 'pagetitle' => __('observation.hse_details'),
             ];
-
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ];
-
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText('KBL', 0.2, 45);
+            $mpdf->SetWatermarkText('NEOEHS', 0.2, 45);
             $mpdf->showWatermarkText = true;
-
             $view = view('admin.observation.observation_category.pdf', $data);
             $html = $view->render();
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-
             // Fixed: was __('common.hse_cat') — key belongs in observation file
             $filename = __('observation.hse_cat');
             $mpdf->Output($filename, 'D');
@@ -206,8 +176,6 @@ class Observation_Category extends Controller
             report($ex);
         }
     }
-
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -215,7 +183,6 @@ class Observation_Category extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.data_not_found'));
             }
-
             $header = [
                 __('common.sno'),
                 __('observation.hse_cat_id'),
@@ -240,7 +207,6 @@ class Observation_Category extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-
             // Fixed: was __('common.hse_cat') — key belongs in observation file
             $writer = SimpleExcelWriter::streamDownload(__('observation.hse_cat') . '.xlsx')
                 ->addHeader($header)
@@ -249,15 +215,12 @@ class Observation_Category extends Controller
             report($ex);
         }
     }
-
-
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $hse_cat      = trim($request->hse_cat);
             $edit_hse_cat = trim($request->edit_hse_cat);
             $editId       = $request->edit_id;
-
             if (empty($editId)) {
                 $exists = $this->observation_category->where('hse_cat', $hse_cat)->exists();
             } else {
@@ -267,7 +230,6 @@ class Observation_Category extends Controller
                     ->where('hse_id', '!=', $id)
                     ->exists();
             }
-
             return response()->json(!$exists);
         }
     }

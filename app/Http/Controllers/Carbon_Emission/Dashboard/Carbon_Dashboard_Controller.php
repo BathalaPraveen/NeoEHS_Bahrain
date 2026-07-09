@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Carbon_Emission\Dashboard;
-
 use Exception;
 use Carbon\Carbon;
 use App\Models\User;
@@ -20,12 +18,10 @@ class Carbon_Dashboard_Controller extends Controller
     private $unit;
     private $location;
     private $company;
-
     private $policy;
     private $assignpolicy;
     private $carbonproduction;
     private $usage;
-
     public function __construct()
     {
         $this->User = new User();
@@ -47,7 +43,6 @@ class Carbon_Dashboard_Controller extends Controller
                 in_array(ROLE_NORMALUSER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
-
             ) {
                 $masterLink = [
                     [
@@ -65,23 +60,18 @@ class Carbon_Dashboard_Controller extends Controller
                         'icon_color' => 'text-primary',
                     ]
                 ];
-
                 $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
-
                 $data = [
                     'masterLink' => $masterLink,
                     'companyList' => $companyList,
-
                 ];
             }
             return view('carbon_emission.dashboard.dashboard', $data);
         }
     }
-
     public function carbonDisplayCardDashboard(Request $request)
     {
         try {
-
             $year    = $request->input('year');
             $ProductCard = $this->carbonproduction->getProductCardStatus(
                 $year
@@ -99,15 +89,12 @@ class Carbon_Dashboard_Controller extends Controller
     try {
         $year = $request->year;
         $rows = $this->carbonproduction->getProductYearwise($year);
-
         $categories = [];
         $data = [];
-
         foreach ($rows as $row) {
             $categories[] = $row->year . '-' . ($row->year + 1);
             $data[] = (float) $row->total;
         }
-
         return response()->json([
             'categories' => $categories,
             'series' => [
@@ -148,7 +135,6 @@ public function EmissionYearchart(Request $request)
         return response()->json(['error' => 'Something went wrong'], 500);
     }
 }
-
 public function EmissionCategoryChart(Request $request)
 {
     try {
@@ -167,14 +153,12 @@ public function EmissionCategoryChart(Request $request)
             'series' => $data,
             'ids' => $ids
         ]);
-
     } catch (\Exception $ex) {
         report($ex);
         dd($ex);
         return response()->json(['error' => 'Something went wrong'], 500);
     }
 }
-
 public function GHGTable(Request $request)
 {
     $year = $request->year;
@@ -195,7 +179,6 @@ public function GHGTable(Request $request)
         'data' => $data
     ]);
 }
-
 public function ScopeBreakdownTable(Request $request)
 {
     try {
@@ -207,7 +190,6 @@ public function ScopeBreakdownTable(Request $request)
         return response()->json(['error' => 'Something went wrong'], 500);
     }
 }
-
 public function EmissionIntensityTable(Request $request)
 {
     $year = $request->year;
@@ -227,7 +209,6 @@ public function EmissionIntensityTable(Request $request)
     }
     return response()->json($result);
 }
-
 public function LocationCategoryChart(Request $request)
 {
     try {
@@ -285,7 +266,6 @@ public function EmissionVsProductionChart(Request $request)
         ]
     ]);
 }
-
 public function EmissionIntensityChart(Request $request)
 {
     $year = $request->year;

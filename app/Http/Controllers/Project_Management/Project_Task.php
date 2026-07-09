@@ -436,7 +436,7 @@ class Project_Task extends Controller
         }
     }
 
-    public function exportPdf(Request $request)
+  public function exportPdf(Request $request)
     {
         try {
             $allData = $this->pro_task->exportdata();
@@ -462,18 +462,20 @@ class Project_Task extends Controller
                 'pagetitle' => __('project.task_det'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('project_management.task.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('project.task_pdf_file');
             $mpdf->Output($filename, 'D');
@@ -501,8 +503,6 @@ class Project_Task extends Controller
             $log_data = $this->Task_log->CaActionget($task_id);
             $image = $this->Task_attach->imageget($task_id);
             $final_log = $this->Task_log->finalAppget($task_id);
-
-
             $atarPermission = INCPERM;
             $user_id = Auth::id();
             $user = Auth::user();
