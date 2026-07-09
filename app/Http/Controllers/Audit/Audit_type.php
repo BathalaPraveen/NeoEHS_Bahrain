@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Audit;
+
 use App\Models\Audit\Audit_type_model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -58,7 +59,7 @@ class Audit_type extends Controller
         $data = array(
             'delete_url' => admin_url('audit_type/delete'),
         );
-        return view('audit_management.audit_type.list',$data);
+        return view('audit_management.audit_type.list', $data);
     }
     public function Store(Request $request)
     {
@@ -182,12 +183,19 @@ class Audit_type extends Controller
                 __('audit.audit_type'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->audit_type;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -200,7 +208,7 @@ class Audit_type extends Controller
             report($ex);
         }
     }
-      public function CatUniquecheck(Request $request)
+    public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $audit_type = $request->audit_type;

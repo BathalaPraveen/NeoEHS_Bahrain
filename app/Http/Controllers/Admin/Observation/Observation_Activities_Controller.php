@@ -22,7 +22,7 @@ class Observation_Activities_Controller extends Controller
         $this->observation_activities = new Observation_Activities_Model();
     }
 
-  
+
     public function index(Request $request)
     {
         if (Auth::check()) {
@@ -68,7 +68,7 @@ class Observation_Activities_Controller extends Controller
         return view('admin.observation.observation_activities.list', $data);
     }
 
-    
+
     public function Store(Request $request)
     {
         try {
@@ -98,7 +98,7 @@ class Observation_Activities_Controller extends Controller
         }
     }
 
-  
+
     public function edit($id)
     {
         $data = $this->observation_activities->where('hse_id', '=', $id)->first();
@@ -118,7 +118,7 @@ class Observation_Activities_Controller extends Controller
         ]);
     }
 
-   
+
     public function update(Request $request)
     {
         try {
@@ -141,7 +141,7 @@ class Observation_Activities_Controller extends Controller
         }
     }
 
-   
+
     public function Delete(Request $request)
     {
         try {
@@ -204,7 +204,7 @@ class Observation_Activities_Controller extends Controller
         }
     }
 
-    
+
     public function ExportExcel(Request $request)
     {
         try {
@@ -218,7 +218,10 @@ class Observation_Activities_Controller extends Controller
                 __('observation.bbs_typ'),
                 __('common.created_date'),
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i          = 1;
             $exportData = [];
             foreach ($allData as $data) {
@@ -226,6 +229,9 @@ class Observation_Activities_Controller extends Controller
                 $export[] = $i;
                 $export[] = $data->hse_type;
                 $export[] = Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -238,7 +244,7 @@ class Observation_Activities_Controller extends Controller
         }
     }
 
-    
+
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {

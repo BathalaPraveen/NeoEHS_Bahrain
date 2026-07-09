@@ -62,8 +62,8 @@ class Ptw_Check_Points extends Controller
         }
         $categoryList  = $this->ptw_Category->select('id', 'category')->where('category_status', '1')->get();
         $data = array(
-        'categoryList' => $categoryList,
-        'delete_url' => admin_url('ptw/check_point/delete'),
+            'categoryList' => $categoryList,
+            'delete_url' => admin_url('ptw/check_point/delete'),
         );
         return view('ptw.master.check_points.list', $data);
     }
@@ -263,6 +263,10 @@ class Ptw_Check_Points extends Controller
                 __('ptw.col_check_points'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -270,6 +274,9 @@ class Ptw_Check_Points extends Controller
                 $export[] =  $data->category;
                 $export[] =  $data->check_points;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }

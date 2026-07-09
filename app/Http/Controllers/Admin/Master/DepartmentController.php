@@ -86,7 +86,7 @@ class DepartmentController extends Controller
             'department' => $request->get('department'),
             'start_date' => $request->get('start_date'),
             'end_date' => $request->get('end_date'),
-            'delete_url' =>admin_url('department/delete')
+            'delete_url' => admin_url('department/delete')
         );
         return view('admin.master.department.list', $data);
     }
@@ -121,7 +121,7 @@ class DepartmentController extends Controller
                 'company_id.required' => __('administration.compname_req'),
                 'location_id.required' => __('administration.location_name_req'),
                 'unit_id.required' => __('administration.unitname_req'),
-                'department_name.required' =>__('administration.deptname_req')
+                'department_name.required' => __('administration.deptname_req')
 
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -223,6 +223,10 @@ class DepartmentController extends Controller
                 __("common.dept_name"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -233,10 +237,13 @@ class DepartmentController extends Controller
                 $export[] =  $data->unit_name;
                 $export[] =  $data->department_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('common.dept').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('common.dept') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -284,7 +291,7 @@ class DepartmentController extends Controller
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = __('common.dept').".pdf";
+            $filename = __('common.dept') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

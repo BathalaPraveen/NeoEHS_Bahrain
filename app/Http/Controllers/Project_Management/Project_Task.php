@@ -73,7 +73,7 @@ class Project_Task extends Controller
                         ->editColumn('task_status', function ($row) {
                             return $row->task_status;
                         })
-                       ->addColumn('action', function ($row) {
+                        ->addColumn('action', function ($row) {
                             $btn = '';
                             $empListArray = explode(',', $row->team_members);
                             $user_id = Auth::id();
@@ -82,11 +82,11 @@ class Project_Task extends Controller
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-                           if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)){
+                            if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->task_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= ' <a href="' . admin_url('project_management/task/pdf/' . encryptId($row->task_id)) . '" class="" title="' . __('common.pdf') . '">
+                            $btn .= ' <a href="' . admin_url('project_management/task/pdf/' . encryptId($row->task_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
@@ -145,7 +145,7 @@ class Project_Task extends Controller
         return view('project_management.task.list', $data);
     }
 
-      public function view(Request $request)
+    public function view(Request $request)
     {
         try {
             $task_id = decryptId($request->task_id);
@@ -215,7 +215,7 @@ class Project_Task extends Controller
                         $fileType = $file->getMimeType();
                         $file->move($destinationPath, $fileName);
                         $filePath = 'storage/project/task/' . $fileName;
-                        $this->Task_attach->store_image((int) $request->task_id,(int) $data, $fileName, $fileExt, $fileSize, $filePath, $fileType);
+                        $this->Task_attach->store_image((int) $request->task_id, (int) $data, $fileName, $fileExt, $fileSize, $filePath, $fileType);
                     }
                 }
                 if (!$files) {
@@ -229,7 +229,7 @@ class Project_Task extends Controller
                 'task_unique_id'        => $task_data->task_unique_id,
                 'task_reporter_id'      => $task_data->task_reporter_id,
                 'task_reporter_desg_id' => $task_data->task_reporter_desg_id,
-                'task_reporter_datetime'=> $task_data->task_reporter_datetime,
+                'task_reporter_datetime' => $task_data->task_reporter_datetime,
                 'company_id'            => $task_data->task_com_id,
                 'plant_id'              => $task_data->task_loc_id,
                 'location_id'           => $task_data->task_spec_loc_id,
@@ -239,8 +239,8 @@ class Project_Task extends Controller
                 'target_date'           => $task_data->target_date,
                 'assigned_to'           => $task_data->assigned_to,
             ];
-            $plant_id= $notifyto->plant_id;
-            $plant_head_role=ROLE_APPROVAL;
+            $plant_id = $notifyto->plant_id;
+            $plant_head_role = ROLE_APPROVAL;
             $plantheads = getPlantHead($plant_id, $plant_head_role);
             $ids = array_map(function ($item) {
                 return $item->user_id;
@@ -299,76 +299,76 @@ class Project_Task extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-            $data = $this->Task_log->plantheadapproval($id);
-            $dataReport = $this->pro_task->finalapprove($id);
-            // Notification
-            $getCaData= $this->pro_task->find($id);
-            $ProjectData = $this->projects->find($getCaData['fk_project_id']);
-            $notid = $id;
-            if ($request->approve == "Approve") {
-                $message =  __('project.task_ca_app_det_mess');
-                $assigned_user = $assigned_user = $getCaData['assigned_to'] ;
-                $assigned_user_email = [
-                    $getCaData['assigned_to']
+                $data = $this->Task_log->plantheadapproval($id);
+                $dataReport = $this->pro_task->finalapprove($id);
+                // Notification
+                $getCaData = $this->pro_task->find($id);
+                $ProjectData = $this->projects->find($getCaData['fk_project_id']);
+                $notid = $id;
+                if ($request->approve == "Approve") {
+                    $message =  __('project.task_ca_app_det_mess');
+                    $assigned_user = $assigned_user = $getCaData['assigned_to'];
+                    $assigned_user_email = [
+                        $getCaData['assigned_to']
 
-                ];
-            } else {
-                $message =  __('project.task_ca_rej_det_mess');
-                $assigned_user = $getCaData['assigned_to'];
-                $assigned_user_email = [
-                    $getCaData['assigned_to']
-                ];
-            }
-            $img = asset('assets/images/notifcation.png');
-            $notificationMessage = getUsername($request['user_id']) . ' Was ' ;
+                    ];
+                } else {
+                    $message =  __('project.task_ca_rej_det_mess');
+                    $assigned_user = $getCaData['assigned_to'];
+                    $assigned_user_email = [
+                        $getCaData['assigned_to']
+                    ];
+                }
+                $img = asset('assets/images/notifcation.png');
+                $notificationMessage = getUsername($request['user_id']) . ' Was ';
 
-            if ($request->approve == "Approve") {
-                $notificationMessage .=  __('project.task_ca_closed');
-            } else {
-                $notificationMessage .= __('project.task_ca_rej');
-            }
-            $details = [
-                'task_id' => $getCaData['task_id'],
-                'task_unique_id' => $getCaData['task_unique_id'],
-                'task_reporter_id' => $getCaData['task_reporter_id'],
-                'task_reporter_desg_id' => $getCaData['task_reporter_desg_id'],
-                'task_reporter_datetime' => $getCaData['task_reporter_datetime'],
-                'company_id' => $getCaData['task_com_id'],
-                'plant_id' => $getCaData['task_loc_id'],
-                'location_id' => $getCaData['task_spec_loc_id'],
-                'department' => $getCaData['task_dept_id'],
-                'task_title' => $getCaData['task_title'],
-                'task_description' => $getCaData['task_description'],
-                'target_date' => $getCaData['target_date'],
-                'assigned_to' => $getCaData['assigned_to'],
-                'status' => $getCaData['task_status'],
-            ];
-            $assignedUsers = array_unique($assigned_user_email);
-            $officer_email = getUseremail($assignedUsers);
-            if (!is_array($officer_email)) {
-                $officer_email = explode(',', $officer_email);
-            }
-            $officer_email = array_unique(array_map('trim', $officer_email));
-            Mail::to($officer_email)->queue(
-                new ProjectAppEmail($details)
-            );
-            $notificationData = [
-                'notification_type' => 1,
-                'module_type' => 7,
-                'notification_message' => $message,
-                'mobile_notification' => json_encode([
-                    'title' => $message,
-                    'message' => $notificationMessage,
-                    'icon' => $img,
-                    'module' => 7,
-                    'style' => 'font-size: 1rem;',
-                ]),
-                'web_link' => admin_url('project_management/task/view/' . encryptId($notid)),
-                'assigned_user' => $assigned_user,
-                'created_by' => Auth::id(),
-            ];
-            notificationSave($notificationData);
-            Session::flash('success', __('common.updated_success_msg'));
+                if ($request->approve == "Approve") {
+                    $notificationMessage .=  __('project.task_ca_closed');
+                } else {
+                    $notificationMessage .= __('project.task_ca_rej');
+                }
+                $details = [
+                    'task_id' => $getCaData['task_id'],
+                    'task_unique_id' => $getCaData['task_unique_id'],
+                    'task_reporter_id' => $getCaData['task_reporter_id'],
+                    'task_reporter_desg_id' => $getCaData['task_reporter_desg_id'],
+                    'task_reporter_datetime' => $getCaData['task_reporter_datetime'],
+                    'company_id' => $getCaData['task_com_id'],
+                    'plant_id' => $getCaData['task_loc_id'],
+                    'location_id' => $getCaData['task_spec_loc_id'],
+                    'department' => $getCaData['task_dept_id'],
+                    'task_title' => $getCaData['task_title'],
+                    'task_description' => $getCaData['task_description'],
+                    'target_date' => $getCaData['target_date'],
+                    'assigned_to' => $getCaData['assigned_to'],
+                    'status' => $getCaData['task_status'],
+                ];
+                $assignedUsers = array_unique($assigned_user_email);
+                $officer_email = getUseremail($assignedUsers);
+                if (!is_array($officer_email)) {
+                    $officer_email = explode(',', $officer_email);
+                }
+                $officer_email = array_unique(array_map('trim', $officer_email));
+                Mail::to($officer_email)->queue(
+                    new ProjectAppEmail($details)
+                );
+                $notificationData = [
+                    'notification_type' => 1,
+                    'module_type' => 7,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode([
+                        'title' => $message,
+                        'message' => $notificationMessage,
+                        'icon' => $img,
+                        'module' => 7,
+                        'style' => 'font-size: 1rem;',
+                    ]),
+                    'web_link' => admin_url('project_management/task/view/' . encryptId($notid)),
+                    'assigned_user' => $assigned_user,
+                    'created_by' => Auth::id(),
+                ];
+                notificationSave($notificationData);
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 Session::flash('error', __('common.something_went_wrong'));
@@ -381,7 +381,7 @@ class Project_Task extends Controller
         }
     }
 
-   public function ExportExcel(Request $request)
+    public function ExportExcel(Request $request)
     {
         try {
             $allData = $this->pro_task->exportdata();
@@ -401,6 +401,10 @@ class Project_Task extends Controller
                 __('project.targetdate'),
                 __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -415,10 +419,13 @@ class Project_Task extends Controller
                 $export[] =  getEmployeename($data->assigned_to);
                 $export[] =  Displaydateformat($data->target_date);
                 $export[] =  strip_tags(getAtarIncStatus($data->task_status));
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('project.task_excel_file_name').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('project.task_excel_file_name') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -484,7 +491,7 @@ class Project_Task extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-     public function Pdf(Request $request)
+    public function Pdf(Request $request)
     {
         try {
             $task_id = decryptId($request->task_id);
@@ -504,10 +511,10 @@ class Project_Task extends Controller
             $Designation = getUserdesignation($user_id);
             $selectedEmployee = explode(',', $Project_data->team_members);
             $employeelist2 = $this->employee
-            ->select('emp_id', 'emp_name')
-            ->where('status', 2)
-            ->whereIn('emp_id', $selectedEmployee)
-            ->get();
+                ->select('emp_id', 'emp_name')
+                ->where('status', 2)
+                ->whereIn('emp_id', $selectedEmployee)
+                ->get();
             $data = array(
                 'Task_data' => $Task_data,
                 'Project_data' => $Project_data,
@@ -543,33 +550,33 @@ class Project_Task extends Controller
         }
     }
 
- public function saveReassignDetails(Request $request)
+    public function saveReassignDetails(Request $request)
     {
         try {
             $task_data = $this->pro_task->Reassignupdate();
-                $notfid = $task_data['task_id'];
-                $message = __('project.task_reass_mess');
-                $img = asset('assets/images/notifcation.png');
-                $notificationData = array(
-                    'notification_type' => 1,
-                    'module_type' => 7,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode(value: array(
-                        'title' => $message,
-                        'message' => __('project.task_reassign_message', [
-                                'user' => getUsername($task_data['task_reporter_id']),
-                                'assignee' => getUsername($task_data['assigned_to']),
-                                'date' => Displaydatetimeformat($task_data['target_date']),
-                            ]),
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;'
-                    )),
-                    'web_link' => admin_url('project_management/task/view/' . encryptId($notfid)),
-                    'assigned_user' => implode(',', [$task_data['task_reporter_id'], $task_data['assigned_to']]),
-                    'created_by' => Auth::id(),
-                );
-                notificationSave($notificationData);
+            $notfid = $task_data['task_id'];
+            $message = __('project.task_reass_mess');
+            $img = asset('assets/images/notifcation.png');
+            $notificationData = array(
+                'notification_type' => 1,
+                'module_type' => 7,
+                'notification_message' => $message,
+                'mobile_notification' => json_encode(value: array(
+                    'title' => $message,
+                    'message' => __('project.task_reassign_message', [
+                        'user' => getUsername($task_data['task_reporter_id']),
+                        'assignee' => getUsername($task_data['assigned_to']),
+                        'date' => Displaydatetimeformat($task_data['target_date']),
+                    ]),
+                    'icon' => $img,
+                    'module' => 1,
+                    'style' => 'font-size: 1rem;'
+                )),
+                'web_link' => admin_url('project_management/task/view/' . encryptId($notfid)),
+                'assigned_user' => implode(',', [$task_data['task_reporter_id'], $task_data['assigned_to']]),
+                'created_by' => Auth::id(),
+            );
+            notificationSave($notificationData);
             Session::flash('success', __('common.updated_success_msg'));
         } catch (Exception $ex) {
             dd($ex);
@@ -581,7 +588,7 @@ class Project_Task extends Controller
     public function task_overdue_status_update()
     {
         try {
-            $Permission=PERMIS;
+            $Permission = PERMIS;
             $currentDate = todayDbdate();
             $task_data = $this->pro_task
                 ->where('target_date', '<',  $currentDate)
@@ -619,16 +626,16 @@ class Project_Task extends Controller
                         'mobile_notification' => json_encode([
                             'title' => $message,
                             'message' => __('project.task_overdue_notification', [
-                                    'reporter' => getUsername($task['task_reporter_id']),
-                                    'assignee' => getUsername($task['assigned_to']),
-                                    'date' => Displaydatetimeformat($task['target_date']),
-                                ]),
+                                'reporter' => getUsername($task['task_reporter_id']),
+                                'assignee' => getUsername($task['assigned_to']),
+                                'date' => Displaydatetimeformat($task['target_date']),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
                         ]),
                         'web_link' => admin_url('project_management/task/view/' . encryptId($task->task_id)),
-                        'assigned_user' =>$Permission['view_supadmin'],
+                        'assigned_user' => $Permission['view_supadmin'],
                         'created_by' => Auth::id(),
                     ];
                     notificationSave($notificationData);

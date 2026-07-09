@@ -70,7 +70,7 @@ class LocationController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' =>__('common.tryafter')], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -83,7 +83,7 @@ class LocationController extends Controller
             'location' => $request->get('location'),
             'start_date' => $request->get('start_date'),
             'end_date' => $request->get('end_date'),
-            'delete_url'=> admin_url('location/delete')
+            'delete_url' => admin_url('location/delete')
         );
         return view('admin.master.location.list', $data);
     }
@@ -118,7 +118,7 @@ class LocationController extends Controller
             }
             try {
                 $this->location->store();
-                Session::flash('success',__('common.created_success_msg'));
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
                 Session::flash('error', __('common.something_went_wrong'));
@@ -196,6 +196,10 @@ class LocationController extends Controller
                 __("common.loc_name"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -204,11 +208,14 @@ class LocationController extends Controller
                 $export[] =  $data->company_name;
                 $export[] =  $data->location_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
 
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('common.loc').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('common.loc') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -222,7 +229,7 @@ class LocationController extends Controller
         try {
             $allData = $this->location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error',__('common.nodata'));
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
@@ -253,7 +260,7 @@ class LocationController extends Controller
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = __('common.loc').".pdf";
+            $filename = __('common.loc') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

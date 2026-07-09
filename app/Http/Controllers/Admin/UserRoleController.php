@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,6 +16,7 @@ use DataTables;
 use Response;
 use App\Models\User;
 use App\Models\UserRole;
+
 class UserRoleController extends Controller
 {
     private $user_role;
@@ -219,6 +222,10 @@ class UserRoleController extends Controller
                 __('common.status'),
                 __('common.created_date'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -228,6 +235,9 @@ class UserRoleController extends Controller
                 $export[__('common.status')] =  $data->status == 1 ? __('common.active') : __('common.inactive');
                 // $export['Created User'] =  getusername($data->created_by);
                 $export[__('common.created_date')] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }

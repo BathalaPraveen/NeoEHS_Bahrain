@@ -666,7 +666,10 @@ class HSEInductionController extends Controller
                 __('training.reported_date_time_short'),
                 __('common.status'),
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -700,6 +703,9 @@ class HSEInductionController extends Controller
                 $export[] =  Displaydateformat($data->tr_end_date);
                 $export[] =  Displaydatetimeformat($data->tr_report_datetime);
                 $export[] = strip_tags($status);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -1182,6 +1188,10 @@ class HSEInductionController extends Controller
                 __('training.attendance'),
                 __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -1200,6 +1210,9 @@ class HSEInductionController extends Controller
                     $export[] = __('training.pending');
                 }
                 $export[] = strip_tags($employee_status_drop[$data->main_status] ?? '-');
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
 
                 $exportData[] = $export;
                 $i++;
@@ -1276,6 +1289,10 @@ class HSEInductionController extends Controller
                 __('training.attendance'),
                 __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -1294,7 +1311,9 @@ class HSEInductionController extends Controller
                     $export[] = __('training.pending');
                 }
                 $export[] = strip_tags($employee_status_drop[$data->main_status] ?? '-');
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }

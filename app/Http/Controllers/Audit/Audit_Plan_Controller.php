@@ -85,7 +85,7 @@ class Audit_Plan_Controller extends Controller
                                      </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= ' <a href="' . admin_url('audit/pdf/' . encryptId($row->audit_auto_id)) . '" class="" title="' . __('common.pdf') . '">
+                            $btn .= ' <a href="' . admin_url('audit/pdf/' . encryptId($row->audit_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
@@ -226,7 +226,7 @@ class Audit_Plan_Controller extends Controller
     public function Store(Request $request)
     {
         try {
-           $rules = [
+            $rules = [
                 'cont_company' => 'required',
                 'cont_unit' => 'required|string|max:255',
                 'cont_location' => 'required|string|max:255',
@@ -280,7 +280,7 @@ class Audit_Plan_Controller extends Controller
 
             $data = $this->audit_plan->store();
 
-            $audit_report=  $this->audit_report->store($data);
+            $audit_report =  $this->audit_report->store($data);
             // Notification
             if ($audit_report->audit_plan_app_status != 0) {
 
@@ -354,7 +354,7 @@ class Audit_Plan_Controller extends Controller
             return redirect(admin_url('audit/audit_plan/list'));
         }
     }
-   public function Edit(Request $request)
+    public function Edit(Request $request)
     {
         try {
             $id = decryptId($request->audit_auto_id);
@@ -562,6 +562,10 @@ class Audit_Plan_Controller extends Controller
                 __('audit.reported_date_time'),
                 __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -573,6 +577,9 @@ class Audit_Plan_Controller extends Controller
                 $export[] =   $data->audit_type;
                 $export[] =   Displaydatetimeformat($data->audit_report_datetime);
                 $export[] =   strip_tags($data->status_text);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -629,6 +636,4 @@ class Audit_Plan_Controller extends Controller
             report($ex);
         }
     }
-
-
 }

@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Admin\Master;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -15,6 +17,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use App\Models\UserRole;
 use App\Jobs\Admin\Master\ImportDesginationJob;
+
 class DesignationController extends Controller
 {
     private $uploadlog;
@@ -43,10 +46,10 @@ class DesignationController extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                            $btn .= '<a href="' . admin_url('designation/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('designation/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                            $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -84,7 +87,7 @@ class DesignationController extends Controller
                 'designation_upload' => 'required',
             ];
             $messages = [
-                'designation_upload.required' =>"{{ __('common.please_upload_file) }}",
+                'designation_upload.required' => "{{ __('common.please_upload_file) }}",
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -162,7 +165,7 @@ class DesignationController extends Controller
             }
             try {
                 $designation = $this->Designation->store();
-                Session::flash('success',__('common.created_success_msg'));
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
                 Session::flash('error', __('common.something_went_wrong'));
@@ -198,7 +201,7 @@ class DesignationController extends Controller
                 'user_role' => 'required',
             ];
             $messages = [
-                'designation_id.required' =>__("administration.desig_id_req"),
+                'designation_id.required' => __("administration.desig_id_req"),
                 'designation_name.required' =>  __("administration.enter_desig_name"),
                 'user_role.required' =>  __("administration.select_user_role"),
             ];
@@ -256,6 +259,10 @@ class DesignationController extends Controller
                 __("administration.user_role"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -264,10 +271,13 @@ class DesignationController extends Controller
                 $export[] =  $data->designation_name;
                 $export[] =  $data->role_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('administration.designation').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('administration.designation') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -312,7 +322,7 @@ class DesignationController extends Controller
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = __('administration.designation').".pdf";
+            $filename = __('administration.designation') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

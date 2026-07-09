@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use App\Models\User;
 use App\Mail\ContractorActivationEmail;
+
 class ContractorController extends Controller
 {
     private $company;
@@ -59,10 +60,10 @@ class ContractorController extends Controller
                     $data =  $this->contractor->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
-                         ->addColumn('created_at', function ($row) {
+                        ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
-                         ->addColumn('status', function ($row) {
+                        ->addColumn('status', function ($row) {
                             if ($row->status == 1) {
                                 $text = "<span style='color:black;background-color:orange;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>" . __('common.pending') . "</span>";
                             } else if ($row->status == 2) {
@@ -81,16 +82,15 @@ class ContractorController extends Controller
                             if (CheckUserPermission('edit')) {
                                 $btn .= '<a href="' . admin_url('contractor/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
-                              $btn .= '<a href="' . admin_url('contractor/list/' . encryptId($row->id)) . '" class="emplStatus">
+                            $btn .= '<a href="' . admin_url('contractor/list/' . encryptId($row->id)) . '" class="emplStatus">
                                         <i class="fa-solid fa-user-check" style="color:green;"></i>
                                         </a>';
                             if (CheckUserPermission('delete')) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->user_id) . '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                                 return $btn;
                             }
-
                         })
-                        ->rawColumns(['action','created_at','status'])
+                        ->rawColumns(['action', 'created_at', 'status'])
                         ->setFilteredRecords($data['filter_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -469,11 +469,11 @@ class ContractorController extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.error_occurred_try_later')], 500);
         }
     }
-   public function deleteall(Request $request)
+    public function deleteall(Request $request)
     {
         try {
             $id = decryptId($request->id);
-            $Contractor=$this->contractor->find($id);
+            $Contractor = $this->contractor->find($id);
             $this->User->ContractorDeActivate($Contractor->user_id);
             $this->contractor->deleteallrecord($id);
             $this->competency->deleteallrecord($id);
@@ -500,7 +500,10 @@ class ContractorController extends Controller
                 __("common.status"),
                 __("common.created_date"),
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -513,6 +516,9 @@ class ContractorController extends Controller
                 $export[] =  getDepartment($data->cont_dept);
                 $export[] = $data->status == 1 ? __('common.pending') : ($data->status == 2 ? __('common.active') : ($data->status == 3 ? __('common.deactive') : __('common.unknown')));
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -571,7 +577,7 @@ class ContractorController extends Controller
         }
     }
 
-      public function getContractor(Request $request)
+    public function getContractor(Request $request)
     {
         $contractorList = $this->contractor
             ->where('id', decryptId($request->id))
@@ -579,7 +585,7 @@ class ContractorController extends Controller
             ->first();
         return response()->json($contractorList);
     }
-     public function contractorActivate(Request $request)
+    public function contractorActivate(Request $request)
     {
         $id = $request->login_id;
         try {
@@ -592,7 +598,7 @@ class ContractorController extends Controller
                 'user_id' => $request->login_id,
                 'created_at' => $Contractordata->created_at,
                 'email' => $Contractordata->email,
-                'password_text' =>$Contractordata->password_text,
+                'password_text' => $Contractordata->password_text,
             ];
             $Registration_email = getUseremail([$details['user_id']]);
             Mail::to($Registration_email)
@@ -604,7 +610,7 @@ class ContractorController extends Controller
         }
     }
 
-        public function contractorDeActivate(Request $request)
+    public function contractorDeActivate(Request $request)
     {
         $id = $request->login_id;
         try {
@@ -612,12 +618,12 @@ class ContractorController extends Controller
             $this->User->ContractorDeActivate($id);
             return response()->json(['status' => 'success', 'msg' => __('administration.contractor_deactivated')], 200);
         } catch (Exception $ex) {
-            dd( $ex);
+            dd($ex);
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
-     public function passwordstore(Request $request)
+    public function passwordstore(Request $request)
     {
         try {
 

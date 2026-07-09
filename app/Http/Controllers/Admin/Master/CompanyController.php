@@ -85,7 +85,7 @@ class CompanyController extends Controller
             'company' => $request->get('company'),
             'start_date' => $request->get('start_date'),
             'end_date' => $request->get('end_date'),
-             'delete_url' => admin_url('company/delete')
+            'delete_url' => admin_url('company/delete')
         );
         return view('admin.master.company.list', $data);
     }
@@ -107,7 +107,7 @@ class CompanyController extends Controller
                 'short_name' => 'required',
             ];
             $messages = [
-                'company_name.required' =>__('administration.ent_compname'),
+                'company_name.required' => __('administration.ent_compname'),
                 'short_name.required' => __('administration.ent_shortname'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -119,7 +119,7 @@ class CompanyController extends Controller
                 Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error',__('common.something_went_wrong'));
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('company/list'));
         } catch (Exception $ex) {
@@ -150,7 +150,7 @@ class CompanyController extends Controller
                 'short_name' => 'required',
             ];
             $messages = [
-                'company_name.required' =>__('administration.ent_compname'),
+                'company_name.required' => __('administration.ent_compname'),
                 'short_name.required' => __('administration.ent_shortname'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -273,6 +273,10 @@ class CompanyController extends Controller
                 __("common.short_name"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -281,10 +285,13 @@ class CompanyController extends Controller
                 $export[] =  $data->company_name;
                 $export[] =  $data->short_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('administration.comp').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('administration.comp') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -311,7 +318,7 @@ class CompanyController extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' =>__("administration.compdetails"),
+                'pagetitle' => __("administration.compdetails"),
             );
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
@@ -330,7 +337,7 @@ class CompanyController extends Controller
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = __('administration.comp').".pdf";
+            $filename = __('administration.comp') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
 

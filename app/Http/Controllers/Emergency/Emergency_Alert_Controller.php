@@ -81,7 +81,7 @@ class Emergency_Alert_Controller extends Controller
                                 </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= '<a href="' . admin_url('emergency/alert/pdf/' . encryptId($row->emgcy_alert_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
+                            $btn .= '<a href="' . admin_url('emergency/alert/pdf/' . encryptId($row->emgcy_alert_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
 
                             if (($user_role == ROLE_SUPERADMIN || $user_role == ROLE_ADMIN) && CheckUserPermission('delete')) {
@@ -90,7 +90,7 @@ class Emergency_Alert_Controller extends Controller
 
                             return $btn;
                         })
-                        ->rawColumns(['action','created_date_time'])
+                        ->rawColumns(['action', 'created_date_time'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -100,9 +100,9 @@ class Emergency_Alert_Controller extends Controller
                 } catch (Exception $ex) {
                     dd($ex);
                     return response()->json([
-                            'status' => 'error',
-                            'msg' => __('common.tryafter')
-                        ], 406);
+                        'status' => 'error',
+                        'msg' => __('common.tryafter')
+                    ], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -214,7 +214,7 @@ class Emergency_Alert_Controller extends Controller
                 $emplist  = is_array($emergency['employess'])
                     ? $emergency['employess']
                     : explode(',', $emergency['employess']); // convert string to array if CSV
-                $assignedUsers = array_unique(array_merge( $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -233,10 +233,10 @@ class Emergency_Alert_Controller extends Controller
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
                         'message' => __('emergency.emg_created_by', [
-                                'user' => getUsername($emergency['reporter_id']),
-                                'date' => displaydateformat($emergency['created_at']),
-                                'datetime' => Displaydatetimeformat($emergency['created_date_time']),
-                            ]),
+                            'user' => getUsername($emergency['reporter_id']),
+                            'date' => displaydateformat($emergency['created_at']),
+                            'datetime' => Displaydatetimeformat($emergency['created_date_time']),
+                        ]),
                         'icon' => $img,
                         'module' => 14,
                         'style' => 'font-size: 1rem;'
@@ -361,7 +361,7 @@ class Emergency_Alert_Controller extends Controller
             $emplist  = is_array($emergency['employess'])
                 ? $emergency['employess']
                 : explode(',', $emergency['employess']); // convert string to array if CSV
-            $assignedUsers = array_unique(array_merge( $emplist));
+            $assignedUsers = array_unique(array_merge($emplist));
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
                 $officer_email = explode(',', $officer_email);
@@ -380,10 +380,10 @@ class Emergency_Alert_Controller extends Controller
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
                     'message' => __('emergency.emg_updated_by', [
-                            'user' => getUsername($emergency['updated_by']),
-                            'date' => displaydateformat($emergency['updated_at']),
-                            'datetime' => Displaydatetimeformat($emergency['created_date_time']),
-                        ]),
+                        'user' => getUsername($emergency['updated_by']),
+                        'date' => displaydateformat($emergency['updated_at']),
+                        'datetime' => Displaydatetimeformat($emergency['created_date_time']),
+                    ]),
                     'icon' => $img,
                     'module' => 7,
                     'style' => 'font-size: 1rem;'
@@ -548,6 +548,10 @@ class Emergency_Alert_Controller extends Controller
                 __('common.dept_name'),
                 __('common.created_date'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -559,10 +563,13 @@ class Emergency_Alert_Controller extends Controller
                 $export[] =  $data->unit_name ?: '-';
                 $export[] =  $data->department_name ?: '-';
                 $export[] = Displaydateformat($data->created_date_time);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('emergency.emg_excel_file_name').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('emergency.emg_excel_file_name') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

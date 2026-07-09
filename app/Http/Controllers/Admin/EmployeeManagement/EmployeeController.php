@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Admin\EmployeeManagement;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -22,6 +24,7 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Admin\EmployeeManagement\EmployeeType;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EmployeeRegisterEmail;
+
 class EmployeeController extends Controller
 {
     private $company;
@@ -62,20 +65,20 @@ class EmployeeController extends Controller
                                 $text = "<span style='color:black;background-color:orange;padding:5px 10px;cursor:pointer'
                                             data-id='" . encryptId($row->id) . "'
                                             data-type='1'>"
-                                            . __('common.pending') .
-                                        "</span>";
+                                    . __('common.pending') .
+                                    "</span>";
                             } elseif ($row->status == 2) {
                                 $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer'
                                             data-id='" . encryptId($row->id) . "'
                                             data-type='0'>"
-                                            . __('administration.activated') .
-                                        "</span>";
+                                    . __('administration.activated') .
+                                    "</span>";
                             } elseif ($row->status == 3) {
                                 $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer'
                                             data-id='" . encryptId($row->id) . "'
                                             data-type='0'>"
-                                            . __('administration.deactivated') .
-                                        "</span>";
+                                    . __('administration.deactivated') .
+                                    "</span>";
                             } else {
                                 $text = '-';
                             }
@@ -87,17 +90,17 @@ class EmployeeController extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                            $btn = '<a href="' . admin_url('employee/view/' . encryptId($row->id)) . '"   class="" title="View"><i class="fa-solid fa-eye"></i></a> ';
+                                $btn = '<a href="' . admin_url('employee/view/' . encryptId($row->id)) . '"   class="" title="View"><i class="fa-solid fa-eye"></i></a> ';
                             }
                             if (CheckUserPermission('edit')) {
-                            $btn .= '<a href="' . admin_url('employee/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('employee/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             $btn .= '<a href="' . admin_url('employee/list/' . encryptId($row->id)) . '" class="emplStatus">
                                         <i class="fa-solid fa-user-check" style="color:green;"></i>
                                         </a>';
                             if (CheckUserPermission('delete')) {
-                            $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->user_id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
-                            return $btn;
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->user_id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                return $btn;
                             }
                         })
                         ->rawColumns(['action', 'created_date', 'created_by', 'status'])
@@ -178,7 +181,7 @@ class EmployeeController extends Controller
                 'department_name' => 'required',
             ];
             $messages = [
-                'emp_id.required' =>__('administration.emp_id_req'),
+                'emp_id.required' => __('administration.emp_id_req'),
                 'emp_name.required' => __('common.emp_name_req'),
                 'emp_name.string' => __('administration.emp_name_string'),
                 'employee_type.required' => __('administration.select_emp_type'),
@@ -188,14 +191,14 @@ class EmployeeController extends Controller
                 'dob.required' => __('administration.dob_req'),
                 'joining_date.required' =>  __('administration.doj_req'),
                 'experience.required' =>  __('administration.experience_req'),
-                'phone_number.required' =>__('common.ph_num_req'),
-                'phone_number.digits' =>__('common.ph_num_digits'),
-                'nationality.required' =>__('common.select_nationality'),
+                'phone_number.required' => __('common.ph_num_req'),
+                'phone_number.digits' => __('common.ph_num_digits'),
+                'nationality.required' => __('common.select_nationality'),
                 'role.required' => __('common.select_role'),
-                'designation.required' =>__('common.select_des'),
+                'designation.required' => __('common.select_des'),
                 'company_id.required' =>  __('common.select_comp'),
                 'project_id.required' => __('common.select_proj'),
-                'location_id.required' =>__('common.select_loc'),
+                'location_id.required' => __('common.select_loc'),
                 'unit_id.required' => __('common.select_unit'),
                 'department_name.required' => __('common.select_dept'),
             ];
@@ -299,8 +302,8 @@ class EmployeeController extends Controller
                 'project' => 'required',
             ];
             $messages = [
-                'emp_id.required' =>__('administration.emp_id_req'),
-                'emp_name.required' =>__('common.emp_name_req'),
+                'emp_id.required' => __('administration.emp_id_req'),
+                'emp_name.required' => __('common.emp_name_req'),
                 'emp_name.string' => __('administration.emp_name_string'),
                 'employee_type.required' => __('administration.select_emp_type'),
                 'gender.required' => __('common.select_gender'),
@@ -311,9 +314,9 @@ class EmployeeController extends Controller
                 'experience.required' => __('administration.experience_req'),
                 'phone_number.required' => __('common.ph_num_req'),
                 'phone_number.digits' => __('common.ph_num_digits'),
-                'nationality.required' =>__('common.select_nationality'),
-                'role.required' =>__('common.select_role'),
-                'designation.required' =>__('common.select_des'),
+                'nationality.required' => __('common.select_nationality'),
+                'role.required' => __('common.select_role'),
+                'designation.required' => __('common.select_des'),
                 'company.required' => __('common.select_comp'),
                 'project.required' => __('common.select_proj'),
                 'location.required' => __('common.select_loc'),
@@ -330,7 +333,7 @@ class EmployeeController extends Controller
             return redirect(admin_url('employee/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error',__('common.something_went_wrong'));
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('employee/list'));
         }
     }
@@ -356,6 +359,10 @@ class EmployeeController extends Controller
                 __("common.status"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -369,12 +376,15 @@ class EmployeeController extends Controller
                 $export[] =  $data->project_name;
                 $export[] =  $data->role_name;
                 $export[] =  $data->designation_name;
-                $export[] =  $data->status == 1 ? __('common.pending') : ($data->status == 2 ? __('administration.activated') : ($data->status == 3 ? __('administration.deactivated'):__('common.unknown')));
+                $export[] =  $data->status == 1 ? __('common.pending') : ($data->status == 2 ? __('administration.activated') : ($data->status == 3 ? __('administration.deactivated') : __('common.unknown')));
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__("administration.employee") .'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__("administration.employee") . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -390,7 +400,7 @@ class EmployeeController extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error',  __('common.nodata'));
             }
-              $header = [
+            $header = [
                 __("common.sno"),
                 __("common.emp_id"),
                 __("common.emp_name"),
@@ -428,7 +438,7 @@ class EmployeeController extends Controller
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename =__("administration.employee") .".pdf";
+            $filename = __("administration.employee") . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -501,7 +511,7 @@ class EmployeeController extends Controller
                 'emp_id' => $employeedata->emp_id,
                 'created_at' => $employeedata->created_at,
                 'email' => $employeedata->email,
-                'password_text' =>$employeedata->password_text,
+                'password_text' => $employeedata->password_text,
             ];
             $Registration_email = getUsertableemail([$details['emp_id']]);
             // dd($Registration_email);
@@ -546,17 +556,16 @@ class EmployeeController extends Controller
             }
             try {
                 $newUser = $this->User->passwordstore($id);
-                Session::flash('success',__('common.updated_success_msg'));
+                Session::flash('success', __('common.updated_success_msg'));
                 return redirect(admin_url('employee/list'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error',__('common.something_went_wrong'));
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('employee/list'));
         } catch (Exception $ex) {
-            Session::flash('error',__('common.something_went_wrong'));
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('employee/list'));
         }
     }
 }
- 

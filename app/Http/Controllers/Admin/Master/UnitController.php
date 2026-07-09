@@ -114,9 +114,9 @@ class UnitController extends Controller
             ];
             $messages = [
                 'unit_id.required' => __('administration.unitid_req'),
-                'location_id.required' =>__('administration.location_name_req'),
-                'company_id.required' =>__('administration.compname_req'),
-                'unit_name.required' =>__('administration.unitname_req')
+                'location_id.required' => __('administration.location_name_req'),
+                'company_id.required' => __('administration.compname_req'),
+                'unit_name.required' => __('administration.unitname_req')
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -124,7 +124,7 @@ class UnitController extends Controller
             }
             try {
                 $this->unit->store();
-                Session::flash('success',__('common.created_success_msg'));
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
                 Session::flash('error',  __('common.something_went_wrong'));
@@ -166,7 +166,7 @@ class UnitController extends Controller
             ];
             $messages = [
                 'unit_id.required' =>  __('administration.unitid_req'),
-                'location_id.required' =>__('administration.location_name_req'),
+                'location_id.required' => __('administration.location_name_req'),
                 'company_id.required' => __('administration.compname_req'),
                 'unit_name.required' => __('administration.unitname_req')
             ];
@@ -210,6 +210,10 @@ class UnitController extends Controller
                 __("common.unit_name"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -220,10 +224,13 @@ class UnitController extends Controller
                 $export[] =  $data->company_name;
                 $export[] =  $data->unit_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('common.unit').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('common.unit') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -239,7 +246,7 @@ class UnitController extends Controller
         try {
             $allData = $this->unit->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error',__('common.nodata'));
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
@@ -272,7 +279,7 @@ class UnitController extends Controller
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
 
-            $filename =__('common.unit'). ".pdf";
+            $filename = __('common.unit') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

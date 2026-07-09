@@ -61,7 +61,7 @@ class Ptw_Lwt extends Controller
             'delete_url' => admin_url('ptw/lwt_delete'),
         );
 
-        return view('ptw.master.lwt.list',$data);
+        return view('ptw.master.lwt.list', $data);
     }
 
     public function add()
@@ -138,12 +138,19 @@ class Ptw_Lwt extends Controller
                 __('ptw.col_risk_control_measures'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =   trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($data->precaution))));
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }

@@ -258,6 +258,10 @@ class ProjectController extends Controller
                 __("common.proj_name"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -265,6 +269,9 @@ class ProjectController extends Controller
                 $export[] =  $data->project_id;
                 $export[] =  $data->project_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -296,7 +303,7 @@ class ProjectController extends Controller
                 'content' => $allData,
                 'pagetitle' => __('administration.project_details'),
             );
-           $property = [
+            $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'margin_left' => 10,

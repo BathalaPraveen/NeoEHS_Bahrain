@@ -566,47 +566,61 @@ class Ptw_Hira extends Controller
         }
     }
 
-    public function ExportExcel()
-    {
-        $data = $this->ptw->exportdata();
+   public function ExportExcel()
+{
+    $data = $this->ptw->exportdata();
 
-        if ($data->isEmpty()) {
-            return back()->with('error', __('common.nodata'));
-        }
-
-        $rows = [];
-        $i = 1;
-
-        foreach ($data as $row) {
-
-            // Approval status logic
-            if ($row->approve_status == 1) {
-                $status = 'HIRA Approved';
-            } elseif ($row->approve_status == 2) {
-                $status = 'HIRA Rejected';
-            } else {
-                $status = 'Approval Pending';
-            }
-
-            $rows[] = [
-                $i++,
-                ALL_PERMIT_DROP[$row->permit] ?? '-',
-                $row->hira,
-                $status,
-                Displaydateformat($row->created_at)
-            ];
-        }
-
-        SimpleExcelWriter::streamDownload(__('ptw.hira_master') . '.xlsx')
-            ->addHeader([
-                __('common.sno'),
-                __('ptw.col_permit_type'),
-                __('ptw.col_hira_number'),
-                __('ptw.col_approval_status'),
-                __('common.created_date')
-                ])
-            ->addRows($rows);
+    if ($data->isEmpty()) {
+        return back()->with('error', __('common.nodata'));
     }
+
+    $header = [
+        __('common.sno'),
+        __('ptw.col_permit_type'),
+        __('ptw.col_hira_number'),
+        __('ptw.col_approval_status'),
+        __('common.created_date')
+    ];
+
+    // Reverse header for Arabic
+    if (app()->getLocale() == 'ar') {
+        $header = array_reverse($header);
+    }
+
+    $rows = [];
+    $i = 1;
+
+    foreach ($data as $row) {
+
+        // Approval status logic
+        if ($row->approve_status == 1) {
+            $status = 'HIRA Approved';
+        } elseif ($row->approve_status == 2) {
+            $status = 'HIRA Rejected';
+        } else {
+            $status = 'Approval Pending';
+        }
+
+        $export = [
+            $i++,
+            ALL_PERMIT_DROP[$row->permit] ?? '-',
+            $row->hira,
+            $status,
+            Displaydateformat($row->created_at)
+        ];
+
+        // Reverse row for Arabic
+        if (app()->getLocale() == 'ar') {
+            $export = array_reverse($export);
+        }
+
+        $rows[] = $export;
+    }
+
+    SimpleExcelWriter::streamDownload(__('ptw.hira_master') . '.xlsx')
+        ->addHeader($header)
+        ->addRows($rows);
+}
 
 
     public function exportPdf(Request $request)

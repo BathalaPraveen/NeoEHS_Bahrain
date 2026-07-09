@@ -86,7 +86,7 @@ class Observation_Controller extends Controller
         $this->StatusMain             = new StatusMain();
     }
 
-    
+
     public function index(Request $request)
     {
         if (Auth::check()) {
@@ -216,7 +216,7 @@ class Observation_Controller extends Controller
         return view('admin.observation.list', $data);
     }
 
-    
+
     public function Add()
     {
         try {
@@ -412,7 +412,7 @@ class Observation_Controller extends Controller
         }
     }
 
-    
+
     public function Edit(Request $request)
     {
         try {
@@ -459,7 +459,7 @@ class Observation_Controller extends Controller
         }
     }
 
-   
+
     public function Update(Request $request)
     {
         $Permission = PERMIS;
@@ -589,7 +589,7 @@ class Observation_Controller extends Controller
         }
     }
 
-    
+
     public function view(Request $request)
     {
         try {
@@ -663,7 +663,7 @@ class Observation_Controller extends Controller
         }
     }
 
-   
+
     public function ExportExcel(Request $request)
     {
         try {
@@ -686,7 +686,10 @@ class Observation_Controller extends Controller
                 __('observation.reported_date_time_col'),
                 __('common.created_date'),
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i          = 1;
             $exportData = [];
             foreach ($allData as $data) {
@@ -709,6 +712,9 @@ class Observation_Controller extends Controller
                             : __('observation.risk_unknown')));
                 $export[] = Displaydatetimeformat($data->obs_report_datetime);
                 $export[] = Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -721,7 +727,7 @@ class Observation_Controller extends Controller
         }
     }
 
-    
+
     public function exportPdf(Request $request)
     {
         try {
@@ -879,7 +885,7 @@ class Observation_Controller extends Controller
         }
     }
 
-    
+
     public function saveCADetails(Request $request)
     {
         $Permission = PERMIS;
@@ -986,7 +992,7 @@ class Observation_Controller extends Controller
         }
     }
 
-  
+
     public function saveApproveDetails(Request $request)
     {
         $Permission = PERMIS;
@@ -1093,7 +1099,7 @@ class Observation_Controller extends Controller
         }
     }
 
-    
+
     public function saveFinalApproveDetails(Request $request)
     {
         $Permission = PERMIS;
@@ -1199,7 +1205,7 @@ class Observation_Controller extends Controller
         }
     }
 
-    
+
     public function Pdf(Request $request)
     {
         try {
@@ -1265,7 +1271,7 @@ class Observation_Controller extends Controller
         }
     }
 
-    
+
     public function task_overdue_status_update()
     {
         try {
