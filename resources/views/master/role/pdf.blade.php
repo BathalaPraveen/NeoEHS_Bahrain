@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title','Designation PDF')
+@section('title', __('administration.user_role_pdf'))
 
 @section('pdf')
 
@@ -38,7 +38,7 @@
                 <td style='padding: 7px;border: 0.5px solid'>
 
                     @php
-                    $status = $value->status == 1 ? 'Active' : 'In-Active';
+                    $status = $value->status == 1 ? __('common.active') : __('common.inactive');
                     @endphp
                     {{ $status }}
                 </td>

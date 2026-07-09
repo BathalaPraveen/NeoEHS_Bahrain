@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Emergency\Masters;
+
 use Illuminate\Support\Carbon;
 use App\Models\Emergency\Masters\Emer_Typdisaster_Master;
 use App\Http\Controllers\Controller;
@@ -13,6 +15,7 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
+
 class Emgcy_Disaster_Controller extends Controller
 {
     private $typ_disaster;
@@ -20,7 +23,7 @@ class Emgcy_Disaster_Controller extends Controller
     {
         $this->typ_disaster = new Emer_Typdisaster_Master;
     }
-      public function index(Request $request)
+    public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -132,7 +135,7 @@ class Emgcy_Disaster_Controller extends Controller
             $this->typ_disaster->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => __('emergency.dis_typ_deletemsg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' =>__('common.tryafter')], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -184,12 +187,19 @@ class Emgcy_Disaster_Controller extends Controller
                 __("emergency.disater_typ"),
                 __("common.created_date")
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->typeof_disasters;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -202,7 +212,7 @@ class Emgcy_Disaster_Controller extends Controller
             report($ex);
         }
     }
-      public function Uniquecheck(Request $request)
+    public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $typeof_disasters = $request->typeof_disasters;

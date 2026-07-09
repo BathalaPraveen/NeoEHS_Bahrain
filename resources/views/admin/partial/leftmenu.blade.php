@@ -1,19 +1,40 @@
         <!-- Start::app-sidebar -->
         <aside class="app-sidebar sticky" id="sidebar">
             <!-- Start::main-sidebar-header -->
-            <div class="main-sidebar-header">
+            {{-- <div class="main-sidebar-header">
                 <a href="{{ admin_url('home') }}" class="header-logo">
-                    <img src="{{ asset('assets/admin/images/brand-logos/logo.svg') }}" alt="logo" class="desktop-logo">
+                    <img src="{{ asset('assets/admin/images/brand-logos/logo.png') }}" alt="logo" class="desktop-logo">
                     <img src="{{ asset('assets/admin/images/brand-logos/logo-short.png') }}" alt="logo"
                         class="toggle-dark">
-                    <img src="{{ asset('assets/admin/images/brand-logos/logo.svg') }}" alt="logo"
+                    <img src="{{ asset('assets/admin/images/brand-logos/logo.png') }}" alt="logo"
                         class="desktop-dark">
                     <img src="{{ asset('assets/admin/images/brand-logos/logo-short.png') }}" alt="logo"
                         class="toggle-logo">
-                    <img src="{{ asset('assets/admin/images/brand-logos/logo.svg') }}" alt="logo"
+                    <img src="{{ asset('assets/admin/images/brand-logos/logo.png') }}" alt="logo"
                         class="toggle-white">
-                    <img src="{{ asset('assets/admin/images/brand-logos/logo.svg') }}" alt="logo"
+                    <img src="{{ asset('assets/admin/images/brand-logos/logo.png') }}" alt="logo"
                         class="desktop-white">
+                </a>
+            </div> --}}
+
+            <div class="main-sidebar-header">
+                <a href="{{ admin_url('home') }}" class="header-logo">
+                    @if(isset($currentlanguage) && $currentlanguage->short_name == 'ar')
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo-rtl.png') }}" alt="logo" class="desktop-logo">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo-short.png') }}" alt="logo" class="toggle-dark">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo-rtl.png') }}" alt="logo" class="desktop-dark">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo-short.png') }}" alt="logo" class="toggle-logo">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo-rtl.png') }}" alt="logo" class="toggle-white">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo-rtl.png') }}" alt="logo" class="desktop-white">
+                    @else
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo.svg') }}" alt="logo" class="desktop-logo">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo-short.png') }}" alt="logo" class="toggle-dark">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo.svg') }}" alt="logo" class="desktop-dark">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo-short.png') }}" alt="logo" class="toggle-logo">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo.svg') }}" alt="logo" class="toggle-white">
+                        <img src="{{ asset('assets/admin/images/brand-logos/logo.svg') }}" alt="logo" class="desktop-white">
+                    @endif
+
                 </a>
             </div>
             <!-- End::main-sidebar-header -->

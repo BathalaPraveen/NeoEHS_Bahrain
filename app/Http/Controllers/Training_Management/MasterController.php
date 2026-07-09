@@ -102,7 +102,10 @@ class MasterController extends Controller
                 __("common.created_date"),
 
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -117,6 +120,9 @@ class MasterController extends Controller
                 $export[] = !empty($data->created_at)
                     ? Displaydateformat($data->created_at)
                     : '';
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
 
                 $i++;
@@ -389,9 +395,12 @@ class MasterController extends Controller
             $header = [
                 __("common.sno"),
                 __('training.ppe_label'),
-                'Created Date'
+                __("common.created_at")
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -404,7 +413,9 @@ class MasterController extends Controller
                 $export[] = !empty($data->created_at)
                     ? Displaydateformat($data->created_at)
                     : '';
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
 
                 $i++;
@@ -746,7 +757,10 @@ class MasterController extends Controller
                 __('training.designation_label'),
                 __('common.created_date')
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -759,7 +773,9 @@ class MasterController extends Controller
                 $export[] = !empty($data->created_at)
                     ? Displaydateformat($data->created_at)
                     : '';
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
 
                 $i++;
@@ -994,7 +1010,10 @@ class MasterController extends Controller
                 __('training.unit'),
                 __('common.des_name')
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -1007,6 +1026,9 @@ class MasterController extends Controller
                 $export[] =  getUnitname($data->unit);
 
                 $export[] = getinduction_designation($data->designation);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
 
                 $i++;
@@ -1179,7 +1201,7 @@ class MasterController extends Controller
                 'content' => $allData,
                 'pagetitle' => __('training.question_list'),
             );
-           $property = [
+            $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
@@ -1213,7 +1235,10 @@ class MasterController extends Controller
                 __('training.question_label'),
                 __('common.created_date')
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -1226,7 +1251,9 @@ class MasterController extends Controller
                 $export[] = !empty($data->created_at)
                     ? Displaydateformat($data->created_at)
                     : '';
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
 
                 $i++;

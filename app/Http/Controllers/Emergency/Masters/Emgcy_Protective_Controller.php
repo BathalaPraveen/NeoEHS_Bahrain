@@ -240,7 +240,7 @@ class Emgcy_Protective_Controller extends Controller
             $this->protective_equipment
                 ->where('id', $id)
                 ->update($update_array);
-            Session::flash( 'success',__('common.updated_success_msg') );
+            Session::flash('success', __('common.updated_success_msg'));
 
             return redirect(
                 admin_url('emergency/protective_equipment')
@@ -303,7 +303,7 @@ class Emgcy_Protective_Controller extends Controller
             $view = view('emergency.master.protective_equipment.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename =__('emergency.pro_equ'). ".pdf";
+            $filename = __('emergency.pro_equ') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -322,6 +322,10 @@ class Emgcy_Protective_Controller extends Controller
                 __("emergency.equ_typ"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -329,10 +333,13 @@ class Emgcy_Protective_Controller extends Controller
                 $export[] =  $data->typeof_disasters;
                 $export[] =  $data->equipment_type;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('emergency.pro_equ').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('emergency.pro_equ') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

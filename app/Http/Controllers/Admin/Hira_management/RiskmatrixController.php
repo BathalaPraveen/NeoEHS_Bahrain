@@ -199,6 +199,10 @@ class RiskmatrixController extends Controller
                 __('hira.risk_rating'),
                 __("common.created_date"),
             ];
+              if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -207,6 +211,9 @@ class RiskmatrixController extends Controller
                 $export[] =  $data->likelihood;
                 $export[] =  $data->risk_rate;
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }

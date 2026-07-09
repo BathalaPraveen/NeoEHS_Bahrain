@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Emergency\Masters;
+
 use Illuminate\Support\Carbon;
 use App\Models\Emergency\Masters\Emer_equipmenttype_Master;
 use App\Http\Controllers\Controller;
@@ -13,6 +15,7 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
+
 class Emgcy_Equipment_Controller extends Controller
 {
     private $equipment_type;
@@ -20,7 +23,7 @@ class Emgcy_Equipment_Controller extends Controller
     {
         $this->equipment_type = new Emer_equipmenttype_Master;
     }
-      public function index(Request $request)
+    public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -166,7 +169,7 @@ class Emgcy_Equipment_Controller extends Controller
             $view = view('emergency.master.equipment_type.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('emergency.equ_typ').".pdf";
+            $filename = __('emergency.equ_typ') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -184,16 +187,23 @@ class Emgcy_Equipment_Controller extends Controller
                 __('emergency.equ_typ'),
                 __("common.created_date")
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->equipment_type;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload( __('emergency.equ_typ') .'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('emergency.equ_typ') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -202,7 +212,7 @@ class Emgcy_Equipment_Controller extends Controller
             report($ex);
         }
     }
-      public function Uniquecheck(Request $request)
+    public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $equipment_type = $request->equipment_type;

@@ -100,7 +100,7 @@ class Project_Controller extends Controller
                                 </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= '<a href="' . admin_url('project_management/pdf/' . encryptId($row->project_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
+                            $btn .= '<a href="' . admin_url('project_management/pdf/' . encryptId($row->project_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
 
                             if (($user_role == ROLE_SUPERADMIN || $user_role == ROLE_ADMIN) && CheckUserPermission('delete')) {
@@ -257,7 +257,7 @@ class Project_Controller extends Controller
                 $emplist  = is_array($project_data['team_members'])
                     ? $project_data['team_members']
                     : explode(',', $project_data['team_members']); // convert string to array if CSV
-                $assignedUsers = array_unique(array_merge( $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -276,10 +276,10 @@ class Project_Controller extends Controller
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
                         'message' => __('project.project_created_by', [
-                                'user' => getUsername($project_data['reporter_id']),
-                                'date' => displaydateformat($project_data['created_at']),
-                                'datetime' => Displaydatetimeformat($project_data['created_date_time']),
-                            ]),
+                            'user' => getUsername($project_data['reporter_id']),
+                            'date' => displaydateformat($project_data['created_at']),
+                            'datetime' => Displaydatetimeformat($project_data['created_date_time']),
+                        ]),
                         'icon' => $img,
                         'module' => 7,
                         'style' => 'font-size: 1rem;'
@@ -383,7 +383,7 @@ class Project_Controller extends Controller
             $emplist  = is_array($project_data['team_members'])
                 ? $project_data['team_members']
                 : explode(',', $project_data['team_members']); // convert string to array if CSV
-            $assignedUsers = array_unique(array_merge( $emplist));
+            $assignedUsers = array_unique(array_merge($emplist));
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
                 $officer_email = explode(',', $officer_email);
@@ -402,10 +402,10 @@ class Project_Controller extends Controller
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
                     'message' => __('project.project_updated_by', [
-                            'user' => getUsername($project_data['reporter_id']),
-                            'date' => displaydateformat($project_data['created_at']),
-                            'datetime' => Displaydatetimeformat($project_data['created_date_time']),
-                        ]),
+                        'user' => getUsername($project_data['reporter_id']),
+                        'date' => displaydateformat($project_data['created_at']),
+                        'datetime' => Displaydatetimeformat($project_data['created_date_time']),
+                    ]),
                     'icon' => $img,
                     'module' => 7,
                     'style' => 'font-size: 1rem;'
@@ -541,6 +541,10 @@ class Project_Controller extends Controller
                 __('common.end_date'),
                 __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $currentDate = date("Y-m-d");
@@ -573,10 +577,13 @@ class Project_Controller extends Controller
                 $export[] =  Displaydateformat($data->sdate);
                 $export[] =  Displaydateformat($data->edate);
                 $export[] =  $titileStat1;
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('project.pro_excel_file_name').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('project.pro_excel_file_name') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -644,7 +651,7 @@ class Project_Controller extends Controller
                     ? $task['assigned_to']
                     : explode(',', $task['assigned_to']);
 
-                $assignedUsers = array_unique(array_merge( $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -663,10 +670,10 @@ class Project_Controller extends Controller
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
                         'message' => __('project.task_assigned_to', [
-                                'user' => getUsername($task['task_reporter_id']),
-                                'assignee' => getEmpUsername($task['assigned_to']),
-                                'date' => Displaydatetimeformat($task['target_date']),
-                            ]),
+                            'user' => getUsername($task['task_reporter_id']),
+                            'assignee' => getEmpUsername($task['assigned_to']),
+                            'date' => Displaydatetimeformat($task['target_date']),
+                        ]),
                         'icon' => $img,
                         'module' => 7,
                         'style' => 'font-size: 1rem;'

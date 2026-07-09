@@ -1,10 +1,7 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
-
 use Exception;
 use App\Models\LeftMenu;
-
 use Illuminate\Http\Request;
 use App\Models\UserPermission;
 use App\Models\Master\UserRole;
@@ -13,29 +10,21 @@ use App\Http\Controllers\Controller;
 use App\Models\UserRole as ModelsUserRole;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
-
 class UserPermissionController extends Controller
 {
-
     private $userrole;
     private $userpermission;
     private $leftmenu;
-
     public function __construct()
     {
-
         $this->userrole = new ModelsUserRole();
         $this->userpermission = new UserPermission();
         $this->leftmenu = new LeftMenu();
     }
-
-
     public function index(Request $request)
     {
         $menuList =  $this->leftmenu->list();
-
         $roleList = $this->userrole->get();
-
         $menu_array = array();
         $i = 0;
         foreach ($menuList as $key => $value) {
@@ -49,47 +38,32 @@ class UserPermissionController extends Controller
             $menu_array[$value->parent_id][$i]['sort_order'] = $value->sort_order;
             $i++;
         }
-
         $data = array(
             'menuList' =>  getRoleMenu($menuList),
             'roleList' =>  $roleList,
         );
-
         return view('admin.master.userpermission.list', $data);
     }
-
-
      public function getUserPermission(Request $request)
     {
-
         try {
-
             $menu_permission_list = [];
             $roleId = decryptId($request->id);
-
             $roleDetails = $this->userrole->find($roleId);
-
             if ($roleDetails->role_permission == null || $roleDetails->role_permission == '') {
                 $menuParent = $childPermission =  $userpermission = [];
             } else {
                 $userpermission = string_to_array($roleDetails->role_permission);
                 $menuParent = $this->leftmenu->whereIn('id', $userpermission)->where('is_parent', 1)->get();
-
                 $childPermission = $this->userpermission->where('role_id', $roleId)->get();
             }
-
             if (count($menuParent) > 0) {
-
                 foreach ($menuParent as $menu) {
-
                     $menu_permission_list[] = 'menu_' . $menu->id . '_all';
                 }
             }
-
             if (count($childPermission) > 0) {
-
                 foreach ($childPermission as $childmenu) {
-
                     $childmenu->add == 1 ? $menu_permission_list[] = 'menu_' . $childmenu->menu_id . '_add' : "";
                     $childmenu->edit == 1 ? $menu_permission_list[] = 'menu_' . $childmenu->menu_id . '_edit' : "";
                     $childmenu->delete == 1 ? $menu_permission_list[] = 'menu_' . $childmenu->menu_id . '_delete' : "";
@@ -97,24 +71,18 @@ class UserPermissionController extends Controller
                     $childmenu->export == 1 ? $menu_permission_list[] = 'menu_' . $childmenu->menu_id . '_export' : "";
                 }
             }
-
             return response()->json(['status' => 'success', 'userpermission' => $menu_permission_list], 200);
         } catch (Exception $ex) {
-
-
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function updateUserPermission(Request $request)
     {
         try {
             $menuItems = [];
             $permission = [];
             $permission[] = 1;
-
             $role_id = decryptId($request->role);
-
             $updatePermissiontodefault = array(
                 'add' => 0,
                 'edit' => 0,
@@ -122,13 +90,10 @@ class UserPermissionController extends Controller
                 'view' => 0,
                 'export' => 0,
             );
-
             $this->userpermission->where('role_id', $role_id)->update($updatePermissiontodefault);
-
             foreach ($request->input() as $key => $value) {
                 if (str_starts_with($key, 'menu_')) {
                     $menudetails = string_to_array($key, '_');
-
                     if (!str_ends_with($key, '_all')) {
                         $menuItems[$menudetails[1]]['role_id'] = $role_id;
                         $menuItems[$menudetails[1]]['menu_id'] = $menudetails[1];
@@ -138,18 +103,13 @@ class UserPermissionController extends Controller
                 }
             }
             $permission_uniquee = array_unique($permission);
-
             $this->userrole->where('id', $role_id)->update(['role_permission' => array_to_string($permission_uniquee)]);
-
             // $update_array = array(
             //     'status' => 1,
             //     'trash' => 'YES',
             // );
-
             // $this->userpermission->where('role_id', $role_id)->update($update_array);
-
             foreach ($menuItems as $menu) {
-
                 $role_permissions = [
                     'add'    => $menu['add'] ?? 0,
                     'edit'   => $menu['edit'] ?? 0,
@@ -158,30 +118,22 @@ class UserPermissionController extends Controller
                     'export' => $menu['export'] ?? 0,
                     'import' => $menu['import'] ?? 0,
                 ];
-
                 $menu['role_permissions'] = json_encode($role_permissions);
-
                 $menu['created_by'] = Auth::id();
                 $menu['updated_by'] = Auth::id();
                 $menu['status'] = 1;
                 $menu['trash'] = 'NO';
-
                 $this->userpermission->updateOrInsert(
                     ['role_id' => $menu['role_id'], 'menu_id' => $menu['menu_id']],
                     $menu
                 );
             }
-
-            Session::flash('success', 'User Role Permission successfully updated!');
-
+            Session::flash('success', __('administration.permission_updated_success'));
             return redirect(admin_url('administration/permission/list'));
         } catch (\Throwable $th) {
-
             report($th);
-            Session::flash('error', 'Something went wrong, Please try after sometimes');
-
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('administration/permission/list'));
         }
     }
-
 }

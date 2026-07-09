@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Emergency\Masters;
+
 use Illuminate\Support\Carbon;
 use App\Models\Emergency\Masters\Emer_equipmenttype_Master;
 use App\Models\Emergency\Masters\Emer_Steps_Using_Equ;
@@ -14,6 +16,7 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
+
 class Emer_Steps_Using_Equ_Controller extends Controller
 {
     private $equipment_type;
@@ -109,7 +112,7 @@ class Emer_Steps_Using_Equ_Controller extends Controller
     }
     public function edit(Request $request)
     {
-       try {
+        try {
             $id = decryptId($request->id);
             $equipment_type  = $this->equipment_type->select('id', 'equipment_type')->where('status', '1')->get();
             $equipment_steps  = $this->equipment_steps->select('id', 'equipment_steps')->where('status', '1')
@@ -178,7 +181,7 @@ class Emer_Steps_Using_Equ_Controller extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' =>__("emergency.usg_equ_details"),
+                'pagetitle' => __("emergency.usg_equ_details"),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -194,7 +197,7 @@ class Emer_Steps_Using_Equ_Controller extends Controller
             $view = view('emergency.master.equipment_steps.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('emergency.usg_equ').".pdf";
+            $filename = __('emergency.usg_equ') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -213,6 +216,10 @@ class Emer_Steps_Using_Equ_Controller extends Controller
                 __("emergency.step_to_follow"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -220,10 +227,13 @@ class Emer_Steps_Using_Equ_Controller extends Controller
                 $export[] =  $data->equipment_type;
                 $export[] =  $data->equipment_steps;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('emergency.usg_equ').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('emergency.usg_equ') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

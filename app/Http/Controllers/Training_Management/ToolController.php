@@ -778,7 +778,10 @@ class ToolController extends Controller
                 __('training.reported_date_time_short'),
                 __('common.status')
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -812,6 +815,9 @@ class ToolController extends Controller
                 $export[] =  Displaydateformat($data->tr_end_date);
                 $export[] =  Displaydatetimeformat($data->tr_report_datetime);
                 $export[] = strip_tags($status);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -949,6 +955,10 @@ class ToolController extends Controller
                 __('training.signature_upload'),
                 __('training.attendence_col'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -967,7 +977,9 @@ class ToolController extends Controller
                 } else {
                     $export[] = __('training.pending');
                 }
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -1087,6 +1099,10 @@ class ToolController extends Controller
                 __('training.remarks'),
                 __('training.attendence_col'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -1102,6 +1118,9 @@ class ToolController extends Controller
                     $export[] = ($attendance_status == 1) ? __('training.present') : __('training.absent');
                 } else {
                     $export[] = __('training.pending');
+                }
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
                 }
                 $exportData[] = $export;
                 $i++;
@@ -1231,6 +1250,10 @@ class ToolController extends Controller
                 __('training.signature_upload'),
                 __('training.attendence_col'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -1249,7 +1272,9 @@ class ToolController extends Controller
                 } else {
                     $export[] = __('training.pending');
                 }
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }

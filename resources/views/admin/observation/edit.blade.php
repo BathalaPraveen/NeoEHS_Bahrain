@@ -2,8 +2,6 @@
 @section('title', __('observation.edit_bbs'))
 @section('pageurl', admin_url('observation/list'))
 @section('content')
-
-
 @push('style')
 <style>
     .require::after {
@@ -577,7 +575,6 @@
                 let errorSpan = field.closest('.form-group').find('.useeafterfix_error');
                 errorSpan.text('');
                 field.removeClass('invalid-input');
-
                 if (!field.val()) {
                     errorSpan.text(errorMessage);
                     field.addClass('invalid-input');

@@ -96,7 +96,7 @@ class Observation_Category extends Controller
         }
     }
 
-    
+
     public function edit($id)
     {
         $data = $this->observation_category->where('hse_id', '=', $id)->first();
@@ -116,7 +116,7 @@ class Observation_Category extends Controller
         ]);
     }
 
-  
+
     public function update(Request $request)
     {
         try {
@@ -140,7 +140,7 @@ class Observation_Category extends Controller
         }
     }
 
-   
+
     public function Delete(Request $request)
     {
         try {
@@ -207,7 +207,7 @@ class Observation_Category extends Controller
         }
     }
 
-   
+
     public function ExportExcel(Request $request)
     {
         try {
@@ -222,7 +222,10 @@ class Observation_Category extends Controller
                 __('observation.hse_cat'),
                 __('common.created_date'),
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i          = 1;
             $exportData = [];
             foreach ($allData as $data) {
@@ -231,6 +234,9 @@ class Observation_Category extends Controller
                 $export[] = $data->hse_un_id;
                 $export[] = $data->hse_cat;
                 $export[] = Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -244,7 +250,7 @@ class Observation_Category extends Controller
         }
     }
 
-   
+
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {

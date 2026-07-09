@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Ptw\Permit;
+
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -77,7 +78,6 @@ class Ptw_Excavation_Permit extends Controller
         $this->ptw_excavation_img_oth = new Ptw_Excavation_Image_Oth();
         $this->ptw_hira = new Ptw_Hira_Modal();
         $this->ptw_excavation_img_app = new Ptw_Excavation_Img_App();
-
     }
     public function index(Request $request)
     {
@@ -104,8 +104,9 @@ class Ptw_Excavation_Permit extends Controller
                             $user_id = Auth::id();
                             $empId = $user->id;
                             $user_type = $user->role;
-                             if (
-                                CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN || $user_id == $row->ptw_reporter_id) && ($row->ptw_app_status == 0 || $row->ptw_app_status == 2 || $row->ptw_app_status == 5 || $row->ptw_app_status == 7 || $row->ptw_app_status == 8 || $row->ptw_app_status == 9)) {
+                            if (
+                                CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN || $user_id == $row->ptw_reporter_id) && ($row->ptw_app_status == 0 || $row->ptw_app_status == 2 || $row->ptw_app_status == 5 || $row->ptw_app_status == 7 || $row->ptw_app_status == 8 || $row->ptw_app_status == 9)
+                            ) {
                                 $btn .= '<a href="' . admin_url('ptw/excavation/edit/' . encryptId($row->id)) . '?action=edit" title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
 
@@ -117,12 +118,12 @@ class Ptw_Excavation_Permit extends Controller
 
                             $btn .= '<a href="' . admin_url('ptw/excavation/pdf/' . encryptId($row->id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
 
-                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
+                            if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('ptw.btn_delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'ptw_report_datetime', 'ptw_review_datetime','ptw_approve_datetime','ptw_status'])
+                        ->rawColumns(['action', 'ptw_report_datetime', 'ptw_review_datetime', 'ptw_approve_datetime', 'ptw_status'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -152,7 +153,7 @@ class Ptw_Excavation_Permit extends Controller
                 'end_date' => $request->get('end_date'),
                 'month' => $request->get('month'),
                 'app_status' => $request->get('app_status'),
-                 'delete_url' => admin_url('ptw/excavation/excavation_delete'),
+                'delete_url' => admin_url('ptw/excavation/excavation_delete'),
 
             );
 
@@ -275,14 +276,14 @@ class Ptw_Excavation_Permit extends Controller
                     'ptw_status' => 1,
                 ];
                 // dd($details);
-                if( $details['ptw_app_status'] == 1){
+                if ($details['ptw_app_status'] == 1) {
                     $reporter = (array) $ptw_excavation_permit->ptw_reporter_id;
                     $Permit_Permission = INCPERM;
                     $reviewerIds = getReviewersId($Permit_Permission['reviewer']);
                     $emplist  = is_array($ptw_excavation_permit->ptw_approved_by)
                         ? $ptw_excavation_permit->ptw_approved_by
                         : explode(',', $ptw_excavation_permit->ptw_approved_by); // convert string to array if CSV
-                    $assignedUsers = array_unique(array_merge($reporter, $emplist,$reviewerIds));
+                    $assignedUsers = array_unique(array_merge($reporter, $emplist, $reviewerIds));
                     $officer_email = getMultiUseremail($assignedUsers);
                     if (!is_array($officer_email)) {
                         $officer_email = explode(',', $officer_email);
@@ -302,10 +303,10 @@ class Ptw_Excavation_Permit extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => __('ptw.excavation_created_by', [
-                                    'user' => getUsername($details['ptw_reporter_id']),
-                                    'date' => displaydateformat($details['ptw_date']),
-                                    'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
-                                ]),
+                                'user' => getUsername($details['ptw_reporter_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -398,14 +399,14 @@ class Ptw_Excavation_Permit extends Controller
                     'ptw_app_status' => $ptw_excavation_permit->ptw_app_status,
                     'ptw_status' => 2,
                 ];
-                if( $details['ptw_app_status'] == 1){
+                if ($details['ptw_app_status'] == 1) {
                     $reporter = (array) $ptw_excavation_permit->ptw_reporter_id;
                     $Permit_Permission = INCPERM;
                     $reviewerIds = getReviewersId($Permit_Permission['reviewer']);
                     $emplist  = is_array($ptw_excavation_permit->ptw_approved_by)
                         ? $ptw_excavation_permit->ptw_approved_by
                         : explode(',', $ptw_excavation_permit->ptw_approved_by); // convert string to array if CSV
-                    $assignedUsers = array_unique(array_merge($reporter, $emplist,$reviewerIds));
+                    $assignedUsers = array_unique(array_merge($reporter, $emplist, $reviewerIds));
                     $officer_email = getMultiUseremail($assignedUsers);
                     if (!is_array($officer_email)) {
                         $officer_email = explode(',', $officer_email);
@@ -425,10 +426,10 @@ class Ptw_Excavation_Permit extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => __('ptw.excavation_updated_by', [
-                                    'user' => getUsername($details['ptw_reporter_id']),
-                                    'date' => displaydateformat($details['ptw_date']),
-                                    'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
-                                ]),
+                                'user' => getUsername($details['ptw_reporter_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -474,11 +475,11 @@ class Ptw_Excavation_Permit extends Controller
 
             $ptw_excavation_main = $this->ptw_excavation_permit->find($id);
             $selectedEquipment = explode(',', $ptw_excavation_main->equip_ids);
-             $selectedHazards   = explode(',', $ptw_excavation_main->probable_hazards);
+            $selectedHazards   = explode(',', $ptw_excavation_main->probable_hazards);
             $items = $this->ptw_excavation_Item->where('fk_ptw_id', $id)->get()->keyBy('fk_precaution_id');
-            $ptw_excavation_evidences = $this->ptw_excavation_img->where('fk_ptw_id',$id)->get()->groupBy('fk_img_precaution_id');
-            $ptw_excavation_img_work = $this->ptw_excavation_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','2')->first();
-            $ptw_excavation_img_oth = $this->ptw_excavation_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','1')->get();
+            $ptw_excavation_evidences = $this->ptw_excavation_img->where('fk_ptw_id', $id)->get()->groupBy('fk_img_precaution_id');
+            $ptw_excavation_img_work = $this->ptw_excavation_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '2')->first();
+            $ptw_excavation_img_oth = $this->ptw_excavation_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_excavation_main->ptw_approved_by);
             $data = array(
                 'companyList' => $companyList,
@@ -554,7 +555,6 @@ class Ptw_Excavation_Permit extends Controller
                 return response()->json(['status' => true, 'msg' => __('ptw.document_deleted')]);
             }
             return response()->json(['status' => false, 'msg' => __('ptw.document_not_found')], 404);
-
         } catch (\Exception $e) {
             return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
@@ -587,20 +587,20 @@ class Ptw_Excavation_Permit extends Controller
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '6')->where('approve_status', '1')->get();
             $ptw_excavation_main = $this->ptw_excavation_permit->find($id);
             $items = $this->ptw_excavation_Item->where('fk_ptw_id', $id)->get()->keyBy('fk_precaution_id');
-            $ptw_excavation_evidences = $this->ptw_excavation_img->where('fk_ptw_id',$id)->get()->groupBy('fk_img_precaution_id');
-            $ptw_excavation_img_work = $this->ptw_excavation_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','2')->first();
-            $ptw_excavation_img_oth = $this->ptw_excavation_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','1')->get();
+            $ptw_excavation_evidences = $this->ptw_excavation_img->where('fk_ptw_id', $id)->get()->groupBy('fk_img_precaution_id');
+            $ptw_excavation_img_work = $this->ptw_excavation_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '2')->first();
+            $ptw_excavation_img_oth = $this->ptw_excavation_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_excavation_main->ptw_approved_by);
             $selectedHiraIds = collect(explode(',', $ptw_excavation_main->ptw_hira))->filter()->map(fn($id) => (int)$id);
             $selectedEquipment = explode(',', $ptw_excavation_main->equip_ids);
             $selectedHazards   = explode(',', $ptw_excavation_main->probable_hazards);
             $ptw_ewp_cat_mas  = $this->ptw_ewp_cat_mas->select('*')->where('category_status', '1')->get();
             $ptw_ewp_check_mas  = $this->ptw_ewp_check_mas->select('*')->where('required_status', '1')->get();
-            $reviewer_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1,2])->get();
+            $reviewer_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1, 2])->get();
             $getreviewImage = $this->ptw_excavation_img_app->where('ptw_pre_file_type', 1)->get();
-            $approver_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3,4])->get();
+            $approver_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3, 4])->get();
             $getapproverImage = $this->ptw_excavation_img_app->where('ptw_pre_file_type', 2)->get();
-            $final_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [5,6])->get();
+            $final_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [5, 6])->get();
             $getfinalImage = $this->ptw_excavation_img_app->where('ptw_pre_file_type', 3)->get();
             $data = array(
                 'user' => $user,
@@ -622,8 +622,8 @@ class Ptw_Excavation_Permit extends Controller
                 'ptw_ewp_cat_mas' => $ptw_ewp_cat_mas,
                 'ptw_ewp_check_mas' => $ptw_ewp_check_mas,
                 // 'getprecautiondatas' => $getprecautiondatas,
-                'selectedHazards'=>$selectedHazards,
-                'selectedEquipment' =>$selectedEquipment,
+                'selectedHazards' => $selectedHazards,
+                'selectedEquipment' => $selectedEquipment,
                 'reviewer_log' => $reviewer_log,
                 'getreviewImage' => $getreviewImage,
                 'approver_log' => $approver_log,
@@ -656,18 +656,18 @@ class Ptw_Excavation_Permit extends Controller
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '6')->where('approve_status', '1')->get();
             $ptw_excavation_main = $this->ptw_excavation_permit->find($id);
             $items = $this->ptw_excavation_Item->where('fk_ptw_id', $id)->get()->keyBy('fk_precaution_id');
-            $ptw_excavation_evidences = $this->ptw_excavation_img->where('fk_ptw_id',$id)->get()->groupBy('fk_img_precaution_id');
-            $ptw_excavation_img_work = $this->ptw_excavation_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','2')->first();
-            $ptw_excavation_img_oth = $this->ptw_excavation_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','1')->get();
+            $ptw_excavation_evidences = $this->ptw_excavation_img->where('fk_ptw_id', $id)->get()->groupBy('fk_img_precaution_id');
+            $ptw_excavation_img_work = $this->ptw_excavation_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '2')->first();
+            $ptw_excavation_img_oth = $this->ptw_excavation_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_excavation_main->ptw_approved_by);
             $selectedHiraIds = collect(explode(',', $ptw_excavation_main->ptw_hira))->filter()->map(fn($id) => (int)$id);
             $selectedEquipment = explode(',', $ptw_excavation_main->equip_ids);
             $selectedHazards   = explode(',', $ptw_excavation_main->probable_hazards);
-            $reviewer_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1,2])->get();
+            $reviewer_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1, 2])->get();
             $getreviewImage = $this->ptw_excavation_img_app->where('ptw_pre_file_type', 1)->get();
-            $approver_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3,4])->get();
+            $approver_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3, 4])->get();
             $getapproverImage = $this->ptw_excavation_img_app->where('ptw_pre_file_type', 2)->get();
-            $final_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [5,6])->get();
+            $final_log = $this->ptw_excavation_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [5, 6])->get();
             $getfinalImage = $this->ptw_excavation_img_app->where('ptw_pre_file_type', 3)->get();
             $data = array(
                 'user' => $user,
@@ -686,8 +686,8 @@ class Ptw_Excavation_Permit extends Controller
                 'ptw_hira' => $ptw_hira,
                 'Permit_Permission' => $Permit_Permission,
                 'ptw_ewp_cat_mas' => $ptw_ewp_cat_mas,
-                'selectedHazards'=>$selectedHazards,
-                'selectedEquipment' =>$selectedEquipment,
+                'selectedHazards' => $selectedHazards,
+                'selectedEquipment' => $selectedEquipment,
                 'ptw_ewp_check_mas' => $ptw_ewp_check_mas,
                 'reviewer_log' => $reviewer_log,
                 'getreviewImage' => $getreviewImage,
@@ -796,10 +796,10 @@ class Ptw_Excavation_Permit extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => __('ptw.excavation_reviewer_approved_by', [
-                                    'user' => getUsername($details['reviewer_id']),
-                                    'date' => displaydateformat($details['ptw_date']),
-                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
-                                ]),
+                                'user' => getUsername($details['reviewer_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -809,8 +809,7 @@ class Ptw_Excavation_Permit extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
-                }
-                elseif ($reject === "Reject") {
+                } elseif ($reject === "Reject") {
                     $useeApprove = [
                         'ptw_app_status'              => 5,
                         'ptw_hsse_es_id'              => $user_id,
@@ -855,10 +854,10 @@ class Ptw_Excavation_Permit extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => __('ptw.excavation_reviewer_rejected_by', [
-                                    'user' => getUsername($details['reviewer_id']),
-                                    'date' => displaydateformat($details['ptw_date']),
-                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
-                                ]),
+                                'user' => getUsername($details['reviewer_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -871,7 +870,7 @@ class Ptw_Excavation_Permit extends Controller
                 }
                 $this->ptw_excavation_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_excavation_app->create($useeApproveNew);
-                $this->ptw_excavation_img_app->storeRevAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_excavation_permit->ptw_reporter_id);
+                $this->ptw_excavation_img_app->storeRevAppDoc($app_data->ptw_app_auto_id, $ptw_id, $ptw_excavation_permit->ptw_reporter_id);
                 Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
@@ -961,10 +960,10 @@ class Ptw_Excavation_Permit extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => __('ptw.excavation_approver_approved_by', [
-                                    'user' => getUsername($details['approver_id']),
-                                    'date' => displaydateformat($details['ptw_date']),
-                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
-                                ]),
+                                'user' => getUsername($details['approver_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -974,8 +973,7 @@ class Ptw_Excavation_Permit extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
-                }
-                elseif ($reject === "Reject") {
+                } elseif ($reject === "Reject") {
                     $useeApprove = [
                         'ptw_app_status'              => 7,
                         'ptw_hsse_id'              => $user_id,
@@ -1038,7 +1036,7 @@ class Ptw_Excavation_Permit extends Controller
                 }
                 $this->ptw_excavation_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_excavation_app->create($useeApproveNew);
-                $this->ptw_excavation_img_app->storeAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_excavation_permit->ptw_reporter_id);
+                $this->ptw_excavation_img_app->storeAppDoc($app_data->ptw_app_auto_id, $ptw_id, $ptw_excavation_permit->ptw_reporter_id);
                 Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
@@ -1111,7 +1109,7 @@ class Ptw_Excavation_Permit extends Controller
                     $emplist  = is_array($ptw_excavation_permit->ptw_approved_by)
                         ? $ptw_excavation_permit->ptw_approved_by
                         : explode(',', $ptw_excavation_permit->ptw_approved_by);
-                    $assignedUsers = array_unique(array_merge($reporter, $reviewerIds,$emplist));
+                    $assignedUsers = array_unique(array_merge($reporter, $reviewerIds, $emplist));
                     $officer_email = getUseremail($assignedUsers);
                     if (!is_array($officer_email)) {
                         $officer_email = explode(',', $officer_email);
@@ -1130,10 +1128,10 @@ class Ptw_Excavation_Permit extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => __('ptw.excavation_closed_by', [
-                                    'user' => getUsername(Auth::id()),
-                                    'date' => displaydateformat($details['ptw_date']),
-                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
-                                ]),
+                                'user' => getUsername(Auth::id()),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1143,8 +1141,7 @@ class Ptw_Excavation_Permit extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
-                }
-                elseif ($reject === "Stop Permit") {
+                } elseif ($reject === "Stop Permit") {
                     $useeApprove = [
                         'ptw_app_status'              => 2,
                         'ptw_hsse_id'              => $user_id,
@@ -1175,7 +1172,7 @@ class Ptw_Excavation_Permit extends Controller
                     $emplist  = is_array($ptw_excavation_permit->ptw_approved_by)
                         ? $ptw_excavation_permit->ptw_approved_by
                         : explode(',', $ptw_excavation_permit->ptw_approved_by);
-                    $assignedUsers = array_unique(array_merge($reporter,$reviewerIds,$emplist));
+                    $assignedUsers = array_unique(array_merge($reporter, $reviewerIds, $emplist));
                     $officer_email = getUseremail($assignedUsers);
                     if (!is_array($officer_email)) {
                         $officer_email = explode(',', $officer_email);
@@ -1194,10 +1191,10 @@ class Ptw_Excavation_Permit extends Controller
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
                             'message' => __('ptw.excavation_stopped_by', [
-                                    'user' => getUsername(Auth::id()),
-                                    'date' => displaydateformat($details['ptw_date']),
-                                    'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
-                                ]),
+                                'user' => getUsername(Auth::id()),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1207,11 +1204,10 @@ class Ptw_Excavation_Permit extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
-
                 }
                 $this->ptw_excavation_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_excavation_app->create($useeApproveNew);
-                $this->ptw_excavation_img_app->storeFinalDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_excavation_permit->ptw_reporter_id);
+                $this->ptw_excavation_img_app->storeFinalDoc($app_data->ptw_app_auto_id, $ptw_id, $ptw_excavation_permit->ptw_reporter_id);
                 Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
@@ -1245,6 +1241,10 @@ class Ptw_Excavation_Permit extends Controller
                 __('ptw.col_approved_by'),
                 __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -1258,6 +1258,9 @@ class Ptw_Excavation_Permit extends Controller
                 $export[] =  $data->approved_by;
                 $export[] =  Displaydatetimeformat($data->ptw_approve_datetime);
                 $export[] =  strip_tags($PTW_STATUS[$data->ptw_app_status]);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -1321,5 +1324,4 @@ class Ptw_Excavation_Permit extends Controller
             report($ex);
         }
     }
-
 }

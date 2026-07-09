@@ -64,7 +64,7 @@ class Ptw_Exc_Category extends Controller
         $data = array(
             'delete_url' => admin_url('ptw/category/delete'),
         );
-        return view('ptw.master.category.list',$data);
+        return view('ptw.master.category.list', $data);
     }
 
     public function Store(Request $request)
@@ -143,10 +143,10 @@ class Ptw_Exc_Category extends Controller
             }
             $data = [];
 
-                $data = [
-                    'category' => $request->ptw_cat,
-                    'updated_by' => Auth::id(),
-                ];
+            $data = [
+                'category' => $request->ptw_cat,
+                'updated_by' => Auth::id(),
+            ];
             $this->ptw_Category->updates($id, $data);
             Session::flash('success', __('ptw.permit_updated'));
             return redirect(admin_url('ptw/exc_category_list'));
@@ -215,15 +215,22 @@ class Ptw_Exc_Category extends Controller
             }
             $header = [
                 __("common.sno"),
-                    __('ptw.label_category'),
+                __('ptw.label_category'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->category;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }

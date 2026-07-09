@@ -61,7 +61,7 @@ class Ptw_Gtw extends Controller
             'delete_url' => admin_url('ptw/gwt_delete'),
         );
 
-        return view('ptw.master.gwp.list',$data);
+        return view('ptw.master.gwp.list', $data);
     }
 
     public function add()
@@ -111,18 +111,18 @@ class Ptw_Gtw extends Controller
     }
 
 
-public function edit($id)
-{
-    $id = decryptId($id);
+    public function edit($id)
+    {
+        $id = decryptId($id);
 
-    $data = $this->ptw->where('id', $id)->first();
+        $data = $this->ptw->where('id', $id)->first();
 
-    if (!$data) {
-        abort(404);
+        if (!$data) {
+            abort(404);
+        }
+
+        return view('ptw.master.gwp.edit', compact('data'));
     }
-
-    return view('ptw.master.gwp.edit', compact('data'));
-}
 
 
 
@@ -138,12 +138,19 @@ public function edit($id)
                 __('ptw.col_risk_control_measures'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($data->precaution))));
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -204,24 +211,24 @@ public function edit($id)
        UPDATE
     ========================= */
     public function update(Request $request)
-{
-    $id = decryptId($request->gwt_id);
+    {
+        $id = decryptId($request->gwt_id);
 
-    $request->validate([
-        'precaution'      => 'required',
-        'required_status' => 'required'
-    ]);
+        $request->validate([
+            'precaution'      => 'required',
+            'required_status' => 'required'
+        ]);
 
-    $this->ptw->where('id', $id)->update([
-        'precaution'      => $request->precaution,
-        'required_status' => $request->required_status,
-        'updated_by'      => Auth::id(),
-        'updated_at'      => now()
-    ]);
+        $this->ptw->where('id', $id)->update([
+            'precaution'      => $request->precaution,
+            'required_status' => $request->required_status,
+            'updated_by'      => Auth::id(),
+            'updated_at'      => now()
+        ]);
 
-    return redirect(admin_url('ptw/gwt_list'))
-        ->with('success', __('ptw.gwp_updated_success'));
-}
+        return redirect(admin_url('ptw/gwt_list'))
+            ->with('success', __('ptw.gwp_updated_success'));
+    }
 
     /* =========================
        DELETE (trash)

@@ -89,7 +89,7 @@ class Hira_Atar_Controller extends Controller
         $this->Designation = new Designation();
         $this->EmployeeType = new EmployeeType();
 
-         $this->Hira_atar_images = new Hira_atar_images();
+        $this->Hira_atar_images = new Hira_atar_images();
         $this->employee = new Employee();
         $this->HiraEscalation_log = new HiraEscalation_log();
         $this->HiraAction_log = new HiraAction_log();
@@ -135,7 +135,7 @@ class Hira_Atar_Controller extends Controller
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'reported_datetime', 'status_text','atar_hsse_date'])
+                        ->rawColumns(['action', 'reported_datetime', 'status_text', 'atar_hsse_date'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -185,61 +185,61 @@ class Hira_Atar_Controller extends Controller
         return view('admin.hira_management.atar_list', $data);
     }
 
-public function view(Request $request)
-{
-    try {
-        $user = Auth::user();
-        $user_id = Auth::id();
-        $user_type = $user->role;
+    public function view(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            $user_id = Auth::id();
+            $user_type = $user->role;
 
-        $id = decryptId($request->atar_auto_id);
+            $id = decryptId($request->atar_auto_id);
 
-        $atarData = $this->Hira_atar_flow->find($id);
-        // dd($id);
+            $atarData = $this->Hira_atar_flow->find($id);
+            // dd($id);
 
-        $approvolData = $this->Hira_main_log->approvaldata($id);
-        $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
+            $approvolData = $this->Hira_main_log->approvaldata($id);
+            $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
 
-        $image = $this->Hira_atar_images->view($id);
-        $atarlogstatus = $this->HiraEscalation_log->selectOne($id);
-        $hiracastatus = $this->HiraAction_log->selectOne($id);
-        $actionimage = $this->Hira_atar_images->actionimg($id);
-        $gethiraApproval = $this->HiraApproval_log->actionviewdata($id);
-        $gethirafinalApproval = $this->HiraApproval_log->finalactionviewdata($id);
+            $image = $this->Hira_atar_images->view($id);
+            $atarlogstatus = $this->HiraEscalation_log->selectOne($id);
+            $hiracastatus = $this->HiraAction_log->selectOne($id);
+            $actionimage = $this->Hira_atar_images->actionimg($id);
+            $gethiraApproval = $this->HiraApproval_log->actionviewdata($id);
+            $gethirafinalApproval = $this->HiraApproval_log->finalactionviewdata($id);
 
-        $hira_permission  = PERMIS;
+            $hira_permission  = PERMIS;
 
-        $employeeList = $this->employee
-            ->select('user_id', 'emp_name')
-            ->where('status', 2)
-            ->where('trash', 'NO')
-            ->get();
+            $employeeList = $this->employee
+                ->select('user_id', 'emp_name')
+                ->where('status', 2)
+                ->where('trash', 'NO')
+                ->get();
 
 
 
-        $data = array(
-            'atarData' => $atarData,
-            'user_id' => $user_id,
-            'employeeList' => $employeeList,
-            'hira_permission' => $hira_permission,
-            'user_type' => $user_type,
-            'finalapprovaldata' => $finalapprovaldata,
-            'approvolData' => $approvolData,
-            'user' => $user,
-            'image' => $image,
-            'atarlogstatus' => $atarlogstatus,
-            'actionimage' => $actionimage,
-            'gethirafinalApproval' => $gethirafinalApproval,
-            'hiracastatus' => $hiracastatus,
-            'gethirafinalApproval' => $gethirafinalApproval,
-        );
-        // dd($risks);
-        return view('admin.hira_management.atar_view', $data);
-    } catch (Exception $error) {
-        dd($error);
-        report($error->getMessage());
+            $data = array(
+                'atarData' => $atarData,
+                'user_id' => $user_id,
+                'employeeList' => $employeeList,
+                'hira_permission' => $hira_permission,
+                'user_type' => $user_type,
+                'finalapprovaldata' => $finalapprovaldata,
+                'approvolData' => $approvolData,
+                'user' => $user,
+                'image' => $image,
+                'atarlogstatus' => $atarlogstatus,
+                'actionimage' => $actionimage,
+                'gethirafinalApproval' => $gethirafinalApproval,
+                'hiracastatus' => $hiracastatus,
+                'gethirafinalApproval' => $gethirafinalApproval,
+            );
+            // dd($risks);
+            return view('admin.hira_management.atar_view', $data);
+        } catch (Exception $error) {
+            dd($error);
+            report($error->getMessage());
+        }
     }
-}
     public function Delete(Request $request)
     {
         try {
@@ -273,7 +273,10 @@ public function view(Request $request)
                 __('common.reported_date_time'),
                 __('common.status'),
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -284,10 +287,13 @@ public function view(Request $request)
                 $export[] =  $data->unit_name;
                 $export[] =  $data->department_name;
                 $export[] =  $data->responsibe_person_name;
-                $export[] =  Displaydateformat($data->atar_assign_hod_date) ?? '-' ;
-                $export[] =  Displaydatetimeformat($data->atar_report_datetime)?? '-' ;
+                $export[] =  Displaydateformat($data->atar_assign_hod_date) ?? '-';
+                $export[] =  Displaydatetimeformat($data->atar_report_datetime) ?? '-';
                 $text = strip_tags($Hira_atar_status[$data->atar_app_status]);
                 $export[] = substr($text, 0, 50);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -366,7 +372,7 @@ public function view(Request $request)
                 $details = $this->HiraEscalation_log->hirastatus($id);
                 $hiradata = $this->Hira_atar_flow->find($id);
 
-                  $details = [
+                $details = [
                     'atar_id' => $hiradata->atar_id,
                     'atar_reporter_id' => $hiradata->atar_reporter_id,
                     'atar_reporter_desig_id' => $hiradata->atar_reporter_desig_id,
@@ -386,59 +392,57 @@ public function view(Request $request)
                 $notfid = $id;
 
 
-            $appStatus = (int) ($details['atar_app_status'] ?? 0);
+                $appStatus = (int) ($details['atar_app_status'] ?? 0);
 
-            if ($appStatus === 9) {
-                $message = __('common.closed');
-                $notifText = __('common.closed');
+                if ($appStatus === 9) {
+                    $message = __('common.closed');
+                    $notifText = __('common.closed');
 
 
 
-                $verifier = $this->getHiraVerifier($details['atar_company_id']);
+                    $verifier = $this->getHiraVerifier($details['atar_company_id']);
 
-                // $assignedUsers = array_unique(array_filter(array_merge([(int) ($details['atar_reporter_id'] ?? 0)],(array) $reviewer, (array) $verifier,[(int) ($assignedUserForNotification ?? 0)])));
+                    // $assignedUsers = array_unique(array_filter(array_merge([(int) ($details['atar_reporter_id'] ?? 0)],(array) $reviewer, (array) $verifier,[(int) ($assignedUserForNotification ?? 0)])));
 
-                // $reviewer = $details['review_by'];
+                    // $reviewer = $details['review_by'];
 
-                $assignedUsers = array_unique(array_filter(array_merge((array) $details['atar_reporter_id'],(array) $verifier)));
+                    $assignedUsers = array_unique(array_filter(array_merge((array) $details['atar_reporter_id'], (array) $verifier)));
 
-                $assignedUsers = implode(',', $assignedUsers);
+                    $assignedUsers = implode(',', $assignedUsers);
 
-                $officer_email = getUseremail($assignedUsers);
+                    $officer_email = getUseremail($assignedUsers);
 
-                Mail::to($officer_email)->queue(new AtarStatusEmail($details, 'Closed', $notifText));
+                    Mail::to($officer_email)->queue(new AtarStatusEmail($details, 'Closed', $notifText));
+                } elseif ($appStatus === 2) {
+                    $message = __('hira.atar_marked_irrelevant');
+                    $notifText = __('hira.atar_marked_irrelevant');
 
-            } elseif ($appStatus === 2) {
-                $message = __('hira.atar_marked_irrelevant');
-                $notifText = __('hira.atar_marked_irrelevant');
+                    $verifier = $this->getHiraVerifier($details['atar_company_id']);
 
-                $verifier = $this->getHiraVerifier($details['atar_company_id']);
+                    // $assignedUsers = array_unique(array_filter(array_merge([(int) ($details['atar_reporter_id'] ?? 0)],(array) $reviewer, (array) $verifier,[(int) ($assignedUserForNotification ?? 0)])));
 
-                // $assignedUsers = array_unique(array_filter(array_merge([(int) ($details['atar_reporter_id'] ?? 0)],(array) $reviewer, (array) $verifier,[(int) ($assignedUserForNotification ?? 0)])));
+                    // $reviewer = $details['review_by'];
 
-                // $reviewer = $details['review_by'];
+                    $assignedUsers = array_unique(array_filter(array_merge((array) $details['atar_reporter_id'], (array) $verifier)));
 
-                $assignedUsers = array_unique(array_filter(array_merge((array) $details['atar_reporter_id'],(array) $verifier)));
+                    $assignedUsers = implode(',', $assignedUsers);
 
-                $assignedUsers = implode(',', $assignedUsers);
+                    $officer_email = getUseremail($assignedUsers);
 
-              $officer_email = getUseremail($assignedUsers);
-
-                Mail::to($officer_email)->queue(new AtarStatusEmail($details, 'Closed', $notifText));
-            }
-            else {
+                    Mail::to($officer_email)->queue(new AtarStatusEmail($details, 'Closed', $notifText));
+                } else {
                     $message = __('hira.activity_ca_assigned');
                     $notifText = __('hira.activity_ca_assigned_message', [
                         'assigner' => getUsername($details['atar_hsse_id']),
                         'assignee' => getUsername($details['atar_assign_unit_id']),
                         'date' => Displaydatetimeformat($details['atar_assign_target_date']),
-                        ]);
+                    ]);
 
                     $assignedUsers = $details['atar_assign_unit_id'] ?? null;
 
-                $officer_email = getUseremail([$details['atar_reporter_id'], $details['atar_assign_unit_id']]);
-                Mail::to($officer_email)->queue(new AtarCaAssignEmail($details));
-             }
+                    $officer_email = getUseremail([$details['atar_reporter_id'], $details['atar_assign_unit_id']]);
+                    Mail::to($officer_email)->queue(new AtarCaAssignEmail($details));
+                }
 
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
@@ -530,9 +534,9 @@ public function view(Request $request)
 
 
 
-             $employeeId = $this->getHiraVerifier($details['atar_company_id']);
+            $employeeId = $this->getHiraVerifier($details['atar_company_id']);
 
-             $assignedUsers = is_array($employeeId)
+            $assignedUsers = is_array($employeeId)
                 ? implode(',', array_filter(array_map('strval', $employeeId)))
                 : (string) $employeeId;
 
@@ -542,7 +546,7 @@ public function view(Request $request)
 
             // Notification
             $message = __('hira.approved_waiting_verifier');
-             $img = asset('assets/images/notifcation.png');
+            $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
                 'module_type' => 15,
@@ -550,16 +554,16 @@ public function view(Request $request)
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
                     'message' => __('hira.verifier_waiting_message', [
-                            'assigner' => getUsername($details['atar_hsse_id']),
-                            'assignee' => getUsername($details['atar_assign_unit_id']),
-                            'date' => Displaydatetimeformat($details['atar_assign_target_date']),
-                        ]),
+                        'assigner' => getUsername($details['atar_hsse_id']),
+                        'assignee' => getUsername($details['atar_assign_unit_id']),
+                        'date' => Displaydatetimeformat($details['atar_assign_target_date']),
+                    ]),
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
                 )),
                 'web_link' => admin_url('hira_atar/view/' . encryptId($notfid)),
-                'assigned_user' => $assignedUsers ,
+                'assigned_user' => $assignedUsers,
                 'updated_by' => Auth::id(),
                 'created_by' => Auth::id(),
             );
@@ -576,37 +580,37 @@ public function view(Request $request)
         }
     }
 
-      public function getHiraVerifier($company)
-        {
-            $Empautid = DB::table(MAS_EMP)
-                ->where('status', 2)
-                ->where('trash', 'NO')
-                ->where('company', $company)
-                ->where('user_role', 6)
-                ->get();
+    public function getHiraVerifier($company)
+    {
+        $Empautid = DB::table(MAS_EMP)
+            ->where('status', 2)
+            ->where('trash', 'NO')
+            ->where('company', $company)
+            ->where('user_role', 6)
+            ->get();
 
-            if (!$Empautid->isEmpty()) {
-                return $Empautid->pluck('user_id')->toArray();
-            }
-
-            return [];
+        if (!$Empautid->isEmpty()) {
+            return $Empautid->pluck('user_id')->toArray();
         }
 
-            public function getHiraReviewer($company)
-        {
-            $Empautid = DB::table(MAS_EMP)
-                ->where('status', 2)
-                ->where('trash', 'NO')
-                ->where('company', $company)
-                ->where('user_role', 15)
-                ->get();
+        return [];
+    }
 
-            if (!$Empautid->isEmpty()) {
-                return $Empautid->pluck('user_id')->toArray();
-            }
+    public function getHiraReviewer($company)
+    {
+        $Empautid = DB::table(MAS_EMP)
+            ->where('status', 2)
+            ->where('trash', 'NO')
+            ->where('company', $company)
+            ->where('user_role', 15)
+            ->get();
 
-            return [];
+        if (!$Empautid->isEmpty()) {
+            return $Empautid->pluck('user_id')->toArray();
         }
+
+        return [];
+    }
 
     public function saveApproveDetails(Request $request)
     {
@@ -649,7 +653,7 @@ public function view(Request $request)
                 ];
 
 
-             // Notification
+                // Notification
                 $approvaldata = $this->HiraApproval_log->find($ca_log_id);
                 $notfid = $id;
                 if ($details['atar_app_status'] == 3) {
@@ -657,7 +661,7 @@ public function view(Request $request)
                     // $reviewer = $this->getHiraReviewer($details['fk_company_id']);
                     $reviewer = $details['review_by'];
 
-                    $assignedUsers = array_unique(array_filter(array_merge((array) $details['atar_reporter_id'],(array) $reviewer)));
+                    $assignedUsers = array_unique(array_filter(array_merge((array) $details['atar_reporter_id'], (array) $reviewer)));
                     $message = __('hira.approved_hira_completed');
                 } else {
                     $assignedUsers = array($details['atar_assign_unit_id']);
@@ -666,9 +670,9 @@ public function view(Request $request)
                 $img = asset('assets/images/notifcation.png');
                 if ($details['atar_app_status'] == 3) {
                     $notificationMessage = __('hira.atar_approved_message', [
-                            'user' => getUsername($approvaldata->fk_uh_login_id),
-                            'date' => Displaydatetimeformat($approvaldata->created_at),
-                        ]);
+                        'user' => getUsername($approvaldata->fk_uh_login_id),
+                        'date' => Displaydatetimeformat($approvaldata->created_at),
+                    ]);
                 } else {
                     $notificationMessage = __('hira.atar_rejected_message', [
                         'user' => getUsername($approvaldata->fk_uh_login_id),
@@ -713,52 +717,52 @@ public function view(Request $request)
     public function Pdf(Request $request)
     {
         try {
-        $user = Auth::user();
-        $user_id = Auth::id();
-        $user_type = $user->role;
+            $user = Auth::user();
+            $user_id = Auth::id();
+            $user_type = $user->role;
 
-        $id = decryptId($request->atar_auto_id);
+            $id = decryptId($request->atar_auto_id);
 
-        $atarData = $this->Hira_atar_flow->find($id);
-        // dd($id);
+            $atarData = $this->Hira_atar_flow->find($id);
+            // dd($id);
 
-        $approvolData = $this->Hira_main_log->approvaldata($id);
-        $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
+            $approvolData = $this->Hira_main_log->approvaldata($id);
+            $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
 
-        $image = $this->Hira_atar_images->view($id);
-        $atarlogstatus = $this->HiraEscalation_log->selectOne($id);
-        $hiracastatus = $this->HiraAction_log->selectOne($id);
-        $actionimage = $this->Hira_atar_images->actionimg($id);
-        $gethiraApproval = $this->HiraApproval_log->actionviewdata($id);
-        $gethirafinalApproval = $this->HiraApproval_log->finalactionviewdata($id);
+            $image = $this->Hira_atar_images->view($id);
+            $atarlogstatus = $this->HiraEscalation_log->selectOne($id);
+            $hiracastatus = $this->HiraAction_log->selectOne($id);
+            $actionimage = $this->Hira_atar_images->actionimg($id);
+            $gethiraApproval = $this->HiraApproval_log->actionviewdata($id);
+            $gethirafinalApproval = $this->HiraApproval_log->finalactionviewdata($id);
 
-        $hira_permission  = HIRA_PER;
+            $hira_permission  = HIRA_PER;
 
-        $employeeList = $this->employee
-            ->select('user_id', 'emp_name')
-            ->where('status', 2)
-            ->where('trash', 'NO')
-            ->get();
+            $employeeList = $this->employee
+                ->select('user_id', 'emp_name')
+                ->where('status', 2)
+                ->where('trash', 'NO')
+                ->get();
 
 
 
-        $data = array(
-             'pagetitle' => __('hira.hira_atar_details'),
-            'atarData' => $atarData,
-            'user_id' => $user_id,
-            'employeeList' => $employeeList,
-            'hira_permission' => $hira_permission,
-            'user_type' => $user_type,
-            'finalapprovaldata' => $finalapprovaldata,
-            'approvolData' => $approvolData,
-            'user' => $user,
-            'image' => $image,
-            'atarlogstatus' => $atarlogstatus,
-            'actionimage' => $actionimage,
-            'gethirafinalApproval' => $gethirafinalApproval,
-            'hiracastatus' => $hiracastatus,
-            'gethirafinalApproval' => $gethirafinalApproval,
-        );
+            $data = array(
+                'pagetitle' => __('hira.hira_atar_details'),
+                'atarData' => $atarData,
+                'user_id' => $user_id,
+                'employeeList' => $employeeList,
+                'hira_permission' => $hira_permission,
+                'user_type' => $user_type,
+                'finalapprovaldata' => $finalapprovaldata,
+                'approvolData' => $approvolData,
+                'user' => $user,
+                'image' => $image,
+                'atarlogstatus' => $atarlogstatus,
+                'actionimage' => $actionimage,
+                'gethirafinalApproval' => $gethirafinalApproval,
+                'hiracastatus' => $hiracastatus,
+                'gethirafinalApproval' => $gethirafinalApproval,
+            );
 
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -781,7 +785,7 @@ public function view(Request $request)
     }
 
 
-     public function task_overdue_status_update()
+    public function task_overdue_status_update()
     {
         try {
             $currentDate = todayDbdate();
@@ -817,7 +821,7 @@ public function view(Request $request)
 
                     $reviewer = $this->getHiraReviewer($taskDetails['atar_company_id']);
 
-                    $assignedUsers = array_unique(array_filter(array_merge((array) $taskDetails['atar_reporter_id'],(array) $reviewer)));
+                    $assignedUsers = array_unique(array_filter(array_merge((array) $taskDetails['atar_reporter_id'], (array) $reviewer)));
 
 
                     $officer_email = getUseremail($assignedUsers);
@@ -833,10 +837,10 @@ public function view(Request $request)
                         'mobile_notification' => json_encode([
                             'title' => $message,
                             'message' => __('hira.hira_atar_overdue_notification', [
-                                    'reporter' => getUsername($task['atar_reporter_id']),
-                                    'assignee' => getUsername($task['atar_assign_unit_id']),
-                                    'date' => Displaydatetimeformat($task['target_date']),
-                                ]),
+                                'reporter' => getUsername($task['atar_reporter_id']),
+                                'assignee' => getUsername($task['atar_assign_unit_id']),
+                                'date' => Displaydatetimeformat($task['target_date']),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -863,7 +867,7 @@ public function view(Request $request)
     }
 
 
-     public function getRiskMatrixColor(Request $request)
+    public function getRiskMatrixColor(Request $request)
     {
         $severity   = $request->seve_val;
         $likelihood = $request->likel_val;
@@ -879,7 +883,7 @@ public function view(Request $request)
             ->where('severity', $severity)
             ->where('likelihood', $likelihood)
             ->first();
-            // dd($request);
+        // dd($request);
 
         if ($risk) {
             return response()->json([

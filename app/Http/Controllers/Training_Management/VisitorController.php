@@ -473,7 +473,7 @@ class VisitorController extends Controller
 
             );
 
-          $property = [
+            $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
@@ -484,7 +484,7 @@ class VisitorController extends Controller
             $view = view('trng.visitor.pdf', $data);
             $html = $view->render();
             $mpdf->autoScriptToLang = true;
-$mpdf->autoLangToFont = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Visitor Induction.pdf";
             $mpdf->Output($filename, 'I');
@@ -524,7 +524,10 @@ $mpdf->autoLangToFont = true;
                 __('training.reported_date_time_short'),
                 __('common.status')
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -558,6 +561,9 @@ $mpdf->autoLangToFont = true;
                 $export[] =  Displaydateformat($data->vst_end_date);
                 $export[] =  Displaydatetimeformat($data->vst_report_datetime);
                 $export[] = strip_tags($status);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -595,7 +601,7 @@ $mpdf->autoLangToFont = true;
                 'content' => $allData,
                 'pagetitle' => __('training.pdf_visitor_induction'),
             );
-        $property = [
+            $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
@@ -608,7 +614,7 @@ $mpdf->autoLangToFont = true;
             $view = view('trng.visitor.import_pdf', $data);
             $html = $view->render();
             $mpdf->autoScriptToLang = true;
-$mpdf->autoLangToFont = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Visitor.pdf";
             $mpdf->Output($filename, 'D');
@@ -634,6 +640,10 @@ $mpdf->autoLangToFont = true;
                 __('training.allowed_not_allowed'),
                 __('common.remarks'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -648,6 +658,9 @@ $mpdf->autoLangToFont = true;
                 $export[] = getPpe($data->extra_ppe);
                 $export[] = $data->is_allowed == 1 ? __('training.allowed') : __('training.not_allowed');
                 $export[] =  $data->remarks;
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -681,7 +694,7 @@ $mpdf->autoLangToFont = true;
                 'content' => $allData,
                 'pagetitle' => __('training.pdf_visitor_title'),
             );
-           $property = [
+            $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
@@ -694,7 +707,7 @@ $mpdf->autoLangToFont = true;
             $view = view('trng.visitor.assignee_unique_import_pdf', $data);
             $html = $view->render();
             $mpdf->autoScriptToLang = true;
-$mpdf->autoLangToFont = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
@@ -818,6 +831,10 @@ $mpdf->autoLangToFont = true;
                 __('training.allowed_not_allowed'),
                 __('common.remarks'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
 
@@ -832,6 +849,9 @@ $mpdf->autoLangToFont = true;
                 $export[] = getPpe($data->extra_ppe);
                 $export[] = $data->is_allowed == 1 ? __('training.allowed') : __('training.not_allowed');
                 $export[] =  $data->remarks;
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -865,7 +885,7 @@ $mpdf->autoLangToFont = true;
                 'content' => $allData,
                 'pagetitle' => __('training.pdf_visitor_title'),
             );
-          $property = [
+            $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
@@ -878,7 +898,7 @@ $mpdf->autoLangToFont = true;
             $view = view('trng.visitor.assignee_import_pdf', $data);
             $html = $view->render();
             $mpdf->autoScriptToLang = true;
-$mpdf->autoLangToFont = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');

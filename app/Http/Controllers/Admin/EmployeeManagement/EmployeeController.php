@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Admin\EmployeeManagement;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -22,6 +24,7 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Admin\EmployeeManagement\EmployeeType;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EmployeeRegisterEmail;
+
 class EmployeeController extends Controller
 {
     private $company;
@@ -356,6 +359,10 @@ class EmployeeController extends Controller
                 __("common.status"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -371,6 +378,9 @@ class EmployeeController extends Controller
                 $export[] =  $data->designation_name;
                 $export[] =  $data->status == 1 ? __('common.pending') : ($data->status == 2 ? __('administration.activated') : ($data->status == 3 ? __('administration.deactivated') : __('common.unknown')));
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -466,22 +476,26 @@ class EmployeeController extends Controller
     }
     public function getDeptHead(Request $request)
     {
+        // dd('hi');
         $employeeList = $this->employee
             ->where('user_role', ROLE_DEPT_HEAD)
             ->where('department', $request->id)
             ->where('status', '2')
             ->where('trash', 'NO')
             ->get();
+        // dd($employeeList);
         return response()->json($employeeList);
     }
     public function getReviewer(Request $request)
     {
+        // dd('hi');
         $employeeList = $this->employee
             ->where('user_role', '15')
             ->where('company', decryptId($request->id))
             ->where('status', '2')
             ->where('trash', 'NO')
             ->get();
+        // dd($employeeList);
         return response()->json($employeeList);
     }
     public function employeeActivate(Request $request)
@@ -491,6 +505,7 @@ class EmployeeController extends Controller
             $this->employee->employeeActivate($id);
             $this->User->activatepassword($id);
             $employeedata = $this->User->where('emp_id', $id)->first();
+            // dd($employeedata);
             $details = [
                 'username' => $employeedata->username,
                 'emp_id' => $employeedata->emp_id,
@@ -499,6 +514,7 @@ class EmployeeController extends Controller
                 'password_text' => $employeedata->password_text,
             ];
             $Registration_email = getUsertableemail([$details['emp_id']]);
+            // dd($Registration_email);
             Mail::to($Registration_email[0])
                 ->queue(new EmployeeRegisterEmail($details));            // Mail::to($Registration_email)
             // ->queue((new EmployeeRegisterEmail($details))->onQueue('high'));

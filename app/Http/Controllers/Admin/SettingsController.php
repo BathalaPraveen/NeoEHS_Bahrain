@@ -1,9 +1,6 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
-
 use App;
-
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -12,25 +9,20 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\HomePageImages;
 use App\Models\Admin\LoginPageImages;
 use App\Models\Admin\TableConst;
-
 class SettingsController extends Controller
 {
     private $user;
     private $login_img;
     private $homepage_img;
     private $TableConst;
-
     public function __construct()
     {
         $this->user = new User();
         $this->login_img = new LoginPageImages();
         $this->homepage_img = new HomePageImages();
         $this->TableConst = new TableConst();
-
     }
-
     public function index(){
-
         $home_slider_image = $this->homepage_img->getAllImg();
         $login_slider_image = $this->login_img->getAllImg();
         $tfa =  $this->TableConst
@@ -40,9 +32,7 @@ class SettingsController extends Controller
             'home_slider_image' => $home_slider_image,
             'login_slider_image' => $login_slider_image,
             'tfa'=>$tfa
-
         ];
-
         return view('admin.settings.setting',$data);
     }
 public function updateTwoFactor(Request $request)
@@ -51,24 +41,19 @@ public function updateTwoFactor(Request $request)
         ->update([
             'value' => $request->two_factor
         ]);
-
     return back()->with('success','Two Factor Authentication updated successfully');
 }
     public function theme_change(Request $request)
     {
         $theme =  $request->theme;
-
         $user = Auth::user();
         $user->theme = $theme;
         $user->update();
-
         $response = [
             'success' => 'success',
         ];
-
         return response()->json($response);
     }
-
     public function settings(Request $request)
     {
         $constants = getConstants();
@@ -81,6 +66,4 @@ public function updateTwoFactor(Request $request)
         ];
         return view('admin.settings', $data);
     }
-
-
 }
