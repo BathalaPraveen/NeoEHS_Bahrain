@@ -522,7 +522,6 @@ class   LegalCompliance_Controller extends Controller
                 'format' => 'A4',
                 'default_font' => 'dejavusans',
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -530,8 +529,7 @@ class   LegalCompliance_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('legal_compliance.exportpdf', $data);
             $html = $view->render();
-            $mpdf->autoScriptToLang = true;
-            $mpdf->autoLangToFont = true;
+           
             $mpdf->WriteHTML($html);
             $filename = __('legal.legal_compliance_pdf_filename');
             $mpdf->Output($filename, 'D');
