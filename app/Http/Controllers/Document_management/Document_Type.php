@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Document_management;
-
 use App\Models\Document_management\Document_Type_Model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -12,7 +10,6 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Document_Type extends Controller
 {
     private $document_type;
@@ -43,7 +40,6 @@ class Document_Type extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -54,7 +50,6 @@ class Document_Type extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -133,7 +128,6 @@ class Document_Type extends Controller
             $this->document_type->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Document Type deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }

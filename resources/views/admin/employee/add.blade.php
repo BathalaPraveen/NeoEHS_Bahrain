@@ -1,7 +1,6 @@
 @extends('admin.layouts.layout')
-@section('title', 'Employee Add')
+@section('title', __('administration.employee_add'))
 @section('pageurl', admin_url('employee/list'))
-
 @section('content')
 @push('style')
 <style>
@@ -9,7 +8,6 @@
         content: ' *';
         color: red;
     }
-
     .mb-3 {
         margin-bottom: 1.5rem !important;
     }
@@ -25,33 +23,27 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-
-                        <li class="breadcrumb-item" aria-current="page">Employee Management</li>
-                        <li class="breadcrumb-item" aria-current="page">Employee</li>
-                        <li class="breadcrumb-item active" aria-current="page">Employee Add</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.emp_manag') }}</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('employee/list') }}">{{ __('administration.employee_list') }}</a> </li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('administration.employee_add') }}</li>
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
-                                        <h5 class="card-title">Employee Add</h5>
+                                        <h5 class="card-title">{{ __('administration.employee_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
-
                                         <x-button-back href="{{ admin_url('employee/list') }}"></x-button-back>
-
                                     </div>
                                 </div>
                             </div>
@@ -62,16 +54,15 @@
                                 <div class="row">
                                     <div>
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
-                                            <label for="" class="fw-bold p-2"
-                                                style="background-color:#262b66; color:white;"
-                                                id="card-header-box">Personal
-                                                Details</label>
+                                           <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{__('common.personal_details')}}</label>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.emp_id')
                                                             }}</label>
                                                     <input type="text" name="emp_id" id="emp_id"
-                                                        class="form-control" placeholder="Employee ID">
+                                                        class="form-control" placeholder="{{ __('common.emp_id') }}">
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
@@ -79,15 +70,15 @@
                                                     <label class="form-label require">{{ __('common.emp_name')
                                                             }}</label>
                                                     <input type="text" name="emp_name" id='emp_name'
-                                                        class="form-control" placeholder="Employee Name">
+                                                        class="form-control" placeholder="{{ __('common.emp_name') }}">
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Employee Type</label>
+                                                    <label class="form-label require">{{ __('administration.emp_type') }}</label>
                                                     <select name="employee_type" id="employee_type"
                                                         class=" form-control select2" style="width: 100%">
-                                                        <option value="">Employee Type</option>
+                                                        <option value="">{{ __('administration.select_emp_type') }}</option>
                                                         @foreach ($employeetype as $employee)
                                                         <option value="{{ encryptId($employee->id) }}">
                                                             {{ $employee->employee_type }}
@@ -98,13 +89,13 @@
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Gender</label>
+                                                    <label class="form-label require">{{ __('common.gender') }}</label>
                                                     <select name="gender" id="gender"
                                                         class="form-control select2" style="width: 100%;">
-                                                        <option value="">Select Gender</option>
-                                                        <option value="Male">Male</option>
-                                                        <option value="Female">Female</option>
-                                                        <option value="Other">Other </option>
+                                                        <option value="">{{ __('common.select_gender') }}</option>
+                                                        <option value="Male">{{ __('common.male') }}</option>
+                                                        <option value="Female">{{ __('common.female') }}</option>
+                                                        <option value="Other">{{ __('common.other') }} </option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -131,9 +122,9 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Past Experience</label>
+                                                    <label class="form-label require">{{ __('common.past_experience') }}</label>
                                                     <input type="text" id="experience" name="experience"
-                                                        class="form-control" placeholder="Enter Past Experience">
+                                                        class="form-control" placeholder="{{ __('common.past_experience') }}">
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
@@ -146,12 +137,12 @@
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Nationality</label>
+                                                    <label class="form-label require">{{ __('common.nationality') }}</label>
                                                     <select name="nationality" id="nationality"
                                                         class="form-control select2" style="width: 100%;">
-                                                        <option value="">Select Nationality</option>
-                                                        <option value="Indian">Indian</option>
-                                                        <option value="Other">Other </option>
+                                                        <option value="">{{ __('common.select_nationality') }}</option>
+                                                        <option value="Indian">{{ __('common.indian') }}</option>
+                                                        <option value="Other">{{ __('common.other') }} </option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -177,7 +168,6 @@
                                                     <select name="designation" id="designation"
                                                         class=" form-control select2" style="width: 100%">
                                                         <option value="">{{ __('common.select_des') }}</option>
-
                                                     </select>
                                                 </div>
                                             </div>
@@ -185,10 +175,9 @@
                                     </div>
                                     <div>
                                         <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
-                                            <label for="" class="fw-bold p-2"
-                                                style="background-color:#262b66; color:white;"
-                                                id="card-header-box">Location
-                                                Details</label>
+                                          <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{__('common.loc_details')}}</label>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('common.company_name')
@@ -211,7 +200,6 @@
                                                     <select name="location_id" id="location_id"
                                                         class=" form-control select2" style="width: 100%">
                                                         <option value="">{{ __('common.select_loc') }}</option>
-
                                                     </select>
                                                 </div>
                                             </div>
@@ -253,13 +241,11 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="row card-bottom d-flex">
-                                    <div class="col-12 mt-2 mb-3 text-end">
+                                    <div class="col-12 mt-2 mb-3 text-center">
                                         <hr>
-                                     
-                                        <x-button-submit></x-button-submit>
                                         <x-button-reset class=""></x-button-reset>
+                                        <x-button-submit></x-button-submit>
                                     </div>
                                 </div>
                         </div>
@@ -273,9 +259,7 @@
 <!--end row-->
 </div>
 </div>
-
 @stop
-
 @push('script')
 <script type="text/javascript" nonce="projectcab">
     $.validator.addMethod(
@@ -291,14 +275,12 @@
         },
         "Invalid format"
     );
-
     $(document).ready(function() {
         $('#resetform').on('click', function(e) {
             e.preventDefault();
             location.reload();
         });
     });
-
     $(document).on('change', '#role', function() {
         var roleId = $(this).val();
         if (roleId) {
@@ -307,7 +289,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#designation').empty().append('<option value="">Select Designation Name</option>');
+                    $('#designation').empty().append('<option value="">{{ __('common.select_des') }}</option>');
                     $.each(data, function(key, value) {
                         $('#designation').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -315,15 +297,14 @@
                     $('#designation').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching designations. Please try again.');
+                    alert(__('common.er_fet_desig'));
                 }
             });
         } else {
-            $('#designation').empty().append('<option value="">Select Designation Name</option>');
+            $('#designation').empty().append('<option value="">{{ __('common.select_des') }}</option>');
             $('#designation').trigger('change.');
         }
     });
-
     $(document).on('change', '#company_id', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -332,7 +313,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#location_id').empty().append('<option value="">Select Location</option>');
+                    $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                     $.each(data, function(key, value) {
                         $('#location_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -340,11 +321,11 @@
                     $('#location_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert(__('common.er_fet_loc'));
                 }
             });
         } else {
-            $('#location_id').empty().append('<option value="">Select Location</option>');
+            $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
             $('#location_id').trigger('change.');
         }
     });
@@ -356,7 +337,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                    $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     $.each(data, function(key, value) {
                         $('#unit_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -364,11 +345,11 @@
                     $('#unit_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert(__('common.er_fet_unit'));
                 }
             });
         } else {
-            $('#unit_id').empty().append('<option value="">Select Unit</option>');
+            $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
             $('#unit_id').trigger('change.');
         }
     });
@@ -380,7 +361,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#department_name').empty().append('<option value="">Select Department</option>');
+                    $('#department_name').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     $.each(data, function(key, value) {
                         $('#department_name').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -388,18 +369,17 @@
                     $('#department_name').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
+                    alert(__('common.er_fet_dep'));
                 }
             });
         } else {
-            $('#department_name').empty().append('<option value="">Select Department</option>');
+            $('#department_name').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
             $('#department_name').trigger('change.');
         }
     });
     $('#email, #emp_id').on('keyup change', function() {
         $(this).removeData('previousValue');
     });
-
     $(function() {
         var today = new Date().toISOString().split('T')[0];
         $('#joining_date').attr('min');
@@ -421,10 +401,8 @@
                                 return $('#emp_id').val();
                             },
                             _token: '{{ csrf_token() }}'
-
                         }
                     }
-
                 },
                 employee_type: {
                     required: true,
@@ -433,7 +411,9 @@
                     required: true,
                     minlength: 3,
                     maxlength: 100,
-                    pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    },
                 },
                 email: {
                     required: true,
@@ -447,7 +427,6 @@
                             },
                             _token: '{{ csrf_token() }}'
                         }
-
                     }
                 },
                 dob: {
@@ -494,67 +473,66 @@
             },
             messages: {
                 emp_id: {
-                    required: "{{ __('Employee Id is Required') }}",
-                    minlength: "{{ __('common.validate_min_length') }}",
-                    maxlength: "Maximum Characters should not exceed 100",
-                    pattern: "Not alphanumeric characters.",
-                    remote: "{{ __('Employee Id should be unique') }}"
+                    required: "{{ __('administration.emp_id_req') }}",
+                    minlength: "{{ __('common.minchar') }}",
+                    maxlength: "{{ __('common.maxchar') }}",
+                    pattern: "{{ __('administration.not_alphanumeric_char') }}",
+                    remote: "{{ __('administration.emp_id_uniq') }}"
                 },
                 employee_type: {
-                    required: "{{ __('Employee Type is Required') }}",
+                    required: "{{ __('administration.select_emp_type') }}",
                 },
                 emp_name: {
-                    required: "{{ __('Employee Name is Required') }}",
-                    minlength: "{{ __('common.validate_min_length') }}",
-                    maxlength: "Maximum Characters should not exceed 100",
-                    pattern: "The first three characters must be alphanumeric.",
+                    required: "{{ __('common.emp_name_req') }}",
+                    minlength:"{{ __('common.minchar') }}",
+                    maxlength: "{{ __('common.maxchar') }}",
                 },
                 email: {
-                    required: "{{ __('Email is Required') }}",
-                    email: "Please enter a valid email address.",
-                    minlength: "{{ __('common.validate_min_length') }}",
-                    remote: "{{ __('Email should be unique') }}"
+                    required: "{{ __('administration.email_req') }}",
+                    email: "{{ __('administration.valid_email') }}",
+                    minlength: "{{ __('common.minchar') }}",
+                    remote: "{{ __('administration.email_uniq') }}"
                 },
                 gender: {
-                    required: "{{ __('Select Gender') }}",
+                    required: "{{ __('common.select_gender') }}",
                 },
                 dob: {
-                    required: "{{ __('Date Of Birth is Required') }}",
+                    required: "{{ __('administration.dob_req') }}",
                 },
                 joining_date: {
-                    required: "{{ __('Date Of Joining is Required') }}",
+                    required: "{{ __('administration.doj_req') }}",
                 },
                 experience: {
-                    required: "{{ __('Experience is Required') }}",
-                    pattern: "Experience must a number",
+                    required: "{{ __('administration.experience_req') }}",
+                    pattern: "{{ __('administration.experience_must_num') }}",
                 },
                 phone_number: {
-                    required: "{{ __('Phone Number is Required') }}",
-                    pattern: "{{ __('Phone Number must be exactly 10 digits') }}",
+                    required: "{{ __('common.ph_num_req') }}",
+                    pattern: "{{ __('common.ph_num_digits') }}",
                 },
                 nationality: {
-                    required: "{{ __('Select Nationality') }}",
+                    required: "{{ __('common.select_nationality') }}",
                 },
                 role: {
-                    required: "{{ __('Select Role') }}",
+                    required: "{{ __('common.select_role') }}",
                 },
                 designation: {
-                    required: "{{ __('Select Designation') }}",
+                    required: "{{ __('common.select_des') }}",
                 },
                 company_id: {
-                    required: "{{ __('Select Company') }}",
+                    required: "{{ __('common.select_comp') }}",
                 },
                 project_id: {
-                    required: "{{ __('Select Project') }}",
+                    required: "{{ __('common.select_proj') }}",
                 },
                 location_id: {
-                    required: "{{ __('Select Location') }}",
+                    required: "{{ __('common.select_loc') }}",
                 },
                 unit_id: {
-                    required: "{{ __('Select Unit') }}",
+                    required: "{{ __('common.select_unit') }}",
                 },
                 department_name: {
-                    required: "{{ __('Select Department') }}",
+                    required: "{{ __('common.select_dept') }}",
                 },
             },
             errorElement: 'span',

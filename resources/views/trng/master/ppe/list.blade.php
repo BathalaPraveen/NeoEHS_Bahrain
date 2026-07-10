@@ -1,15 +1,12 @@
 @extends('admin.layouts.layout')
-@section('title', 'PPE List')
+@section('title', __('training.ppe_list'))
 @section('pageurl', admin_url('trng/ppe/list'))
 @section('content')
-
-
 <style>
     .custom-add-btn {
         background-color: #4b65fb;
         color: #ffffff;
     }
-
     .custom-add-btn:hover {
         background-color: #9ea3ea !important;
         color: #ffffff;
@@ -17,7 +14,6 @@
 </style>
       <div class="main-content app-content">
         <div class="container-fluid">
-
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -25,22 +21,21 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Visitor Induction</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">PPE List</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.visitor_induction') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('training.ppe_list') }}</li>
                         </ol>
                     </nav>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">PPE List</h5>
+                                    <h5 class="card-title">{{ __('training.ppe_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                    <button class=" add popupwindow btn custom-add-btn" data-bs-toggle="modal"
@@ -49,15 +44,13 @@
                             </div>
                         </div>
                         <div class="card-body">
-                         
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>PPE</th>
+                                            <th>{{ __('training.ppe') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -70,12 +63,11 @@
             </div>
         </div>
     </div>
-
       <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add PPE</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('training.add_ppe') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -84,9 +76,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">PPE</label>
+                                <label class="form-label require">{{ __('training.ppe') }}</label>
                                 <input type="text" name="ppe" id="ppe" class="form-control"
-                                    placeholder="Enter PPE">
+                                    placeholder="{{ __('training.enter_ppe') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -102,7 +94,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit PPE</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('training.edit_ppe') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -111,7 +103,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">PPE</label>
+                            <label class="form-label require">{{ __('training.ppe') }}</label>
                             <input type="text" name="ppe" id="editppe" class="form-control" required>
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -122,7 +114,6 @@
             </div>
         </div>
     </div>
-
     @stop
     @push('script')
     <script type="text/javascript" nonce="projectcab">
@@ -154,7 +145,6 @@
                         bottom2Start: 'info',
                         bottom2End: 'paging'
                     },
-
                     ajax: {
                         url: "{{ admin_url('trng/ppe/list') }}",
                         type: 'POST',
@@ -162,7 +152,6 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
                                 .attr('content')
                         },
-                       
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -173,7 +162,6 @@
                             data: 'ppe',
                             name: 'ppe'
                         },
-                       
                         {
                             data: 'created_at',
                             name: 'created_at'
@@ -207,14 +195,11 @@
                                     text: '{{ __('common.pdf') }}',
                                     action: function(e, dt, button, config) {
                                         var searchValue = $('#datatable-list_filter input').val();
-                                       
-
                                         $(".dt-button").removeClass('processing');
                                         $('body').click();
                                         window.location.href =
                                             "{{ admin_url('trng/ppe/pdf') }}" +
                                             '?search=' + searchValue ;
-                                            
                                     }
                                 },
                                 {
@@ -231,18 +216,15 @@
                                         window.location.href =
                                             "{{ admin_url('trng/ppe/excel') }}" +
                                             '?search=' + searchValue;
-                                            
                                     }
                                 },
                             ]
                         },
-
                         {
                             "extend": 'pageLength',
                             "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                         }
                     ],
-
                 });
                 table.on('length.dt', function(e, settings, len) {
                     var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
@@ -259,22 +241,18 @@
                         table.draw();
                     }, 150);
                 });
-
          $(document).on('click', '.recordDelete', function () {
             var id = $(this).data('id');
             var login_id = $(this).data('login_id');
-
             Swal.fire({
-                title: "Are you sure?",
-                text: "You want to delete",
+                title: "{{ __('common.are_you_sure') }}",
+                text: "{{ __('common.swal_delete_confirm_text') ?? 'You want to delete' }}",
                 icon: "warning",
                 showCancelButton: true,
-                confirmButtonText: "Delete",
-                cancelButtonText: "No"
+                confirmButtonText: "{{ __('common.delete') }}",
+                cancelButtonText: "{{ __('common.no') }}"
             }).then((result) => {
-
                 if (result.isConfirmed) {
-
                     $.ajax({
                         url: "{{ admin_url('trng/ppe/delete') }}",
                         type: 'POST',
@@ -285,25 +263,21 @@
                             id: id,
                             login_id: login_id
                         },
-
                         success: function (response) {
-
                             Swal.fire({
-                                title: "Success",
-                                text: response.msg || "PPE has been deleted successfully",
+                                title: "{{ __('training.swal_delete_success_title') }}",
+                                text: response.msg || "{{ __('training.ppe_deleted_success') }}",
                                 icon: "success",
-                                confirmButtonText: "OK",
+                                confirmButtonText: "{{ __('common.ok') }}",
                                 allowOutsideClick: false,
                                 allowEscapeKey: false
                             });
-
                             table.draw();
                         },
-
                         error: function (xhr) {
                             Swal.fire(
-                                "Error",
-                                xhr.responseJSON?.msg || "Something went wrong",
+                                "{{ __('common.error') }}",
+                                xhr.responseJSON?.msg || "{{ __('common.something_went_wrong') }}",
                                 "error"
                             );
                         }
@@ -311,15 +285,8 @@
                 }
             });
         });
-
-                  
-       
       });
-
-            
         $(document).ready(function() {
-
-
             function validateForms(formId) {
                             $.validator.addMethod(
                     "pattern",
@@ -329,7 +296,7 @@
                         }
                         return regex.test(value);
                     },
-                    "Invalid format"
+                    "{{ __('common.first_three_char') }}"
                 );
                 $(formId).validate({
                     rules: {
@@ -352,19 +319,17 @@
                                     return $('#edit_id').val();
                                 },
                                 _token: '{{ csrf_token() }}'
-
                             }
                         }
                         },
                     },
                     messages: {
                         ppe: {
-                            required: "PPE is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "PPE  already exists"
-
+                            required: "{{ __('training.val_ppe_required') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('training.val_ppe_exists') }}"
                         },
                     },
                     errorElement: 'span',
@@ -386,7 +351,6 @@
             validateForms("#ppeadd");
             validateForms("#ppeedit");
         });
-
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({
@@ -400,11 +364,11 @@
                         $("#editppe").val(response.data.ppe);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('training.err_fetch_record') }}");
                 }
             });
         });

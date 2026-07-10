@@ -1,24 +1,11 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Observation')
+@section('title', __('observation.view_bbs'))
 @section('pageurl', admin_url('observation/view'))
 
 @section('content')
 
 @push('style')
 <style>
-    .container-bg {
-        background-color: #c8dcf0;
-        padding: 12px 15px;
-        border-radius: 5px;
-        margin-bottom: 20px;
-        border-left: 4px solid #203669;
-    }
-
-    .container-bg h5 {
-        margin: 0;
-        color: #203669;
-        font-weight: 600;
-    }
 
     .view-data-card {
         border: 1px solid #dee2e6;
@@ -135,8 +122,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Observation Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">View Observation </li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('observation.bbs') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('observation.view_bbs') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -150,7 +137,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">View Observation </h5>
+                                        <h5 class="card-title">{{ __('observation.view_bbs') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('observation/list') }}"></x-button-back>
@@ -190,70 +177,70 @@
 
                                 <!-- Basic Details Section -->
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Basic Details</h5>
+                                    <div class="container-bg" >
+                                        <h5 style="color:#fff;">{{ __('observation.bbs_basic_details') }}</h5>
                                     </div>
                                     <div class="row g-3">
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Observation ID</label>
+                                            <label class="form-label">{{ __('observation.obs_id') }}</label>
                                             <div class="view-data">{{ $observationData->obs_id }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reporter Name</label>
+                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
                                             <div class="view-data">{{ getUsername($observationData->obs_reporter_id) }}</div>
                                             <input type="hidden" id="supperviser_reporter_id" name="supperviser_reporter_id" value="{{  Auth::user()->id }}">
                                             <input type="hidden" id="supperviser_role_id" name="supperviser_role_id" value="{{  Auth::user()->role }}">
                                             <input type="hidden" id="supperviser_desig_id" name="supperviser_desig_id" value="{{  Auth::user()->designation_id }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reporter's Designation</label>
+                                            <label class="form-label">{{ __('common.reporter_dis') }}</label>
                                             <div class="view-data">{{ getUserdesignation($observationData->obs_reporter_desg_id) }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Reported Date and Time</label>
+                                            <label class="form-label">{{ __('observation.reported_datetime') }}</label>
                                             <div class="view-data">{{ Displaydatetimeformat($observationData->obs_report_datetime) }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Company Name</label>
+                                            <label class="form-label">{{ __('common.company_name') }}</label>
                                             <div class="view-data">{{ getCompanyname(isset($observationData->obs_comp_id) ? $observationData->obs_comp_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Location</label>
+                                            <label class="form-label">{{ __('common.loc_name') }}</label>
                                             <div class="view-data">{{ getLocationname(isset($observationData->obs_area_id) ? $observationData->obs_area_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Unit Name</label>
+                                            <label class="form-label">{{ __('common.unit_name') }}</label>
                                             <div class="view-data">{{ getUnitname(isset($observationData->obs_building_id) ? $observationData->obs_building_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Department</label>
+                                            <label class="form-label">{{ __('common.dept_name') }}</label>
                                             <div class="view-data">{{ getDepartment(isset($observationData->obs_dept_id) ? $observationData->obs_dept_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Project</label>
+                                            <label class="form-label">{{ __('common.project_name') }}</label>
                                             <div class="view-data">{{ getProjectname(isset($observationData->obs_project_id) ? $observationData->obs_project_id : '-') }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Observation Type</label>
+                                            <label class="form-label">{{ __('observation.obs_type') }}</label>
                                             <div class="view-data">{{ $observationtype }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Date of Observation</label>
+                                            <label class="form-label">{{ __('observation.date_of_bbs') }}</label>
                                             <div class="view-data">{{ $observationData->obs_date ? Displaydateformat($observationData->obs_date) : '' }}</div>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Risk Rating</label>
+                                            <label class="form-label">{{ __('observation.risk_rating') }}</label>
                                             <div class="view-data">{{ $risk_rating }}</div>
                                         </div>
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label">Observation Description</label>
+                                            <label class="form-label">{{ __('observation.obs_desc') }}</label>
                                             <div class="view-data" style="min-height: 100px;">{!! $observationData->obs_desc !!}</div>
                                         </div>
                                     </div>
 
                                     @if ($image->isNotEmpty())
                                     <div class="mt-4">
-                                        <label class="form-label">Upload</label>
+                                        <label class="form-label">{{ __('observation.uploaded_files') }}</label>
                                         <div class="image-gallery">
                                             @foreach ($image as $images)
                                             <div class="image-thumbnail">
@@ -264,7 +251,7 @@
                                                 @endphp
                                                 @if (in_array($extension, ['jpg','jpeg','png','gif','webp']))
                                                 <a data-fancybox="gallery" href="{{ $fileFullpath }}">
-                                                    <img src="{{ $fileFullpath }}" alt="Observation Image" />
+                                                    <img src="{{ $fileFullpath }}" alt="BBS Image" />
                                                 </a>
                                                 {{-- PDF --}}
                                                 @elseif ($extension === 'pdf')
@@ -298,42 +285,42 @@
                                 @if ($obslogstatus->isNotEmpty())
 
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Assign / Re-Assign Log Details</h5>
+                                    <div class="container-bg">
+                                        <h5 style="color:#fff;">{{ __('observation.assign_log_details') }}</h5>
                                     </div>
                                     <div class="log-section">
                                         <div class="container-bg" style="background-color: #ffc107; border-left-color: #ff9800;">
-                                            <h5>Assign Details</h5>
+                                            <h5>{{ __('observation.assign_details') }}</h5>
                                         </div>
                                         @foreach ($obslogstatus as $obslog)
 
                                         <div class="row g-3">
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assigned By</label>
+                                                <label class="form-label">{{ __('observation.assigned_by') }}</label>
                                                 <div class="view-data">{{ getUsername($obslog->fk_obs_supervisor_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assigned Person's Role</label>
+                                                <label class="form-label">{{ __('observation.assigned_persons_role') }}</label>
                                                 <div class="view-data">{{ getRoleName($obslog->fk_obs_supervisor_role_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assigned Person's Designation</label>
+                                                <label class="form-label">{{ __('observation.assigned_persons_designation') }}</label>
                                                 <div class="view-data">{{ getUserdesignation($obslog->fk_obs_supervisor_des_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assigned Date & Time</label>
+                                                <label class="form-label">{{ __('observation.assigned_date_time') }}</label>
                                                 <div class="view-data">{{ Displaydatetimeformat($obslog->created_at) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assign To</label>
+                                                <label class="form-label">{{ __('common.assign_to') }}</label>
                                                 <div class="view-data">{{ getEmployeename($obslog->fk_new_assigner_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Target Date for CA</label>
+                                                <label class="form-label">{{ __('observation.target_date_ca') }}</label>
                                                 <div class="view-data">{{ Displaydateformat($obslog->fk_obs_new_target_date) }}</div>
                                             </div>
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Reason for Assign</label>
+                                                <label class="form-label">{{ __('observation.reason_for_assign') }}</label>
                                                 <div class="view-data">{!! $obslog->fk_obs_supervisor_desc !!}</div>
                                             </div>
                                         </div>
@@ -346,34 +333,34 @@
                                 <!-- Action Taken Log Details Section -->
                                 @if ($obscastatus->isNotEmpty() && ($observationData->obs_app_status >= 5 || $observationData->obs_app_status == 3 || $observationData->obs_app_status == 8))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Action Taken Log Details</h5>
+                                    <div class="container-bg" >
+                                        <h5 style="color:#fff;">{{ __('observation.action_taken_log_details') }}</h5>
                                     </div>
                                     @foreach ($obscastatus as $status)
                                     <div class="log-section">
                                         <div class="row g-3">
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assigned To</label>
+                                                <label class="form-label">{{ __('common.assign_to') }}</label>
                                                 <div class="view-data">{{ getUsername($status->fk_obs_assigner_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assignee Role</label>
+                                                <label class="form-label">{{ __('observation.assignee_role') }}</label>
                                                 <div class="view-data">{{ getRoleName($status->fk_obs_assigner_role_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Assignee Designation</label>
+                                                <label class="form-label">{{ __('observation.assignee_designation') }}</label>
                                                 <div class="view-data">{{ getUserdesignation($status->fk_obs_assigner_des_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Submitted Date</label>
+                                                <label class="form-label">{{ __('observation.submitted_date') }}</label>
                                                 <div class="view-data">{{ Displaydateformat($status->fk_obs_ca_datetime) }}</div>
                                             </div>
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Description entered by Assignee</label>
+                                                <label class="form-label">{{ __('observation.desc_by_assignee') }}</label>
                                                 <div class="view-data">{{ $status->fk_obs_ca_desc }}</div>
                                             </div>
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Uploads</label>
+                                                <label class="form-label">{{ __('observation.uploaded_files') }}</label>
                                                 @php
                                                 $filteredImages = $actionimage->where('fk_ca_log_id', $status->ca_log_id);
                                                 @endphp
@@ -416,7 +403,7 @@
                                                     @endforeach
                                                 </div>
                                                 @else
-                                                <div class="view-data">No images uploaded.</div>
+                                                <div class="view-data">{{ __('common.nodata') }}</div>
                                                 @endif
                                             </div>
                                         </div>
@@ -429,14 +416,14 @@
                                 <!-- EPC E&S Manager Approval Log Details -->
                                 @if ($getObsApproval->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Verifier Approval Log Details</h5>
+                                    <div class="container-bg" >
+                                        <h5 style="color:#fff;">{{ __('observation.verifier_approval_log') }}</h5>
                                     </div>
                                     @foreach ($getObsApproval as $approval)
                                     <div class="log-section">
                                         <div class="row g-3">
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Status</label>
+                                                <label class="form-label">{{ __('common.status') }}</label>
                                                 <div class="view-data">
                                                     @if ($approval->approval_type_id == 1)
                                                     <span class="badge bg-success">Approved</span>
@@ -446,26 +433,26 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected Date & Time</label>
+                                                <label class="form-label">{{ __('observation.appr_rej_date_time') }}</label>
                                                 <div class="view-data">{{ Displaydatetimeformat($approval->approver_report_dt) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected By</label>
+                                                <label class="form-label">{{ __('observation.approved_rejected_by') }}</label>
                                                 <div class="view-data">{{ getUsername($approval->approver_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">CA Completed By</label>
+                                                <label class="form-label">{{ __('observation.ca_completed_by') }}</label>
                                                 <div class="view-data">{{ getUsername($approval->fk_assigner_login_id) }}</div>
                                             </div>
                                             @if ($approval->approval_type_id == 2)
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Rejected for Reason</label>
+                                                <label class="form-label">{{ __('observation.rejected_for_reason') }}</label>
                                                 <div class="view-data">{{ $approval->fk_approver_rej_desc }}</div>
                                             </div>
                                             @endif
                                             @if ($approval->approval_type_id == 1)
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Approved Reason</label>
+                                                <label class="form-label">{{ __('observation.approved_reason') }}</label>
                                                 <div class="view-data">{{ $approval->fk_approver_app_desc }}</div>
                                             </div>
                                             @endif
@@ -481,9 +468,8 @@
                                 in_array((int) $user_type, $obsPermission['view_supadmin'])) &&
                                 ($observationData->obs_app_status == 1 || $observationData->obs_app_status == 8))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Status Details
-                                        </h5>
+                                    <div class="container-bg" >
+                                        <h5 style="color:#fff;">{{ __('common.status') }}</h5>
                                     </div>
                                     <div class="row g-3">
                                         <!-- Hidden status field -->
@@ -517,7 +503,7 @@
                                         </div>
 
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Risk Rating</label>
+                                            <label class="form-label require">{{ __('observation.risk_rating') }}</label>
                                             <select name="obs_risk_id" id="obs_risk_id" class="form-control select2" style="width: 100%">
                                                 <option value="">Select Risk</option>
                                                 @foreach ($risk_ratingdropdown as $id => $risk_level)
@@ -527,7 +513,7 @@
                                             <span class="text-danger cont_company_error" style="font-size: 12px;"></span>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label require">Assignee</label>
+                                            <label class="form-label require">{{ __('observation.assignee_name') }}</label>
                                             <select name="obs_assigner_id" id="obs_assigner_id" class="form-control select2" style="width: 100%">
                                                 <option value="">Select Assignee</option>
                                                 @foreach ($employeeList as $employee)
@@ -538,12 +524,12 @@
                                             <span class="text-danger cont_company_error" style="font-size: 12px;"></span>
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Target Date</label>
+                                            <label class="form-label">{{ __('common.target_date') }}</label>
                                             <input type="text" id="obs_assigner_target_date" name="obs_assigner_target_date" disabled class="form-control datepicker">
                                             <input type="hidden" name="obs_assigner_target_date" id="obs_assigner_target_date_hidden">
                                         </div>
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label require">Remarks</label>
+                                            <label class="form-label require">{{ __('common.remarks') }}</label>
                                             <textarea id="assigner_desc" class="form-control" name='assigner_desc' rows="4" cols="4"></textarea>
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
@@ -557,22 +543,22 @@
                                 in_array((int) $user_type, $obsPermission['view_supadmin']) || ($observationData->obs_assigner_id == $user_id)) &&
                                 ($observationData->obs_app_status == 4 || $observationData->obs_app_status == 7))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Action Taken</h5>
+                                    <div class="container-bg" >
+                                        <h5 style="color:#fff;">{{ __('observation.action_taken_log_details') }}</h5>
                                     </div>
                                     <div class="row g-3">
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label require">Description</label>
-                                            <textarea id="obs_assigner_desc" class="form-control" placeholder="Enter Description" name='obs_assigner_desc' rows="4" cols="4"></textarea>
+                                            <label class="form-label require">{{ __('common.description') }}</label>
+                                            <textarea id="obs_assigner_desc" class="form-control" placeholder="{{ __('common.description') }}" name='obs_assigner_desc' rows="4" cols="4"></textarea>
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
                                         <div class="col-md-12 mt-2">
-                                            <span class="btn btn-xs btn-success float-end addMorcerti"><i class="fa fa-plus-square"></i> Add More Images</span>
+                                            <span class="btn btn-xs btn-success float-end addMorcerti"><i class="fa fa-plus-square"></i> {{ __('common.add_more') }}</span>
                                         </div>
                                         <div class="col-md-12 competency-details">
                                             <div class="row">
                                                 <div class="col-md-4 mt-2">
-                                                    <label class="mb-2 require">Image Upload</label>
+                                                    <label class="mb-2 require">{{ __('observation.image_upload') }}</label>
                                                     <div class="form-group form-input">
                                                         <div class="fileinput fileinput-new" data-provides="fileinput">
                                                             <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -580,14 +566,14 @@
                                                             </div>
                                                             <div style="margin-right: 5px;">
                                                                 <span class="btn-file" style="display: inline-block;">
-                                                                    <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                                                    <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                    <span class="btn btn-sm btn-primary fileinput-new">{{ __('observation.upload_attachment') }}</span>
+                                                                    <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change') }}</span>
                                                                     <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf">
                                                                 </span>
                                                             </div>
                                                         </div>
                                                         <p class="mini-txt">
-                                                            Accepts only PDF, JPG, JPEG, PNG files
+                                                            {{ __('observation.allowed_image_files') }}
                                                         </p>
                                                         <span class="error fileuploaderror"></span>
                                                     </div>
@@ -600,14 +586,14 @@
 
                                 @if (in_array($observationData->obs_app_status, [3, 9, 10]) && $getObsfinalApproval->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Approver - Approval Log Details</h5>
+                                    <div class="container-bg" >
+                                        <h5 style="color:#fff;">{{ __('observation.approver_approval_log') }}</h5>
                                     </div>
                                     @foreach ($getObsfinalApproval as $finalapproval)
                                     <div class="log-section">
                                         <div class="row g-3">
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Status</label>
+                                                <label class="form-label">{{ __('common.status') }}</label>
                                                 <div class="view-data">
                                                     @if ($finalapproval->approval_type_id == 3)
                                                     <span class="badge bg-success">Approved</span>
@@ -617,26 +603,26 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected Date & Time</label>
+                                                <label class="form-label">{{ __('observation.appr_rej_date_time') }}</label>
                                                 <div class="view-data">{{ Displaydatetimeformat($finalapproval->approver_report_dt) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">Approved/Rejected By</label>
+                                                <label class="form-label">{{ __('observation.approved_rejected_by') }}</label>
                                                 <div class="view-data">{{ getUsername($finalapproval->approver_login_id) }}</div>
                                             </div>
                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">CA Completed By</label>
+                                                <label class="form-label">{{ __('observation.ca_completed_by') }}</label>
                                                 <div class="view-data">{{ getUsername($finalapproval->fk_assigner_login_id) }}</div>
                                             </div>
                                             @if ($finalapproval->approval_type_id == 4)
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Rejected for Reason</label>
+                                                <label class="form-label">{{ __('observation.rejected_for_reason') }}</label>
                                                 <div class="view-data">{{ $finalapproval->fk_approver_rej_desc }}</div>
                                             </div>
                                             @endif
                                             @if ($finalapproval->approval_type_id == 3)
                                             <div class="col-md-12 form-input">
-                                                <label class="form-label">Approved Reason</label>
+                                                <label class="form-label">{{ __('observation.approved_reason') }}</label>
                                                 <div class="view-data">{{ $finalapproval->fk_approver_app_desc }}</div>
                                             </div>
                                             @endif
@@ -651,28 +637,28 @@
                                 in_array((int) $user_type, $obsPermission['approve']))
                                 && ($observationData->obs_app_status == 9))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Approver - Approve Details</h5>
+                                    <div class="container-bg" >
+                                        <h5 style="color:#fff;">{{ __('observation.approver_approval_log') }}</h5>
                                     </div>
 
                                     <div class="row g-3">
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Name</label>
+                                            <label class="form-label">{{ __('common.name') }}</label>
                                             <input type="text" readonly name="so_name" id='so_name' class="form-control" value="{{ getUsername(Auth::user()->id) }}">
                                             <input type="hidden" id="fk_obs_so_login_id" name="fk_obs_so_login_id" value="{{ Auth::user()->id; }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Designation</label>
+                                            <label class="form-label">{{ __('common.des_name') }}</label>
                                             <input type="text" readonly name="so_desg_name" id='obs_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Date and Time</label>
+                                            <label class="form-label">{{ __('common.date_time') }}</label>
                                             <input type="text" id="fk_obs_so_datetime" name="fk_obs_so_datetime" value="{{ Displaydatetimeformat(now()) }}" disabled class="form-control datepicker">
                                             <input type="hidden" name="fk_obs_so_datetime" value="{{ Displaydatetimeformat(now()) }}" />
                                             <input type="hidden" id="fk_obs_so_role_id" name="fk_obs_so_role_id" value="{{ Auth::user()->role }}">
                                         </div>
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label require">Reason</label>
+                                            <label class="form-label require">{{ __('common.remarks') }}</label>
                                             <textarea id="obs_hsse_type_id" class="form-control" name='obs_hsse_type_id' rows="4" cols="4"></textarea>
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
@@ -686,8 +672,8 @@
 
                                     <div class="btn-submit-section text-center">
                                         <input type="hidden" name="editobtype" value="{{ $observationData->obs_type_id}}" />
-                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
-                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
+                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="{{ __('common.approve') }}" />
+                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="{{ __('common.reject') }}" />
                                     </div>
                                 </div>
                                 @endif
@@ -698,27 +684,27 @@
                                 in_array((int) $user_type, $obsPermission['view_supadmin'])) &&
                                 ($observationData->obs_app_status == 5 || $observationData->obs_app_status == 10))
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg" style="background:#203669;padding:10px;">
-                                        <h5 style="color:#fff;">Verifier Approve Details</h5>
+                                    <div class="container-bg" >
+                                        <h5 style="color:#fff;">{{ __('observation.verifier_approval_log') }}</h5>
                                     </div>
                                     <div class="row g-3">
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Name</label>
+                                            <label class="form-label">{{ __('common.name') }}</label>
                                             <input type="text" readonly name="so_name" id='so_name' class="form-control" value="{{ getUsername(Auth::user()->id) }}">
                                             <input type="hidden" id="fk_obs_so_login_id" name="fk_obs_so_login_id" value="{{ Auth::user()->id; }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Designation</label>
+                                            <label class="form-label">{{ __('common.des_name') }}</label>
                                             <input type="text" readonly name="so_desg_name" id='obs_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
                                         </div>
                                         <div class="col-md-4 form-input">
-                                            <label class="form-label">Date and Time</label>
+                                            <label class="form-label">{{ __('common.date_time') }}</label>
                                             <input type="text" id="fk_obs_so_datetime" name="fk_obs_so_datetime" value="{{ Displaydatetimeformat(now()) }}" disabled class="form-control datepicker">
                                             <input type="hidden" name="fk_obs_so_datetime" value="{{ Displaydatetimeformat(now()) }}" />
                                             <input type="hidden" id="fk_obs_so_role_id" name="fk_obs_so_role_id" value="{{ Auth::user()->role }}">
                                         </div>
                                         <div class="col-md-12 form-input">
-                                            <label class="form-label require">Reason</label>
+                                            <label class="form-label require">{{ __('common.remarks') }}</label>
                                             <textarea id="obs_hsse_es_type_id" class="form-control" name='obs_hsse_es_type_id' rows="4" cols="4"></textarea>
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
@@ -732,8 +718,8 @@
 
                                     <div class="btn-submit-section text-center">
                                         <input type="hidden" name="editobtype" value="{{ $observationData->obs_type_id}}" />
-                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
-                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
+                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="{{ __('common.approve') }}" />
+                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="{{ __('common.reject') }}" />
                                     </div>
                                 </div>
                                 @endif
@@ -879,8 +865,8 @@
                     </div>
                     <div style="margin-right: 5px;">
                         <span class="btn-file" style="display: inline-block;">
-                            <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                            <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                            <span class="btn btn-sm btn-primary fileinput-new">{{ __('observation.upload_attachment') }}</span>
+                            <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change') }}</span>
                             <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*,application/pdf">
                         </span>
                     </div>

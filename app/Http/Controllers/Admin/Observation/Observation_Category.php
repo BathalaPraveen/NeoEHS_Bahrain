@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Observation;
 use App\Models\Admin\Observation\Observation_Category_Model;
 use App\Http\Controllers\Controller;
@@ -11,7 +10,6 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Observation_Category extends Controller
 {
     private $observation_category;
@@ -24,22 +22,20 @@ class Observation_Category extends Controller
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
-                    $data =  $this->observation_category->list();
+                    $data       = $this->observation_category->list();
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
                         ->addColumn('action', function ($row) {
-                            $btn = '';
+                            $btn  = '';
                             $btn .= '<a href="#" class="edit-btn" data-id="' . $row->hse_id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
-                                    </a>';
-
-                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->hse_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                     </a>';
+                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->hse_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -50,75 +46,75 @@ class Observation_Category extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json([
+                        'status' => 'error',
+                        'msg'    => __('common.tryafter'),
+                    ], 406);
                 }
             }
         }
-         $data = array(
+        $data = [
             'delete_url' => admin_url('observation_category/delete'),
-        );
-        return view('admin.observation.observation_category.list',$data);
+        ];
+        return view('admin.observation.observation_category.list', $data);
     }
     public function Store(Request $request)
     {
         try {
-            $rules = [
-                'hse_cat' => 'required',
-            ];
-            $messages = [
-                'hse_cat.required' => 'Please enter Observation Type',
-            ];
+            $rules    = ['hse_cat' => 'required'];
+            $messages = ['hse_cat.required' => __('observation.hse_req')];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             try {
-                $designation = $this->observation_category->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                $this->observation_category->store();
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('observation_category/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('observation_category/list'));
         }
     }
     public function edit($id)
     {
-        $hse_id = $id;
-        $data = $this->observation_category->where('hse_id', '=', $hse_id)->first();
+        $data = $this->observation_category->where('hse_id', '=', $id)->first();
         if ($data) {
             $encrypted_id = encryptId($data->hse_id);
-            return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
-        } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json([
+                'success'      => true,
+                'data'         => $data,
+                'encrypted_id' => $encrypted_id,
+            ]);
         }
+        return response()->json([
+            'success' => false,
+            'message' => __('common.data_not_found'),
+        ]);
     }
     public function update(Request $request)
     {
         try {
-            $id = decryptId($request->hse_id);
-            $rules = [
-                'hse_cat' => 'required',
-            ];
-            $messages = [
-                'hse_cat.required' => 'Please enter Observation Type',
-            ];
+            $id       = decryptId($request->hse_id);
+            $rules    = ['hse_cat' => 'required'];
+            // Fixed: was hardcoded 'Please enter Observation Type'
+            $messages = ['hse_cat.required' => __('observation.hse_req')];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->observation_category->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('observation_category/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('observation_category/list'));
         }
     }
@@ -127,10 +123,15 @@ class Observation_Category extends Controller
         try {
             $id = decryptId($request->id);
             $this->observation_category->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'HSE Category deleted successfully'], 200);
+            return response()->json([
+                'status' => 'success',
+                'msg'    => __('observation.bbs_hse_deletemsg'),
+            ], 200);
         } catch (Exception $ex) {
-
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json([
+                'status' => 'error',
+                'msg'    => __('common.tryafter'),
+            ], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -138,34 +139,38 @@ class Observation_Category extends Controller
         try {
             $allData = $this->observation_category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                // Fixed: was hardcoded 'No data found'
+                return redirect()->back()->with('error', __('observation.no_data_found'));
             }
             $header = [
-                __("common.sno"),
-                'HSE Category ID',
-                'HSE Category',
-                __("common.created_date"),
+                __('common.sno'),
+                __('observation.hse_cat_id'),
+                __('observation.hse_cat'),
+                __('common.created_date'),
             ];
-            $data = array(
-                'header' => $header,
-                'content' => $allData,
-                'pagetitle' => "HSE Category Details",
-            );
+            $data = [
+                'header'    => $header,
+                'content'   => $allData,
+                'pagetitle' => __('observation.hse_details'),
+            ];
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText('NEOEHS', 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.observation.observation_category.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "HSE Category.pdf";
+            // Fixed: was __('common.hse_cat') — key belongs in observation file
+            $filename = __('observation.hse_cat');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -176,54 +181,56 @@ class Observation_Category extends Controller
         try {
             $allData = $this->observation_category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.data_not_found'));
             }
             $header = [
-                __("common.sno"),
-                'HSE Category ID',
-                'HSE Category',
-                __("common.created_date"),
+                __('common.sno'),
+                __('observation.hse_cat_id'),
+                __('observation.hse_cat'),
+                __('common.created_date'),
             ];
-            $i = 1;
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
+            $i          = 1;
+            $exportData = [];
             foreach ($allData as $data) {
-                $export = [];
-                $export[] =  $i;
-                $export[] =  $data->hse_un_id;
-                $export[] =  $data->hse_cat;
-                $export[] =  Displaydateformat($data->created_at);
+                $export   = [];
+                $export[] = $i;
+                $export[] = $data->hse_un_id;
+                $export[] = $data->hse_cat;
+                $export[] = Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('HSE Category.xlsx')
+            // Fixed: was __('common.hse_cat') — key belongs in observation file
+            $writer = SimpleExcelWriter::streamDownload(__('observation.hse_cat') . '.xlsx')
                 ->addHeader($header)
-                ->addRows(
-                    $exportData
-                );
+                ->addRows($exportData);
         } catch (Exception $ex) {
             report($ex);
         }
     }
-
-   
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-
-            $hse_cat = trim($request->hse_cat);
+            $hse_cat      = trim($request->hse_cat);
             $edit_hse_cat = trim($request->edit_hse_cat);
-            $editId = $request->edit_id;
-
+            $editId       = $request->edit_id;
             if (empty($editId)) {
                 $exists = $this->observation_category->where('hse_cat', $hse_cat)->exists();
             } else {
-                $id = decryptId($editId);
-                $exists = $this->observation_category->where('hse_cat', $edit_hse_cat)
+                $id     = decryptId($editId);
+                $exists = $this->observation_category
+                    ->where('hse_cat', $edit_hse_cat)
                     ->where('hse_id', '!=', $id)
                     ->exists();
             }
-
             return response()->json(!$exists);
         }
     }
-
 }

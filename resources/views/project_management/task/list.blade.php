@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Task')
+@section('title', __('project.task_list'))
 @section('pageurl', admin_url('project_management/task/list'))
 @section('content')
     <style>
@@ -54,8 +54,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Project Management</li>
-                    <li class="breadcrumb-item active">Task List</li>
+                    <li class="breadcrumb-item">{{__('project.project_management')}}</li>
+                    <li class="breadcrumb-item active">{{__('project.task_list')}}</li>
                 </ol>
             </nav>
         </div>
@@ -65,7 +65,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Task List</h5>
+                            <h5 class="card-title">{{__('project.task_list')}}</h5>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                             </div>
@@ -122,10 +122,10 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Responsible Person</label>
+                                                <label class="form-label">{{ __('common.res_person') }}</label>
                                                 <select name="task_assigner_id" id="task_assigner_id"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Responsible Person</option>
+                                                    <option value="">{{ __('common.select_res_person') }}</option>
                                                     @foreach ($employeeList as $employee)
                                                         <option value="{{ encryptId($employee->user_id) }}"
                                                             @if ($employee->emp_name == $employee->user_id) selected @endif>
@@ -152,10 +152,10 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Status</label>
+                                                <label class="form-label">{{ __('common.status') }}</label>
                                                 <select name="task_app_status" id="task_app_status"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Status</option>
+                                                    <option value="">{{ __('common.select_status') }}</option>
                                                     @foreach ($AtarStatus as $status)
                                                         <option value="{{ encryptId($status->status_id) }}">
                                                             {{ $status->status_text }}</option>
@@ -180,15 +180,15 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Project ID</th>
-                                        <th>Task ID</th>
+                                        <th>{{__('project.project_id')}}</th>
+                                        <th>{{__('project.task_id')}}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Task Title</th>
-                                        <th>Assigned Person</th>
-                                        <th>Target Date</th>
+                                        <th>{{__('project.task_title')}}</th>
+                                        <th>{{__('project.ass_per')}}</th>
+                                        <th>{{__('project.targetdate')}}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -228,7 +228,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -237,11 +237,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert(__('common.er_fet_loc'));
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -253,7 +253,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -261,11 +261,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert(__('common.er_fet_unit'));
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -278,7 +278,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -287,11 +287,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert(__('common.er_fet_dep'));
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });

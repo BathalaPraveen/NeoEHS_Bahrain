@@ -39,9 +39,9 @@ class Ptw_Lwt extends Controller
                     ->addColumn('action', function ($row) {
                         $btn = '';
 
-                        $btn .= '<a href="' . admin_url('ptw/lwt_edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                        $btn .= '<a href="' . admin_url('ptw/lwt_edit/' . encryptId($row->id)) . '" class=" " title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
 
-                        $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                        $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('ptw.btn_delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                         return $btn;
@@ -61,7 +61,7 @@ class Ptw_Lwt extends Controller
             'delete_url' => admin_url('ptw/lwt_delete'),
         );
 
-        return view('ptw.master.lwt.list',$data);
+        return view('ptw.master.lwt.list', $data);
     }
 
     public function add()
@@ -81,8 +81,8 @@ class Ptw_Lwt extends Controller
         ];
 
         $messages = [
-            'precaution.required'      => 'Please enter precaution',
-            'required_status.required' => 'Please select required status'
+            'precaution.required'      => __('ptw.val_enter_precaution'),
+            'required_status.required' => __('ptw.val_select_required_status')
         ];
 
         $validator = Validator::make($request->all(), $rules, $messages);
@@ -107,7 +107,7 @@ class Ptw_Lwt extends Controller
         $this->ptw->store($data);
 
         return redirect(admin_url('ptw/lwt_list'))
-            ->with('success', 'LWP created successfully');
+            ->with('success', __('ptw.lwt_created_success'));
     }
 
 
@@ -131,23 +131,30 @@ class Ptw_Lwt extends Controller
         try {
             $allData = $this->ptw->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Risk control measures ',
+                __('ptw.col_risk_control_measures'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =   trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($data->precaution))));
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('LWP_Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('ptw.lwt_master') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -157,32 +164,29 @@ class Ptw_Lwt extends Controller
         }
     }
 
-    public function exportPdf(Request $request)
+     public function exportPdf(Request $request)
     {
         try {
-            // dd($request);
             $allData = $this->ptw->exportdata();
-
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Risk control measures',
+                __('ptw.col_risk_control_measures'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "LWP - Risk Control",
+                'pagetitle' => __('ptw.lwt_risk_control'),
             );
-
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -190,18 +194,15 @@ class Ptw_Lwt extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('ptw.master.lwt.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "LWP_Master.pdf";
+            $filename = __('ptw.lwt_master') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-
             report($ex);
         }
     }
-
-    /* =========================
-       UPDATE
-    ========================= */
     public function update(Request $request)
     {
         $id = decryptId($request->gwt_id);
@@ -219,7 +220,7 @@ class Ptw_Lwt extends Controller
         ]);
 
         return redirect(admin_url('ptw/lwt_list'))
-            ->with('success', 'LWP updated successfully');
+            ->with('success', __('ptw.lwt_updated_success'));
     }
 
     /* =========================
@@ -233,7 +234,7 @@ class Ptw_Lwt extends Controller
 
             return response()->json([
                 'status' => 'success',
-                'msg' => 'Record deleted successfully'
+                'msg' => __('ptw.record_deleted')
             ]);
         } catch (Exception $ex) {
             return response()->json([

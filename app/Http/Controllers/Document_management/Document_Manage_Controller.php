@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Document_management;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -32,7 +30,6 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
 use App\Models\Admin\Master\Designation;
-
 class Document_Manage_Controller extends Controller
 {
     private $manage_document;
@@ -49,7 +46,6 @@ class Document_Manage_Controller extends Controller
     private $Doc_images;
     private $employee;
     private $StatusMain;
-
     public function __construct()
     {
         $this->manage_document = new Document_Manage_Model();
@@ -85,7 +81,6 @@ class Document_Manage_Controller extends Controller
                             $user_id = Auth::id();
                             $empId = $user->id;
                             $role = $user->role;
-
                             $btn = '';
                             if (CheckUserPermission('view') && $row->document_appr_status !=3) {
                                 $btn .= ' <a href="' . admin_url('manage_document/view/' . encryptId($row->document_auto_id)) . '" class="" title="View">
@@ -154,7 +149,6 @@ class Document_Manage_Controller extends Controller
             'opertional_status' => $request->get('opertional_status'),
             'delete_url' => admin_url('manage_document/delete')
         );
-
         return view('document_management.manage_document.list', $data);
     }
     public function Add()
@@ -212,7 +206,6 @@ class Document_Manage_Controller extends Controller
                 $files = $request->file('useeafterfix');
                 if (!empty($files)) {
                     $destinationPath = storage_path('app/public/manage_document/');
-
                     if (!File::exists($destinationPath)) {
                         File::makeDirectory($destinationPath, 0777, true, true);
                     }
@@ -248,7 +241,6 @@ class Document_Manage_Controller extends Controller
                     $approver = getMulEmpIds($Permission['approve']);
                     $assignedUser = is_array($approver) ? implode(',', $approver) : $approver;
                     $officer_email = getUseremail( $approver);
-
                     Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
                     // Notification
                     $notfid = $id['document_auto_id'];
@@ -566,7 +558,6 @@ class Document_Manage_Controller extends Controller
                     $message = 'Document Management has been "Approved" and "Closed" the Document';
                        $webLink = admin_url('manage_document/view/' . encryptId($notfid));
                 } else {
-                 
                      $assignedUsers = array($details['document_reporter_id']);
                     $message = 'Document Management has been "Rejected"';
                       $webLink = admin_url('manage_document/edit/' . encryptId($notfid));
@@ -586,7 +577,7 @@ class Document_Manage_Controller extends Controller
                         'module' => 1,
                         'style' => 'font-size: 1rem;',
                     ]),
-                    'web_link' => $webLink, 
+                    'web_link' => $webLink,
                     'assigned_user' =>implode(',',$assignedUsers),
                     'updated_by' => Auth::id(),
                 ];

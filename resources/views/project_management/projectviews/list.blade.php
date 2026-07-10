@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Project List')
+@section('title', __('project.project_list'))
 @section('pageurl', admin_url('project_management/project/list'))
 @section('content')
 
@@ -13,8 +13,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Project Management</li>
-                    <li class="breadcrumb-item active">Project List</li>
+                    <li class="breadcrumb-item">{{__('project.project_management')}}</li>
+                    <li class="breadcrumb-item active">{{__('project.project_list')}}</li>
                 </ol>
             </nav>
         </div>
@@ -26,7 +26,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Project List</h5>
+                            <h5 class="card-title">{{__('project.project_list')}}</h5>
                             <div class="ms-auto">
                                  <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('project_management/add') }}" dataId=""
@@ -100,7 +100,7 @@
                                         <label class="form-label">{{ __('common.status') }}</label>
                                         <select name="statuslist" id="statuslist"
                                                     class="form-control select2 status_id" style="width: 100%">
-                                            <option value="">Select Status</option>
+                                            <option value="">{{__('project.select_status')}}</option>
                                              @foreach ($ListSatus as $status)
                                                 <option value="{{ $status->status_id }}">
                                                     {{ strip_tags($status->status_text) }}
@@ -126,14 +126,14 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Project ID</th>
+                                        <th>{{__('project.project_id')}}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Project</th>
-                                        <th>Start Date</th>
-                                        <th>End Date</th>
+                                        <th>{{__('project.project')}}</th>
+                                        <th>{{__('common.start_date')}}</th>
+                                        <th>{{__('common.end_date')}}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -167,7 +167,7 @@ $(function () {
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_location').append('<option value="' + value.id + '">' +
                             value
@@ -176,11 +176,11 @@ $(function () {
                     $('#cont_location').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert(__('common.er_fet_loc'));
                 }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
@@ -192,7 +192,7 @@ $(function () {
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_unit').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -200,11 +200,11 @@ $(function () {
                     $('#cont_unit').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert(__('common.er_fet_unit'));
                 }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
@@ -217,7 +217,7 @@ $(function () {
                 dataType: 'json',
                 success: function(data) {
                     $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_dept').append('<option value="' + value.id + '">' +
                             value
@@ -226,11 +226,11 @@ $(function () {
                     $('#cont_dept').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
+                    alert(__('common.er_fet_dep'));
                 }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });

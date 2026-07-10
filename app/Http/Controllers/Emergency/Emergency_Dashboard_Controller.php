@@ -85,7 +85,9 @@ class Emergency_Dashboard_Controller extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+    'error' => __('common.something_went_wrong')
+], 500);
         }
     }
     public function EmergencyMonthCount(Request $request)
@@ -125,8 +127,11 @@ class Emergency_Dashboard_Controller extends Controller
                 'months' => $months
             ]);
         } catch (\Exception $ex) {
+            dd($ex);
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+    'error' => __('common.something_went_wrong')
+], 500);
         }
     }
 
@@ -149,7 +154,9 @@ class Emergency_Dashboard_Controller extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+    'error' => __('common.something_went_wrong')
+], 500);
         }
     }
 
@@ -213,225 +220,10 @@ class Emergency_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             dd($ex);
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json([
+    'error' => __('common.something_went_wrong')
+], 500);
         }
-    }
-
-    public function filter(Request $request)
-    {
-        $masterLink = [
-            [
-                'link' => 'project_management/project/list',
-                'name' => 'Project Management',
-                'count' => $this->getFilteredProjectCount('Monthly', $request),
-                'icon' => 'bx bx-message-square-detail',
-                'icon_color' => 'text-primary',
-            ],
-            [
-                'link' => 'project_management/task/list',
-                'name' => 'Task Count',
-                'count' => $this->getFilteredTaskCount('Monthly', $request),
-                'icon' => 'bx bx-message-square-detail',
-                'icon_color' => 'text-primary',
-            ],
-        ];
-        $incidentbyMonth = DB::table(PRO_TAS)
-            ->select(DB::raw('MONTH(created_at) as month'), DB::raw('COUNT(*) as count'))
-            ->where('status', '!=', 0)
-            ->where(function ($q) use ($request) {
-                if ($request->has('company') && $request->company) {
-                    $q->where('task_com_id', decryptId($request->company));
-                }
-                if ($request->has('unit') && $request->unit) {
-                    $q->where('task_loc_id', decryptId($request->unit));
-                }
-                if ($request->has('location') && $request->location) {
-                    $q->where('task_spec_loc_id', decryptId($request->location));
-                }
-                if ($request->has('department') && $request->department) {
-                    $q->where('task_dept_id', decryptId($request->department));
-                }
-            })
-            ->groupBy('month')
-            ->orderBy('month')
-            ->get()
-            ->map(function ($item) {
-                $item->month_name = Carbon::create()->month($item->month)->format('F');
-                return $item;
-            });
-        $inspStatusTaskCounts = DB::table(PRO_TAS)
-            ->select(
-                DB::raw('MONTH(created_at) as month'),
-                'task_status',
-                DB::raw('COUNT(*) as count')
-            )
-            ->where('status', '!=', 0)
-            ->when($request->has('company') && $request->company, function ($q) use ($request) {
-                $q->where('task_com_id', decryptId($request->company));
-            })
-            ->when($request->has('unit') && $request->unit, function ($q) use ($request) {
-                $q->where('task_loc_id', decryptId($request->unit));
-            })
-            ->when($request->has('location') && $request->location, function ($q) use ($request) {
-                $q->where('task_spec_loc_id', decryptId($request->location));
-            })
-            ->when($request->has('department') && $request->department, function ($q) use ($request) {
-                $q->where('task_dept_id', decryptId($request->department));
-            })
-            ->groupBy('month', 'task_status')
-            ->get()
-            ->map(function ($item) {
-                $statuses = [
-                    1 => 'Pending',
-                    2 => 'Irrelevant',
-                    3 => 'Approved & Closed',
-                    4 => 'CA Pending',
-                    5 => 'Waiting for Approval',
-                    7 => 'Rejected',
-                    8 => 'Overdue',
-                    9 => 'Closed',
-                ];
-                return [
-                    'month' => $item->month,
-                    'status' => $statuses[$item->task_status] ?? 'Unknown',
-                    'value' => (int) $item->count,
-                ];
-            });
-        $IncidentByMonthAndStatus = DB::table(PROJECTS)
-            ->select(DB::raw('MONTH(created_at) as month'), DB::raw('COUNT(*) as count'))
-            ->where('status', '!=', 0)
-            ->where('trash', '!=', 'YES')
-            ->where(function ($q) use ($request) {
-                if ($request->has('company') && $request->company) {
-                    $q->where('company_id', decryptId($request->company));
-                }
-                if ($request->has('unit') && $request->unit) {
-                    $q->where('plant_id', decryptId($request->unit));
-                }
-                if ($request->has('location') && $request->location) {
-                    $q->where('location_id', decryptId($request->location));
-                }
-                if ($request->has('department') && $request->department) {
-                    $q->where('department', decryptId($request->department));
-                }
-            })
-            ->groupBy('month')
-            ->orderBy('month')
-            ->get()
-            ->map(function ($item) {
-                $item->month_name = Carbon::create()->month($item->month)->format('F');
-                return $item;
-        });
-        $projects = DB::table(PROJECTS)
-            ->select(
-                DB::raw('MONTH(created_at) as month'),
-                'sdate',
-                'edate',
-                DB::raw('COUNT(*) as count')
-            )
-            ->where('status', '!=', 0)
-            ->where('trash', '!=', 'YES')
-            ->when($request->filled('company'), function ($q) use ($request) {
-                $q->where('company_id', decryptId($request->company));
-            })
-            ->when($request->filled('unit'), function ($q) use ($request) {
-                $q->where('plant_id', decryptId($request->unit));
-            })
-            ->when($request->filled('location'), function ($q) use ($request) {
-                $q->where('location_id', decryptId($request->location));
-            })
-            ->when($request->filled('department'), function ($q) use ($request) {
-                $q->where('department', decryptId($request->department));
-            })
-            ->groupBy('month', 'sdate', 'edate')
-            ->get();
-        $statuses = [
-            'Scheduled' => 0,
-            'In Progress' => 0,
-            'Completed' => 0,
-        ];
-        $currentDate = now()->toDateString();
-        foreach ($projects as $project) {
-            $start = $project->sdate;
-            $end = $project->edate;
-            if ($start && $end) {
-                if ($currentDate >= $start && $currentDate <= $end) {
-                    $statuses['In Progress']++;
-                } elseif ($start > $currentDate) {
-                    $statuses['Scheduled']++;
-                } elseif ($start < $currentDate && $end < $currentDate) {
-                    $statuses['Completed']++;
-                }
-            } else {
-                $statuses['Scheduled']++; // fallback
-            }
-        }
-
-        $formattedStatuses = collect($statuses)->map(function ($count, $status) {
-            return ['status' => $status, 'value' => $count];
-        })->values();
-        $filteredProjects = DB::table(PROJECTS)
-            ->select('project_id','project_unique_id','sdate', 'edate', DB::raw('MONTH(created_at) as month'))
-            ->where('status', '!=', 0)
-            ->where('trash', '!=', 'YES')
-            ->when($request->filled('company'), function ($q) use ($request) {
-                $q->where('company_id', decryptId($request->company));
-            })
-            ->when($request->filled('unit'), function ($q) use ($request) {
-                $q->where('plant_id', decryptId($request->unit));
-            })
-            ->when($request->filled('location'), function ($q) use ($request) {
-                $q->where('location_id', decryptId($request->location));
-            })
-            ->when($request->filled('department'), function ($q) use ($request) {
-                $q->where('department', decryptId($request->department));
-            })
-            ->get();
-
-        $calendarEvents = $filteredProjects->map(function ($project) {
-            return [
-            'id' => encryptId($project->project_id),
-            'title' => $project->project_unique_id,
-            'start' => $project->sdate,
-            'end' => $project->edate,
-            ];
-        });
-
-        $statuses = [
-            'Scheduled'   => 0,
-            'In Progress' => 0,
-            'Completed'   => 0,
-        ];
-        $currentDate = now()->toDateString();
-        foreach ($filteredProjects as $project) {
-            $start = $project->sdate;
-            $end   = $project->edate;
-
-            if ($start && $end) {
-                if ($currentDate >= $start && $currentDate <= $end) {
-                    $statuses['In Progress']++;
-                } elseif ($start > $currentDate) {
-                    $statuses['Scheduled']++;
-                } elseif ($start < $currentDate && $end < $currentDate) {
-                    $statuses['Completed']++;
-                }
-            } else {
-                $statuses['Scheduled']++;
-            }
-        }
-        $formattedStatuses = collect($statuses)->map(function ($count, $status) {
-            return ['status' => $status, 'value' => $count];
-        })->values();
-
-        return response()->json([
-            'incidentbyMonth' => $incidentbyMonth,
-            'IncidentByMonthAndStatus' => $IncidentByMonthAndStatus,
-            'inspStatusTaskCounts' => $inspStatusTaskCounts,
-            'projectStsCounts' => $formattedStatuses,
-            'masterLink' => $masterLink,
-            'calendarEvents'         => $calendarEvents,
-
-        ]);
     }
 
     function getFilteredProjectCount($type, $request = null)

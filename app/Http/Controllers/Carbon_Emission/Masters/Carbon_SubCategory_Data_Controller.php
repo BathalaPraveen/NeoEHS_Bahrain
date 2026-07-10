@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Carbon_Emission\Masters;
-
 use Illuminate\Support\Carbon;
 use App\Models\Carbon_Emission\Masters\Carbon_Sub_Category_Data;
 use App\Http\Controllers\Controller;
@@ -15,21 +13,15 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Carbon_Emission\Masters\Carbon_Category_Master;
 use App\Models\Carbon_Emission\Masters\Carbon_Subcat_Model;
 use Illuminate\Http\JsonResponse;
-
-
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Carbon_SubCategory_Data_Controller extends Controller
 {
     private $carbon_subcatdata;
     private $carbon_cat;
     private $Carbon_Subcat;
-
-
     public function __construct(Carbon_Sub_Category_Data $carbon_subcatdata, Carbon_Category_Master $carbon_cat, Carbon_Subcat_Model $Carbon_Subcat)
     {
         $this->carbon_subcatdata = $carbon_subcatdata;
@@ -67,7 +59,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -90,7 +81,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             report($ex);
         }
     }
-
     public function getSubcategories($category_id): JsonResponse
     {
         try {
@@ -113,10 +103,8 @@ class Carbon_SubCategory_Data_Controller extends Controller
             ], 500);
         }
     }
-
     public function Store(Request $request)
     {
-
         try {
             $rules = [
                 'category' => 'required',
@@ -145,8 +133,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             return redirect(admin_url('carbon/subcatdata/list'));
         }
     }
-
-
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -155,7 +141,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             $subcategory = decryptId($request->subcategory);
             $id = $request->id ?? null;
             if (!$id) {
-            
                 $exists = $this->carbon_subcatdata->where('subcategorydata', $subcategorydata)
                     ->where('fk_category_id', $category)
                     ->where('fk_subcategory_id', $subcategory)
@@ -170,7 +155,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             return response()->json(!$exists);
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -187,7 +171,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -218,7 +201,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             return redirect(admin_url('carbon/subcatdata/list'));
         }
     }
-
     public function Delete_subcategorydata(Request $request)
     {
         try {
@@ -229,7 +211,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -240,7 +221,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -279,7 +259,6 @@ class Carbon_SubCategory_Data_Controller extends Controller
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {

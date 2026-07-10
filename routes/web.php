@@ -404,12 +404,12 @@ Route::middleware(['securityheader'])->group(function () {
              * Observation Category Master
              */
             Route::group(['prefix' => 'observation_category'], function () {
-                Route::get('/list', [Observation_Category::class, 'index'])->middleware('role:observation_category,view');
-                Route::post('/list', [Observation_Category::class, 'index'])->middleware('role:observation_category,view');
+                Route::get('/list', [Observation_Category::class, 'index'])->middleware('role:obs_master_hse_cat,view');
+                Route::post('/list', [Observation_Category::class, 'index'])->middleware('role:obs_master_hse_cat,view');
                 Route::post('/add/submit', [Observation_Category::class, 'store']);
                 Route::get('/edit/{id}', [Observation_Category::class, 'edit']);
                 Route::post('/update', [Observation_Category::class, 'update']);
-                Route::post('/delete', [Observation_Category::class, 'delete'])->middleware('role:observation_category,delete');
+                Route::post('/delete', [Observation_Category::class, 'delete'])->middleware('role:obs_master_hse_cat,delete');
                 Route::get('/export/excel', [Observation_Category::class, 'exportExcel']);
                 Route::get('/export/pdf', [Observation_Category::class, 'exportPdf']);
                 Route::post('/unique', [Observation_Category::class, 'Uniquecheck']);
@@ -442,12 +442,12 @@ Route::middleware(['securityheader'])->group(function () {
              * Observation Activities Master
              */
             Route::group(['prefix' => 'type_of_activities'], function () {
-                Route::get('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:type_of_activities,view');
-                Route::post('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:type_of_activities,view');
+                Route::get('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:obs_master_bbs_type,view');
+                Route::post('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:obs_master_bbs_type,view');
                 Route::post('/add/submit', [Observation_Activities_Controller::class, 'store']);
                 Route::get('/edit/{id}', [Observation_Activities_Controller::class, 'edit']);
                 Route::post('/update', [Observation_Activities_Controller::class, 'update']);
-                Route::post('/delete', [Observation_Activities_Controller::class, 'delete'])->middleware('role:type_of_activities,delete');
+                Route::post('/delete', [Observation_Activities_Controller::class, 'delete'])->middleware('role:obs_master_bbs_type,delete');
                 Route::get('/export/excel', [Observation_Activities_Controller::class, 'exportExcel']);
                 Route::get('/export/pdf', [Observation_Activities_Controller::class, 'exportPdf']);
                 Route::post('/unique', [Observation_Activities_Controller::class, 'Uniquecheck']);
@@ -2154,7 +2154,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/typeof_disasters/export/pdf', [Emgcy_Disaster_Controller::class, 'exportPdf']);
                 Route::get('/typeof_disasters/export/excel', [Emgcy_Disaster_Controller::class, 'ExportExcel']);
                 Route::post('/typeof_disasters/unique', [Emgcy_Disaster_Controller::class, 'Uniquecheck']);
-              
+
                 //Equipment Type
                 Route::get('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
                 Route::post('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
@@ -2201,7 +2201,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/proceduretofollow/export/pdf', [Emer_Procedure_Follow_Controller::class, 'exportPdf']);
                 Route::get('/proceduretofollow/export/excel', [Emer_Procedure_Follow_Controller::class, 'ExportExcel']);
 
-                //Emergency Contact 
+                //Emergency Contact
                 Route::get('/emergency_contact', [Emgcy_Contact_Controller::class, 'index']);
                 Route::post('/emergency_contact', [Emgcy_Contact_Controller::class, 'index']);
                 Route::post('/emergency_contact/add/submit', [Emgcy_Contact_Controller::class, 'Store']);
@@ -2233,11 +2233,7 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('dashboard/EmergencyMonthCount', [Emergency_Dashboard_Controller::class, 'EmergencyMonthCount']);
                 Route::get('dashboard/EmergencyStatusCount', [Emergency_Dashboard_Controller::class, 'EmergencyStatusCount']);
                 Route::get('dashboard/EmergencyTypeMonthReport', [Emergency_Dashboard_Controller::class, 'EmergencyTypeMonthReport']);
-
-
             });
-
-
 
         });
     });

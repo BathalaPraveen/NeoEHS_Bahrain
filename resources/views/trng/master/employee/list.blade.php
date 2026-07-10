@@ -1,11 +1,9 @@
 @extends('admin.layouts.layout')
-@section('title', 'Employee List')
+@section('title', __('training.emp_list'))
 @section('pageurl', admin_url('trng/emp/list'))
 @section('content')
-
       <div class="main-content app-content">
         <div class="container-fluid">
-
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -13,22 +11,21 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                            <li class="breadcrumb-item" aria-current="page">HSE Induction</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Employee List</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('training.emp_list') }}</li>
                         </ol>
                     </nav>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Employee List</h5>
+                                    <h5 class="card-title">{{ __('training.emp_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                     <x-button-add href="{{ admin_url('trng/emp/add') }}" dataId=""
@@ -43,8 +40,8 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Name</th>
-                                            <th>Unit</th>
+                                            <th>{{ __('common.name') }}</th>
+                                            <th>{{ __('common.unit') }}</th>
                                             <th>{{ __('common.des_name') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -88,7 +85,6 @@
                         bottom2Start: 'info',
                         bottom2End: 'paging'
                     },
-
                     ajax: {
                         url: "{{ admin_url('trng/emp/list') }}",
                         type: 'POST',
@@ -96,7 +92,6 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
                                 .attr('content')
                         },
-                       
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -111,12 +106,10 @@
                             data: 'unit',
                             name: 'unit'
                         },
-                        
                         {
                             data: 'induction_designation',
                             name: 'induction_designation'
                         },
-                    
                         {
                             data: 'action',
                             name: 'action',
@@ -149,7 +142,6 @@
                                         location_id = $('#location_id').val();
                                         company_id = $('#company_id').val();
                                         location_name = $('#location_name').val();
-
                                         $(".dt-button").removeClass('processing');
                                         $('body').click();
                                         window.location.href =
@@ -177,13 +169,11 @@
                                 },
                             ]
                         },
-
                         {
                             "extend": 'pageLength',
                             "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                         }
                     ],
-
                 });
                 table.on('length.dt', function(e, settings, len) {
                     var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
@@ -200,10 +190,6 @@
                         table.draw();
                     }, 150);
                 });
-
-           
-                  
-       
             });
     </script>
     @endpush

@@ -38,10 +38,10 @@ class Ptw_Check_Points extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('ptw/check_point/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('ptw/check_point/edit/' . encryptId($row->id)) . '" class=" " title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('ptw.btn_delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -56,14 +56,14 @@ class Ptw_Check_Points extends Controller
                 } catch (Exception $ex) {
                     dd($ex);
 
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
                 }
             }
         }
         $categoryList  = $this->ptw_Category->select('id', 'category')->where('category_status', '1')->get();
         $data = array(
-        'categoryList' => $categoryList,
-        'delete_url' => admin_url('ptw/check_point/delete'),
+            'categoryList' => $categoryList,
+            'delete_url' => admin_url('ptw/check_point/delete'),
         );
         return view('ptw.master.check_points.list', $data);
     }
@@ -72,9 +72,9 @@ class Ptw_Check_Points extends Controller
     {
         try {
             $required_fields = [
-                '' => 'Select Mandatory',
-                '1' => 'Yes',
-                '2' => 'No',
+                '' => __('ptw.select_mandatory'),
+                '1' => __('ptw.option_yes'),
+                '2' => __('ptw.option_no'),
             ];
             $categoryList  = $this->ptw_Category->select('id', 'category')->where('category_status', '1')->get();
             $data = array(
@@ -95,8 +95,8 @@ class Ptw_Check_Points extends Controller
                 'subcategorydata' => 'required',
             ];
             $messages = [
-                'category.required' => 'Please Select Category',
-                'subcategorydata.required' => 'Please Enter Check Points',
+                'category.required' => __('ptw.val_select_category'),
+                'subcategorydata.required' => __('ptw.val_enter_check_points'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -104,16 +104,16 @@ class Ptw_Check_Points extends Controller
             }
             try {
                 $subcategorydata = $this->ptw_check_points_model->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('ptw.permit_created'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/exc_checkpoints_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/exc_checkpoints_list'));
         }
     }
@@ -127,9 +127,9 @@ class Ptw_Check_Points extends Controller
                 'trash'      => 'YES',
                 'updated_by' => Auth::id(),
             ]);
-            return response()->json(['status' => 'success', 'msg' => 'Check Point deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('ptw.check_point_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
     public function Delete(Request $request)
@@ -137,9 +137,9 @@ class Ptw_Check_Points extends Controller
         try {
             $id = decryptId($request->id);
             $this->ptw_check_points_model->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Sub Category Data deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('ptw.sub_category_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
 
@@ -147,8 +147,8 @@ class Ptw_Check_Points extends Controller
     {
         try {
             $required_fields = [
-                '1' => 'Yes',
-                '2' => 'No',
+                '1' => __('ptw.option_yes'),
+                '2' => __('ptw.option_no'),
             ];
 
             // This ID comes from list → fk_cat_id
@@ -187,8 +187,8 @@ class Ptw_Check_Points extends Controller
                 'subcategorydata' => 'required',
             ];
             $messages = [
-                'category.required' => 'Please Select Category',
-                'subcategorydata.required' => 'Please Enter Check Points',
+                'category.required' => __('ptw.val_select_category'),
+                'subcategorydata.required' => __('ptw.val_enter_check_points'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -196,52 +196,55 @@ class Ptw_Check_Points extends Controller
             }
             try {
                 $subcategorydata = $this->ptw_check_points_model->updates();
-                Session::flash('success', 'Your data has been updated successfully!');
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/exc_checkpoints_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/exc_checkpoints_list'));
         }
     }
 
-    public function exportPdf(Request $request)
+     public function exportPdf(Request $request)
     {
         try {
             $allData = $this->ptw_check_points_model->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Check points',
+                __('ptw.label_category'),
+                __('ptw.col_check_points'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Check Points Details",
+                'pagetitle' => __('ptw.check_points_list'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('ptw.master.check_points.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "PTW Check Points.pdf";
+            $filename = __('ptw.ptw_check_points_pdf') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -253,14 +256,18 @@ class Ptw_Check_Points extends Controller
         try {
             $allData = $this->ptw_check_points_model->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Check points',
+                __('ptw.label_category'),
+                __('ptw.col_check_points'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -268,10 +275,13 @@ class Ptw_Check_Points extends Controller
                 $export[] =  $data->category;
                 $export[] =  $data->check_points;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('PTW Check Points.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('ptw.ptw_check_points_pdf') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

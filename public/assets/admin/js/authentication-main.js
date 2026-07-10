@@ -8,11 +8,14 @@
     if (localStorage.xintrartl) {
         let html = document.querySelector('html');
         html.setAttribute("dir", "rtl");
-        document.querySelector("#style")?.setAttribute("href", "../assets/libs/bootstrap/css/bootstrap.rtl.min.css");
-            // rtlFn();
+        document.querySelector("#style").setAttribute(
+            "href",
+            window.assetBase + "assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css"
+        );
+        // rtlFn();
     }
     if (localStorage.getItem("xintralayout") == "horizontal") {
-        document.querySelector("html").setAttribute("data-nav-layout", "horizontal") 
+        document.querySelector("html").setAttribute("data-nav-layout", "horizontal")
     }
     function localStorageBackup() {
 
@@ -47,7 +50,12 @@
         if (localStorage.xintrartl) {
             let html = document.querySelector('html');
             html.setAttribute('dir', 'rtl');
-            document.querySelector("#style")?.setAttribute("href", "../assets/libs/bootstrap/css/bootstrap.rtl.min.css");
+
+            document.querySelector("#style")?.setAttribute(
+                "href",
+                window.assetBase + "assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css"
+            );
+
             setTimeout(() => {
                 rtlFn();
             }, 10);
@@ -57,17 +65,24 @@
 
 })();
 
-
 function ltrFn() {
-    let html = document.querySelector('html')
-    if(!document.querySelector("#style").href.includes('bootstrap.min.css')){
-        document.querySelector("#style")?.setAttribute("href", "../assets/libs/bootstrap/css/bootstrap.min.css");
-    }
+    let html = document.querySelector('html');
+
+    document.querySelector("#style").setAttribute(
+        "href",
+        window.assetBase + "assets/admin/libs/bootstrap/css/bootstrap.min.css"
+    );
+
     html.setAttribute("dir", "ltr");
 }
 
 function rtlFn() {
     let html = document.querySelector('html');
+
     html.setAttribute("dir", "rtl");
-    document.querySelector("#style")?.setAttribute("href", "../assets/libs/bootstrap/css/bootstrap.rtl.min.css");
+
+    document.querySelector("#style").setAttribute(
+        "href",
+        window.assetBase + "assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css"
+    );
 }

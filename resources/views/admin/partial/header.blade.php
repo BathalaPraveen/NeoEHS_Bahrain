@@ -1,12 +1,9 @@
  <!-- app-header -->
  <header class="app-header sticky" id="header">
-
      <!-- Start::main-header-container -->
      <div class="main-header-container container-fluid">
-
          <!-- Start::header-content-left -->
          <div class="header-content-left">
-
              <!-- Start::header-element -->
              <div class="header-element mx-lg-0 mx-2">
                  <a aria-label="Hide Sidebar"
@@ -14,14 +11,30 @@
                      data-bs-toggle="sidebar" href="javascript:void(0);"><span></span></a>
              </div>
              <!-- End::header-element -->
-
          </div>
          <!-- End::header-content-left -->
-
          <!-- Start::header-content-right -->
          <ul class="header-content-right">
+             <li class="header-element dropdown">
+                 <a href="javascript:void(0);" class="header-link dropdown-toggle" data-bs-toggle="dropdown"
+                     aria-expanded="false">
 
+                     <span class="fw-semibold">
+                         {{ $currentlanguage->native ?? 'Language' }}
+                     </span>
+                 </a>
 
+                 <ul class="dropdown-menu dropdown-menu-end">
+                     @foreach ($languageDetails as $lang)
+                         <li>
+                             <a class="dropdown-item"
+                                 href="{{ route('changeLang', ['lang' => $lang->short_name, 'lang_id' => encryptId($lang->id)]) }}">
+                                 {{ $lang->native }}
+                             </a>
+                         </li>
+                     @endforeach
+                 </ul>
+             </li>
              <!-- Start::header-element -->
              <li class="header-element header-theme-mode">
                  <!-- Start::header-link|layout-setting -->
@@ -47,7 +60,6 @@
                  </a>
                  <!-- End::header-link|layout-setting -->
              </li>
-
              <li class="header-element header-fullscreen">
                  <!-- Start::header-link -->
                  <a onclick="openFullscreen();" href="javascript:void(0);" class="header-link">
@@ -66,7 +78,6 @@
                  </a>
                  <!-- End::header-link -->
              </li>
-
              <!-- Start::header-element -->
              <li class="header-element notifications-dropdown d-xl-block d-none dropdown">
                  <!-- Start::header-link|dropdown-toggle -->
@@ -84,9 +95,9 @@
                  <div class="main-header-dropdown dropdown-menu dropdown-menu-end" data-popper-placement="none">
                      <div class="p-3">
                          <div class="d-flex align-items-center justify-content-between">
-                             <p class="mb-0 fs-15 fw-medium">Notifications</p>
+                             <p class="mb-0 fs-15 fw-medium">{{ __('administration.notifications') }}</p>
                              <span class="badge bg-secondary text-fixed-white" id="notifiation-data">{{ $unreadCount }}
-                                 Unread</span>
+                                 {{ __('administration.unread') }}</span>
                          </div>
                      </div>
                      <div class="dropdown-divider"></div>
@@ -98,7 +109,7 @@
                                          href="{{ admin_url('administration/notification/view/' . encryptId($notification['id'])) }}">
                                          <div class="d-flex align-items-center">
                                              <div class="pe-2 lh-1">
-                                                 <img  src="{{ asset($notification['icon']) }}"
+                                                 <img src="{{ asset($notification['icon']) }}"
                                                      alt=""style="width:70px; height:70px; object-fit:contain; padding:4px;">
                                              </div>
                                              <div class="flex-grow-1 d-flex align-items-center justify-content-between">
@@ -118,16 +129,14 @@
                              @endforeach
                          @else
                              <div class="mt-5" style="text-align: center">
-                                 <h6 class="notification-head"> We couldn't fint any notification</h6>
+                                 <h6 class="notification-head">{{ __('administration.notfindnotify') }}</h6>
                              </div>
-
                          @endif
                      </ul>
-
                      <div class="p-3 empty-header-item1 border-top">
                          <div class="d-grid">
                              <a href="{{ admin_url('administration/notification/list') }}"
-                                 class="btn btn-primary btn-wave">View All</a>
+                                 class="btn btn-primary btn-wave">{{ __('administration.viewall') }}</a>
                          </div>
                      </div>
                      <div class="p-5 empty-item1 d-none">
@@ -135,14 +144,13 @@
                              <span class="avatar avatar-xl avatar-rounded bg-secondary-transparent">
                                  <i class="ri-notification-off-line fs-2"></i>
                              </span>
-                             <h6 class="fw-medium mt-3">No New Notifications</h6>
+                             <h6 class="fw-medium mt-3">{{ __('administration.no_new_notify') }}</h6>
                          </div>
                      </div>
                  </div>
                  <!-- End::main-header-dropdown -->
              </li>
              <!-- End::header-element -->
-
              <!-- Start::header-element -->
              <li class="header-element dropdown">
                  <!-- Start::header-link|dropdown-toggle -->
@@ -169,19 +177,18 @@
                          </div>
                      </li>
                      <li><a class="dropdown-item d-flex align-items-center" href="{{ admin_url('profile') }}"><i
-                                 class="fe fe-user p-1 rounded-circle bg-primary-transparent me-2 fs-16"></i>Profile</a>
+                                 class="fe fe-user p-1 rounded-circle bg-primary-transparent me-2 fs-16"></i>{{ __('administration.profile') }}</a>
                      </li>
-
                      @if (CheckUserRole(ROLE_SUPERADMIN))
-                     <li><a class="dropdown-item d-flex align-items-center" href="{{ admin_url('admin/setting') }}"><i
-                                 class="fe fe-settings p-1 rounded-circle bg-primary-transparent me-2 fs-16"></i>Settings</a>
-                     </li>
+                         <li><a class="dropdown-item d-flex align-items-center"
+                                 href="{{ admin_url('admin/setting') }}"><i
+                                     class="fe fe-settings p-1 rounded-circle bg-primary-transparent me-2 fs-16"></i>{{ __('administration.settings') }}</a>
+                         </li>
                      @endif
-
                      <li><a class="dropdown-item d-flex align-items-center" href=""
                              onclick="event.preventDefault();document.getElementById('logout-form').submit();"><i
-                                 class="fe fe-lock p-1 rounded-circle bg-primary-transparent ut me-2 fs-16"></i>Log
-                             Out</a></li>
+                                 class="fe fe-lock p-1 rounded-circle bg-primary-transparent ut me-2 fs-16"></i>{{ __('administration.logout') }}</a>
+                     </li>
                      <form id="logout-form" action="{{ admin_url('logout') }}" method="POST" class="d-none">
                          @csrf
                      </form>
@@ -190,10 +197,8 @@
              <!-- End::header-element -->
          </ul>
          <!-- End::header-content-right -->
-
      </div>
      <!-- End::main-header-container -->
-
  </header>
  <!-- /app-header -->
  {{-- @push('script')
@@ -203,7 +208,6 @@
                  e.preventDefault();
                  $(this).next('.dropdown-menu').toggleClass('show');
              });
-
              $(document).on('click', function(e) {
                  if (!$(e.target).closest('.header-element.dropdown').length) {
                      $('.dropdown-menu').removeClass('show');

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Document_management;
-
 use Exception;
 use Carbon\Carbon;
 use App\Models\User;
@@ -12,7 +10,6 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\Master\Location;
 use App\Models\Document_management\Document_Manage_Model;
 use App\Models\Document_management\Document_Assign_Model;
-
 class Document_Dashboard_Controller extends Controller
 {
     private $User;
@@ -21,8 +18,6 @@ class Document_Dashboard_Controller extends Controller
     private $company;
     private $manage_document;
     private $assign_document;
-
-
     public function __construct()
     {
         $this->User = new User();
@@ -43,7 +38,6 @@ class Document_Dashboard_Controller extends Controller
                 in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
-
             ) {
                 $masterLink = [
                     [
@@ -61,23 +55,18 @@ class Document_Dashboard_Controller extends Controller
                         'icon_color' => 'text-primary',
                     ]
                 ];
-
                 $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
-
                 $data = [
                     'masterLink' => $masterLink,
                     'companyList' => $companyList,
-
                 ];
             }
             return view('document_management.dashboard.dashboard', $data);
         }
     }
-
     public function DocumentDisplayCardDashboard(Request $request)
     {
         try {
-
             $company_id    = $request->input('company_id');
             $location_id   = $request->input('location_id');
             $unit_id       = $request->input('unit_id');
@@ -118,7 +107,6 @@ class Document_Dashboard_Controller extends Controller
             $department_id       = $request->department_id;
             $start_date = $request->input('start_date');
             $end_date = $request->input('end_date');
-
             $rows = $this->manage_document->getpolicymonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
             $categories = [];
@@ -154,7 +142,6 @@ class Document_Dashboard_Controller extends Controller
             $department_id = $request->department_id;
             $start_date       = $request->start_date;
             $end_date       = $request->end_date;
-
             $statusData = $this->manage_document->getDocumentStatusCount(
                 $company_id,
                 $location_id,
@@ -163,7 +150,6 @@ class Document_Dashboard_Controller extends Controller
                 $start_date,
                 $end_date
             );
-
             return response()->json([
                 'status_data' => $statusData
             ]);
@@ -183,22 +169,17 @@ class Document_Dashboard_Controller extends Controller
             $department_id = $request->department_id;
             $start_date       = $request->start_date;
             $end_date       = $request->end_date;
-
-
             $rows = $this->assign_document
                 ->getassigndocByMonth($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month');
-
             $categories = [];
             $data = [];
             $months = [];
-
             for ($m = 1; $m <= 12; $m++) {
                 $categories[] = Carbon::create()->month($m)->format('F');
                 $months[] = $m;
                 $data[] = isset($rows[$m]) ? (int)$rows[$m]->count : 0;
             }
-
             return response()->json([
                 'categories' => $categories,
                 'series' => [
@@ -214,8 +195,6 @@ class Document_Dashboard_Controller extends Controller
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
-
     public function AssignStatus(Request $request)
     {
         try {
@@ -225,7 +204,6 @@ class Document_Dashboard_Controller extends Controller
             $department_id = $request->department_id;
             $start_date       = $request->start_date;
             $end_date       = $request->end_date;
-
             $statusData = $this->assign_document->getAssignStatusCount(
                 $company_id,
                 $location_id,
@@ -234,7 +212,6 @@ class Document_Dashboard_Controller extends Controller
                 $start_date,
                 $end_date
             );
-
             return response()->json([
                 'status_data' => $statusData
             ]);
@@ -246,4 +223,3 @@ class Document_Dashboard_Controller extends Controller
         }
     }
 }
- 

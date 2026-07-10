@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Ptw\Permit;
+
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -67,7 +68,6 @@ class Ptw_General extends Controller
         $this->ptw_gen_img_oth = new Ptw_Gen_Image_Oth();
         $this->ptw_hira = new Ptw_Hira_Modal();
         $this->ptw_gen_img_app = new Ptw_Gen_Img_App();
-
     }
     public function index(Request $request)
     {
@@ -94,25 +94,26 @@ class Ptw_General extends Controller
                             $user_id = Auth::id();
                             $empId = $user->id;
                             $user_type = $user->role;
-                           if (
-                                CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN || $user_id == $row->ptw_reporter_id) && ($row->ptw_app_status == 0 || $row->ptw_app_status == 2 || $row->ptw_app_status == 5 || $row->ptw_app_status == 7 || $row->ptw_app_status == 8 || $row->ptw_app_status == 9)) {
-                                $btn .= '<a href="' . admin_url('ptw/general/edit/' . encryptId($row->id)) . '?action=edit" title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
+                            if (
+                                CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN || $user_id == $row->ptw_reporter_id) && ($row->ptw_app_status == 0 || $row->ptw_app_status == 2 || $row->ptw_app_status == 5 || $row->ptw_app_status == 7 || $row->ptw_app_status == 8 || $row->ptw_app_status == 9)
+                            ) {
+                                $btn .= '<a href="' . admin_url('ptw/general/edit/' . encryptId($row->id)) . '?action=edit" title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
 
-                            if (CheckUserPermission('view') ) {
-                                $btn .= ' <a href="' . admin_url('ptw/general/view/' . encryptId($row->id)) . '" class="" title="View">
+                            if (CheckUserPermission('view')) {
+                                $btn .= ' <a href="' . admin_url('ptw/general/view/' . encryptId($row->id)) . '" class="" title="' . __('ptw.btn_view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
 
-                                $btn .= '<a href="' . admin_url('ptw/general/pdf/' . encryptId($row->id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
+                            $btn .= '<a href="' . admin_url('ptw/general/pdf/' . encryptId($row->id)) . '" title="' . __('ptw.general_permit_pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
 
-                            if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                            if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)) {
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('ptw.btn_delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'ptw_report_datetime', 'ptw_review_datetime','ptw_approve_datetime','ptw_status'])
+                        ->rawColumns(['action', 'ptw_report_datetime', 'ptw_review_datetime', 'ptw_approve_datetime', 'ptw_status'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -120,7 +121,7 @@ class Ptw_General extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
                 }
             }
             $user_id = Auth::id();
@@ -215,21 +216,21 @@ class Ptw_General extends Controller
                 ]);
             }
             $messages = [
-                'cont_company.required'  => 'Company is required.',
-                'cont_location.required' => 'Location is required.',
-                'cont_unit.required'     => 'Unit is required.',
-                'cont_dept.required'     => 'Department is required.',
-                'project_id.required'    => 'Project is required.',
-                'specific_area.required' => 'Specific area is required.',
-                'approved_by.required'   => 'Approved By is required.',
+                'cont_company.required'  => __('ptw.val_company_required'),
+                'cont_location.required' => __('ptw.val_location_required'),
+                'cont_unit.required'     => __('ptw.val_unit_required'),
+                'cont_dept.required'     => __('ptw.val_department_required'),
+                'project_id.required'    => __('ptw.val_project_required'),
+                'specific_area.required' => __('ptw.val_specific_area_required'),
+                'approved_by.required'   => __('ptw.val_approved_by_required'),
                 // Submit-only messages
-                'ptw_date.required'      => 'Date of Permit is required.',
-                'shift.required'         => 'Shift is required.',
-                'fromtime.required'      => 'Valid From time is required.',
-                'totime.required'        => 'Valid To time is required.',
-                'work_loc_doc.required'  => 'Work Location Document is required.',
-                'work_loc_doc.*.mimes'   => 'Allowed file types: PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG.',
-                'work_loc_doc.*.max'     => 'File size must be less than 5MB.',
+                'ptw_date.required'      => __('ptw.val_date_of_permit_required'),
+                'shift.required'         => __('ptw.val_shift_required'),
+                'fromtime.required'      => __('ptw.val_valid_from_required'),
+                'totime.required'        => __('ptw.val_valid_to_required'),
+                'work_loc_doc.required'  => __('ptw.val_work_location_doc_required'),
+                'work_loc_doc.*.mimes'   => __('ptw.val_allowed_file_types'),
+                'work_loc_doc.*.max'     => __('ptw.val_file_size_limit'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -264,14 +265,14 @@ class Ptw_General extends Controller
                     'ptw_status' => 1,
                 ];
                 // dd($details);
-                if( $details['ptw_app_status'] == 1){
+                if ($details['ptw_app_status'] == 1) {
                     $reporter = (array) $ptw_general_main->ptw_reporter_id;
                     $Permit_Permission = INCPERM;
                     $reviewerIds = getReviewersId($Permit_Permission['reviewer']);
                     $emplist  = is_array($ptw_general_main->ptw_approved_by)
                         ? $ptw_general_main->ptw_approved_by
                         : explode(',', $ptw_general_main->ptw_approved_by); // convert string to array if CSV
-                    $assignedUsers = array_unique(array_merge($reporter, $emplist,$reviewerIds));
+                    $assignedUsers = array_unique(array_merge($reporter, $emplist, $reviewerIds));
                     $officer_email = getMultiUseremail($assignedUsers);
                     if (!is_array($officer_email)) {
                         $officer_email = explode(',', $officer_email);
@@ -282,7 +283,7 @@ class Ptw_General extends Controller
                         new GeneralStoreAndUpdateEmail($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'New General Permit has been created';
+                    $message = __('ptw.general_created_notification');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -290,7 +291,11 @@ class Ptw_General extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['ptw_reporter_id'])) . ' has created a New General Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Reported Date & Time' . Displaydatetimeformat($details['ptw_report_datetime']),
+                            'message' => __('ptw.general_created_by', [
+                                'user' => getUsername($details['ptw_reporter_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -301,16 +306,16 @@ class Ptw_General extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Permit created successfully!');
+                Session::flash('success', __('ptw.permit_created'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/general_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
@@ -340,18 +345,18 @@ class Ptw_General extends Controller
                 ]);
             }
             $messages = [
-                'cont_company.required'  => 'Company is required.',
-                'cont_location.required' => 'Location is required.',
-                'cont_unit.required'     => 'Unit is required.',
-                'cont_dept.required'     => 'Department is required.',
-                'project_id.required'    => 'Project is required.',
-                'specific_area.required' => 'Specific area is required.',
-                'approved_by.required'   => 'Approved By is required.',
+                'cont_company.required'  => __('ptw.val_company_required'),
+                'cont_location.required' => __('ptw.val_location_required'),
+                'cont_unit.required'     => __('ptw.val_unit_required'),
+                'cont_dept.required'     => __('ptw.val_department_required'),
+                'project_id.required'    => __('ptw.val_project_required'),
+                'specific_area.required' => __('ptw.val_specific_area_required'),
+                'approved_by.required'   => __('ptw.val_approved_by_required'),
                 // Submit-only messages
-                'ptw_date.required'      => 'Date of Permit is required.',
-                'shift.required'         => 'Shift is required.',
-                'fromtime.required'      => 'Valid From time is required.',
-                'totime.required'        => 'Valid To time is required.',
+                'ptw_date.required'      => __('ptw.val_date_of_permit_required'),
+                'shift.required'         => __('ptw.val_shift_required'),
+                'fromtime.required'      => __('ptw.val_valid_from_required'),
+                'totime.required'        => __('ptw.val_valid_to_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -387,14 +392,14 @@ class Ptw_General extends Controller
                     'ptw_app_status' => $ptw_general_permit->ptw_app_status,
                     'ptw_status' => 2,
                 ];
-                if( $details['ptw_app_status'] == 1){
+                if ($details['ptw_app_status'] == 1) {
                     $reporter = (array) $ptw_general_permit->ptw_reporter_id;
                     $Permit_Permission = INCPERM;
                     $reviewerIds = getReviewersId($Permit_Permission['reviewer']);
                     $emplist  = is_array($ptw_general_permit->ptw_approved_by)
                         ? $ptw_general_permit->ptw_approved_by
                         : explode(',', $ptw_general_permit->ptw_approved_by); // convert string to array if CSV
-                    $assignedUsers = array_unique(array_merge($reporter, $emplist,$reviewerIds));
+                    $assignedUsers = array_unique(array_merge($reporter, $emplist, $reviewerIds));
                     $officer_email = getMultiUseremail($assignedUsers);
                     if (!is_array($officer_email)) {
                         $officer_email = explode(',', $officer_email);
@@ -405,7 +410,7 @@ class Ptw_General extends Controller
                         new GeneralStoreAndUpdateEmail($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'General Permit has been Updated';
+                    $message = __('ptw.general_updated_notification');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -413,7 +418,11 @@ class Ptw_General extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['ptw_reporter_id'])) . ' has update a General Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Reported Date & Time' . Displaydatetimeformat($details['ptw_report_datetime']),
+                            'message' => __('ptw.general_updated_by', [
+                                'user' => getUsername($details['ptw_reporter_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -424,16 +433,16 @@ class Ptw_General extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Permit Updated successfully!');
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/general_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
@@ -458,9 +467,9 @@ class Ptw_General extends Controller
 
             $ptw_general_main = $this->ptw_general_permit->find($id);
             $items = $this->ptw_Item->where('fk_ptw_id', $id)->get()->keyBy('fk_precaution_id');
-            $ptw_gen_evidences = $this->ptw_gen_img->where('fk_ptw_id',$id)->get()->groupBy('fk_img_precaution_id');
-            $ptw_gen_img_work = $this->ptw_gen_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','2')->first();
-            $ptw_gen_img_oth = $this->ptw_gen_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','1')->get();
+            $ptw_gen_evidences = $this->ptw_gen_img->where('fk_ptw_id', $id)->get()->groupBy('fk_img_precaution_id');
+            $ptw_gen_img_work = $this->ptw_gen_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '2')->first();
+            $ptw_gen_img_oth = $this->ptw_gen_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_general_main->ptw_approved_by);
             // dd($ptw_general_main->ptw_hira);
             $data = array(
@@ -497,7 +506,7 @@ class Ptw_General extends Controller
         try {
             $id = $request->id;
             if (!$id) {
-                return response()->json(['status' => false, 'msg' => 'Image not found'], 404);
+                return response()->json(['status' => false, 'msg' => __('ptw.image_not_found')], 404);
             }
             $image = $this->ptw_gen_img->find($id);
             if ($image) {
@@ -508,11 +517,11 @@ class Ptw_General extends Controller
                     'ptw_pre_attach_status' => '0',
                     'trash' => 'YES'
                 ]);
-                return response()->json(['status' => true, 'msg' => 'Evidence image deleted']);
+                return response()->json(['status' => true, 'msg' => __('ptw.evidence_image_deleted')]);
             }
-            return response()->json(['status' => false, 'msg' => 'Image not found'], 404);
+            return response()->json(['status' => false, 'msg' => __('ptw.image_not_found')], 404);
         } catch (\Exception $e) {
-            return response()->json(['status' => false, 'msg' => 'Something went wrong'], 500);
+            return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -521,7 +530,7 @@ class Ptw_General extends Controller
         try {
             $id = $request->id;
             if (!$id) {
-                return response()->json(['status' => false, 'msg' => 'Document not found'], 404);
+                return response()->json(['status' => false, 'msg' => __('ptw.document_not_found')], 404);
             }
             $doc = $this->ptw_gen_img_oth->find($id);
             if ($doc) {
@@ -532,12 +541,11 @@ class Ptw_General extends Controller
                     'ptw_pre_attach_status' => '0',
                     'trash' => 'YES'
                 ]);
-                return response()->json(['status' => true, 'msg' => 'Document deleted']);
+                return response()->json(['status' => true, 'msg' => __('ptw.document_deleted')]);
             }
-            return response()->json(['status' => false, 'msg' => 'Document not found'], 404);
-
+            return response()->json(['status' => false, 'msg' => __('ptw.document_not_found')], 404);
         } catch (\Exception $e) {
-            return response()->json(['status' => false, 'msg' => 'Something went wrong'], 500);
+            return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
 
@@ -546,9 +554,9 @@ class Ptw_General extends Controller
         try {
             $id = decryptId($request->id);
             $this->ptw_general_permit->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'General deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('ptw.general_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
     public function View_General(Request $request)
@@ -567,17 +575,17 @@ class Ptw_General extends Controller
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '1')->where('approve_status', '1')->get();
             $ptw_general_main = $this->ptw_general_permit->find($id);
             $items = $this->ptw_Item->where('fk_ptw_id', $id)->get()->keyBy('fk_precaution_id');
-            $ptw_gen_evidences = $this->ptw_gen_img->where('fk_ptw_id',$id)->get()->groupBy('fk_img_precaution_id');
-            $ptw_gen_img_work = $this->ptw_gen_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','2')->first();
-            $ptw_gen_img_oth = $this->ptw_gen_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','1')->get();
+            $ptw_gen_evidences = $this->ptw_gen_img->where('fk_ptw_id', $id)->get()->groupBy('fk_img_precaution_id');
+            $ptw_gen_img_work = $this->ptw_gen_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '2')->first();
+            $ptw_gen_img_oth = $this->ptw_gen_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_general_main->ptw_approved_by);
             $selectedHiraIds = collect(explode(',', $ptw_general_main->ptw_hira))->filter()->map(fn($id) => (int)$id);
 
-            $reviewer_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1,2])->get();
+            $reviewer_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1, 2])->get();
             $getreviewImage = $this->ptw_gen_img_app->where('ptw_pre_file_type', 1)->get();
-            $approver_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3,4])->get();
+            $approver_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3, 4])->get();
             $getapproverImage = $this->ptw_gen_img_app->where('ptw_pre_file_type', 2)->get();
-            $final_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [5,6])->get();
+            $final_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [5, 6])->get();
             $getfinalImage = $this->ptw_gen_img_app->where('ptw_pre_file_type', 3)->get();
             // dd($reviewerIds);
             $data = array(
@@ -629,17 +637,17 @@ class Ptw_General extends Controller
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '1')->where('approve_status', '1')->get();
             $ptw_general_main = $this->ptw_general_permit->find($id);
             $items = $this->ptw_Item->where('fk_ptw_id', $id)->get()->keyBy('fk_precaution_id');
-            $ptw_gen_evidences = $this->ptw_gen_img->where('fk_ptw_id',$id)->get()->groupBy('fk_img_precaution_id');
-            $ptw_gen_img_work = $this->ptw_gen_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','2')->first();
-            $ptw_gen_img_oth = $this->ptw_gen_img_oth->where('fk_ptw_id',$id)->where('ptw_pre_file_type','1')->get();
+            $ptw_gen_evidences = $this->ptw_gen_img->where('fk_ptw_id', $id)->get()->groupBy('fk_img_precaution_id');
+            $ptw_gen_img_work = $this->ptw_gen_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '2')->first();
+            $ptw_gen_img_oth = $this->ptw_gen_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_general_main->ptw_approved_by);
             $selectedHiraIds = collect(explode(',', $ptw_general_main->ptw_hira))->filter()->map(fn($id) => (int)$id);
 
-            $reviewer_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1,2])->get();
+            $reviewer_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1, 2])->get();
             $getreviewImage = $this->ptw_gen_img_app->where('ptw_pre_file_type', 1)->get();
-            $approver_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3,4])->get();
+            $approver_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3, 4])->get();
             $getapproverImage = $this->ptw_gen_img_app->where('ptw_pre_file_type', 2)->get();
-            $final_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [5,6])->get();
+            $final_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [5, 6])->get();
             $getfinalImage = $this->ptw_gen_img_app->where('ptw_pre_file_type', 3)->get();
             $data = array(
                 'user' => $user,
@@ -664,22 +672,23 @@ class Ptw_General extends Controller
                 'getapproverImage' => $getapproverImage,
                 'final_log' => $final_log,
                 'getfinalImage' => $getfinalImage,
-                'pagetitle' => 'PTW General'
+                'pagetitle' => __('ptw.ptw_general_pdf')
 
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('ptw.permit.general.action_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "PTW General.pdf";
+            $filename = __('ptw.general_permit_pdf') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -755,7 +764,7 @@ class Ptw_General extends Controller
                         new GeneralReviewerApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'General Permit Reviewer has been Approved';
+                    $message = __('ptw.general_reviewer_approved');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -763,7 +772,11 @@ class Ptw_General extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['reviewer_id'])) . ' has Approved a General Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Approved Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.general_reviewer_approved_by', [
+                                'user' => getUsername($details['reviewer_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -773,8 +786,7 @@ class Ptw_General extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
-                }
-                elseif ($reject === "Reject") {
+                } elseif ($reject === "Reject") {
                     $useeApprove = [
                         'ptw_app_status'              => 5,
                         'ptw_hsse_es_id'              => $user_id,
@@ -810,7 +822,7 @@ class Ptw_General extends Controller
                         new GeneralReviewerApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'General Permit Reviewer has been Rejected';
+                    $message = __('ptw.general_reviewer_rejected');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -818,7 +830,11 @@ class Ptw_General extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['reviewer_id'])) . ' has Rejected a General Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Rejected Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.general_reviewer_rejected_by', [
+                                'user' => getUsername($details['reviewer_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -831,17 +847,17 @@ class Ptw_General extends Controller
                 }
                 $this->ptw_general_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_gen_app->create($useeApproveNew);
-                $this->ptw_gen_img_app->storeRevAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_general_main->ptw_reporter_id);
-                Session::flash('success', 'Permit Updated successfully!');
+                $this->ptw_gen_img_app->storeRevAppDoc($app_data->ptw_app_auto_id, $ptw_id, $ptw_general_main->ptw_reporter_id);
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/general_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
@@ -912,7 +928,7 @@ class Ptw_General extends Controller
                         new GeneralApproverApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'General Permit Approver has been Approved';
+                    $message = __('ptw.general_approver_approved');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -920,7 +936,11 @@ class Ptw_General extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Approved a General Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Approved Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.general_approver_approved_by', [
+                                'user' => getUsername($details['approver_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -930,8 +950,7 @@ class Ptw_General extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
-                }
-                elseif ($reject === "Reject") {
+                } elseif ($reject === "Reject") {
                     $useeApprove = [
                         'ptw_app_status'              => 7,
                         'ptw_hsse_id'              => $user_id,
@@ -969,7 +988,7 @@ class Ptw_General extends Controller
                         new GeneralApproverApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'General Permit Approver has been Rejected';
+                    $message = __('ptw.general_approver_rejected');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -977,7 +996,11 @@ class Ptw_General extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Rejected a General Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Rejected Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.general_approver_rejected_by', [
+                                'user' => getUsername($details['approver_id']),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -990,17 +1013,17 @@ class Ptw_General extends Controller
                 }
                 $this->ptw_general_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_gen_app->create($useeApproveNew);
-                $this->ptw_gen_img_app->storeAppDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_general_main->ptw_reporter_id);
-                Session::flash('success', 'Permit Updated successfully!');
+                $this->ptw_gen_img_app->storeAppDoc($app_data->ptw_app_auto_id, $ptw_id, $ptw_general_main->ptw_reporter_id);
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/general_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
@@ -1063,7 +1086,7 @@ class Ptw_General extends Controller
                     $emplist  = is_array($ptw_general_main->ptw_approved_by)
                         ? $ptw_general_main->ptw_approved_by
                         : explode(',', $ptw_general_main->ptw_approved_by);
-                    $assignedUsers = array_unique(array_merge($reporter, $reviewerIds,$emplist));
+                    $assignedUsers = array_unique(array_merge($reporter, $reviewerIds, $emplist));
                     $officer_email = getUseremail($assignedUsers);
                     if (!is_array($officer_email)) {
                         $officer_email = explode(',', $officer_email);
@@ -1073,7 +1096,7 @@ class Ptw_General extends Controller
                         new GeneralFinalApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'General Permit Final Approver has been Closed';
+                    $message = __('ptw.general_final_closed');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -1081,7 +1104,11 @@ class Ptw_General extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Closed a General Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Closed Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.general_closed_by', [
+                                'user' => getUsername(Auth::id()),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1091,8 +1118,7 @@ class Ptw_General extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
-                }
-                elseif ($reject === "Stop Permit") {
+                } elseif ($reject === "Stop Permit") {
                     $useeApprove = [
                         'ptw_app_status'              => 2,
                         'ptw_hsse_id'              => $user_id,
@@ -1123,7 +1149,7 @@ class Ptw_General extends Controller
                     $emplist  = is_array($ptw_general_main->ptw_approved_by)
                         ? $ptw_general_main->ptw_approved_by
                         : explode(',', $ptw_general_main->ptw_approved_by);
-                    $assignedUsers = array_unique(array_merge($reporter,$reviewerIds,$emplist));
+                    $assignedUsers = array_unique(array_merge($reporter, $reviewerIds, $emplist));
                     $officer_email = getUseremail($assignedUsers);
                     if (!is_array($officer_email)) {
                         $officer_email = explode(',', $officer_email);
@@ -1133,7 +1159,7 @@ class Ptw_General extends Controller
                         new GeneralFinalApp($details)
                     );
                     $notfid = $details['ptw_id'];
-                    $message = 'General Permit Final Approver has been Stopped Permit';
+                    $message = __('ptw.general_final_stopped');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -1141,7 +1167,11 @@ class Ptw_General extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => (getUsername($details['approver_id'])) . ' has Stopped a General Permit and Date of Permit :  ' . displaydateformat($details['ptw_date']) . ' and Stopped Date & Time' . Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            'message' => __('ptw.general_stopped_by', [
+                                'user' => getUsername(Auth::id()),
+                                'date' => displaydateformat($details['ptw_date']),
+                                'datetime' => Displaydatetimeformat(date('Y-m-d H:i:s')),
+                            ]),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1151,21 +1181,20 @@ class Ptw_General extends Controller
                         'created_by' => Auth::id(),
                     );
                     notificationSave($notificationData);
-
                 }
                 $this->ptw_general_permit->where('id', $ptw_id)->update($useeApprove);
                 $app_data = $this->ptw_gen_app->create($useeApproveNew);
-                $this->ptw_gen_img_app->storeFinalDoc($app_data->ptw_app_auto_id,$ptw_id,$ptw_general_main->ptw_reporter_id);
-                Session::flash('success', 'Permit Updated successfully!');
+                $this->ptw_gen_img_app->storeFinalDoc($app_data->ptw_app_auto_id, $ptw_id, $ptw_general_main->ptw_reporter_id);
+                Session::flash('success', __('ptw.permit_updated'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('ptw.something_went_wrong'));
             }
             return redirect(admin_url('ptw/general_work_permit_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('ptw.something_went_wrong'));
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
@@ -1176,20 +1205,24 @@ class Ptw_General extends Controller
             $allData = $this->ptw_general_permit->exportdata();
             $PTW_STATUS = PTW_STATUS;
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('ptw.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Permit ID',
-                'Project',
-                'Applied By',
-                'Applied Date & Time',
-                'Reviewed By',
-                'Reviewed Date & Time',
-                'Approved By',
-                "Approved Date & Time",
+                __('ptw.col_permit_id'),
+                __('ptw.col_project'),
+                __('ptw.col_applied_by'),
+                __('ptw.col_applied_date_time'),
+                __('ptw.col_reviewed_by'),
+                __('ptw.col_reviewed_date_time'),
+                __('ptw.col_approved_by'),
+                __('ptw.col_approved_date_time'),
                 __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -1203,10 +1236,13 @@ class Ptw_General extends Controller
                 $export[] =  $data->approved_by;
                 $export[] =  Displaydatetimeformat($data->ptw_approve_datetime);
                 $export[] =  strip_tags($PTW_STATUS[$data->ptw_app_status]);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('PTW General List.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('ptw.general_permit_list') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1219,37 +1255,35 @@ class Ptw_General extends Controller
     public function ExportPdf(Request $request)
     {
         try {
-            // dd($request);
             $allData = $this->ptw_general_permit->exportdata();
             $PTW_STATUS = PTW_STATUS;
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('ptw.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Permit ID',
-                'Project',
-                'Applied By',
-                'Applied Date & Time',
-                'Reviewed By',
-                'Reviewed Date & Time',
-                'Approved By',
-                "Approved Date & Time",
+                __('ptw.col_permit_id'),
+                __('ptw.col_project'),
+                __('ptw.col_applied_by'),
+                __('ptw.col_applied_date_time'),
+                __('ptw.col_reviewed_by'),
+                __('ptw.col_reviewed_date_time'),
+                __('ptw.col_approved_by'),
+                __('ptw.col_approved_date_time'),
                 __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
                 'PTW_STATUS' => $PTW_STATUS,
-                'pagetitle' => "PTW General List",
+                'pagetitle' => __('ptw.general_permit_list'),
             );
-
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -1257,13 +1291,14 @@ class Ptw_General extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('ptw.permit.general.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "PTW General List.pdf";
+            $filename = __('ptw.general_permit_list') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
         }
     }
-
 }

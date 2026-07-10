@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Check Points')
+@section('title', __('ptw.check_points'))
 @section('pageurl', admin_url('ptw/exc_checkpoints_list'))
 @section('content')
     <style>
@@ -54,10 +54,10 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item">Excavation Work Permit</li>
-                    <li class="breadcrumb-item active">Check Points List</li>
+                    <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                    <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
+                    <li class="breadcrumb-item">{{ __('ptw.excavation_work_permit') }}</li>
+                    <li class="breadcrumb-item active">{{ __('ptw.check_points_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -67,7 +67,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Check Points List</h5>
+                            <h5 class="card-title">{{ __('ptw.check_points_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('ptw/check_point/add') }}" dataId=""
@@ -82,9 +82,9 @@
                                 <div class="row">
                                     <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Category</label>
+                                                <label class="form-label require">{{ __('ptw.label_category') }}</label>
                                                 <select name="category" id="category" class="form-control select2">
-                                                    <option value="">Select Category</option>
+                                                    <option value="">{{ __('ptw.select_category') }}</option>
                                                     @foreach ($categoryList as $category)
                                                         <option value="{{ encryptId($category->id) }}">
                                                             {{ $category->category }}
@@ -108,8 +108,8 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
-                                        <th>Check points</th>
+                                        <th>{{ __('ptw.label_category') }}</th>
+                                        <th>{{ __('ptw.col_check_points') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>

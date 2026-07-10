@@ -1,11 +1,7 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-
-
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Auth;
@@ -13,48 +9,29 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 use App\Models\Admin\Master\Designation;
 use App\Models\UploadLog;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use App\Models\UserRole;
 use App\Jobs\Admin\Master\ImportDesginationJob;
-
 class DesignationController extends Controller
 {
-    private $company;
-    private $unit;
-    // private $location;
-    private $department;
-    private $user;
     private $uploadlog;
     private $UserRole;
     private $Designation;
-
     public function __construct()
     {
-
-        // $this->company = new Company();
-        // $this->unit = new Unit();
-        // $this->location = new Location();
-        // $this->department = new Department();
-        // $this->user = new User();
         $this->uploadlog = new UploadLog();
         $this->UserRole = new UserRole();
         $this->Designation = new Designation();
     }
-
     public function index(Request $request)
     {
-
         if (Auth::check()) {
             if ($request->ajax()) {
-
-
                 try {
                     $data =  $this->Designation->list();
-                    //   dd($data);
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('created_at', function ($row) {
@@ -66,10 +43,10 @@ class DesignationController extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                            $btn .= '<a href="' . admin_url('designation/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('designation/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                            $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -81,8 +58,7 @@ class DesignationController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -95,7 +71,6 @@ class DesignationController extends Controller
         );
         return view('admin.master.designation.list', $data);
     }
-
     public function Import(Request $request)
     {
         $data = array();
@@ -109,7 +84,7 @@ class DesignationController extends Controller
                 'designation_upload' => 'required',
             ];
             $messages = [
-                'designation_upload.required' => 'Please upload a file',
+                'designation_upload.required' => "{{ __('common.please_upload_file) }}",
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -139,7 +114,6 @@ class DesignationController extends Controller
                     'created_by' => $user_id,
                 );
                 $insert_id =  $this->uploadlog->create($insert_data)->id;
-
                 $details = [
                     "user_id" => $user_id,
                     "log_id" => $insert_id,
@@ -149,25 +123,21 @@ class DesignationController extends Controller
             }
             $insert_data['log_id'] = $insert_id;
             $insert_data['Uploded_by'] = Auth::user()->toArray();
-            Session::flash('success', __('Designation uploaded sucessfully'));
+            Session::flash('success', __('administration.desig_upload_succ'));
             return redirect(admin_url('designation/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', __('Designation upload failed'));
+            Session::flash('error', __('administration.desig_upload_fail'));
             return redirect(admin_url('designation/list'));
         }
     }
-
     public function Add(Request $request)
     {
-
         try {
-
             $userroleList  = $this->UserRole->select('id', 'role_name')->where('status', '1')->get();
             $data = array(
                 'userroleList' => $userroleList
             );
-            // dd("hii");
             return view('admin.master.designation.add', $data);
         } catch (Exception $ex) {
             report($ex);
@@ -182,9 +152,9 @@ class DesignationController extends Controller
                 'user_role' => 'required',
             ];
             $messages = [
-                'designation_id.required' => 'Please enter Designation ID',
-                'designation_name.required' => 'Please enter Designation Name',
-                'user_role.required' => 'Please Select User Role',
+                'designation_id.required' => __("administration.desig_id_req"),
+                'designation_name.required' => __("administration.enter_desig_name"),
+                'user_role.required' => __("administration.select_user_role"),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -192,18 +162,17 @@ class DesignationController extends Controller
             }
             try {
                 $designation = $this->Designation->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('designation/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('designation/list'));
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -229,20 +198,20 @@ class DesignationController extends Controller
                 'user_role' => 'required',
             ];
             $messages = [
-                'designation_id.required' => 'Please enter Designation ID',
-                'designation_name.required' => 'Please enter Designation Name',
-                'user_role.required' => 'Please enter User Role',
+                'designation_id.required' => __("administration.desig_id_req"),
+                'designation_name.required' =>  __("administration.enter_desig_name"),
+                'user_role.required' =>  __("administration.select_user_role"),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->Designation->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('designation/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('designation/list'));
         }
     }
@@ -268,27 +237,29 @@ class DesignationController extends Controller
         try {
             $id = decryptId($request->id);
             $this->Designation->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Designation deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.desig_delete_msg')], 200);
         } catch (Exception $ex) {
-
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
     {
         try {
-            // dd("dkjn");
             $allData = $this->Designation->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Designation ID',
-                'Designation Name',
-                'User Role',
+                __("common.des_id"),
+                __("common.des_name"),
+                __("administration.user_role"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -297,10 +268,13 @@ class DesignationController extends Controller
                 $export[] =  $data->designation_name;
                 $export[] =  $data->role_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Designation Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('administration.designation') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -309,45 +283,49 @@ class DesignationController extends Controller
             report($ex);
         }
     }
-
     public function ExportPdf(Request $request)
     {
         try {
             $allData = $this->Designation->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Designation ID',
-                'Designation Name',
-                'User Role',
+                __("common.des_id"),
+                __("common.des_name"),
+                __("administration.user_role"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Designation Details",
+                'pagetitle' => __('administration.desig_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.master.designation.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Designation Master.pdf";
+            $filename = __('administration.designation') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
         }
     }
-
     public function DownloadSample(Request $request)
     {
         $filedetails =  exportsamplefile('designation');
@@ -359,7 +337,6 @@ class DesignationController extends Controller
     public function list(Request $request, $roleId)
     {
         $roleId = decryptId($roleId);
-
         $id = decryptId($request->id);
         $designation = $this->Designation->ajaxList($roleId, $id);
         // dd(   $locations);

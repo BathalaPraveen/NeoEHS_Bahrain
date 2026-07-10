@@ -1,11 +1,9 @@
 @extends('admin.layouts.layout')
-@section('title', 'Upload Log List')
+@section('title', __('administration.upload_log_list'))
 @section('pageurl', admin_url('administration/uploadlog/list'))
-
 @section('content')
     <div class="main-content app-content">
         <div class="container-fluid">
-
             <!--breadcrumb-->
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
@@ -14,44 +12,40 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Administrator</li>
-                            <li class="breadcrumb-item active" aria-current="page">User</li>
-                            <li class="breadcrumb-item active" aria-current="page">Upload Log</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('administration.oper_mang') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('administration.access_control') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('administration.upload_log_list') }}</li>
                         </ol>
                     </nav>
                 </div>
             </div>
             <!--end breadcrumb-->
             <div class="row">
-
                 <div class="col-12">
-
                     <div class="card mainCard">
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Upload Log List</h5>
+                                    <h5 class="card-title">{{ __('administration.upload_log_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
-
                                 </div>
                             </div>
                         </div>
-
                         <div class="card-body">
                             <hr />
-
                             <div class="table-responsive">
                                 <table id="example2" class="table table-striped table-bordered datatable-list">
                                     <thead>
                                         <tr>
-                                            <th>S No</th>
-                                            <th>Module Name</th>
-                                            <th>File Name</th>
-                                            <th>Date & Time</th>
-                                            <th>Upload By</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>{{ __('administration.module_name') }}</th>
+                                            <th>{{ __('common.file_name') }}</th>
+                                            <th>{{ __('common.date_time') }}</th>
+                                            <th>{{ __('administration.upload_by') }}</th>
+                                            <th>{{ __('common.status') }}</th>
+                                            <th>{{ __('common.action') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -64,13 +58,10 @@
             </div>
         </div>
     </div>
-   
 @stop
-
 @push('script')
     <script type="text/javascript">
         $(function() {
-
             /* Datatable */
             var table = $('.datatable-list').DataTable({
                 "autoWidth": false,
@@ -83,7 +74,6 @@
                 buttons: [
                     'pageLength'
                 ],
-
                 processing: true,
                 serverSide: true,
                 searching: false,
@@ -98,7 +88,6 @@
                     data: function(d) {}
                 },
                 columns: [
-
                     {
                         data: 'DT_RowIndex',
                         orderable: false,
@@ -130,22 +119,19 @@
                     },
                 ]
             });
-
             /* Status Change */
             $(document).on('click', '.StatusChange', function() {
                 var id = $(this).data('id');
                 var types = $(this).data('type');
                 if (types == 1) {
-                    var title = 'Do you want to In-Activate the Language';
-                    var text = 'In-Activate';
+                    var title = '{{ __('administration.inactivate_language_confirm') }}';
+                    var text = '{{ __('administration.inactivate_btn') }}';
                     var btncolor = '#dc3545'
-
                 } else {
-                    var title = 'Do you want to Activate the Language';
-                    var text = 'Activate';
+                    var title = '{{ __('administration.activate_language_confirm') }}';
+                    var text = '{{ __('administration.activate_btn') }}';
                     var btncolor = '#7ddc35'
                 }
-
                 Swal.fire({
                     title: title,
                     showCancelButton: true,
@@ -156,9 +142,6 @@
                         cancelButton: 'btn-skew'
                     },
                 }).then((result) => {
-
-
-
                     if (result.value) {
                         $.ajax({
                             url: "{{ admin_url('company/status') }}",
@@ -199,21 +182,16 @@
                             }
                         });
                     } else if (result.isDenied) {
-                        Swal.fire('Something went wrong', '', 'info');
+                        Swal.fire('{{ __('common.something_went_wrong_short') }}', '', 'info');
                     }
                 })
-
             });
-
             /* Delete Record */
             $(document).on('click', '.recordDelete', function() {
-
                 var id = $(this).data('id');
-
-                var title = 'Do you want to delete the Location';
-                var text = 'Delete';
+                var title = '{{ __('administration.delete_location_confirm') }}';
+                var text = '{{ __('common.delete') }}';
                 var btncolor = '#dc3545'
-
                 Swal.fire({
                     title: title,
                     showDenyButton: false,
@@ -226,7 +204,6 @@
                         cancelButton: 'btn-skew'
                     },
                 }).then((result) => {
-
                     if (result.value) {
                         $.ajax({
                             url: "{{ admin_url('company/delete') }}",
@@ -266,13 +243,10 @@
                             }
                         });
                     } else if (result.isDenied) {
-                        Swal.fire('Something went wrong', '', 'info');
+                        Swal.fire('{{ __('common.something_went_wrong_short') }}', '', 'info');
                     }
                 })
-
-
             });
-
         });
     </script>
 @endpush

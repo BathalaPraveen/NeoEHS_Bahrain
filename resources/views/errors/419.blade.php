@@ -1,5 +1,4 @@
 @extends('errors::customerrorlayout')
-
-@section('title', __('Page Expired'))
+@section('title', __('master.pageexpire_title'))
 @section('code', '419')
 @section('message', __('master.page_expired'))

@@ -1,7 +1,6 @@
 @extends('admin.layouts.layout')
-@section('title', 'Role Add')
+@section('title', __('administration.user_role_add'))
 @section('pageurl', admin_url('administration/role/list'))
-
 @section('content')
 @push('style')
 <style>
@@ -21,32 +20,27 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-
-                        <li class="breadcrumb-item" aria-current="page">Administrator</li>
-                        <li class="breadcrumb-item" aria-current="page">User Role</li>
-                        <li class="breadcrumb-item active" aria-current="page">User Role Add</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.oper_mang') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.access_control') }}</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('administration/role/list') }}">{{ __('common.user_role_list') }}</a> </li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('administration.user_role_add') }}</li>
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
-                                        <h5 class="card-title">User Role Add</h5>
+                                        <h5 class="card-title">{{ __('administration.user_role_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
-
                                         <x-button-back
                                             href="{{ admin_url('administration/role/list') }}"></x-button-back>
                                     </div>
@@ -55,36 +49,28 @@
                             <hr />
                             <form id="role_add" novalidate method="POST"
                                 action="{{ admin_url('administration/role/add/submit') }}" autocomplete="off">
-
                                 <div class="p-4 border rounded">
-                                    <div class="row g-3">
-
+                                    <div class="row g-3 mt-2">
                                         @csrf
-
                                         <div class="col-md-4 form-input">
-                                            <label for="role_id" class="form-label require">User Role ID</label>
+                                            <label for="role_id" class="form-label require">{{ __('administration.user_role_id_label') }}</label>
                                             <input type="text" name="role_id" class="form-control" id="role_id"
                                                 value="{{ getsequence('role') }}" readonly required>
                                         </div>
-
                                         <div class="col-md-4 form-input">
-                                            <label for="role_name" class="form-label require">User Role Name</label>
+                                            <label for="role_name" class="form-label require">{{ __('administration.user_role_name_label') }}</label>
                                             <input type="text" name="role_name" class="form-control" id="role_name"
                                                 value="" required>
                                         </div>
-
-
-
                                     </div>
                                 </div>
                                 <div class="row card-bottom d-flex">
-                                    <div class="col-12 mt-2 mb-3 text-end">
+                                    <div class="col-12 mt-2 mb-3 text-center">
                                         <hr>
                                         <x-button-reset class=""></x-button-reset>
                                         <x-button-submit></x-button-submit>
                                     </div>
                                 </div>
-
                             </form>
                         </div>
                     </div>
@@ -94,9 +80,7 @@
         <!--end row-->
     </div>
 </div>
-
 @stop
-
 @push('script')
 <script type="text/javascript">
     $(document).ready(function() {
@@ -108,22 +92,26 @@
     $(function() {
         $('#role_add').validate({
             rules: {
-
                 role_id: {
                     required: true,
                 },
                 role_name: {
                     required: true,
+                    minlength: 3,
+                    maxlength: 70,
+                    normalizer: function(value) {
+                        return $.trim(value);
+                    }
                 },
-
-
             },
             messages: {
                 role_id: {
-                    required: "Please enter User Role ID",
+                    required: "{{ __('administration.role_id_required') }}",
                 },
                 role_name: {
-                    required: "Please enter User Role Name",
+                    required: "{{ __('administration.role_name_required') }}",
+                    minlength: "{{ __('common.validate_min_length') }}",
+                    maxlength: "{{ __('common.maxchar_70') }}",
                 },
             },
             errorElement: 'span',

@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 
-@section('title', 'Add HIWP – Risk Control Measures')
+@section('title', __('ptw.add_hiwp'))
 @section('pageurl', admin_url('ptw/hiwt_list'))
 
 @section('content')
@@ -15,8 +15,10 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item active">Add HIWP</li>
+                    <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                    <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
+                    <li class="breadcrumb-item"><a href="{{ admin_url('ptw/hiwt_list') }}">{{ __('ptw.hiwp_risk_control') }}</a></li>
+                    <li class="breadcrumb-item active">{{ __('ptw.add_hiwp') }}</li>
                 </ol>
             </nav>
         </div>
@@ -27,7 +29,7 @@
                 <!-- Header -->
                 <div class="card-header bg-white">
                     <div class="d-flex align-items-center">
-                        <h5 class="card-title mb-0">ADD HIWP – RISK CONTROL MEASURES</h5>
+                        <h5 class="card-title mb-0">{{ __('ptw.add_hiwp_risk_control') }}</h5>
                         <div class="ms-auto">
                             <x-button-back href="{{ admin_url('ptw/hiwt_list') }}"></x-button-back>
                         </div>
@@ -44,22 +46,22 @@
 
                         <div class="col-md-12">
                             <label class="form-label fw-bold">
-                                Risk control measures <span class="text-danger">*</span>
+                                {{ __('ptw.col_risk_control_measures') }} <span class="text-danger">*</span>
                             </label>
                             <textarea name="precaution"
                                       id="precaution"
                                       class="form-control"
-                                      placeholder="Enter Risk control measures"></textarea>
+                                      placeholder="{{ __('ptw.placeholder_risk_measures') }}"></textarea>
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label fw-bold">
-                                Required Status <span class="text-danger">*</span>
+                                {{ __('ptw.required_status') }} <span class="text-danger">*</span>
                             </label>
                             <select name="required_status" class="form-control select2">
-                                <option value="">Select Mandatory</option>
-                                <option value="1">Yes</option>
-                                <option value="0">No</option>
+                                <option value="">{{ __('ptw.select_mandatory') }}</option>
+                                <option value="1">{{ __('common.yes') }}</option>
+                                <option value="0">{{ __('common.no') }}</option>
                             </select>
                         </div>
 
@@ -126,11 +128,11 @@
             },
             messages: {
                 precaution: {
-                    required: "Risk control measures is required",
-                    minlength: "Minimum 5 characters required"
+                    required: "{{ __('ptw.val_risk_control_required') }}",
+                    minlength: "{{ __('ptw.val_min_five_chars') }}"
                 },
                 required_status: {
-                    required: "Select Required Status"
+                    required: "{{ __('ptw.val_select_required_status') }}"
                 }
             },
             errorElement: 'span',

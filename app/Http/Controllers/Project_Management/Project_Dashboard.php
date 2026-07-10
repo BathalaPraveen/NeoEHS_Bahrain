@@ -49,7 +49,6 @@ class Project_Dashboard extends Controller
                 in_array(ROLE_SUPERADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_ADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_NORMALUSER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
 
@@ -93,7 +92,7 @@ class Project_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
     public function ProjectMonthCount(Request $request)
@@ -126,7 +125,7 @@ class Project_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Project',
+                        'name' =>  __('project.project'),
                         'data' => $data
                     ]
                 ],
@@ -134,7 +133,7 @@ class Project_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
 
@@ -157,7 +156,7 @@ class Project_Dashboard extends Controller
 
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
 
@@ -189,7 +188,7 @@ class Project_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Tasks',
+                        'name' => __('project.pro_task'),
                         'data' => $data
                     ]
                 ],
@@ -197,7 +196,7 @@ class Project_Dashboard extends Controller
             ]);
         } catch (\Exception $e) {
             report($e);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
 
@@ -220,7 +219,7 @@ class Project_Dashboard extends Controller
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('common.something_went_wrong')
             ], 500);
         }
     }

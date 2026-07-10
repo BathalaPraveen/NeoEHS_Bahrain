@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Api;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Exception;
@@ -14,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\Employee;
 use App\Models\Training_Management\Training;
 use App\Models\Training_Management\OtherEmployee;
-
 class TrainingApiController extends Controller
 {
     private $company;

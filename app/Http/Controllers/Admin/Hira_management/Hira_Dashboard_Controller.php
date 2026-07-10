@@ -60,14 +60,14 @@ class Hira_Dashboard_Controller extends Controller
             $masterLink = [
                 [
                     'link' => 'hira/list',
-                    'name' => 'Hira Management',
+                    'name' => __('hira.hira_management'),
                     'count' => gettotalCount('hira'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                 [
                     'link' => 'hira_atar/list',
-                    'name' => 'atar',
+                    'name' => __('hira.atar_management'),
                     'count' => gettotalCount('hira_atar'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
@@ -117,7 +117,7 @@ class Hira_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('hira.something_went_wrong')], 500);
         }
     }
     public function hiraMonthwise(Request $request)
@@ -145,7 +145,7 @@ class Hira_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Hira',
+                        'name' => __('hira.hira_count'),
                         'data' => $data
                     ]
                 ],
@@ -153,7 +153,7 @@ class Hira_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('hira.something_went_wrong')], 500);
         }
     }
 
@@ -177,7 +177,7 @@ class Hira_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('hira.something_went_wrong')], 500);
         }
     }
     public function hiraReportLikelihood(Request $request)
@@ -200,7 +200,7 @@ class Hira_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('hira.something_went_wrong')], 500);
         }
     }
     public function hiraReportSeverity(Request $request)
@@ -223,7 +223,7 @@ class Hira_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('hira.something_went_wrong')], 500);
         }
     }
   public function HiraRiskMatrixChart(Request $request)
@@ -258,7 +258,7 @@ class Hira_Dashboard_Controller extends Controller
         return response()->json([
             'xaxis'  => [],
             'series' => [],
-            'error'  => 'Something went wrong'
+            'error'  => __('hira.something_went_wrong')
         ], 500);
     }
 }
@@ -296,7 +296,7 @@ class Hira_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'HIRA ATAR',
+                        'name' => __('hira.atar_count'),
                         'data' => $data
                     ]
                 ],
@@ -305,7 +305,7 @@ class Hira_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('hira.something_went_wrong')], 500);
         }
     }
 public function AtarStatusCount(Request $request)
@@ -336,10 +336,8 @@ public function AtarStatusCount(Request $request)
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('hira.something_went_wrong')], 500);
         }
     }
-
-
 
 }

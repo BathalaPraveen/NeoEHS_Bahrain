@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Training_Management;
-
 use Session;
 use DateTime;
 use Response;
@@ -21,9 +19,6 @@ use App\Models\Training_Management\HSEInduction;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Storage;
-
-
-
 use App\Models\Admin\Master\Designation;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -31,7 +26,7 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use App\Models\Admin\Employee;
+use App\Models\Admin\EmployeeManagement\Employee;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\TrainingEmail;
@@ -40,7 +35,6 @@ use App\Models\Training_Management\Master\Feedback;
 use App\Models\Training_Management\Master\InductionEmployee;
 use App\Models\Training_Management\Training;
 use App\Models\Training_Management\OtherEmployee;
-
 class TrainingController extends Controller
 {
     private $company;
@@ -54,16 +48,10 @@ class TrainingController extends Controller
     private $training;
     private $trng_employee;
     private $feedback_questions;
-
-
-
     private $emp_designation;
     private $employee;
-
-
     public function __construct()
     {
-
         $this->company = new Company();
         $this->unit = new Unit();
         $this->location = new Location();
@@ -91,22 +79,14 @@ class TrainingController extends Controller
                         ->addColumn('tr_end_date', function ($row) {
                             return Displaydateformat($row->tr_end_date);
                         })
-
-
                         ->addColumn('status', function ($row) {
-
                             $trng_status_label = config('trng_status_label');
                             $attendance = $row->img_attendance_submit_method;
-
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->tr_start_date;
                             $end_date     = $row->tr_end_date;
-
                             $stat = $row->tr_app_status;
-
                             $is_edit = 1;
-
                             if ($stat == 0) {
                                 $status = $trng_status_label[0];
                             } elseif ($start_date > $current_date) {
@@ -121,24 +101,17 @@ class TrainingController extends Controller
                             } else {
                                 $status = $trng_status_label[2];
                             }
-
                             return $status;
                         })
-
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             $trng_status_label = config('trng_status_label');
                             $attendance = $row->img_attendance_submit_method;
-
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->tr_start_date;
                             $end_date     = $row->tr_end_date;
-
                             $stat = $row->tr_app_status;
-
                             $is_edit = 1;
-
                             if ($stat == 0) {
                                 $status = $trng_status_label[0];
                             } elseif ($start_date > $current_date) {
@@ -153,40 +126,35 @@ class TrainingController extends Controller
                             } else {
                                 $status = $trng_status_label[2];
                             }
-
-
                             if (CheckUserPermission('view') && $stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/training/view/' . encryptId($row->tr_auto_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('trng/training/view/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('common.view') . '">
                                     <i class="fa-solid fa-eye"></i>
                                     </a>';
                             }
                             if (CheckUserPermission('edit') && ($is_edit == 1)) {
-                                $btn .= '<a href="' . admin_url('trng/training/edit/' . encryptId($row->tr_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('trng/training/edit/' . encryptId($row->tr_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->tr_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->tr_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                             <i class="fa-solid fa-trash text-danger"></i>
                                         </a>';
                             }
-
-
                             if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/training/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="Assignview">
+                                $btn .= ' <a href="' . admin_url('trng/training/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('training.assignee_list') . '">
                                     <i class="fas fa-user text-info"></i>
                                     </a>';
-                                $btn .= ' <a href="' . admin_url('trng/training/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="OtherEmployee Assignview">
+                                $btn .= ' <a href="' . admin_url('trng/training/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('training.other_employee_assignview') . '">
                                     <i class="fas fa-users text-info"></i>
                                     </a>';
-                                $btn .= ' <a href="' . admin_url('trng/training/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="PDF">
+                                $btn .= ' <a href="' . admin_url('trng/training/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                     <i class="fas fa-file-pdf text-info"></i>
                                     </a>';
                             }
                             if ($stat != 0 && $current_date >= $start_date) {
-                                $btn .= ' <a href="' . admin_url('trng/training/attendenceview/' . encryptId($row->tr_auto_id)) . '" class="" title="Mark Attendance">
+                                $btn .= ' <a href="' . admin_url('trng/training/attendenceview/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('training.mark_attendance') . '">
                                     <i class="fas fa-id-card text-info"></i>
                                     </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'tr_report_datetime', 'status', 'tr_start_date', 'tr_end_date'])
@@ -197,24 +165,18 @@ class TrainingController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
-
-
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
             'delete_url' => admin_url('trng/training/delete'),
-
-
-
         );
         return view('trng.training.list', $data);
     }
@@ -232,14 +194,12 @@ class TrainingController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
             foreach ($empunitList as $row) {
                 $unitOptions[$row->id] = $row->unit_name;
             }
             foreach ($empdesList as $row) {
                 $desOptions[$row->id] = $row->designation_name;
             }
-
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -251,7 +211,6 @@ class TrainingController extends Controller
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
             );
-
             return view('trng.training.add', $data);
         } catch (Exception $ex) {
             dd($ex);
@@ -261,9 +220,7 @@ class TrainingController extends Controller
     public function Store(Request $request)
     {
         try {
-
             if ($request->action_type != 0) {
-
                 $rules = [
                     'cont_company'     => 'required',
                     'cont_location'    => 'required',
@@ -273,49 +230,41 @@ class TrainingController extends Controller
                     'tr_venue_desc'    => 'required',
                     'tr_conducted_by'     => 'required',
                 ];
-
                 $messages = [
-                    'cont_company.required'    => 'Company Name is required.',
-                    'cont_location.required'   => 'Location Name is required.',
-                    'cont_unit.required'       => 'Unit Name is required.',
-                    'cont_dept.required'       => 'Department Name is required.',
-                    'tr_title.required' =>      'Training Title is required.',
-                    'tr_venue_desc.required'   => 'Venue is required.',
-                    'tr_conducted_by.required'    => 'Faculty Name is required.',
+                    'cont_company.required'    => __('administration.compname_req'),
+                    'cont_location.required'   => __('administration.location_name_req'),
+                    'cont_unit.required'       => __('administration.unitname_req'),
+                    'cont_dept.required'       => __('administration.department_name_req'),
+                    'tr_title.required' =>      __('training.val_enter_training_title'),
+                    'tr_venue_desc.required'   => __('training.val_enter_venue'),
+                    'tr_conducted_by.required'    => __('training.val_enter_faculty_name'),
                 ];
             } else {
-
                 $rules = [
                     'cont_company'  => 'required',
                     'cont_location' => 'required',
                     'cont_unit'     => 'required',
                     'cont_dept'     => 'required',
                 ];
-
                 $messages = [
-                    'cont_company.required'  => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required'     => 'Unit Name is required.',
-                    'cont_dept.required'     => 'Department Name is required.',
+                    'cont_company.required'  => __('administration.compname_req'),
+                    'cont_location.required' => __('administration.location_name_req'),
+                    'cont_unit.required'     => __('administration.unitname_req'),
+                    'cont_dept.required'     => __('administration.department_name_req'),
                 ];
             }
-
             $validator = Validator::make($request->all(), $rules, $messages);
-
             if ($validator->fails()) {
                 return redirect()->back()
                     ->withErrors($validator)
                     ->withInput();
             }
-
             // Store data
             $data = $this->training->store();
             $this->trng_employee->store($data);
             $notfid = $data['tr_auto_id'];
-            // dd($notfid);    
-
+            // dd($notfid);
             if ($request->action_type != 0) {
-
                 $details = [
                     'tr_uni_id'            => $data->tr_uni_id,
                     'tr_reporter_id'       => $data->tr_reporter_id,
@@ -328,22 +277,16 @@ class TrainingController extends Controller
                     'created_at'           => $data->created_at,
                     'web_link'             => admin_url('trng/training/view/' . encryptId($notfid)),
                 ];
-
                 $assignedUsers = [];
-
                 if (!empty($request->tr_emp_ids) && is_array($request->tr_emp_ids)) {
                     $assignedUsers = array_unique($request->tr_emp_ids);
                 }
-
                 if (!empty($assignedUsers)) {
                     $officer_email = getUseremail($assignedUsers);
                     Mail::to($officer_email)->queue(new TrainingEmail($details));
                 }
-
                 if (!empty($assignedUsers)) {
-
-                    $message = 'New Training has been created';
-
+                    $message = __('training.training_created_notification');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type'   => 1,
@@ -364,20 +307,17 @@ class TrainingController extends Controller
                         'assigned_user' => implode(',', $assignedUsers),
                         'created_by'    => Auth::id(),
                     ];
-
                     notificationSave($notificationData);
                 }
             }
-
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('trng/training/list'));
         } catch (\Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/training/list'));
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -401,27 +341,21 @@ class TrainingController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
             foreach ($empunitList as $row) {
                 $unitOptions[$row->id] = $row->unit_name;
             }
             foreach ($empdesList as $row) {
                 $desOptions[$row->id] = $row->designation_name;
             }
-
             $selectedEmpUnits = $hseData->tr_emp_unit_id
                 ? explode(',', $hseData->tr_emp_unit_id)
                 : [];
-
             $selectedEmpDesigs = $hseData->tr_emp_desig_id
                 ? explode(',', $hseData->tr_emp_desig_id)
                 : [];
-
             $selectedEmpIds = $hseData->tr_emp_ids
                 ? explode(',', $hseData->tr_emp_ids)
                 : [];
-
-
             $data = array(
                 'companyList' => $companyList,
                 'otherList' => $otherList,
@@ -449,7 +383,6 @@ class TrainingController extends Controller
         try {
             $id = decryptId($request->id);
             if ($request->action_type != 0) {
-
                 $rules = [
                     'cont_company'     => 'required',
                     'cont_location'    => 'required',
@@ -459,30 +392,27 @@ class TrainingController extends Controller
                     'tr_venue_desc'    => 'required',
                     'tr_title'     => 'required',
                 ];
-
                 $messages = [
-                    'cont_company.required'    => 'Company Name is required.',
-                    'cont_location.required'   => 'Location Name is required.',
-                    'cont_unit.required'       => 'Unit Name is required.',
-                    'cont_dept.required'       => 'Department Name is required.',
-                    'tr_conducted_by.required' => 'Faculty Name is required.',
-                    'tr_venue_desc.required'   => 'Venue is required.',
-                    'tr_title.required'    =>    'Title is required.',
+                    'cont_company.required'    => __('administration.compname_req'),
+                    'cont_location.required'   => __('administration.location_name_req'),
+                    'cont_unit.required'       => __('administration.unitname_req'),
+                    'cont_dept.required'       => __('administration.department_name_req'),
+                    'tr_conducted_by.required' => __('training.val_enter_faculty_name'),
+                    'tr_venue_desc.required'   => __('training.val_enter_venue'),
+                    'tr_title.required'    =>    __('training.val_enter_training_title'),
                 ];
             } else {
-
                 $rules = [
                     'cont_company'  => 'required',
                     'cont_location' => 'required',
                     'cont_unit'     => 'required',
                     'cont_dept'     => 'required',
                 ];
-
                 $messages = [
-                    'cont_company.required'  => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required'     => 'Unit Name is required.',
-                    'cont_dept.required'     => 'Department Name is required.',
+                    'cont_company.required'  => __('administration.compname_req'),
+                    'cont_location.required' => __('administration.location_name_req'),
+                    'cont_unit.required'     => __('administration.unitname_req'),
+                    'cont_dept.required'     => __('administration.department_name_req'),
                 ];
             }
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -490,14 +420,10 @@ class TrainingController extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->training->updatetraining($id);
-
-
             $training = $this->training->where('tr_auto_id', $id)->first();
             $notfid = $training['tr_auto_id'];
-
             $this->trng_employee->updateTrainingEmployees($training);
             if ($request->action_type != 0) {
-
                 $details = [
                     'tr_uni_id'            => $training->tr_uni_id,
                     'tr_reporter_id'       => $training->tr_reporter_id,
@@ -510,22 +436,16 @@ class TrainingController extends Controller
                     'created_at'           => $training->created_at,
                     'web_link'             => admin_url('trng/training/view/' . encryptId($notfid)),
                 ];
-
                 $assignedUsers = [];
-
                 if (!empty($request->tr_emp_ids) && is_array($request->tr_emp_ids)) {
                     $assignedUsers = array_unique($request->tr_emp_ids);
                 }
-
                 if (!empty($assignedUsers)) {
                     $officer_email = getUseremail($assignedUsers);
                     Mail::to($officer_email)->queue(new TrainingEmail($details));
                 }
-
                 if (!empty($assignedUsers)) {
-
-                    $message = 'New Training has been Updated';
-
+                    $message = __('training.training_updated_notification');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type'   => 1,
@@ -546,17 +466,15 @@ class TrainingController extends Controller
                         'assigned_user' => implode(',', $assignedUsers),
                         'created_by'    => Auth::id(),
                     ];
-
                     notificationSave($notificationData);
                 }
             }
-
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/training/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong. Please try again later.');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/training/list'));
         }
     }
@@ -582,43 +500,33 @@ class TrainingController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
             foreach ($empunitList as $row) {
                 $unitOptions[$row->id] = $row->unit_name;
             }
             foreach ($empdesList as $row) {
                 $desOptions[$row->id] = $row->designation_name;
             }
-
             $selectedEmpUnits = $trData->tr_emp_unit_id
                 ? explode(',', $trData->tr_emp_unit_id)
                 : [];
-
             $selectedEmpDesigs = $trData->tr_emp_desig_id
                 ? explode(',', $trData->tr_emp_desig_id)
                 : [];
-
             $selectedEmpIds = $trData->tr_emp_ids
                 ? explode(',', $trData->tr_emp_ids)
                 : [];
-
-
             $viewUnits = $this->unit
                 ->whereIn('id', $selectedEmpUnits)
                 ->pluck('unit_name')
                 ->toArray();
-
             $viewDesignations = $this->Designation
                 ->whereIn('id', $selectedEmpDesigs)
                 ->pluck('designation_name')
                 ->toArray();
-
-
             $viewEmployees = $this->employee
                 ->whereIn('user_id', $selectedEmpIds)
                 ->pluck('emp_name')
                 ->toArray();
-
             $data = array(
                 'companyList' => $companyList,
                 'username' => $username,
@@ -633,7 +541,6 @@ class TrainingController extends Controller
                 'viewDesignations' => $viewDesignations,
                 'viewEmployees' => $viewEmployees,
                 'otherList' => $otherList,
-
             );
             return view('trng/training/view', $data);
         } catch (Exception $error) {
@@ -641,7 +548,6 @@ class TrainingController extends Controller
             report($error->getMessage());
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -664,42 +570,33 @@ class TrainingController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
             foreach ($empunitList as $row) {
                 $unitOptions[$row->id] = $row->unit_name;
             }
             foreach ($empdesList as $row) {
                 $desOptions[$row->id] = $row->designation_name;
             }
-
             $selectedEmpUnits = $trData->tr_emp_unit_id
                 ? explode(',', $trData->tr_emp_unit_id)
                 : [];
-
             $selectedEmpDesigs = $trData->tr_emp_desig_id
                 ? explode(',', $trData->tr_emp_desig_id)
                 : [];
-
             $selectedEmpIds = $trData->tr_emp_ids
                 ? explode(',', $trData->tr_emp_ids)
                 : [];
-
-
             $viewUnits = $this->unit
                 ->whereIn('id', $selectedEmpUnits)
                 ->pluck('unit_name')
                 ->toArray();
-
             $viewDesignations = $this->Designation
                 ->whereIn('id', $selectedEmpDesigs)
                 ->pluck('designation_name')
                 ->toArray();
-
             $viewEmployees = $this->employee
                 ->whereIn('user_id', $selectedEmpIds)
                 ->pluck('emp_name')
                 ->toArray();
-
             $data = array(
                 'companyList' => $companyList,
                 'username' => $username,
@@ -714,20 +611,20 @@ class TrainingController extends Controller
                 'viewDesignations' => $viewDesignations,
                 'viewEmployees' => $viewEmployees,
                 'otherList' => $otherList,
-                'pagetitle' => 'HSE Training PDF',
-
+                'pagetitle' => __('training.pdf_hse_training'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('trng.training.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "HSE Training.pdf";
             $mpdf->Output($filename, 'I');
@@ -763,8 +660,6 @@ class TrainingController extends Controller
                 'empType1' => $emptrngData['type1'],
                 'empType2' => $emptrngData['type2'],
                 'attendanceMethod' => $attendanceMethod,
-
-
             );
             return view('trng/training/attenceview', $data);
         } catch (Exception $error) {
@@ -772,46 +667,37 @@ class TrainingController extends Controller
             report($error->getMessage());
         }
     }
-
     public function saveAttendence()
     {
         try {
-
             $request = request();
             $attendanceMethod = $request->attendance_method;
-
             if ($attendanceMethod == 1) {
                 $this->trng_employee->saveSystemAttendance();
             } else {
                 $this->trng_employee->saveManualAttendance();
             }
-
             return redirect(admin_url('trng/training/list'))
-                ->with('success', 'Attendance Submitted Successfully');
+                ->with('success', __('training.attendance_submitted'));
         } catch (\Exception $e) {
             dd($e);
             return redirect(admin_url('trng/training/list'))
-                ->with('error', 'Attendance cannot be Submitted');
+                ->with('error', __('training.attendance_submit_failed'));
         }
     }
-
-
     public function getempdetails(Request $request)
     {
         $designationIds = $request->designation;
-
         return (getdesiEmployee($designationIds));
     }
-
-
     public function Delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $this->training->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'HSE Training deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('training.hse_training_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -819,32 +705,31 @@ class TrainingController extends Controller
         try {
             $allData = $this->training->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
+                __('training.training_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
                 __("common.start_date"),
                 __("common.end_date"),
-                'Reported Date & Time',
-                'Status'
+                __('training.reported_date_time_short'),
+                __('common.status')
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $trng_status_label = config('trng_status_label');
-
                 $current_date = now()->toDateString();
                 $start_date   = $data->tr_start_date;
                 $end_date     = $data->tr_end_date;
-
                 $stat = $data->tr_app_status;
-
                 if ($stat == 0) {
                     $status = $trng_status_label[0]; // Drafted
                 } elseif ($start_date && $start_date > $current_date) {
@@ -867,6 +752,9 @@ class TrainingController extends Controller
                 $export[] =  Displaydateformat($data->tr_end_date);
                 $export[] =  Displaydatetimeformat($data->tr_report_datetime);
                 $export[] = strip_tags($status);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -884,31 +772,31 @@ class TrainingController extends Controller
         try {
             $allData = $this->training->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
+                __('training.training_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
                 __("common.start_date"),
                 __("common.end_date"),
-                'Reported Date & Time',
-                'Status'
+                __('training.reported_date_time_short'),
+                __('common.status')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "HSE Training Details",
+                'pagetitle' => __('training.pdf_hse_training_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -916,6 +804,8 @@ class TrainingController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.training.import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "HSE Training.pdf";
             $mpdf->Output($filename, 'D');
@@ -929,30 +819,21 @@ class TrainingController extends Controller
         if ($request->ajax()) {
             try {
                 $did = decryptId($id);
-
                 $data = $this->trng_employee->assignee_list($did);
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
-
                     ->addColumn('created_at', function ($row) {
                         return Displaydateformat($row->created_at);
                     })
-
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
-                            return ($attendance_status == 1) ? 'Present' : 'Absent';
+                            return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
-                        return 'Pending';
+                        return __('training.pending');
                     })
-
-
                     ->addColumn('action', function ($row) {
-
                         $btn = '';
                         $tr_attendence_status = $row->tr_attendence_status;
                         $attendance_method   = $row->img_attendance_submit_method;
@@ -961,31 +842,25 @@ class TrainingController extends Controller
                         $main_id  = encryptId($row->tr_auto_id);
                         $fk_tr_emp_id     = encryptId($row->fk_tr_emp_id);
                         $emp_trng_id = encryptId($row->tr_ev_auto_id);
-
-
-
                         if (empty($feedback_type)) {
-
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
-                                    title="Feedback Form">
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '"
+                                    title="' . __('training.feedback_form') . '">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
-
-                            $btn .= '<a href="javascript:void(0);" 
-                                    class="open-upload-modal" 
+                            $btn .= '<a href="javascript:void(0);"
+                                    class="open-upload-modal"
                                 data-training="' . $main_id . '"
                                 data-employee="' . $emp_trng_id . '">
                                     <i class="fas fa-image text-info"></i>
                                 </a>';
                         } elseif ($feedback_type == 1) {
-
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
-                                    title="Feedback Form">
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '"
+                                    title="' . __('training.feedback_form') . '">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
                         } elseif ($feedback_type == 2) {
-                            $btn .= '<a href="javascript:void(0);" 
-                                    class="open-upload-modal" 
+                            $btn .= '<a href="javascript:void(0);"
+                                    class="open-upload-modal"
                                 data-training="' . $main_id . '"
                                 data-employee="' . $emp_trng_id . '">
                                     <i class="fas fa-image text-info"></i>
@@ -997,21 +872,14 @@ class TrainingController extends Controller
                                     data-employee="' . $emp_trng_id . '">
                                     <i class="fas fa-clipboard-check text-info"></i>
                                 </a>';
-
-
-
-
                         //     if (!empty($as_file_path)) {
-                        //         $btn .= ' <a href="' . admin_url('trng/certificate/download/' . $fk_employee_id . '/' . $main_id) . '" 
+                        //         $btn .= ' <a href="' . admin_url('trng/certificate/download/' . $fk_employee_id . '/' . $main_id) . '"
                         //             title="Certificate Download">
                         //             <i class="fas fa-certificate text-info"></i>
                         //         </a>';
                         //     }
-
                         return $btn;
                     })
-
-
                     ->rawColumns(['action', 'created_at', 'attendence_status', 'status'])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -1025,37 +893,35 @@ class TrainingController extends Controller
                 ], 500);
             }
         }
-
         $companyList = $this->company->CompanyList();
-
         return view('trng.training.uniquassign_list', [
             'tr_auto_id'  => $id,
             'companyList' => $companyList,
         ]);
     }
-
     public function UniqueAssignee_ExportExcel(Request $request)
     {
         try {
             $id = decryptId($request->training_auto_id);
-
             $allData = $this->trng_employee->exportdata($id);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Training ID',
-                'Employee ID',
-                'Employee Name',
-                'Unit',
-                'Designation',
-                'Attendence',
-
+                __('training.training_id'),
+                __('training.employee_id'),
+                __('training.employee_name'),
+                __('common.unit_name'),
+                __('training.designation'),
+                __('training.attendance'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $attendance_method = $data->img_attendance_submit_method;
                 $attendance_status = $data->tr_attendence_status;
                 $employee_status_drop = config('employee_status_drop');
@@ -1067,15 +933,16 @@ class TrainingController extends Controller
                 $export[] = $data->unit_name;
                 $export[] = $data->design_name;
                 if ($attendance_method == 1) {
-                    $export[] = ($attendance_status == 1) ? 'Present' : 'Absent';
+                    $export[] = ($attendance_status == 1) ? __('training.present') : __('training.absent');
                 } else {
-                    $export[] = 'Pending';
+                    $export[] = __('training.pending');
                 }
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -1092,29 +959,28 @@ class TrainingController extends Controller
             $allData = $this->trng_employee->exportdata($id);
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Training ID',
-                'Employee ID',
-                'Employee Name',
-                'Unit',
-                'Designation',
-                'Attendence',
-
+                __('training.training_id'),
+                __('training.employee_id'),
+                __('training.employee_name'),
+                __('common.unit_name'),
+                __('training.designation'),
+                __('training.attendance'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "HSE Employee Details",
+                'pagetitle' => __('training.pdf_hse_employee_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -1122,6 +988,8 @@ class TrainingController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.training.assignee_unique_import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
@@ -1130,17 +998,12 @@ class TrainingController extends Controller
             report($ex);
         }
     }
-
-
     public function addAssessmentImage($training_id, $employee_id)
     {
-
         try {
             $training_id = decryptId($training_id);
             $employee_id = decryptId($employee_id);
-
             $employeeData = $this->trng_employee->addAssessmentImage($training_id, $employee_id);
-
             return view('trng.training.add_assessment_image', compact(
                 'training_id',
                 'employee_id',
@@ -1148,44 +1011,33 @@ class TrainingController extends Controller
             ));
         } catch (\Exception $ex) {
             report($ex);
-            return response("Error loading modal", 500);
+            return response(__('common.er_fet_data'), 500);
         }
     }
-
-
     public function SaveAssessmentImgae(Request $request)
     {
         try {
-
             $request->validate([
                 'training_id' => 'required',
                 'employee_id' => 'required',
                 'assessment_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             ]);
-
             $employee = OtherEmployee::where('fk_tr_main_auto_id', $request->training_id)
                 ->where('tr_ev_auto_id', $request->employee_id)
                 ->first();
-
             $imageData = null;
-
             if ($request->hasFile('assessment_image')) {
-
                 $file = $request->file('assessment_image');
-
                 $fileExt  = $file->getClientOriginalExtension();
                 $fileSize = $file->getSize();
                 $fileType = $file->getClientMimeType();
-
                 if ($employee && $employee->as_file_path) {
                     if (Storage::disk('public')->exists($employee->as_file_path)) {
                         Storage::disk('public')->delete($employee->as_file_path);
                     }
                 }
-
                 $fileName = Str::uuid() . '.' . $fileExt;
                 $path = $file->storeAs('hsetraining/assessment_image', $fileName, 'public');
-
                 $imageData = [
                     'filename'  => $fileName,
                     'filetype'  => $fileType,
@@ -1194,7 +1046,6 @@ class TrainingController extends Controller
                     'file_path' => $path,
                 ];
             }
-
             (new OtherEmployee())->SaveAssessmentImage(
                 array_merge(
                     [
@@ -1204,21 +1055,18 @@ class TrainingController extends Controller
                     $imageData ?? []
                 )
             );
-
             return response()->json([
                 'status'  => true,
-                'message' => 'Assessment data saved successfully'
+                'message' => __('training.assessment_data_saved')
             ]);
         } catch (\Exception $e) {
-
             return response()->json([
                 'status'  => false,
-                'message' => 'Assessment data cannot be saved',
+                'message' => __('training.assessment_data_failed'),
                 'error'   => $e->getMessage()
             ], 500);
         }
     }
-
     public function addFeedbackImage($training_id, $employee_id)
     {
         try {
@@ -1238,39 +1086,29 @@ class TrainingController extends Controller
     public function SaveFeedbackImgae(Request $request)
     {
         try {
-
             $request->validate([
                 'training_id'    => 'required',
                 'employee_id'    => 'required',
                 'feedback_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             ]);
-
             $training_id = $request->training_id;
             $employeeId = $request->employee_id;
-
             $employee = OtherEmployee::where('fk_tr_main_auto_id', $training_id)
                 ->where('tr_ev_auto_id', $employeeId)
                 ->first();
-
             $imageData = [];
-
             if ($request->hasFile('feedback_image')) {
-
                 $file = $request->file('feedback_image');
-
                 $fileExt  = $file->getClientOriginalExtension();
                 $fileSize = $file->getSize();
                 $fileType = $file->getClientMimeType();
-
                 if ($employee && $employee->as_file_path) {
                     if (Storage::disk('public')->exists($employee->as_file_path)) {
                         Storage::disk('public')->delete($employee->as_file_path);
                     }
                 }
-
                 $fileName = Str::uuid() . '.' . $fileExt;
                 $path = $file->storeAs('feedback_image', $fileName, 'public');
-
                 $imageData = [
                     'filename'  => $fileName,
                     'filetype'  => $fileType,
@@ -1279,25 +1117,22 @@ class TrainingController extends Controller
                     'file_path' => $path,
                 ];
             }
-
             (new OtherEmployee())->SaveFeedbackImage([
                 'training_id' => $training_id,
                 'employee_id' => $employeeId,
             ] + $imageData);
-
             return response()->json([
                 'status'  => true,
-                'message' => 'Feedback data saved successfully'
+                'message' => __('training.feedback_data_saved')
             ]);
         } catch (\Exception $e) {
             return response()->json([
                 'status'  => false,
-                'message' => 'Feedback data cannot be saved',
+                'message' => __('training.feedback_data_failed'),
                 'error'   => $e->getMessage()
             ], 500);
         }
     }
-
     public function AddFeedback($training_id, $employee_id)
     {
         try {
@@ -1311,11 +1146,9 @@ class TrainingController extends Controller
                 ->where('fk_tr_ev_id', $emp_trng_id)
                 ->get();
             $feedbackMap = [];
-
             foreach ($feedbackformdata as $row) {
                 $feedbackMap[$row->question_id] = $row->qual_check;
             }
-
             $user_id = Auth::id();
             $user = Auth::user();
             $userRole = getUserRoleName($user_id);
@@ -1335,8 +1168,6 @@ class TrainingController extends Controller
                 'Designation' => $Designation,
                 'hseData' => $hseData,
                 'emptrngData' => $emptrngData,
-
-
             );
             return view('trng/training/feedbackfrom', $data);
         } catch (Exception $error) {
@@ -1344,14 +1175,11 @@ class TrainingController extends Controller
             report($error->getMessage());
         }
     }
-
     public function saveFeedbackForm()
     {
         try {
             $request = request();
-
             DB::beginTransaction();
-
             $this->trng_employee->saveFeedback(
                 $request->fk_tr_ev_id,
                 $request->fk_tr_main_id,
@@ -1361,19 +1189,14 @@ class TrainingController extends Controller
                 $request->other_comments,
                 $request->performed_by
             );
-
             DB::commit();
-
             return redirect(admin_url('trng/training/list'))
-                ->with('success', 'Feedback Submitted Successfully');
+                ->with('success', __('training.feedback_submitted'));
         } catch (\Exception $e) {
             DB::rollBack();
             dd($e);
         }
     }
-
-
-
     public function AssessmentPdf($employee_id, $training_id)
     {
         try {
@@ -1387,16 +1210,17 @@ class TrainingController extends Controller
                 'score'      => $finalData['score'],
             ];
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('trng.induction.assessmentpdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "HSE Induction.pdf";
             $mpdf->Output($filename, 'I');
@@ -1405,38 +1229,28 @@ class TrainingController extends Controller
             dd($ex);
         }
     }
-
     public function visitor_list(Request $request)
     {
         if ($request->ajax()) {
             try {
-
                 $data = $this->hse_employee->induction_list();
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
-
                     ->addColumn('created_at', function ($row) {
                         return Displaydateformat($row->created_at);
                     })
-
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
-                            return ($attendance_status == 1) ? 'Present' : 'Absent';
+                            return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
-                        return 'Pending';
+                        return __('training.pending');
                     })
-
                     ->addColumn('status', function ($row) {
                         $employee_status_drop = config('employee_status_drop');
                         return $employee_status_drop[$row->main_status] ?? '-';
                     })
-
-
                     ->rawColumns(['created_at', 'attendence_status', 'status'])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -1451,7 +1265,6 @@ class TrainingController extends Controller
             }
         }
         $companyList = $this->company->CompanyList();
-
         return view('trng.induction.assignee_list', [
             'companyList' => $companyList,
         ]);
@@ -1461,27 +1274,18 @@ class TrainingController extends Controller
         if ($request->ajax()) {
             try {
                 $did = decryptId($id);
-
                 $data = $this->trng_employee->otheremp_list($did);
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
-
-
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
-                            return ($attendance_status == 1) ? 'Present' : 'Absent';
+                            return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
-                        return 'Pending';
+                        return __('training.pending');
                     })
-
-
                     ->addColumn('action', function ($row) {
-
                         $btn = '';
                         $tr_attendence_status = $row->tr_attendence_status;
                         $attendance_method   = $row->img_attendance_submit_method;
@@ -1490,31 +1294,25 @@ class TrainingController extends Controller
                         $main_id  = encryptId($row->tr_auto_id);
                         $fk_tr_emp_id     = encryptId($row->fk_tr_emp_id);
                         $emp_trng_id = encryptId($row->tr_ev_auto_id);
-
-
-
                         if (empty($feedback_type)) {
-
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
-                                    title="Feedback Form">
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '"
+                                    title="' . __('training.feedback_form') . '">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
-
-                            $btn .= '<a href="javascript:void(0);" 
-                                    class="open-upload-modal" 
+                            $btn .= '<a href="javascript:void(0);"
+                                    class="open-upload-modal"
                                 data-training="' . $main_id . '"
                                 data-employee="' . $emp_trng_id . '">
                                     <i class="fas fa-image text-info"></i>
                                 </a>';
                         } elseif ($feedback_type == 1) {
-
-                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '" 
-                                    title="Feedback Form">
+                            $btn .= '<a href="' . admin_url('trng/training/add_feedback_form/' . $main_id . '/' . $emp_trng_id) . '"
+                                    title="' . __('training.feedback_form') . '">
                                     <i class="fas fa-comments text-info"></i>
                                 </a>';
                         } elseif ($feedback_type == 2) {
-                            $btn .= '<a href="javascript:void(0);" 
-                                    class="open-upload-modal" 
+                            $btn .= '<a href="javascript:void(0);"
+                                    class="open-upload-modal"
                                 data-training="' . $main_id . '"
                                 data-employee="' . $emp_trng_id . '">
                                     <i class="fas fa-image text-info"></i>
@@ -1526,21 +1324,14 @@ class TrainingController extends Controller
                                     data-employee="' . $emp_trng_id . '">
                                     <i class="fas fa-clipboard-check text-info"></i>
                                 </a>';
-
-
-
-
                         //     if (!empty($as_file_path)) {
-                        //         $btn .= ' <a href="' . admin_url('trng/certificate/download/' . $fk_employee_id . '/' . $main_id) . '" 
+                        //         $btn .= ' <a href="' . admin_url('trng/certificate/download/' . $fk_employee_id . '/' . $main_id) . '"
                         //             title="Certificate Download">
                         //             <i class="fas fa-certificate text-info"></i>
                         //         </a>';
                         //     }
-
                         return $btn;
                     })
-
-
                     ->rawColumns(['action',  'attendence_status',])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -1554,35 +1345,34 @@ class TrainingController extends Controller
                 ], 500);
             }
         }
-
         $companyList = $this->company->CompanyList();
-
         return view('trng.training.otheremp_list', [
             'tr_auto_id'  => $id,
             'companyList' => $companyList,
         ]);
     }
-
     public function OtherAssignee_ExportExcel(Request $request)
     {
         try {
             $id = decryptId($request->training_auto_id);
-
             $allData = $this->trng_employee->other_exportdata($id);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Training ID',
-                'Employee Name',
-                'Phone Number',
-                'Remarks',
-                'Attendence',
+                __('training.training_id'),
+                __('training.employee_name'),
+                __('training.phone_number'),
+                __('common.remarks'),
+                __('training.attendance'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $attendance_method = $data->img_attendance_submit_method;
                 $attendance_status = $data->tr_attendence_status;
                 $export = [];
@@ -1592,14 +1382,16 @@ class TrainingController extends Controller
                 $export[] = $data->other_phone_number;
                 $export[] = $data->other_remarks ? $data->other_remarks : "-";
                 if ($attendance_method == 1) {
-                    $export[] = ($attendance_status == 1) ? 'Present' : 'Absent';
+                    $export[] = ($attendance_status == 1) ? __('training.present') : __('training.absent');
                 } else {
-                    $export[] = 'Pending';
+                    $export[] = __('training.pending');
+                }
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
                 }
                 $exportData[] = $export;
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload('Other Employee Details.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -1615,27 +1407,27 @@ class TrainingController extends Controller
         try {
             $allData = $this->trng_employee->other_exportdata($id);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Training ID',
-                'Employee Name',
-                'Phone Number',
-                'Remarks',
-                'Attendence',
+                __('training.training_id'),
+                __('training.employee_name'),
+                __('training.phone_number'),
+                __('common.remarks'),
+                __('training.attendance'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "HSE Training Other Employee Details",
+                'pagetitle' => __('training.pdf_hse_training_other_employee'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -1643,6 +1435,8 @@ class TrainingController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.training.assignee_other_import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Other Employees.pdf";
             $mpdf->Output($filename, 'D');
@@ -1655,26 +1449,20 @@ class TrainingController extends Controller
     {
         if ($request->ajax()) {
             try {
-
                 $data = $this->trng_employee->AssigneeList();
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
-
                     ->addColumn('created_at', function ($row) {
                         return Displaydateformat($row->created_at);
                     })
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
-                            return ($attendance_status == 1) ? 'Present' : 'Absent';
+                            return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
-                        return 'Pending';
+                        return __('training.pending');
                     })
-
                     ->rawColumns(['created_at',  'attendence_status',])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -1688,35 +1476,33 @@ class TrainingController extends Controller
                 ], 500);
             }
         }
-
         $companyList = $this->company->CompanyList();
-
         return view('trng.training.assigneelist', [
             'companyList' => $companyList,
         ]);
     }
-
     public function Assignee_ExportExcel(Request $request)
     {
         try {
-
             $allData = $this->trng_employee->Assigneeexportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Training ID',
-                'Employee ID',
-                'Employee Name',
-                'Unit',
-                'Designation',
-                'Attendence',
-
+                __('training.training_id'),
+                __('training.employee_id'),
+                __('training.employee_name'),
+                __('common.unit_name'),
+                __('training.designation'),
+                __('training.attendance'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $attendance_method = $data->img_attendance_submit_method;
                 $attendance_status = $data->tr_attendence_status;
                 $employee_status_drop = config('employee_status_drop');
@@ -1728,15 +1514,16 @@ class TrainingController extends Controller
                 $export[] = $data->unit_name;
                 $export[] = $data->design_name;
                 if ($attendance_method == 1) {
-                    $export[] = ($attendance_status == 1) ? 'Present' : 'Absent';
+                    $export[] = ($attendance_status == 1) ? __('training.present') : __('training.absent');
                 } else {
-                    $export[] = 'Pending';
+                    $export[] = __('training.pending');
                 }
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-
             $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
                 ->addHeader($header)
                 ->addRows(
@@ -1746,35 +1533,33 @@ class TrainingController extends Controller
             report($ex);
         }
     }
-    public function Assignee_ExportPdf(Request $request)
+     public function Assignee_ExportPdf(Request $request)
     {
         try {
             $allData = $this->trng_employee->Assigneeexportdata();
-            // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Training ID',
-                'Employee ID',
-                'Employee Name',
-                'Unit',
-                'Designation',
-                'Attendence',
-
+                __('training.training_id'),
+                __('training.employee_id'),
+                __('training.employee_name'),
+                __('common.unit_name'),
+                __('training.designation'),
+                __('training.attendance'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "HSE Employee Details",
+                'pagetitle' => __('training.pdf_hse_employee_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -1782,6 +1567,8 @@ class TrainingController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.training.assignee_import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');

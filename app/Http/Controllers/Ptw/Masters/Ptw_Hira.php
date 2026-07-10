@@ -37,7 +37,7 @@ class Ptw_Hira extends Controller
     /*
      =========================
        LIST
-    ========================= 
+    =========================
     */
 
     public function index(Request $request)
@@ -60,9 +60,9 @@ class Ptw_Hira extends Controller
                 })
                 ->editColumn('approve_status', function ($row) {
                     return match ((int)$row->approve_status) {
-                        1 => '<span class="badge bg-success">HIRA Approved</span>',
-                        2 => '<span class="badge bg-danger">HIRA Rejected</span>',
-                        default => '<span class="badge bg-warning">Approval Pending</span>',
+                        1 => '<span class="badge bg-success">'.__('ptw.hira_approved').'</span>',
+                        2 => '<span class="badge bg-danger">'.__('ptw.hira_rejected').'</span>',
+                        default => '<span class="badge bg-warning">'.__('ptw.approval_pending').'</span>',
                     };
                 })
                 ->rawColumns(['approve_status'])
@@ -77,7 +77,7 @@ class Ptw_Hira extends Controller
 
                     // View
                     if (CheckUserPermission('view')) {
-                        $btn .= '<a href="' . admin_url('ptw/hira_view/' . encryptId($row->id)) . '" title="View">
+                        $btn .= '<a href="' . admin_url('ptw/hira_view/' . encryptId($row->id)) . '" title="' . __('ptw.btn_view') . '">
                                     <i class="fa-solid fa-eye"></i>
                                 </a> ';
                     }
@@ -90,17 +90,17 @@ class Ptw_Hira extends Controller
                             || $userid == $row->ptw_reporter_id
                         )
                     ) {
-                        $btn .= '<a href="' . admin_url('ptw/hira_edit/' . encryptId($row->id)) . '" title="Edit">
+                        $btn .= '<a href="' . admin_url('ptw/hira_edit/' . encryptId($row->id)) . '" title="' . __('ptw.btn_edit') . '">
                                     <i class="fa-solid fa-pen-to-square text-info"></i>
                                 </a> ';
                     }
 
                     // Delete
                     if (CheckUserPermission('delete') || $userid == $row->ptw_reporter_id) {
-                        $btn .= '<a href="javascript:void(0);" 
-                                    class="recordDelete1" 
-                                    data-id="' . encryptId($row->id) . '" 
-                                    title="Delete">
+                        $btn .= '<a href="javascript:void(0);"
+                                    class="recordDelete1"
+                                    data-id="' . encryptId($row->id) . '"
+                                    title="' . __('ptw.btn_delete') . '">
                                     <i class="fa-solid fa-trash text-danger"></i>
                                 </a>';
                     }
@@ -115,7 +115,7 @@ class Ptw_Hira extends Controller
                 ->make(true);
         }
 
-       
+
         $data = array(
             'delete_url' => admin_url('ptw/hira_delete'),
         );
@@ -248,7 +248,7 @@ class Ptw_Hira extends Controller
 //  dd($approver_project_email);
             Mail::to($approver_project_email)->queue(new HiraEmail($details));
             $notfid = $details['id'];
-            $message = 'New Hira has been created, details are as follows';
+            $message = __('ptw.hira_created_notification');
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -256,9 +256,11 @@ class Ptw_Hira extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
-                    'message' => getUsername($details['ptw_reporter_id']) . ' has created a Hira on ' . displaydateformat($details['created_at']) . ' and
-                    Reported Date & Time ' .
-                        Displaydatetimeformat($details['ptw_report_datetime']),
+                    'message' => __('ptw.hira_created_by', [
+                        'user' => getUsername($details['ptw_reporter_id']),
+                        'date' => displaydateformat($details['created_at']),
+                        'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
+                    ]),
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
@@ -269,11 +271,11 @@ class Ptw_Hira extends Controller
             );
             notificationSave($notificationData);
 
-            Session::flash('success', 'HIRA created successfully');
+            Session::flash('success', __('ptw.permit_created'));
             return redirect(admin_url('ptw/hira_list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong');
+            Session::flash('error', __('ptw.something_went_wrong_short'));
             return redirect()->back();
         }
     }
@@ -288,7 +290,7 @@ class Ptw_Hira extends Controller
         $validator = Validator::make($request->all(), [
             'ptw_hsse_es_type_id' => 'required',
         ], [
-            'ptw_hsse_es_type_id.required' => 'Reason is required.',
+            'ptw_hsse_es_type_id.required' => __('ptw.val_reason_required'),
         ]);
 
         if ($validator->fails()) {
@@ -315,7 +317,9 @@ class Ptw_Hira extends Controller
             $log = $this->hiraApprovalLog->findOrFail($logId);
 
             // 5️⃣ Notification
-            $statusText = $hira->approve_status == 1 ? 'Approved' : 'Rejected';
+            $statusText = $hira->approve_status == 1
+                            ? __('ptw.badge_approved')
+                            : __('ptw.badge_rejected');
 
 
             $officer_email = getUseremail($reporter_id);
@@ -351,13 +355,14 @@ class Ptw_Hira extends Controller
                 'created_at'             => $ptw_hira->created_at,
                 'updated_at'             => $ptw_hira->updated_at,
             ];
-            
+
             // dd($officer_email);
             Mail::to($officer_email)->queue(new HiraApprovalLogEmail($details));
-            $notificationMessage =
-                getUsername($log->approver_login_id) .
-                " has {$statusText} HIRA on " .
-                Displaydatetimeformat($log->created_at);
+            $notificationMessage = __('ptw.hira_status_by', [
+                'user' => getUsername($log->approver_login_id),
+                'status' => $statusText,
+                'datetime' => Displaydatetimeformat($log->created_at),
+            ]);
 
             notificationSave([
                 'notification_type' => 1,
@@ -375,12 +380,12 @@ class Ptw_Hira extends Controller
             ]);
 
 
-            Session::flash('success', "HIRA {$statusText} successfully!");
+            Session::flash('success', __('ptw.hira_status_success', ['status' => $statusText]));
             return redirect(admin_url('ptw/hira_list'));
         } catch (Exception $e) {
 
             dd($e);
-            Session::flash('error', 'Something went wrong');
+            Session::flash('error', __('ptw.something_went_wrong_short'));
             return back();
         }
     }
@@ -509,7 +514,7 @@ class Ptw_Hira extends Controller
 
             Mail::to($approver_project_email)->queue(new HiraEmail($details));
             $notfid = $details['id'];
-            $message = 'New Hira has been updated, details are as follows';
+            $message = __('ptw.hira_updated_notification');
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -517,9 +522,11 @@ class Ptw_Hira extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
-                    'message' => getUsername($details['ptw_reporter_id']) . ' has updated a Hira on ' . displaydateformat($details['created_at']) . ' and
-                    Reported Date & Time ' .
-                        Displaydatetimeformat($details['ptw_report_datetime']),
+                    'message' => __('ptw.hira_updated_by', [
+                        'user' => getUsername($details['ptw_reporter_id']),
+                        'date' => displaydateformat($details['created_at']),
+                        'datetime' => Displaydatetimeformat($details['ptw_report_datetime']),
+                    ]),
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
@@ -530,11 +537,11 @@ class Ptw_Hira extends Controller
             );
             notificationSave($notificationData);
 
-            Session::flash('success', 'HIRA updated successfully');
+            Session::flash('success', __('ptw.permit_updated'));
             return redirect(admin_url('ptw/hira_list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong');
+            Session::flash('error', __('ptw.something_went_wrong_short'));
             return redirect()->back();
         }
     }
@@ -551,7 +558,7 @@ class Ptw_Hira extends Controller
 
             return response()->json([
                 'status' => 'success',
-                'msg' => 'HIRA deleted successfully'
+                'msg' => __('ptw.hira_deleted')
             ]);
         } catch (Exception $ex) {
             report($ex);
@@ -559,12 +566,25 @@ class Ptw_Hira extends Controller
         }
     }
 
-    public function ExportExcel()
+   public function ExportExcel()
 {
     $data = $this->ptw->exportdata();
 
     if ($data->isEmpty()) {
-        return back()->with('error', 'No data found');
+        return back()->with('error', __('common.nodata'));
+    }
+
+    $header = [
+        __('common.sno'),
+        __('ptw.col_permit_type'),
+        __('ptw.col_hira_number'),
+        __('ptw.col_approval_status'),
+        __('common.created_date')
+    ];
+
+    // Reverse header for Arabic
+    if (app()->getLocale() == 'ar') {
+        $header = array_reverse($header);
     }
 
     $rows = [];
@@ -581,17 +601,24 @@ class Ptw_Hira extends Controller
             $status = 'Approval Pending';
         }
 
-        $rows[] = [
+        $export = [
             $i++,
             ALL_PERMIT_DROP[$row->permit] ?? '-',
             $row->hira,
             $status,
             Displaydateformat($row->created_at)
         ];
+
+        // Reverse row for Arabic
+        if (app()->getLocale() == 'ar') {
+            $export = array_reverse($export);
+        }
+
+        $rows[] = $export;
     }
 
-    SimpleExcelWriter::streamDownload('HIRA_Master.xlsx')
-        ->addHeader(['S.No', 'Permit Type', 'HIRA Number', 'Approval Status', 'Created Date'])
+    SimpleExcelWriter::streamDownload(__('ptw.hira_master') . '.xlsx')
+        ->addHeader($header)
         ->addRows($rows);
 }
 
@@ -603,27 +630,26 @@ class Ptw_Hira extends Controller
             $data = $this->ptw->exportdata();
 
             if ($data->isEmpty()) {
-                return back()->with('error', 'No data found');
+                return back()->with('error', __('common.nodata'));
             }
 
             $viewData = [
                 'header' => [
-                    'S.No',
-                    'Permit Type',
-                    'HIRA Number',
-                    'Approval  status',
-                    'Created Date'
-                ],
+                    __('common.sno'),
+                    __('ptw.col_permit_type'),
+                    __('ptw.col_hira_number'),
+                    __('ptw.col_approval_status'),
+                    __('common.created_date')
+                    ],
                 'content'   => $data,
-                'pagetitle' => 'HIRA Report',
+                'pagetitle' => __('ptw.hira_report'),
             ];
 
             $property = [
-                'tempDir'      => public_path('pdf/temp'),
-                'mode'         => 'c',
-                'margin_left'  => 10,
-                'margin_right' => 10,
-                'margin_top'   => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
 
             $mpdf = new \Mpdf\Mpdf($property);
@@ -631,18 +657,19 @@ class Ptw_Hira extends Controller
             // Auto margin
             $mpdf->setAutoTopMargin = 'stretch';
 
-            // Watermark (optional but consistent)
-            $mpdf->SetWatermarkText('NEOEHS', 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
 
             $html = view('ptw.master.hira.export_pdf', $viewData)->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
 
-            $filename = 'HIRA_Master.pdf';
+            $filename = __('ptw.hira_master') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (\Exception $ex) {
             report($ex);
-            return back()->with('error', 'Unable to generate PDF. Please try again.');
+            return back()->with('error', __('ptw.unable_generate_pdf'));
         }
     }
 }

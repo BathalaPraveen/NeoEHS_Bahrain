@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Task')
+@section('title', __('project.task_view'))
 @section('pageurl', admin_url('project_management/task/list'))
 @push('style')
 <style>
@@ -70,9 +70,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Project Management</li>
-                        <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('project_management/task/list') }}">Task List</a></li>
-                        <li class="breadcrumb-item" aria-current="page">View Task</li>
+                        <li class="breadcrumb-item" aria-current="page">{{__('project.project_management')}}</li>
+                        <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('project_management/task/list') }}">{{__('project.task_list')}}</a></li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('project.task_view')}}</li>
                     </ol>
                 </nav>
             </div>
@@ -87,7 +87,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">View Task</h5>
+                                        <h5 class="card-title">{{ __('project.task_view')}}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back
@@ -98,22 +98,22 @@
                             <div class="row">
                                 <div class="col-12">
                                     <div class="card p-3">
-                                        <div class="container-bg p-9">
-                                            <h5>Project - Basic Details</h5>
-                                        </div>
+
+                                        <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{ __('project.project_basic_det') }}</label>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <table class="table " style="width: 100%; margin-bottom: 0;">
                                                     <tbody>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Project ID</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{__('project.project_id')}}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $Project_data->project_unique_id }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                    Name</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -121,15 +121,13 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                    Designation</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.des_name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getDesignationname($Project_data->designation) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Created Date
-                                                                    and Time</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.created_date_time') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydatetimeformat($Project_data->created_date_time) }}
@@ -174,9 +172,9 @@
                                         </div>
                                     </div>
                                     <div class="card p-3">
-                                        <div class="container-bg p-9">
-                                            <h5>Project Details</h5>
-                                        </div>
+                                        <label for=""
+                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                id="card-header-box">{{__('project.project_details')}}</label>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <table class="table" style="width: 100%; margin-bottom: 0;">
@@ -189,8 +187,7 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $Project_data->department_groups))) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Employee
-                                                                    List</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.employee_list') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -205,7 +202,7 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydateformat($Project_data->sdate) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>End Date</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.end_date') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -213,8 +210,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Project
-                                                                    Description</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{__('project.project_description')}}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td colspan="4" style="width: 25%; text-align: left;">
@@ -227,21 +223,21 @@
                                         </div>
                                     </div>
                                     <div class="card p-3">
-                                        <div class="container-bg p-9">
-                                            <h5>Task - Basic Details</h5>
-                                        </div>
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{__('project.task_det')}}</label>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <table class="table" style="width: 100%; margin-bottom: 0;">
                                                     <tbody>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Assigned By</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.assign_by') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getUsername($Task_data->task_reporter_id) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Assign To</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.assign_to') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -249,13 +245,13 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Target Date</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.targetdate') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydateformat($Task_data->target_date) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Title</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.title') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -263,8 +259,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Task
-                                                                    Description</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.title_des') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 75%; text-align: left;" colspan="4">
@@ -278,9 +273,9 @@
                                     </div>
                                     @if ($Task_data->task_status > 1 && $log_data->count() > 0)
                                     <div class="card p-3">
-                                        <div class="container-bg p-9">
-                                            <h5>Action Log Details</h5>
-                                        </div>
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('common.act_log_det') }}</label>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <table class="table">
@@ -288,16 +283,16 @@
                                                         <tr>
                                                             <th
                                                                 style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                S.No</th>
+                                                                {{ __('common.sno') }}</th>
                                                             <th
                                                                 style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                Action Description</th>
+                                                                {{ __('common.act_dec') }}</th>
                                                             <th
                                                                 style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                Date/Time</th>
+                                                                {{ __('common.date_time') }}</th>
                                                             <th
                                                                 style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                Attachments</th>
+                                                                {{ __('common.attachments') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -339,12 +334,12 @@
                                                                 @else
                                                                 <a href="{{ asset($firstFile->task_file_path) }}"
                                                                     target="_blank">
-                                                                    📄 View Document
+                                                                   {{ __('common.view_doc') }}
                                                                 </a>
                                                                 @endif
                                                             </td>
                                                             @else
-                                                            <td>No attachments</td>
+                                                            <td>{{ __('common.no_att') }}</td>
                                                             @endif
                                                         </tr>
 
@@ -366,7 +361,7 @@
                                                                 @else
                                                                 <a href="{{ asset($file->task_file_path) }}"
                                                                     target="_blank">
-                                                                    📄 View Document
+                                                                    {{ __('common.view_doc') }}
                                                                 </a>
                                                                 @endif
                                                             </td>
@@ -381,9 +376,9 @@
                                     @endif
                                     @if ($final_log->count() > 0)
                                     <div class="card p-3">
-                                        <div class="container-bg p-9">
-                                            <h5>Approval Log Details</h5>
-                                        </div>
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('common.app_loc_det') }}</label>
                                         <div class="card-body p-0 ">
                                             @foreach ($final_log as $Plantdata)
                                             <div class="table-responsive table-bordered">
@@ -392,20 +387,20 @@
                                                     <tbody>
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Status</b>
+                                                                <b>{{ __('common.status') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 @if ($Plantdata->approval_type_id == 3)
                                                                 <span
-                                                                    class="badge bg-success">Approved</span>
+                                                                    class="badge bg-success">{{ __('common.approved') }}</span>
                                                                 @else
                                                                 <span
-                                                                    class="badge bg-danger">Rejected</span>
+                                                                    class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                 @endif
                                                             </td>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Approved/Rejected Date & Time</b>
+                                                                <b>{{ __('common.app_rej_DT') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -415,14 +410,14 @@
 
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Approved/Rejected By</b>
+                                                                <b>{{ __('common.app_rej_by') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getUsername($Plantdata->fk_task_assigner_login_id) ?? '-' }}
                                                             </td>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>CA Completed By</b>
+                                                                <b>{{ __('common.ca_com_by') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -432,7 +427,7 @@
                                                         @if ($Plantdata->approval_type_id == 4)
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Rejected for Reason</b>
+                                                                <b>{{ __('common.rej_for_res') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:
                                                             </td>
@@ -446,7 +441,7 @@
                                                         @if ($Plantdata->approval_type_id == 3)
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Approved Reason</b>
+                                                                <b>{{ __('common.app_res') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:
                                                             </td>
@@ -488,9 +483,9 @@
                                         ($Task_data->task_status == 4 || $Task_data->task_status == 7) &&
                                         ( in_array((int) $user_type,$atarPermission['view_supadmin']) || (isset($Task_data->assigned_to) && $Task_data->assigned_to == $user_id)))
                                         <div class="card p-3">
-                                            <div class="container-bg p-9">
-                                                <h5>Action Taken</h5>
-                                            </div>
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('common.action_taken') }}</label>
                                             <div class="card-body">
                                                 <div class="row">
                                                     <input type="hidden" id="task_id" name="task_id"
@@ -511,7 +506,7 @@
                                                         value="{{ Displaydatetimeformat(date: now()) }}" />
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Description</label>
+                                                            <label class="form-label require">{{ __('common.description') }}</label>
                                                             <textarea id="assigner_desc" class="form-control" placeholder="Enter Description" name='assigner_desc'
                                                                 rows="4" cols="4"></textarea>
                                                             <span class="text-danger assigner_desc_error"
@@ -521,13 +516,12 @@
                                                     <div class="col-md-12 mt-2 float-end">
                                                         <span
                                                             class="btn btn-success float-end addMorcerti btn-add-small"><i
-                                                                class="fa fa-plus-square"> Add
-                                                                More</i></span>
+                                                                class="fa fa-plus-square">{{ __('common.addmore') }}</i></span>
                                                     </div>
                                                     <div class="col-md-12 competency-details">
                                                         <div class="row">
                                                             <div class="col-md-4 mt-2">
-                                                                <label class="mb-2">Upload</label>
+                                                                <label class="mb-2">{{ __('common.upload') }}</label>
                                                                 <div class="form-group form-input">
                                                                     <div class="fileinput fileinput-new"
                                                                         data-provides="fileinput">
@@ -541,10 +535,9 @@
                                                                             <span class="btn-file"
                                                                                 style="display: inline-block;">
                                                                                 <span
-                                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                    attachment</span>
+                                                                                    class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                                 <span
-                                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                    class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change_img') }}</span>
                                                                                 <input type="file"
                                                                                     name="useeafterfix[]"
                                                                                     class="form-control other_competency_certi"
@@ -558,8 +551,7 @@
         image/jpg,
         image/png
     "><br>
-                                                                                <p class="mini-txt">Accepts only PDF, DOC,
-                                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                                                                <p class="mini-txt">{{ __('common.doc_limit') }}
                                                                                 </p>
                                                                         </div>
                                                                     </div>
@@ -580,14 +572,14 @@
                                         in_array((int) $user_type, $atarPermission['view_supadmin'])) &&
                                         $Task_data->task_status == 5)
                                         <div class="card p-3">
-                                            <div class="container-bg p-9">
-                                                <h5>Approve Details</h5>
-                                            </div>
+                                        <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('common.app_doc') }}</label>
                                             <div class="card-body">
                                                 <div class="row">
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Name</label>
+                                                            <label class="form-label">{{ __('common.name') }}</label>
                                                             <input type="text" readonly name="so_name"
                                                                 id='so_name' class="form-control"
                                                                 value="{{ getUsername($user_id) }}">
@@ -613,7 +605,7 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Designation</label>
+                                                            <label class="form-label">{{ __('common.des_name') }}</label>
                                                             <input type="text" readonly name="desg_name"
                                                                 id='desg_name' class="form-control"
                                                                 value="{{ getDesignationname($user->designation_id) }}">
@@ -621,7 +613,7 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Date and Time</label>
+                                                            <label class="form-label">{{ __('common.date_time') }}</label>
                                                             <input type="text" id="planthd_so_datetime"
                                                                 name="planthd_so_datetime"
                                                                 value="{{ Displaydatetimeformat(now()) }}"
@@ -630,7 +622,7 @@
                                                     </div>
                                                     <div class="col-md-12 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Reason</label>
+                                                            <label class="form-label require">{{ __('common.reason') }}</label>
                                                             <textarea id="task_plant_hd_approve_res" class="form-control" name='task_plant_hd_approve_res' rows="4"
                                                                 cols="4"></textarea>
                                                             <span class="text-danger task_plant_hd_approve_res"
@@ -654,9 +646,10 @@
                                         in_array((int) $user_type, $atarPermission['view_supadmin'])) &&
                                         $Task_data->task_status == 8)
                                         <div class="card p-3">
-                                            <div class="container-bg p-9">
-                                                <h5>Task Details</h5>
-                                            </div>
+                                            
+                                            <label for=""
+                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('project.task_det') }}</label>
                                             <div>
                                                 <div class="row g-3 rounded m-2 my-1 p-2 pb-4" id="stock-section">
                                                     <div class="position-relative border p-3 mb-3 rounded addmoreform1 task-box"
@@ -666,17 +659,16 @@
                                                         <div class="row task-row">
                                                             <div class="col-md-3">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Title</label>
+                                                                    <label class="form-label require">{{ __('project.title') }}</label>
                                                                     <input type="text" name="title"
                                                                         id="title" class="form-control"
-                                                                        placeholder="Enter Title"
+                                                                        placeholder="{{ __('project.title') }}"
                                                                         value="{{ $Task_data->task_title }}">
                                                                 </div>
                                                             </div>
                                                             <div class="col-md-3 mt">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Task
-                                                                        Details</label>
+                                                                    <label class="form-label require">{{ __('project.task_det') }}</label>
                                                                     <input type="text" name="task_details"
                                                                         id="task_details" class="form-control"
                                                                         placeholder="Enter Task Details"
@@ -688,12 +680,11 @@
                                                             @endphp
                                                             <div class="col-md-3">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Assigned
-                                                                        To</label>
+                                                                    <label class="form-label require">{{ __('common.assign_to') }}</label>
                                                                     <select name="assigned_to"
                                                                         class="form-control select2 assigned_to"
                                                                         style="width: 100%">
-                                                                        <option value="">Select Employee
+                                                                        <option value="">{{ __('common.select_emp') }}
                                                                         </option>
                                                                         @foreach ($allemployee->whereIn('user_id', $teamMembers) as $value)
                                                                             <option value="{{ $value->user_id }}" selected>
@@ -707,8 +698,7 @@
                                                             </div>
                                                             <div class="col-md-3">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Target
-                                                                        Date</label>
+                                                                    <label class="form-label require">{{ __('common.target_date') }}</label>
                                                                     <input type="date" name="target_date"
                                                                         class="form-control target-date"
                                                                         value="{{ $Task_data->target_date }}">
@@ -759,7 +749,7 @@
                         </div>
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
+                                <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                 <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="
                                     application/pdf,
@@ -771,8 +761,7 @@
                                     image/jpg,
                                     image/png
                                 "><br>
-                                <p class="mini-txt">Accepts only PDF, DOC,
-                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
+                                <p class="mini-txt">{{ __('common.doc_limit') }}
                                 </p>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>
@@ -827,26 +816,26 @@
                 },
                 messages: {
                     title: {
-                        required: "Task title is required",
+                        required: "{{ __('project.task_title_req') }}",
                     },
                     task_details: {
-                        required: "Task description is required",
+                        required: "{{ __('project.task_des_req') }}",
                     },
                     assigned_to: {
-                        required: "Please select an employee",
+                        required: "{{ __('project.emp_req') }}",
                     },
                     target_date: {
-                        required: "Target date is required",
+                        required: "{{ __('project.target_req') }}",
                     },
                     assigner_desc: {
-                        required: "Description is required",
-                        minlength: "{{ __('Description must be at least 3 characters') }}",
-                        maxlength: "Maximum 255 characters allowed",
+                        required: "{{ __('project.des_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
                     },
                     task_plant_hd_approve_res: {
-                        required: "Reason is required",
-                        minlength: "{{ __('Reason must be at least 3 characters') }}",
-                        maxlength: "Maximum 255 characters allowed",
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "common.maxchar",
                     },
                 },
                 errorElement: 'span',
@@ -885,13 +874,13 @@
                         $('#atar_assign_unit_id').rules('add', {
                             required: true,
                             messages: {
-                                required: "Department Head is required"
+                                required: "{{ __('common.dep_head_req') }}"
                             }
                         });
                         $('#atar_hsse_date').rules('add', {
                             required: true,
                             messages: {
-                                required: "Target Date is required"
+                                required: "{{ __('project.target_req') }}"
                             }
                         });
                     }

@@ -1,11 +1,9 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assignee List')
+@section('title', __('training.assignee_list'))
 @section('pageurl', admin_url('trng/hse/assignlist'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <div class="">
                 <nav aria-label="breadcrumb">
@@ -13,21 +11,20 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                        <li class="breadcrumb-item" aria-current="page">HSE Induction Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">Assignee List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction_management') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('training.assignee_list') }}</li>
                     </ol>
                 </nav>
             </div>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Assignee List</h5>
+                                <h5 class="card-title">{{ __('training.assignee_list') }}</h5>
                             </div>
                             <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('trng/hse/list') }}"></x-button-back>
@@ -35,20 +32,18 @@
                         </div>
                     </div>
                     <div class="card-body">
-                     
-
                         <div class="table-responsive">
                             <table id="datatable-list"
                                 class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Induction ID</th>
-                                        <th>Employee Name</th>
+                                        <th>{{ __('training.induction_id') }}</th>
+                                        <th>{{ __('training.employee_name') }}</th>
                                         <!-- <th>Passport Number</th> -->
-                                        <th>Unit</th>
-                                        <th>Designation</th>
-                                        <th>Attendance</th>
+                                        <th>{{ __('training.unit') }}</th>
+                                        <th>{{ __('training.designation') }}</th>
+                                        <th>{{ __('training.attendance') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                     </tr>
                                 </thead>
@@ -60,21 +55,14 @@
         </div>
     </div>
 </div>
-
 <div class="modal fade" id="assessmentModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content" id="assessmentModalContent"></div>
     </div>
 </div>
-
-
-
-
 @stop
 @push('script')
 <script type="text/javascript">
-  
-          
     $(function() {
         var table = $('.datatable-list').DataTable({
             autoWidth: false,
@@ -114,8 +102,6 @@
                     d.dashboard_start_date = "{{ request('dashboard_start_date') }}";
                     d.dashboard_end_date = "{{ request('dashboard_end_date') }}";
                                          d.draft = "{{ request('draft') }}";
-
-
                 }
             },
             columns: [{
@@ -147,13 +133,10 @@
                     data: 'attendence_status',
                     name: 'attendence_status',
                 },
-
                 {
                     data: 'status',
                     name: 'status',
                 },
-               
-
             ],
             language: {
                 paginate: {
@@ -162,7 +145,6 @@
                     next: '<i title="{{ __('common.next ') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                     previous: '<i title="{{ __('common.previous ') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                 },
-
                 "info": "{{ __('common.dt_info') }}",
                 "infoEmpty": "{{ __('common.dt_infoEmpty') }}",
                 "infoFiltered": "{{ __('common.dt_infoFiltered') }}",
@@ -186,8 +168,6 @@
                                 dashboard_start_date = "{{ request('dashboard_start_date') }}";
                                 dashboard_end_date = "{{ request('dashboard_end_date') }}";
                                                                 draft = "{{ request('draft') }}";
-
-                              
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
                                 window.location.href =
@@ -199,10 +179,7 @@
                                     '&dashboard_dept=' + dashboard_dept +
                                     '&dashboard_start_date=' + dashboard_start_date +
                                                                        '&draft=' + draft +
-
                                     '&dashboard_end_date=' + dashboard_end_date;
-                                  
-
                             }
                         },
                         {
@@ -217,8 +194,6 @@
                                 dashboard_start_date = "{{ request('dashboard_start_date') }}";
                                 dashboard_end_date = "{{ request('dashboard_end_date') }}";
                                                                 draft = "{{ request('draft') }}";
-
-                               
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
                                 window.location.href =
@@ -230,9 +205,7 @@
                                     '&dashboard_dept=' + dashboard_dept +
                                     '&dashboard_start_date=' + dashboard_start_date +
                                                                        '&draft=' + draft +
-
                                     '&dashboard_end_date=' + dashboard_end_date;
-                                  
                             }
                         },
                     ]
@@ -242,9 +215,7 @@
                     "text": "{{ __('common.show') }} 10 {{ __('common.records') }}"
                 }
             ],
-
         });
-
         table.on('length.dt', function(e, settings, len) {
             var text = "{{ __('common.show') }} " + len + " {{ __('common.records') }}";
             $('.buttons-page-length').find('span').text(text);
@@ -259,8 +230,6 @@
                 table.draw();
             }, 150);
         });
-
     });
-     
 </script>
 @endpush

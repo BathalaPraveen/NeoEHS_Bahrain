@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Safety_Management;
-
 use App\Http\Controllers\Controller;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Master\Company;
@@ -11,13 +9,11 @@ use App\Models\Safety_Models\Safety_Ppe_Eq_Details_Model;
 use App\Models\Safety_Models\Safety_Ppe_Issue_Model;
 use App\Models\Safety_Models\Safety_Ppe_Return_Model;
 use App\Models\Safety_Models\Safety_Ppe_Stock_Model;
-
 use App\Models\User;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-
 class Safety_Dashboard extends Controller
 {
     private $User;
@@ -31,9 +27,6 @@ class Safety_Dashboard extends Controller
     private $issue_details;
     private $return_details;
     private $equip_details;
-
-
-
     public function __construct()
     {
         $this->User = new User();
@@ -58,9 +51,7 @@ class Safety_Dashboard extends Controller
                 in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
-
             ) {
-
             $masterLink = [
                     [
                         'link' => 'safety/ppe/stock',
@@ -91,7 +82,6 @@ class Safety_Dashboard extends Controller
                         'icon_color' => 'text-primary',
                     ],
                 ];
-
                 $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
                 $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
                 $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
@@ -105,7 +95,6 @@ class Safety_Dashboard extends Controller
             return view('safety/dashboard.dashboard', $data);
         }
     }
-
     public function StockDisplayCardDashboard(Request $request)
     {
         try {
@@ -115,22 +104,17 @@ class Safety_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
-
             $StockStatus = $this->stock->getStockcount(
                 $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
             );
-
             return response()->json([
                 'StockStatus' => $StockStatus,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function IssueDisplayCardDashboard(Request $request)
     {
         try {
@@ -140,22 +124,17 @@ class Safety_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
-
             $IssueStatus = $this->issue_details->getIssuecount(
                 $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
             );
-
             return response()->json([
                 'IssueStatus' => $IssueStatus,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function ReturnDisplayDashboardCount(Request $request)
     {
         try {
@@ -165,22 +144,17 @@ class Safety_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
-
             $ReturnStatus = $this->return_details->getReturncount(
                 $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
             );
-
             return response()->json([
                 'ReturnStatus' => $ReturnStatus,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function UnusableDisplayDashboardCount(Request $request)
     {
         try {
@@ -190,22 +164,17 @@ class Safety_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
-
             $UnusableStatus = $this->return_details->getUnusablecount(
                 $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
             );
-
             return response()->json([
                 'UnusableStatus' => $UnusableStatus,
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function CategoryStatusCount(Request $request)
     {
         try {
@@ -215,18 +184,15 @@ class Safety_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
             $statusData = $this->equip_details->EquipmentCategoryStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function SubcategoryStatusCount(Request $request)
     {
         try {
@@ -236,18 +202,15 @@ class Safety_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
             $statusData = $this->equip_details->EquipmentSubcategoryStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
     public function StockMonthCount(Request $request)
     {
         try {
@@ -257,8 +220,6 @@ class Safety_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-
-
             $rows = $this->stock->Stockmonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
                 ->keyBy('month'); // important
             $categories = [];
@@ -284,5 +245,4 @@ class Safety_Dashboard extends Controller
             return response()->json(['error' => 'Something went wrong'], 500);
         }
     }
-
 }

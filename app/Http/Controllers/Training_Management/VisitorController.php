@@ -1,14 +1,10 @@
 <?php
-
 namespace App\Http\Controllers\Training_Management;
-
-
 use Exception;
 use DataTables;
 use Session;
 use DateTime;
 use Response;
-
 use App\Models\Admin\Master\Unit;
 use Illuminate\Http\Request;
 use App\Models\Admin\Master\Company;
@@ -22,9 +18,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
-use App\Models\Admin\Employee;
+use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Training_Management\VisitorEmployee;
-
 class VisitorController extends Controller
 {
     private $company;
@@ -35,13 +30,9 @@ class VisitorController extends Controller
     private $employee;
     private $visitor;
     private $visitor_details;
-
     private $ppe;
-
-
     public function __construct()
     {
-
         $this->company = new Company();
         $this->unit = new Unit();
         $this->location = new Location();
@@ -69,19 +60,13 @@ class VisitorController extends Controller
                         ->addColumn('vst_end_date', function ($row) {
                             return Displaydateformat($row->vst_end_date);
                         })
-
-
                         ->addColumn('status', function ($row) {
-
                             $visitor_status = config('visitor_status');
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->vst_start_date;
                             $end_date     = $row->vst_end_date;
                             $is_edit = 1;
-
                             $stat = $row->vst_app_status;
-
                             if ($stat == 0) {
                                 $status = $visitor_status[0];
                             } elseif ($start_date && $start_date > $current_date) {
@@ -94,20 +79,15 @@ class VisitorController extends Controller
                             } else {
                                 $status = $visitor_status[2];
                             }
-
                             return $status;
                         })
-
                         ->addColumn('action', function ($row) {
                             $visitor_status = config('visitor_status');
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->vst_start_date;
                             $end_date     = $row->vst_end_date;
                             $is_edit = 1;
-
                             $stat = $row->vst_app_status;
-
                             if ($stat == 0) {
                                 $status = $visitor_status[0];
                             } elseif ($start_date && $start_date > $current_date) {
@@ -120,28 +100,24 @@ class VisitorController extends Controller
                             } else {
                                 $status = $visitor_status[2];
                             }
-
-
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('trng/visitor/view/' . encryptId($row->vst_auto_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('trng/visitor/view/' . encryptId($row->vst_auto_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('edit') && ($is_edit == 1)) {
-                                $btn .= '<a href="' . admin_url('trng/visitor/edit/' . encryptId($row->vst_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('trng/visitor/edit/' . encryptId($row->vst_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->vst_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->vst_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
-                            $btn .= ' <a href="' . admin_url('trng/visitor/pdf/' . encryptId($row->vst_auto_id)) . '" class="" title="PDF">
+                            $btn .= ' <a href="' . admin_url('trng/visitor/pdf/' . encryptId($row->vst_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf text-info"></i>
                                 </a>';
-
-                            $btn .= ' <a href="' . admin_url('trng/visitor/assignview/' . encryptId($row->vst_auto_id)) . '" class="" title="AssignView">
+                            $btn .= ' <a href="' . admin_url('trng/visitor/assignview/' . encryptId($row->vst_auto_id)) . '" class="" title="' . __('training.assignee_list') . '">
                                 <i class="fas fa-user text-info"></i>
                                 </a>';
                             return $btn;
@@ -154,24 +130,19 @@ class VisitorController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
-
         $visitor_status = config('visitor_status');
-
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
             'delete_url' => admin_url('trng/visitor/delete'),
-
-
         );
         return view('trng.visitor.list', $data);
     }
@@ -190,12 +161,9 @@ class VisitorController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $ppeOptions = [];
-
             foreach ($ppe as $row) {
                 $ppeOptions[$row->id] = $row->ppe;
             }
-
-
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -208,7 +176,6 @@ class VisitorController extends Controller
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
             );
-
             return view('trng.visitor.add', $data);
         } catch (Exception $ex) {
             report($ex);
@@ -219,7 +186,6 @@ class VisitorController extends Controller
         $Permission = PERMIS;
         try {
             if ($request->action_type != 0) {
-
                 $rules = [
                     'cont_company' => 'required',
                     'cont_location' => 'required',
@@ -230,14 +196,13 @@ class VisitorController extends Controller
                     'vst_induction_desc' => 'required',
                 ];
                 $messages = [
-                    'cont_company.required' => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required' => 'Unit Name is required.',
-                    'cont_dept.required' => 'Department Name is required.',
-                    'vst_conducted_by.required' => 'Induction Conducted By is required.',
-                    'vst_venue_desc.required' => 'Venue Description is required.',
-                    'vst_induction_desc.required' => 'Induction Description is required.',
-
+                    'cont_company.required' => __('administration.compname_req'),
+                    'cont_location.required' => __('administration.location_name_req'),
+                    'cont_unit.required' => __('administration.unitname_req'),
+                    'cont_dept.required' => __('administration.department_name_req'),
+                    'vst_conducted_by.required' => __('training.val_enter_conducted_by'),
+                    'vst_venue_desc.required' => __('training.val_enter_venue_desc'),
+                    'vst_induction_desc.required' => __('training.val_enter_induction_desc'),
                 ];
             } else {
                 $rules = [
@@ -245,13 +210,12 @@ class VisitorController extends Controller
                     'cont_location' => 'required',
                     'cont_unit' => 'required',
                     'cont_dept' => 'required',
-
                 ];
                 $messages = [
-                    'cont_company.required' => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required' => 'Unit Name is required.',
-                    'cont_dept.required' => 'Department Name is required.',
+                    'cont_company.required' => __('administration.compname_req'),
+                    'cont_location.required' => __('administration.location_name_req'),
+                    'cont_unit.required' => __('administration.unitname_req'),
+                    'cont_dept.required' => __('administration.department_name_req'),
                 ];
             }
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -261,15 +225,15 @@ class VisitorController extends Controller
             try {
                 $id = $this->visitor->store();
                 $vst_emp = $this->visitor_details->store($id->vst_auto_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('trng/visitor/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/visitor/list'));
         }
     }
@@ -280,9 +244,7 @@ class VisitorController extends Controller
             $visitorData = $this->visitor->find($id);
             $visitorDetails  = $this->visitor_details->where('fk_visitor_id', $id)->get();
             $companyList  = $this->company->CompanyList();
-
             $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
-
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $ppe  = $this->ppe->select('id', 'ppe')->where('ppe_status', '1')->get();
             $user_id = Auth::id();
@@ -293,11 +255,9 @@ class VisitorController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $ppeOptions = [];
-
             foreach ($ppe as $row) {
                 $ppeOptions[$row->id] = $row->ppe;
             }
-
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -324,7 +284,6 @@ class VisitorController extends Controller
         try {
             $id = decryptId($request->id);
             if ($request->action_type != 0) {
-
                 $rules = [
                     'cont_company' => 'required',
                     'cont_location' => 'required',
@@ -335,14 +294,13 @@ class VisitorController extends Controller
                     'vst_induction_desc' => 'required',
                 ];
                 $messages = [
-                    'cont_company.required' => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required' => 'Unit Name is required.',
-                    'cont_dept.required' => 'Department Name is required.',
-                    'vst_conducted_by.required' => 'Induction Conducted By is required.',
-                    'vst_venue_desc.required' => 'Venue Description is required.',
-                    'vst_induction_desc.required' => 'Induction Description is required.',
-
+                    'cont_company.required' => __('administration.compname_req'),
+                    'cont_location.required' => __('administration.location_name_req'),
+                    'cont_unit.required' => __('administration.unitname_req'),
+                    'cont_dept.required' => __('administration.department_name_req'),
+                    'vst_conducted_by.required' => __('training.val_enter_conducted_by'),
+                    'vst_venue_desc.required' => __('training.val_enter_venue_desc'),
+                    'vst_induction_desc.required' => __('training.val_enter_induction_desc'),
                 ];
             } else {
                 $rules = [
@@ -350,13 +308,12 @@ class VisitorController extends Controller
                     'cont_location' => 'required',
                     'cont_unit' => 'required',
                     'cont_dept' => 'required',
-
                 ];
                 $messages = [
-                    'cont_company.required' => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required' => 'Unit Name is required.',
-                    'cont_dept.required' => 'Department Name is required.',
+                    'cont_company.required' => __('administration.compname_req'),
+                    'cont_location.required' => __('administration.location_name_req'),
+                    'cont_unit.required' => __('administration.unitname_req'),
+                    'cont_dept.required' => __('administration.department_name_req'),
                 ];
             }
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -365,13 +322,12 @@ class VisitorController extends Controller
             }
             $this->visitor->updateVisitor($id);
             $this->visitor_details->updateDetails($id);
-
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/visitor/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong. Please try again later.');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('trng/visitor/list'));
         }
     }
@@ -382,14 +338,11 @@ class VisitorController extends Controller
             $user_id = Auth::id();
             $user_type = $user->role;
             $vst_auto_id = decryptId($request->vst_auto_id);
-
             $id = decryptId($request->vst_auto_id);
             $visitorData = $this->visitor->find($id);
             $visitorDetails  = $this->visitor_details->where('fk_visitor_id', $id)->get();
             $companyList  = $this->company->CompanyList();
-
             $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
-
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $ppe  = $this->ppe->select('id', 'ppe')->where('ppe_status', '1')->get();
             $user_id = Auth::id();
@@ -400,7 +353,6 @@ class VisitorController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $ppeOptions = [];
-
             foreach ($ppe as $row) {
                 $ppeOptions[$row->id] = $row->ppe;
             }
@@ -417,7 +369,6 @@ class VisitorController extends Controller
                 'visitorData' => $visitorData,
                 'visitorDetails' => $visitorDetails,
                 'ppe' => $ppeOptions,
-
             );
             // dd($employeeList);
             return view('trng/visitor/view', $data);
@@ -426,7 +377,6 @@ class VisitorController extends Controller
             report($error->getMessage());
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -434,14 +384,11 @@ class VisitorController extends Controller
             $user_id = Auth::id();
             $user_type = $user->role;
             $vst_auto_id = decryptId($request->vst_auto_id);
-
             $id = decryptId($request->vst_auto_id);
             $visitorData = $this->visitor->find($id);
             $visitorDetails  = $this->visitor_details->where('fk_visitor_id', $id)->get();
             $companyList  = $this->company->CompanyList();
-
             $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
-
             $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $ppe  = $this->ppe->select('id', 'ppe')->where('ppe_status', '1')->get();
             $user_id = Auth::id();
@@ -452,7 +399,6 @@ class VisitorController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $ppeOptions = [];
-
             foreach ($ppe as $row) {
                 $ppeOptions[$row->id] = $row->ppe;
             }
@@ -469,21 +415,20 @@ class VisitorController extends Controller
                 'visitorData' => $visitorData,
                 'visitorDetails' => $visitorDetails,
                 'ppe' => $ppeOptions,
-                'pagetitle' => 'Visitor Induction PDF',
-
+                'pagetitle' => __('training.pdf_visitor_induction'),
             );
-
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('trng.visitor.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Visitor Induction.pdf";
             $mpdf->Output($filename, 'I');
@@ -498,9 +443,9 @@ class VisitorController extends Controller
             $id = decryptId($request->id);
             $this->visitor->deleterecord($id);
             $this->visitor_details->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Visitor Induction deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('training.swal_delete_success_text')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -509,32 +454,31 @@ class VisitorController extends Controller
             $allData = $this->visitor->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
+                __('training.induction_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
                 __("common.start_date"),
                 __("common.end_date"),
-                'Reported Date & Time',
-                'Status'
+                __('training.reported_date_time_short'),
+                __('common.status')
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $visitor_status = config('visitor_status');
-
                 $current_date = now()->toDateString();
                 $start_date = $data->vst_start_date;
                 $end_date = $data->vst_end_date;
-
                 $stat = $data->vst_app_status;
-
                 if ($stat == 0) {
                     $status = $visitor_status[0]; // Drafted
                 } elseif ($start_date && $start_date > $current_date) {
@@ -557,6 +501,9 @@ class VisitorController extends Controller
                 $export[] =  Displaydateformat($data->vst_end_date);
                 $export[] =  Displaydatetimeformat($data->vst_report_datetime);
                 $export[] = strip_tags($status);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -575,31 +522,31 @@ class VisitorController extends Controller
             $allData = $this->visitor->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
+                __('training.induction_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
                 __("common.start_date"),
                 __("common.end_date"),
-                'Reported Date & Time',
-                'Status'
+                __('training.reported_date_time_short'),
+                __('common.status')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Visitor Details",
+                'pagetitle' => __('training.pdf_visitor_induction'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -607,6 +554,8 @@ class VisitorController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.visitor.import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Visitor.pdf";
             $mpdf->Output($filename, 'D');
@@ -621,21 +570,23 @@ class VisitorController extends Controller
             $allData = $this->visitor_details->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
-                'Visitor Name',
-                'Signature Uploaded',
-                'PPE',
-                'Allowed / Not Allowed',
-                'Remarks',
+                __('training.induction_id'),
+                __('training.visitor_name'),
+                __('training.signature_upload'),
+                __('training.ppe'),
+                __('training.allowed_not_allowed'),
+                __('common.remarks'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
-
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->vst_uni_id;
@@ -644,8 +595,11 @@ class VisitorController extends Controller
                     ? '=HYPERLINK("' . asset('storage/' . $data->signature_uploaded) . '", "View Image")'
                     : '-';
                 $export[] = getPpe($data->extra_ppe);
-                $export[] = $data->is_allowed == 1 ? 'Allowed' : 'Not Allowed';
+                $export[] = $data->is_allowed == 1 ? __('training.allowed') : __('training.not_allowed');
                 $export[] =  $data->remarks;
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -663,28 +617,28 @@ class VisitorController extends Controller
         try {
             $allData = $this->visitor_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
-                'Visitor Name',
-                'Signature Uploaded',
-                'PPE',
-                'Allowed / Not Allowed',
-                'Remarks',
+                __('training.induction_id'),
+                __('training.visitor_name'),
+                __('training.signature_upload'),
+                __('training.ppe'),
+                __('training.allowed_not_allowed'),
+                __('common.remarks'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Visitor Employee Details",
+                'pagetitle' => __('training.pdf_visitor_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -692,6 +646,8 @@ class VisitorController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.visitor.assignee_unique_import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');
@@ -705,9 +661,7 @@ class VisitorController extends Controller
         if ($request->ajax()) {
             try {
                 $did = decryptId($id);
-
                 $data = $this->visitor_details->list($did);
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
                     ->addColumn('vst_image', function ($row) {
@@ -716,7 +670,7 @@ class VisitorController extends Controller
                             : '-';
                     })
                     ->addColumn('is_allowed', function ($row) {
-                        return $row->is_allowed == 1 ? 'Allowed' : 'Not Allowed';
+                        return $row->is_allowed == 1 ? __('training.allowed') : __('training.not_allowed');
                     })
                     ->addColumn('created_at', function ($row) {
                         return Displaydateformat($row->created_at);
@@ -734,13 +688,11 @@ class VisitorController extends Controller
             }
         }
         $companyList  = $this->company->CompanyList();
-
         return view('trng.visitor.uniquassign_list', [
             'visitor_id'  => $id,
             'companyList' => $companyList,
         ]);
     }
-
     public function visitor_list(Request $request)
     {
         if (Auth::check()) {
@@ -757,15 +709,14 @@ class VisitorController extends Controller
                         })
                         ->addColumn('is_allowed', function ($row) {
                             if ($row->is_allowed == 1) {
-                                return 'Allowed';
+                                return __('training.allowed');
                             } else {
-                                return 'Not Allowed';
+                                return __('training.not_allowed');
                             }
                         })
                         ->addColumn('created_at', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
-
                         ->addColumn('ppe', function ($row) {
                             return getPpe($row->extra_ppe);
                         })
@@ -778,47 +729,43 @@ class VisitorController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
-
-
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
-
-
         );
         return view('trng.visitor.assginee_list', $data);
     }
-
     public function Assignee_ExportExcel(Request $request)
     {
         try {
             $allData = $this->visitor_details->assignee_exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
-                'Visitor Name',
-                'Signature Uploaded',
-                'PPE',
-                'Allowed / Not Allowed',
-                'Remarks',
+                __('training.induction_id'),
+                __('training.visitor_name'),
+                __('training.signature_upload'),
+                __('training.ppe'),
+                __('training.allowed_not_allowed'),
+                __('common.remarks'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
-
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->vst_uni_id;
@@ -827,8 +774,11 @@ class VisitorController extends Controller
                     ? '=HYPERLINK("' . asset('storage/' . $data->signature_uploaded) . '", "View Image")'
                     : '-';
                 $export[] = getPpe($data->extra_ppe);
-                $export[] = $data->is_allowed == 1 ? 'Allowed' : 'Not Allowed';
+                $export[] = $data->is_allowed == 1 ? __('training.allowed') : __('training.not_allowed');
                 $export[] =  $data->remarks;
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
@@ -846,28 +796,28 @@ class VisitorController extends Controller
         try {
             $allData = $this->visitor_details->assignee_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
-                'Visitor Name',
-                'Signature Uploaded',
-                'PPE',
-                'Allowed / Not Allowed',
-                'Remarks',
+                __('training.induction_id'),
+                __('training.visitor_name'),
+                __('training.signature_upload'),
+                __('training.ppe'),
+                __('training.allowed_not_allowed'),
+                __('common.remarks'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Visitor Employee Details",
+                'pagetitle' => __('training.pdf_visitor_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -875,6 +825,8 @@ class VisitorController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.visitor.assignee_import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = "Assignee.pdf";
             $mpdf->Output($filename, 'D');

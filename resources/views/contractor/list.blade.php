@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Contractor List')
+@section('title', __('administration.contractor_list'))
 @section('pageurl', admin_url('contractor/list'))
 @section('content')
     <div class="main-content app-content">
@@ -12,8 +12,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Contractor Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Contractor List</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('administration.contractor_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('administration.contractor_list') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -38,7 +39,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Contractor List</h5>
+                                        <h5 class="card-title">{{ __('administration.contractor_list') }}</h5>
                                     </div>
 
                                     <div class="ms-auto">
@@ -154,7 +155,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content bg-light modal-lg-custom">
                 <div class="modal-header btn-primary">
-                    <h5 class="modal-title" id="exampleModalLabel">Activate/Deactivate Contractor</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">{{ __('administration.activate_deactivate_contractor') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -164,50 +165,50 @@
                         <div class="row">
                             <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="emp_id">Contractor ID</label>
+                                    <label class="form-label" for="emp_id">{{ __('common.contract_id') }}</label>
                                     <input type="text" name="emp_id" id="model_emp_id" class="form-control" value=""
                                         readonly>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="emp_name">Contractor Name</label>
+                                    <label class="form-label" for="emp_name">{{ __('common.contract_name') }}</label>
                                     <input type="text" name="emp_name" id="model_emp_name" class="form-control"
                                         readonly>
                                 </div>
                             </div>
                               <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="mail">Contractor Email</label>
+                                    <label class="form-label" for="mail">{{ __('common.email') }}</label>
                                     <input type="text" name="mail" id="model_emp_mail" class="form-control"
                                         readonly>
                                 </div>
                             </div>
                              <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="mobile">Mobile Number</label>
+                                    <label class="form-label" for="mobile">{{ __('common.ph_num') }}</label>
                                     <input type="text" name="mobile" id="model_emp_mobile" class="form-control"
                                         readonly>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="status">Status</label>
+                                    <label class="form-label" for="status">{{ __('common.status') }}</label>
                                     <button type="button" id="model_status_button" class="btn form-control"
-                                        style=" border-radius: 7px;"> Status</button>
+                                        style=" border-radius: 7px;"> {{ __('common.status') }}</button>
                                 </div>
                             </div>
                         </div>
                         <div id="passwordFields" class="row d-none">
                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
-                                    <label for="password">New Password</label>
+                                    <label for="password">{{ __('common.new_password') }}</label>
                                     <input type="password" name="password" id="password" class="form-control" required>
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
-                                    <label for="confirm_password">Confirm Password</label>
+                                    <label for="confirm_password">{{ __('common.confirm_new_password') }}</label>
                                     <input type="password" name="confirm_password" id="confirm_password"
                                         class="form-control" required>
                                 </div>
@@ -215,7 +216,7 @@
                             <div class="col-md-4 d-flex justify-content-left">
                                 <button type="submit"
                                     style="border-radius: 7px;" name="action"
-                                    value="change_password" class="btn btn-primary">Submit</button>
+                                    value="change_password" class="btn btn-primary">{{ __('common.submit') }}</button>
                             </div>
                         </div>
                         <div class="d-flex justify-content-left col-md-4 gap-2 mx-auto">
@@ -226,16 +227,16 @@
                                     id="activate"
                                     class="btn btn-success"
                                     style="border-radius:7px; font-size:14px;">
-                                    Activate Contractor
+                                    {{ __('common.activate') }} {{ __('administration.contractor_label') }}
                                 </button>
                             </div>
                             <button type="submit" style="border-radius: 7px; padding: 3px 6px; font-size: 14px;" name="action" value="deactivate"
                                 id="deactivate" class="btn btn-danger custom-button">
-                                De-Activate Cotractor
+                                {{ __('common.deactivate') }} {{ __('administration.contractor_label') }}
                             </button>
                             <button type="submit" style="border-radius: 7px; padding: 3px 6px; font-size: 14px;" name="action" value="password"
                                 id="changePasswordButton" class="btn btn-warning custom-button">
-                                Change Password
+                                {{ __('common.change_passw') }}
                             </button>
                         </div>
                         @if ($errors->any())
@@ -280,7 +281,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -289,11 +290,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -305,7 +306,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -313,11 +314,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -329,7 +330,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                        $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(index, department) {
                             $('#cont_dept').append(
                                 '<option value="' + department.id + '">' + department.name +
@@ -340,11 +341,11 @@
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     },
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change');
             }
         });
@@ -581,17 +582,17 @@
                     $('#model_user_id_hidden').val(response.user_id);
                     var statusButton = $('#model_status_button');
                     if (response.status == 1) {
-                        statusButton.text('Pending').removeClass('btn-success btn-danger').addClass('btn-warning');
+                        statusButton.text('{{ __('common.pending') }}').removeClass('btn-success btn-danger').addClass('btn-warning');
                         $('#regForm button[name="action"][value="activate"]').removeClass('d-none');
                         $('#regForm button[name="action"][value="deactivate"]').addClass('d-none');
                         $('#changePasswordButton').addClass('d-none');
                     } else if (response.status == 2) {
-                        statusButton.text('Activated').removeClass('btn-warning btn-danger').addClass('btn-success');
+                        statusButton.text('{{ __('common.activated') }}').removeClass('btn-warning btn-danger').addClass('btn-success');
                         $('#regForm button[name="action"][value="activate"]').addClass('d-none');
                         $('#regForm button[name="action"][value="deactivate"]').removeClass('d-none');
                         $('#changePasswordButton').removeClass('d-none');
                     } else if (response.status == 3) {
-                        statusButton.text('Deactivated').removeClass('btn-warning btn-success').addClass('btn-danger');
+                        statusButton.text('{{ __('common.deactivated') }}').removeClass('btn-warning btn-success').addClass('btn-danger');
                         $('#regForm button[name="action"][value="activate"]').removeClass('d-none');
                         $('#regForm button[name="action"][value="deactivate"]').addClass('d-none');
                         $('#changePasswordButton').addClass('d-none');
@@ -599,7 +600,7 @@
                     $('#exampleModal').modal('show');
                 },
                 error: function() {
-                    alert('Error loading data.');
+                    alert('{{ __('common.something_went_wrong') }}');
                 }
             });
         });
@@ -608,9 +609,9 @@
                     event.preventDefault();
                     $('#passwordFields').toggleClass('d-none');
                     if ($('#passwordFields').hasClass('d-none')) {
-                        $(this).text('Change Password');
+                        $(this).text('{{ __('common.change_passw') }}');
                     } else {
-                        $(this).text('Hide Password Fields');
+                        $(this).text('{{ __('common.hide_password_fields') }}');
                     }
                 });
                 $('#regForm').validate({
@@ -630,12 +631,12 @@
                     },
                     messages: {
                         password: {
-                            required: "Password is required",
-                            minlength: "Password must be at least 6 characters long"
+                            required: "{{ __('common.password_req') }}",
+                            minlength: "{{ __('common.password_must_6char') }}"
                         },
                         confirm_password: {
-                            required: "Confirm Password is required",
-                            equalTo: "Passwords do not match!"
+                            required: "{{ __('common.conf_password_req') }}",
+                            equalTo: "{{ __('common.password_not_match') }}"
                         }
                     },
                     errorElement: 'span',
@@ -668,8 +669,8 @@
 
         $(document).on('click', '#activate', function(e) {
             e.preventDefault();
-            var title = '{{ __('Do You want to Activate Contractor') }}';
-            var text = '{{ __('YES') }}';
+            var title = '{{ __('administration.do_you_want_activate_contractor') }}';
+            var text = '{{ __('common.yes') }}';
             var btncolor = '#dc3545';
             Swal.fire({
                 title: title,
@@ -718,29 +719,29 @@
                             table.draw();
                         },
                         error: function(data) {
-                            let msg = "Something went wrong";
+                            let msg = "{{ __('common.something_went_wrong') }}";
 
                             if (data.responseJSON && data.responseJSON.msg) {
                                 msg = data.responseJSON.msg;
                             }
                             Swal.fire({
                                     icon: "error",
-                                    title: "Error",
+                                    title: "{{ __('common.error') }}",
                                     text: msg
                                 });
                         }
 
                     });
                 } else if (result.isDenied) {
-                    Swal.fire('Something went wrong', '', 'info');
+                    Swal.fire('{{ __('common.something_went_wrong') }}', '', 'info');
                 }
             });
         });
 
          $(document).on('click', '#deactivate', function(e) {
             e.preventDefault();
-            var title = '{{ __(' Do You want to De - Activate Contractor ') }}';
-            var text = '{{ __('YES ') }}';
+            var title = '{{ __('administration.do_you_want_deactivate_contractor') }}';
+            var text = '{{ __('common.yes') }}';
             var btncolor = '#dc3545';
             Swal.fire({
                 title: title,
@@ -791,8 +792,8 @@
                             if (data.status === 406 && data.responseJSON.msg === 'module_exits') {
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'Error',
-                                    text: 'Contractor Activation Failed.',
+                                    title: '{{ __('common.error') }}',
+                                    text: '{{ __('administration.contractor_activation_failed') }}',
                                 });
                             } else {
                                 $.notify(data.responseJSON.msg, "error");
@@ -800,7 +801,7 @@
                         }
                     });
                 } else if (result.isDenied) {
-                    Swal.fire('Something went wrong', '', 'info');
+                    Swal.fire('{{ __('common.something_went_wrong') }}', '', 'info');
                 }
             });
         });

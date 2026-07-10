@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Hira_management;
 use App\Models\Admin\Hira_management\Risk_Master_Model;
 use App\Http\Controllers\Controller;
@@ -11,7 +10,6 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class RiskmatrixController extends Controller
 {
     private $risk_master;
@@ -38,11 +36,10 @@ class RiskmatrixController extends Controller
                                     </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->risk_rate_auto_id ) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->risk_rate_auto_id ) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -53,14 +50,12 @@ class RiskmatrixController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' =>  __('common.tryafter')], 406);
                 }
             }
         }
-
-        $severity = ['' => 'Select Severity', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-        $likelihood = ['' => 'Select Likelihood', '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
-
+        $severity = ['' => __('hira.label_select_severity'), '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
+        $likelihood = ['' => __('hira.label_select_likelihood'), '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5'];
          $data = array(
             'severity' => $severity,
             'likelihood' => $likelihood,
@@ -76,8 +71,8 @@ class RiskmatrixController extends Controller
                 'likelihood' => 'required',
             ];
             $messages = [
-                'severity.required' => 'Please enter Severity',
-                'likelihood.required' => 'Please enter Likelihood',
+                'severity.required' => __('hira.val_severity_required'),
+                'likelihood.required' => __('hira.val_likelihood_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -85,16 +80,16 @@ class RiskmatrixController extends Controller
             }
             try {
                 $doctypedata = $this->risk_master->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('hira.something_went_wrong_retry'));
             }
             return redirect(admin_url('risk_matrix/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('hira.something_went_wrong_retry'));
             return redirect(admin_url('risk_matrix/list'));
         }
     }
@@ -106,7 +101,7 @@ class RiskmatrixController extends Controller
             $encrypted_id = encryptId($data->risk_rate_auto_id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('hira.data_not_found')]);
         }
     }
     public function update(Request $request)
@@ -118,19 +113,19 @@ class RiskmatrixController extends Controller
                 'likelihood' => 'required',
             ];
             $messages = [
-                'severity.required' => 'Please enter Severity',
-                'likelihood.required' => 'Please enter Likelihood',
+                'severity.required' => __('hira.val_severity_required'),
+                'likelihood.required' => __('hira.val_likelihood_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->risk_master->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('risk_matrix/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('hira.something_went_wrong_retry'));
             return redirect(admin_url('risk_matrix/list'));
         }
     }
@@ -139,10 +134,9 @@ class RiskmatrixController extends Controller
         try {
             $id = decryptId($request->id);
             $this->risk_master->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Risk Matrix deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('hira.risk_matrix_deleted_successfully')], 200);
         } catch (Exception $ex) {
-
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' =>  __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -150,19 +144,19 @@ class RiskmatrixController extends Controller
         try {
             $allData = $this->risk_master->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Severity Rating',
-                'Likelihood Rating',
-                'Risk Rating',
+                __('hira.severity_rating'),
+                __('hira.likelihood_rating'),
+                __('hira.risk_rating'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Risk Matrix Details",
+                'pagetitle' => __('hira.risk_details'),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -174,14 +168,14 @@ class RiskmatrixController extends Controller
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.hira_management.risk_master.exportpdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Risk Matrix.pdf";
+            $filename = __('hira.risk_matrix_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
-
         }
     }
     public function ExportExcel(Request $request)
@@ -189,15 +183,19 @@ class RiskmatrixController extends Controller
         try {
             $allData = $this->risk_master->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
                $header = [
                 __("common.sno"),
-                'Severity Rating',
-                'Likelihood Rating',
-                'Risk Rating',
+                __('hira.severity_rating'),
+                __('hira.likelihood_rating'),
+                __('hira.risk_rating'),
                 __("common.created_date"),
             ];
+              if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -206,10 +204,13 @@ class RiskmatrixController extends Controller
                 $export[] =  $data->likelihood;
                 $export[] =  $data->risk_rate;
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Risk Matrix.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('hira.risk_matrix') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -218,28 +219,21 @@ class RiskmatrixController extends Controller
             report($ex);
         }
     }
-
     public function uniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             $severity   = $request->severity;
             $likelihood = $request->likelihood;
             $id         = $request->id;
-
             $query =$this->risk_master->where('severity', $severity)->where('likelihood', $likelihood);
-
             if (!empty($id)) {
                 $id = decryptId($id);
                 $query->where('risk_rate_auto_id', '!=', $id);
             }
-
             if ($query->exists()) {
                 return response()->json(false);
             }
-
             return response()->json(true);
         }
     }
-
 }

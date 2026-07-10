@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Check Points')
+@section('title', __('ptw.edit_check_points'))
 @section('pageurl', admin_url('inspection_subcategorydata/list'))
 @section('content')
     <style>
@@ -17,11 +17,11 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">PTW</li>
-                            <li class="breadcrumb-item">Master</li>
-                            <li class="breadcrumb-item">Excavation Work Permit</li>
-                            <li class="breadcrumb-item active">Check Points List</li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Check Points</li>
+                            <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                            <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
+                            <li class="breadcrumb-item">{{ __('ptw.excavation_work_permit') }}</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/exc_checkpoints_list/list') }}">{{ __('ptw.check_points_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('ptw.edit_check_points') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,7 +37,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Check Points</h5>
+                                            <h5 class="card-title">{{ __('ptw.add_check_points') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -54,9 +54,9 @@
                                         {{-- CATEGORY --}}
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Category</label>
+                                                <label class="form-label require">{{ __('ptw.label_category') }}</label>
                                                 <select name="category" id="category" class="form-control select2">
-                                                    <option value="">Select Category</option>
+                                                    <option value="">{{ __('ptw.select_category') }}</option>
                                                     @foreach ($categoryList as $category)
                                                         <option value="{{ encryptId($category->id) }}"
                                                             {{ $category->id == $category_id ? 'selected' : '' }}>
@@ -73,9 +73,9 @@
                                         <div class="col-12">
                                             <div
                                                 class="container-bg d-flex justify-content-between align-items-center p-2 rounded">
-                                                <h5 class="mb-0">Check Points</h5>
+                                                <h5 class="mb-0">{{ __('ptw.col_check_points') }}</h5>
                                                 <button type="button" class="btn btn-success btn-sm addMore">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                 </button>
                                             </div>
                                         </div>
@@ -95,7 +95,7 @@
                                                             <input type="text"
                                                                 name="subcategorydata[{{ $i }}][text]"
                                                                 class="form-control" value="{{ $row->subcategorydata }}"
-                                                                placeholder="Enter Check Point">
+                                                                placeholder="{{ __('ptw.placeholder_check_point') }}">
                                                         </div>
                                                     </div>
 
@@ -166,7 +166,7 @@
 
                 return !isDuplicate;
 
-            }, "Duplicate check point in the form");
+            }, "{{ __('ptw.duplicate_check_point') }}");
 
             // INIT VALIDATOR FIRST
             var validator = $('#check_point_edit').validate({
@@ -182,7 +182,7 @@
 
                 messages: {
                     category: {
-                        required: "Category is required"
+                        required: "{{ __('ptw.ptw_category_req') }}"
                     }
                 },
 
@@ -229,7 +229,7 @@
                     <input type="text"
                         name="subcategorydata[${index}][text]"
                         class="form-control"
-                        placeholder="Enter Check Point">
+                        placeholder="{{ __('ptw.placeholder_check_point') }}">
                 </div>
             </div>
 
@@ -237,9 +237,9 @@
                 <div class="form-input">
                     <select name="subcategorydata[${index}][required]"
                         class="form-control select2">
-                        <option value="">Select Mandatory</option>
-                        <option value="1">Yes</option>
-                        <option value="2">No</option>
+                        <option value="">{{ __('ptw.select_mandatory') }}</option>
+                        <option value="1">{{ __('ptw.option_yes') }}</option>
+                        <option value="2">{{ __('ptw.option_no') }}</option>
                     </select>
                 </div>
             </div>
@@ -273,8 +273,8 @@
                     $(this).closest('.subcat-box').remove();
                 } else {
                     Swal.fire({
-                        icon: 'warning',
-                        title: 'At least one Check Point is required!'
+                        icon: "{{ __('common.warning') }}",
+                        title: "{{ __('ptw.at_least_one_check_point') }}"
                     });
                 }
             });
@@ -320,11 +320,11 @@
                         },
 
                         messages: {
-                            required: "Check Point is required",
-                            minlength: "Minimum 3 characters",
-                            maxlength: "Maximum 200 characters",
-                            uniqueCheckpointInForm: "Duplicate check point in the form",
-                            remote: "Check Point already exists for this category"
+                            required: "{{ __('ptw.check_point_req') }}d",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('ptw.max_200_char') }}",
+                            uniqueCheckpointInForm: "{{ __('ptw.duplicate_check_point') }}",
+                            remote: "{{ __('ptw.check_point_exists') }}"
                         }
                     });
 
@@ -335,7 +335,7 @@
                     reqField.rules("add", {
                         required: true,
                         messages: {
-                            required: "Required status is required"
+                            required: "{{ __('ptw.required_status_req') }}"
                         }
                     });
 
@@ -360,10 +360,10 @@
 
     if (totalRows <= 1) {
         Swal.fire({
-            title: "Warning",
-            text: "At least one record must be present",
+            title: "{{ __('ptw.swal_warning') }}",
+            text: "{{ __('ptw.swal_at_least_one_record') }}",
             icon: "warning",
-            confirmButtonText: "OK"
+            confirmButtonText: "{{ __('common.ok') }}"
         });
         return;
     }
@@ -371,12 +371,12 @@
     // If record exists in DB → confirm & ajax delete
     if (subcategoryId) {
         Swal.fire({
-            title: "Are you sure?",
-            text: "You want to delete this Check Point",
+            title: "{{ __('ptw.swal_are_you_sure') }}",
+            text: "{{ __('ptw.swal_delete_check_point') }}",
             icon: "warning",
             showCancelButton: true,
-            confirmButtonText: "Yes",
-            cancelButtonText: "No"
+            confirmButtonText: "{{ __('common.yes') }}",
+            cancelButtonText: "{{ __('common.no') }}"
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({

@@ -61,7 +61,6 @@ class Carbon_Location_Controller extends Controller
         }
         return view('carbon_emission.master.location.list', $data);
     }
-
     public function Location_Add()
     {
         try {
@@ -74,11 +73,9 @@ class Carbon_Location_Controller extends Controller
             report($ex);
         }
     }
-
     public function SubuniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             $location = trim($request->location);
             $country = decryptId($request->country);
             $id = $request->id ?? null;
@@ -95,7 +92,6 @@ class Carbon_Location_Controller extends Controller
             return response()->json(!$exists);
         }
     }
-
     public function Location_Store(Request $request)
     {
         try {
@@ -124,7 +120,6 @@ class Carbon_Location_Controller extends Controller
             return redirect(admin_url('carbon/location/list'));
         }
     }
-
     public function Location_Edit(Request $request)
     {
         try {
@@ -141,7 +136,6 @@ class Carbon_Location_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function Location_Update(Request $request)
     {
         try {
@@ -170,7 +164,6 @@ class Carbon_Location_Controller extends Controller
             return redirect(admin_url('carbon/location/list'));
         }
     }
-
     public function Location_Delete(Request $request)
     {
         try {
@@ -182,7 +175,6 @@ class Carbon_Location_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function Location_ExportPdf(Request $request)
     {
         try {
@@ -253,7 +245,6 @@ class Carbon_Location_Controller extends Controller
             report($ex);
         }
     }
-
     public function list(Request $request, $country_id)
     {
         $country_id = decryptId($country_id);

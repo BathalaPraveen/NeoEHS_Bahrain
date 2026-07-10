@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Admin\Master;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -20,18 +18,14 @@ use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Department;
 use App\Models\User;
 use App\Models\UploadLog;
-
-
 class LocationController extends Controller
 {
-
     private $company;
     private $user;
     private $department;
     private $unit;
     private $location;
     private $uploadlog;
-
     public function __construct()
     {
         $this->company = new Company();
@@ -70,7 +64,7 @@ class LocationController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -83,11 +77,10 @@ class LocationController extends Controller
             'location' => $request->get('location'),
             'start_date' => $request->get('start_date'),
             'end_date' => $request->get('end_date'),
-            'delete_url'=> admin_url('location/delete')
+            'delete_url' => admin_url('location/delete')
         );
         return view('admin.master.location.list', $data);
     }
-
     public function Add(Request $request)
     {
         try {
@@ -104,15 +97,12 @@ class LocationController extends Controller
     {
         try {
             $rules = [
-                'location_id' => 'required',
                 'company_id' => 'required',
                 'location_name' => 'required',
             ];
             $messages = [
-                'location_id.required' => 'Please enter Location ID',
-                'company_id.required' => 'Please enter Company Name',
-                'location_name.required' => 'Please enter Location Name',
-
+                'company_id.required' => __('administration.ent_compname'),
+                'location_name.required' => __('administration.location_name_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -120,14 +110,14 @@ class LocationController extends Controller
             }
             try {
                 $this->location->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('location/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('location/list'));
         }
     }
@@ -146,20 +136,17 @@ class LocationController extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $rules = [
-                'location_id' => 'required',
                 'company_id' => 'required',
                 'location_name' => 'required',
             ];
             $messages = [
-                'location_id.required' => 'Please enter Location ID',
-                'company_id.required' => 'Please enter Company Name',
-                'location_name.required' => 'Please enter Location Name',
+                'company_id.required' =>  __('administration.ent_compname'),
+                'location_name.required' =>  __('administration.location_name_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -170,20 +157,19 @@ class LocationController extends Controller
             return redirect(admin_url('location/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('location/list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $this->location->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Location deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.loc_delete_msg')], 200);
         } catch (Exception $ex) {
             report($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -191,15 +177,19 @@ class LocationController extends Controller
         try {
             $allData = $this->location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Location ID',
-                'Company Name',
-                'Location Name',
+                __("common.loc_id"),
+                __("common.company_name"),
+                __("common.loc_name"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -208,11 +198,13 @@ class LocationController extends Controller
                 $export[] =  $data->company_name;
                 $export[] =  $data->location_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
-
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Location Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('common.loc') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -226,34 +218,39 @@ class LocationController extends Controller
         try {
             $allData = $this->location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Location ID',
-                'Company Name',
-                'Location Name',
+                __("common.loc_id"),
+                __("common.company_name"),
+                __("common.loc_name"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Location Details",
+                'pagetitle' => "{{ __('administration.loc_details) }}",
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
                 'margin_left' => 10,
                 'margin_right' => 10,
                 'margin_top' => 10,
-
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.master.location.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Location Master.pdf";
+            $filename = __('common.loc') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -262,7 +259,6 @@ class LocationController extends Controller
     public function list(Request $request, $companyId)
     {
         $companyId = decryptId($companyId);
-
         $id = decryptId($request->id);
         $locations = $this->location->ajaxList($companyId, $id);
         // dd(   $locations);
@@ -270,12 +266,9 @@ class LocationController extends Controller
     }
     public function DownloadSample(Request $request)
     {
-
         $filedetails =  exportsamplefile('location');
-
         $filePath = $filedetails->sample_file;
         $customFileName = $filedetails->file_name;
-
         //return Response::download($filePath, $customFileName);
         return redirect(url($filePath));
     }
@@ -292,7 +285,7 @@ class LocationController extends Controller
                 'location_upload' => 'required',
             ];
             $messages = [
-                'location_upload.required' => 'Please upload a file',
+                'location_upload.required' => "{{ __('common.please_upload_file) }}",
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -311,7 +304,6 @@ class LocationController extends Controller
                 $file->move($uploadpath, $filenewname);
                 $path = $uploadpath . "/" . $filenewname;
                 $user_id = Auth::id();
-
                 $insert_data = array(
                     'upload_type' => 1,
                     'upload_status' => 0,
@@ -332,10 +324,10 @@ class LocationController extends Controller
             }
             $insert_data['log_id'] = $insert_id;
             $insert_data['Uploded_by'] = Auth::user()->toArray();
-            Session::flash('success', __('Location uploaded sucessfully'));
+            Session::flash('success', __('administration.loc_upload_succ'));
             return redirect(admin_url('location/list'));
         } catch (Exception $ex) {
-            Session::flash('error', __('Location upload failed'));
+            Session::flash('error', __('administration.loc_upload_fail'));
             return redirect(admin_url('location/list'));
         }
     }

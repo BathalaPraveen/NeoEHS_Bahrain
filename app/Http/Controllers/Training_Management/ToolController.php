@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Training_Management;
-
 use Session;
 use DateTime;
 use Response;
@@ -21,9 +19,6 @@ use App\Models\Training_Management\HSEInduction;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Storage;
-
-
-
 use App\Models\Admin\Master\Designation;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -43,8 +38,6 @@ use App\Models\Training_Management\Training;
 use App\Models\Training_Management\ToolEmployee;
 use App\Models\Training_Management\ToolBox;
 use App\Mail\ToolEmail;
-
-
 class ToolController extends Controller
 {
     private $company;
@@ -58,16 +51,10 @@ class ToolController extends Controller
     private $tool;
     private $tool_employee;
     private $feedback_questions;
-
-
-
     private $emp_designation;
     private $employee;
-
-
     public function __construct()
     {
-
         $this->company = new Company();
         $this->unit = new Unit();
         $this->location = new Location();
@@ -95,22 +82,14 @@ class ToolController extends Controller
                         ->addColumn('tr_end_date', function ($row) {
                             return Displaydateformat($row->tr_end_date);
                         })
-
-
                         ->addColumn('status', function ($row) {
-
                             $visitor_status = config('visitor_status');
                             $attendance = $row->img_attendance_submit_method;
-
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->tr_start_date;
                             $end_date     = $row->tr_end_date;
-
                             $stat = $row->tr_app_status;
-
                             $is_edit = 1;
-
                             if ($stat == 0) {
                                 $status = $visitor_status[0];
                             } elseif ($start_date > $current_date) {
@@ -125,21 +104,15 @@ class ToolController extends Controller
                             }
                             return $status;
                         })
-
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             $visitor_status = config('visitor_status');
                             $attendance = $row->img_attendance_submit_method;
-
-
                             $current_date = now()->toDateString();
                             $start_date   = $row->tr_start_date;
                             $end_date     = $row->tr_end_date;
-
                             $stat = $row->tr_app_status;
-
                             $is_edit = 1;
-
                             if ($stat == 0) {
                                 $status = $visitor_status[0];
                             } elseif ($start_date > $current_date) {
@@ -153,38 +126,36 @@ class ToolController extends Controller
                                 $status = $visitor_status[2];
                             }
                             if (CheckUserPermission('view') && $stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/tool/view/' . encryptId($row->tr_auto_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('trng/tool/view/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('common.view') . '">
                                     <i class="fa-solid fa-eye"></i>
                                     </a>';
                             }
                             if (CheckUserPermission('edit')  && ($is_edit == 1)) {
-                                $btn .= '<a href="' . admin_url('trng/tool/edit/' . encryptId($row->tr_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('trng/tool/edit/' . encryptId($row->tr_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('export')) {
-                                $btn .= ' <a href="' . admin_url('trng/tool/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="PDF">
+                                $btn .= ' <a href="' . admin_url('trng/tool/pdf/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                     <i class="fas fa-file-pdf text-info"></i>
                                     </a>';
                             }
-
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->tr_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->tr_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
                             if ($stat != 0) {
-                                $btn .= ' <a href="' . admin_url('trng/tool/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="AssignView">
+                                $btn .= ' <a href="' . admin_url('trng/tool/assignview/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('training.assign_view') . '">
                                     <i class="fas fa-user text-info"></i>
                                     </a>';
-                                $btn .= ' <a href="' . admin_url('trng/tool/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="OtherEmployee AssignView">
+                                $btn .= ' <a href="' . admin_url('trng/tool/otheremp/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('training.other_employee_assignview') . '">
                                     <i class="fas fa-users text-info"></i>
                                     </a>';;
                             }
                             if ($stat != 0 && $current_date >= $start_date) {
-                                $btn .= ' <a href="' . admin_url('trng/tool/attendenceview/' . encryptId($row->tr_auto_id)) . '" class="" title="Mark Attendance">
+                                $btn .= ' <a href="' . admin_url('trng/tool/attendenceview/' . encryptId($row->tr_auto_id)) . '" class="" title="' . __('training.mark_attendance') . '">
                                     <i class="fas fa-id-card text-info"></i>
                                     </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'tr_report_datetime', 'status', 'tr_start_date', 'tr_end_date'])
@@ -195,24 +166,18 @@ class ToolController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $companyList  = $this->company->CompanyList();
         $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
-
-
-
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
             'delete_url' => admin_url('trng/tool/delete'),
-
-
-
         );
         return view('trng.tool.list', $data);
     }
@@ -230,9 +195,6 @@ class ToolController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
-
-
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -244,7 +206,6 @@ class ToolController extends Controller
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
             );
-
             return view('trng.tool.add', $data);
         } catch (Exception $ex) {
             dd($ex);
@@ -254,9 +215,7 @@ class ToolController extends Controller
     public function Store(Request $request)
     {
         try {
-
             if ($request->action_type != 0) {
-
                 $rules = [
                     'cont_company'     => 'required',
                     'cont_location'    => 'required',
@@ -266,47 +225,39 @@ class ToolController extends Controller
                     'tr_venue_desc'    => 'required',
                     'tr_conducted_by'     => 'required',
                 ];
-
                 $messages = [
-                    'cont_company.required'    => 'Company Name is required.',
-                    'cont_location.required'   => 'Location Name is required.',
-                    'cont_unit.required'       => 'Unit Name is required.',
-                    'cont_dept.required'       => 'Department Name is required.',
-                    'tr_title.required' =>      'Meeting Title is required.',
-                    'tr_venue_desc.required'   => 'Venue is required.',
-                    'tr_conducted_by.required'    => 'Faculty Name is required.',
+                    'cont_company.required'    => __('training.val_company_name_required'),
+                    'cont_location.required'   => __('training.val_location_name_required'),
+                    'cont_unit.required'       => __('training.val_unit_name_required'),
+                    'cont_dept.required'       => __('training.val_department_name_required'),
+                    'tr_title.required' =>      __('training.val_meeting_title_required'),
+                    'tr_venue_desc.required'   => __('training.val_venue_required'),
+                    'tr_conducted_by.required'    => __('training.val_faculty_name_required'),
                 ];
             } else {
-
                 $rules = [
                     'cont_company'  => 'required',
                     'cont_location' => 'required',
                     'cont_unit'     => 'required',
                     'cont_dept'     => 'required',
                 ];
-
                 $messages = [
-                    'cont_company.required'  => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required'     => 'Unit Name is required.',
-                    'cont_dept.required'     => 'Department Name is required.',
+                    'cont_company.required'  => __('training.val_company_name_required'),
+                    'cont_location.required' => __('training.val_location_name_required'),
+                    'cont_unit.required'     => __('training.val_unit_name_required'),
+                    'cont_dept.required'     => __('training.val_department_name_required'),
                 ];
             }
-
             $validator = Validator::make($request->all(), $rules, $messages);
-
             if ($validator->fails()) {
                 return redirect()->back()
                     ->withErrors($validator)
                     ->withInput();
             }
-
             $data = $this->tool->store();
             $this->tool_employee->store($data);
             $notfid = $data['tr_auto_id'];
-
             if ($request->action_type != 0) {
-
                 $details = [
                     'tr_uni_id'            => $data->tr_uni_id,
                     'tr_reporter_id'       => $data->tr_reporter_id,
@@ -319,33 +270,23 @@ class ToolController extends Controller
                     'created_at'           => $data->created_at,
                     'web_link'             => admin_url('trng/tool/view/' . encryptId($notfid)),
                 ];
-
                 $assignedUsers = [];
-
                 $assignedUsers = [];
-
                 if (!empty($request->employee) && is_array($request->employee)) {
-
                     foreach ($request->employee as $emp) {
                         if (!empty($emp)) {
                             $assignedUsers[] = decryptId($emp);
                         }
                     }
-
                     $assignedUsers = array_unique($assignedUsers);
                 }
-
                 if (!empty($assignedUsers)) {
                     $officer_email = getUseremail($assignedUsers);
                     Mail::to($officer_email)->queue(new ToolEmail($details));
                 }
-
                 if (!empty($assignedUsers)) {
-
-                    $message = 'New ToolBox Talk Meeting has been Updated';
-
+                    $message = __('training.toolbox_updated_notification');
                     $img = asset('assets/images/notifcation.png');
-
                     $notificationData = [
                         'notification_type'   => 1,
                         'module_type'         => 16,
@@ -353,9 +294,9 @@ class ToolController extends Controller
                         'mobile_notification' => json_encode([
                             'title'   => $message,
                             'message' => getUsername($details['tr_reporter_id']) .
-                                ' has created Training ' . $data->tr_uni_id .
-                                ' on ' . displaydateformat($details['created_at']) .
-                                ' and Reported Date & Time ' .
+                                __('training.msg_has_created_training') . $data->tr_uni_id .
+                                __('training.msg_on') . displaydateformat($details['created_at']) .
+                                __('training.msg_and_reported_datetime') .
                                 Displaydatetimeformat($details['tr_report_datetime']),
                             'icon'    => $img,
                             'module'  => 10,
@@ -365,21 +306,17 @@ class ToolController extends Controller
                         'assigned_user' => implode(',', $assignedUsers),
                         'created_by'    => Auth::id(),
                     ];
-
                     notificationSave($notificationData);
                 }
             }
-
-
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('trng/tool/list'));
         } catch (\Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again!');
+            Session::flash('error', __('training.something_went_wrong_try_again'));
             return redirect(admin_url('trng/tool/list'));
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -394,7 +331,6 @@ class ToolController extends Controller
                     'status'    => 1
                 ])
                 ->get();
-
             $otherEmployees = $this->tool_employee
                 ->where([
                     'fk_tool_auto_id' => $id,
@@ -402,7 +338,6 @@ class ToolController extends Controller
                     'status'    => 1
                 ])
                 ->get();
-
             $user_id = Auth::id();
             $user = Auth::user();
             $userRole = getUserRoleName($user_id);
@@ -410,8 +345,6 @@ class ToolController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
-
             $data = array(
                 'companyList' => $companyList,
                 'internalEmployees' => $internalEmployees,
@@ -424,7 +357,6 @@ class ToolController extends Controller
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
                 'hseData' => $hseData,
-
             );
             return view('trng.tool.edit', $data);
         } catch (Exception $error) {
@@ -438,7 +370,6 @@ class ToolController extends Controller
         try {
             $id = decryptId($request->id);
             if ($request->action_type != 0) {
-
                 $rules = [
                     'cont_company'     => 'required',
                     'cont_location'    => 'required',
@@ -448,45 +379,38 @@ class ToolController extends Controller
                     'tr_venue_desc'    => 'required',
                     'tr_title'     => 'required',
                 ];
-
                 $messages = [
-                    'cont_company.required'    => 'Company Name is required.',
-                    'cont_location.required'   => 'Location Name is required.',
-                    'cont_unit.required'       => 'Unit Name is required.',
-                    'cont_dept.required'       => 'Department Name is required.',
-                    'tr_title.required' => 'Meeting is required.',
-                    'tr_venue_desc.required'   => 'Venue is required.',
-                    'tr_conducted_by.required'    => 'Faculty Name is required.',
+                    'cont_company.required'    => __('training.val_company_name_required'),
+                    'cont_location.required'   => __('training.val_location_name_required'),
+                    'cont_unit.required'       => __('training.val_unit_name_required'),
+                    'cont_dept.required'       => __('training.val_department_name_required'),
+                    'tr_title.required' => __('training.val_meeting_required'),
+                    'tr_venue_desc.required'   => __('training.val_venue_required'),
+                    'tr_conducted_by.required'    => __('training.val_faculty_name_required'),
                 ];
             } else {
-
                 $rules = [
                     'cont_company'  => 'required',
                     'cont_location' => 'required',
                     'cont_unit'     => 'required',
                     'cont_dept'     => 'required',
                 ];
-
                 $messages = [
-                    'cont_company.required'  => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required'     => 'Unit Name is required.',
-                    'cont_dept.required'     => 'Department Name is required.',
+                    'cont_company.required'  => __('training.val_company_name_required'),
+                    'cont_location.required' => __('training.val_location_name_required'),
+                    'cont_unit.required'     => __('training.val_unit_name_required'),
+                    'cont_dept.required'     => __('training.val_department_name_required'),
                 ];
             }
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
-
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->tool->updatetraining($id);
-
             $data = $this->tool->where('tr_auto_id', $id)->first();
             $this->tool_employee->updateTrainingEmployees($data);
             $notfid = $data['tr_auto_id'];
-
             if ($request->action_type != 0) {
-
                 $details = [
                     'tr_uni_id'            => $data->tr_uni_id,
                     'tr_reporter_id'       => $data->tr_reporter_id,
@@ -499,33 +423,23 @@ class ToolController extends Controller
                     'created_at'           => $data->created_at,
                     'web_link'             => admin_url('trng/tool/view/' . encryptId($notfid)),
                 ];
-
                 $assignedUsers = [];
-
                 $assignedUsers = [];
-
                 if (!empty($request->employee) && is_array($request->employee)) {
-
                     foreach ($request->employee as $emp) {
                         if (!empty($emp)) {
                             $assignedUsers[] = decryptId($emp);
                         }
                     }
-
                     $assignedUsers = array_unique($assignedUsers);
                 }
-
                 if (!empty($assignedUsers)) {
                     $officer_email = getUseremail($assignedUsers);
                     Mail::to($officer_email)->queue(new ToolEmail($details));
                 }
-
                 if (!empty($assignedUsers)) {
-
-                    $message = 'New ToolBox Talk Meeting has been Updated';
-
+                    $message = __('training.toolbox_updated_notification');
                     $img = asset('assets/images/notifcation.png');
-
                     $notificationData = [
                         'notification_type'   => 1,
                         'module_type'         => 16,
@@ -533,9 +447,9 @@ class ToolController extends Controller
                         'mobile_notification' => json_encode([
                             'title'   => $message,
                             'message' => getUsername($details['tr_reporter_id']) .
-                                ' has created Training ' . $data->tr_uni_id .
-                                ' on ' . displaydateformat($details['created_at']) .
-                                ' and Reported Date & Time ' .
+                                __('training.msg_has_created_training') . $data->tr_uni_id .
+                                __('training.msg_on') . displaydateformat($details['created_at']) .
+                                __('training.msg_and_reported_datetime') .
                                 Displaydatetimeformat($details['tr_report_datetime']),
                             'icon'    => $img,
                             'module'  => 10,
@@ -545,18 +459,15 @@ class ToolController extends Controller
                         'assigned_user' => implode(',', $assignedUsers),
                         'created_by'    => Auth::id(),
                     ];
-
                     notificationSave($notificationData);
                 }
             }
-
-
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/tool/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong. Please try again later.');
+            Session::flash('error', __('training.something_went_wrong_later'));
             return redirect(admin_url('trng/tool/list'));
         }
     }
@@ -574,7 +485,6 @@ class ToolController extends Controller
                     'status'    => 1
                 ])
                 ->get();
-
             $otherEmployees = $this->tool_employee
                 ->where([
                     'fk_tool_auto_id' => $id,
@@ -582,7 +492,6 @@ class ToolController extends Controller
                     'status'    => 1
                 ])
                 ->get();
-
             $user_id = Auth::id();
             $user = Auth::user();
             $userRole = getUserRoleName($user_id);
@@ -590,8 +499,6 @@ class ToolController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
-
             $data = array(
                 'companyList' => $companyList,
                 'internalEmployees' => $internalEmployees,
@@ -604,8 +511,6 @@ class ToolController extends Controller
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
                 'hseData' => $hseData,
-
-
             );
             return view('trng/tool/view', $data);
         } catch (Exception $error) {
@@ -613,7 +518,6 @@ class ToolController extends Controller
             report($error->getMessage());
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -628,7 +532,6 @@ class ToolController extends Controller
                     'status'    => 1
                 ])
                 ->get();
-
             $otherEmployees = $this->tool_employee
                 ->where([
                     'fk_tool_auto_id' => $id,
@@ -636,7 +539,6 @@ class ToolController extends Controller
                     'status'    => 1
                 ])
                 ->get();
-
             $user_id = Auth::id();
             $user = Auth::user();
             $userRole = getUserRoleName($user_id);
@@ -644,8 +546,6 @@ class ToolController extends Controller
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $unitOptions = [];
-
-
             $data = array(
                 'companyList' => $companyList,
                 'internalEmployees' => $internalEmployees,
@@ -658,23 +558,22 @@ class ToolController extends Controller
                 'currentDateTime' => $currentDateTime,
                 'Designation' => $Designation,
                 'hseData' => $hseData,
-                'pagetitle' => 'ToolBox Talk Meeting PDF',
-
-
+                'pagetitle' => __('training.pdf_toolbox_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('trng.tool.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Toolbox Talk Meeting.pdf";
+            $filename = __('training.toolbox_pdf_filename');
             $mpdf->Output($filename, 'I');
         } catch (Exception $ex) {
             report($ex);
@@ -708,8 +607,6 @@ class ToolController extends Controller
                 'empType1' => $emptrngData['type1'],
                 'empType2' => $emptrngData['type2'],
                 'attendanceMethod' => $attendanceMethod,
-
-
             );
             return view('trng/tool/attenceview', $data);
         } catch (Exception $error) {
@@ -717,45 +614,37 @@ class ToolController extends Controller
             report($error->getMessage());
         }
     }
-
     public function saveAttendence()
     {
         try {
-
             $request = request();
             $attendanceMethod = $request->attendance_method;
-
             if ($attendanceMethod == 1) {
                 $this->tool_employee->saveSystemAttendance();
             } else {
                 $this->tool_employee->saveManualAttendance();
             }
-
             return redirect(admin_url('trng/tool/list'))
-                ->with('success', 'Attendance Submitted Successfully');
+                ->with('success', __('training.attendance_submitted_success'));
         } catch (\Exception $e) {
             dd($e);
             return redirect(admin_url('trng/tool/list'))
-                ->with('error', 'Attendance cannot be Submitted');
+                ->with('error', __('training.attendance_submit_failed_msg'));
         }
     }
-
-
     public function getempdetails(Request $request)
     {
         $employeeid = decryptId($request->employee);
         return (getEmployeedata($employeeid));
     }
-
-
     public function Delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $this->tool->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'ToolBox deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('training.toolbox_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -763,32 +652,31 @@ class ToolController extends Controller
         try {
             $allData = $this->tool->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
+                __('training.induction_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
                 __("common.start_date"),
                 __("common.end_date"),
-                'Reported Date & Time',
-                'Status'
+                __('training.reported_date_time_short'),
+                __('common.status')
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $trng_status_label = config('trng_status_label');
-
                 $current_date = now()->toDateString();
                 $start_date   = $data->tr_start_date;
                 $end_date     = $data->tr_end_date;
-
                 $stat = $data->tr_app_status;
-
                 if ($stat == 0) {
                     $status = $trng_status_label[0]; // Drafted
                 } elseif ($start_date && $start_date > $current_date) {
@@ -811,10 +699,13 @@ class ToolController extends Controller
                 $export[] =  Displaydateformat($data->tr_end_date);
                 $export[] =  Displaydatetimeformat($data->tr_report_datetime);
                 $export[] = strip_tags($status);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('ToolBox Talk Meeting.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('training.toolbox_xlsx_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -828,31 +719,31 @@ class ToolController extends Controller
         try {
             $allData = $this->tool->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Induction ID',
+                __('training.induction_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
                 __("common.start_date"),
                 __("common.end_date"),
-                'Reported Date & Time',
-                'Status'
+                __('training.reported_date_time_short'),
+                __('common.status')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "ToolBox Talk Meeting  Details",
+                'pagetitle' => __('training.toolbox_meeting_details_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -860,8 +751,10 @@ class ToolController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.tool.import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "ToolBox Talk Meeitng.pdf";
+            $filename = __('training.toolbox_meeting_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -873,40 +766,27 @@ class ToolController extends Controller
         if ($request->ajax()) {
             try {
                 $did = decryptId($id);
-
                 $data = $this->tool_employee->assignee_list($did);
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
-
                     ->addColumn('created_at', function ($row) {
                         return Displaydateformat($row->created_at);
                     })
                     ->addColumn('signature_uploaded', function ($row) {
-
                         if ($row->signature_uploaded) {
-
                             $url = asset('storage/' . $row->signature_uploaded);
-
-                            return '<a href="' . $url . '" target="_blank">View Signature</a>';
+                            return '<a href="' . $url . '" target="_blank">' . __('training.view_signature') . '</a>';
                         }
-
                         return '-';
                     })
-
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
-                            return ($attendance_status == 1) ? 'Present' : 'Absent';
+                            return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
-                        return 'Pending';
+                        return __('training.pending');
                     })
-
-
-
                     ->rawColumns(['attendence_status', 'signature_uploaded'])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -921,35 +801,34 @@ class ToolController extends Controller
                 ], 500);
             }
         }
-
         $companyList = $this->company->CompanyList();
-
         return view('trng.tool.uniquassign_list', [
             'tr_auto_id'  => $id,
             'companyList' => $companyList,
         ]);
     }
-
     public function UniqueAssignee_ExportExcel(Request $request)
     {
         try {
             $id = decryptId($request->training_auto_id);
-
             $allData = $this->tool_employee->uniqueassigneeexportdata($id);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Meeting ID',
-                'Employee ID',
-                'Employee Name',
-                'Signature Upload',
-                'Attendence',
+                __('training.meeting_id'),
+                __('common.emp_id'),
+                __('common.emp_name'),
+                __('training.signature_upload'),
+                __('training.attendence_col'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $attendance_method = $data->img_attendance_submit_method;
                 $attendance_status = $data->tr_attendence_status;
                 $export = [];
@@ -958,19 +837,20 @@ class ToolController extends Controller
                 $export[] = $data->emp_id;
                 $export[] = $data->emp_name;
                 $export[] = !empty($data->signature_uploaded)
-                    ? '=HYPERLINK("' . asset('storage/' . $data->signature_uploaded) . '", "View Image")'
+                    ? '=HYPERLINK("' . asset('storage/' . $data->signature_uploaded) . '", "' . __('training.view_image') . '")'
                     : '-';
                 if ($attendance_method == 1) {
-                    $export[] = ($attendance_status == 1) ? 'Present' : 'Absent';
+                    $export[] = ($attendance_status == 1) ? __('training.present') : __('training.absent');
                 } else {
-                    $export[] = 'Pending';
+                    $export[] = __('training.pending');
                 }
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-
-            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('training.assignee_xlsx_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -985,27 +865,27 @@ class ToolController extends Controller
         try {
             $allData = $this->tool_employee->uniqueassigneeexportdata($id);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Meeting ID',
-                'Employee ID',
-                'Employee Name',
-                'Signature Upload',
-                'Attendence',
+                __('training.meeting_id'),
+                __('common.emp_id'),
+                __('common.emp_name'),
+                __('training.signature_upload'),
+                __('training.attendence_col'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Toolbox Assignee Details",
+                'pagetitle' => __('training.toolbox_assignee_details_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -1013,38 +893,32 @@ class ToolController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.tool.assignee_unique_import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Assignee.pdf";
+            $filename = __('training.assignee_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
         }
     }
-
-
     public function OtherAssignEmployeeList(Request $request, $id)
     {
         if ($request->ajax()) {
             try {
                 $did = decryptId($id);
-
                 $data = $this->tool_employee->otheremp_list($did);
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
-                            return ($attendance_status == 1) ? 'Present' : 'Absent';
+                            return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
-                        return 'Pending';
+                        return __('training.pending');
                     })
-
-
                     ->rawColumns(['attendence_status',])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -1058,35 +932,34 @@ class ToolController extends Controller
                 ], 500);
             }
         }
-
         $companyList = $this->company->CompanyList();
-
         return view('trng.tool.otheremp_list', [
             'tr_auto_id'  => $id,
             'companyList' => $companyList,
         ]);
     }
-
     public function OtherAssignee_ExportExcel(Request $request)
     {
         try {
             $id = decryptId($request->training_auto_id);
-
             $allData = $this->tool_employee->other_exportdata($id);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Meeting ID',
-                'Employee Name',
-                'Phone Number',
-                'Remarks',
-                'Attendence',
+                __('training.meeting_id'),
+                __('common.emp_name'),
+                __('training.phone_number'),
+                __('training.remarks'),
+                __('training.attendence_col'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $attendance_method = $data->img_attendance_submit_method;
                 $attendance_status = $data->tr_attendence_status;
                 $export = [];
@@ -1096,15 +969,17 @@ class ToolController extends Controller
                 $export[] = $data->other_phone_number;
                 $export[] = $data->other_remarks ? $data->other_remarks : "-";
                 if ($attendance_method == 1) {
-                    $export[] = ($attendance_status == 1) ? 'Present' : 'Absent';
+                    $export[] = ($attendance_status == 1) ? __('training.present') : __('training.absent');
                 } else {
-                    $export[] = 'Pending';
+                    $export[] = __('training.pending');
+                }
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
                 }
                 $exportData[] = $export;
                 $i++;
             }
-
-            $writer = SimpleExcelWriter::streamDownload('Other Employee Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('training.other_employee_details_xlsx'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1113,33 +988,33 @@ class ToolController extends Controller
             report($ex);
         }
     }
-    public function OtherAssignee_ExportPdf(Request $request)
+   public function OtherAssignee_ExportPdf(Request $request)
     {
         $id = decryptId($request->training_auto_id);
         try {
             $allData = $this->tool_employee->other_exportdata($id);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Meeting ID',
-                'Employee Name',
-                'Phone Number',
-                'Remarks',
-                'Attendence',
+                __('training.meeting_id'),
+                __('common.emp_name'),
+                __('training.phone_number'),
+                __('training.remarks'),
+                __('training.attendence_col'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "ToolBox Talk Meeting Other Employee Details",
+                'pagetitle' => __('training.toolbox_other_employee_details_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -1147,8 +1022,10 @@ class ToolController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.tool.assignee_other_import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Other Employee Details.pdf";
+            $filename = __('training.other_employee_details_pdf');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1159,37 +1036,27 @@ class ToolController extends Controller
     {
         if ($request->ajax()) {
             try {
-
                 $data = $this->tool_employee->AssigneeList();
-
                 return Datatables::of($data['data'])
                     ->addIndexColumn()
-
                     ->addColumn('created_at', function ($row) {
                         return Displaydateformat($row->created_at);
                     })
                     ->addColumn('signature_uploaded', function ($row) {
-
                         if ($row->signature_uploaded) {
-
                             $url = asset('storage/' . $row->signature_uploaded);
-
-                            return '<a href="' . $url . '" target="_blank">View Signature</a>';
+                            return '<a href="' . $url . '" target="_blank">' . __('training.view_signature') . '</a>';
                         }
-
                         return '-';
                     })
                     ->addColumn('attendence_status', function ($row) {
                         $attendance_method = $row->img_attendance_submit_method;
                         $attendance_status = $row->tr_attendence_status;
-
                         if ($attendance_method == 1) {
-                            return ($attendance_status == 1) ? 'Present' : 'Absent';
+                            return ($attendance_status == 1) ? __('training.present') : __('training.absent');
                         }
-
-                        return 'Pending';
+                        return __('training.pending');
                     })
-
                     ->rawColumns(['signature_uploaded',  'attendence_status',])
                     ->setFilteredRecords($data['total_records'])
                     ->setTotalRecords($data['total_records'])
@@ -1203,33 +1070,32 @@ class ToolController extends Controller
                 ], 500);
             }
         }
-
         $companyList = $this->company->CompanyList();
-
         return view('trng.tool.assigneelist', [
             'companyList' => $companyList,
         ]);
     }
-
     public function Assignee_ExportExcel(Request $request)
     {
         try {
-
             $allData = $this->tool_employee->assigneeexportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Meeting ID',
-                'Employee ID',
-                'Employee Name',
-                'Signature Upload',
-                'Attendence',
+                __('training.meeting_id'),
+                __('common.emp_id'),
+                __('common.emp_name'),
+                __('training.signature_upload'),
+                __('training.attendence_col'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $attendance_method = $data->img_attendance_submit_method;
                 $attendance_status = $data->tr_attendence_status;
                 $export = [];
@@ -1238,19 +1104,20 @@ class ToolController extends Controller
                 $export[] = $data->emp_id;
                 $export[] = $data->emp_name;
                 $export[] = !empty($data->signature_uploaded)
-                    ? '=HYPERLINK("' . asset('storage/' . $data->signature_uploaded) . '", "View Image")'
+                    ? '=HYPERLINK("' . asset('storage/' . $data->signature_uploaded) . '", "' . __('training.view_image') . '")'
                     : '-';
                 if ($attendance_method == 1) {
-                    $export[] = ($attendance_status == 1) ? 'Present' : 'Absent';
+                    $export[] = ($attendance_status == 1) ? __('training.present') : __('training.absent');
                 } else {
-                    $export[] = 'Pending';
+                    $export[] = __('training.pending');
                 }
-
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-
-            $writer = SimpleExcelWriter::streamDownload('Assignee.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('training.assignee_xlsx_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1259,32 +1126,32 @@ class ToolController extends Controller
             report($ex);
         }
     }
-    public function Assignee_ExportPdf(Request $request)
+       public function Assignee_ExportPdf(Request $request)
     {
         try {
             $allData = $this->tool_employee->assigneeexportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Meeting ID',
-                'Employee ID',
-                'Employee Name',
-                'Signature Upload',
-                'Attendence',
+                __('training.meeting_id'),
+                __('common.emp_id'),
+                __('common.emp_name'),
+                __('training.signature_upload'),
+                __('training.attendence_col'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Toolbox Assignee Details",
+                'pagetitle' => __('training.toolbox_assignee_details_title'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -1292,8 +1159,10 @@ class ToolController extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('trng.tool.assignee_import_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Assignee.pdf";
+            $filename = __('training.assignee_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Safety_Management;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -24,7 +22,6 @@ use App\Models\Safety_Models\Safety_Ppe_Equipment_Model;
 use App\Models\Safety_Models\Safety_Ppe_Eq_Details_Model;
 use Illuminate\Support\Facades\DB;
 use Exception;
-
 class Safety_Ppe_Main_Controller extends Controller
 {
     private $stock;
@@ -37,10 +34,8 @@ class Safety_Ppe_Main_Controller extends Controller
     private $equipment;
     private $equip_details;
     private $company;
-
     public function __construct()
     {
-
         $this->stock = new Safety_Ppe_Stock_Model();
         $this->unit = new Unit();
         $this->company = new Company();
@@ -58,7 +53,6 @@ class Safety_Ppe_Main_Controller extends Controller
             if ($request->ajax()) {
                 try {
                     $data = $this->supplier->stock_list();
-
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
@@ -87,7 +81,6 @@ class Safety_Ppe_Main_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -108,13 +101,10 @@ class Safety_Ppe_Main_Controller extends Controller
                 'month' => $request->get('month'),
                 'supplier' => $supplier,
                 'delete_url' => admin_url('safety/ppe/stock/delete'),
-
             );
         }
         return view('safety.stock.list', $data);
     }
-
-
       public function stock_add()
         {
         try {
@@ -172,8 +162,6 @@ class Safety_Ppe_Main_Controller extends Controller
             ->get();
         return response()->json($equipment);
     }
-
-
    public function stock_store(Request $request)
     {
         try {
@@ -183,7 +171,6 @@ class Safety_Ppe_Main_Controller extends Controller
                 'cont_location' => 'required',
                 'cont_dept' => 'required',
                 'supplier' => 'required',
-
                 'equipment.*' => 'required',
                 'category.*' => 'required',
                 'subcategory.*' => 'required',
@@ -197,7 +184,6 @@ class Safety_Ppe_Main_Controller extends Controller
                 'cont_unit.required' => 'Unit Name is required.',
                 'cont_dept.required' => 'Department Name is required.',
                 'supplier' => 'Supplier is required',
-
                 'equipment.*.required' => 'Equipment is required.',
                 'category.*.required' => 'Category is required.',
                 'subcategory.*.required' => 'Subcategory is required.',
@@ -280,7 +266,6 @@ class Safety_Ppe_Main_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function stock_update(Request $request)
     {
         try {
@@ -300,10 +285,8 @@ class Safety_Ppe_Main_Controller extends Controller
                 $purchase_date_raw = $purchaseDates[$index] ?? null;
                 $expiry_date_raw = $expiryDates[$index] ?? null;
                 $eq_detail_id = $eqDetailIds[$index] ?? null;
-
                 $purchase_date = $purchase_date_raw ? DBdateformat($purchase_date_raw) : null;
                 $expiry_date = $expiry_date_raw ? DBdateformat($expiry_date_raw) : null;
-
                 $this->equip_details->updates(
                     $eq_detail_id,
                     $cat,
@@ -332,7 +315,6 @@ class Safety_Ppe_Main_Controller extends Controller
             $this->equip_details->deletee($id);
             return response()->json(['status' => 'success', 'msg' => 'Equipment deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -514,7 +496,6 @@ class Safety_Ppe_Main_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -542,7 +523,6 @@ class Safety_Ppe_Main_Controller extends Controller
                 'categories' => $category,
                 'subcategory' => $subcategory,
                 'equipment' => $equipment,
-
             );
         }
         return view('safety.stock.equip_list', $data);
@@ -563,7 +543,6 @@ class Safety_Ppe_Main_Controller extends Controller
                 'Total Quantity',
                 'Purchase Date',
                 'Expiry Date',
-
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -604,7 +583,6 @@ class Safety_Ppe_Main_Controller extends Controller
                 'Total Quantity',
                 'Purchase Date',
                 'Expiry Date',
-
             ];
             $data = array(
                 'header' => $header,

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Chemicals;
-
 use App\Models\Chemical_Model\Chem_Master_Model;
 use App\Models\Chemical_Model\Chem_Subcat_Model;
 use App\Models\Chemical_Model\Chem_Chemical_Model;
@@ -43,19 +41,16 @@ class Chem_Master_Controller extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-
                             if (CheckUserPermission('edit')) {
                                 $btn .= '<a href="#" class="edit-btn" data-id="' . $row->id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
                             }
-
                             if (CheckUserPermission('delete')) {
                                 $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -145,7 +140,6 @@ class Chem_Master_Controller extends Controller
             $this->category->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -216,7 +210,6 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
-
  public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -238,7 +231,6 @@ class Chem_Master_Controller extends Controller
     public function subcat_list(Request $request)
     {
         if (Auth::check()) {
-
             if ($request->ajax()) {
                 try {
                     $subdata = $this->subcat->list();
@@ -265,7 +257,6 @@ class Chem_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -275,7 +266,6 @@ class Chem_Master_Controller extends Controller
         );
         return view('chemical.subcategory.list',$data);
     }
-
     public function Sub_Add()
     {
         try {
@@ -291,26 +281,19 @@ class Chem_Master_Controller extends Controller
     public function SubuniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             if (!$request->cat_id) {
                 return response()->json(true);
             }
-
             $sub_cat = trim($request->sub_cat);
             $category = decryptId($request->cat_id);
-
             $id = $request->id ?? null;
-
             $query = $this->subcat
                 ->whereRaw('LOWER(subcategory) = ?', [strtolower($sub_cat)])
                 ->where('fk_cat_id', $category);
-
             if ($id) {
                 $query->where('id', '!=', decryptId($id));
             }
-
             $exists = $query->exists();
-
             return response()->json(!$exists);
         }
     }
@@ -342,7 +325,6 @@ class Chem_Master_Controller extends Controller
             return redirect(admin_url('chemical/subcat'));
         }
     }
-
     public function sub_delete(Request $request)
     {
         try {
@@ -353,7 +335,6 @@ class Chem_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function subcat_delete(Request $request)
     {
         try {
@@ -364,7 +345,6 @@ class Chem_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function sub_edit(Request $request)
     {
         try {
@@ -405,9 +385,6 @@ class Chem_Master_Controller extends Controller
             return redirect(admin_url('chemical/subcat'));
         }
     }
-
-
-
     public function sub_exportPdf(Request $request)
     {
         try {
@@ -478,9 +455,7 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
-
     // equipments start here
-
     public function chemical_list(Request $request)
     {
         if (Auth::check()) {
@@ -519,7 +494,6 @@ class Chem_Master_Controller extends Controller
         );
         return view('chemical.chemical.list',$data);
     }
-
     public function chemical_delete(Request $request)
     {
         try {
@@ -531,7 +505,6 @@ class Chem_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function chemical_exportPdf(Request $request)
     {
         try {
@@ -627,7 +600,6 @@ class Chem_Master_Controller extends Controller
             ->get();
         return response()->json($subcategory);
     }
-
     public function chemical_store(Request $request)
     {
         try {
@@ -695,23 +667,18 @@ class Chem_Master_Controller extends Controller
      public function chemicalUnique(Request $request)
     {
         if ($request->ajax()) {
-
             $chemical = trim($request->chemical);
             $cat = decryptId($request->cat_id);
             $subcat = $request->subcat_id;
             $chemId = $request->chem_id;
-
             $query = $this->chemical
                 ->whereRaw('LOWER(chemical) = ?', [strtolower($chemical)])
                 ->where('fk_cat_id', $cat)
                 ->where('fk_subcat_id', $subcat);
-
             if (!empty($chemId)) {
                 $query->where('id', '!=', $chemId);
             }
-
             $exists = $query->exists();
-
             return response()->json(!$exists);
         }
     }
@@ -769,8 +736,6 @@ class Chem_Master_Controller extends Controller
             return redirect(admin_url('chemical/chemical'));
         }
     }
-
-
     public function update_delete(Request $request)
     {
         try {
@@ -781,7 +746,6 @@ class Chem_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     // supplier
     public function supplier_list(Request $request)
     {
@@ -882,7 +846,6 @@ class Chem_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function supplier_update(Request $request)
     {
         try {
@@ -1009,28 +972,21 @@ class Chem_Master_Controller extends Controller
  public function Uniquecheck(Request $request)
 {
     if ($request->ajax()) {
-
         $company_name = $request->company_name;
         $id = $request->id;
-
         if (empty($id)) {
-
             // Add mode
             $exists = $this->supplier
                 ->where('company_name', $company_name)
                 ->exists();
-
         } else {
-
             // Edit mode
             $exists = $this->supplier
                 ->where('company_name', $company_name)
                 ->where('id', '!=', $id) // use correct column
                 ->exists();
         }
-
         return response()->json(!$exists);
     }
 }
-
 }

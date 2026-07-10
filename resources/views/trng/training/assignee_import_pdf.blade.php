@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', ' Training PDF')
+@section('title', __('training.pdf_training_title'))
 @section('pdf')
 <div style="width:100%;">
     <table class="table" style="width:100%;border: 0.5px solid;">
@@ -19,9 +19,6 @@
             @foreach ($content as $key => $value)
             <tr>
                 @php
-
-
-
                 @endphp
                 <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                     {{ $i }}
@@ -35,7 +32,6 @@
                   <td style='padding: 7px;border: 0.5px solid'>
                     {{($value->emp_name) }}
                 </td>
-               
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ ($value->unit_name) }}
                 </td>
@@ -47,17 +43,12 @@
                     $attendance_method = $value->img_attendance_submit_method;
                     $attendance_status = $value->tr_attendence_status;
                     @endphp
-
                     @if($attendance_method == 1)
-                    {{ $attendance_status == 1 ? 'Present' : 'Absent' }}
+                    {{ $attendance_status == 1 ? __('training.present') : __('training.absent') }}
                     @else
-                    Pending
+                    {{ __('training.pending') }}
                     @endif
                 </td>
-
-
-
-
             </tr>
             @php
             $i++;

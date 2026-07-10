@@ -13,78 +13,78 @@
                     <!-- HEADER -->
                     <tr>
                         <td colspan="4" align="center">
-                            <b>HIRA Details</b>
+                            <b>{{ __('ptw.hira_details') }}</b>
                         </td>
                     </tr>
 
                     <tr>
-                        <td><b>HIRA ID</b></td>
+                        <td><b>{{ __('ptw.label_hira_no') }}</b></td>
                         <td colspan="3">{{ $details['id'] }}</td>
                     </tr>
 
                     <tr>
-                        <td><b>Permit Type</b></td>
+                        <td><b>{{ __('ptw.label_permit_type') }}</b></td>
                         <td colspan="3">
                             {{ ALL_PERMIT_DROP[$details['permit']] ?? '-' }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td><b>HIRA Number</b></td>
+                        <td><b>{{ __('ptw.label_hira_number') }}</b></td>
                         <td colspan="3">{{ $details['hira'] }}</td>
                     </tr>
 
                     <tr>
-                        <td><b>Reporter Name</b></td>
+                        <td><b>{{ __('ptw.label_reporter_name') }}</b></td>
                         <td colspan="3">
                             {{ getUsername($details['ptw_reporter_id']) }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td><b>Reporter Designation</b></td>
+                        <td><b>{{ __('ptw.label_reporter_designation') }}</b></td>
                         <td colspan="3">
                             {{ getUserdesignation($details['ptw_reporter_desg_id']) }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td><b>Reported Date & Time</b></td>
+                        <td><b>{{ __('ptw.label_reported_date_time') }}</b></td>
                         <td colspan="3">
                             {{ Displaydatetimeformat($details['ptw_report_datetime']) }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td><b>Project</b></td>
+                        <td><b>{{ __('ptw.project') }}</b></td>
                         <td colspan="3">
                             {{ getProjectname($details['ptw_reporter_proj_id']) }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td><b>Description</b></td>
+                        <td><b>{{ __('common.description') }}</b></td>
                         <td colspan="3">
                             {{ $details['desc'] ?? '-' }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td><b>Status</b></td>
+                        <td><b>{{ __('common.status') }}</b></td>
                         <td colspan="3">
                             @if($details['approve_status'] == 1)
-                                Approved
+                                {{ __("ptw.badge_approved") }}
                             @elseif($details['approve_status'] == 2)
-                                Rejected
+                                {{ __("ptw.badge_rejected") }}
                             @else
-                                Pending
+                                {{ __("ptw.approval_pending") }}
                             @endif
                         </td>
                     </tr>
 
                     @if($details['approve_status'] == 1)
                     <tr>
-                        <td><b>Approved Reason</b></td>
+                        <td><b>{{ __('ptw.label_approved_reason') }}</b></td>
                         <td colspan="3">
                             {{ $details['approve_desc'] ?? '-' }}
                         </td>
@@ -93,7 +93,7 @@
 
                     @if($details['approve_status'] == 2)
                     <tr>
-                        <td><b>Rejected Reason</b></td>
+                        <td><b>{{ __('ptw.label_rejected_reason') }}</b></td>
                         <td colspan="3">
                             {{ $details['approve_desc'] ?? '-' }}
                         </td>
@@ -102,7 +102,7 @@
 
                     @if(!empty($details['approve_date']))
                     <tr>
-                        <td><b>Approval Date</b></td>
+                        <td><b>{{ __('common.date') }}</b></td>
                         <td colspan="3">
                             {{ Displaydatetimeformat($details['approve_date']) }}
                         </td>
