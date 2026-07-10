@@ -633,7 +633,6 @@ class Ptw_Hot_Permit extends Controller
             $ptw_hot_img_oth = $this->ptw_hot_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_hot_main->ptw_approved_by);
             $selectedHiraIds = collect(explode(',', $ptw_hot_main->ptw_hira))->filter()->map(fn($id) => (int)$id);
-
             $reviewer_log = $this->ptw_hot_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1, 2])->get();
             $getreviewImage = $this->ptw_hot_img_app->where('ptw_pre_file_type', 1)->get();
             $approver_log = $this->ptw_hot_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3, 4])->get();
@@ -664,13 +663,13 @@ class Ptw_Hot_Permit extends Controller
                 'final_log' => $final_log,
                 'getfinalImage' => $getfinalImage,
                 'pagetitle' => __('ptw.ptw_hot_pdf')
-
             );
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';

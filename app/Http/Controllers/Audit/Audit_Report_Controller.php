@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Audit;
+
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -30,6 +32,7 @@ use App\Mail\Audit\AuditAtarEmail;
 use App\Mail\Audit\AuditHodApproval;
 use App\Mail\Audit\AuditPlantHeadApproval;
 use App\Models\Admin\Master\Company;
+
 class Audit_Report_Controller extends Controller
 {
     private $audit_plan;
@@ -221,7 +224,7 @@ class Audit_Report_Controller extends Controller
             dd($ex);
         }
     }
-     public function exportPdf(Request $request)
+    public function exportPdf(Request $request)
     {
         try {
             $allData = $this->audit_report->exportdata();
@@ -1135,7 +1138,8 @@ class Audit_Report_Controller extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
