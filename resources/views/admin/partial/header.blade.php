@@ -27,10 +27,10 @@
                  <ul class="dropdown-menu dropdown-menu-end">
                      @foreach ($languageDetails as $lang)
                          <li>
-                             <a class="dropdown-item"
-                                 href="{{ route('changeLang', ['lang' => $lang->short_name, 'lang_id' => encryptId($lang->id)]) }}">
+                            <a class="dropdown-item"
+                                 href="{{ route('changeLang', ['lang' => $lang->short_name, 'redirect' => url()->current(), 'lang_id' => encryptId($lang->id)]) }}">
                                  {{ $lang->native }}
-                             </a>
+                            </a>
                          </li>
                      @endforeach
                  </ul>

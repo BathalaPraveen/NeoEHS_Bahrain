@@ -368,3 +368,29 @@ html[dir="rtl"] .side-menu__angle{
     right: auto !important;
     text-align: right !important;
 }
+
+/* Fix DataTables export dropdown visibility (text color only — keep default left-aligned layout) */
+.dropdown-menu.dt-button-collection {
+    background-color: #ffffff !important;
+}
+
+.dropdown-menu.dt-button-collection a.dt-button.dropdown-item {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+}
+
+.dropdown-menu.dt-button-collection a.dt-button.dropdown-item span {
+    color: #000000 !important;
+}
+
+.dropdown-menu.dt-button-collection a.dt-button.dropdown-item:hover,
+.dropdown-menu.dt-button-collection a.dt-button.dropdown-item:hover span {
+    background-color: #f0f0f0 !important;
+    color: #000000 !important;
+}
+
+/* Only reposition the box to the correct side in RTL — leave text alignment as-is */
+[dir="rtl"] .dropdown-menu.dt-button-collection {
+    left: auto !important;
+    right: 0 !important;
+}

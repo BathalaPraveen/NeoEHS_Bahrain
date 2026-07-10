@@ -19,6 +19,6 @@ class LocalizationController extends Controller
         $user->language = $request->lang;
         $user->update();
 
-        return redirect()->back();
+        return redirect($request->redirect);
     }
 }
