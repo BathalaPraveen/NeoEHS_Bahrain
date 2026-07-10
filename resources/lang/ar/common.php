@@ -322,4 +322,10 @@ return [
     'password' => 'كلمة المرور',
     'login_url' => 'رابط تسجيل الدخول',
     'dear' => 'عزيزي',
+
+
+// g
+'irrelevant' => 'غير ذي صلة',
+'waiting_for_approval' => 'بانتظار الموافقة',
+'rejected_approver' => 'مرفوض من قبل المُعتمد',
 ];

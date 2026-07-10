@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Legal Compliance Add')
+@section('title', __('legal.legal_compliance_add'))
 @section('pageurl', admin_url('legal_compliance/list'))
 @section('content')
     <style>
@@ -36,11 +36,11 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Legal Compliance Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('legal.legal_compliance_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('legal_compliance/list') }}" class="">Legal Compliance List</a>
+                                    href="{{ admin_url('legal_compliance/list') }}" class="">{{ __('legal.legal_compliance_list') }}</a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page">Legal Compliance Add</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('legal.legal_compliance_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -54,7 +54,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Legal Compliance</h5>
+                                            <h5 class="card-title">{{ __('legal.add_legal_compliance_title') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('legal_compliance/list') }}"></x-button-back>
@@ -75,7 +75,7 @@
                                                         Details</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Reporter Name</label>
+                                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
                                                             <input type="text" readonly name="obs_reporter"
                                                                 id='obs_reporter' class="form-control"
                                                                 value="{{ $username }}">
@@ -94,7 +94,7 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Reported Date and Time</label>
+                                                            <label class="form-label">{{ __('common.reported_date_time') }}</label>
                                                             <input type="text" readonly name="atar_report_datetime"
                                                                 id='obs_reporter' class="form-control"
                                                                 value="{{ DisplayDatetimeformat($currentDateTime) }}">
@@ -105,8 +105,7 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;" id="card-header-box">Operating
-                                                        Management Details</label>
+                                                        style="color:white; font-size:18px;" id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label
@@ -168,13 +167,11 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;" id="card-header-box">Legal
-                                                        Compliance Details
+                                                        style="color:white; font-size:18px;" id="card-header-box">{{ __('legal.legal_compliance_details_section') }}
                                                     </label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Legal Compliance
-                                                                Title</label>
+                                                            <label class="form-label require">{{ __('legal.legal_comp_title_label') }}</label>
                                                             <input type="text" name="legal_comp_title"
                                                                 id="legal_comp_title" class="form-control">
                                                             <span class="text-danger other_cert_start_date_error"
@@ -183,11 +180,10 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Type of Legal
-                                                                Compliance</label>
+                                                            <label class="form-label require">{{ __('legal.type_of_legal_compliance') }}</label>
                                                             <select name="legal_comp_type" id="legal_comp_type"
                                                                 class="form-control select2" style="width: 100%">
-                                                                <option value="">Select Type of Legal Compliance
+                                                                <option value="">{{ __('legal.select_type_of_legal_compliance') }}
                                                                 </option>
                                                                 @foreach ($type_legal_compliance as $key => $value)
                                                                     <option value="{{ $value->haz_type_auto_id }}">
@@ -200,10 +196,10 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Frequency</label>
+                                                            <label class="form-label require">{{ __('legal.frequency') }}</label>
                                                             <select name="legal_comp_freq" id="legal_comp_freq"
                                                                 class="form-control select2" style="width: 100%">
-                                                                <option value="">Select Frequency</option>
+                                                                <option value="">{{ __('legal.select_frequency') }}</option>
                                                                 @foreach ($frequency as $key => $value)
                                                                     <option value="{{ $key }}">
                                                                         {{ $value }}</option>
@@ -215,8 +211,7 @@
                                                     </div>
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Compliance
-                                                                Description</label>
+                                                            <label class="form-label require">{{ __('legal.compliance_description') }}</label>
                                                             <textarea name="atar_desc" id="atar_desc" ckedit="ckeditor"></textarea>
                                                         </div>
                                                     </div>
@@ -224,16 +219,16 @@
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
                                                         style="color:white; font-size:18px;" id="card-header-box">
-                                                        UPLOAD DETAILS
+                                                        {{ __('legal.upload_details') }}
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
-                                                            <i class="fa fa-plus-square"></i> Add More
+                                                            <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                         </span>
                                                     </label>
                                                     <div class="competency-details">
                                                         <div class="row">
                                                             <div class="col-md-4 mt-2">
-                                                                <label class="mb-2 require">Upload</label>
+                                                                <label class="mb-2 require">{{ __('common.upload') }}</label>
                                                                 <div class="form-group form-input">
                                                                     <div class="fileinput fileinput-new"
                                                                         data-provides="fileinput">
@@ -247,10 +242,9 @@
                                                                             <span class="btn-file"
                                                                                 style="display: inline-block;">
                                                                                 <span
-                                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                    attachment</span>
+                                                                                    class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                                 <span
-                                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                    class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                                                                 <input type="file"
                                                                                     name="useeafterfix[]"
                                                                                     class="form-control useeafterfix"
@@ -267,9 +261,7 @@
                                                                                     style="font-size: 12px;"></span>
                                                                         </div>
                                                                     </div>
-                                                                     <p class="mini-txt">Accepts only PDF, DOC,
-                                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
-                                                                                </p>
+                                                                     <p class="mini-txt">{{ __('common.doc_limit') }}</p>
                                                                     <span class="error fileuploaderror"></span>
                                                                 </div><br>
                                                             </div>
@@ -332,7 +324,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __(\'common.select_loc\') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -341,11 +333,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __(\'common.er_fet_loc\') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __(\'common.select_loc\') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -357,7 +349,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __(\'common.select_unit\') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -365,11 +357,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __(\'common.er_fet_unit\') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __(\'common.select_unit\') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -382,7 +374,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __(\'common.select_dept\') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -391,11 +383,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __(\'common.er_fet_dep\') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __(\'common.select_dept\') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -484,32 +476,32 @@
                     },
                     messages: {
                         legal_comp_title: {
-                            required: "Legal Compliance Title is required",
-                            minlength: "Minimum 5 characters required",
-                            maxlength: "Maximum 25 characters allowed",
+                            required: "{{ __('legal.legal_comp_title_required') }}",
+                            minlength: "{{ __('administration.ckdes_min') }}",
+                            maxlength: "{{ __('legal.legal_comp_title_maxlength') }}",
                         },
                         legal_comp_type: {
-                            required: "Type of Legal Compliance is required"
+                            required: "{{ __('legal.type_of_legal_compliance_required') }}"
                         },
                         legal_comp_freq: {
-                            required: "Frequency is required"
+                            required: "{{ __('legal.frequency_required') }}"
                         },
                         cont_location: {
-                            required: "Location Name is required"
+                            required: "{{ __('administration.location_name_req') }}"
                         },
                         cont_company: {
-                            required: "Company Name is required"
+                            required: "{{ __('administration.compname_req') }}"
                         },
                         cont_unit: {
-                            required: "Unit Name is required"
+                            required: "{{ __('administration.unitname_req') }}"
                         },
                         cont_dept: {
-                            required: "Department Name is required"
+                            required: "{{ __('administration.department_name_req') }}"
                         },
                         atar_desc: {
-                            required: "Compliance Description is Required",
-                            minlength: "Minimum 5 characters required",
-                            maxlength: "Maximum 255 characters allowed",
+                            required: "{{ __('legal.compliance_description_required') }}",
+                            minlength: "{{ __('administration.ckdes_min') }}",
+                            maxlength: "{{ __('legal.atar_desc_maxlength') }}",
                         },
                         "useeafterfix[]": {
                             required: ""
@@ -528,12 +520,12 @@
                     },
                     invalidHandler: function() {
                         if (!isDraft) {
-                            validateFieldGroup('.useeafterfix', 'Upload is required');
+                            validateFieldGroup('.useeafterfix', '{{ __(\'legal.upload_is_required\') }}');
                         }
                     },
                     submitHandler: function(form) {
                         if (!isDraft) {
-                            let fileValid = validateFieldGroup('.useeafterfix', 'Upload is required');
+                            let fileValid = validateFieldGroup('.useeafterfix', '{{ __(\'legal.upload_is_required\') }}');
                             if (!fileValid) return false;
 
                             let fileTypeValid = validateFileTypes('input[name="useeafterfix[]"]');
@@ -543,14 +535,14 @@
                             CKEDITOR.instances[instance].updateElement();
                         }
                         Swal.fire({
-                            title: 'Are you sure?',
-                            text: "Do you want to submit?",
+                            title: '{{ __('common.are_you_sure') }}',
+                            text: "{{ __('legal.do_you_want_to_submit') }}",
                             icon: 'question',
                             showCancelButton: true,
                             confirmButtonColor: '#0cac1a',
                             cancelButtonColor: '#d33',
-                            confirmButtonText: 'Yes',
-                            cancelButtonText: 'No'
+                            confirmButtonText: '{{ __('common.yes') }}',
+                            cancelButtonText: '{{ __('common.no') }}'
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 form.submit();
@@ -576,7 +568,7 @@
                 initializeValidation(actionType === 0);
                 let isValid = $("#legaladd").valid();
                 if (actionType === 1) {
-                    isValid = isValid && validateFieldGroup('.useeafterfix', 'Image is required');
+                    isValid = isValid && validateFieldGroup('.useeafterfix', '{{ __(\'legal.image_is_required\') }}');
                 } else {
                     $(".useeafterfix").each(function() {
                         let field = $(this);
@@ -591,7 +583,7 @@
             });
             $(document).on('change', '.useeafterfix', function() {
                 if ($("#action_type").val() == 1) {
-                    validateFieldGroup('.useeafterfix', 'Image is required');
+                    validateFieldGroup('.useeafterfix', '{{ __(\'legal.image_is_required\') }}');
                 }
             });
             $(document).on('click', '.addMorcerti', function(e) {
@@ -606,8 +598,8 @@
                                 </div>
                                 <div style="margin-right: 5px;">
                                     <span class="btn-file" style="display: inline-block;">
-                                        <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                        <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                        <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                        <span class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                         <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="application/pdf,
                                                                                         application/msword,
                                                                                         application/vnd.openxmlformats-officedocument.wordprocessingml.document,
@@ -637,4 +629,4 @@
             });
         });
     </script>
-@endpush
+@endpush            
