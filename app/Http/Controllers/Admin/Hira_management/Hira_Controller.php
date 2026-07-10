@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Admin\Hira_management;
+
 use Session;
 use DateTime;
 use Response;
@@ -37,6 +39,7 @@ use App\Mail\Hira_management\HiraUpdateEmail;
 use App\Mail\Hira_management\HiraApprovalEmail;
 use App\Mail\Hira_management\HiraFinalApprovalEmail;
 use App\Mail\Hira_management\HiraAtarEmail;
+
 class Hira_Controller extends Controller
 {
     private $hira;
@@ -960,7 +963,7 @@ class Hira_Controller extends Controller
             report($ex);
         }
     }
-     public function exportPdf(Request $request)
+    public function exportPdf(Request $request)
     {
         try {
             $allData = $this->hira->exportdata();
@@ -1288,16 +1291,18 @@ class Hira_Controller extends Controller
                 'finalapprovaldata' => $finalapprovaldata,
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('admin.hira_management.action_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('hira.hira_management_pdf_filename');
             $mpdf->Output($filename, 'D');

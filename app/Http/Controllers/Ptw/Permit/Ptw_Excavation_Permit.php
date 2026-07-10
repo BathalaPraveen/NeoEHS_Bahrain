@@ -696,13 +696,13 @@ class Ptw_Excavation_Permit extends Controller
                 'final_log' => $final_log,
                 'getfinalImage' => $getfinalImage,
                 'pagetitle' => __('ptw.ptw_excavation_pdf')
-
             );
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -1274,7 +1274,7 @@ class Ptw_Excavation_Permit extends Controller
         }
     }
 
-     public function ExportPdf(Request $request)
+    public function ExportPdf(Request $request)
     {
         try {
             $allData = $this->ptw_excavation_permit->exportdata();

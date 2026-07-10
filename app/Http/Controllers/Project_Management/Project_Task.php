@@ -436,7 +436,7 @@ class Project_Task extends Controller
         }
     }
 
-  public function exportPdf(Request $request)
+    public function exportPdf(Request $request)
     {
         try {
             $allData = $this->pro_task->exportdata();
@@ -531,16 +531,18 @@ class Project_Task extends Controller
                 'pagetitle' => __('project.pro_task'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('project_management.task.task_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('project.task_act_pdf_file');
             $mpdf->Output($filename, 'D');

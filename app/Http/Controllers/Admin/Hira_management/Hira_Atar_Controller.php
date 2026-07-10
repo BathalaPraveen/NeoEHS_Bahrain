@@ -625,7 +625,7 @@ class Hira_Atar_Controller extends Controller
             return redirect(admin_url('hira_atar/list'));
         }
     }
-    public function Pdf(Request $request)
+     public function Pdf(Request $request)
     {
         try {
             $user = Auth::user();
@@ -666,16 +666,18 @@ class Hira_Atar_Controller extends Controller
                 'gethirafinalApproval' => $gethirafinalApproval,
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('admin.hira_management.atar_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('hira.hira_management_pdf_filename');
             $mpdf->Output($filename, 'D');
