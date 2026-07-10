@@ -202,12 +202,12 @@ class Audit_Plan_Controller extends Controller
                 'AuditOpertionalData' => $AuditOpertionalData,
                 'pagetitle' => __('audit.audit_plan_report_pagetitle'),
             );
-
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -593,7 +593,7 @@ class Audit_Plan_Controller extends Controller
         }
     }
 
-  public function exportPdf(Request $request)
+    public function exportPdf(Request $request)
     {
         try {
             $allData = $this->audit_plan->exportdata();

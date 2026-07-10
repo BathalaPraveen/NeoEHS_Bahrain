@@ -422,7 +422,7 @@ class Emergency_Alert_Controller extends Controller
         return view('emergency.alert.view', $data);
     }
 
-    public function pdf($emgcy_alert_id)
+     public function pdf($emgcy_alert_id)
     {
         try {
             $id = decryptId($emgcy_alert_id);
@@ -432,7 +432,6 @@ class Emergency_Alert_Controller extends Controller
             $equipmentUsage = $this->equipment_steps->getEqumentsUsages($equipmentIds);
             $procedures = $this->disaster_procedures->getprocedures($EmergencyData->disaster_type_id);
             $contacts = $this->emgcy_contact->getcontacts($EmergencyData->disaster_type_id);
-
             $data = [
                 'EmergencyData' => $EmergencyData,
                 'equipmentUsage' => $equipmentUsage,
@@ -441,16 +440,18 @@ class Emergency_Alert_Controller extends Controller
                 'pagetitle' => __('emergency.emg_alert')
             ];
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('emergency.alert.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('emergency.emg_pdf_act_file_name');
             $mpdf->Output($filename, 'D');

@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Audit;
+
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -30,6 +32,7 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
 use App\Models\Admin\Master\Department;
+
 class Audit_Atar_Controller extends Controller
 {
     private $audit_plan;
@@ -212,7 +215,7 @@ class Audit_Atar_Controller extends Controller
             return redirect()->back()->with('error', __('audit.report_generation_error'));
         }
     }
-     public function exportPdf(Request $request)
+    public function exportPdf(Request $request)
     {
         try {
             $allData = $this->atar->exportdata();
@@ -292,7 +295,8 @@ class Audit_Atar_Controller extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans'
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
