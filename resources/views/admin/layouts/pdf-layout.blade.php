@@ -1,6 +1,11 @@
 @php
-    $logo = '<img src="' . public_path('assets/pdf-images/logo-img.png') . '" style="width:20%;">';
+$logoPath = app()->getLocale() == 'ar'
+? public_path('assets/admin/images/brand-logos/logo-rtl.png')
+: public_path('assets/pdf-images/logo-img.png');
+
+$logo = '<img src="' . $logoPath . '" style="width:20%;">';
 @endphp
+
 
 <html>
 
@@ -44,6 +49,15 @@
             color: white !important;
             margin: 0px 0px 5px 0px;
             font-size: 18px;
+        }
+
+        .section-header {
+            background-color: #221F20;
+            color: white;
+            text-align: center;
+            padding: 8px 0;
+            font-weight: bold;
+            margin-bottom: 15px;
         }
 
         .view-border {
@@ -186,20 +200,22 @@
 </head>
 
 <body>
+    @php
+    $isRtl = app()->getLocale() == 'ar';
+    @endphp
+
     <htmlpageheader name="myHeader1" style="display:block;">
         <table border="0" style="width:100%;border:0;border-bottom: 4px solid #000;background-color: #FFF;">
-            <tr style="">
-
-                <td border="0" style="width:50%;float:left;text-align:left;">{!! $logo !!}</td>
-            </tr>
-             <td border="0"
-                    style="width:50%;float:right;text-align:right;font-size: 24px;font-weight:bold;font-family: Georgia, serif;">
-                    {{ $pagetitle }}
+            <tr>
+                <td border="0" style="width:50%;float:left;text-align:left;">
+                    {!! $isRtl ? $pagetitle : $logo !!}
                 </td>
-
+                <td border="0"
+                    style="width:50%;float:right;text-align:right;font-size: 24px;font-weight:bold;font-family: Georgia, serif;">
+                    {!! $isRtl ? $logo : $pagetitle !!}
+                </td>
+            </tr>
         </table>
-
-
     </htmlpageheader>
 
     <htmlpagefooter name="myFooter1" style="display:none">
@@ -207,13 +223,17 @@
             style="width:100%;border:0;background-color: #FFF;border-top: 4px solid #000;padding-top:10px;padding-bottom:10px;">
             <tr>
                 <td width="33%">
-                    <span style="font-style: italic;">{DATE d-m-Y}</span>
+                    <span style="font-style: italic;" dir="ltr">
+                        {{ $isRtl ? __('common.page') . ' {PAGENO}/{nbpg}' : '{DATE d-m-Y}' }}
+                    </span>
                 </td>
                 <td width="33%" align="center" style="font-weight: bold; font-style: italic;">
 
                 </td>
                 <td width="33%" style="text-align: right;">
-                    {PAGENO}/{nbpg}
+                    <span dir="ltr">
+                        {{ $isRtl ? '{DATE Y-m-d}' : __('common.page') . ' {PAGENO}/{nbpg}' }}
+                    </span>
                 </td>
             </tr>
         </table>

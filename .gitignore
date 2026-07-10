@@ -14,7 +14,7 @@
 /public/pdf/temp/mpdf/ttfontdatamp/mpdf/ttfontdata
 /bootstrap/cache/*.php
 /bootstrap/cache/*.json
-
+/public/pdf/temp/mpdf/
 .env
 .env.backup
 .env.production
