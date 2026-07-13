@@ -4,7 +4,6 @@ return [
     'type_of_legal_compliance' => 'نوع الامتثال القانوني',
     'type_of_legal_compliance_details' => 'تفاصيل نوع الامتثال القانوني',
     'type_of_legal_compliance_deleted_success' => 'تم حذف نوع الامتثال القانوني بنجاح',
-
     'type_of_compliance_page_title' => 'نوع الامتثال',
     'type_of_legal_compliance_pdf_title' => 'ملف نوع الامتثال القانوني بصيغة بي دي إف',
     'types_of_legal_compliance' => 'أنواع الامتثال القانوني',
@@ -14,43 +13,34 @@ return [
     'type_of_legal_compliance_required' => 'نوع الامتثال القانوني مطلوب',
     'type_of_legal_compliance_already_exists' => 'نوع الامتثال القانوني موجود بالفعل',
     'error_fetching_data' => 'حدث خطأ أثناء جلب البيانات.',
-
     'legal_comp_title_required' => 'عنوان الامتثال القانوني مطلوب.',
     'atar_desc_required' => 'وصف الامتثال القانوني مطلوب.',
     'remarks_required' => 'الملاحظات مطلوبة.',
-
     'new_legal_compliance_created' => 'تم إنشاء امتثال قانوني جديد',
     'has_created_new_legal_compliance_on' => ' قام بإنشاء امتثال قانوني جديد بتاريخ ',
     'and_reported_date_time' => ' وتاريخ ووقت الإبلاغ ',
-
     'legal_compliance_updated' => 'تم تحديث الامتثال القانوني',
     'has_updated_legal_compliance_on' => ' قام بتحديث الامتثال القانوني بتاريخ ',
     'and_reported_date_time_update' => ' وتاريخ ووقت الإبلاغ',
-
     'assigned_to_employees' => 'تم إسناد الامتثال القانوني إلى الموظفين',
     'assigned_to_employees_with_renewal' => 'تم إسناد الامتثال القانوني إلى الموظفين وتم تحديد تاريخ التجديد بـ ',
     'rejected' => 'تم رفض الامتثال القانوني',
     'rejected_please_edit' => 'تم رفض الامتثال القانوني، يرجى التعديل',
-
     'approved_quoted' => 'تمت "الموافقة" على الامتثال القانوني',
     'rejected_quoted' => 'تم "رفض" الامتثال القانوني',
     'has_approved_legal_compliance_on' => ' وافق على الامتثال القانوني بتاريخ ',
     'has_rejected_legal_compliance_on' => ' رفض الامتثال القانوني بتاريخ ',
     'renewal_date_label' => ' | تاريخ التجديد: ',
-
     'updated_success_msg_capital' => 'تم تحديث بياناتك بنجاح!',
     'something_went_wrong_try_again' => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
     'something_went_wrong_try_again_later' => 'حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا.',
-
     'legal_compliance_deleted_success' => 'تم حذف الامتثال القانوني بنجاح',
-
     'overdue_message' => 'الامتثال القانوني متأخر. يرجى تحديث تاريخ التجديد.',
     'overdue_reported_by' => 'تم الإبلاغ عن امتثال قانوني متأخر من قبل ',
     'overdue_was_assigned_to' => ' وتم إسناده إلى ',
     'overdue_previous_renewal_date' => '. كان تاريخ التجديد السابق ',
     'overdue_please_update_or_reassign' => '. يرجى تحديث تاريخ التجديد أو إعادة إسناده إلى الموظفين.',
     'overdue_processed_success' => 'تمت معالجة الامتثال القانوني المتأخر بنجاح!',
-
     'legal_compliance_id' => 'رقم الامتثال القانوني',
     'legal_compliance_type' => 'نوع الامتثال القانوني',
     'compliance_details' => 'تفاصيل الامتثال',
@@ -59,7 +49,6 @@ return [
     'legal_compliance_excel_filename' => 'الامتثال_القانوني.xlsx',
     'legal_compliance_pdf_filename' => 'الامتثال القانوني.pdf',
     'legal_compliance_pdf_filename_lower' => 'الامتثال_القانوني.pdf',
-
     'legal_compliance_management' => 'إدارة الامتثال القانوني',
     'legal_compliance_list' => 'قائمة الامتثال القانوني',
     'legal_compliance_add' => 'إضافة امتثال قانوني',
@@ -82,8 +71,6 @@ return [
     'upload_is_required' => 'الرفع مطلوب',
     'image_is_required' => 'الصورة مطلوبة',
     'do_you_want_to_submit' => 'هل تريد الإرسال؟',
-
-
     'legal_compliance_details_header' => 'تفاصيل الامتثال القانوني',
     'date_of_legal_compliance' => 'تاريخ الامتثال القانوني',
     'legal_compliance_description' => 'وصف الامتثال القانوني',
@@ -100,11 +87,9 @@ return [
     'approval_approver_details' => 'تفاصيل الموافقة - المُوافِق',
     'approver_rejecter_designation' => 'المسمى الوظيفي للمُوافِق / الرافض',
     'rejected_reason' => 'سبب الرفض',
-
     'status_drafted' => 'مسودة',
     'status_approved_closed' => 'تمت الموافقة والإغلاق',
     'status_ca_pending' => 'الإجراء التصحيحي معلّق',
-
     'view_legal_compliance' => 'عرض الامتثال القانوني',
     'legal_compliance_view' => 'عرض الامتثال القانوني',
     'approved_by' => 'تمت الموافقة من قبل',
@@ -114,19 +99,16 @@ return [
     'approved_rejected_date_time' => 'تاريخ ووقت الموافقة / الرفض',
     'status_details' => 'تفاصيل الحالة',
     'accept' => 'قبول',
-
     'select_assignee' => 'اختر المُسنَد إليه',
     'select_remarks' => 'اختر الملاحظات',
     'remarks_min_length' => 'يجب ألا تقل الملاحظات عن 3 أحرف',
     'remarks_max_length' => 'يجب ألا تتجاوز الملاحظات 255 حرفًا',
     'select_target_date' => 'اختر التاريخ المستهدف',
     'please_select_status' => 'يرجى اختيار الحالة',
-
     'legal_compliance_image' => 'صورة الامتثال القانوني',
     'no_file_selected' => 'لم يتم اختيار ملف',
     'view_file' => 'عرض الملف',
     'select_all' => 'تحديد الكل',
-
     'legal_dashboard' => 'لوحة تحكم الشؤون القانونية',
     'legal_compliance_based_on_months' => 'الامتثال القانوني - حسب الأشهر',
     'legal_compliance_based_on_status' => 'الامتثال القانوني - حسب الحالة',
@@ -134,9 +116,7 @@ return [
     'legal_status' => 'حالة_الامتثال_القانوني',
     'legal' => 'قانوني',
     'month' => 'الشهر',
-
     'legal_compliance_menu_name' => 'الامتثال القانوني',
     'legal_chart_series_name' => 'قانوني',
     'assign_policy_chart_series_name' => 'إسناد السياسة',
-
 ];

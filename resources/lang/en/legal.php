@@ -4,7 +4,6 @@ return [
     'type_of_legal_compliance' => 'Type of Legal Compliance',
     'type_of_legal_compliance_details' => 'Type of Legal Compliance Details',
     'type_of_legal_compliance_deleted_success' => 'Type of Legal Compliance deleted successfully',
-
     'type_of_compliance_page_title' => 'Type Of Compliance',
     'type_of_legal_compliance_pdf_title' => 'Type of Legal Compliance PDF',
     'types_of_legal_compliance' => 'Types of Legal Compliance',
@@ -14,43 +13,34 @@ return [
     'type_of_legal_compliance_required' => 'Type of Legal Compliance is required',
     'type_of_legal_compliance_already_exists' => 'Type of Legal Compliance already exists',
     'error_fetching_data' => 'Error fetching data.',
-
     'legal_comp_title_required' => 'Legal Compliance title is required.',
     'atar_desc_required' => 'Legal Description is required.',
     'remarks_required' => 'Remarks is required.',
-
     'new_legal_compliance_created' => 'New Legal Compliance has been created',
     'has_created_new_legal_compliance_on' => ' has created a New Legal Compliance on ',
     'and_reported_date_time' => ' and Reported Date & Time ',
-
     'legal_compliance_updated' => 'Legal Compliance has been updated',
     'has_updated_legal_compliance_on' => ' has updated a Legal Compliance on ',
     'and_reported_date_time_update' => ' and Reported Date & Time',
-
     'assigned_to_employees' => 'Legal Compliance has been Assigned To Employees',
     'assigned_to_employees_with_renewal' => 'Legal Compliance has been Assigned To Employees and Renewal Date has been given as ',
     'rejected' => 'Legal Compliance has been Rejected',
     'rejected_please_edit' => 'Legal Compliance has been "Rejected" Please Edit',
-
     'approved_quoted' => 'Legal Compliance has been "Approved"',
     'rejected_quoted' => 'Legal Compliance has been "Rejected"',
     'has_approved_legal_compliance_on' => ' has Approved Legal Compliance on ',
     'has_rejected_legal_compliance_on' => ' has Rejected Legal Compliance on ',
     'renewal_date_label' => ' | Renewal Date: ',
-
     'updated_success_msg_capital' => 'Your data has been Updated successfully!',
     'something_went_wrong_try_again' => 'Something went wrong. Please try again.',
     'something_went_wrong_try_again_later' => 'Something went wrong. Please try again later.',
-
     'legal_compliance_deleted_success' => 'Legal Compliance deleted successfully',
-
     'overdue_message' => 'The Legal Compliance is overdue. Please update the Renewel date.',
     'overdue_reported_by' => 'An overdue Legal Compliance reported by ',
     'overdue_was_assigned_to' => ' was assigned to ',
     'overdue_previous_renewal_date' => '. The previous Renewal date was ',
     'overdue_please_update_or_reassign' => '. Please update the Renewal date or Reassign the Employees.',
     'overdue_processed_success' => 'Overdue Legal Compliance processed successfully!',
-
     'legal_compliance_id' => 'Legal Compliance ID',
     'legal_compliance_type' => 'Legal Compliance Type',
     'compliance_details' => 'Compliance Details',
@@ -59,7 +49,6 @@ return [
     'legal_compliance_excel_filename' => 'Legal_Compliance.xlsx',
     'legal_compliance_pdf_filename' => 'Legal Compliance.pdf',
     'legal_compliance_pdf_filename_lower' => 'legal_compliance.pdf',
-
     'legal_compliance_management' => 'Legal Compliance Management',
     'legal_compliance_list' => 'Legal Compliance List',
     'legal_compliance_add' => 'Legal Compliance Add',
@@ -82,8 +71,6 @@ return [
     'upload_is_required' => 'Upload is required',
     'image_is_required' => 'Image is required',
     'do_you_want_to_submit' => 'Do you want to submit?',
-
-
     'legal_compliance_details_header' => 'LEGAL COMPLIANCE DETAILS',
     'date_of_legal_compliance' => 'Date of Legal Compliance',
     'legal_compliance_description' => 'Legal Compliance Description',
@@ -100,11 +87,9 @@ return [
     'approval_approver_details' => 'Approval - Approver Details',
     'approver_rejecter_designation' => 'Approver/Rejecter Designation',
     'rejected_reason' => 'Rejected Reason',
-
     'status_drafted' => 'Drafted',
     'status_approved_closed' => 'Approved & Closed',
     'status_ca_pending' => 'CA Pending',
-
     'view_legal_compliance' => 'View Legal Compliance',
     'legal_compliance_view' => 'Legal Compliance View',
     'approved_by' => 'Approved By',
@@ -114,19 +99,16 @@ return [
     'approved_rejected_date_time' => 'Approved/Rejected Date & Time',
     'status_details' => 'Status Details',
     'accept' => 'Accept',
-
     'select_assignee' => 'Select Assignee',
     'select_remarks' => 'Select Remarks',
     'remarks_min_length' => 'Remarks must be at least 3 characters',
     'remarks_max_length' => 'Remarks must not exceed 255 characters',
     'select_target_date' => 'Select Target Date',
     'please_select_status' => 'Please select status',
-
     'legal_compliance_image' => 'Legal Compliance Image',
     'no_file_selected' => 'No file selected',
     'view_file' => 'View File',
     'select_all' => 'Select All',
-
     'legal_dashboard' => 'Legal Dashboard',
     'legal_compliance_based_on_months' => 'Legal Compliance - Based on Months',
     'legal_compliance_based_on_status' => 'Legal Compliance - Based on Status',
@@ -137,5 +119,4 @@ return [
     'legal_compliance_menu_name' => 'legal compliance',
     'legal_chart_series_name' => 'Legal',
     'assign_policy_chart_series_name' => 'Assign Policy',
-
 ];
