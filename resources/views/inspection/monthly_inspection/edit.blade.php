@@ -6,27 +6,22 @@
         .invalid-input {
             border: 1px solid red;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         /* Force jasny preview to stay inside card */
         .fileinput-preview {
             width: 100% !important;
@@ -36,13 +31,11 @@
             align-items: center;
             justify-content: center;
         }
-
         .fileinput-preview img {
             max-width: 100% !important;
             max-height: 100% !important;
             object-fit: cover !important;
         }
-
         /* Custom close button */
        .btn-close-custom {
         border: 1px solid #ced4da;
@@ -57,31 +50,24 @@
         cursor: pointer;
         margin-left: 10px; /* gap from title */
     }
-
     .btn-close-custom:hover {
         background: #dc3545;
         color: #fff;
         border-color: #dc3545;
     }
-
         .modal-body {
     position: relative;
 }
-
         /* ===== Evidence Upload Popup Design ===== */
-
        .evidence-card {
             display: flex;
             flex-direction: column;
             width: 100%;
             padding-top: 15px; /* adjust as needed */
         }
-
-
         .evidence-card:hover {
             border-color: #0d6efd;
         }
-
         .evidence-preview {
             height: 150px;
             border-radius: 6px;
@@ -91,35 +77,28 @@
             justify-content: center;
             overflow: hidden;
         }
-
         .evidence-preview img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-
         .empty-preview {
             text-align: center;
             color: #9e9e9e;
         }
-
         .empty-preview i {
             font-size: 40px;
             margin-bottom: 5px;
         }
-
         .evidence-footer {
             margin-top: auto;
         }
-
         .image-upload {
             display: flex;
         }
-
         .evidence-footer .btn-file {
             font-size: 12px;
         }
-
         .delete-btn {
             background: none;
             border: none;
@@ -127,7 +106,6 @@
             font-size: 16px;
             cursor: pointer;
         }
-
         /* Modal title visibility */
         .modal-header {
             display: flex;
@@ -136,13 +114,11 @@
             background-color: #2C4F82;
             padding: 12px 16px;
         }
-
        .modal-title {
             color: #fff !important;
             font-weight: 600;
             margin: 0; /* VERY IMPORTANT */
         }
-
         /* Add More button style */
         .add-more {
             position: absolute;
@@ -150,7 +126,6 @@
             top: 12px;
             font-weight: 500;
         }
-
         .add-more i {
             margin-right: 4px;
         }
@@ -171,17 +146,14 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
-
                                         <div class="position-relative">
                                             <h5 class="card-title">{{ __('safety_inspection_management.edit_inspection') }}</h5>
                                         </div>
@@ -211,7 +183,6 @@
                                             </div>
                                             <input type="hidden" name="ins_reporter_id" id="ins_reporter_id"
                                                 value="{{ $inspectionData->ins_reporter_id }}">
-
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
@@ -258,7 +229,6 @@
                                                     style="font-size: 12px;"></span>
                                             </div>
                                         </div>
-
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('common.loc_name') }}</label>
@@ -332,7 +302,6 @@
                                                         </option>
                                                     @endforeach
                                                 </select>
-
                                                 <input type="hidden" name="ins_epc_id"
                                                     value="{{ $inspectionData->ins_cat_id }}">
                                                 <input type="hidden" name="ins_cat_id" id="ins_cat_id"
@@ -351,7 +320,6 @@
                                                     style="font-size: 12px;"></span>
                                             </div>
                                         </div>
-
                                         <div class="mb-4"></div>
                                         <div id="modalContainer"></div>
                                         <div class="row m-t-10" id="subcategory_div" style="display: none">
@@ -370,7 +338,6 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody id="subcategory_table">
-
                                                 </tbody>
                                             </table>
                                         </div>
@@ -401,7 +368,6 @@
             location.reload();
         });
     });
-
     function toggleFields() {
         var obsType = $('#ins_type_id option:selected').data('id');
         var obsRiskId = $('#ins_risk_id').val();
@@ -427,7 +393,6 @@
                     'opacity': '0',
                     'height': '0px'
                 });
-
             $('#ins_risk_id').val('').trigger('change');
         }
     }
@@ -469,7 +434,6 @@
                 $('#cont_dept').trigger('change');
             });
         });
-
         function fetchLocations(cont_company, preselectedLocationId, callback) {
             if (cont_company) {
                 $.ajax({
@@ -480,7 +444,6 @@
                     success: function(data) {
                         console.log("Fetched Locations:", data);
                         console.log("Preselected Location ID:", preselectedLocationId);
-
                         $('#cont_location').empty().append(
                             '<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
                         $.each(data, function(key, value) {
@@ -500,7 +463,6 @@
                 $('#cont_location').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
             }
         }
-
         function fetchUnits(cont_location, preselectedUnitId, callback) {
             if (cont_location) {
                 $.ajax({
@@ -523,7 +485,6 @@
                 $('#cont_unit').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
             }
         }
-
         function fetchDepartments(cont_unit, preselectedDepartmentId, callback) {
             if (cont_unit) {
                 $.ajax({
@@ -548,7 +509,6 @@
             }
         }
     });
-
     $(document).ready(function() {
         toggleFields();
         $('#ins_type_id').on('change', function() {
@@ -559,7 +519,6 @@
         let today = new Date();
         let pastTwoDays = new Date();
         pastTwoDays.setDate(today.getDate() - 2);
-
         $("#ins_date").datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
@@ -579,8 +538,6 @@
         ignore: []
     });
     $(document).ready(function() {
-
-
         function validateFieldGroup(selector, errorMessage) {
             let isValid = true;
             $(selector).each(function() {
@@ -588,7 +545,6 @@
                 let errorSpan = field.closest('.form-group').find('.useeafterfix_error');
                 errorSpan.text('');
                 field.removeClass('invalid-input');
-
                 if (!field.val()) {
                     errorSpan.text(errorMessage);
                     field.addClass('invalid-input');
@@ -597,16 +553,13 @@
             });
             return isValid;
         }
-
         function validateImage(fileInput) {
             let file = fileInput.files[0];
             let errorSpan = $(fileInput).closest('.form-group').find('.useeafterfix_error');
             errorSpan.text('');
-
             if (file) {
                 let fileType = file.type;
                 let allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
-
                 if (!allowedTypes.includes(fileType)) {
                     $(fileInput).val(""); // Clear invalid input
                     errorSpan.text("Only images (JPG, PNG, GIF, WEBP) are allowed.");
@@ -615,33 +568,24 @@
             }
             return true;
         }
-
         let isDraftMode = false;
-
         initializeValidation();
-
         $("#drafted").on("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
-
             isDraftMode = true;
             $("#action_type").val(0);
-
             if ($("#inspectionedit").valid()) {
                 showSwal(this, document.getElementById("inspectionedit"));
             }
         });
-
         $(".submit-buttons").not("#drafted").on("click", function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
-
             isDraftMode = false;
             $("#action_type").val(1);
-
             let isValid = true;
             let firstErrorRow = null;
-
             $('#subcategory_table tr').each(function() {
                 const $row = $(this);
                 const dropdown = $row.find('select[name^="item[outcome]"]');
@@ -649,42 +593,34 @@
                 const isChecked = $row.find('input[name^="item[is_checked]"]').prop('checked');
                 const errorMessage = $row.find('.error-message');
                 const outcomeValue = dropdown.val();
-
                 errorMessage.hide();
-
                 if (
                     (isChecked && notesInput.val().trim() === '') ||
                     (!isChecked && (outcomeValue === '2' || outcomeValue === '1') && notesInput.val().trim() === '')
                 ) {
                     isValid = false;
                     errorMessage.show();
-
                     if (!firstErrorRow) {
                         firstErrorRow = $row;
                     }
                 }
             });
-
             if (!isValid && firstErrorRow) {
                 $('html, body').animate({
                     scrollTop: firstErrorRow.offset().top - 100
                 }, 500);
-
                 Swal.fire({
                     title: "{{ __('safety_inspection_management.validation_error_title') }}",
                     text: "{{ __('safety_inspection_management.validation_error_msg') }}",
                     icon: 'error',
                     confirmButtonText: "{{ __('common.ok') }}"
                 });
-
                 return false;
             }
-
             if ($("#inspectionedit").valid()) {
                 showSwal(this, document.getElementById("inspectionedit"));
             }
         });
-
         function initializeValidation() {
             $('#inspectionedit').validate({
                 ignore: [],
@@ -761,60 +697,42 @@
                 },
             });
         }
-
         var categoryId = $('#ins_cat_id').val();
         var isEditForm = categoryId !== "";
-
         $('#ins_cat_id').change(function() {
             categoryId = $(this).val();
             fetchCategoryDetails(categoryId);
         });
-
         if (isEditForm) {
             fetchCategoryDetails(categoryId);
         }
-
         function generateDropdown(slNo, editStatus) {
             const dropmonthlystatus = @json($dropmonthlystatus);
-
             let dropdown =
                 `<select id="dropdown_${slNo}" name="item[outcome][${slNo}]" class="form-control select2 monthly_status">`;
-
             for (const [value, label] of Object.entries(dropmonthlystatus)) {
                 const selected = value == editStatus ? 'selected' : '';
                 dropdown += `<option value="${value}" ${selected}>${label}</option>`;
             }
-
             dropdown += '</select>';
             return dropdown;
         }
-
         function fetchCategoryDetails(categoryId) {
-
             var insId = $('#id').val();
-
-
             $('#subcategory_div').hide();
             $('#image_div').hide();
             $('#subcategory_table').empty();
             $('#modalContainer').empty();
-
             let itemData = @json($getItemdatas);
-
-
             let isatar = @json($isatar);
-
             let item_id = '';
             let subcatdata_id = '';
-
             if (isatar && itemData.length > 0) {
                 item_id = itemData[0].insp_item_auto_id;
-
                 console.log(item_id);
                 subcatdata_id = itemData[0].fk_item_subcatdata_id;
                 console.log(subcatdata_id);
             }
-
             $.ajax({
                 url: "{{ admin_url('monthly_inspection/fetch_category_data') }}",
                 type: "POST",
@@ -833,7 +751,6 @@
                     var slNo = 1;
                     $('#subcategory_div').show();
                     console.log(response);
-
                     if (response.subcategoriesdata) {
                         var evidence = response.evidence_images;
                         console.log(JSON.stringify(response));
@@ -841,14 +758,12 @@
                             if (!subcategory.data || subcategory.data.length === 0) {
                                 return;
                             }
-
                             subcategoryTable.append(
                                 '<tr style="background-color: #E3F2FD; font-size: 17px;">' +
                                 '<td colspan="7"><strong>' + subcategory.subcategory +
                                 '</strong></td>' +
                                 '</tr>'
                             );
-
                             $.each(subcategory.data, function(key, data) {
                                 let checkedYes = '';
                                 let checkedNo = '';
@@ -856,7 +771,6 @@
                                 let ins_item_id = '';
                                 let is_checked = '';
                                 let unique_id = '';
-
                                 $.each(itemData, function(index, item) {
                                     if (item.fk_item_subcatdata_id == data
                                         .id) {
@@ -878,7 +792,6 @@
                                             'checked' : '';
                                     }
                                 });
-
                                 subcategoryTable.append(
                                     '<tr>' +
                                     '<input type="hidden" name="item[ins_item_id][' +
@@ -913,50 +826,39 @@
                                     '</td>' +
                                     '</tr>'
                                 );
-
                                 let modalContent = `
 <div class="modal fade" id="uploadModal_${data.id}" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-
             <!-- HEADER -->
            <div class="modal-header">
                 <h5 class="modal-title">{{ __('safety_inspection_management.upload_evidence') }}</h5>
                 <button type="button" class="btn-close-custom" data-dismiss="modal" aria-label="Close">
     ✕
 </button>
-
             </div>
-
             <!-- BODY -->
             <div class="modal-body">
-
                 <input type="hidden" name="image_subcatdata_id[]" value="${data.id}">
-
                 <button type="button"
         data-id="${data.id}"
         class="add-more btn btn-outline-primary btn-sm"
         style="position:absolute; right:15px; top:15px;"><i class="fas fa-plus"></i> {{ __('safety_inspection_management.add_more') }}
                 </button>
-
                 <div class="row img-container mt-4">
 `;
-
                                 if (evidence[data.id] && evidence[data.id].length >
                                     0) {
                                     $.each(evidence[data.id], function(index,
                                         imageData) {
-
                                         modalContent += `
         <div class="col-md-4 image-upload mb-3">
             <div class="fileinput fileinput-new apprFileinput imgGroup evidence-card"
                  data-provides="fileinput">
-
                 <div class="fileinput-preview evidence-preview"
                      data-trigger="fileinput">
                     <img src="{{ admin_url('') }}${imageData.image_path}">
                 </div>
-
                 <div class="evidence-footer">
                     <span class="btn btn-sm btn-outline-primary btn-file">
                         <span class="fileinput-new">{{ __('common.change') }}</span>
@@ -966,7 +868,6 @@
                                class="atarfile"
                                accept="image/png, image/jpeg">
                     </span>
-
                     <input type="hidden"
                            name="existing_image[${data.id}][]"
                            value="${imageData.image_path}">
@@ -974,12 +875,10 @@
                            name="image_id[${data.id}][]"
                            class="image_id"
                            value="${imageData.id}">
-
                     <button type="button" class="delete-btn">
                         <i class="fas fa-trash"></i>
                     </button>
                 </div>
-
             </div>
         </div>`;
                                     });
@@ -988,7 +887,6 @@
     <div class="col-md-4 image-upload mb-3">
         <div class="fileinput fileinput-new apprFileinput imgGroup evidence-card"
              data-provides="fileinput">
-
             <div class="fileinput-preview evidence-preview"
                  data-trigger="fileinput">
                 <div class="empty-preview">
@@ -996,7 +894,6 @@
                     <p>{{ __('safety_inspection_management.no_image') }}</p>
                 </div>
             </div>
-
             <div class="evidence-footer">
                 <span class="btn btn-sm btn-outline-primary btn-file">
                     <span class="fileinput-new">{{ __('safety_inspection_management.upload') }}</span>
@@ -1006,7 +903,6 @@
                            class="atarfile"
                            accept="image/png, image/jpeg">
                 </span>
-
                 <input type="hidden"
                        name="existing_image[${data.id}][]"
                        value="">
@@ -1014,36 +910,26 @@
                        name="image_id[${data.id}][]"
                        class="image_id"
                        value="">
-
                 <button type="button" class="delete-btn">
                     <i class="fas fa-trash"></i>
                 </button>
             </div>
-
         </div>
     </div>`;
                                 }
-
-
                                 modalContent += `
                 </div>
             </div>
-
             <!-- FOOTER -->
             <div class="modal-footer text-center">
-
             </div>
-
         </div>
     </div>
 </div>`;
-
-
                                 modalContainer.append(modalContent);
                                 slNo++;
                             });
                         });
-
                         if (subcategoryTable.is(':empty')) {
                             subcategoryTable.append(
                                 '<tr>' +
@@ -1062,7 +948,6 @@
                             '</tr>'
                         );
                     }
-
                     if (response.image_path) {
                         $('#image_div img').attr('src', "{{ asset('') }}" + response
                             .image_path);
@@ -1071,12 +956,10 @@
                         $('#image_div img').attr('src', '');
                         $('#image_div').hide();
                     }
-
                     // Initialize modals after they're added to DOM
                     $('.modal').modal({
                         show: false
                     });
-
                     // Add click handler for upload triggers
                     $(document).off('click', '.upload-trigger').on('click', '.upload-trigger',
                         function() {
@@ -1089,22 +972,18 @@
                 }
             });
         }
-
         $(document).on('click', '.add-more', function() {
             let dataId = $(this).data('id');
-
             let newImageUpload = `
     <div class="col-md-4 image-upload mb-3">
         <div class="fileinput fileinput-new apprFileinput imgGroup evidence-card"
              data-provides="fileinput">
-
             <div class="fileinput-preview evidence-preview" data-trigger="fileinput">
                 <div class="empty-preview">
                     <i class="fas fa-image"></i>
                     <p>{{ __('safety_inspection_management.no_image') }}</p>
                 </div>
             </div>
-
             <div class="evidence-footer">
                 <span class="btn btn-sm btn-outline-primary btn-file">
                     <span class="fileinput-new">{{ __('safety_inspection_management.upload') }}</span>
@@ -1114,33 +993,24 @@
                            class="atarfile"
                            accept="image/png, image/jpeg">
                 </span>
-
                 <input type="hidden" name="existing_image[${dataId}][]" value="">
                 <input type="hidden" name="image_id[${dataId}][]" class="image_id" value="">
-
                 <button type="button" class="delete-btn">
                     <i class="fas fa-trash"></i>
                 </button>
             </div>
         </div>
     </div>`;
-
             $(this).closest('.modal-body').find('.img-container').append(newImageUpload);
         });
-
-
         $(document).on('click', '[data-dismiss="modal"]', function() {
             $(this).closest('.modal').modal('hide');
         });
-
-
         $(document).on('click', '.delete-btn', function(e) {
             e.preventDefault();
-
             const url = "{{ admin_url('monthly_inspection/delete_evidence') }}";
             const deletId = $(this).closest('.image-upload').find('input[name^="image_id"]').val();
             const deleteButton = $(this);
-
             Swal.fire({
                 title: "{{ __('common.are_you_sure') }}",
                 text: "{{ __('safety_inspection_management.delete_inspection_confirm') }}",
@@ -1199,14 +1069,11 @@
                 }
             });
         });
-
-
         $(document).on("click", ".sendAtar", function(e) {
             e.preventDefault();
             const $checkbox = $(this);
             const isChecked = $checkbox.prop('checked');
             const action = isChecked ? 'send' : 'unsend';
-
             let atarConfirmMsg = "{{ __('safety_inspection_management.send_atar_confirm_html') }}".replace('{action}', action);
             Swal.fire({
                 title: "{{ __('safety_inspection_management.send_atar_confirm_title') }}",
@@ -1222,7 +1089,6 @@
                 if (result.isConfirmed) {
                     // User confirmed - keep the new state
                     $checkbox.prop('checked', isChecked);
-
                 } else {
                     // User cancelled - revert to original state
                     $checkbox.prop('checked', !isChecked);
@@ -1239,7 +1105,6 @@
                 script.src = 'https://code.jquery.com/jquery-3.6.0.min.js';
                 document.head.appendChild(script);
             }
-
             // Check if Bootstrap is loaded
             if (typeof $.fn.modal === 'undefined') {
                 console.error('Bootstrap is not loaded');
@@ -1250,7 +1115,6 @@
                 document.head.appendChild(script);
             }
         });
-
     });
 </script>
 @endpush

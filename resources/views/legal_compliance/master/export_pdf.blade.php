@@ -21,7 +21,6 @@
                 <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                     {{ $i }}
                 </td>
-
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ $value->haz_type_name }}
                 </td>

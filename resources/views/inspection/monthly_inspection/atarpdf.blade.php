@@ -44,7 +44,6 @@
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                        {{ strip_tags(getInsRiskLevel(($value->insp_supervisor_risk_id))) ?? '-' }}
-
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ Displaydatetimeformat($value->insp_report_datetime) }}

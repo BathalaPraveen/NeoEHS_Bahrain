@@ -24,17 +24,14 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
-
                                         <div class="position-relative">
                                             <h5 class="card-title">{{ __('safety_inspection_management.add_sub_category') }}</h5>
                                         </div>
@@ -66,7 +63,6 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4" id="subcat-section">
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
-
                                                 <h5>
                                                     {{ __('safety_inspection_management.sub_category') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
@@ -79,7 +75,6 @@
                                                         <input type="text" name="subcategory[1]"
                                                             class="form-control subcat-field"
                                                             placeholder="{{ __('safety_inspection_management.enter_subcategory') }}">
-
                                                     </div>
                                                     <button type="button" class="btn btn-danger delete-subcat"
                                                         style="height: 100%;">
@@ -115,27 +110,19 @@
             });
         });
         jQuery.validator.addMethod("firstcharletter", function(value, element) {
-
             return this.optional(element) || /^[A-Za-z]/.test(value);
-
         }, "{{ __('safety_inspection_management.first_char_letter') }}");
-
         $.validator.addMethod("uniqueSubCatInForm", function(value, element) {
-
             let currentVal = value.trim().toLowerCase();
             let isDuplicate = false;
-
             $('input[name^="subcategory["]').not(element).each(function() {
                 if ($(this).val().trim().toLowerCase() === currentVal) {
                     isDuplicate = true;
                     return false;
                 }
             });
-
             return !isDuplicate;
-
         }, "{{ __('safety_inspection_management.subcategory_duplicate') }}");
-
         $(document).ready(function() {
             $(document).on('submit', '#subcategoryadd', function(e) {
                 e.preventDefault();
@@ -188,7 +175,6 @@
                         error.insertAfter(element);
                     }
                 },
-
                 highlight: function(element, errorClass, validClass) {
                     $(element).addClass('is-invalid');
                 },
@@ -203,7 +189,6 @@
                     return false;
                 }
             });
-
             // Add More Subcategories
             var id = 1;
             $('.addMorcerti').click(function() {
@@ -251,7 +236,6 @@
                     }
                 });
             });
-
             $(document).on('click', '.delete-subcat', function() {
                 if ($('.subcat-box').length > 1) {
                     $(this).closest('.subcat-box').remove();
@@ -261,7 +245,6 @@
                         title: "{{ __('safety_inspection_management.at_least_one_subcategory') }}",
                         cancelButtonColor: '#d33',
                         confirmButtonText: "{{ __('common.ok') }}"
-
                     });
                 }
             });

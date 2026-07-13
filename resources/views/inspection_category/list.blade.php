@@ -1,7 +1,6 @@
 @extends('admin.layouts.layout')
 @section('title', __('safety_inspection_management.category'))
 @section('pageurl', admin_url('inspection_category/list'))
-
 @section('content')
 <style>
     .custom-add-btn {
@@ -13,10 +12,8 @@
         color: #ffffff;
     }
 </style>
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <!-- Breadcrumb -->
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -31,12 +28,10 @@
             </nav>
         </div>
         <!-- /Breadcrumb -->
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
                     <div class="card-body">
-
                         <!-- Header -->
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
@@ -51,7 +46,6 @@
                             </div>
                         </div>
                         <hr />
-
                         <!-- Table -->
                         <div class="table-responsive">
                             <table id="datatable-list"
@@ -67,14 +61,12 @@
                                 <tbody></tbody>
                             </table>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
 <!-- ADD MODAL -->
 <div class="modal fade" id="add" tabindex="-1">
     <div class="modal-dialog bg-transparent">
@@ -83,26 +75,22 @@
                 <h5 class="modal-title">{{ __('safety_inspection_management.add_category') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-
             <div class="modal-body">
                 <form action="{{ admin_url('inspection_category/add/submit') }}"
                       method="POST"
                       id="inspection_category"
                       enctype="multipart/form-data">
                     @csrf
-
                     <div class="mb-3">
                         <label class="form-label require">{{ __('safety_inspection_management.category') }}</label>
                         <input type="text" name="insp_cat" class="form-control"
                                placeholder="{{ __('safety_inspection_management.enter_category_name') }}">
                     </div>
-
                     <div class="mb-3">
                         <label class="form-label">{{ __('safety_inspection_management.image_upload') }}</label>
                         <input type="file" name="category_image"
                                accept="image/*" class="form-control">
                     </div>
-
                     <div class="text-center">
                         <x-button-submit />
                         <!-- <x-button-reset /> -->
@@ -112,7 +100,6 @@
         </div>
     </div>
 </div>
-
 <!-- EDIT MODAL -->
 <div class="modal fade" id="editModal" tabindex="-1">
     <div class="modal-dialog">
@@ -121,16 +108,13 @@
                 <h5 class="modal-title">{{ __('safety_inspection_management.edit_category') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-
             <div class="modal-body">
                 <form action="{{ admin_url('inspection_category/update') }}"
                       method="POST"
                       id="edit_inspection_category"
                       enctype="multipart/form-data">
                     @csrf
-
                     <input type="hidden" name="category_id" id="edit_id">
-
                     <div class="mb-3">
                         <label class="form-label require">{{ __('safety_inspection_management.category') }}</label>
                         <input type="text"
@@ -138,7 +122,6 @@
                                id="edit_insp_cat"
                                class="form-control">
                     </div>
-
                     <!-- IMAGE PREVIEW -->
                     <div class="mb-3 text-center">
                         <img id="edit_image_preview"
@@ -146,7 +129,6 @@
                              class="img-thumbnail"
                              style="max-width:200px; height:auto;">
                     </div>
-
                     <div class="mb-3">
                         <label class="form-label">{{ __('safety_inspection_management.image_upload') }}</label>
                         <input type="file"
@@ -157,7 +139,6 @@
                                name="existing_image"
                                id="existing_image">
                     </div>
-
                     <div class="text-center">
                         <x-button-submit />
                     </div>
@@ -166,18 +147,13 @@
         </div>
     </div>
 </div>
-
 @stop
-
-
-
 @push('script')
     <script type="text/javascript">
         $(document).ready(function() {
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -284,9 +260,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
@@ -301,21 +275,16 @@
                     table.draw();
                 }, 150);
             });
-           
         });
-
         $(document).ready(function() {
-
             $.validator.addMethod("imageRequiredIfEmpty", function(value, element, params) {
                 const existingImageVal = $(params.existingInput).val();
                 const fileSelected = element.files && element.files.length > 0;
                 return fileSelected || existingImageVal !== "";
             }, "{{ __('safety_inspection_management.please_upload_image') }}");
-
             jQuery.validator.addMethod("firstcharletter", function(value, element) {
                 return this.optional(element) || /^[A-Za-z]/.test(value);
             }, "{{ __('safety_inspection_management.first_char_letter') }}");
-
             function validateForms(formId) {
                 $(formId).validate({
                     rules: {
@@ -370,7 +339,6 @@
             validateForms("#inspection_category");
             validateForms("#edit_inspection_category");
         });
-
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({
@@ -382,7 +350,6 @@
                         $("#edit_id").val(response.encrypted_id);
                         $("#edit_insp_cat").val(response.data.category);
                         $("#existing_image").val(response.data.file_path);
-
                         if (response.data.file_path) {
                             let fullImagePath = "{{ asset('') }}/" + response.data.file_path;
                             $("#edit_image_preview").attr("src", fullImagePath);
@@ -390,7 +357,6 @@
                             $("#edit_image_preview").attr("src",
                                 "{{ asset('assets/images/photo.png') }}");
                         }
-
                         $("#editModal").modal("show");
                     } else {
                         alert("{{ __('common.data_not_found') }}");

@@ -68,7 +68,6 @@
         <td class="label-cell">{{ __('legal.date_of_legal_compliance') }}</td>
         <td class="value-cell" colspan="3">{{ Displaydateformat($LegalComplianceData->atar_report_datetime) }}
         </td>
-
     </tr>
     <tr>
         <td class="label-cell">{{ __('legal.legal_compliance_description') }}</td>
@@ -96,7 +95,6 @@
     </tr>
 </table>
 @if($atarlogstatus->isNotEmpty())
-   
     <table class="info-table">
         <tr><td colspan="4" class="section-header">{{ __('legal.approval_details') }}</td></tr>
         @foreach ($atarlogstatus as $lgesc)
@@ -125,7 +123,7 @@
                 <td class="label-cell">{{ __('legal.renewal_date') }}</td>
                 <td class="value-cell"> {{ Displaydateformat($lgesc->fk_atar_new_target_date) }}</td>
                 <td class="label-cell">{{ __('legal.approval_status') }}</td>
-                <td class="value-cell"> 
+                <td class="value-cell">
                     @if ($lgesc->atar_assigned_type_id == 1)
                         <span style="color:green;">{{ __('common.approved') }}</span>
                     @elseif($lgesc->atar_assigned_type_id == 2)
@@ -138,7 +136,7 @@
         @else
         <tr>
             <td class="label-cell">{{ __('legal.approval_status') }}</td>
-            <td class="value-cell" colspan="4"> 
+            <td class="value-cell" colspan="4">
                 @if ($lgesc->atar_assigned_type_id == 1)
                     <span style="color:green;">{{ __('common.approved') }}</span>
                 @elseif($lgesc->atar_assigned_type_id == 2)
