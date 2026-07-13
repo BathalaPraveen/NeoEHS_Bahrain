@@ -330,4 +330,5 @@ return [
     'contractor_view' => 'عرض المقاول',
     'view_pdf' => 'عرض PDF',
     'new_contractor_added_subject' => 'تمت إضافة مقاول جديد، والتفاصيل كما يلي:',
+    'received' => 'تم الاستلام',
 ];
