@@ -148,7 +148,7 @@ class Monthly_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -158,19 +158,19 @@ class Monthly_Controller extends Controller
         $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
         $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
         $risk_rating = [
-            '1' => 'Low',
-            '2' => 'Medium',
-            '3' => 'High',
+            '1' => __('safety_inspection_management.risk_low'),
+            '2' => __('safety_inspection_management.risk_medium'),
+            '3' => __('safety_inspection_management.risk_high'),
         ];
         $insp_status_drop = [
-            '' => 'Select Status',
-            '0' => "<label class='btn btn-xs btn-warning'>Drafted</label>",
-            '1' => "<label class='btn btn-xs btn-success'>Submitted</label>",
+            '' => __('safety_inspection_management.select_status'),
+            '0' => "<label class='btn btn-xs btn-warning'>" . __('safety_inspection_management.status_drafted') . "</label>",
+            '1' => "<label class='btn btn-xs btn-success'>" . __('safety_inspection_management.status_submitted') . "</label>",
         ];
         $main_status_drop  = [
-            '' => 'Select Atar Status',
-            '0' => "Open",
-            '1' => "Closed",
+            '' => __('safety_inspection_management.select_atar_status'),
+            '0' => __('safety_inspection_management.open'),
+            '1' => __('safety_inspection_management.closed'),
         ];
         $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
         $data = array(
@@ -214,22 +214,22 @@ class Monthly_Controller extends Controller
             $username = getUsername($user_id);
             $Designation = getUserdesignation($user_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-            $owner_list = [
-                '' => 'Select Owner',
-                '1' => 'Owner Sana Taibah',
+           $owner_list = [
+                '' => __('safety_inspection_management.select_owner'),
+                '1' => __('safety_inspection_management.owner_sana_taibah'),
             ];
             $owner_engineer_list = [
-                '' => 'Select Owner Engineer Name',
-                '1' => 'Owner Engineer OCA Global',
+                '' => __('safety_inspection_management.select_owner_engineer_name'),
+                '1' => __('safety_inspection_management.owner_engineer_oca_global'),
             ];
             $EPC_list = [
-                '' => 'Select Owner Engineer Name',
-                '1' => 'EPC Power China',
+                '' => __('safety_inspection_management.select_owner_engineer_name'),
+                '1' => __('safety_inspection_management.epc_power_china'),
             ];
             $risk_rating = [
-                '1' => 'Low',
-                '2' => 'Medium',
-                '3' => 'High',
+                '1' => __('safety_inspection_management.risk_low'),
+                '2' => __('safety_inspection_management.risk_medium'),
+                '3' => __('safety_inspection_management.risk_high'),
             ];
             $editOwner_id = array_key_exists('', $owner_list) ? '1' : key($owner_list);
             $data = array(
@@ -261,7 +261,7 @@ class Monthly_Controller extends Controller
     }
 
 
-   
+
     public function Store(Request $request)
     {
         try {
@@ -289,14 +289,14 @@ class Monthly_Controller extends Controller
             }
 
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
-                'ins_project_id.required' => 'Project is required.',
-                'ins_cat_id.required' => 'HSE Category is required.',
-                'ins_date.required' => 'Date of Inspection is required.',
-                'ins_type_id.required' => 'Inspection Type is required.',
+                'cont_company.required' => __('safety_inspection_management.select_company_msg'),
+                'cont_location.required' => __('safety_inspection_management.select_location_msg'),
+                'cont_unit.required' => __('safety_inspection_management.select_unit_msg'),
+                'cont_dept.required' => __('safety_inspection_management.select_department_msg'),
+                'ins_project_id.required' => __('safety_inspection_management.select_project_msg'),
+                'ins_cat_id.required' => __('safety_inspection_management.select_category_msg'),
+                'ins_date.required' => __('safety_inspection_management.date_of_inspection_required'),
+                'ins_type_id.required' => __('safety_inspection_management.inspection_type_required'),
             ];
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -338,10 +338,10 @@ class Monthly_Controller extends Controller
             // dd($files);
             if (!empty($files)) {
 
-                // 🔹 Destination folder
+                // Destination folder
                 $destinationPath = storage_path('app/public/inspection/evidence');
 
-                // 🔹 Create directory if not exists
+                // Create directory if not exists
                 if (!File::exists($destinationPath)) {
                     // dd($destinationPath);
                     File::makeDirectory($destinationPath, 0777, true, true);
@@ -357,16 +357,16 @@ class Monthly_Controller extends Controller
                             $catId    = $catIds[$subcatdataId][$key] ?? null;
                             $subcatId = $subCatIds[$subcatdataId] ?? null;
 
-                            // 🔹 File details
+                            // File details
                             $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                             $fileExt  = $file->getClientOriginalExtension();
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
 
-                            // 🔹 Move file
+                            // Move file
                             $file->move($destinationPath, $fileName);
 
-                            // 🔹 DB path (PUBLIC)
+                            // DB path (PUBLIC)
                             $filePath = 'storage/inspection/evidence/' . $fileName;
 
                             /* ================= UPDATE EXISTING IMAGE ================= */
@@ -445,7 +445,7 @@ class Monthly_Controller extends Controller
                     Mail::to($reporter_email)->queue(new InspectionEmail($details));
                     // notification
                     $notfid = $item->insp_item_auto_id;
-                    $message = 'New Inspection ATAR has been created';
+                    $message = __('safety_inspection_management.notif_atar_created');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -453,7 +453,11 @@ class Monthly_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => getUsername($item->insp_reporter_id) . ' has created a New Inspection ATAR on ' . displaydateformat($item->created_at) . ' and Reported Date & Time' . Displaydatetimeformat($item->insp_report_datetime),
+                            'message' => str_replace(
+                                ['{name}', '{date}', '{datetime}'],
+                                [getUsername($item->insp_reporter_id), displaydateformat($item->created_at), Displaydatetimeformat($item->insp_report_datetime)],
+                                __('safety_inspection_management.notif_atar_created_body')
+                            ),
                             'icon' => $img,
                             'module' => 2,
                             'style' => 'font-size: 1rem;'
@@ -469,11 +473,11 @@ class Monthly_Controller extends Controller
                     'send_notify' => 1,
                 ]);
             }
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.created_success_msg'));
         } catch (Exception $e) {
             return response()->json([
                 'status' => false,
-                'message' => 'Error: ' . $e->getMessage(),
+                'message' => __('safety_inspection_management.error_prefix') . $e->getMessage(),
             ], 500);
         }
         return redirect(admin_url('monthly_inspection/list'));
@@ -483,10 +487,10 @@ class Monthly_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->inspection->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Inspection deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_inspection_management.inspection_deleted')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -499,21 +503,21 @@ class Monthly_Controller extends Controller
             $getItemdatas = $this->monthly_items->where('fk_insp_main_auto_id', $id)->get();
             $getItemdatas = $getItemdatas->toArray();
             $owner_list = [
-                '' => 'Select Owner',
-                '1' => 'Owner Sana Taibah',
+                '' => __('safety_inspection_management.select_owner'),
+                '1' => __('safety_inspection_management.owner_sana_taibah'),
             ];
             $owner_engineer_list = [
-                '' => 'Select Owner Engineer Name',
-                '1' => 'Owner Engineer OCA Global',
+                '' => __('safety_inspection_management.select_owner_engineer_name'),
+                '1' => __('safety_inspection_management.owner_engineer_oca_global'),
             ];
             $EPC_list = [
-                '' => 'Select Owner Engineer Name',
-                '1' => 'EPC Power China',
+                '' => __('safety_inspection_management.select_owner_engineer_name'),
+                '1' => __('safety_inspection_management.epc_power_china'),
             ];
             $risk_rating = [
-                '1' => 'Low',
-                '2' => 'Medium',
-                '3' => 'High',
+                '1' => __('safety_inspection_management.risk_low'),
+                '2' => __('safety_inspection_management.risk_medium'),
+                '3' => __('safety_inspection_management.risk_high'),
             ];
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $inspection_category  = $this->inspection_category->select('id', 'category')->where('trash', 'NO')->get();
@@ -590,10 +594,10 @@ class Monthly_Controller extends Controller
             $catIds = $request->input('cat_id', []);
             if (!empty($files)) {
 
-                // 🔹 Destination folder
+                // Destination folder
                 $destinationPath = storage_path('app/public/inspection/evidence');
 
-                // 🔹 Create directory if not exists
+                // Create directory if not exists
                 if (!File::exists($destinationPath)) {
                     // dd($destinationPath);
                     File::makeDirectory($destinationPath, 0777, true, true);
@@ -609,16 +613,16 @@ class Monthly_Controller extends Controller
                             $catId    = $catIds[$subcatdataId][$key] ?? null;
                             $subcatId = $subCatIds[$subcatdataId] ?? null;
 
-                            // 🔹 File details
+                            // File details
                             $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                             $fileExt  = $file->getClientOriginalExtension();
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
 
-                            // 🔹 Move file
+                            // Move file
                             $file->move($destinationPath, $fileName);
 
-                            // 🔹 DB path (PUBLIC)
+                            // DB path (PUBLIC)
                             $filePath = 'storage/inspection/evidence/' . $fileName;
 
                             /* ================= UPDATE EXISTING IMAGE ================= */
@@ -694,7 +698,7 @@ class Monthly_Controller extends Controller
 
                     // notification
                     $notfid = $item->insp_item_auto_id;
-                    $message = 'New Inspection ATAR has been created';
+                    $message = __('safety_inspection_management.notif_atar_created');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -702,7 +706,11 @@ class Monthly_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => getUsername($item->insp_reporter_id) . ' has created a New Inspection ATAR on ' . displaydateformat($item->created_at) . ' and Reported Date & Time' . Displaydatetimeformat($item->insp_report_datetime),
+                            'message' => str_replace(
+                                ['{name}', '{date}', '{datetime}'],
+                                [getUsername($item->insp_reporter_id), displaydateformat($item->created_at), Displaydatetimeformat($item->insp_report_datetime)],
+                                __('safety_inspection_management.notif_atar_created_body')
+                            ),
                             'icon' => $img,
                             'module' => 2,
                             'style' => 'font-size: 1rem;'
@@ -717,11 +725,11 @@ class Monthly_Controller extends Controller
                     'send_notify' => 1,
                 ]);
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
         } catch (Exception $e) {
             return response()->json([
                 'status' => false,
-                'message' => 'Error: ' . $e->getMessage(),
+                'message' => __('safety_inspection_management.error_prefix') . $e->getMessage(),
             ], 500);
         }
 
@@ -739,10 +747,10 @@ class Monthly_Controller extends Controller
                 'assigner_desc' => 'required|string|max:255',
             ];
             $messages = [
-                'insp_risk_id.required' => 'Risk Rating is required.',
-                'insp_assigner_id.required' => 'Assignee is required.',
-                'insp_assigner_target_date.required' => 'Target Date is required.',
-                'assigner_desc.required' => 'Remarks is required.',
+                'insp_risk_id.required' => __('safety_inspection_management.select_risk_rating_msg'),
+                'insp_assigner_id.required' => __('safety_inspection_management.select_assignee_msg'),
+                'insp_assigner_target_date.required' => __('safety_inspection_management.target_date'),
+                'assigner_desc.required' => __('safety_inspection_management.remarks_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -754,11 +762,11 @@ class Monthly_Controller extends Controller
                 $Riskdetails = $this->MonthlyRisk_log->monthlyitemstatus($id);
                 $inspectiondata = $this->monthly_items->find($id);
                 $risk_rating = [
-                    '1' => 'Low',
-                    '2' => 'Medium',
-                    '3' => 'High',
+                    '1' => __('safety_inspection_management.risk_low'),
+                    '2' => __('safety_inspection_management.risk_medium'),
+                    '3' => __('safety_inspection_management.risk_high'),
                 ];
-                $insp_risk_id = $risk_rating[$inspectiondata->insp_supervisor_risk_id] ?? 'Unknown';
+                $insp_risk_id = $risk_rating[$inspectiondata->insp_supervisor_risk_id] ?? __('common.unknown');
                 $inspection_category = $this->inspection_category->find($inspectiondata->fk_item_cat_id);
                 $details = [
                     'insp_id' => $inspectiondata->insp_atar_uni_id,
@@ -780,7 +788,7 @@ class Monthly_Controller extends Controller
                 Mail::to($officer_email)->queue(new InspectionSupervisoremail($details));
                 // Notification
                 $notfid = $id;
-                $message = 'Activity of the CA has been assigned';
+                $message = __('safety_inspection_management.notif_ca_assigned');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -788,9 +796,11 @@ class Monthly_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['insp_reporter_id']) . ' has been assigned CA to ' . getUsername($details['insp_assigner_id']) . ' and
-                        Target Date to complete CA' .
-                            Displaydatetimeformat($details['insp_final_tar_date_time']),
+                        'message' => str_replace(
+                            ['{reporter}', '{assigner}', '{datetime}'],
+                            [getUsername($details['insp_reporter_id']), getUsername($details['insp_assigner_id']), Displaydatetimeformat($details['insp_final_tar_date_time'])],
+                            __('safety_inspection_management.notif_ca_assigned_body')
+                        ),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -800,15 +810,15 @@ class Monthly_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('monthly_inspection/atar'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('monthly_inspection/atar'));
         }
     }
@@ -821,7 +831,7 @@ class Monthly_Controller extends Controller
                 'insp_assigner_desc' => 'required',
             ];
             $messages = [
-                'insp_assigner_desc.required' => ' is required.',
+                'insp_assigner_desc.required' => __('safety_inspection_management.description_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -850,11 +860,11 @@ class Monthly_Controller extends Controller
             }
             $inspectiondata = $this->monthly_items->find($id);
             $risk_rating = [
-                '1' => 'Low',
-                '2' => 'Medium',
-                '3' => 'High',
+                '1' => __('safety_inspection_management.risk_low'),
+                '2' => __('safety_inspection_management.risk_medium'),
+                '3' => __('safety_inspection_management.risk_high'),
             ];
-            $insp_risk_id = $risk_rating[$inspectiondata->insp_supervisor_risk_id] ?? 'Unknown';
+            $insp_risk_id = $risk_rating[$inspectiondata->insp_supervisor_risk_id] ?? __('common.unknown');
             $inspection_category = $this->inspection_category->find($inspectiondata->fk_item_cat_id);
 
             $approverrole = $Permission['approve'];
@@ -884,7 +894,7 @@ class Monthly_Controller extends Controller
             Mail::to($officer_email)->queue(new InspectionCAemail($details));
             // Notification
             $notfid = $id;
-            $message = 'Inspection has been waiting to approve';
+            $message = __('safety_inspection_management.notif_waiting_approval');
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -892,22 +902,26 @@ class Monthly_Controller extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
-                    'message' => getUsername($details['insp_assigner_id']) . ' has been Done CA  and '  . 'ATAR has been Waiting For Approver approval',
+                    'message' => str_replace(
+                    '{assigner}',
+                    getUsername($details['insp_assigner_id']),
+                    __('safety_inspection_management.notif_ca_done_body')
+                ),
                     'icon' => $img,
                     'module' => 2,
                     'style' => 'font-size: 1rem;'
                 )),
                 'web_link' => admin_url('monthly_inspection/atar_view/' . encryptId($notfid)),
-                'assigned_user' =>  $assigned_user, 
+                'assigned_user' =>  $assigned_user,
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('monthly_inspection/atar'));
         } catch (Exception $ex) {
             Log::error('Error in saveCADetails: ' . $ex->getMessage());
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('monthly_inspection/atar'));
         }
     }
@@ -920,7 +934,7 @@ class Monthly_Controller extends Controller
                 'insp_hsse_es_type_id' => 'required',
             ];
             $messages = [
-                'insp_hsse_es_type_id.required' => 'Description is required.',
+                'insp_hsse_es_type_id.required' => __('safety_inspection_management.description_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -928,7 +942,7 @@ class Monthly_Controller extends Controller
             }
             try {
                 $data = $this->monthly_items->monthlyapprove($id);
-                if ($request->approve == "Approve") {
+                if ($request->approve == __("safety_inspection_management.approve")) {
                     $getitemsstatus = $this->monthly_items->selectOne($mainid);
                     $all_approved = true;
 
@@ -947,11 +961,11 @@ class Monthly_Controller extends Controller
                 $ca_log_id = $this->MonthlyApproval_log->monthlyapprove($id);
                 $inspectiondata = $this->monthly_items->find($id);
                 $risk_rating = [
-                    '1' => 'Low',
-                    '2' => 'Medium',
-                    '3' => 'High',
+                    '1' => __('safety_inspection_management.risk_low'),
+                    '2' => __('safety_inspection_management.risk_medium'),
+                    '3' => __('safety_inspection_management.risk_high'),
                 ];
-                $insp_risk_id = $risk_rating[$inspectiondata->insp_supervisor_risk_id] ?? 'Unknown';
+                $insp_risk_id = $risk_rating[$inspectiondata->insp_supervisor_risk_id] ?? __('common.unknown');
                 $inspection_category = $this->inspection_category->find($inspectiondata->fk_item_cat_id);
                 $details = [
                     'insp_id' => $inspectiondata->insp_atar_uni_id,
@@ -976,15 +990,15 @@ class Monthly_Controller extends Controller
                 // Notification
                 $notfid = $id;
                 if ($details['insp_app_status'] == 3) {
-                    $message = 'Inspector has been "Approved" the action item and "Closed" the Inspection';
+                    $message = __('safety_inspection_management.notif_approved_closed');
                 } else {
-                    $message = 'Inspector has been "Rejected"';
+                    $message = __('safety_inspection_management.notif_rejected');
                 }
-                $notificationMessage = 'Inspection ATAR has been ';
+                $notificationMessage = __('safety_inspection_management.notif_atar_status') . ' ';
                 if ($details['insp_app_status'] == 3) {
-                    $notificationMessage .= 'Approved and Closed';
+                    $notificationMessage .= __('safety_inspection_management.notif_approved_closed_suffix');
                 } else {
-                    $notificationMessage .= 'Rejected';
+                    $notificationMessage .= __('safety_inspection_management.notif_rejected_suffix');
                 }
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
@@ -1003,15 +1017,15 @@ class Monthly_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('monthly_inspection/atar'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('monthly_inspection/atar'));
         }
     }
@@ -1021,9 +1035,9 @@ class Monthly_Controller extends Controller
         try {
             $id = $request->delid;
             $this->Monthly_images->delete_image($id);
-            return response()->json(['status' => 'success', 'msg' => 'Evidence Image deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_inspection_management.evidence_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -1087,16 +1101,6 @@ class Monthly_Controller extends Controller
                         ->addIndexColumn()
                         ->addColumn('insp_supervisor_risk_id', function ($row) {
                             $text = getInsRiskLevel($row->insp_supervisor_risk_id);
-                            // if ($row->insp_supervisor_risk_id == 1) {
-                            //     $text = "<span style='color:black;background-color:yellow;padding:5px 10px;cursor:pointer'  data-id='" . encryptId($row->id) . "' data-type='1'>Low</span>";
-                            // } else if ($row->insp_supervisor_risk_id == 2) {
-                            //     $text = "<span style='color:white;background-color:green;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>Medium</span>";
-                            // } else if ($row->insp_supervisor_risk_id == 3) {
-                            //     $text = "<span style='color:white;background-color:red;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>High</span>";
-                            // } else {
-                            //     $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='0'>-</span>";
-                            // }
-                            // return $text;
                           return $text;
                         })
                         ->addColumn('insp_report_datetime', function ($row) {
@@ -1131,7 +1135,7 @@ class Monthly_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -1141,19 +1145,19 @@ class Monthly_Controller extends Controller
         $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
         $inspection_category  = $this->inspection_category->select('id', 'category')->where('category_status', '1')->get();
         $status_drop = [
-            '' => 'Select Status',
-            '1' => 'Waiting for CA Assign',
-            '3' => 'Inspection Closed',
-            '4' => 'CA Pending',
-            '5' => 'Waiting for Approval',
-            '7' => 'CA Rejected',
-            '8' => 'Overdue',
+            '' => __('safety_inspection_management.select_status'),
+            '1' => __('safety_inspection_management.waiting_for_ca_assign'),
+            '3' => __('safety_inspection_management.inspection_closed'),
+            '4' => __('safety_inspection_management.ca_pending'),
+            '5' => __('safety_inspection_management.waiting_for_approval'),
+            '7' => __('safety_inspection_management.ca_rejected'),
+            '8' => __('safety_inspection_management.overdue'),
         ];
 
         $risk_rating = [
-            '1' => 'Low',
-            '2' => 'Medium',
-            '3' => 'High',
+            '1' => __('safety_inspection_management.risk_low'),
+            '2' => __('safety_inspection_management.risk_medium'),
+            '3' => __('safety_inspection_management.risk_high'),
         ];
         $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
         $data = array(
@@ -1196,13 +1200,13 @@ class Monthly_Controller extends Controller
             $sub_category_data = $this->sub_category_data->selectUsingSubCatDataID($insAtarData->fk_item_subcatdata_id);
             $sub_category_data_name = $sub_category_data->subcategorydata;
             $risk_rating = [
-                '1' => 'Low',
-                '2' => 'Medium',
-                '3' => 'High',
+                '1' => __('safety_inspection_management.risk_low'),
+                '2' => __('safety_inspection_management.risk_medium'),
+                '3' => __('safety_inspection_management.risk_high'),
             ];
             $item_condition = [
-                '0' => 'Yes',
-                '1' => 'No',
+                '0' => __('common.yes'),
+                '1' => __('common.no'),
             ];
             $risk_ratingdropdown = $risk_rating;
             $risk_name = $risk_rating[$insAtarData->insp_supervisor_risk_id] ?? '';
@@ -1258,8 +1262,8 @@ class Monthly_Controller extends Controller
             $inspection_subcategorydata = $this->sub_category_data->getsubcatdata($inspectionData->ins_cat_id);
             $getEvidencedatas = $this->Monthly_images->view($ins_auto_id);
             $monthly_status = [
-                '0' => 'Yes',
-                '1' => 'No',
+                '0' => __('common.yes'),
+                '1' => __('common.no'),
             ];
             $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
             $data = array(
@@ -1290,24 +1294,24 @@ class Monthly_Controller extends Controller
             $inspection_subcategorydata = $this->sub_category_data->getsubcatdata($inspectionData->ins_cat_id);
             $getEvidencedatas = $this->Monthly_images->view($ins_auto_id);
             $owner_list = [
-                '' => 'Select Owner',
-                '1' => 'Owner Sana Taibah',
+                '' => __('safety_inspection_management.select_owner'),
+                '1' => __('safety_inspection_management.owner_sana_taibah'),
             ];
             $owner_engineer_list = [
-                '' => 'Select Owner Engineer Name',
-                '1' => 'Owner Engineer OCA Global',
+                '' => __('safety_inspection_management.select_owner_engineer_name'),
+                '1' => __('safety_inspection_management.owner_engineer_oca_global'),
             ];
             $EPC_list = [
-                '' => 'Select Owner Engineer Name',
-                '1' => 'EPC Power China',
+                '' => __('safety_inspection_management.select_owner_engineer_name'),
+                '1' => __('safety_inspection_management.epc_power_china'),
             ];
             $monthly_status = [
-                '0' => 'Yes',
-                '1' => 'No',
+                '0' => __('common.yes'),
+                '1' => __('common.no'),
             ];
-            $owner_list = $owner_list[$inspectionData->ins_owner_id] ?? 'Unknown';
-            $EPC_list = $EPC_list[$inspectionData->obs_epc_id] ?? 'Unknown';
-            $owner_engineer_list = $owner_engineer_list[$inspectionData->ins_owner_eng] ?? 'Unknown';
+            $owner_list = $owner_list[$inspectionData->ins_owner_id] ?? __('common.unknown');
+            $EPC_list = $EPC_list[$inspectionData->obs_epc_id] ?? __('common.unknown');
+            $owner_engineer_list = $owner_engineer_list[$inspectionData->ins_owner_eng] ?? __('common.unknown');
             $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
             $data = array(
                 'inspectionData' => $inspectionData,
@@ -1320,21 +1324,23 @@ class Monthly_Controller extends Controller
                 'employeeList' => $employeeList,
                 'evidenceData' => $getEvidencedatas,
                 'monthly_status' => $monthly_status,
-                'pagetitle' => "Inspection Report",
+                'pagetitle' => __('safety_inspection_management.pagetitle_inspection_report'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('inspection.monthly_inspection.action_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "inspection_report.pdf";
+            $filename = __("safety_inspection_management.filename_inspection_report_pdf");
 
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
@@ -1350,21 +1356,24 @@ class Monthly_Controller extends Controller
         try {
             $allData = $this->inspection->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Inspection ID',
+                __('safety_inspection_management.inspection_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Project',
-                'Category',
-                'Reported Date & Time',
-                'Status',
-                'Atar Status',
+                __('safety_inspection_management.project'),
+                __('safety_inspection_management.category'),
+                __('safety_inspection_management.reported_date_time_col'),
+                __('common.status'),
+                __('safety_inspection_management.atar_status'),
             ];
+           if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -1379,10 +1388,14 @@ class Monthly_Controller extends Controller
                 $export[] =  Displaydatetimeformat($data->ins_report_datetime);
                 $export[] =  strip_tags($data->status_text);
                 $export[] =  strip_tags($data->atar_status_text);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
+               
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Inspection List.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_inspection_management.filename_inspection_xlsx'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1398,42 +1411,45 @@ class Monthly_Controller extends Controller
             $allData = $this->inspection->exportdata();
 
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Inspection ID',
+                __('safety_inspection_management.inspection_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Project',
-                'Category',
-                'Reported Date & Time',
-                'Status',
-                'Atar Status',
+                __('safety_inspection_management.project'),
+                __('safety_inspection_management.category'),
+                __('safety_inspection_management.reported_date_time_col'),
+                __('common.status'),
+                __('safety_inspection_management.atar_status'),
 
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Inspection Details",
+                'pagetitle' => __('safety_inspection_management.pagetitle_inspection'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+             $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
+            
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('inspection.monthly_inspection.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Inspection List.pdf";
+            $filename = __("safety_inspection_management.filename_inspection_pdf");
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1449,13 +1465,13 @@ class Monthly_Controller extends Controller
             $sub_category_data = $this->sub_category_data->selectUsingSubCatDataID($insAtarData->fk_item_subcatdata_id);
             $sub_category_data_name = $sub_category_data->subcategorydata;
             $risk_rating = [
-                '1' => 'Low',
-                '2' => 'Medium',
-                '3' => 'High',
+                '1' => __('safety_inspection_management.risk_low'),
+                '2' => __('safety_inspection_management.risk_medium'),
+                '3' => __('safety_inspection_management.risk_high'),
             ];
             $item_condition = [
-                '0' => 'Yes',
-                '1' => 'No',
+                '0' => __('common.yes'),
+                '1' => __('common.no'),
             ];
             $risk_ratingdropdown = $risk_rating;
             $risk_name = $risk_rating[$insAtarData->insp_supervisor_risk_id] ?? '';
@@ -1479,21 +1495,23 @@ class Monthly_Controller extends Controller
                 'evidenceimg' => $evidenceimg,
                 'getObsApproval' => $getObsApproval,
                 'obscastatus' => $obscastatus,
-                'pagetitle' => "Monthly Atar Inspection Report",
+                'pagetitle' => __('safety_inspection_management.pagetitle_atar_report'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+              $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('inspection.monthly_inspection.action_atar_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "inspection_atar_report.pdf";
+            $filename = __("safety_inspection_management.filename_atar_report_pdf");
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -1504,37 +1522,40 @@ class Monthly_Controller extends Controller
     public function atar_exportExcel(Request $request)
     {
         $status_drop_atar = [
-            '' => 'Select Status',
-            '1' => 'Waiting for Supervisor Action',
-            '3' => 'Inspection Closed',
-            '4' => 'CA Pending',
-            '5' => 'EPC E&S Manager Approval',
-            '7' => 'EPC E&S Manager Rejected',
-            '8' => 'Overdue',
+            '' => __('safety_inspection_management.select_status'),
+            '1' => __('safety_inspection_management.waiting_for_supervisor_action'),
+            '3' => __('safety_inspection_management.inspection_closed'),
+            '4' => __('safety_inspection_management.ca_pending'),
+            '5' => __('safety_inspection_management.epc_es_manager_approval'),
+            '7' => __('safety_inspection_management.epc_es_manager_rejected'),
+            '8' => __('safety_inspection_management.overdue'),
         ];
         $risk_level = [
-            '1' => 'Low',
-            '2' => 'Medium',
-            '3' => 'High',
+            '1' => __('safety_inspection_management.risk_low'),
+            '2' => __('safety_inspection_management.risk_medium'),
+            '3' => __('safety_inspection_management.risk_high'),
         ];
         try {
             $allData = $this->monthly_items->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Atar ID',
+                __('safety_inspection_management.atar_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Project',
-                'Category',
-                'Risk Level',
-                'Reported Date & Time',
-                'Status'
+                __('safety_inspection_management.project'),
+                __('safety_inspection_management.category'),
+                __('safety_inspection_management.risk_level'),
+                __('safety_inspection_management.reported_date_time_col'),
+                __('common.status')
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -1549,10 +1570,13 @@ class Monthly_Controller extends Controller
                 $export[] =  (isset($risk_level[$data->insp_supervisor_risk_id])) ? $risk_level[$data->insp_supervisor_risk_id] : '-';
                 $export[] =  Displaydatetimeformat($data->insp_report_datetime);
                 $export[] =  strip_tags($data->status_text);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Atar Inspection List.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_inspection_management.filename_atar_xlsx'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1568,41 +1592,43 @@ class Monthly_Controller extends Controller
             $allData = $this->monthly_items->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Atar ID',
+                __('safety_inspection_management.atar_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Project',
-                'Category',
-                'Risk Level',
-                'Reported Date & Time',
-                'Status'
+                __('safety_inspection_management.project'),
+                __('safety_inspection_management.category'),
+                __('safety_inspection_management.risk_level'),
+                __('safety_inspection_management.reported_date_time_col'),
+                __('common.status')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Inspection ATAR Details",
+                'pagetitle' => __('safety_inspection_management.pagetitle_inspection_atar'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('inspection.monthly_inspection.atarpdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Atar Inspection List.pdf";
+            $filename = __("safety_inspection_management.filename_atar_pdf");
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -1614,9 +1640,9 @@ class Monthly_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->monthly_items->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Inspection ATAR deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_inspection_management.inspection_atar_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -1656,7 +1682,7 @@ class Monthly_Controller extends Controller
                     // Send email
                     Mail::to($officer_email)->queue(new CronInspectionatarEmail($taskDetails));
                     // Send notification
-                    $message = 'The Inspection Atar is overdue. Please update the target date.';
+                    $message = __('safety_inspection_management.notif_overdue');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
@@ -1664,7 +1690,11 @@ class Monthly_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title' =>   $message,
-                            'message' => 'An overdue Incident Atar reported by ' . getUsername($task['insp_reporter_id']) . ' was assigned to ' . getUsername($task['insp_assigner_id']) . '. The previous target date was ' . Displaydatetimeformat($task['insp_assigner_target_date']) . '. Please update the target date and reassign the employee.',
+                            'message' => str_replace(
+                                ['{reporter}', '{assigner}', '{date}'],
+                                [getUsername($task['insp_reporter_id']), getUsername($task['insp_assigner_id']), Displaydatetimeformat($task['insp_assigner_target_date'])],
+                                __('safety_inspection_management.notif_overdue_body')
+                            ),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -1682,10 +1712,10 @@ class Monthly_Controller extends Controller
                     $taskdataupdate = $this->monthly_items->cronststus($taskDetails);
                 }
             }
-            Session::flash('success', 'Overdue Atar processed successfully!');
+            Session::flash('success', __('safety_inspection_management.overdue_processed'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong. Please try again.');
+            Session::flash('error', __('common.something_went_wrong'));
         }
         return redirect(admin_url('monthly_inspection/atar'));
     }

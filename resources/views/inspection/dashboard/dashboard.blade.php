@@ -1,6 +1,5 @@
-
 @extends('admin.layouts.layout')
-@section('title', 'Dashboard')
+@section('title', __('common.dashboard'))
 @section('pageurl', admin_url('inspection/dashboard'))
 @section('content')
 <style>
@@ -56,8 +55,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item " aria-current="page">Inspection</li>
-                        <li class="breadcrumb-item active" aria-current="page">Inspection Dashboard</li>
+                        <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection') }}</li>
+                        <li class="breadcrumb-item active">{{ __('safety_inspection_management.inspection_dashboard') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -65,7 +64,7 @@
         <div class="card mainCard border-top border-0 border-4 border-primary">
             <div class="card-header">
                 <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                    <h5 class="card-title mb-0">Inspection Dashboard</h5>
+                   <h5 class="card-title mb-0">{{ __('safety_inspection_management.inspection_dashboard') }}</h5>
                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                 </div>
             </div>
@@ -75,10 +74,10 @@
                         <div class="col-md-12">
                             <div class="row location-group-data">
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="company_id" class="form-label ">Company Name</label>
+                                    <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                     <select name="company_id" id="company_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Company Name</option>
+                                       <option value="">{{ __('safety_inspection_management.select_company') }}</option>
                                         @foreach ($companyList as $company)
                                         <option value="{{ encryptId($company->id) }}">
                                             {{ $company->company_name }}
@@ -87,24 +86,24 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="location_id" class="form-label ">Location Name </label>
+                                    <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                     <select name="location_id" id="location_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Location Name</option>
+                                        <option value="">{{ __('safety_inspection_management.select_location') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="unit_id" class="form-label ">Unit Name </label>
+                                    <label for="unit_id" class="form-label ">{{ __('common.unit_name') }} </label>
                                     <select name="unit_id" id="unit_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Unit Name</option>
+                                        <option value="">{{ __('safety_inspection_management.select_unit') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="department_id" class="form-label ">Department Name </label>
+                                    <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                     <select name="department_id" id="department_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Department Name</option>
+                                        <option value="">{{ __('safety_inspection_management.select_department') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
@@ -124,7 +123,7 @@
 
                                 <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                     <button type="submit" class="btn search-btn" id="searchBtn">
-                                        Search
+                                        {{ __('common.search') }}
                                     </button>
                                     <x-button-reset class="ms-1"></x-button-reset>
                                 </div>
@@ -152,7 +151,7 @@
                                                         {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('safety_inspection_management.closure_percentage') }} <span
                                                         class="text-success font-14" id="general_closer">0.00</span>%
                                                 </p>
                                             </div>
@@ -173,7 +172,7 @@
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Inspection Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('safety_inspection_management.chart_month') }}</h5>
                     </div>
                     <div class="card-body" id="general_permit_month"></div>
                 </div>
@@ -181,7 +180,7 @@
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Inspection Report - Based on Status</h5>
+                       <h5 class="card-title">{{ __('safety_inspection_management.chart_status') }}</h5>
                     </div>
                     <div class="card-body" id="general_permit_status"></div>
                 </div>
@@ -191,7 +190,7 @@
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Inspection ATAR Report - Open vs Closed</h5>
+                       <h5 class="card-title">{{ __('safety_inspection_management.chart_atar_open_closed') }}</h5>
                     </div>
                     <div class="card-body" id="Inspection_atar_report_open_closed"></div>
                 </div>
@@ -199,7 +198,7 @@
             <div class="col-md-4 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Inspection ATAR Report - Based on Risk Rating</h5>
+                       <h5 class="card-title">{{ __('safety_inspection_management.chart_atar_risk_rating') }}</h5>
                     </div>
                     <div class="card-body" id="Inspection_atar_report_risk_rating"></div>
                 </div>
@@ -209,7 +208,7 @@
             <div class="col-md-8 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Inspection ATAR Report - Based on Status</h5>
+                       <h5 class="card-title">{{ __('safety_inspection_management.chart_atar_status') }}</h5>
                     </div>
                     <div class="card-body" id="Inspection_atar_report_status"></div>
                 </div>
@@ -270,20 +269,21 @@
 
                     $('#general_permit_month').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('safety_inspection_management.no_data_found') }}
                     </div>
                 `);
                     return;
                 }
 
                 let maxValue = Math.max(...formattedData.series[0].data);
-
+                let chartData = prepareMonthChartData(formattedData);
                 inspectionMonthchart = new ApexCharts(
                     document.querySelector("#general_permit_month"), {
 
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -291,15 +291,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Inspection_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Inspection Count"
+                                        filename: "{{ __('safety_inspection_management.filename_inspection_monthwise') }}",
+                                        headerCategory: "{{ __('common.month') }}",
+                                        headerValue: "{{ __('safety_inspection_management.inspection_count') }}"
                                     },
                                     svg: {
-                                        filename: "Inspection_Monthwise"
+                                        filename: "{{ __('safety_inspection_management.filename_inspection_monthwise') }}"
                                     },
                                     png: {
-                                        filename: "Inspection_Monthwise"
+                                        filename: "{{ __('safety_inspection_management.filename_inspection_monthwise') }}"
                                     }
                                 }
                             },
@@ -309,13 +309,12 @@
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
 
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let count = chartData.series[0].data[index];
 
-                                    if (!months[index] || count === 0) return;
+                                    if (!chartData.months[index] || count === 0) return;
 
                                     let params = new URLSearchParams({
-                                        month: months[index],
+                                        month: chartData.months[index],
                                         company: company_id,
                                         location: location_id,
                                         unit: unit_id,
@@ -331,10 +330,10 @@
                             }
                         },
 
-                        series: formattedData.series,
+                        series: chartData.series,
 
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -343,6 +342,7 @@
 
                         yaxis: {
                             min: 0,
+                            opposite: window.isRtl,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
                             labels: {
@@ -372,7 +372,7 @@
                         tooltip: {
                             y: {
                                 formatter: function(val) {
-                                    return val + " Inspection";
+                                    return val + " {{ __('safety_inspection_management.inspection') }}";
                                 }
                             }
                         }
@@ -385,7 +385,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#general_permit_month').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('safety_inspection_management.failed_to_load') }}</div>"
                 );
             }
         });
@@ -424,7 +424,7 @@
 
                 if (!Array.isArray(data) || data.length === 0) {
                     $('#general_permit_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_inspection_management.no_data_found') }}</div>"
                     );
                     return;
                 }
@@ -443,7 +443,7 @@
 
                     if (total === 0) {
                         $('#general_permit_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_inspection_management.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -452,6 +452,7 @@
                     chart: {
                         type: 'pie',
                         height: 340,
+                        ...getApexLocaleConfig(),
                         toolbar: {
                             show: true,
                             tools: {
@@ -459,15 +460,15 @@
                             },
                             export: {
                                 csv: {
-                                    filename: "Inspection_Status",
-                                    headerCategory: "Status",
-                                    headerValue: "Count"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_status') }}",
+                                    headerCategory: "{{ __('common.status') }}",
+                                    headerValue: "{{ __('common.count') }}"
                                 },
                                 svg: {
-                                    filename: "Inspection_Status"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_status') }}"
                                 },
                                 png: {
-                                    filename: "Inspection_Status"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_status') }}"
                                 }
                             }
                         },
@@ -524,7 +525,7 @@
             error: function(xhr) {
                 console.error("Error fetching inspection status chart:", xhr.responseText);
                 $('#general_permit_status').html(
-                    "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                    "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('safety_inspection_management.failed_to_load') }}</div>"
                 );
             }
         });
@@ -563,7 +564,7 @@
 
                 if (!Array.isArray(data) || data.length === 0) {
                     $('#Inspection_atar_report_open_closed').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_inspection_management.no_data_found') }}</div>"
                     );
                     return;
                 }
@@ -583,7 +584,7 @@
 
                 if (total === 0) {
                     $('#Inspection_atar_report_open_closed').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_inspection_management.no_data_found') }}</div>"
                     );
                     return;
                 }
@@ -592,6 +593,7 @@
                     chart: {
                         type: 'pie',
                         height: 340,
+                        ...getApexLocaleConfig(),
                         toolbar: {
                             show: true,
                             tools: {
@@ -599,15 +601,15 @@
                             },
                             export: {
                                 csv: {
-                                    filename: "Inspection_Atar_Status_Open_Closed",
-                                    headerCategory: "Status",
-                                    headerValue: "Count"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_status_open_closed') }}",
+                                    headerCategory: "{{ __('common.status') }}",
+                                    headerValue: "{{ __('common.count') }}"
                                 },
                                 svg: {
-                                    filename: "Inspection_Atar_Status_Open_Closed"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_status_open_closed') }}"
                                 },
                                 png: {
-                                    filename: "Inspection_Atar_Status_Open_Closed"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_status_open_closed') }}"
                                 }
                             }
                         },
@@ -664,7 +666,7 @@
             error: function(xhr) {
                 console.error("Error fetching inspection status chart:", xhr.responseText);
                 $('#Inspection_atar_report_open_closed').html(
-                    "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                    "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('safety_inspection_management.failed_to_load') }}</div>"
                 );
             }
         });
@@ -709,7 +711,7 @@
 
                 if (!Array.isArray(data) || data.length === 0) {
                     $('#Inspection_atar_report_risk_rating').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_inspection_management.no_data_found') }}</div>"
                     );
                     return;
                 }
@@ -727,7 +729,7 @@
 
                 if (total === 0) {
                     $('#Inspection_atar_report_risk_rating').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_inspection_management.no_data_found') }}</div>"
                     );
                     return;
                 }
@@ -736,19 +738,20 @@
                     chart: {
                         type: 'pie',
                         height: 340,
+                        ...getApexLocaleConfig(),
                         toolbar: {
                             show: true,
                             export: {
                                 csv: {
-                                    filename: "Inspection_ATAR_Report_Risk_Rating",
-                                    headerCategory: "Status",
-                                    headerValue: "Count"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_report_risk_rating') }}",
+                                    headerCategory: "{{ __('common.status') }}",
+                                    headerValue: "{{ __('common.count') }}"
                                 },
                                 svg: {
-                                    filename: "Inspection_ATAR_Report_Risk_Rating"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_report_risk_rating') }}"
                                 },
                                 png: {
-                                    filename: "Inspection_ATAR_Report_Risk_Rating"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_report_risk_rating') }}"
                                 }
                             }
                         },
@@ -809,7 +812,7 @@
             error: function(xhr) {
                 console.error("Error fetching inspection risk chart:", xhr.responseText);
                 $('#Inspection_atar_report_risk_rating').html(
-                    "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                    "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('safety_inspection_management.failed_to_load') }}</div>"
                 );
             }
         });
@@ -856,7 +859,7 @@
 
                 if (!Array.isArray(data) || data.length === 0) {
                     $('#Inspection_atar_report_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_inspection_management.no_data_found') }}</div>"
                     );
                     return;
                 }
@@ -875,7 +878,7 @@
 
                 if (total === 0) {
                     $('#Inspection_atar_report_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_inspection_management.no_data_found') }}</div>"
                     );
                     return;
                 }
@@ -883,19 +886,20 @@
                     chart: {
                         type: 'pie',
                         height: 340,
+                        ...getApexLocaleConfig(),
                         toolbar: {
                             show: true,
                              export: {
                                 csv: {
-                                    filename: "Inspection_ATAR_Report",
-                                    headerCategory: "Status",
-                                    headerValue: "Count"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_report') }}",
+                                    headerCategory: "{{ __('common.status') }}",
+                                    headerValue: "{{ __('common.count') }}"
                                 },
                                 svg: {
-                                    filename: "Inspection_ATAR_Report"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_report') }}"
                                 },
                                 png: {
-                                    filename: "Inspection_ATAR_Report"
+                                    filename: "{{ __('safety_inspection_management.filename_inspection_atar_report') }}"
                                 }
                             }
                         },
@@ -962,7 +966,7 @@
             error: function(xhr) {
                 console.error("Error fetching inspection ATAR status chart:", xhr.responseText);
                 $('#Inspection_atar_report_status').html(
-                    "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                    "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('safety_inspection_management.failed_to_load') }}</div>"
                 );
             }
         });
@@ -996,7 +1000,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#location_id').empty().append('<option value="">Select Location</option>');
+                    $('#location_id').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
                     $.each(data, function(key, value) {
                         $('#location_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -1004,11 +1008,11 @@
                     $('#location_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert('{{ __('safety_inspection_management.failed_to_load') }}');
                 }
             });
         } else {
-            $('#location_id').empty().append('<option value="">Select Location</option>');
+            $('#location_id').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
             $('#location_id').trigger('change.');
         }
     });
@@ -1020,7 +1024,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                    $('#unit_id').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
                     $.each(data, function(key, value) {
                         $('#unit_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -1028,11 +1032,11 @@
                     $('#unit_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert('{{ __('safety_inspection_management.failed_to_load') }}');
                 }
             });
         } else {
-            $('#unit_id').empty().append('<option value="">Select Unit</option>');
+            $('#unit_id').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
             $('#unit_id').trigger('change.');
         }
     });
@@ -1045,7 +1049,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#department_id').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __('safety_inspection_management.select_department_msg') }}</option>');
                     $.each(data, function(index, department) {
                         $('#department_id').append(
                             '<option value="' + department.id + '">' + department.name +
@@ -1056,11 +1060,11 @@
                 },
                 error: function(xhr, status, error) {
                     console.error("Error fetching departments:", status, error);
-                    alert('Error fetching Department. Please try again.');
+                    alert('{{ __('safety_inspection_management.failed_to_load') }}');
                 },
             });
         } else {
-            $('#department_id').empty().append('<option value="">Select Department</option>');
+            $('#department_id').empty().append('<option value="">{{ __('safety_inspection_management.select_department_msg') }}</option>');
             $('#department_id').trigger('change');
         }
     });

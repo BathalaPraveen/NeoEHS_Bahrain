@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', ' Sub Category')
+@section('title', __('safety_inspection_management.sub_category'))
 @section('pageurl', admin_url('inspection_subcategory/list'))
 @section('content')
     <style>
@@ -55,9 +55,9 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Inspection Management</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item active">Sub Category List</li>
+                    <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                    <li class="breadcrumb-item">{{ __('safety_inspection_management.master') }}</li>
+                    <li class="breadcrumb-item active">{{ __('safety_inspection_management.sub_category_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -69,7 +69,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Sub Category List</h5>
+                            <h5 class="card-title">{{ __('safety_inspection_management.sub_category_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('inspection_subcategory/add') }}" dataId=""
                                     class=""></x-button-add>
@@ -84,8 +84,8 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
-                                        <th>Sub Category</th>
+                                        <th>{{ __('safety_inspection_management.category') }}</th>
+                                        <th>{{ __('safety_inspection_management.sub_category') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>

@@ -57,7 +57,7 @@ class Inspection_Category extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -74,7 +74,7 @@ class Inspection_Category extends Controller
                 'insp_cat' => 'required',
             ];
             $messages = [
-                'insp_cat.required' => 'Please Enter Category',
+                'insp_cat.required' => __('safety_inspection_management.category_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -104,16 +104,16 @@ class Inspection_Category extends Controller
                     'created_by' => Auth::id(),
                 ];
                 $category = $this->inspection_category->store($data);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('inspection_category/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('inspection_category/list'));
         }
     }
@@ -122,9 +122,9 @@ class Inspection_Category extends Controller
         try {
             $id = decryptId($request->id);
             $this->inspection_category->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_inspection_management.category_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -136,7 +136,7 @@ class Inspection_Category extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.nodata')]);
         }
     }
 
@@ -148,7 +148,7 @@ class Inspection_Category extends Controller
                 'insp_cat' => 'required',
             ];
             $messages = [
-                'insp_cat.required' => 'Please enter Category',
+                'insp_cat.required' => __('safety_inspection_management.category_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -182,11 +182,11 @@ class Inspection_Category extends Controller
                 ];
             }
             $this->inspection_category->updates($id, $data);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('inspection_category/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('inspection_category/list'));
         }
     }
@@ -196,32 +196,36 @@ class Inspection_Category extends Controller
         try {
             $allData = $this->inspection_category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                ' Category',
+                __('safety_inspection_management.category'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Category Details",
+                'pagetitle' => __('safety_inspection_management.pagetitle_category'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
+
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('inspection_category.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Inspection_Category.pdf";
+            $filename = __("safety_inspection_management.filename_category_pdf");
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -233,23 +237,29 @@ class Inspection_Category extends Controller
         try {
             $allData = $this->inspection_category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                    ' Category',
+                    __('safety_inspection_management.category'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->category;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Inspection_Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_inspection_management.filename_category_xlsx'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
