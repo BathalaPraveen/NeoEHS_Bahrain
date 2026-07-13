@@ -28,7 +28,7 @@ return [
     'and_reported_date_time_update' => ' and Reported Date & Time',
 
     'assigned_to_employees' => 'Legal Compliance has been Assigned To Employees',
-    'assigned_to_employees_with_renewal' => 'Legal Compliance has been Assigned To Employees and Renewel Date has been given as ',
+    'assigned_to_employees_with_renewal' => 'Legal Compliance has been Assigned To Employees and Renewal Date has been given as ',
     'rejected' => 'Legal Compliance has been Rejected',
     'rejected_please_edit' => 'Legal Compliance has been "Rejected" Please Edit',
 
@@ -47,8 +47,8 @@ return [
     'overdue_message' => 'The Legal Compliance is overdue. Please update the Renewel date.',
     'overdue_reported_by' => 'An overdue Legal Compliance reported by ',
     'overdue_was_assigned_to' => ' was assigned to ',
-    'overdue_previous_renewal_date' => '. The previous Renewel date was ',
-    'overdue_please_update_or_reassign' => '. Please update the Renewel date or Reassign the Employees.',
+    'overdue_previous_renewal_date' => '. The previous Renewal date was ',
+    'overdue_please_update_or_reassign' => '. Please update the Renewal date or Reassign the Employees.',
     'overdue_processed_success' => 'Overdue Legal Compliance processed successfully!',
 
     'legal_compliance_id' => 'Legal Compliance ID',
@@ -135,7 +135,7 @@ return [
     'legal' => 'Legal',
     'month' => 'Month',
     'legal_compliance_menu_name' => 'legal compliance',
-    'legal_chart_series_name' => 'Leagl',
+    'legal_chart_series_name' => 'Legal',
     'assign_policy_chart_series_name' => 'Assign Policy',
 
 ];

@@ -54,7 +54,7 @@ class Inspection_Dashboard extends Controller
                 $masterLink = [
                     [
                         'link' => 'monthly_inspection/list',
-                        'name' => 'Inspection',
+                        'name' => __('safety_inspection_management.inspection'),
                         'count' => gettotalCount('inspection'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -102,7 +102,7 @@ class Inspection_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' =>  __('common.something_went_wrong')], 500);
         }
     }
 
@@ -133,7 +133,7 @@ class Inspection_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Inspection',
+                        'name' => __('safety_inspection_management.inspection'),
                         'data' => $data
                     ]
                 ],
@@ -141,7 +141,7 @@ class Inspection_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' =>  __('common.something_went_wrong')], 500);
         }
     }
 
@@ -163,7 +163,7 @@ class Inspection_Dashboard extends Controller
                 ]);
             } catch (\Exception $ex) {
                 dd($ex);
-                return response()->json(['error' => 'Something went wrong'], 500);
+                return response()->json(['error' =>  __('common.something_went_wrong')], 500);
             }
         }
         public function InspectionATAROpenClosedStatusCount(Request $request)
@@ -184,7 +184,7 @@ class Inspection_Dashboard extends Controller
                 ]);
             } catch (\Exception $ex) {
                 dd($ex);
-                return response()->json(['error' => 'Something went wrong'], 500);
+                return response()->json(['error' =>  __('common.something_went_wrong')], 500);
             }
         }
 
@@ -206,7 +206,7 @@ class Inspection_Dashboard extends Controller
                 ]);
             } catch (\Exception $ex) {
                 dd($ex);
-                return response()->json(['error' => 'Something went wrong'], 500);
+                return response()->json(['error' =>  __('common.something_went_wrong')], 500);
             }
         }
 
@@ -228,7 +228,7 @@ class Inspection_Dashboard extends Controller
                 ]);
             } catch (\Exception $ex) {
                 dd($ex);
-                return response()->json(['error' => 'Something went wrong'], 500);
+                return response()->json(['error' =>  __('common.something_went_wrong')], 500);
             }
         }
 }

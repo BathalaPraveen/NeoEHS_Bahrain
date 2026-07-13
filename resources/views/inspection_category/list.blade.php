@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Category')
+@section('title', __('safety_inspection_management.category'))
 @section('pageurl', admin_url('inspection_category/list'))
 
 @section('content')
@@ -24,9 +24,9 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Inspection Management</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item active">Category List</li>
+                    <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                    <li class="breadcrumb-item">{{ __('safety_inspection_management.master') }}</li>
+                    <li class="breadcrumb-item active">{{ __('safety_inspection_management.category_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -40,7 +40,7 @@
                         <!-- Header -->
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
-                                <h5 class="card-title mb-0">Category List</h5>
+                                <h5 class="card-title mb-0">{{ __('safety_inspection_management.category_list') }}</h5>
                                 <div class="ms-auto">
                                     <button class="btn custom-add-btn"
                                         data-bs-toggle="modal"
@@ -59,7 +59,7 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
+                                        <th>{{ __('safety_inspection_management.category') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -80,7 +80,7 @@
     <div class="modal-dialog bg-transparent">
         <div class="modal-content bg-white">
             <div class="modal-header bg-primary">
-                <h5 class="modal-title">Add Category</h5>
+                <h5 class="modal-title">{{ __('safety_inspection_management.add_category') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
 
@@ -92,13 +92,13 @@
                     @csrf
 
                     <div class="mb-3">
-                        <label class="form-label require">Category</label>
+                        <label class="form-label require">{{ __('safety_inspection_management.category') }}</label>
                         <input type="text" name="insp_cat" class="form-control"
-                               placeholder="Enter Category Name">
+                               placeholder="{{ __('safety_inspection_management.enter_category_name') }}">
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Image Upload</label>
+                        <label class="form-label">{{ __('safety_inspection_management.image_upload') }}</label>
                         <input type="file" name="category_image"
                                accept="image/*" class="form-control">
                     </div>
@@ -118,7 +118,7 @@
     <div class="modal-dialog">
         <div class="modal-content bg-white">
             <div class="modal-header bg-primary">
-                <h5 class="modal-title">Edit Category</h5>
+                <h5 class="modal-title">{{ __('safety_inspection_management.edit_category') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
 
@@ -132,7 +132,7 @@
                     <input type="hidden" name="category_id" id="edit_id">
 
                     <div class="mb-3">
-                        <label class="form-label require">Category</label>
+                        <label class="form-label require">{{ __('safety_inspection_management.category') }}</label>
                         <input type="text"
                                name="insp_cat"
                                id="edit_insp_cat"
@@ -148,7 +148,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Image Upload</label>
+                        <label class="form-label">{{ __('safety_inspection_management.image_upload') }}</label>
                         <input type="file"
                                name="category_image"
                                accept="image/*"
@@ -310,11 +310,11 @@
                 const existingImageVal = $(params.existingInput).val();
                 const fileSelected = element.files && element.files.length > 0;
                 return fileSelected || existingImageVal !== "";
-            }, "Please upload an image");
+            }, "{{ __('safety_inspection_management.please_upload_image') }}");
 
             jQuery.validator.addMethod("firstcharletter", function(value, element) {
                 return this.optional(element) || /^[A-Za-z]/.test(value);
-            }, "First character must be a letter");
+            }, "{{ __('safety_inspection_management.first_char_letter') }}");
 
             function validateForms(formId) {
                 $(formId).validate({
@@ -344,11 +344,11 @@
                     },
                     messages: {
                         insp_cat: {
-                            required: "Category is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            firstcharletter: "First character must be a letter",
-                            remote: "This Category already exists.",
+                            required: "{{ __('safety_inspection_management.category_required') }}",
+                            minlength: "{{ __('safety_inspection_management.subcategory_min') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            firstcharletter: "{{ __('safety_inspection_management.first_char_letter') }}",
+                            remote: "{{ __('safety_inspection_management.category_already_exists') }}",
                         }
                     },
                     errorElement: 'span',
@@ -393,11 +393,11 @@
 
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.something_went_wrong') }}");
                 }
             });
         });

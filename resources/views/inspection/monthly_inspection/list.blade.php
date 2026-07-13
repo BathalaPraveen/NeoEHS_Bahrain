@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Inspection')
+@section('title', __('safety_inspection_management.inspection'))
 @section('pageurl', admin_url('monthly_inspection/list'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Inspection Management</li>
-                    <li class="breadcrumb-item active">Inspection List</li>
+                    <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                    <li class="breadcrumb-item active">{{ __('safety_inspection_management.inspection_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -68,7 +68,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Inspection List</h5>
+                            <h5 class="card-title">{{ __('safety_inspection_management.inspection_list') }}</h5>
                             <div class="ms-auto">
                                  <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('monthly_inspection/add') }}" dataId=""
@@ -130,10 +130,10 @@
                                             </select>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
-                                            <label class="form-label">Project </label>
+                                            <label class="form-label">{{ __('safety_inspection_management.project') }}</label>
                                             <select name="insp_project_id" id="insp_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Project</option> 
+                                                <option value="">{{ __('safety_inspection_management.select_project') }}</option> 
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
@@ -142,10 +142,10 @@
                                             </select>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
-                                            <label class="form-label ">Category</label>
+                                            <label class="form-label ">{{ __('safety_inspection_management.category') }}</label>
                                             <select name="insp_cat_id" id="insp_cat_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Category</option>
+                                                <option value="">{{ __('safety_inspection_management.select_category_msg') }}</option>
                                                 @foreach ($inspection_category as $category)
                                                     <option value="{{ encryptId($category->id) }}">
                                                         {{ $category->category }}
@@ -183,7 +183,7 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Main Status</label>
+                                                <label class="form-label">{{ __('safety_inspection_management.main_status') }}</label>
                                                 <select name="main_status" id="main_status"
                                                     class="form-control select2" style="width: 100%">
                                                     @foreach ($main_status_drop as $aid => $astatus)
@@ -210,16 +210,16 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Inspection ID</th>
+                                        <th>{{ __('safety_inspection_management.inspection_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Project</th>
-                                        <th>Category</th>
-                                        <th>Reported Date & Time </th>
+                                        <th>{{ __('safety_inspection_management.project') }}</th>
+                                        <th>{{ __('safety_inspection_management.category') }}</th>
+                                        <th>{{ __('safety_inspection_management.reported_date_time_col') }} </th>
                                         <th>{{ __('common.status') }}</th>
-                                        <th>Atar Status</th>
+                                        <th>{{ __('safety_inspection_management.atar_status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
                                 </thead>
@@ -286,7 +286,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -295,11 +295,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('safety_inspection_management.failed_to_load') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -311,7 +311,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -319,11 +319,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('safety_inspection_management.failed_to_load') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -336,7 +336,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('safety_inspection_management.select_department_msg') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -345,11 +345,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('safety_inspection_management.failed_to_load') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('safety_inspection_management.select_department_msg') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });

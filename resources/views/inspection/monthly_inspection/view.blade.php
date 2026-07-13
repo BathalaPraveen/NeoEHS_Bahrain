@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Inspection')
+@section('title', __('safety_inspection_management.view_inspection'))
 @section('pageurl', admin_url('monthly_inspection/list'))
 @push('style')
     <style>
@@ -56,9 +56,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Inspection Management</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">Inspection List</a></li>
-                            <li class="breadcrumb-item" aria-current="page">View Inspection</li>
+                            <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">{{ __('safety_inspection_management.inspection_list') }}</a></li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_inspection_management.view_inspection') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -72,7 +72,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Inspection</h5>
+                                            <h5 class="card-title">{{ __('safety_inspection_management.view_inspection') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -84,22 +84,19 @@
                                     <div class="col-12">
                                         <div class="card p-3">
                                             <div class="container-bg p-9">
-                                                <h5>Basic
-                                                    Details</h5>
+                                                <h5>{{ __('safety_inspection_management.basic_details') }}</h5>
                                             </div>
                                             <div class="card-body p-0">
                                                 <div class="table-responsive table-bordered">
                                                     <table class="table" style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Inspection
-                                                                        ID</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.inspection_id_label') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $inspectionData->ins_id }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                        Name</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.reporter_name') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getUsername($inspectionData->ins_reporter_id) }}
@@ -109,8 +106,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                        Designation</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.reporters_designation') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getDesignationname($inspectionData->ins_reporter_desg_id) }}
@@ -118,8 +114,7 @@
                                                                         name="fk_obs_supervisor_des_id"
                                                                         value="{{ $inspectionData->ins_reporter_desg_id }}">
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Reported Date
-                                                                        and Time</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.reported_date_time') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydatetimeformat($inspectionData->ins_report_datetime) }}
@@ -158,13 +153,13 @@
                                                             </tr>
                                                             <tr>
 
-                                                                <td style="width: 20%; text-align: left;"><b>Project</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.project') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getProjectname(isset($inspectionData->ins_project_id) ? $inspectionData->ins_project_id : '-') }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b> Category</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.category') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -173,8 +168,7 @@
                                                             </tr>
                                                             <tr>
 
-                                                                <td style="width: 20%; text-align: left;"><b>Date of
-                                                                        Inspection</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.date_of_inspection') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;" colspan="4">
                                                                     {{ Displaydateformat($inspectionData->ins_date) }}
@@ -193,21 +187,18 @@
                                                     <div class="table-responsive table-bordered">
                                                         <table class="table">
                                                             <thead
-                                                                style="background: #203669 !important;padding:10px;color:#ffffff;">
+                                                                class="container-bg">
                                                                 <tr>
                                                                     <th
-                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        S.No</th>
+                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">{{ __('safety_inspection_management.s_no') }}</th>
                                                                     <th
                                                                         style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Items to be checked
+                                                                        {{ __('safety_inspection_management.items_to_be_checked') }}
                                                                     </th>
                                                                     <th
-                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Outcome</th>
+                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">{{ __('safety_inspection_management.outcome') }}</th>
                                                                     <th
-                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Description</th>
+                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">{{ __('safety_inspection_management.description') }}</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody id="subcategory_table"
@@ -278,7 +269,7 @@
                                                                 <tr>
                                                                     <td colspan="4"
                                                                         style="text-align: center; border: 1px solid lightgray;">
-                                                                        No data available
+                                                                        {{ __('safety_inspection_management.no_data_available') }}
                                                                     </td>
                                                                 </tr>
                                                                 <?php endif; ?>
@@ -292,7 +283,7 @@
                                         @if (!empty($evidenceData) && count($evidenceData) > 0)
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <h5>Evidence Attachments</h5>
+                                                    <h5>{{ __('safety_inspection_management.evidence_attachments') }}</h5>
                                                 </div>
                                                 <div class="card-body p-0">
                                                     <div class="table-responsive table-bordered">
@@ -301,13 +292,11 @@
                                                                 <tr>
                                                                     <th
                                                                         style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        S.NO</th>
+                                                                        {{ __('safety_inspection_management.s_no') }}</th>
                                                                     <th
-                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Evidence Images</th>
+                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">{{ __('safety_inspection_management.evidence_images') }}</th>
                                                                     <th
-                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Description</th>
+                                                                        style="width: 20%; text-align: center;border: 1px solid #ccc;">{{ __('safety_inspection_management.description') }}</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody id="subcategory_table"

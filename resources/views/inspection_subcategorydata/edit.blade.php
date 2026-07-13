@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Sub Category Data')
+@section('title', __('safety_inspection_management.edit_sub_category_data'))
 @section('pageurl', admin_url('inspection_subcategorydata/list'))
 @section('content')
     <style>
@@ -17,10 +17,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Inspection Management</li>
-                            <li class="breadcrumb-item">Master</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('inspection_subcategorydata/list') }}">Sub Category List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Sub Category Data</li>
+                            <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                            <li class="breadcrumb-item">{{ __('safety_inspection_management.master') }}</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('inspection_subcategorydata/list') }}">{{ __('safety_inspection_management.sub_category_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_inspection_management.edit_sub_category_data') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -36,7 +36,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Sub Category Data</h5>
+                                            <h5 class="card-title">{{ __('safety_inspection_management.edit_sub_category_data') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -53,10 +53,10 @@
                                         <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
                                                     <label
-                                                        class="form-label require">Category</label>
+                                                        class="form-label require">{{ __('safety_inspection_management.category') }}</label>
                                                     <select name="category" id="category"
                                                         class=" form-control select2" style="width: 100%">
-                                                        <option value="">Select Category
+                                                        <option value="">{{ __('safety_inspection_management.select_category_msg') }}
                                                         </option>
                                                         @foreach ($categoryList as $category)
                                                             <option value="{{ encryptId($category->id) }}"
@@ -71,10 +71,10 @@
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
                                                     <label
-                                                        class="form-label require">Sub Category</label>
+                                                        class="form-label require">{{ __('safety_inspection_management.sub_category') }}</label>
                                                     <select name="subcategory" id="subcategory"
                                                         class=" form-control select2" style="width: 100%">
-                                                        <option value="">Select Sub Category
+                                                        <option value="">{{ __('safety_inspection_management.select_sub_category') }}
                                                         </option>
 
                                                     </select>
@@ -85,9 +85,9 @@
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
                                                 <h5>
-                                                    Sub Category Data</h5>
+                                                    {{ __('safety_inspection_management.sub_category_data') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('safety_inspection_management.add_more') }}
                                                 </span>
                                             </div>
                                             <div class="subcategorydatas">
@@ -102,7 +102,7 @@
                                                             <input type="text"
                                                                 name="subcategorydata[{{ $count }}]"
                                                                 class="form-control subcategorydata"
-                                                                placeholder="Enter Sub Category Data Name"
+                                                                placeholder="{{ __('safety_inspection_management.enter_subcategorydata') }}"
                                                                 value="{{ $subcategorydata->subcategorydata }}">
                                                             <span class="text-danger subcategorydata_error"
                                                                 style="font-size: 12px;"></span>
@@ -145,7 +145,7 @@
 
             return this.optional(element) || /^[A-Za-z]/.test(value);
 
-        }, "First character must be a letter");
+        }, "{{ __('safety_inspection_management.first_char_letter') }}");
 
         $.validator.addMethod("uniqueSubCatDataInForm", function(value, element) {
 
@@ -161,7 +161,7 @@
 
             return !isDuplicate;
 
-        }, "Duplicate Sub Category Data in the form");
+        }, "{{ __('safety_inspection_management.subcategorydata_duplicate') }}");
         $(document).ready(function() {
             $('#subcategorydataadd').validate({
                 rules: {
@@ -174,10 +174,10 @@
                 },
                 messages: {
                     category: {
-                        required: "Category is required",
+                        required: "{{ __('safety_inspection_management.category_required') }}",
                     },
                     subcategory: {
-                        required: "SubCategory is required",
+                        required: "{{ __('safety_inspection_management.subcategory_required') }}",
                     },
                 },
                 errorElement: 'span',
@@ -230,10 +230,10 @@
                         }
                     },
                     messages: {
-                        required: "Sub Category Data is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        remote: "Sub Category Data already exists for selected Category and Sub Category"
+                        required: "{{ __('safety_inspection_management.subcategorydata_required') }}",
+                        minlength: "{{ __('safety_inspection_management.subcategory_min') }}",
+                        maxlength: "{{ __('safety_inspection_management.subcategory_max') }}",
+                        remote: "{{ __('safety_inspection_management.subcategorydata_exists') }}"
                     }
                 });
             });
@@ -246,7 +246,7 @@
                         <div class="d-flex position-relative gap-2">
                             <div class="flex-grow-1 form-input">
                                 <input type="text" name="subcategorydata[${id}]" class="form-control subcat-field"
-                                    placeholder="Enter Subcategory Data">
+                                    placeholder="{{ __('safety_inspection_management.enter_subcategorydata') }}">
                                 <input type="hidden" name="subcategorydata_id[${id}]">
                                 <span class="text-danger subcategory_error" style="font-size: 12px;"></span>
                             </div>
@@ -288,10 +288,10 @@
                         }
                     },
                     messages: {
-                        required: "Sub Category Data is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        remote: "Sub Category Data already exists for selected Category and Sub Category"
+                        required: "{{ __('safety_inspection_management.subcategorydata_required') }}",
+                        minlength: "{{ __('safety_inspection_management.subcategory_min') }}",
+                        maxlength: "{{ __('safety_inspection_management.subcategory_max') }}",
+                        remote: "{{ __('safety_inspection_management.subcategorydata_exists') }}"
                     }
                 });
             });
@@ -306,14 +306,14 @@
                     if (subcategoryId) {
                         // Record exists in DB → confirm delete
                         Swal.fire({
-                            title: "Are you sure?",
-                            text: "You want to delete this subcategory Data",
+                            title: "{{ __('common.are_you_sure') }}",
+                            text: "{{ __('safety_inspection_management.delete_subcategorydata_confirm') }}",
                             icon: "warning",
                             showCancelButton: true,
                             confirmButtonClass: "btn-success",
                             cancelButtonClass: "d33",
-                            confirmButtonText: "Yes",
-                            cancelButtonText: "No",
+                            confirmButtonText: "{{ __('common.yes') }}",
+                            cancelButtonText: "{{ __('common.no') }}",
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 $.ajax({
@@ -345,11 +345,11 @@
                     }
                 } else {
                     Swal.fire({
-                        title: "Warning",
-                        text: "At least one record must be present",
+                        title: "{{ __('common.warning') }}",
+                        text: "{{ __('safety_inspection_management.at_least_one_record') }}",
                         icon: "warning",
                         confirmButtonClass: "btn-primary",
-                        confirmButtonText: "OK"
+                        confirmButtonText: "{{ __('common.ok') }}"
                     });
                 }
             });
@@ -372,7 +372,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#subcategory').empty().append('<option value="">Select Sub Category</option>');
+                        $('#subcategory').empty().append('<option value="">{{ __('safety_inspection_management.select_sub_category') }}</option>');
                         $.each(data.subcategoryList, function(key, value) {
                             var subcategory_id = "{{ $subcategorydatas[0]->fk_subcategory_id }}";
                             var selected = (value.id == subcategory_id) ? 'selected' : '';
@@ -384,11 +384,11 @@
                         $('#subcategory').trigger('change');
                     },
                     error: function(xhr) {
-                        alert('Error fetching subcategories. Please try again.');
+                        alert('{{ __('safety_inspection_management.failed_to_load') }}');
                     }
                 });
             } else {
-                $('#subcategory').empty().append('<option value="">Select Sub Category</option>');
+                $('#subcategory').empty().append('<option value="">{{ __('safety_inspection_management.select_sub_category') }}</option>');
                 $('#subcategory').trigger('change');
             }
         }

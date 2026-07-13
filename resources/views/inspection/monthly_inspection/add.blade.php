@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Inspection')
+@section('title', __('safety_inspection_management.inspection'))
 @section('pageurl', admin_url('monthly_inspection/list'))
 @section('content')
 <link href="{{ public_plugins('jasny-bootstrap/css/jasny-bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
@@ -162,9 +162,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">Inspection Management</li>
-                        <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">Inspection List</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Add Inspection</li>
+                        <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                        <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/list') }}">{{ __('safety_inspection_management.inspection_list') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('safety_inspection_management.add_inspection') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -180,7 +180,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Add Inspection</h5>
+                                        <h5 class="card-title">{{ __('safety_inspection_management.add_inspection') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back
@@ -195,25 +195,25 @@
                                 @csrf
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Inspection Observer Details</h5>
+                                        <h5>{{ __('safety_inspection_management.inspection_observer_details') }}</h5>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Inspection Observer</label>
+                                            <label class="form-label">{{ __('safety_inspection_management.inspection_observer') }}</label>
                                             <input type="text" readonly name="ins_reporter" id='ins_reporter'
                                                 class="form-control" value="{{ $username }}">
                                         </div>
                                     </div>
                                     <div class="col-md-4" style="display:none;">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Reporter ID </label>
+                                            <label class="form-label">{{ __('safety_inspection_management.reporter_id_label') }}</label>
                                             <input type="text" readonly name="ins_reporter_id" id='ins_reporter_id'
                                                 class="form-control" value="{{ $user_id }}">
                                         </div>
                                     </div>
                                     <div class="col-md-4" style="display:none;">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Role ID </label>
+                                            <label class="form-label">{{ __('safety_inspection_management.role_id_label') }}</label>
                                             <input type="text" readonly name="ins_reporter_role_id"
                                                 id='ins_reporter_id' class="form-control" value="{{ $user->role }}">
                                         </div>
@@ -227,7 +227,7 @@
                                     </div>
                                     <div class="col-md-4" style="display:none;">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Position ID </label>
+                                            <label class="form-label">{{ __('safety_inspection_management.position_id_label') }}</label>
                                             <input type="text" readonly name="user_desgination_id"
                                                 id='user_desgination_id' class="form-control"
                                                 value="{{ $user->designation_id }}">
@@ -235,7 +235,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Reported Date and Time</label>
+                                            <label class="form-label">{{ __('safety_inspection_management.reported_date_time') }}</label>
                                             <input type="text" readonly name="ins_report_datetime" id='ins_reporter'
                                                 class="form-control"
                                                 value="{{ DisplayDatetimeformat($currentDateTime) }}">
@@ -244,7 +244,7 @@
                                 </div>
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Operating Management Details</h5>
+                                        <h5>{{ __('safety_inspection_management.operating_management_details') }}</h5>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
@@ -295,10 +295,10 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Project </label>
+                                            <label class="form-label require">{{ __('safety_inspection_management.project') }}</label>
                                             <select name="ins_project_id" id="ins_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Project</option> 
+                                                <option value="">{{ __('safety_inspection_management.select_project') }}</option> 
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
@@ -310,14 +310,14 @@
                                 </div>
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Inspection Details</h5>
+                                        <h5>{{ __('safety_inspection_management.inspection_details') }}</h5>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Inspection Category</label>
+                                            <label class="form-label require">{{ __('safety_inspection_management.inspection_category') }}</label>
                                             <select name="ins_cat_id" id="ins_cat_id" class=" form-control select2"
                                                 style="width: 100%">
-                                                <option value="">Select Inspection Category</option>
+                                                <option value="">{{ __('safety_inspection_management.select_inspection_category') }}</option>
                                                 @foreach ($inspection_category as $category)
                                                 <option value="{{ $category->id }}">
                                                     {{ $category->category }}
@@ -330,7 +330,7 @@
                                     </div>
                                     <div class="col-md-4">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Date of Inspection</label>
+                                            <label class="form-label require">{{ __('safety_inspection_management.date_of_inspection') }}</label>
                                             <input type="text" name="ins_date" id="ins_date"
                                                 class="form-control">
                                             <span class="text-danger other_cert_start_date_error"
@@ -344,15 +344,15 @@
                                     <table class="table table-bordered">
                                         <thead class="thead-light">
                                             <tr>
-                                                <th>Sl. No.</th>
-                                                <th>Items to be checked</th>
+                                                <th>{{ __('safety_inspection_management.sl_no') }}</th>
+                                                <th>{{ __('safety_inspection_management.items_to_be_checked') }}</th>
                                                 <th><i class="fa-solid fa-check text-success" aria-hidden="true"></i>
                                                 </th>
                                                 <th><i class="fa-solid fa-times text-danger" aria-hidden="true"></i>
                                                 </th>
-                                                <th>Evidence</th>
-                                                <th>Notes / Comments</th>
-                                                <th>Send to Atar</th>
+                                                <th>{{ __('safety_inspection_management.evidence') }}</th>
+                                                <th>{{ __('safety_inspection_management.notes_comments') }}</th>
+                                                <th>{{ __('safety_inspection_management.send_to_atar') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody id="subcategory_table">
@@ -411,7 +411,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_location').append('<option value="' + value.id + '">' +
                             value
@@ -420,11 +420,11 @@
                     $('#cont_location').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert('{{ __('safety_inspection_management.failed_to_load') }}');
                 }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
@@ -436,7 +436,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_unit').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -444,11 +444,11 @@
                     $('#cont_unit').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert('{{ __('safety_inspection_management.failed_to_load') }}');
                 }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
@@ -461,7 +461,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __('safety_inspection_management.select_department_msg') }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_dept').append('<option value="' + value.id + '">' +
                             value
@@ -470,11 +470,11 @@
                     $('#cont_dept').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
+                    alert('{{ __('safety_inspection_management.failed_to_load') }}');
                 }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __('safety_inspection_management.select_department_msg') }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });
@@ -613,30 +613,30 @@
                 },
                 messages: {
                     cont_company: {
-                        required: "Select Company"
+                        required: "{{ __('safety_inspection_management.select_company_msg') }}"
                     },
                     cont_location: {
-                        required: "Select Location"
+                        required: "{{ __('safety_inspection_management.select_location_msg') }}"
                     },
                     cont_unit: {
-                        required: "Select Unit"
+                        required: "{{ __('safety_inspection_management.select_unit_msg') }}"
                     },
                     cont_dept: {
-                        required: "Select Department"
+                        required: "{{ __('safety_inspection_management.select_department_msg') }}"
                     },
                     ins_project_id: {
-                        required: "Select Project"
+                        required: "{{ __('safety_inspection_management.select_project') }}"
                     },
                     ins_cat_id: {
-                        required: "Select Category"
+                        required: "{{ __('safety_inspection_management.select_category_msg') }}"
                     },
                     ins_date: {
-                        required: "Date of Inspection is Required"
+                        required: "{{ __('safety_inspection_management.date_of_inspection_required') }}"
                     },
                     ins_desc: {
-                        required: "Inspection Description is Required",
-                        minlength: "Minimum 5 characters required",
-                        maxlength: "Maximum 600 characters allowed",
+                        required: "{{ __('safety_inspection_management.inspection_desc_required') }}",
+                        minlength: "{{ __('safety_inspection_management.inspection_desc_min') }}",
+                        maxlength: "{{ __('safety_inspection_management.inspection_desc_max') }}",
                     },
                 },
                 errorElement: 'span',
@@ -791,13 +791,13 @@
                                     '<td class="text-center">' +
                                     '<a href="javascript:void(0)" class="upload-trigger" data-target="#uploadModal_' +
                                     data.id + '">' +
-                                    '<i class="fas fa-upload" style="cursor: pointer; font-size: 16px; color:green;" title="Upload"></i>' +
+                                    '<i class="fas fa-upload" style="cursor: pointer; font-size: 16px; color:green;" title="{{ __('safety_inspection_management.upload') }}"></i>' +
                                     '</a>' +
                                     '</td>' +
                                     '<td><textarea class="form-control notes-field" name="item[notes][' +
-                                    slNo + ']" placeholder="Enter comments">' +
+                                    slNo + ']" placeholder="{{ __('safety_inspection_management.enter_comments') }}">' +
                                     itemActionReq + '</textarea>' +
-                                    '<div class="error-message" style="color: red; display: none;"> Notes / Comments Required.</div>' +
+                                    '<div class="error-message" style="color: red; display: none;"> {{ __('safety_inspection_management.notes_comments_required') }}</div>' +
                                     '<td class="text-center"><input style="margin-top: 15% !important;" type="checkbox" class="custom-checkbox sendAtar" name="item[is_checked][' +
                                     slNo + ']" value="1" ' + is_checked + '>' +
                                     '</td>' +
@@ -810,7 +810,7 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title">Upload Evidence</h5>
+                <h5 class="modal-title">{{ __('safety_inspection_management.upload_evidence') }}</h5>
                 <button type="button" class="btn-close-custom" data-dismiss="modal" aria-label="Close">
     ✕
 </button>
@@ -824,7 +824,7 @@
                 <button type="button"
         data-id="${data.id}"
         class="add-more btn btn-outline-primary btn-sm"
-        style="position:absolute; right:15px; top:15px;"><i class="fas fa-plus"></i> Add More
+        style="position:absolute; right:15px; top:15px;"><i class="fas fa-plus"></i> {{ __('safety_inspection_management.add_more') }}
                 </button>
 
                 <div class="row img-container mt-4">
@@ -840,14 +840,14 @@
                  data-trigger="fileinput">
                 <div class="empty-preview">
                     <i class="fas fa-image"></i>
-                    <p>No Image</p>
+                    <p>{{ __('safety_inspection_management.no_image') }}</p>
                 </div>
             </div>
 
             <div class="evidence-footer">
                 <span class="btn btn-sm btn-outline-primary btn-file">
-                    <span class="fileinput-new">Upload</span>
-                    <span class="fileinput-exists">Change</span>
+                    <span class="fileinput-new">{{ __('safety_inspection_management.upload') }}</span>
+                    <span class="fileinput-exists">{{ __('common.change') }}</span>
                     <input type="file"
                            name="images[${data.id}][]"
                            class="atarfile"
@@ -894,7 +894,7 @@
                             subcategoryTable.append(
                                 '<tr>' +
                                 '<td colspan="7" style="text-align: center;">' +
-                                "No Data Found" +
+                                "{{ __('safety_inspection_management.no_data_found') }}" +
                                 '</td>' +
                                 '</tr>'
                             );
@@ -903,7 +903,7 @@
                         subcategoryTable.append(
                             '<tr>' +
                             '<td colspan="7" style="text-align: center;">' +
-                            "No Data Found" +
+                            "{{ __('safety_inspection_management.no_data_found') }}" +
                             '</td>' +
                             '</tr>'
                         );
@@ -931,7 +931,7 @@
                         });
                 },
                 error: function() {
-                    alert('Failed to fetch data. Please try again.');
+                    alert('{{ __('safety_inspection_management.failed_to_load') }}');
                 }
             });
         }
@@ -949,14 +949,14 @@
              data-trigger="fileinput">
             <div class="empty-preview">
                 <i class="fas fa-image"></i>
-                <p>No Image</p>
+                <p>{{ __('safety_inspection_management.no_image') }}</p>
             </div>
         </div>
 
         <div class="evidence-footer">
             <span class="btn btn-sm btn-outline-primary btn-file">
-                <span class="fileinput-new">Upload</span>
-                <span class="fileinput-exists">Change</span>
+                <span class="fileinput-new">{{ __('safety_inspection_management.upload') }}</span>
+                <span class="fileinput-exists">{{ __('common.change') }}</span>
                 <input type="file"
                        name="images[${dataId}][]"
                        class="atarfile"
@@ -1016,15 +1016,16 @@
             const isChecked = $checkbox.prop('checked');
             const action = isChecked ? 'send' : 'unsend';
 
+            let atarConfirmMsg = "{{ __('safety_inspection_management.send_atar_confirm_html') }}".replace('{action}', action);
             Swal.fire({
-                title: 'Are you sure?',
-                html: `<b>Once inspection is submitted, it will be ${action} to ATAR</b>`,
+                title: "{{ __('safety_inspection_management.send_atar_confirm_title') }}",
+                html: `<b>${atarConfirmMsg}</b>`,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
+                confirmButtonText: "{{ __('common.yes') }}",
+                cancelButtonText: "{{ __('common.no') }}",
                 reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
@@ -1052,7 +1053,7 @@
 
         // ❌ If last image, stop deletion
         if (totalImages <= 1) {
-            alert('At least one image is required. You cannot delete the last image.');
+            alert('{{ __('safety_inspection_management.image_required_min') }}');
             return false;
         }
 
@@ -1062,7 +1063,7 @@
 
         if (imageId) {
             // Existing image - confirm deletion
-            if (confirm('Are you sure you want to delete this image?')) {
+            if (confirm('{{ __('safety_inspection_management.delete_image_confirm') }}')) {
                 $.ajax({
                     url: "{{ admin_url('monthly_inspection/delete_evidence_image') }}",
                     type: "POST",
@@ -1077,11 +1078,11 @@
                                 $(this).remove();
                             });
                         } else {
-                            alert('Failed to delete image: ' + response.message);
+                            alert('{{ __('safety_inspection_management.failed_to_delete_image') }}' + response.message);
                         }
                     },
                     error: function() {
-                        alert('Error deleting image. Please try again.');
+                        alert('{{ __('safety_inspection_management.failed_to_load') }}');
                     }
                 });
             }
