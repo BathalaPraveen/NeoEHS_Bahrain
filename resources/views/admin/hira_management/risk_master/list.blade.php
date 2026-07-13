@@ -7,16 +7,13 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .modal {
             overflow: visible !important;
         }
-
         .error {
             color: red;
         }
@@ -91,7 +88,6 @@
                             <form action="{{ admin_url('risk_matrix/add/submit') }}" method="POST"
                                 id="risk_matrix_add_form">
                                 @csrf
-
                                 <!-- Severity & Likelihood -->
                                 <div class="row mb-3">
                                     <div class="col-md-6 form-input">
@@ -104,7 +100,6 @@
                                             @endforeach
                                         </select>
                                     </div>
-
                                     <div class="col-md-6 form-input">
                                         <label class="form-label require">{{ __('hira.label_likelihood') }}</label>
                                         <select name="likelihood" id="LIKELIHOOD" class="form-control select2" required
@@ -116,21 +111,18 @@
                                         </select>
                                     </div>
                                 </div>
-
                                 <!-- Risk Rate & Color -->
                                 <div class="row mb-3">
                                     <div class="col-md-6 form-input">
                                         <label class="form-label require">{{ __('hira.label_risk_rate') }}</label>
                                         <input type="text" name="risk_rate" id="RISK_RATE" class="form-control" readonly>
                                     </div>
-
                                     <div class="col-md-6 form-input">
                                         <label class="form-label require">{{ __('hira.label_choose_color_code') }}</label><br>
                                         <input type="color" name="risk_level_col_code" id="COLOR_CODE" required
                                             value="#000000">
                                     </div>
                                 </div>
-
                                 <!-- Submit -->
                                 <div class="row">
                                     <div class="col-12 text-end">
@@ -139,8 +131,6 @@
                                 </div>
                             </form>
                         </div>
-
-
                     </div>
                 </div>
             </div>
@@ -154,14 +144,11 @@
                             <h5 class="modal-title" id="editRiskLabel">{{ __('hira.edit_risk_matrix') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
-
                         <div class="modal-body">
                             <form action="{{ admin_url('risk_matrix/edit/submit') }}" method="POST"
                                 id="risk_matrix_edit_form">
                                 @csrf
-
                                 <input type="hidden" name="risk_rate_auto_id" id="EDIT_ID">
-
                                 <!-- Severity & Likelihood -->
                                 <div class="row mb-3">
                                     <div class="col-md-6 form-input">
@@ -173,7 +160,6 @@
                                             @endforeach
                                         </select>
                                     </div>
-
                                     <div class="col-md-6 form-input">
                                         <label class="form-label require">{{ __('hira.label_likelihood') }}</label>
                                         <select name="likelihood" id="EDIT_LIKELIHOOD" class="form-control select2"
@@ -184,7 +170,6 @@
                                         </select>
                                     </div>
                                 </div>
-
                                 <!-- Risk Rate & Color -->
                                 <div class="row mb-3">
                                     <div class="col-md-6 form-input">
@@ -192,13 +177,11 @@
                                         <input type="text" name="risk_rate" id="EDIT_RISK_RATE" class="form-control"
                                             readonly>
                                     </div>
-
                                     <div class="col-md-6 form-input">
                                         <label class="form-label require">{{ __('hira.label_choose_color_code') }}</label><br>
                                         <input type="color" name="risk_level_col_code" id="EDIT_COLOR_CODE" required>
                                     </div>
                                 </div>
-
                                 <!-- Submit -->
                                 <div class="row">
                                     <div class="col-12 text-end">
@@ -207,11 +190,9 @@
                                 </div>
                             </form>
                         </div>
-
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 @stop
@@ -221,7 +202,6 @@
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
-
         function initSelect2(modalId) {
             $(modalId).find('.select2').select2({
                 dropdownParent: $(modalId),
@@ -230,40 +210,30 @@
                 $(this).valid(); // 🔥 trigger validation
             });
         }
-
-
         $('#add').on('shown.bs.modal', function() {
             initSelect2('#add');
         });
-
         $('#editRiskModal').on('shown.bs.modal', function() {
             initSelect2('#editRiskModal');
         });
-
-
         $(document).on('change', '#SEVERITY, #LIKELIHOOD', function() {
             let severity = $('#SEVERITY').val();
             let likelihood = $('#LIKELIHOOD').val();
-
             if (severity && likelihood) {
                 $('#RISK_RATE').val(severity * likelihood);
             } else {
                 $('#RISK_RATE').val('');
             }
         });
-
         $(document).on('change', '#EDIT_SEVERITY, #EDIT_LIKELIHOOD', function() {
             let editseverity = $('#EDIT_SEVERITY').val();
             let editlikelihood = $('#EDIT_LIKELIHOOD').val();
-
             if (editseverity && editlikelihood) {
                 $('#EDIT_RISK_RATE').val(editseverity * editlikelihood);
             } else {
                 $('#EDIT_RISK_RATE').val('');
             }
         });
-
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -297,7 +267,6 @@
                             .attr('content')
                     },
                     // data: function(d) {
-
                     // }
                 },
                 columns: [{
@@ -408,7 +377,6 @@
         });
         $(document).ready(function() {
             function validateForms(formId) {
-
                 $(formId).validate({
                     rules: {
                         severity: {
@@ -460,27 +428,19 @@
             validateForms("#risk_matrix_edit_form");
         });
         $(document).on("click", ".edit-btn", function() {
-
             let id = $(this).data("id");
-
             $.ajax({
                 url: "{{ admin_url('risk_matrix/edit') }}/" + id,
                 type: "GET",
                 dataType: "json",
                 success: function(response) {
-
                     if (response.success) {
-
                         $("#EDIT_ID").val(response.data.risk_rate_auto_id);
-
                         $("#EDIT_SEVERITY").val(response.data.severity).trigger('change');
                         $("#EDIT_LIKELIHOOD").val(response.data.likelihood).trigger('change');
-
                         $("#EDIT_RISK_RATE").val(response.data.risk_rate);
                         $("#EDIT_COLOR_CODE").val(response.data.risk_level_col_code);
-
                         $("#editRiskModal").modal("show");
-
                     } else {
                         alert("{{ __('hira.data_not_found') }}");
                     }

@@ -8,43 +8,35 @@
         padding: 8px;
         text-align: center;
     }
-
     #atar_final_tar_date_time:disabled,
     #fk_obs_so_datetime:disabled {
         background-color: #e9ecef !important;
         color: #495057;
         opacity: 1;
     }
-
     span#useeafterfix\[\]-error {
         padding: 86px;
     }
-
     .btn-info,
     .btn-success,
     .btn-danger {
         border-radius: 7px;
         color: white;
     }
-
     .btn-success {
         background-color: rgb(40, 167, 69);
     }
-
     .btn-success:hover,
     .btn-success:focus {
         background-color: rgb(40, 167, 69);
     }
-
     .btn-danger {
         background-color: rgb(220, 53, 69);
     }
-
     .btn-danger:hover,
     .btn-danger:focus {
         background-color: rgb(220, 53, 69);
     }
-
     .btn.btn-success.btn-add-small {
         padding: 2px 6px !important;
         font-size: 11px !important;
@@ -52,14 +44,12 @@
         height: auto !important;
         min-height: unset !important;
     }
-
     .btn.btn-success.btn-add-small i {
         font-size: 11px !important;
         line-height: 1 !important;
     }
 </style>
 @endpush
-
 @section('content')
 <div class="main-content app-content">
     <div class="container-fluid">
@@ -85,7 +75,6 @@
                         <div class="card-body ">
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
                                         <h5 class="card-title">{{ __('project.task_view')}}</h5>
                                     </div>
@@ -98,7 +87,6 @@
                             <div class="row">
                                 <div class="col-12">
                                     <div class="card p-3">
-
                                         <label for=""
                                                 class="fw-bold p-2 btn-primary" style="font-size:18px;"
                                                 id="card-header-box">{{ __('project.project_basic_det') }}</label>
@@ -187,7 +175,7 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $Project_data->department_groups))) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.employee_list') }}</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('administration.employee_list') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -245,13 +233,13 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.targetdate') }}</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('project.targetdate') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydateformat($Task_data->target_date) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.title') }}</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('project.title') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -259,7 +247,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.title_des') }}</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('project.title_des') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 75%; text-align: left;" colspan="4">
@@ -315,7 +303,6 @@
                                                             <td rowspan="{{ $rowSpan }}">
                                                                 {{ Displaydateformat($log->task_ca_datetime) }}
                                                             </td>
-
                                                             @if ($matchingFiles->count() > 0)
                                                             @php
                                                             $firstFile = $matchingFiles->first();
@@ -342,7 +329,6 @@
                                                             <td>{{ __('common.no_att') }}</td>
                                                             @endif
                                                         </tr>
-
                                                         @foreach ($matchingFiles->slice(1) as $file)
                                                         @php
                                                         $ext = strtolower(
@@ -407,7 +393,6 @@
                                                                 {{ Displaydatetimeformat($Plantdata->task_ca_datetime) ?? '-' }}
                                                             </td>
                                                         </tr>
-
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
                                                                 <b>{{ __('common.app_rej_by') }}</b>
@@ -437,7 +422,6 @@
                                                             </td>
                                                         </tr>
                                                         @endif
-
                                                         @if ($Plantdata->approval_type_id == 3)
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
@@ -451,7 +435,6 @@
                                                             </td>
                                                         </tr>
                                                         @endif
-
                                                         </td>
                                                     </tbody>
                                                 </table>
@@ -646,7 +629,6 @@
                                         in_array((int) $user_type, $atarPermission['view_supadmin'])) &&
                                         $Task_data->task_status == 8)
                                         <div class="card p-3">
-                                            
                                             <label for=""
                                             class="fw-bold p-2 btn-primary" style="font-size:18px;"
                                             id="card-header-box">{{ __('project.task_det') }}</label>
@@ -724,11 +706,9 @@
     </div>
     </div>
     @stop
-
     @push('script')
     <script type="text/javascript">
         function dateData() {
-
             $(".datepicker").datepicker({
                 autoclose: true,
                 startDate: new Date(),
@@ -779,7 +759,6 @@
         $(document).ready(function() {
             const today = new Date().toISOString().split('T')[0];
             $(".target-date").attr('min', today);
-
             $('#projectTaskView').validate({
                 ignore: [],
                 rules: {
@@ -795,7 +774,6 @@
                     target_date: {
                         required: true,
                     },
-
                      assigner_desc: {
                         required: true,
                         minlength: 3,
@@ -812,7 +790,6 @@
                             return $.trim(value);
                         }
                     },
-
                 },
                 messages: {
                     title: {
@@ -857,19 +834,15 @@
                     form.submit();
                 }
             });
-
             $('#atar_hsse_date').datepicker({
                 autoclose: true,
                 startDate: new Date(),
                 format: 'dd-mm-yyyy'
             });
-
             $('.status_post').hide();
-
             function toggleStatusFields(statusVal) {
                 if (statusVal === '4') {
                     $('.status_post').slideDown();
-
                     if ($.validator && $('#atar_assign_unit_id').length) {
                         $('#atar_assign_unit_id').rules('add', {
                             required: true,
@@ -892,7 +865,6 @@
                     }
                 }
             }
-
             toggleStatusFields($('#atar_app_statusS').val());
             $('#atar_app_statusS').on('change', function() {
                 toggleStatusFields($(this).val());

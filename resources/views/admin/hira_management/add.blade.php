@@ -6,53 +6,41 @@
         .invalid-input {
             border: 1px solid red;
         }
-
-        /* span#useeafterfix\[\]-error {
-                                                                                    padding: 86px;
-                                                                                } */
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .fa {
             color: #fff !important;
             font-size: 13px;
         }
-
         /* 🔑 Prevent whole page horizontal scroll */
         html,
         body {
             max-width: 100%;
             overflow-x: hidden !important;
         }
-
         .risk-table-wrapper {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
-
         .table-nowrap th,
         .table-nowrap td {
             white-space: nowrap;
         }
-
         #risk_table {
             min-width: 1400px;
             /* adjust if needed */
         }
-
         #risk_table input,
         #risk_table select {
             min-width: 150px;
@@ -534,7 +522,6 @@
                 maxDate: 0 // optional → disable future dates
             });
         });
-
         function trimValue(value) {
             return $.trim(value);
         }
@@ -557,7 +544,6 @@
                 });
                 return isValid;
             }
-
             function initializeValidation(isDraft) {
                 if ($('#hiraadd').data('validator')) {
                     $('#hiraadd').validate().destroy();
@@ -766,7 +752,6 @@
                 }
             });
         });
-
         function addRiskRowRules(i) {
             // helpers
             const reqMsg = (msg) => ({
@@ -858,7 +843,6 @@
                 }
             });
         }
-
         function addRiskRulesForAllRows() {
             $('#risk_body tr[id^="row_"]').each(function() {
                 const id = $(this).attr('id'); // row_0
@@ -925,7 +909,6 @@
             });
         });
         let rowCount = 1;
-
         function add_more() {
             // let i = rowCount;
             let i = $('#risk_body tr').length;
@@ -1030,7 +1013,6 @@
         function remove_row(i) {
             $('#row_' + i).remove();
         }
-
         function fillDeptForNewRow(i) {
             let select = $('#dept_' + i);
             if (select.hasClass("select2-hidden-accessible")) {
@@ -1041,7 +1023,6 @@
                 width: '100%'
             });
         }
-
         function add_hazard(i) {
             const html = `
                 <div class="d-flex mt-1">
@@ -1057,7 +1038,6 @@
                 }
             });
         }
-
         function add_latest_action(i) {
             const html = `
                 <div class="d-flex mb-1">
@@ -1073,7 +1053,6 @@
                 }
             });
         }
-
         function add_required_action(i) {
             const html = `
                 <div class="d-flex mb-1">
