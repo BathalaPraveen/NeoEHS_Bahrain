@@ -48,7 +48,7 @@ return [
     // -------------------------------------------------------------------------
     // Field Labels
     // -------------------------------------------------------------------------
-    'label_hira_id'                 => 'Hira ID',
+    'label_hira_id'                 => 'HIRA ID',
     'label_atar_hira_id'            => 'ATAR[HIRA] ID',
     'label_recommendations'         => 'Recommendations',
     'label_target_date_for_ca'      => 'Target Date for CA',

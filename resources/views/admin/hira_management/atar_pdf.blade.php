@@ -159,12 +159,10 @@
     <tr>
         <td class="label-cell">{{ __('common.app_rej_by') }}</td>
         <td class="value-cell">{{ getUsername($approval->fk_uh_login_id) }}</td>
-
     @if ($approval->approval_type_id == 2)
         <td class="label-cell">{{ __('common.rej_for_res') }}</td>
         <td class="full-value-cell" colspan="3">{{ $approval->fk_uh_rej_desc }}</td>
     @endif
-
     @if ($approval->approval_type_id == 1)
         <td class="label-cell">{{ __('common.app_res') }}</td>
         <td class="full-value-cell" colspan="3">{{ $approval->fk_uh_app_desc }}</td>

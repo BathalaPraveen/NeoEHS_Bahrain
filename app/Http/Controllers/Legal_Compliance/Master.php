@@ -66,7 +66,7 @@ class Master extends Controller
                 'type_com' => 'required',
             ];
             $messages = [
-                'type_com.required' => 'Please enter Type of Legal Compliance',
+                'type_com.required' => __('legal.type_com_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -74,16 +74,16 @@ class Master extends Controller
             }
             try {
                 $Typeofcomp = $this->typeof_compliance->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('legal/master'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('legal/master'));
         }
     }
@@ -95,7 +95,7 @@ class Master extends Controller
             $encrypted_id = encryptId($data->haz_type_auto_id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
     public function update(Request $request)
@@ -106,19 +106,19 @@ class Master extends Controller
                 'edit_type_com' => 'required',
             ];
             $messages = [
-                'edit_type_com.required' => 'Please enter Type of Legal Compliance',
+                'edit_type_com.required' => __('legal.type_com_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->typeof_compliance->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('legal/master'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('legal/master'));
         }
     }
@@ -127,9 +127,9 @@ class Master extends Controller
         try {
             $id = decryptId($request->id);
             $this->typeof_compliance->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Type of Legal Compliance deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('legal.type_of_legal_compliance_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -137,24 +137,24 @@ class Master extends Controller
         try {
             $allData = $this->typeof_compliance->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Type of Legal Compliance',
+                __('legal.type_of_legal_compliance'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Type of Legal Compliance Details",
+                'pagetitle' => __('legal.type_of_legal_compliance_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+             $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -162,7 +162,7 @@ class Master extends Controller
             $view = view('legal_compliance.master.export_pdf',$data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Type of Legal Compliance.pdf";
+            $filename = __('legal.type_of_legal_compliance') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -173,11 +173,11 @@ class Master extends Controller
         try {
             $allData = $this->typeof_compliance->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Type of Legal Compliance',
+                __('legal.type_of_legal_compliance'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -186,10 +186,13 @@ class Master extends Controller
                 $export[] =  $i;
                 $export[] =  $data->haz_type_name;
                 $export[] =  Displaydateformat($data->created_at);
+                  if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Type of Legal Compliance.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('legal.type_of_legal_compliance') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

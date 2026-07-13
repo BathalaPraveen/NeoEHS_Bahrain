@@ -323,5 +323,9 @@ return [
     'password' => 'Password',
     'login_url' => 'Login Url',
     'dear' => 'Dear',
+// g
+    'irrelevant' => 'Irrelevant',
+    'waiting_for_approval' => 'Waiting For Approval',
+    'rejected_approver' => 'Rejected - Approver',
 
 ];

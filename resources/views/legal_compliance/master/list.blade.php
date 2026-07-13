@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Type Of Compliance')
+@section('title', __('legal.type_of_compliance_page_title'))
 @section('pageurl', admin_url('legal/master'))
 @section('content')
 <style>
@@ -23,8 +23,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Master</li>
-                        <li class="breadcrumb-item active" aria-current="page">Legal Compliance Type</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('legal.legal_compliance_type') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -37,7 +37,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Types of Legal Compliance</h5>
+                                    <h5 class="card-title">{{ __('legal.types_of_legal_compliance') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                     @if (CheckUserPermission('add'))
@@ -54,7 +54,7 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Type of Legal Compliance</th>
+                                        <th>{{ __('legal.type_of_legal_compliance') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -73,7 +73,7 @@
     <div class="modal-dialog bg-transparent">
         <div class="modal-content bg-white">
             <div class="modal-header bg-primary">
-                <h5 class="modal-title" id="addLabel">Add Type of Legal Compliance</h5>
+                <h5 class="modal-title" id="addLabel">{{ __('legal.add_type_of_legal_compliance') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -81,9 +81,9 @@
                     @csrf
                     <div class="mb-3">
                         <div class="form-group form-input mb-2">
-                            <label class="form-label require">Type of Legal Compliance</label>
+                            <label class="form-label require">{{ __('legal.type_of_legal_compliance') }}</label>
                             <input type="text" name="type_com" id="type_com" class="form-control"
-                                placeholder="Enter Type Of Legal Compliance">
+                                placeholder="{{ __('legal.enter_type_of_legal_compliance') }}">
                         </div>
                     </div>
                     <div class="submit-button" style="text-align: center;">
@@ -99,7 +99,7 @@
     <div class="modal-dialog">
         <div class="modal-content bg-white">
             <div class="modal-header bg-primary">
-                <h5 class="modal-title" id="addLabel">Edit Type of Legal Compliance</h5>
+                <h5 class="modal-title" id="addLabel">{{ __('legal.edit_type_of_legal_compliance') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -107,7 +107,7 @@
                     @csrf
                     <input type="hidden" name="haz_type_auto_id" id="edit_id">
                     <div class="mb-2">
-                        <label class="form-label require">Type of Legal Compliance</label>
+                        <label class="form-label require">{{ __('legal.type_of_legal_compliance') }}</label>
                         <input type="text" name="edit_type_com" id="edit_type_com" class="form-control">
                     </div>
                     <div class="submit-button" style="text-align: center;">
@@ -293,18 +293,18 @@
                 },
                 messages: {
                     type_com: {
-                        required: "Type of Legal Compliance is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 100 characters allowed",
-                        pattern: "The first three characters must be alphanumeric.",
-                        remote: "Type of Legal Compliance already exists"
+                        required: "{{ __('legal.type_of_legal_compliance_required') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        pattern: "{{ __('common.first_three_char') }}",
+                        remote: "{{ __('legal.type_of_legal_compliance_already_exists') }}"
                     },
                     edit_type_com: {
-                        required: "Type of Legal Compliance is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 100 characters allowed",
-                        pattern: "The first three characters must be alphanumeric.",
-                        remote: "Type of Legal Compliance already exists"
+                        required: "{{ __('legal.type_of_legal_compliance_required') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        pattern: "{{ __('common.first_three_char') }}",
+                        remote: "{{ __('legal.type_of_legal_compliance_already_exists') }}"
                     },
                 },
                 errorElement: 'span',
@@ -338,11 +338,11 @@
                     $("#edit_type_com").val(response.data.haz_type_name);
                     $("#editModal").modal("show");
                 } else {
-                    alert("Data not found!");
+                    alert("{{ __('common.data_not_found') }}");
                 }
             },
             error: function() {
-                alert("Error fetching data.");
+                alert("{{ __('legal.error_fetching_data') }}");
             }
         });
     });

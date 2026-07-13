@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Legal Compliance Management')
+@section('title', __('legal.legal_compliance_management'))
 @section('pageurl', admin_url('legal_compliance/list'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Legal Compliance Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Legal Compliance List</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('legal.legal_compliance_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('legal.legal_compliance_list') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -70,13 +70,13 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Legal Compliance Management </h5>
+                                        <h5 class="card-title">{{ __('legal.legal_compliance_management') }} </h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-filter dataId="" class="search" href=""
                                             style="margin-right: 2px;"></x-button-filter>
                                         <x-button-add dataId="" class="add btn btn-primary"
-                                            href="{{ admin_url('legal_compliance/add') }}" style="margin-left: 2px;">Add
+                                            href="{{ admin_url('legal_compliance/add') }}" style="margin-left: 2px;">{{ __('common.add') }}
                                         </x-button-add>
                                     </div>
                                 </div>
@@ -160,12 +160,12 @@
                                                             <label class="form-label">{{ __('common.status') }}</label>
                                                             <select name="atar_app_status" id="atar_app_status"
                                                                 class="form-control select2" style="width: 100%">
-                                                                <option value="">Select Status</option>
-                                                                <option value="0">Drafted</option>
-                                                                <option value="1">Pending</option>
-                                                                <option value="3">Approved & Closed</option>
-                                                                <option value="4">CA Pending</option>
-                                                                <option value="7">Rejected</option>
+                                                                <option value="">{{ __('common.select_status') }}</option>
+                                                                <option value="0">{{ __('legal.status_drafted') }}</option>
+                                                                <option value="1">{{ __('common.pending') }}</option>
+                                                                <option value="3">{{ __('legal.status_approved_closed') }}</option>
+                                                                <option value="4">{{ __('legal.status_ca_pending') }}</option>
+                                                                <option value="7">{{ __('common.rejected') }}</option>
                                                             </select>
                                                         </div>
                                                     </div>
@@ -186,15 +186,15 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>Legal Compliance ID</th>
+                                                    <th>{{ __('legal.legal_compliance_id') }}</th>
                                                     <th>{{ __('common.company_name') }}</th>
                                                     <th>{{ __('common.loc_name') }}</th>
                                                     <th>{{ __('common.unit_name') }}</th>
                                                     <th>{{ __('common.dept_name') }}</th>
-                                                    <th>Legal Compliance Type</th>
-                                                    <th>Compliance Details</th>
-                                                    <th>Renewel Date</th>
-                                                    <th>Reported Date & Time </th>
+                                                    <th>{{ __('legal.legal_compliance_type') }}</th>
+                                                    <th>{{ __('legal.compliance_details') }}</th>
+                                                    <th>{{ __('legal.renewal_date') }}</th>
+                                                    <th>{{ __('common.reported_date_time') }}</th>
                                                     <th>{{ __('common.status') }}</th>
                                                     <th>{{ __('common.action') }}</th>
                                                 </tr>
@@ -255,7 +255,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -264,11 +264,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -280,7 +280,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -288,11 +288,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -305,7 +305,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -314,11 +314,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });

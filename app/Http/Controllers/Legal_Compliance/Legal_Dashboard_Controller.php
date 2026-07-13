@@ -45,7 +45,7 @@ class Legal_Dashboard_Controller extends Controller
                 $masterLink = [
                     [
                         'link' => 'legal_compliance/list',
-                        'name' => 'legal compliance',
+                        'name' => __('legal.legal_compliance_menu_name'),
                         'count' => gettotalCount('legal'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -77,7 +77,7 @@ class Legal_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function LegalMonthchart(Request $request)
@@ -103,7 +103,7 @@ class Legal_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Leagl',
+                        'name' => __('legal.legal_chart_series_name'),
                         'data' => $data
                     ]
                 ],
@@ -112,7 +112,7 @@ class Legal_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
 public function LegalStatus(Request $request)
@@ -136,7 +136,7 @@ public function LegalStatus(Request $request)
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('common.something_went_wrong_short')
             ], 500);
         }
     }
@@ -164,7 +164,7 @@ public function LegalStatus(Request $request)
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Assign Policy',
+                        'name' => __('legal.assign_policy_chart_series_name'),
                         'data' => $data
                     ]
                 ],
@@ -172,7 +172,7 @@ public function LegalStatus(Request $request)
             ]);
         } catch (\Exception $e) {
             report($e);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
    public function AssignStatus(Request $request)
@@ -196,7 +196,7 @@ public function LegalStatus(Request $request)
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('common.something_went_wrong_short')
             ], 500);
         }
     }

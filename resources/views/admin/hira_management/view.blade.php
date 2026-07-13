@@ -1,9 +1,7 @@
 @extends('admin.layouts.layout')
 @section('title', __('hira.view_hira'))
 @section('pageurl', admin_url('hira/list'))
-
 @section('content')
-
 @push('style')
 <style>
     /* .container-bg {
@@ -13,42 +11,35 @@
         margin-bottom: 20px;
         border-left: 4px solid #203669;
     }
-
     .container-bg h5 {
         margin: 0;
         color: #203669;
         font-weight: 600;
     } */
-
     .view-data-card {
         border: 1px solid #dee2e6;
         border-radius: 8px;
         margin-bottom: 20px;
         overflow: hidden;
     }
-
     .view-data-header {
         background: #203669;
         color: white;
         padding: 12px 20px;
         font-weight: 600;
     }
-
     .view-data-body {
         padding: 20px;
     }
-
     .form-input {
         margin-bottom: 15px;
     }
-
     .form-input label {
         font-weight: 500;
         color: #495057;
         margin-bottom: 5px;
         display: block;
     }
-
     .form-input .view-data {
         padding: 8px 12px;
         background-color: #f8f9fa;
@@ -58,14 +49,12 @@
         display: flex;
         align-items: center;
     }
-
     .image-gallery {
         display: flex;
         flex-wrap: wrap;
         gap: 15px;
         margin-top: 10px;
     }
-
     .image-thumbnail {
         width: 200px;
         height: 150px;
@@ -76,35 +65,29 @@
         align-items: center;
         justify-content: center;
     }
-
     .image-thumbnail img {
         max-width: 100%;
         max-height: 100%;
         object-fit: cover;
     }
-
     .badge {
         padding: 5px 10px;
         border-radius: 4px;
         font-size: 12px;
         font-weight: 500;
     }
-
     .table-responsive {
         margin-top: 10px;
     }
-
     .table-bordered {
         border: 1px solid #dee2e6;
     }
-
     .table-bordered th,
     .table-bordered td {
         border: 1px solid #dee2e6;
         padding: 10px;
         vertical-align: middle;
     }
-
     .btn-submit-section {
         background: #f8f9fa;
         padding: 20px;
@@ -112,14 +95,12 @@
         text-align: right;
         margin-top: 20px;
     }
-
     .log-section {
         background-color: #f8f9fa;
         padding: 15px;
         border-radius: 5px;
         margin-bottom: 15px;
     }
-
     .log-section:not(:first-child) {
         margin-top: 20px;
     }
@@ -142,7 +123,6 @@
             </div>
         </div>
         <!--end breadcrumb-->
-
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
@@ -159,18 +139,14 @@
                                 </div>
                             </div>
                             <hr />
-
                             @php
-
                                 $url = '';
-
                                  if (
                                     (in_array((int) $user_type, $hira_permission['view_ad']) ||
                                         in_array((int) $user_type, $hira_permission['view_supadmin']) || $hiraData->review_by == Auth::user()->id) &&
                                         ($hiraData->hirarc_flow_status == 2)){
                                           $url = 'hira/add/saveApproveDetails';
                                         }
-
                                  if (
                                     (in_array((int) $user_type, $hira_permission['view_ad']) || in_array((int) $user_type, $hira_permission['view_supadmin']) || in_array((int) $user_type, $hira_permission['verifier'])) && ($hiraData->hirarc_flow_status == 3)){
                                           $url = 'hira/add/saveFinalApproveDetails';
@@ -251,13 +227,9 @@
                                              <div class="view-data">{{ $hiraData->hira_revision_date ? Displaydateformat($hiraData->hira_revision_date) : '' }}</div>
                                         </div>
                                     </div>
-
-
                                 </div>
                                 {{-- resources/views/risk/view.blade.php --}}
-
                                 <div class="p-2 border rounded" style="margin-bottom:20px;">
-
                                     <div class="table-responsive risk-table-wrapper mt-3">
                                         <table class="table table-bordered table-nowrap" id="risk_view_table">
                                             <thead class="table-light"  style="background-color: #c8dcf0;">
@@ -277,17 +249,14 @@
                                                     <th>{{ __('hira.label_send_to_atar') }}</th>
                                                 </tr>
                                             </thead>
-
                                             <tbody>
                                                 @forelse ($risks as $risk)
                                                     <tr>
                                                         <td>{{ $risk->hira_sub_num ?? '-' }}</td>
-
                                                         <td>
                                                             {{  getDepartment(isset($risk->fk_dept_id) ? $risk->fk_dept_id : '-')}}
                                                         </td>
                                                         <td>{{ $risk->aps_details ?? '-' }}</td>
-
                                                         <td>
                                                             @if(!empty($risk->hazards) && count($risk->hazards))
                                                                 <ul class="mb-0 ps-3">
@@ -333,10 +302,8 @@
                                                             {{-- Show label if you have mapping array $statusDatas --}}
                                                             {{ $statusDatas[$risk->fk_haz_type_id] ?? $risk->fk_haz_type_id ?? '-' }}
                                                         </td>
-
                                                         <td>
                                                             {{ $RecoCntrlDatas[$risk->recommened_control] ?? '-' }}
-
                                                             @if((int)($risk->recommened_control ?? 0) === 2 && !empty($risk->recommened_control_text))
                                                                 <div class="mt-1">
                                                                     <strong>{{ $risk->recommened_control_text }}</strong>
@@ -357,8 +324,6 @@
                                         </table>
                                     </div>
                                 </div>
-
-
                                    @if  ($approvolData->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
@@ -403,7 +368,6 @@
                                     </div>
                                 </div>
                                 @endif
-
                              @if ($finalapprovaldata->isNotEmpty())
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
@@ -448,13 +412,11 @@
                                     </div>
                                 </div>
                                 @endif
-
                                           <!-- Approve 1 -->
                                 @if (
                                     (in_array((int) $user_type, $hira_permission['view_ad']) ||
                                         in_array((int) $user_type, $hira_permission['view_supadmin']) || $hiraData->review_by == Auth::user()->id) &&
                                         ($hiraData->hirarc_flow_status == 2))
-
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
                                         <h5>{{ __('hira.reviewer_approval') }}</h5>
@@ -481,7 +443,6 @@
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="btn-submit-section text-center">
                                         <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
                                         <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
@@ -493,7 +454,6 @@
                                     (in_array((int) $user_type, $hira_permission['view_ad']) ||
                                         in_array((int) $user_type, $hira_permission['view_supadmin']) || in_array((int) $user_type, $hira_permission['verifier'])) &&
                                         ($hiraData->hirarc_flow_status == 3))
-
                                 <div class="p-4 border rounded" style="margin-bottom:20px;">
                                     <div class="container-bg">
                                         <h5>{{ __('hira.verifier_approval') }}</h5>
@@ -520,7 +480,6 @@
                                             <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="btn-submit-section text-center">
                                         <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
                                         <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
@@ -579,7 +538,6 @@
         $(document).ready(function() {
             dateData();
             setTargetDate();
-
             function setTargetDate() {
                 var riskRating = $('#obs_risk_id').val();
                 console.log('Risk Rating:', riskRating);
@@ -601,7 +559,6 @@
                 var formattedDate = ('0' + targetDate.getDate()).slice(-2) + '-' +
                     ('0' + (targetDate.getMonth() + 1)).slice(-2) + '-' +
                     targetDate.getFullYear();
-
                 $('#obs_assigner_target_date').val(formattedDate);
                 $('#obs_assigner_target_date').datepicker('update', formattedDate);
                 $('#obs_assigner_target_date_hidden').val(formattedDate)
@@ -610,8 +567,6 @@
                 setTargetDate();
             });
         });
-
-
         $(document).ready(function() {
             $('#HiraView').validate({
                 ignore: [],
@@ -623,11 +578,9 @@
                         normalizer: function(value) {
                             return $.trim(value);
                         },
-
                     },
                 },
                 messages: {
-
                     hira_approval_reason: {
                         required: "{{ __('common.res_req') }}",
                         minlength: "{{ __('common.minchar') }}",
