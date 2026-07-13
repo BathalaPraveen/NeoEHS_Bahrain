@@ -135,7 +135,6 @@ return [
     'legal' => 'قانوني',
     'month' => 'الشهر',
 
-    // مفاتيح جديدة أُضيفت من أجل Legal_Dashboard_Controller.php (لا يوجد مفتاح مطابق في common.php أو administration.php)
     'legal_compliance_menu_name' => 'الامتثال القانوني',
     'legal_chart_series_name' => 'قانوني',
     'assign_policy_chart_series_name' => 'إسناد السياسة',
