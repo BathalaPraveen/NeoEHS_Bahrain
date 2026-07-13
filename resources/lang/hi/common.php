@@ -323,4 +323,5 @@ return [
     'password' => 'पासवर्ड',
     'login_url' => 'लॉगिन URL',
     'dear' => 'प्रिय',
+    'page' => 'पृष्ठ',
 ];
