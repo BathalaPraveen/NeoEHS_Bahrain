@@ -330,4 +330,5 @@ return [
     'contractor_view' => 'Paparan Kontraktor',
     'view_pdf' => 'Lihat PDF',
     'new_contractor_added_subject' => 'Kontraktor Baharu Ditambah, butirannya adalah seperti berikut:',
+    'received' => 'Diterima',
 ];

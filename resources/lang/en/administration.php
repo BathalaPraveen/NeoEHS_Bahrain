@@ -330,4 +330,7 @@ return [
     'contractor_view' => 'Contractor View',
     'view_pdf' => 'View PDF',
     'new_contractor_added_subject' => 'New Contractor Added, details are as follows :',
+
+    'received' => 'Received',
+
 ];
