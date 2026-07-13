@@ -323,4 +323,5 @@ return [
     'password' => 'Kata Laluan',
     'login_url' => 'URL Log Masuk',
     'dear' => 'Yang Dihormati',
+    'page' => 'Halaman',
 ];
