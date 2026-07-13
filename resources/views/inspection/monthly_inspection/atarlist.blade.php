@@ -13,41 +13,34 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
     </style>
             <div class="main-content app-content">
     <div class="container-fluid">
-
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -60,11 +53,9 @@
                 </ol>
             </nav>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
@@ -74,7 +65,6 @@
                             </div>
                         </div>
                     </div>
-
                      <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
                     <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
                     <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
@@ -86,8 +76,6 @@
                     <input type="hidden" class="" name="dashboard_is_closed" id="dashboard_is_closed" value="{{ $is_closed }}">
                     <input type="hidden" class="" name="dashboard_insp_supervisor_risk_id" id="dashboard_insp_supervisor_risk_id" value="{{ $dashboard_insp_supervisor_risk_id }}">
                     <input type="hidden" class="" name="dashboard_status" id="dashboard_status" value="{{ $insp_app_status }}">
-
-
                     <div class="card-body">
                         <div id="search" class="collapse">
                             <form action="" id="formsearch">
@@ -132,7 +120,7 @@
                                             <label class="form-label">{{ __('safety_inspection_management.project') }}</label>
                                             <select name="insp_project_id" id="insp_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">{{ __('safety_inspection_management.select_project') }}</option> 
+                                                <option value="">{{ __('safety_inspection_management.select_project') }}</option>
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
@@ -177,7 +165,6 @@
                                                 @endforeach
                                             </select>
                                         </div>
-
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
@@ -257,7 +244,6 @@
                 </div>
             </div>
         </div>
-
     </div>
 </div>
 @stop
@@ -425,7 +411,6 @@
                         d.dashboard_is_closed = $('#dashboard_is_closed').val();
                         d.dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
                         d.insp_app_status = $('#dashboard_status').val();
-                     
                         //dashboard_insp_supervisor_risk_id
                     }
                 },
@@ -522,8 +507,6 @@
                                     dashboard_obsstatus = $('#dashboard_obsstatus').val();
                                     dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
                                     dashboard_is_closed = $('#dashboard_is_closed').val();
-                               
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -546,8 +529,8 @@
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_month=' + dashboard_month +
                                         '&dashboard_status=' + dashboard_status +
-                                        '&dashboard_is_closed='+ dashboard_is_closed + 
-                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id + 
+                                        '&dashboard_is_closed='+ dashboard_is_closed +
+                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id +
                                         '&dashboard_inspstatus=' + dashboard_inspstatus;
                                 }
                             },
@@ -579,8 +562,6 @@
                                     dashboard_obsstatus = $('#dashboard_obsstatus').val();
                                     dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
                                     dashboard_is_closed = $('#dashboard_is_closed').val();
-
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -602,10 +583,9 @@
                                         '&dashboard_loc=' + dashboard_loc +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_month=' + dashboard_month +
-                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id + 
-                                        '&dashboard_is_closed ='+ dashboard_is_closed + 
+                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id +
+                                        '&dashboard_is_closed ='+ dashboard_is_closed +
                                         '&dashboard_inspstatus=' + dashboard_inspstatus;
-
                                 }
                             },
                         ]
@@ -615,9 +595,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

@@ -8,38 +8,31 @@
             padding: 8px;
             text-align: center;
         }
-
         #insp_assigner_target_date:disabled,
         #fk_insp_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
-
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
-
         .btn-danger:hover,
         .btn-danger:focus {
             background-color: rgb(220, 53, 69);
@@ -63,7 +56,6 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
@@ -82,14 +74,11 @@
                             }
                         }
                     @endphp
-                  
                         <div class="card mainCard">
                             <div class="card border-top border-0 border-4 border-primary">
-
                                 <div class="card-body">
                                     <div class="card-header">
                                         <div class="d-lg-flex align-items-center gap-3">
-
                                             <div class="position-relative">
                                                 <h5 class="card-title">{{ __('safety_inspection_management.atar_inspection_view') }}</h5>
                                             </div>
@@ -100,7 +89,6 @@
                                         </div>
                                     </div>
                                     <hr />
-
                                       <form method="POST" id="observationView" action="{{ admin_url($url) }}" enctype="multipart/form-data">
                                     @csrf
                                     <div class="col-12">
@@ -143,7 +131,6 @@
                                                                 {{ Displaydatetimeformat($insAtarData->insp_report_datetime) }}
                                                             </td>
                                                         </tr>
-
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
                                                                 <b>{{ __('common.company_name') }}</b>
@@ -177,7 +164,6 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-
                                                             <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.project') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -231,7 +217,6 @@
                                                         <td style="width: 25%; text-align: left;" colspan="4">
                                                             {{ $insAtarData->insp_desc ?? '-' }}
                                                         </td>
-
                                                     </tr>
                                                     @if (!empty($evidenceimg))
                                                         <tr>
@@ -266,7 +251,6 @@
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_inspection_management.assign_reassign_log') }}</h5>
-
                                         </div>
                                         <div class="card-header m-0 mt-2 "
                                                 style="background: orange !important;padding:10px;color:#ffffff;"><b>{{ __('safety_inspection_management.assign_details') }}</b></div>
@@ -469,29 +453,23 @@
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 75%; text-align: left;" colspan="4">
                                                                         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-
                                                                             @php
                                                                                 $filteredImages = $actionimage->where(
                                                                                     'fk_ca_log_id',
                                                                                     $status->ca_log_id
                                                                                 );
                                                                             @endphp
-
                                                                             @if ($filteredImages->isNotEmpty())
                                                                                 @foreach ($filteredImages as $actimg)
-
                                                                                     @php
                                                                                         $filePath = $actimg->insp_file_path
                                                                                             ? asset('storage/' . $actimg->insp_file_path)
                                                                                             : asset('assets/images/photo.png');
-
                                                                                         $extension = strtolower(
                                                                                             pathinfo($actimg->insp_file_path, PATHINFO_EXTENSION)
                                                                                         );
-
                                                                                         $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
                                                                                     @endphp
-
                                                                                     @if (in_array($extension, $imageExtensions))
                                                                                         {{-- IMAGE FILE --}}
                                                                                         <div class="fileinput-preview img-thumbnail"
@@ -511,16 +489,13 @@
                                                                                             </a>
                                                                                         </div>
                                                                                     @endif
-
                                                                                 @endforeach
                                                                             @else
                                                                                 <p>{{ __('safety_inspection_management.no_images_uploaded') }}</p>
                                                                             @endif
-
                                                                         </div>
                                                                     </td>
                                                                 </tr>
-
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -575,7 +550,6 @@
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getUsername($approval->fk_assigner_login_id) }}
-
                                                                 </td>
                                                             </tr>
                                                             @if ($approval->approval_type_id == 2)
@@ -588,7 +562,6 @@
                                                                     </td>
                                                                 </tr>
                                                             @endif
-
                                                             @if ($approval->approval_type_id == 1)
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.approved_reason') }}</b></td>
@@ -680,7 +653,6 @@
                                         </div>
                                     </div>
                                 @endif
-           
                                 @if (
                                     in_array($insAtarData->insp_app_status, [5, 10]) &&
                                     (
@@ -751,8 +723,6 @@
                                                 value="{{ $insAtarData->fk_insp_main_auto_id }}" /> <input type="hidden"
                                                 name="aisi_target_date"
                                                 value="{{ $insAtarData->insp_final_tar_date_time }}" />
-
-
                                         </div>
                                         <div class="form-group m-t-10" style="text-align: center;">
                                             <div class="col-sm-offset-2 col-sm-12 submit-button">
@@ -810,11 +780,9 @@
         `;
             $('.competency-details .row').append(newFields);
         });
-
         $(document).ready(function() {
             dateData();
             setTargetDate();
-
             function setTargetDate() {
                 var riskRating = $('#insp_risk_id').val();
                 console.log('Risk Rating:', riskRating);
@@ -836,7 +804,6 @@
                 var formattedDate = ('0' + targetDate.getDate()).slice(-2) + '-' +
                     ('0' + (targetDate.getMonth() + 1)).slice(-2) + '-' +
                     targetDate.getFullYear();
-
                 $('#insp_assigner_target_date').val(formattedDate);
                 $('#insp_assigner_target_date').datepicker('update', formattedDate);
                 $('#insp_assigner_target_date_hidden').val(formattedDate)
@@ -845,8 +812,6 @@
                 setTargetDate();
             });
         });
-
-
         $(document).ready(function() {
             $('#observationView').validate({
                 ignore: [],

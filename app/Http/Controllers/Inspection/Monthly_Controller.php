@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Inspection;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -41,14 +39,11 @@ use App\Models\Inspection\Monthly\MonthlyApproval_log;
 use App\Models\Admin\Observation\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-
 use App\Mail\Inspection\InspectionSupervisoremail;
 use App\Mail\Inspection\InspectionEmail;
 use App\Mail\Inspection\InspectionCAemail;
 use App\Mail\Inspection\InspectionApprovalmail;
 use App\Mail\Inspection\CronInspectionatarEmail;
-
-
 class Monthly_Controller extends Controller
 {
     private $inspection;
@@ -75,10 +70,8 @@ class Monthly_Controller extends Controller
     private $sub_category;
     private $sub_category_data;
     private $Monthly_images;
-
     public function __construct()
     {
-
         $this->inspection = new Inspection_Model();
         $this->sub_category = new Inspection_SubCategory_Model();
         $this->sub_category_data = new Inspection_SubCategoryData_Model();
@@ -107,9 +100,7 @@ class Monthly_Controller extends Controller
     public function index(Request $request)
     {
         if (Auth::check()) {
-
             if ($request->ajax()) {
-
                 try {
                     $data =  $this->inspection->list();
                     $datatables = Datatables::of($data['data'])
@@ -259,9 +250,6 @@ class Monthly_Controller extends Controller
             report($ex);
         }
     }
-
-
-
     public function Store(Request $request)
     {
         try {
@@ -281,13 +269,11 @@ class Monthly_Controller extends Controller
                 'cont_unit' => 'required|string|max:255',
                 'cont_dept' => 'required|string|max:255',
             ];
-
             if ($action_type != 0) {
                 $rules['ins_project_id'] = 'required|string|max:255';
                 $rules['ins_cat_id'] = 'required|string|max:255';
                 $rules['ins_date'] = 'required|date';
             }
-
             $messages = [
                 'cont_company.required' => __('safety_inspection_management.select_company_msg'),
                 'cont_location.required' => __('safety_inspection_management.select_location_msg'),
@@ -298,13 +284,10 @@ class Monthly_Controller extends Controller
                 'ins_date.required' => __('safety_inspection_management.date_of_inspection_required'),
                 'ins_type_id.required' => __('safety_inspection_management.inspection_type_required'),
             ];
-
             $validator = Validator::make($request->all(), $rules, $messages);
-
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             $inspection = $this->inspection->store();
             $subCatDataIds = $request->input('item.sub_cat_data_id', []);
             $subCatIds = $request->input('item.ins_sub_id') ?? [];
@@ -337,47 +320,34 @@ class Monthly_Controller extends Controller
             $files = $request->file('images');
             // dd($files);
             if (!empty($files)) {
-
                 // Destination folder
                 $destinationPath = storage_path('app/public/inspection/evidence');
-
                 // Create directory if not exists
                 if (!File::exists($destinationPath)) {
                     // dd($destinationPath);
                     File::makeDirectory($destinationPath, 0777, true, true);
                 }
-
                 foreach ($files as $subcatdataId => $fileGroup) {
-
                     foreach ($fileGroup as $key => $file) {
-
                         if ($file && $file->isValid()) {
-
                             $imageId  = $imageIds[$subcatdataId][$key] ?? null;
                             $catId    = $catIds[$subcatdataId][$key] ?? null;
                             $subcatId = $subCatIds[$subcatdataId] ?? null;
-
                             // File details
                             $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                             $fileExt  = $file->getClientOriginalExtension();
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
-
                             // Move file
                             $file->move($destinationPath, $fileName);
-
                             // DB path (PUBLIC)
                             $filePath = 'storage/inspection/evidence/' . $fileName;
-
                             /* ================= UPDATE EXISTING IMAGE ================= */
                             if (!empty($imageId) && !empty($existingImages[$subcatdataId][$key])) {
-
                                 $oldFilePath = public_path($existingImages[$subcatdataId][$key]);
-
                                 if (File::exists($oldFilePath)) {
                                     File::delete($oldFilePath);
                                 }
-
                                 $this->Monthly_images->update_image($imageId, [
                                     'inspection_id'    => $inspection->ins_auto_id,
                                     'fk_img_item_id'   => $imageId,
@@ -393,7 +363,6 @@ class Monthly_Controller extends Controller
                                 ]);
                             }
                             /* ================= INSERT NEW IMAGE ================= */ else {
-
                                 $this->Monthly_images->store_image([
                                     'inspection_id'    => $inspection->ins_auto_id,
                                     'fk_img_item_id'   => null,
@@ -417,7 +386,6 @@ class Monthly_Controller extends Controller
                 ->where('send_notify', 0)
                 ->where('insp_app_status', 1)
                 ->get();
-
             // Initialize empty array outside the loop
             $allDetails = [];
             foreach ($itemsData as $item) {
@@ -468,7 +436,6 @@ class Monthly_Controller extends Controller
                     );
                     notificationSave($notificationData);
                 }
-
                 $updated =  $this->monthly_items->where('insp_item_auto_id', $notfid)->update([
                     'send_notify' => 1,
                 ]);
@@ -493,7 +460,6 @@ class Monthly_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -544,8 +510,6 @@ class Monthly_Controller extends Controller
             report($error->getMessage());
         }
     }
-
-
     public function update(Request $request)
     {
         try {
@@ -593,47 +557,34 @@ class Monthly_Controller extends Controller
             $imageIds = $request->input('image_id', []);
             $catIds = $request->input('cat_id', []);
             if (!empty($files)) {
-
                 // Destination folder
                 $destinationPath = storage_path('app/public/inspection/evidence');
-
                 // Create directory if not exists
                 if (!File::exists($destinationPath)) {
                     // dd($destinationPath);
                     File::makeDirectory($destinationPath, 0777, true, true);
                 }
-
                 foreach ($files as $subcatdataId => $fileGroup) {
-
                     foreach ($fileGroup as $key => $file) {
-
                         if ($file && $file->isValid()) {
-
                             $imageId  = $imageIds[$subcatdataId][$key] ?? null;
                             $catId    = $catIds[$subcatdataId][$key] ?? null;
                             $subcatId = $subCatIds[$subcatdataId] ?? null;
-
                             // File details
                             $fileName = Str::uuid()->toString() . '.' . $file->getClientOriginalExtension();
                             $fileExt  = $file->getClientOriginalExtension();
                             $fileSize = $file->getSize();
                             $fileType = $file->getMimeType();
-
                             // Move file
                             $file->move($destinationPath, $fileName);
-
                             // DB path (PUBLIC)
                             $filePath = 'storage/inspection/evidence/' . $fileName;
-
                             /* ================= UPDATE EXISTING IMAGE ================= */
                             if (!empty($imageId) && !empty($existingImages[$subcatdataId][$key])) {
-
                                 $oldFilePath = public_path($existingImages[$subcatdataId][$key]);
-
                                 if (File::exists($oldFilePath)) {
                                     File::delete($oldFilePath);
                                 }
-
                                 $this->Monthly_images->update_image($imageId, [
                                     'inspection_id'    => $inspectionId,
                                     'fk_img_item_id'   => $imageId,
@@ -649,7 +600,6 @@ class Monthly_Controller extends Controller
                                 ]);
                             }
                             /* ================= INSERT NEW IMAGE ================= */ else {
-
                                 $this->Monthly_images->store_image([
                                     'inspection_id'    => $inspectionId,
                                     'fk_img_item_id'   => null,
@@ -690,12 +640,10 @@ class Monthly_Controller extends Controller
                     'fk_item_cat_id' => $inspection_category->category ?? null,
                     'created_at' => $item->created_at,
                 ];
-
                 $allDetails[] = $details;
                 if ($action_type != 0) {
                     $reporter_email = getsingleUseremail($item->insp_reporter_id);
                     Mail::to($reporter_email)->queue(new InspectionEmail($details));
-
                     // notification
                     $notfid = $item->insp_item_auto_id;
                     $message = __('safety_inspection_management.notif_atar_created');
@@ -732,10 +680,8 @@ class Monthly_Controller extends Controller
                 'message' => __('safety_inspection_management.error_prefix') . $e->getMessage(),
             ], 500);
         }
-
         return redirect(admin_url('monthly_inspection/list'));
     }
-
     public function saveStatus(Request $request)
     {
         $id = $request->insp_item_auto_id;
@@ -853,7 +799,6 @@ class Monthly_Controller extends Controller
                         $fileType = $file->getMimeType();
                         $file->move($destinationPath, $fileName);
                         $filePath = 'inspection/action/' . $fileName;
-
                         $this->Monthly_images->store_action($id, $ca_log_id, $fileName, $fileExt, $fileSize, $filePath, $fileType);
                     }
                 }
@@ -866,13 +811,11 @@ class Monthly_Controller extends Controller
             ];
             $insp_risk_id = $risk_rating[$inspectiondata->insp_supervisor_risk_id] ?? __('common.unknown');
             $inspection_category = $this->inspection_category->find($inspectiondata->fk_item_cat_id);
-
             $approverrole = $Permission['approve'];
             $approvers = getApprovers($approverrole);
             $approver_ids = array_map(function ($approvers) {
                     return $approvers->user_id;
             }, $approvers);
-
             $details = [
                 'insp_id' => $inspectiondata->insp_atar_uni_id,
                 'insp_reporter_id' => $inspectiondata->insp_reporter_id,
@@ -945,19 +888,16 @@ class Monthly_Controller extends Controller
                 if ($request->approve == __("safety_inspection_management.approve")) {
                     $getitemsstatus = $this->monthly_items->selectOne($mainid);
                     $all_approved = true;
-
                     foreach ($getitemsstatus as $item) {
                         if ($item->is_closed != 1) {
                             $all_approved = false;
                             break; // stop checking once we find one not closed
                         }
                     }
-
                     if ($all_approved) {
                         $this->inspection->statusupdate($mainid);
                     }
                 }
-
                 $ca_log_id = $this->MonthlyApproval_log->monthlyapprove($id);
                 $inspectiondata = $this->monthly_items->find($id);
                 $risk_rating = [
@@ -1029,7 +969,6 @@ class Monthly_Controller extends Controller
             return redirect(admin_url('monthly_inspection/atar'));
         }
     }
-
     public function delete_evidence(Request $request)
     {
         try {
@@ -1040,8 +979,6 @@ class Monthly_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
-
     public function fetchCategoryDetails(Request $request)
     {
         $groupedData = [];
@@ -1090,7 +1027,6 @@ class Monthly_Controller extends Controller
         return response()->json($groupedData);
     }
     // Atar List
-
     public function atar_list(Request $request)
     {
         if (Auth::check()) {
@@ -1114,7 +1050,6 @@ class Monthly_Controller extends Controller
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-
                             if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->insp_item_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
@@ -1153,7 +1088,6 @@ class Monthly_Controller extends Controller
             '7' => __('safety_inspection_management.ca_rejected'),
             '8' => __('safety_inspection_management.overdue'),
         ];
-
         $risk_rating = [
             '1' => __('safety_inspection_management.risk_low'),
             '2' => __('safety_inspection_management.risk_medium'),
@@ -1187,9 +1121,6 @@ class Monthly_Controller extends Controller
         );
         return view('inspection.monthly_inspection.atarlist', $data);
     }
-
-
-
     public function atar_view(Request $request)
     {
         try {
@@ -1213,7 +1144,6 @@ class Monthly_Controller extends Controller
             $employeeList  = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get();
             $obslogstatus = $this->MonthlyEscalation_log->selectOne($insp_item_auto_id);
             $obscastatus = $this->MonthlyAction_log->selectOne($insp_item_auto_id);
-
             $evidenceimg = $this->Monthly_images->evidenceimg($insAtarData->fk_insp_main_auto_id, $insAtarData->fk_item_subcatdata_id);
             $actionimage = $this->Monthly_images->actionimg($insAtarData->insp_item_auto_id);
             $getObsApproval = $this->MonthlyApproval_log->actionviewdata($insp_item_auto_id);
@@ -1274,7 +1204,6 @@ class Monthly_Controller extends Controller
                 'employeeList' => $employeeList,
                 'evidenceData' => $getEvidencedatas,
                 'monthly_status' => $monthly_status,
-
             );
             return view('inspection.monthly_inspection.view', $data);
         } catch (Exception $error) {
@@ -1282,8 +1211,6 @@ class Monthly_Controller extends Controller
             report($error->getMessage());
         }
     }
-
-
     public function Pdf(Request $request)
     {
         try {
@@ -1341,16 +1268,12 @@ class Monthly_Controller extends Controller
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __("safety_inspection_management.filename_inspection_report_pdf");
-
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
         }
     }
-
-
-
     public function exportExcel(Request $request)
     {
         try {
@@ -1392,7 +1315,6 @@ class Monthly_Controller extends Controller
                     $export = array_reverse($export);
                 }
                 $exportData[] = $export;
-               
                 $i++;
             }
             $writer = SimpleExcelWriter::streamDownload(__('safety_inspection_management.filename_inspection_xlsx'))
@@ -1404,12 +1326,10 @@ class Monthly_Controller extends Controller
             report($ex);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
             $allData = $this->inspection->exportdata();
-
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.nodata'));
             }
@@ -1425,7 +1345,6 @@ class Monthly_Controller extends Controller
                 __('safety_inspection_management.reported_date_time_col'),
                 __('common.status'),
                 __('safety_inspection_management.atar_status'),
-
             ];
             $data = array(
                 'header' => $header,
@@ -1439,7 +1358,6 @@ class Monthly_Controller extends Controller
                 'default_font' => 'dejavusans',
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
-            
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("KBL", 0.2, 45);
@@ -1455,7 +1373,6 @@ class Monthly_Controller extends Controller
             dd($ex);
         }
     }
-
     public function atar_pdf(Request $request)
     {
         try {
@@ -1477,7 +1394,6 @@ class Monthly_Controller extends Controller
             $risk_name = $risk_rating[$insAtarData->insp_supervisor_risk_id] ?? '';
             $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
             $obslogstatus = $this->MonthlyEscalation_log->selectOne($insp_item_auto_id);
-
             $obscastatus = $this->MonthlyAction_log->selectOne($insp_item_auto_id);
             $evidenceimg = $this->Monthly_images->evidenceimg($insAtarData->fk_insp_main_auto_id, $insAtarData->fk_item_subcatdata_id);
             $actionimage = $this->Monthly_images->actionimg($insAtarData->insp_item_auto_id);
@@ -1518,7 +1434,6 @@ class Monthly_Controller extends Controller
             dd($ex);
         }
     }
-
     public function atar_exportExcel(Request $request)
     {
         $status_drop_atar = [
@@ -1585,7 +1500,6 @@ class Monthly_Controller extends Controller
             report($ex);
         }
     }
-
     public function atar_exportPdf(Request $request)
     {
         try {
@@ -1634,7 +1548,6 @@ class Monthly_Controller extends Controller
             report($ex);
         }
     }
-
     public function Delete_atar(Request $request)
     {
         try {
@@ -1645,7 +1558,6 @@ class Monthly_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function task_overdue_status_update()
     {
         try {
@@ -1659,7 +1571,6 @@ class Monthly_Controller extends Controller
                         ->orWhere('cron_sent_date', '!=', $currentDate);
                 })
                 ->get();
-
             // dd($task_data);
             if (!$task_data->isEmpty()) {
                 foreach ($task_data as $task) {

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Inspection;
-
 use App\Http\Controllers\Controller;
 use App\Models\Inspection\Inspection_Category_Model;
 use Illuminate\Support\Facades\Validator;
@@ -10,12 +8,10 @@ use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Inspection_Category extends Controller
 {
     private $inspection_category;
@@ -46,7 +42,6 @@ class Inspection_Category extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -66,7 +61,6 @@ class Inspection_Category extends Controller
         );
         return view('inspection_category.list',$data);
     }
-
     public function Store(Request $request)
     {
         try {
@@ -127,7 +121,6 @@ class Inspection_Category extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function edit($id)
     {
         $insp_id = $id;
@@ -139,7 +132,6 @@ class Inspection_Category extends Controller
             return response()->json(['success' => false, 'message' => __('common.nodata')]);
         }
     }
-
     public function update(Request $request)
     {
         try {
@@ -190,7 +182,6 @@ class Inspection_Category extends Controller
             return redirect(admin_url('inspection_category/list'));
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -215,7 +206,6 @@ class Inspection_Category extends Controller
                 'default_font' => 'dejavusans',
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
-
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("KBL", 0.2, 45);
@@ -231,7 +221,6 @@ class Inspection_Category extends Controller
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -268,11 +257,9 @@ class Inspection_Category extends Controller
             report($ex);
         }
     }
-
     public function checkUnique(Request $request)
     {
         $exists = $this->inspection_category->checkUnique($request->insp_cat, decryptId($request->category_id));
-
         if ($exists) {
             return response()->json(false);
         } else {

@@ -13,34 +13,28 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
@@ -65,7 +59,6 @@
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
-
                         <div class="card-body">
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
@@ -221,7 +214,6 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-
         $('#end_date').datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
@@ -233,19 +225,15 @@
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
-
                 $('.end_date').datepicker('setStartDate', e.date);
             });
-
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
-
                 $('.start_date').datepicker('setEndDate', e.date);
             });
-
         });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
@@ -322,7 +310,6 @@
                 $('#cont_dept').trigger('change.');
             }
         });
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -371,7 +358,6 @@
                         d.dashboard_end_date = $('#dashboard_end_date').val();
                         d.dashboard_month = $('#dashboard_month').val();
                         d.dashboard_status = $('#dashboard_status').val();
-
                     }
                 },
                 columns: [{
@@ -483,8 +469,6 @@
                                         '&dashboard_end_date=' + dashboard_end_date +
                                         '&dashboard_month=' + dashboard_month +
                                         '&dashboard_department=' + dashboard_department;
-
-
                                 }
                             },
                             {
@@ -526,8 +510,6 @@
                                         '&dashboard_end_date=' + dashboard_end_date +
                                         '&dashboard_month=' + dashboard_month +
                                         '&dashboard_department=' + dashboard_department;
-
-
                                 }
                             },
                         ]
@@ -537,9 +519,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

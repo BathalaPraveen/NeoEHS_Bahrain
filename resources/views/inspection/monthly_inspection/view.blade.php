@@ -8,38 +8,31 @@
             padding: 8px;
             text-align: center;
         }
-
         #obs_assigner_target_date:disabled,
         #fk_obs_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
-
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
-
         .btn-danger:hover,
         .btn-danger:focus {
             background-color: rgb(220, 53, 69);
@@ -120,9 +113,7 @@
                                                                     {{ Displaydatetimeformat($inspectionData->ins_report_datetime) }}
                                                                 </td>
                                                             </tr>
-
                                                             <tr>
-
                                                                 <td style="width: 20%; text-align: left;">
                                                                     <b>{{ __('common.company_name') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
@@ -137,7 +128,6 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-
                                                                 <td style="width: 20%; text-align: left;">
                                                                     <b>{{ __('common.unit_name') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
@@ -152,7 +142,6 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-
                                                                 <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.project') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
@@ -167,15 +156,12 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-
                                                                 <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.date_of_inspection') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;" colspan="4">
                                                                     {{ Displaydateformat($inspectionData->ins_date) }}
                                                                 </td>
                                                             </tr>
-
-
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -212,7 +198,6 @@
                                                                                                 $groupedItems[$item->subcategory][] = $item;
                                                                                             }
                                                                                             foreach ($groupedItems as $subcategory => $items): ?>
-
                                                                 <tr class="bg-light font-weight-bold">
                                                                     <td colspan="4" style="text-align:left;"
                                                                         class="text-left p-3"
@@ -220,24 +205,17 @@
                                                                         <?= htmlspecialchars($subcategory) ?>
                                                                     </td>
                                                                 </tr>
-
                                                                 <?php foreach ($items as $key => $item):
                                                                                                     $desc = '-';
                                                                                                     $outcome = '0' ?>
-
                                                                 <?php if (!empty($itemData)) {
                                                                                                         foreach ($itemData as $key => $itemvalue):
-
                                                                                                             if ($itemvalue->fk_item_subcatdata_id == $item->id) {
-
                                                                                                                 $desc = $itemvalue->insp_desc;
                                                                                                                 $outcome = $itemvalue->insp_item_condition;
                                                                                                             } ?>
-
                                                                 <?php endforeach;
                                                                                                     } ?>
-
-
                                                                 <tr class="border-top border-secondary"
                                                                     style="border: 1px solid lightgray;">
                                                                     <?php
@@ -262,7 +240,6 @@
                                                                         <?= $desc ?>
                                                                     </td>
                                                                 </tr>
-
                                                                 <?php endforeach; ?>
                                                                 <?php endforeach; ?>
                                                                 <?php else: ?>
@@ -275,7 +252,6 @@
                                                                 <?php endif; ?>
                                                             </tbody>
                                                         </table>
-
                                                     </div>
                                                 </div>
                                             </div>
@@ -306,7 +282,6 @@
                                                                                             foreach ($evidenceData as $image) {
                                                                                                 $groupedEvidence[$image->fk_img_subcatdata_id][] = $image;
                                                                                             }
-
                                                                                             foreach ($groupedEvidence as $fk_subcatdata_id => $images) {
                                                                                                 $sno = $serialNumbers[$fk_subcatdata_id] ?? '';
                                                                                                 $descriptions = $description[$fk_subcatdata_id] ?? '';

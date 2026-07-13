@@ -4,7 +4,6 @@
     @page {
         margin-bottom: 80px;
     }
-
     .section-header {
         background-color: #203669;
         color: white;
@@ -13,7 +12,6 @@
         font-weight: bold;
         margin-bottom: 15px;
     }
-
     .sub-header {
         background-color: orange;
         color: white;
@@ -22,13 +20,11 @@
         font-weight: bold;
         margin-bottom: 10px;
     }
-
     .info-table {
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 20px;
     }
-
     .info-table td {
         border: 1px solid black;
         padding: 8px;
@@ -37,31 +33,26 @@
         word-break: break-word;
         white-space: pre-wrap;
     }
-
     .label-cell {
         width: 25%;
         background-color: #f2f2f2;
         font-weight: bold;
         text-align: left;
     }
-
     .value-cell {
         width: 25%;
         text-align: left;
     }
-
     .full-value-cell {
         width: 75%;
         text-align: left;
     }
-
     .image-gallery {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
         margin-top: 5px;
     }
-
     .image-container {
         width: 150px;
         height: 120px;
@@ -71,29 +62,24 @@
         align-items: center !important;
         justify-content: center !important;
     }
-
     .status-badge {
         padding: 3px 8px;
         border-radius: 3px;
         font-size: 11px;
         font-weight: bold;
     }
-
     .status-approved {
         color: green;
         font-weight: bold;
     }
-
     .status-rejected {
         color: red;
         font-weight: bold;
     }
-
     .image-grid {
         width: 100%;
         border-collapse: collapse;
     }
-
     .evidence-img {
         width: 160px;
         height: 120px;
@@ -101,12 +87,10 @@
         border: 1px solid #999;
         padding: 3px;
     }
-
     .image-table {
         width: 100%;
         border-collapse: collapse;
     }
-
     .image-cell {
         width: 33%;
         padding: 6px;
@@ -114,7 +98,6 @@
         vertical-align: top;
         page-break-inside: avoid;
     }
-
     .pdf-image {
         width: 160px;
         height: 120px;
@@ -133,88 +116,73 @@
                 </td>
             </tr>
         </table>
-
         <table class="info-table">
             <tr>
                 <td colspan="6" class="section-header">{{ __('safety_inspection_management.basic_details') }}</td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.atar_id_label') }}</td>
                 <td class="colon">:</td>
                 <td class="value">{{ $insAtarData->insp_atar_uni_id }}</td>
-
                 <td class="label">{{ __('safety_inspection_management.reporter_name') }}</td>
                 <td class="colon">:</td>
                 <td class="value">{{ getUsername($insAtarData->insp_reporter_id) }}</td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.reporters_designation') }}</td>
                 <td class="colon">:</td>
                 <td class="value">{{ getDesignationname($insAtarData->insp_reporter_desg_id) }}</td>
-
                 <td class="label">{{ __('safety_inspection_management.reported_date_time') }}</td>
                 <td class="colon">:</td>
                 <td class="value">{{ Displaydatetimeformat($insAtarData->insp_report_datetime) }}</td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.select_company') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ isset($insAtarData->insp_comp_id) ? getCompanyname($insAtarData->insp_comp_id) : '-' }}
                 </td>
-
                 <td class="label">{{ __('safety_inspection_management.select_location') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ isset($insAtarData->insp_area_id) ? getLocationname($insAtarData->insp_area_id) : '-' }}
                 </td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.select_unit') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ isset($insAtarData->insp_building_id) ? getUnitname($insAtarData->insp_building_id) : '-' }}
                 </td>
-
                 <td class="label">{{ __('safety_inspection_management.select_department') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ isset($insAtarData->insp_dept_id) ? getDepartment($insAtarData->insp_dept_id) : '-' }}
                 </td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.project') }}</td>
                 <td class="colon">:</td>
                 <td class="value">
                     {{ isset($insAtarData->insp_project_id) ? getProject($insAtarData->insp_project_id) : '-' }}
                 </td>
-
                 <td class="label">{{ __('safety_inspection_management.category') }}</td>
                 <td class="colon">:</td>
                 <td class="value">{{ $inspectioncat }}</td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.date_of_inspection') }}</td>
                 <td class="colon">:</td>
                 <td class="value">{{ Displaydateformat($insAtarData->insp_date) }}</td>
-
                 <td class="label">{{ __('safety_inspection_management.risk_rating') }}</td>
                 <td class="colon">:</td>
                 <td class="value">{{ $risk_rating }}</td>
             </tr>
         </table>
-
         <table class="info-table">
             <tr>
                 <td colspan="6" class="section-header">{{ __('safety_inspection_management.inspection_details') }}</td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.items_to_be_checked') }}</td>
                 <td class="colon">:</td>
@@ -222,7 +190,6 @@
                     {{ $sub_category_data_name }}
                 </td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.outcome') }}</td>
                 <td class="colon">:</td>
@@ -230,7 +197,6 @@
                     {{ $insAtarData->insp_item_condition != '' ? $item_condition[$insAtarData->insp_item_condition] ?? '-' : '-' }}
                 </td>
             </tr>
-
             <tr>
                 <td class="label">{{ __('safety_inspection_management.description') }}</td>
                 <td class="colon">:</td>
@@ -238,13 +204,11 @@
                     {{ $insAtarData->insp_desc ?? '-' }}
                 </td>
             </tr>
-
             @if (!empty($evidenceimg))
                 <tr>
                     <td class="label">{{ __('safety_inspection_management.evidence_images') }}</td>
                     <td class="colon">:</td>
                     <td colspan="4" class="value">
-
                         <table class="image-grid">
                             <tr>
                                 @foreach ($evidenceimg as $attachmnt)
@@ -252,39 +216,31 @@
                                         $filepath = $attachmnt->insp_file_path ?? '';
                                         $fileFullpath = url($filepath);
                                     @endphp
-
                                     <td class="image-cell">
                                         <img src="{{ $fileFullpath }}" class="evidence-img">
                                     </td>
-
                                     @if ($loop->iteration % 3 == 0)
                                         </tr><tr>
                                     @endif
                                 @endforeach
                             </tr>
                         </table>
-
                     </td>
                 </tr>
             @endif
-
         </table>
-
         @if ($insAtarData->insp_app_status >= 2)
-
             <table class="info-table">
                 <tr>
                     <td colspan="6" class="section-header">
                         {{ __('safety_inspection_management.assign_reassign_log') }}
                     </td>
                 </tr>
-
                 <tr>
                     <td colspan="6" class="sub-header">
                         {{ __('safety_inspection_management.assign_details') }}
                     </td>
                 </tr>
-
                 @foreach ($obslogstatus as $esclog)
                     <tr>
                         <td class="label">{{ __('safety_inspection_management.assign_by') }}</td>
@@ -292,42 +248,36 @@
                         <td class="value">
                             {{ getUsername($esclog->fk_insp_supervisor_login_id) }}
                         </td>
-
                         <td class="label">{{ __('safety_inspection_management.assigned_persons_role') }}</td>
                         <td class="colon">:</td>
                         <td class="value">
                             {{ getUserRoleName($esclog->fk_insp_supervisor_login_id) }}
                         </td>
                     </tr>
-
                     <tr>
                         <td class="label">{{ __('safety_inspection_management.assigned_persons_designation') }}</td>
                         <td class="colon">:</td>
                         <td class="value">
                             {{ getDesignationname($esclog->fk_insp_supervisor_des_id) }}
                         </td>
-
                         <td class="label">{{ __('safety_inspection_management.assigned_date_time') }}</td>
                         <td class="colon">:</td>
                         <td class="value">
                             {{ Displaydatetimeformat($esclog->created_at) }}
                         </td>
                     </tr>
-
                     <tr>
                         <td class="label">{{ __('safety_inspection_management.assign_to') }}</td>
                         <td class="colon">:</td>
                         <td class="value">
                             {{ getEmployeename($esclog->fk_new_assigner_id) }}
                         </td>
-
                         <td class="label">{{ __('safety_inspection_management.target_date_for_ca') }}</td>
                         <td class="colon">:</td>
                         <td class="value">
                             {{ Displaydateformat($esclog->fk_insp_new_target_date) }}
                         </td>
                     </tr>
-
                     <tr>
                         <td class="label">{{ __('safety_inspection_management.reason_for_assign') }}</td>
                         <td class="colon">:</td>
@@ -337,13 +287,9 @@
                     </tr>
                 @endforeach
             </table>
-
         @endif
-
-
         @if ($insAtarData->insp_app_status >= 5 || $insAtarData->insp_app_status == 3)
             @if ($obscastatus->isNotEmpty())
-
                 <table class="info-table">
                     <tr>
                         <td colspan="6" class="section-header">
@@ -351,39 +297,33 @@
                         </td>
                     </tr>
                 </table>
-
                 @foreach ($obscastatus as $status)
                     <table class="info-table" style="margin-top: 8px;">
                         <tbody>
-
                             <tr>
                                 <td class="label">{{ __('safety_inspection_management.assignee_name') }}</td>
                                 <td class="colon">:</td>
                                 <td class="value">
                                     {{ getUsername($status->fk_insp_assigner_login_id) }}
                                 </td>
-
                                 <td class="label">{{ __('safety_inspection_management.assignee_role') }}</td>
                                 <td class="colon">:</td>
                                 <td class="value">
                                     {{ getUserRoleName($status->fk_insp_assigner_login_id) }}
                                 </td>
                             </tr>
-
                             <tr>
                                 <td class="label">{{ __('safety_inspection_management.assignee_designation') }}</td>
                                 <td class="colon">:</td>
                                 <td class="value">
                                     {{ getDesignationname($status->fk_insp_assigner_des_id) }}
                                 </td>
-
                                 <td class="label">{{ __('safety_inspection_management.submitted_date') }}</td>
                                 <td class="colon">:</td>
                                 <td class="value">
                                     {{ Displaydateformat($status->fk_insp_ca_datetime) }}
                                 </td>
                             </tr>
-
                             <tr>
                                 <td class="label">{{ __('safety_inspection_management.description_by_assignee') }}</td>
                                 <td class="colon">:</td>
@@ -391,16 +331,13 @@
                                     {{ $status->fk_insp_ca_desc }}
                                 </td>
                             </tr>
-
                             <tr>
                                 <td class="label">{{ __('safety_inspection_management.uploaded_images') }}</td>
                                 <td class="colon">:</td>
                                 <td colspan="4" class="value">
-
                                     @php
                                         $filteredActionImages = $actionimage->where('fk_ca_log_id', $status->ca_log_id);
                                     @endphp
-
                                     @if ($filteredActionImages->isNotEmpty())
                                         <table class="image-table">
                                             <tr>
@@ -409,11 +346,9 @@
                                                         $filePath = $actimg->insp_file_path
                                                             ? asset('storage/' . $actimg->insp_file_path)
                                                             : asset('assets/images/photo.png');
-
                                                         $extension = strtolower(pathinfo($actimg->insp_file_path, PATHINFO_EXTENSION));
                                                         $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
                                                     @endphp
-
                                                     <td class="image-cell">
                                                         @if (in_array($extension, $imageExtensions))
                                                             <img src="{{ $filePath }}" class="pdf-image">
@@ -427,18 +362,14 @@
                                     @else
                                         <span>{{ __('safety_inspection_management.no_images_uploaded') }}</span>
                                     @endif
-
                                 </td>
                             </tr>
-
                         </tbody>
                     </table>
                 @endforeach
             @endif
         @endif
-
         @if ($getObsApproval->isNotEmpty())
-
             <table class="info-table">
                 <tr>
                     <td colspan="6" class="section-header">
@@ -446,11 +377,9 @@
                     </td>
                 </tr>
             </table>
-
             @foreach ($getObsApproval as $approval)
                 <table class="info-table" style="margin-top:8px;">
                     <tbody>
-
                         <tr>
                             <td class="label">{{ __('common.status') }}</td>
                             <td class="colon">:</td>
@@ -461,28 +390,24 @@
                                     {{ __('safety_inspection_management.rejected_badge') }}
                                 @endif
                             </td>
-
                             <td class="label">{{ __('safety_inspection_management.approved_rejected_date_time') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ Displaydatetimeformat($approval->approver_report_dt) }}
                             </td>
                         </tr>
-
                         <tr>
                             <td class="label">{{ __('safety_inspection_management.approved_rejected_by') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ getUsername($approval->approver_login_id) }}
                             </td>
-
                             <td class="label">{{ __('safety_inspection_management.ca_completed_by') }}</td>
                             <td class="colon">:</td>
                             <td class="value">
                                 {{ getUsername($approval->fk_assigner_login_id) }}
                             </td>
                         </tr>
-
                         @if ($approval->approval_type_id == 2)
                             <tr>
                                 <td class="label">{{ __('safety_inspection_management.rejected_for_reason') }}</td>
@@ -492,7 +417,6 @@
                                 </td>
                             </tr>
                         @endif
-
                         @if ($approval->approval_type_id == 1)
                             <tr>
                                 <td class="label">{{ __('safety_inspection_management.approved_reason') }}</td>
@@ -502,11 +426,9 @@
                                 </td>
                             </tr>
                         @endif
-
                     </tbody>
                 </table>
             @endforeach
         @endif
-
     </div>
 @endsection

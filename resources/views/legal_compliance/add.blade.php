@@ -24,7 +24,6 @@
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
     </style>
     <div class="main-content app-content">
         <div class="container-fluid main-content">
@@ -291,7 +290,6 @@
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">
-
          $(document).on('click', '.submit-buttons', function(e) {
            e.stopImmediatePropagation();
        });
@@ -527,7 +525,6 @@
                         if (!isDraft) {
                             let fileValid = validateFieldGroup('.useeafterfix', '{{ __(\'legal.upload_is_required\') }}');
                             if (!fileValid) return false;
-
                             let fileTypeValid = validateFileTypes('input[name="useeafterfix[]"]');
                             if (!fileTypeValid) return false;
                         }
@@ -563,7 +560,6 @@
                  for (var instance in CKEDITOR.instances) {
                     CKEDITOR.instances[instance].updateElement();
                 }
-
                 $('#legaladd').validate().destroy();
                 initializeValidation(actionType === 0);
                 let isValid = $("#legaladd").valid();
@@ -629,4 +625,4 @@
             });
         });
     </script>
-@endpush            
+@endpush

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Inspection;
-
 use App\Http\Controllers\Controller;
 use App\Models\Inspection\Inspection_SubCategoryData_Model;
 use App\Models\Inspection\Inspection_SubCategory_Model;
@@ -14,13 +12,11 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Inspection_SubCategoryData extends Controller
 {
     private $inspection_category;
     private $inspection_subcategory;
     private $inspection_subcategorydata;
-
     public function __construct()
     {
         $this->inspection_category = new Inspection_Category_Model();
@@ -58,7 +54,6 @@ class Inspection_SubCategoryData extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
@@ -68,7 +63,6 @@ class Inspection_SubCategoryData extends Controller
         );
         return view('inspection_subcategorydata.list',$data);
     }
-
     public function Add()
     {
         try {
@@ -81,7 +75,6 @@ class Inspection_SubCategoryData extends Controller
             report($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -112,7 +105,6 @@ class Inspection_SubCategoryData extends Controller
             return redirect(admin_url('inspection_subcategorydata/list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -123,7 +115,6 @@ class Inspection_SubCategoryData extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function Delete_subcategorydata(Request $request)
     {
         try {
@@ -134,7 +125,6 @@ class Inspection_SubCategoryData extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -150,7 +140,6 @@ class Inspection_SubCategoryData extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -181,7 +170,6 @@ class Inspection_SubCategoryData extends Controller
             return redirect(admin_url('inspection_subcategorydata/list'));
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -223,7 +211,6 @@ class Inspection_SubCategoryData extends Controller
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -264,27 +251,21 @@ class Inspection_SubCategoryData extends Controller
             report($ex);
         }
     }
-
     public function SubDataUnique(Request $request)
     {
         if ($request->ajax()) {
-
             $subcategorydata = trim($request->subcategorydata);
             $cat = decryptId($request->category);
             $subcat = $request->subcategory;
             $data_id = $request->data_id;
-
             $query = $this->inspection_subcategorydata
                 ->whereRaw('LOWER(subcategorydata) = ?', [strtolower($subcategorydata)])
                 ->where('fk_category_id', $cat)
                 ->where('fk_subcategory_id', $subcat);
-
             if (!empty($data_id)) {
                 $query->where('id', '!=', $data_id);
             }
-
             $exists = $query->exists();
-
             return response()->json(!$exists);
         }
     }

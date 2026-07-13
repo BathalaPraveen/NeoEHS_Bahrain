@@ -24,17 +24,14 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
-
                                         <div class="position-relative">
                                             <h5 class="card-title">{{ __('safety_inspection_management.edit_sub_category') }}</h5>
                                         </div>
@@ -68,7 +65,6 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4" id="subcat-section">
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
-
                                                 <h5>
                                                     {{ __('safety_inspection_management.sub_category') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
@@ -96,7 +92,6 @@
                                                     </div>
                                                     @php $count++; @endphp
                                                 @endforeach
-
                                             </div>
                                         </div>
                                     </div>
@@ -126,26 +121,19 @@
             });
         });
         jQuery.validator.addMethod("firstcharletter", function(value, element) {
-
             return this.optional(element) || /^[A-Za-z]/.test(value);
-
         }, "{{ __('safety_inspection_management.first_char_letter') }}");
         $.validator.addMethod("uniqueSubCatInForm", function(value, element) {
-
             let currentVal = value.trim().toLowerCase();
             let isDuplicate = false;
-
             $('input[name^="subcategory["]').not(element).each(function() {
                 if ($(this).val().trim().toLowerCase() === currentVal) {
                     isDuplicate = true;
                     return false;
                 }
             });
-
             return !isDuplicate;
-
         }, "{{ __('safety_inspection_management.subcategory_duplicate') }}");
-
         $(document).ready(function() {
             $('#subcategoryadd').validate({
                 rules: {
@@ -177,7 +165,6 @@
                     form.submit();
                 }
             });
-
             $('input[name^="subcategory["]').each(function() {
                 $(this).rules("add", {
                     required: true,
@@ -212,7 +199,6 @@
                     }
                 });
             });
-
             // Add More Subcategories
             var id = $('input[name^="subcategory["]').length; // count existing ones
             $('.addMorcerti').click(function() {
@@ -231,9 +217,7 @@
                         </div>
                     </div>
                 `;
-
                 $('.subcategories').append(inputGroup);
-
                 $(`input[name="subcategory[${id}]"]`).rules("add", {
                     required: true,
                     minlength: 3,
@@ -269,11 +253,9 @@
             });
             $(document).on('click', '.delete-subcat', function(e) {
                 e.preventDefault();
-
                 var row = $(this).closest('.subcategory_row, .subcat-box');
                 var subcategoryId = row.find('input[name^="subcategory_id"]').val();
                 var totalRows = $('.subcategory_row, .subcat-box').length;
-
                 if (totalRows > 1) {
                     if (subcategoryId) {
                         // Record exists in DB → confirm delete

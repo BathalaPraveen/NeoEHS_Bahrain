@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Inspection;
-
 use App\Http\Controllers\Controller;
 use App\Models\Inspection\Inspection_SubCategory_Model;
 use App\Models\Inspection\Inspection_Category_Model;
@@ -14,7 +12,6 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Inspection_SubCategory extends Controller
 {
     private $inspection_subcategory;
@@ -56,7 +53,6 @@ class Inspection_SubCategory extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
@@ -66,7 +62,6 @@ class Inspection_SubCategory extends Controller
         );
         return view('inspection_subcategory.list',$data);
     }
-
     public function Add()
     {
         try {
@@ -79,7 +74,6 @@ class Inspection_SubCategory extends Controller
             report($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -108,7 +102,6 @@ class Inspection_SubCategory extends Controller
             return redirect(admin_url('inspection_subcategory/list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -119,7 +112,6 @@ class Inspection_SubCategory extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function Delete_subcategory(Request $request)
     {
         try {
@@ -130,7 +122,6 @@ class Inspection_SubCategory extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -146,7 +137,6 @@ class Inspection_SubCategory extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -175,7 +165,6 @@ class Inspection_SubCategory extends Controller
             return redirect(admin_url('inspection_subcategory/list'));
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -192,7 +181,7 @@ class Inspection_SubCategory extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('safety_inspection_management.pagetitle_subcategory'),  
+                'pagetitle' => __('safety_inspection_management.pagetitle_subcategory'),
             );
             $property = [
                 'tempDir' => public_path('pdf/temp/'),
@@ -216,7 +205,6 @@ class Inspection_SubCategory extends Controller
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -255,8 +243,6 @@ class Inspection_SubCategory extends Controller
             report($ex);
         }
     }
-
-
     public function getSubcategories($category_id): JsonResponse
     {
         try {
@@ -278,32 +264,23 @@ class Inspection_SubCategory extends Controller
             ], 500);
         }
     }
-
     public function SubuniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             if (!$request->category) {
                 return response()->json(true);
             }
-
             $subcategory = trim($request->subcategory);
             $category = decryptId($request->category);
-
             $id = $request->id ?? null;
-
             $query = $this->inspection_subcategory
                 ->whereRaw('LOWER(subcategory) = ?', [strtolower($subcategory)])
                 ->where('fk_category_id', $category);
-
             if ($id) {
                 $query->where('id', '!=', decryptId($id));
             }
-
             $exists = $query->exists();
-
             return response()->json(!$exists);
         }
     }
-
 }

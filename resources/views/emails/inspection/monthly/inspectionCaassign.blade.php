@@ -47,7 +47,6 @@
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['insp_assigner_id']) }}</td>
                     </tr>
-
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.reported_date_time_col') }}</b>
@@ -62,7 +61,6 @@
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getCompanyname($details['insp_comp_id']) }}</td>
                     </tr>
-
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.loc_name') }}</b>
@@ -98,7 +96,6 @@
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ $details['insp_cat_id'] }}</td>
                     </tr>
-
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.risk_rating') }}</b>
@@ -119,4 +116,3 @@
     </tr>
 </table>
 @stop
-

@@ -7,7 +7,6 @@
         background-color: #4b65fb;
         color: #ffffff;
     }
-
     .custom-add-btn:hover {
         background-color: #9ea3ea !important;
         color: #ffffff;

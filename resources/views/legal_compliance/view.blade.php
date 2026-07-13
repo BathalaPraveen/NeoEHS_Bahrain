@@ -8,36 +8,28 @@
             padding: 8px;
             text-align: center;
         }
-
         #atar_assigner_target_date:disabled,
         #fk_atar_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
-
-
-
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
-
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
-
         .btn-danger:hover,
         .btn-danger:focus {
             background-color: rgb(220, 53, 69);
@@ -242,7 +234,6 @@
                                                                                             'png',
                                                                                         ];
                                                                                     @endphp
-
                                                                                     @if (in_array($extension, $imageExtensions))
                                                                                         {{-- IMAGE PREVIEW --}}
                                                                                         <a data-fancybox="gallery"
@@ -267,7 +258,6 @@
                                                                                                 <i
                                                                                                     class="fa fa-file-o fa-3x"></i>
                                                                                             @endif
-
                                                                                             <br>
                                                                                             <a href="{{ $fileFullpath }}"
                                                                                                 target="_blank">{{ __('legal.view_file') }}</a>
@@ -572,7 +562,6 @@
                                                                     <input type="hidden" id="reporter_role_id"
                                                                         name="reporter_role_id"
                                                                         value="{{ $userrole }}">
-
                                                                     <div class="col-md-4">
                                                                         <label
                                                                             class="form-label require">{{ __('common.status') }}</label>
@@ -606,7 +595,6 @@
                                                                                     style="font-size: 12px;"></span>
                                                                             </div>
                                                                         </div>
-
                                                                         <div class="col-md-4 mt-3">
                                                                             <div class="form-group form-input">
                                                                                 <label class="form-label require">{{ __('common.employee') }}</label>
@@ -628,9 +616,9 @@
                                                                 <div class="col-md-12 mt-2">
                                                                     <div class="form-group form-input">
                                                                         <label class="form-label require">{{ __('common.remarks') }}</label>
-                                                                       <textarea id="assigner_desc" 
-                                                                            class="form-control" 
-                                                                            name="assigner_desc" 
+                                                                       <textarea id="assigner_desc"
+                                                                            class="form-control"
+                                                                            name="assigner_desc"
                                                                             rows="4" cols="4">{{ $LegalComplianceData->atar_hsse_descr ?? '' }}</textarea>
                                                                         <span
                                                                             class="text-danger other_cert_start_date_error"
@@ -658,7 +646,6 @@
                                                                     <input type="hidden" id="reporter_role_id"
                                                                         name="reporter_role_id"
                                                                         value="{{ $userrole }}">
-
                                                                     <div class="col-md-4">
                                                                         <label
                                                                             class="form-label require">{{ __('common.status') }}</label>
@@ -690,7 +677,6 @@
                                                                                     style="font-size: 12px;"></span>
                                                                             </div>
                                                                         </div>
-
                                                                         <div class="col-md-4 mt-3">
                                                                             <div class="form-group form-input">
                                                                                 <label class="form-label require">{{ __('common.employee') }}</label>
@@ -712,9 +698,9 @@
                                                                 <div class="col-md-12 mt-2">
                                                                     <div class="form-group form-input">
                                                                         <label class="form-label require">{{ __('common.remarks') }}</label>
-                                                                       <textarea id="assigner_desc" 
-                                                                            class="form-control" 
-                                                                            name="assigner_desc" 
+                                                                       <textarea id="assigner_desc"
+                                                                            class="form-control"
+                                                                            name="assigner_desc"
                                                                             rows="4" cols="4"></textarea>
                                                                         <span
                                                                             class="text-danger other_cert_start_date_error"
@@ -827,15 +813,12 @@
     <script type="text/javascript">
         getmultidept("{{encryptId($LegalComplianceData->atar_loc_id)}}");
         let status = "{{ $LegalComplianceData->atar_app_status }}";
-
-        let editEmpIds = (status != 1 && "{{ $LegalComplianceData->mul_emp }}") 
+        let editEmpIds = (status != 1 && "{{ $LegalComplianceData->mul_emp }}")
             ? "{{ $LegalComplianceData->mul_emp }}".split(',')
             : [];
-
-        let editDate = (status != 1) 
-            ? "{{ $LegalComplianceData->atar_final_tar_date_time }}" 
+        let editDate = (status != 1)
+            ? "{{ $LegalComplianceData->atar_final_tar_date_time }}"
             : "";
-
         function dateData() {
             $(".datepicker").datepicker({
                 autoclose: true,
@@ -1005,7 +988,6 @@
                 errorElement: 'span',
                 errorPlacement: function(error, element) {
                     error.addClass('invalid-feedback');
-
                     if (element.hasClass('select2')) {
                         error.insertAfter(element.next('.select2')); // ✅ FIX
                     } else {
@@ -1035,18 +1017,14 @@
                 },
             });
         });
-
         $(document).on("click", ".submit-buttons", function(e) {
-
             e.preventDefault();
-
             let btn = $(this);
             let btnName = btn.attr("name");
             let btnValue = btn.val();
             if (!$("#legalView").valid()) {
                 return;
             }
-
             Swal.fire({
                 title: "{{ __('common.are_you_sure') }}",
                 text: "{{ __('legal.do_you_want_to_submit') }}",
@@ -1057,40 +1035,30 @@
                 confirmButtonText: '{{ __('common.yes') }}',
                 cancelButtonText: '{{ __('common.no') }}'
             }).then((result) => {
-
                 if (result.isConfirmed) {
-
                     $("<input>")
                         .attr("type", "hidden")
                         .attr("name", btnName)
                         .val(btnValue)
                         .appendTo("#legalView");
-
                     $("#legalView")[0].submit();
                 }
             });
         });
         $('#department').on('change', function() {
-            var selected = $(this).val(); 
-
+            var selected = $(this).val();
             if (selected && selected.includes('all')) {
-
                 var allValues = [];
-
                 $('#department option').each(function() {
                     if ($(this).val() !== 'all') {
                         allValues.push($(this).val());
                     }
                 });
-
                 $('#department').val(allValues).trigger('change');
             }
-
             var filtered = selected ? selected.filter(v => v !== 'all') : [];
-
             getEmployee(filtered);
         });
-
         function getmultidept(cont_unit) {
             if (cont_unit) {
                 $.ajax({
@@ -1100,7 +1068,6 @@
                     success: function(data) {
                         var selectedDepartments = (status != 1) ? @json($selectedDepartment) : [];
                         console.log('Preselected Departments:', selectedDepartments);
-
                         var $department = $('#department').empty();
                         $.each(data, function(index, dept) {
                             var isSelected = selectedDepartments.includes(dept
@@ -1110,7 +1077,6 @@
                                 text: dept.name,
                                 selected: isSelected
                             }));
-                            
                         });
                         $department.append($('<option>', {
                             value: 'all',
@@ -1127,7 +1093,6 @@
                     .trigger('change');
             }
         }
-        
         function getEmployee(deptIds) {
             $.ajax({
                 type: 'GET',
@@ -1137,14 +1102,11 @@
                     _token: '{{ csrf_token() }}'
                 },
                 success: function(response) {
-
                     var selectedEmployees = (status != 1) ? editEmpIds : [];
                     var $employeeSelect = $('#employee');
                     $employeeSelect.empty();
                     $.each(response.result, function(index, employee) {
-
                         var isSelected = selectedEmployees.includes(employee.user_id.toString());
-
                         $employeeSelect.append($('<option>', {
                             value: employee.user_id,
                             text: employee.emp_name,
@@ -1155,20 +1117,17 @@
                         value: 'all',
                         text: '{{ __('legal.select_all') }}'
                     }));
-
                     $employeeSelect.trigger('change.select2'); // 🔥 important
                 }
             });
         }
         $(document).ready(function() {
-
             if (editDate) {
                 let d = new Date(editDate);
                 let formatted =
                     ("0" + d.getDate()).slice(-2) + "-" +
                     ("0" + (d.getMonth() + 1)).slice(-2) + "-" +
                     d.getFullYear();
-
                 $('.datepicker').val(formatted);
             } else {
                 $('.datepicker').val('');
@@ -1176,17 +1135,13 @@
         });
         $('#employee').on('change', function() {
             var selected = $(this).val();
-
             if (selected && selected.includes('all')) {
-
                 var allValues = [];
-
                 $('#employee option').each(function() {
                     if ($(this).val() !== 'all') {
                         allValues.push($(this).val());
                     }
                 });
-
                 $('#employee').val(allValues).trigger('change.select2');
             }
         });

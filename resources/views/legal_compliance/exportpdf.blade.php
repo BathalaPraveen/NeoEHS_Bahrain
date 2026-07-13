@@ -49,10 +49,8 @@
                             {{ Displaydatetimeformat($value->atar_report_datetime)}}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-
                             {{ strip_tags($value->status_text) }}
                         </td>
-
                     </tr>
                     @php
                         $i++;
@@ -63,7 +61,3 @@
         <br>
     </div>
 @stop
-
-
-
-
