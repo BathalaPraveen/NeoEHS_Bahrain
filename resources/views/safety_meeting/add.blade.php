@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Safety Meeting')
+@section('title', __('safety_meeting.safety_meeting'))
 @section('pageurl', admin_url('meeting/list'))
 @section('content')
     <style>
@@ -37,9 +37,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety Meeting</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">Safety Meeting List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Meeting</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.add_meeting') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -55,7 +55,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Meeting</h5>
+                                            <h5 class="card-title">{{ __('safety_meeting.add_meeting') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('meeting/list') }}"></x-button-back>
@@ -69,11 +69,11 @@
                                     @csrf
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
-                                            <h5>Basic Details</h5>
+                                            <h5>{{ __('common.basic_detail') }}</h5>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Reporter Name</label>
+                                                <label class="form-label">{{ __('safety_meeting.reporter_name') }}</label>
                                                 <input type="text" readonly name="report_name" id='report_name'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
@@ -82,7 +82,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Designation</label>
+                                                <label class="form-label">{{ __('common.des_name') }}</label>
                                                 <input type="text" readonly name="DES_NAME" id='DES_NAME'
                                                     class="form-control" value="{{ $Designation }}">
                                                 <input type="hidden" id="designation_id" name="designation_id"
@@ -91,7 +91,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Created Date and Time</label>
+                                                <label class="form-label">{{ __('safety_meeting.created_date_time') }}</label>
                                                 <input type="text" readonly name="reported_date" id='reported_date'
                                                     class="form-control"
                                                     value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -100,7 +100,7 @@
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
-                                            <h5>Operating Management Details</h5>
+                                            <h5>{{ __('safety_meeting.operating_management_details') }}</h5>
                                         </div>
                                         <div class="col-md-4">
                                                         <div class="form-group form-input">
@@ -161,19 +161,19 @@
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
-                                            <h5>Meeting Details</h5>
+                                            <h5>{{ __('safety_meeting.meeting_details') }}</h5>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Title of the Meeting</label>
+                                                            <label class="form-label require">{{ __('safety_meeting.meeting_title') }}</label>
                                                             <input type="text" name="meeting_title" id='meeting_title'
-                                                                class="form-control" placeholder="Enter Title of Meeting">
+                                                                class="form-control" placeholder="{{ __('safety_meeting.meeting_title_placeholder') }}">
                                                         </div>
                                                     </div>
 
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Start Date</label>
+                                                            <label class="form-label require">{{ __('common.start_date') }}</label>
                                                             <input type="date" name="start_date"
                                                                 class="form-control start_date">
                                                         </div>
@@ -181,7 +181,7 @@
 
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">End Date</label>
+                                                            <label class="form-label require">{{ __('common.end_date') }}</label>
                                                             <input type="date" name="end_date"
                                                                 class="form-control end_date">
                                                         </div>
@@ -189,7 +189,7 @@
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input clockpicker"
                                                             data-autoclose="true">
-                                                            <label class="form-label require">Start Time</label>
+                                                            <label class="form-label require">{{ __('safety_meeting.start_time') }}</label>
                                                             <input type="text" name="start_time" id="start_time"
                                                                 class="form-control">
                                                         </div>
@@ -197,7 +197,7 @@
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input clockpicker"
                                                             data-autoclose="true">
-                                                            <label class="form-label require">End Time</label>
+                                                            <label class="form-label require">{{ __('safety_meeting.end_time') }}</label>
                                                             <input type="text" name="end_time" id="end_time"
                                                                 class="form-control ">
                                                         </div>
@@ -205,14 +205,14 @@
 
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Meeting Agenda</label>
+                                                            <label class="form-label require">{{ __('safety_meeting.meeting_agenda') }}</label>
                                                             <textarea name="meet_agenda" id="meet_agenda"></textarea>
                                                         </div>
                                                     </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
-                                            <h5>Employee Details</h5>
+                                            <h5>{{ __('safety_meeting.employee_details') }}</h5>
                                         </div>
                                         <div class="col-md-4">
                                                         <div class="form-group form-input">
@@ -231,7 +231,7 @@
 
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Employee</label>
+                                                            <label class="form-label require">{{ __('safety_meeting.employee') }}</label>
                                                             <select name="employee[]" id="employee"
                                                                 class="form-control select2" multiple
                                                                 style="width: 100%">
@@ -278,7 +278,7 @@
         });
         $('.clockpicker').clockpicker({
             autoclose: true,
-            donetext: 'Done',
+            donetext: '{{ __('safety_meeting.done') }}',
             afterDone: function() {
                 $('#meetingAdd').validate().element('#start_time');
                 $('#meetingAdd').validate().element('#end_time');
@@ -331,25 +331,25 @@
                 var end = new
                 Date(endDate + "T" + endTime24 + ":00");
                 return end.getTime() > start.getTime();
-            }, "End Date/Time must be greater than Start Date/Time");
+            }, "{{ __('safety_meeting.greater_end_time') }}");
 
             $.validator.addMethod("ckrequired", function(value, element) {
                 let data = CKEDITOR.instances['meet_agenda'].getData();
                 let text = $('<div>').html(data).text().trim();
                 return text.length > 0;
-            }, "Meeting Agenda is required");
+            }, "{{ __('safety_meeting.meeting_agenda_required') }}");
 
             $.validator.addMethod("ckminlength", function(value, element, param) {
                 let data = CKEDITOR.instances['meet_agenda'].getData();
                 let text = $('<div>').html(data).text().trim();
                 return text.length >= param;
-            }, "Minimum 5 characters required");
+            }, "{{ __('safety_meeting.meeting_agenda_min') }}");
 
             $.validator.addMethod("ckmaxlength", function(value, element, param) {
                 let data = CKEDITOR.instances['meet_agenda'].getData();
                 let text = $('<div>').html(data).text().trim();
                 return text.length <= param;
-            }, "Maximum 600 characters allowed");
+            }, "{{ __('safety_meeting.meeting_agenda_max') }}");
             $('#meetingAdd').validate({
                 ignore: [],
                 rules: {
@@ -408,43 +408,43 @@
                 },
                 messages: {
                     cont_company: {
-                        required: "Company is required"
+                        required: "{{ __('safety_meeting.company_required') }}"
                     },
                     cont_unit: {
-                        required: "Unit is required"
+                        required: "{{ __('safety_meeting.unit_required') }}"
                     },
                     cont_location: {
-                        required: "Location is required"
+                        required: "{{ __('safety_meeting.location_required') }}"
                     },
                     cont_dept: {
-                        required: "Department is required"
+                        required: "{{ __('safety_meeting.department_required') }}"
                     },
                     meeting_title: {
-                        required: "Title of the Meeting is required",
-                        minlength: "Minimum 3 characters required",
+                        required: "{{ __('safety_meeting.meeting_title_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
                     },
                     start_date: {
-                        required: "Start date is required"
+                        required: "{{ __('safety_meeting.start_date_required') }}"
                     },
                     end_date: {
-                        required: "End date is required"
+                        required: "{{ __('safety_meeting.end_date_required') }}"
                     },
                     start_time: {
-                        required: "Start time is required",
+                        required: "{{ __('safety_meeting.start_time_required') }}",
                     },
                     end_time: {
-                        required: "End time is required"
+                        required: "{{ __('safety_meeting.end_time_required') }}"
                     },
                     "employee[]": {
-                        required: "Employee is required"
+                        required: "{{ __('safety_meeting.employee_required') }}"
                     },
                     "department[]": {
-                        required: "Department is required"
+                        required: "{{ __('safety_meeting.department_required') }}"
                     },
                     meet_agenda: {
-                        ckrequired: "Meeting Agenda is required",
-                        ckminlength: "Minimum 5 characters required",
-                        ckmaxlength: "Maximum 600 characters allowed"
+                        ckrequired: "{{ __('safety_meeting.meeting_agenda_required') }}",
+                        ckminlength: "{{ __('safety_meeting.meeting_agenda_min') }}",
+                        ckmaxlength: "{{ __('safety_meeting.meeting_agenda_max') }}"
                     }
                 },
                 errorElement: 'span',
@@ -489,7 +489,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_location').empty().append(
-                                '<option value="">Select Location</option>');
+                                '<option value="">{{ __('common.select_loc') }}</option>');
                             $.each(data, function(key, value) {
                                 $('#cont_location').append('<option value="' + value
                                     .id + '">' + value
@@ -498,11 +498,11 @@
                             $('#cont_location').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('Error fetching locations. Please try again.');
+                            alert('{{ __('safety_meeting.er_fet_loc') }}');
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                     $('#cont_location').trigger('change.');
                 }
             });
@@ -515,7 +515,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_unit').empty().append(
-                                '<option value="">Select Unit</option>');
+                                '<option value="">{{ __('common.select_unit') }}</option>');
                             $.each(data, function(key, value) {
                                 $('#cont_unit').append('<option value="' + value.id +
                                     '">' + value
@@ -524,11 +524,11 @@
                             $('#cont_unit').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('Error fetching unit. Please try again.');
+                            alert('{{ __('safety_meeting.er_fet_unit') }}');
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                     $('#cont_unit').trigger('change.');
                 }
             });
@@ -541,7 +541,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_dept').empty().append(
-                                '<option value="">Select Department</option>');
+                                '<option value="">{{ __('common.select_dept') }}</option>');
                             $.each(data, function(key, value) {
                                 $('#cont_dept').append('<option value="' + value.id +
                                     '">' +
@@ -551,15 +551,15 @@
                             $('#cont_dept').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('Error fetching Department. Please try again.');
+                            alert('{{ __('safety_meeting.er_fet_dep') }}');
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     $('#cont_dept').trigger('change.');
                 }
                 getmultidept(departmentId);
-                $('#employee').empty().append('<option value="">Select Employee</option>');
+                $('#employee').empty().append('<option value="">{{ __('common.select_emp') }}</option>');
             });
             $('#department').on('change', function() {
                 var selected = $(this).val();
@@ -591,7 +591,7 @@
                         }
                     });
                 } else {
-                    $('#department').empty().append('<option value="">Select Department</option>');
+                    $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                     selectedDeptIds = [];
                     getEmployee([]);
                 }
@@ -618,7 +618,7 @@
                         });
                     },
                     error: function() {
-                        console.log("Error fetching employee list");
+                        console.log('{{ __('safety_meeting.er_fet_emp') }}');
                     }
                 });
             }

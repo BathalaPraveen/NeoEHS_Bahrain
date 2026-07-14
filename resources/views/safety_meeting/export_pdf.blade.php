@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Safety Meeting Details PDF')
+@section('title', __('safety_meeting.meeting_details_pdf'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">
@@ -27,19 +27,19 @@
                             $currentDateandTime >= $TRA_TH_START_DATE_TIME &&
                             $currentDateandTime <= $TRA_TH_END_DATE_TIME
                         ) {
-                            $titileStat1 = 'In Progress';
+                            $titileStat1 = __('safety_meeting.status_in_progress');
                         } elseif ($TRA_TH_START_DATE_TIME > $currentDateandTime) {
-                            $titileStat1 = 'Scheduled';
+                            $titileStat1 = __('safety_meeting.status_scheduled');
                         } elseif ($TRA_TH_END_DATE_TIME < $currentDateandTime && $attendance_status === null) {
-                            $titileStat1 = 'Over Due';
+                            $titileStat1 = __('safety_meeting.status_overdue');
                         } elseif (
                             $TRA_TH_START_DATE_TIME < $currentDateandTime &&
                             $TRA_TH_END_DATE_TIME < $currentDateandTime &&
                             $attendance_status !== null
                         ) {
-                            $titileStat1 = 'Completed';
+                            $titileStat1 = __('safety_meeting.status_completed');
                         } else {
-                            $titileStat1 = 'Unknown';
+                            $titileStat1 = __('safety_meeting.status_unknown');
                     } @endphp <tr>
                         <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                             {{ $i }}
