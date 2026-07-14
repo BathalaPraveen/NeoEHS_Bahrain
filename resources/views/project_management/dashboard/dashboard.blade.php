@@ -344,10 +344,10 @@
                             initialView: 'dayGridMonth',
                             direction: getCalendarDirection(),
                             locale: getCalendarLocale(),
-                            height: 'auto',          // 👈 KEY
-                            expandRows: true,        // fill available space
-                            contentHeight: 'auto',   // no internal scroll
-                            aspectRatio: 1.8,        // optional: controls height/width ratio
+                            height: 'auto',         
+                            expandRows: true,        
+                            contentHeight: 'auto',   
+                            aspectRatio: 1.8,        
                             headerToolbar: window.isRtl ? {
                                     left: '',
                                     center: 'title',

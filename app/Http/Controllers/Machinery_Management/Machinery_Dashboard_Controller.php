@@ -48,14 +48,14 @@ class Machinery_Dashboard_Controller extends Controller
                 $masterLink = [
                     [
                         'link' => 'machinary/machine',
-                        'name' => 'machine',
+                        'name' => __('machinery.machine'),
                         'count' => gettotalCount('machine'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'machinary/schedule',
-                        'name' => 'schedule',
+                        'name' => __('machinery.schedule'),
                         'count' => gettotalCount('schedule'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -91,7 +91,7 @@ class Machinery_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
     public function AuditPlanMonth(Request $request)
@@ -117,7 +117,7 @@ class Machinery_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Machine',
+                        'name' => __('machinery.machine'),
                         'data' => $data
                     ]
                 ],
@@ -126,7 +126,7 @@ class Machinery_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
     public function AuditPlantStatusCount(Request $request)
@@ -147,7 +147,7 @@ class Machinery_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
     public function ScheduleMonthCount(Request $request)
@@ -174,7 +174,7 @@ class Machinery_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Schedule',
+                        'name' => __('machinery.schedule'),
                         'data' => $data
                     ]
                 ],
@@ -182,7 +182,7 @@ class Machinery_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $e) {
             report($e);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
     public function ScheduleStatus(Request $request)
@@ -206,7 +206,7 @@ class Machinery_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('common.something_went_wrong')
             ], 500);
         }
     }
@@ -232,7 +232,7 @@ class Machinery_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Audit ATAR',
+                        'name' => __('audit.audit_atar'),
                         'data' => $data
                     ]
                 ],
@@ -241,7 +241,7 @@ class Machinery_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
 public function AtarStatusCount(Request $request)
@@ -262,7 +262,7 @@ public function AtarStatusCount(Request $request)
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
 }

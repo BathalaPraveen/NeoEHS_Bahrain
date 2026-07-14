@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Schedule Details')
+@section('title', __('machinery.view_schedule_details'))
 @section('pageurl', admin_url('machinary/schedule'))
 @push('style')
     <style>
@@ -57,10 +57,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Machinery Management</li>
+                            <li class="breadcrumb-item">{{ __('machinery.machinery_management') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('machinary/schedule') }}"
-                                    class="">Schedule </a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Schedule View</li>
+                                    class="">{{ __('machinery.schedule_text') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.schedule_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -74,7 +74,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Schedule Details</h5>
+                                            <h5 class="card-title">{{ __('machinery.view_schedule_details') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('machinary/schedule') }}"></x-button-back>
@@ -88,7 +88,7 @@
                                             <div class="col-12">
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <b>Schedule Details</b>
+                                                        <b>{{ __('machinery.schedule_details') }}</b>
                                                     </div>
                                                     {{-- @dd( $listScheduledata); --}}
                                                     <div class="card-body p-0">
@@ -97,14 +97,14 @@
                                                                 <tbody>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Schedule ID</b>
+                                                                            <b>{{ __('machinery.schedule_id') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listScheduledata->schedule_un_id }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Machine Name</b>
+                                                                            <b>{{ __('machinery.machine_name') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
@@ -113,14 +113,14 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Maintenance Type</b>
+                                                                            <b>{{ __('machinery.maintenance_type') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ getMachinetype($listScheduledata->maintenance_type) ?: '-' }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Maintenance Date</b>
+                                                                            <b>{{ __('machinery.maintenance_date') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
@@ -128,13 +128,13 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Engineer Name </b>
+                                                                            <b>{{ __('machinery.engineer_name') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ getUsername($listScheduledata->engineer_name) ?: '-' }}
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Alert Before</b>
+                                                                            <b>{{ __('machinery.alert_before') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
@@ -142,13 +142,13 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Alert Before Type</b>
+                                                                            <b>{{ __('machinery.alert_before_type') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $warrantyTypes[$listScheduledata->alert_before_type] ?? '-' }}
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Alert Interval</b>
+                                                                            <b>{{ __('machinery.alert_interval') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
@@ -156,13 +156,13 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Alert Interval Type</b>
+                                                                            <b>{{ __('machinery.alert_interval_type') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                            {{ $warrantyTypes[$listScheduledata->alert_interval_type] ?? '-' }}
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Alert Format</b>
+                                                                            <b>{{ __('machinery.alert_format') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
@@ -171,7 +171,7 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Description</b>
+                                                                            <b>{{ __('common.description') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;"
@@ -206,7 +206,7 @@
                                                 @if ($ApprovalLogData->count() > 0)
                                                     <div class="card p-3">
                                                         <div class="container-bg p-9">
-                                                            <b>Approve Details</b>
+                                                            <b>{{ __('common.app_doc') }}</b>
                                                         </div>
                                                         <div class="card-body p-0 ">
                                                             @foreach ($ApprovalLogData as $approvdata)
@@ -216,21 +216,21 @@
                                                                         <tbody>
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Status</b>
+                                                                                    <b>{{ __('common.status') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
                                                                                 <td style="width: 25%; text-align: left;">
                                                                                     @if ($approvdata->approval_type_id == 1)
                                                                                         <span
-                                                                                            class="badge bg-success">Approved</span>
+                                                                                            class="badge bg-success">{{ __('common.approved') }}</span>
                                                                                     @else
                                                                                         <span
-                                                                                            class="badge bg-danger">Rejected</span>
+                                                                                            class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                     @endif
                                                                                 </td>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Approved/Rejected Date & Time</b>
+                                                                                    <b>{{ __('common.app_rej_DT') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -240,7 +240,7 @@
                                                                             </tr>
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Approved/Rejected By</b>
+                                                                                    <b>{{ __('common.app_rej_by') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -248,7 +248,7 @@
                                                                                     {{ getUsername($approvdata->fk_uh_login_id) ?? '-' }}
                                                                                 </td>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Approver Designation</b>
+                                                                                    <b>{{ __('machinery.approver_designation') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -260,7 +260,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Rejected for Reason</b>
+                                                                                        <b>{{ __('common.rej_for_res') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -276,7 +276,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved Reason</b>
+                                                                                        <b>{{ __('common.app_res') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -311,7 +311,7 @@
                                                         @if (!empty($ScheduleReportdata) && in_array($listScheduledata->opertional_status, [3, 4, 5, 6]))
                                                             <div class="card p-3">
                                                                 <div class="container-bg p-9">
-                                                                    <b>Spare Parts Details</b>
+                                                                    <b>{{ __('machinery.spare_parts_details') }}</b>
                                                                 </div>
                                                                 <div class="card-body p-0">
                                                                     <div class="table-responsive table-bordered">
@@ -321,7 +321,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Spare Part</b>
+                                                                                        <b>{{ __('machinery.spare_part') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -332,7 +332,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Status</b>
+                                                                                        <b>{{ __('common.status') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -345,7 +345,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Engineer Name </b>
+                                                                                        <b>{{ __('machinery.engineer_name') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -357,7 +357,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Description</b>
+                                                                                        <b>{{ __('common.description') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -378,13 +378,12 @@
 
                                                                 <div class="card p-3">
                                                                     <div class="container-bg p-9">
-                                                                        <b>Spare Parts Details</b>
+                                                                        <b>{{ __('machinery.spare_parts_details') }}</b>
                                                                     </div>
                                                                     <div class="row">
                                                                         <div class="col-md-4 mt-2">
                                                                             <div class="form-group form-input ">
-                                                                                <label class="form-label require">Spare
-                                                                                    Part</label>
+                                                                                <label class="form-label require">{{ __('machinery.spare_part') }}</label>
                                                                                 @php
                                                                                     $selectedSpares = [];
                                                                                     if (
@@ -415,18 +414,17 @@
                                                                         <div class="col-md-4 mt-2">
                                                                             <div class="form-group form-input">
                                                                                 <label
-                                                                                    class="form-label require">Status</label>
+                                                                                    class="form-label require">{{ __('common.status') }}</label>
                                                                                 <select name="status" id="status"
                                                                                     class="form-control select2">
-                                                                                    <option value="">Select
-                                                                                    </option>
+                                                                                    <option value="">{{ __('common.select') }}</option>
                                                                                     <option value="2"
                                                                                         {{ isset($listScheduledata) && $listScheduledata->opertional_status == 2 ? 'selected' : '' }}>
-                                                                                        In Progress
+                                                                                        {{ __('common.in_progress') }}
                                                                                     </option>
                                                                                     <option value="3"
                                                                                         {{ isset($listScheduledata) && $listScheduledata->opertional_status == 3 ? 'selected' : '' }}>
-                                                                                        Completed
+                                                                                        {{ __('common.completed') }}
                                                                                     </option>
                                                                                 </select>
                                                                                 <span
@@ -435,7 +433,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-12 form-input mt-2">
-                                                                            <label class="form-label">Description</label>
+                                                                            <label class="form-label">{{ __('common.description') }}</label>
                                                                             <textarea name="schedule_desc" id="schedule_desc" ckedit="ckeditor">{!! $ScheduleReportdata->description ?? '' !!}</textarea>
                                                                         </div>
                                                                     </div>
@@ -451,13 +449,13 @@
                                                         $listScheduledata->opertional_status == 3)
                                                     <div class="card p-3">
                                                         <div class="container-bg p-9">
-                                                            <b> Approve Details</b>
+                                                            <b> {{ __('common.app_doc') }}</b>
                                                         </div>
                                                         <div class="card-body">
                                                             <div class="row">
                                                                 <div class="col-md-4">
                                                                     <div class="form-group form-input">
-                                                                        <label class="form-label">Name</label>
+                                                                        <label class="form-label">{{ __('common.name') }}</label>
                                                                         <input type="text" readonly name="so_name"
                                                                             id='so_name' class="form-control"
                                                                             value="{{ getUsername($user_id) }}">
@@ -465,7 +463,7 @@
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <div class="form-group form-input">
-                                                                        <label class="form-label">Designation</label>
+                                                                        <label class="form-label">{{ __('common.designation') }}</label>
                                                                         <input type="text" readonly name="desg_name"
                                                                             id='desg_name' class="form-control"
                                                                             value="{{ getDesignationname($user->designation_id) }}">
@@ -477,8 +475,7 @@
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <div class="form-group form-input">
-                                                                        <label class="form-label">Date and
-                                                                            Time</label>
+                                                                        <label class="form-label">{{ __('common.date_and_time') }}</label>
                                                                         <input type="text" id="planthd_so_datetime"
                                                                             name="planthd_so_datetime"
                                                                             value="{{ Displaydatetimeformat(now()) }}"
@@ -490,7 +487,7 @@
                                                                 </div>
                                                                 <div class="col-md-12 mt-2">
                                                                     <div class="form-group form-input">
-                                                                        <label class="form-label require">Reason</label>
+                                                                        <label class="form-label require">{{ __('common.reason') }}</label>
                                                                         <textarea id="approve_des" class="form-control" name='approve_des' rows="4" cols="4"></textarea>
                                                                         <span class="text-danger approve_des"
                                                                             style="font-size: 12px;"></span>
@@ -501,9 +498,9 @@
                                                         <div class="form-group m-t-10" style="text-align: center;">
                                                             <div class="col-sm-offset-2 col-sm-12 submit-button">
                                                                 <input type="submit" class="btn btn-success submit-buttons"
-                                                                    name="approve" value="Approve" />
+                                                                    name="approve" value="{{ __('common.approve') }}" />
                                                                 <input type="submit" class="btn btn-danger submit-buttons"
-                                                                    name="reject" value="Reject" />
+                                                                    name="reject" value="{{ __('common.reject') }}" />
                                                             </div>
                                                         </div>
                                                     </div>
@@ -569,16 +566,16 @@
                 },
                 messages: {
                    "spare_part[]": {
-                        required: "Spare Part is required",
-                        minlength: "Select at least one Spare Part"
+                        required: "{{ __('machinery.spare_part_required_js') }}",
+                        minlength: "{{ __('machinery.select_at_least_one_spare_part_js') }}"
                     },
                     status: {
-                        required: "Status is required",
+                        required: "{{ __('machinery.status_required_js') }}",
                     },
                     approve_des: {
-                        required: "Reason is required",
-                        minlength: "Reason must be at least 3 characters",
-                        maxlength: "Reason must not exceed 255 characters"
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('machinery.reason_min_length_js') }}",
+                        maxlength: "{{ __('machinery.reason_max_length_js') }}"
                     },
                 },
                 errorElement: 'span',

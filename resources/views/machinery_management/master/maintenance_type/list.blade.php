@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Maintenance Type')
+@section('title', __('machinery.maintenance_type'))
 @section('pageurl', admin_url('machinary/maintenance_type'))
 @section('content')
     <style>
@@ -23,8 +23,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Maintenance Type</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.maintenance_type') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,7 +37,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Maintenance Type</h5>
+                                        <h5 class="card-title">{{ __('machinery.maintenance_type') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
@@ -54,7 +54,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Maintenance Type</th>
+                                            <th>{{ __('machinery.maintenance_type') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -73,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Maintenance Type</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('machinery.add_maintenance_type') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -81,9 +81,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Maintenance Type</label>
+                                <label class="form-label require">{{ __('machinery.maintenance_type') }}</label>
                                 <input type="text" name="maintenance_type" id="maintenance_type" class="form-control"
-                                    placeholder="Enter The Maintenance Type">
+                                    placeholder="{{ __('machinery.enter_maintenance_type') }}">
                             </div>
 
                         </div>
@@ -100,7 +100,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Maintenance Type</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('machinery.edit_maintenance_type') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -108,7 +108,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Maintenance Type</label>
+                            <label class="form-label require">{{ __('machinery.maintenance_type') }}</label>
                             <input type="text" name="edit_maintenance_type" id="edit_maintenance_type" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -296,18 +296,18 @@
                     },
                     messages: {
                         maintenance_type: {
-                            required: "Maintenance Type  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Maintenance Type already exists"
+                            required: "{{ __('machinery.maintenance_type_required_js') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('machinery.maintenance_type_exists') }}"
                         },
                         edit_maintenance_type: {
-                            required: "Maintenance Type  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Maintenance Type already exists"
+                            required: "{{ __('machinery.maintenance_type_required_js') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('machinery.maintenance_type_exists') }}"
                         },
 
 
@@ -345,11 +345,11 @@
                         $("#edit_maintenance_type").val(response.data.maintenance_type);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.er_fet_data') }}");
                 }
             });
         });

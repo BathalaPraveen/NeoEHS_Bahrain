@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Supplier')
+@section('title', __('machinery.supplier'))
 @section('pageurl', admin_url('machinary/supplier'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Supplier</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.supplier') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -70,12 +70,12 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Supplier List</h5>
+                                        <h5 class="card-title">{{ __('machinery.supplier_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <x-button-add dataId="" class="add btn btn-primary"
-                                                href="{{ admin_url('machinary/supplier/add') }}">Add Supplier</x-button-add>
+                                                href="{{ admin_url('machinary/supplier/add') }}">{{ __('machinery.add_supplier') }}</x-button-add>
                                         @endif
                                     </div>
                                 </div>
@@ -89,10 +89,10 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>Supplier ID</th>
-                                                    <th>Supplier Company Name</th>
-                                                    <th>Contact Person</th>
-                                                    <th>Email ID</th>
+                                                    <th>{{ __('machinery.supplier_id') }}</th>
+                                                    <th>{{ __('machinery.supplier_company_name') }}</th>
+                                                    <th>{{ __('machinery.contact_person') }}</th>
+                                                    <th>{{ __('machinery.email_id') }}</th>
                                                     <th>{{ __('common.created_date') }}</th>
                                                     <th>{{ __('common.action') }}</th>
                                                 </tr>
