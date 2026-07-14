@@ -1,40 +1,39 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Type of Legal Compliance PDF')
+@section('title', __('legal.type_of_legal_compliance_pdf_title'))
 @section('pdf')
-    <div style="width:100%;">
-        <table class="table" style="width:100%;border: 0.5px solid;">
-            <thead>
-                <tr style="background-color: #f2f2f2;">
-                    @foreach ($header as $key => $value)
-                        <td style='padding: 7px;border: 0.5px solid;font-weight:bold;text-align:center;'>
-                            {{ $value }}
-                        </td>
-                    @endforeach
-                </tr>
-            </thead>
-            <tbody>
-                @php
-                    $i = 1;
-                @endphp
-                @foreach ($content as $key => $value)
-                     <tr>
-                        <td style='padding: 7px;border: 0.5px solid;text-align:center'>
-                            {{ $i }}
-                        </td>
-
-                        <td style='padding: 7px;border: 0.5px solid'>
-                            {{ $value->haz_type_name }}
-                        </td>
-                        <td style='padding: 7px;border: 0.5px solid'>
-                            {{ Displaydateformat($value->created_at) }}
-                        </td>
-                    </tr>
-                    @php
-                        $i++;
-                    @endphp
+<div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+    <table class="table" style="width:100%;border: 0.5px solid;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                @foreach ($header as $key => $value)
+                <td style='padding: 7px;border: 0.5px solid;font-weight:bold;text-align:center;'>
+                    {{ $value }}
+                </td>
                 @endforeach
-            </tbody>
-        </table>
-        <br>
-    </div>
+            </tr>
+        </thead>
+        <tbody>
+            @php
+            $i = 1;
+            @endphp
+            @foreach ($content as $key => $value)
+            <tr>
+                <td style='padding: 7px;border: 0.5px solid;text-align:center'>
+                    {{ $i }}
+                </td>
+                <td style='padding: 7px;border: 0.5px solid'>
+                    {{ $value->haz_type_name }}
+                </td>
+                <td style='padding: 7px;border: 0.5px solid'>
+                    {{ Displaydateformat($value->created_at) }}
+                </td>
+            </tr>
+            @php
+            $i++;
+            @endphp
+            @endforeach
+        </tbody>
+    </table>
+    <br>
+</div>
 @stop

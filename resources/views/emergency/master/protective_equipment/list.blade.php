@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Protective Equipment')
+@section('title', __('emergency.pro_equ'))
 @section('pageurl', admin_url('emergency/protective_equipment'))
 @section('content')
     <style>
@@ -31,9 +31,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Emergency Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Protective Equipment</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.pro_equ') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -46,7 +46,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Protective Equipment List</h5>
+                                        <h5 class="card-title">{{ __('emergency.pro_equlist') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
@@ -63,8 +63,8 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Disaster Type</th>
-                                            <th>Equipment</th>
+                                            <th>{{ __('emergency.disater_typ') }}</th>
+                                            <th>{{ __('emergency.equ_typ') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -83,7 +83,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Protective Equipment</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('emergency.add_pro_equ') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -93,12 +93,12 @@
 
                         <div class="mb-3">
                             <div class="form-group form-input">
-                                <label class="form-label require">Disaster Type</label>
+                                <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
 
                                 <select name="typ_disaster_id" id="typ_disaster_id" class="form-control select2"
                                     style="width:100%">
 
-                                    <option value="">Select Disaster Type</option>
+                                    <option value="">{{ __('emergency.select_disast_typ') }}</option>
 
                                     @foreach ($typ_disaster as $dis)
                                         <option value="{{ encryptId($dis->id) }}">
@@ -111,7 +111,7 @@
 
                         <div class="mb-3">
                             <div class="form-group form-input">
-                                <label class="form-label require">Equipment Type</label>
+                                <label class="form-label require">{{ __('emergency.equ_typ') }}</label>
                                 <select name="equipment_type_id[]" id="equipment_type_id"
                                     class="form-control select2"
                                     multiple
@@ -148,12 +148,12 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-3">
-                            <label class="form-label require">Disaster Type</label>
+                            <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
 
                             <select name="edit_typ_disaster_id" id="edit_typ_disaster_id" class="form-control select2"
                                 style="width:100%">
 
-                                <option value="">Select Disaster Type</option>
+                                <option value="">{{ __('emergency.select_disast_typ') }}</option>
 
                                 @foreach ($typ_disaster as $dis)
                                     <option value="{{ encryptId($dis->id) }}">
@@ -164,7 +164,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label require">Equipment Type</label>
+                            <label class="form-label require">{{ __('emergency.equ_typ') }}</label>
 
                             <select name="edit_equipment_type_id[]"
                                 id="edit_equipment_type_id"
@@ -172,7 +172,7 @@
                                 multiple
                                 style="width:100%">
 
-                                <option value="">Select Equipment Type</option>
+                                <option value="">{{ __('emergency.select_equ_typ') }}</option>
 
                                 @foreach ($equipment_type as $equ)
                                     <option value="{{ encryptId($equ->id) }}">
@@ -321,7 +321,6 @@
 
         });
         $(document).ready(function() {
-
             $("#protective_equipment_form").validate({
                 rules: {
                     typ_disaster_id: {
@@ -334,10 +333,10 @@
 
                 messages: {
                     typ_disaster_id: {
-                        required: "Disaster Type is required"
+                        required: "{{ __('emergency.dis_typ_req') }}",
                     },
                     'equipment_type_id[]': {
-                        required: "Equipment Type is required",
+                        required:"{{ __('emergency.equ_typ_req') }}"
                     }
                 },
 
@@ -381,11 +380,11 @@
                 messages: {
 
                     edit_typ_disaster_id: {
-                        required: "Disaster Type is required"
+                        required: "{{ __('emergency.dis_typ_req') }}"
                     },
 
                     'edit_equipment_type_id[]': {
-                        required: "Equipment Type is required",
+                        required:"{{ __('emergency.equ_typ_req') }}"
                     }
                 },
 
@@ -434,7 +433,7 @@
                             .trigger('change');
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert(__('common.nodata'));
                     }
                 },
                 error: function() {
@@ -454,7 +453,7 @@
                 $('#equipment_type_id').select2({
                     dropdownParent: $('#add'),
                     width: '100%',
-                    placeholder: "Select Equipment Type"
+                    placeholder: __('emergency.select_equ_typ')
                 });
 
             });
@@ -468,7 +467,7 @@
                 $('#edit_equipment_type_id').select2({
                     dropdownParent: $('#editModal'),
                     width: '100%',
-                    placeholder: "Select Equipment Type"
+                    placeholder: __('emergency.select_equ_typ')
                 });
 
             });

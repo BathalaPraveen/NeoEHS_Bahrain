@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-nav-layout="vertical" data-theme-mode="light" data-header-styles="light"
-    data-menu-styles="light" data-toggled="close">
-
+<html lang="{{ $langid ?? 'en' }}" dir="{{ $isRtl ?? false ? 'rtl' : 'ltr' }}" data-nav-layout="vertical"
+    data-theme-mode="light" data-header-styles="light" data-menu-styles="light" data-toggled="close">
 <head>
     <!-- Meta Data -->
     <meta charset="UTF-8">
@@ -19,14 +18,25 @@
     <script src="{{ asset('assets/admin/libs/choices.js/public/assets/scripts/choices.min.js') }}"></script>
     <!-- Main Theme Js -->
     <script src="{{ asset('assets/admin/js/main.js') }}"></script>
+    <script>
+        window.assetBase = "{{ asset('/') }}";
+    </script>
     <!-- Bootstrap Css -->
-    <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    {{-- <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"> --}}
+    @if ($currentlanguage->short_name == 'ar')
+        <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css') }}"
+            rel="stylesheet">
+    @else
+        <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    @endif
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome/css/all.min.css') }}">
     <!-- Style Css -->
     <link href="{{ asset('assets/admin/css/styles.css') }}" rel="stylesheet">
     <!-- Scrollbar CSS -->
     <link rel="stylesheet" href="{{ asset('assets/plugins/DataTables/datatables.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/jasny-bootstrap/css/jasny-bootstrap.min.css') }}">
+
+
     <!-- Icons Css -->
     <link href="{{ asset('assets/admin/css/icons.css') }}" rel="stylesheet">
     <!-- Node Waves Css -->
@@ -480,7 +490,9 @@
     @stack('style')
     <script>
         let activepageurl = "@yield('pageurl')";
+        window.isRtl = {{ $isRtl ?? false ? 'true' : 'false' }};
     </script>
+
 </head>
 
 <body>
@@ -1022,6 +1034,9 @@
     <!-- FullCalendar JS -->
     <script src="{{ asset('assets/plugins/fullcalendar/main.min.js') }}"></script>
 
+    <!-- FullCalendar Locales (Arabic + others) -->
+    <script src="{{ asset('assets/plugins/fullcalendar/locales-all.min.js') }}"></script>
+
     <script src="{{ asset('assets/plugins/jasny-bootstrap/js/jasny-bootstrap.min.js') }}"></script>
     {{-- <script src="{{ asset('/assets/plugins/jquery/jquery.min.js') }}"></script> --}}
     {{-- <script src="{{ asset('/assets/plugins/jquery/jquery.min.js.bak') }}"></script> --}}
@@ -1336,6 +1351,68 @@
         });
     </script>
 
+    <script>
+        window.MONTH_TRANSLATIONS = {
+            January: "{{ __('common.jan') }}",
+            February: "{{ __('common.feb') }}",
+            March: "{{ __('common.mar') }}",
+            April: "{{ __('common.apr') }}",
+            May: "{{ __('common.may') }}",
+            June: "{{ __('common.jun') }}",
+            July: "{{ __('common.jul') }}",
+            August: "{{ __('common.aug') }}",
+            September: "{{ __('common.sep') }}",
+            October: "{{ __('common.oct') }}",
+            November: "{{ __('common.nov') }}",
+            December: "{{ __('common.dec') }}"
+        };
+
+        window.APEX_LOCALE = {
+            name: "{{ $langid ?? 'en' }}",
+            options: {
+                months: [
+                    "{{ __('common.jan') }}",
+                    "{{ __('common.feb') }}",
+                    "{{ __('common.mar') }}",
+                    "{{ __('common.apr') }}",
+                    "{{ __('common.may') }}",
+                    "{{ __('common.jun') }}",
+                    "{{ __('common.jul') }}",
+                    "{{ __('common.aug') }}",
+                    "{{ __('common.sep') }}",
+                    "{{ __('common.oct') }}",
+                    "{{ __('common.nov') }}",
+                    "{{ __('common.dec') }}"
+                ],
+                shortMonths: [
+                    "{{ __('common.jan') }}",
+                    "{{ __('common.feb') }}",
+                    "{{ __('common.mar') }}",
+                    "{{ __('common.apr') }}",
+                    "{{ __('common.may') }}",
+                    "{{ __('common.jun') }}",
+                    "{{ __('common.jul') }}",
+                    "{{ __('common.aug') }}",
+                    "{{ __('common.sep') }}",
+                    "{{ __('common.oct') }}",
+                    "{{ __('common.nov') }}",
+                    "{{ __('common.dec') }}"
+                ],
+                toolbar: {
+                    exportToSVG: "{{ __('common.download_svg') }}",
+                    exportToPNG: "{{ __('common.download_png') }}",
+                    exportToCSV: "{{ __('common.download_csv') }}",
+                    menu: "{{ __('common.menu') }}",
+                    selection: "{{ __('common.selection') }}",
+                    selectionZoom: "{{ __('common.selection_zoom') }}",
+                    zoomIn: "{{ __('common.zoom_in') }}",
+                    zoomOut: "{{ __('common.zoom_out') }}",
+                    pan: "{{ __('common.pan') }}",
+                    reset: "{{ __('common.reset_zoom') }}"
+                }
+            }
+        };
+    </script>
 
     <script>
         document.addEventListener('click', function(e) {

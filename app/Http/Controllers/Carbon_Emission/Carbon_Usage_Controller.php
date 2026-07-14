@@ -82,7 +82,6 @@ class Carbon_Usage_Controller extends Controller
         }
         return view('carbon_emission.usage.list', $data);
     }
-
     public function Add()
     {
         try {
@@ -103,8 +102,6 @@ class Carbon_Usage_Controller extends Controller
             report($ex);
         }
     }
-
-
     public function Store(Request $request)
     {
         try {
@@ -135,7 +132,6 @@ class Carbon_Usage_Controller extends Controller
                 'usage_qty.required' => 'Usage Quantity is required',
                 'usage_qty.numeric' => 'Usage Quantity must be a number',
                 'usage_qty.min' => 'Usage Quantity cannot be negative',
-
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -180,7 +176,6 @@ class Carbon_Usage_Controller extends Controller
             report($error->getMessage());
         }
     }
-
        public function Update(Request $request)
     {
         // dd( $request);
@@ -212,13 +207,11 @@ class Carbon_Usage_Controller extends Controller
                 'usage_qty.required' => 'Usage Quantity is required',
                 'usage_qty.numeric' => 'Usage Quantity must be a number',
                 'usage_qty.min' => 'Usage Quantity cannot be negative',
-
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             try {
                 $this->carbon_usage->updates();
                 Session::flash('success', 'Your data has been Updated successfully!');

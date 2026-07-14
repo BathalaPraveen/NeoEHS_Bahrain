@@ -39,9 +39,9 @@ class Ptw_Gtw extends Controller
                     ->addColumn('action', function ($row) {
                         $btn = '';
 
-                        $btn .= '<a href="' . admin_url('ptw/gwt_edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                        $btn .= '<a href="' . admin_url('ptw/gwt_edit/' . encryptId($row->id)) . '" class=" " title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
 
-                        $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                        $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('ptw.btn_delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                         return $btn;
@@ -61,7 +61,7 @@ class Ptw_Gtw extends Controller
             'delete_url' => admin_url('ptw/gwt_delete'),
         );
 
-        return view('ptw.master.gwp.list',$data);
+        return view('ptw.master.gwp.list', $data);
     }
 
     public function add()
@@ -81,8 +81,8 @@ class Ptw_Gtw extends Controller
         ];
 
         $messages = [
-            'precaution.required'      => 'Please enter precaution',
-            'required_status.required' => 'Please select required status'
+            'precaution.required'      => __('ptw.val_enter_precaution'),
+            'required_status.required' => __('ptw.val_select_required_status')
         ];
 
         $validator = Validator::make($request->all(), $rules, $messages);
@@ -107,22 +107,22 @@ class Ptw_Gtw extends Controller
         $this->ptw->store($data);
 
         return redirect(admin_url('ptw/gwt_list'))
-            ->with('success', 'GWP created successfully');
+            ->with('success', __('ptw.gwp_created_success'));
     }
 
 
-public function edit($id)
-{
-    $id = decryptId($id);
+    public function edit($id)
+    {
+        $id = decryptId($id);
 
-    $data = $this->ptw->where('id', $id)->first();
+        $data = $this->ptw->where('id', $id)->first();
 
-    if (!$data) {
-        abort(404);
+        if (!$data) {
+            abort(404);
+        }
+
+        return view('ptw.master.gwp.edit', compact('data'));
     }
-
-    return view('ptw.master.gwp.edit', compact('data'));
-}
 
 
 
@@ -131,23 +131,30 @@ public function edit($id)
         try {
             $allData = $this->ptw->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Risk control measures ',
+                __('ptw.col_risk_control_measures'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($data->precaution))));
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Gwp_Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('ptw.gwp') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -157,32 +164,29 @@ public function edit($id)
         }
     }
 
-    public function exportPdf(Request $request)
+  public function exportPdf(Request $request)
     {
         try {
-            // dd($request);
             $allData = $this->ptw->exportdata();
-
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Risk control measures',
+                __('ptw.col_risk_control_measures'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "GWP - Risk Control",
+                'pagetitle' => __('ptw.gwp_list'),
             );
-
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -190,11 +194,12 @@ public function edit($id)
             $mpdf->showWatermarkText = true;
             $view = view('ptw.master.gwp.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Gwp_Master.pdf";
+            $filename = __('ptw.gwp') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-     
             report($ex);
         }
     }
@@ -203,24 +208,24 @@ public function edit($id)
        UPDATE
     ========================= */
     public function update(Request $request)
-{
-    $id = decryptId($request->gwt_id);
+    {
+        $id = decryptId($request->gwt_id);
 
-    $request->validate([
-        'precaution'      => 'required',
-        'required_status' => 'required'
-    ]);
+        $request->validate([
+            'precaution'      => 'required',
+            'required_status' => 'required'
+        ]);
 
-    $this->ptw->where('id', $id)->update([
-        'precaution'      => $request->precaution,
-        'required_status' => $request->required_status,
-        'updated_by'      => Auth::id(),
-        'updated_at'      => now()
-    ]);
+        $this->ptw->where('id', $id)->update([
+            'precaution'      => $request->precaution,
+            'required_status' => $request->required_status,
+            'updated_by'      => Auth::id(),
+            'updated_at'      => now()
+        ]);
 
-    return redirect(admin_url('ptw/gwt_list'))
-        ->with('success', 'GWP updated successfully');
-}
+        return redirect(admin_url('ptw/gwt_list'))
+            ->with('success', __('ptw.gwp_updated_success'));
+    }
 
     /* =========================
        DELETE (trash)
@@ -233,7 +238,7 @@ public function edit($id)
 
             return response()->json([
                 'status' => 'success',
-                'msg' => 'Record deleted successfully'
+                'msg' => __('ptw.record_deleted')
             ]);
         } catch (Exception $ex) {
             return response()->json([

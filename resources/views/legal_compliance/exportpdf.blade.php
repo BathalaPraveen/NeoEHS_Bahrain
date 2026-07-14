@@ -1,7 +1,7 @@
 @extends('admin.layouts.pdf-layout')
 @section('title', 'Legal Compliance PDF')
 @section('pdf')
-    <div style="width:100%;">
+<div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         <table class="table" style="width:100%;border: 0.5px solid;">
             <thead>
                 <tr style="background-color: #f2f2f2;">
@@ -49,10 +49,8 @@
                             {{ Displaydatetimeformat($value->atar_report_datetime)}}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-
                             {{ strip_tags($value->status_text) }}
                         </td>
-
                     </tr>
                     @php
                         $i++;
@@ -63,7 +61,3 @@
         <br>
     </div>
 @stop
-
-
-
-

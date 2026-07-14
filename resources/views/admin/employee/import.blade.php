@@ -1,9 +1,7 @@
 @extends('admin.layouts.layout')
-@section('title', 'Employee Import')
+@section('title', __('administration.employee_import'))
 @section('pageurl', admin_url('employee/list'))
-
 @section('content')
-
     <div class="main-content app-content">
         <div class="container-fluid">
             <!--breadcrumb-->
@@ -14,9 +12,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Employee Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Employee</li>
-                            <li class="breadcrumb-item active" aria-current="page">Employee Import</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('administration.emp_manag') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('employee/list') }}">{{ __('administration.employee_list') }}</a> </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('administration.employee_import') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -25,15 +24,12 @@
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
-
                         <div class="card border-top border-0 border-4 border-primary">
                             <div class="card-body">
                                 <div class="card-header">
-                                
                                     <div class="d-lg-flex align-items-center justify-content-between gap-3">
-
                                         <div class="position-relative">
-                                            <h5 class="card-title">Employee Import</h5>
+                                            <h5 class="card-title">{{ __('administration.employee_import') }}</h5>
                                         </div>
                                         <div class="">
                                             <div class="d-flex justify-content-end p-2 gap-2">
@@ -41,7 +37,6 @@
                                                     href="{{ admin_url('employee/sampledownload') }}"></x-button-download>
                                                 <x-button-back href="{{ admin_url('employee/list') }}"></x-button-back>
                                             </div>
-
                                         </div>
                                     </div>
                                 </div>
@@ -52,10 +47,10 @@
                                         @csrf
                                         <div class="row">
                                             <div class="mb-3 col-md-6 form-input">
-                                                <label class="form-label required">Employee File</label>
+                                                <label class="form-label required">{{ __('administration.employee_file') }}</label>
                                                 <input type="file" name="employee_upload" id="employee_upload" class="form-control" placeholder="" accept=".xlsx"
                                                     onchange="checkFileExtension(this)">
-                                                <small class="form-text text-muted">Only .xlsx files, max 5MB.</small>
+                                                <small class="form-text text-muted">{{ __('common.xlfilemax5mb') }}</small>
                                             </div>
                                         </div>
                                         <hr>
@@ -64,7 +59,6 @@
                                                 <x-button-submit></x-button-submit>
                                                 <x-button-reset class=""></x-button-reset>
                                                 <x-button-cancel></x-button-cancel>
-
                                             </div>
                                             </div>
                                     </form>
@@ -77,9 +71,7 @@
             <!--end row-->
         </div>
     </div>
-
 @stop
-
 @push('script')
     <script type="text/javascript">
         $(document).ready(function() {
@@ -99,10 +91,9 @@
                 },
                 messages: {
                     employee_upload: {
-                        required: "Please upload a file",
-                        extension: "Please upload an Excel file (.xlsx)",
+                        required: "{{ __('common.please_upload_file') }}",
+                        extension: "{{ __('common.excel_extention') }}",
                     },
-
                 },
                 errorElement: 'span',
                 errorPlacement: function(error, element) {

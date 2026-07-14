@@ -10,10 +10,11 @@
 /vendor
 /public/assets/home_img/slider/uploads
 /public/assets/login/slider/uploads
- 
+/public/public/pdf/temp/mpdf/ttfontdata
+/public/pdf/temp/mpdf/ttfontdatamp/mpdf/ttfontdata
 /bootstrap/cache/*.php
 /bootstrap/cache/*.json
- 
+/public/pdf/temp/mpdf/
 .env
 .env.backup
 .env.production
@@ -24,13 +25,13 @@
 *.log
 npm-debug.log
 yarn-error.log
- 
+
 # ===============================
 # PHPUnit
 # ===============================
 .phpunit.cache
 .phpunit.result.cache
- 
+
 # ===============================
 # IDE / Editor Files
 # ===============================
@@ -38,10 +39,33 @@ yarn-error.log
 /.vscode
 /.fleet
 /.zed
- 
+
 /cgi-bin
 /docker
 /.history
- 
+
 .htaccess
 composer
+public/pdf/temp/mpdf/ttfontdata/xbriyaz.gid.dat
+public/pdf/temp/mpdf/ttfontdata/xbriyaz.GPOSdata.json
+public/pdf/temp/mpdf/ttfontdata/xbriyaz.GSUBdata.json
+public/pdf/temp/mpdf/ttfontdata/xbriyaz.GSUBGPOStables.dat
+public/pdf/temp/mpdf/ttfontdata/xbriyaz.mtx.json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.cw.dat
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.cw127.json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GDEFdata.json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.gid.dat
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GPOSdata.json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.ARA .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.DFLT.json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.DRI .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.FAR .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.KUR .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.PAS .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.TRK .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.URD .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.UYG .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.UZB .json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUBdata.json
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUBGPOStables.dat
+public/pdf/temp/mpdf/ttfontdata/xbriyazB.mtx.json

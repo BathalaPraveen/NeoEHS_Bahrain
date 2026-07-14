@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Hira Management PDF')
+@section('title', __('hira.hira_management_pdf'))
 @section('pdf')
 @php
    $hira_status =  Hira_atar_status;
@@ -45,15 +45,12 @@
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ Displaydateformat($value->atar_assign_hod_date)?? '-'  }}
                 </td>
-
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ Displaydatetimeformat($value->atar_report_datetime)?? '-'  }}
                 </td>
                 <td style='padding: 7px;border: 0.5px solid'>
-
                     {{ strip_tags($hira_status[$value->atar_app_status]) ?? '-' }}
                 </td>
-
             </tr>
             @php
             $i++;

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View HIRA')
+@section('title', __('ptw.view_hira'))
 @section('pageurl', admin_url('ptw/hira_list'))
 @section('content')
 
@@ -22,10 +22,10 @@ $designation_id=Auth::user()->designation_id;
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">PTW</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item"><a href="{{ admin_url('ptw/hira_list') }}">Hira</a></li>
-                    <li class="breadcrumb-item active">HIRA View</li>
+                    <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                    <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
+                    <li class="breadcrumb-item"><a href="{{ admin_url('ptw/hira_list') }}">{{ __('ptw.hira') }}</a></li>
+                    <li class="breadcrumb-item active">{{ __('ptw.view_hira') }}</li>
                 </ol>
             </nav>
         </div>
@@ -41,7 +41,7 @@ $designation_id=Auth::user()->designation_id;
                             <!-- Header -->
                             <div class="card-header">
                                 <div class="d-flex align-items-center">
-                                    <h5 class="card-title mb-0">HIRA View</h5>
+                                    <h5 class="card-title mb-0"><h5 class="card-title mb-0">{{ __('ptw.view_hira') }}</h5></h5>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('ptw/hira_list') }}" />
                                     </div>
@@ -52,7 +52,7 @@ $designation_id=Auth::user()->designation_id;
                             <div class="card p-3 mt-3">
 
                                 <div class="container-bg p-9">
-                                    <h5>HIRA Details</h5>
+                                    <h5>{{ __('ptw.hira_details') }}</h5>
                                 </div>
 
                                 <div class="card-body p-0">
@@ -64,7 +64,7 @@ $designation_id=Auth::user()->designation_id;
                                                 <tr>
 
                                                     <td style="width:20%; text-align:left;">
-                                                        <b>Permit Type</b>
+                                                        <b>{{ __('ptw.col_permit_type') }}</b>
                                                     </td>
 
                                                     <td style="width:5%; text-align:center;">:</td>
@@ -75,7 +75,7 @@ $designation_id=Auth::user()->designation_id;
 
 
                                                     <td style="width:20%; text-align:left;">
-                                                        <b>HIRA No</b>
+                                                        <b>{{ __('ptw.label_hira_no') }}</b>
                                                     </td>
 
                                                     <td style="width:5%; text-align:center;">:</td>
@@ -90,7 +90,7 @@ $designation_id=Auth::user()->designation_id;
                                                 <tr>
 
                                                     <td style="width:20%; text-align:left;">
-                                                        <b>Description</b>
+                                                        <b>{{ __('ptw.label_description') }}</b>
                                                     </td>
 
                                                     <td style="width:5%; text-align:center;">:</td>
@@ -113,7 +113,7 @@ $designation_id=Auth::user()->designation_id;
                             @if(!empty($hira->hira_image))
                             <div class="card p-3 mt-3">
                                 <div class="container-bg p-9">
-                                    <h5>HIRA Image / Document</h5>
+                                    <h5>{{ __('ptw.hira_image_document') }}</h5>
                                 </div>
                                 <div class="card-body p-0">
                                     <div class="table-responsive table-bordered">
@@ -121,7 +121,7 @@ $designation_id=Auth::user()->designation_id;
                                             <tbody>
                                                 <tr>
                                                     <td style="width:20%; text-align:left;">
-                                                        <b>Attachment</b>
+                                                       <b>{{ __('common.attachments') }}</b>
                                                     </td>
                                                     <td style="width:5%; text-align:center;">:</td>
                                                     <td style="width:75%; text-align:left;">
@@ -140,7 +140,7 @@ $designation_id=Auth::user()->designation_id;
                                                         <a href="{{ $filePath }}" target="_blank">
                                                             <i class="fa fa-file-pdf text-danger"
                                                                 style="font-size:22px;"></i>
-                                                            View PDF Document
+                                                            {{ __('ptw.view_pdf_document') }}
                                                         </a>
 
                                                         @elseif(in_array($ext, ['xls','xlsx']))
@@ -148,7 +148,7 @@ $designation_id=Auth::user()->designation_id;
                                                         <a href="{{ $filePath }}" target="_blank">
                                                             <i class="fa fa-file-excel text-success"
                                                                 style="font-size:22px;"></i>
-                                                            View Excel File
+                                                            {{ __('ptw.view_excel_file') }}
                                                         </a>
 
                                                         @elseif(in_array($ext, ['doc','docx']))
@@ -156,13 +156,13 @@ $designation_id=Auth::user()->designation_id;
                                                         <a href="{{ $filePath }}" target="_blank">
                                                             <i class="fa fa-file-word text-primary"
                                                                 style="font-size:22px;"></i>
-                                                            View Word Document
+                                                            {{ __('ptw.view_word_document') }}
                                                         </a>
 
                                                         @else
 
                                                         <a href="{{ $filePath }}" target="_blank">
-                                                            <i class="fa fa-file"></i> View File
+                                                            <i class="fa fa-file"></i>{{ __('ptw.view_file') }}
                                                         </a>
 
                                                         @endif
@@ -186,7 +186,7 @@ $designation_id=Auth::user()->designation_id;
                             @if ($gethirafinalApproval->isNotEmpty())
                             <div class="card p-3">
                                 <div class="container-bg p-9">
-                                    <h5>HIRA Approval Log Details</h5>
+                                    <h5>{{ __('ptw.hira_approval_log') }}</h5>
                                 </div>
                                 <div class="card-body p-0">
                                     @foreach ($gethirafinalApproval as $finalapproval)
@@ -199,21 +199,21 @@ $designation_id=Auth::user()->designation_id;
                                                 {{-- STATUS + DATE --}}
                                                 <tr>
                                                     <td style="width:20%; text-align:left;">
-                                                        <b>Status</b>
+                                                        <b>{{ __('ptw.label_status') }}</b>
                                                     </td>
 
                                                     <td style="width:5%" class="text-center">:</td>
 
                                                     <td style="width:25%; text-align:left;">
                                                         @if ($finalapproval->approval_type_id == 1)
-                                                        <span class="badge bg-success">Approved</span>
+                                                        <span class="badge bg-success">{{ __('common.approved') }}</span>
                                                         @elseif ($finalapproval->approval_type_id == 2)
-                                                        <span class="badge bg-danger">Rejected</span>
+                                                        <span class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                         @endif
                                                     </td>
 
                                                     <td style="width:20%; text-align:left;">
-                                                        <b>Date & Time</b>
+                                                        <b>{{ __('ptw.label_date_time') }}</b>
                                                     </td>
 
                                                     <td style="width:5%" class="text-center">:</td>
@@ -230,7 +230,7 @@ $designation_id=Auth::user()->designation_id;
                                                 <tr>
 
                                                     <td style="width:20%; text-align:left;">
-                                                        <b>Action By</b>
+                                                        <b>{{ __('common.action_by') }}</b>
                                                     </td>
 
                                                     <td class="text-center">:</td>
@@ -240,7 +240,7 @@ $designation_id=Auth::user()->designation_id;
                                                     </td>
 
                                                     <td style="width:20%; text-align:left;">
-                                                        <b>Approver Role</b>
+                                                        <b>{{ __('ptw.approver_role') }}</b>
                                                     </td>
 
                                                     <td class="text-center">:</td>
@@ -258,9 +258,9 @@ $designation_id=Auth::user()->designation_id;
                                                     <td style="width:20%; text-align:left;">
                                                         <b>
                                                             @if ($finalapproval->approval_type_id == 1)
-                                                            Approved Reason
+                                                            {{ __('common.app_res') }}
                                                             @elseif ($finalapproval->approval_type_id == 2)
-                                                            Rejected Reason
+                                                            {{ __('common.rej_for_res') }}
                                                             @endif
                                                         </b>
                                                     </td>
@@ -303,35 +303,35 @@ $designation_id=Auth::user()->designation_id;
                                 )
                                 <div class="card p-3 mt-3">
                                     <div class="container-bg p-9">
-                                        <b>HIRA APPROVAL</b>
+                                        <b>{{ __('ptw.hira_approval') }}</b>
                                     </div>
 
                                     <div class="card-body">
                                         <div class="row">
 
                                             <div class="col-md-4">
-                                                <label>Name</label>
+                                                <label>{{ __('ptw.label_name') }}</label>
                                                 <input type="text" class="form-control"
                                                     value="{{ getUsername($user_id) }}" readonly>
                                             </div>
 
                                             <div class="col-md-4">
-                                                <label>Designation</label>
+                                                <label>{{ __('common.des_name') }}</label>
                                                 <input type="text" class="form-control"
                                                     value="{{ getDesignationname(getEmployeedesignationid($user_id)) }}"
                                                     readonly>
                                             </div>
 
                                             <div class="col-md-4">
-                                                <label>Date and Time</label>
+                                                <label>{{ __('ptw.label_date_time') }}</label>
                                                 <input type="text" class="form-control"
                                                     value="{{ Displaydatetimeformat(now()) }}" readonly>
                                             </div>
 
                                             <div class="col-md-12 mt-3">
-                                                <label>Reason <span class="text-danger">*</span></label>
+                                                <label>{{ __('common.reason') }}</label>
                                                 <textarea name="ptw_hsse_es_type_id" class="form-control" rows="4"
-                                                    required placeholder="Enter approval / rejection reason"></textarea>
+                                                    required placeholder="{{ __('ptw.placeholder_approval_reason') }}"></textarea>
                                             </div>
                                         </div>
 
@@ -354,10 +354,10 @@ $designation_id=Auth::user()->designation_id;
                                         <div class="text-center mt-4">
                                             <button type="submit" name="approve" value="Approve"
                                                 class="btn btn-success me-2">
-                                                Approve
+                                                {{ __('common.approve') }}
                                             </button>
                                             <button type="submit" name="reject" value="Reject" class="btn btn-danger">
-                                                Reject
+                                                {{ __('common.reject') }}
                                             </button>
                                         </div>
                                     </div>

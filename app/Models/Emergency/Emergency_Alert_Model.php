@@ -77,7 +77,7 @@ class Emergency_Alert_Model extends Model
             $query->where('e.company_id', $user_clid);
         } else {
             $query->where('e.status', '1')
-                ->where(function($q) use ($userid) {
+                ->where(function ($q) use ($userid) {
                     $q->whereRaw("FIND_IN_SET(?, e.employess)", [$userid])
                         ->orWhere('e.created_by', $userid);
                 });
@@ -117,11 +117,11 @@ class Emergency_Alert_Model extends Model
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('e.alert_unique_id', 'like', "%{$search}%")
-                ->orWhere(COMP . '.company_name', 'like', "%{$search}%")
-                ->orWhere(LOC . '.location_name', 'like', "%{$search}%")
-                ->orWhere(UNT . '.unit_name', 'like', "%{$search}%")
-                ->orWhere(DEPT . '.department_name', 'like', "%{$search}%")
-                ->orWhere(EMG_TYP_DISA . '.typeof_disasters', 'like', "%{$search}%");
+                    ->orWhere(COMP . '.company_name', 'like', "%{$search}%")
+                    ->orWhere(LOC . '.location_name', 'like', "%{$search}%")
+                    ->orWhere(UNT . '.unit_name', 'like', "%{$search}%")
+                    ->orWhere(DEPT . '.department_name', 'like', "%{$search}%")
+                    ->orWhere(EMG_TYP_DISA . '.typeof_disasters', 'like', "%{$search}%");
             });
         }
         //dashboard filters
@@ -176,6 +176,91 @@ class Emergency_Alert_Model extends Model
             'filter_records' => $total_records,
         ];
         return $datas;
+    }
+    public function apilist()
+    {
+        $user = Auth::guard('api')->user();
+
+        $user_type = $user->role;
+        $user_clid = $user->company_id;
+        $userid = $user->id;
+
+        $MeetingPermission = PERMIS;
+
+        $query = DB::table(EMG_ALERT . ' as e')
+            ->leftJoin(COMP, 'e.company_id', '=', COMP . '.id')
+            ->leftJoin(LOC, 'e.location_id', '=', LOC . '.id')
+            ->leftJoin(DEPT, 'e.department_id', '=', DEPT . '.id')
+            ->leftJoin(UNT, 'e.unit_id', '=', UNT . '.id')
+            ->leftJoin(EMG_TYP_DISA, 'e.disaster_type_id', '=', EMG_TYP_DISA . '.id')
+            ->where('e.status', 1);
+
+        $query->select(
+            'e.emgcy_alert_id',
+            'e.alert_unique_id',
+            'e.created_date_time',
+            'e.created_at',
+
+            DB::raw("
+            CASE WHEN " . COMP . ".status = '0'
+            THEN NULL
+            ELSE " . COMP . ".company_name
+            END AS company_name
+        "),
+
+            DB::raw("
+            CASE WHEN " . LOC . ".status = '0'
+            THEN NULL
+            ELSE " . LOC . ".location_name
+            END AS location_name
+        "),
+
+            DB::raw("
+            CASE WHEN " . UNT . ".status = '0'
+            THEN NULL
+            ELSE " . UNT . ".unit_name
+            END AS unit_name
+        "),
+
+            DB::raw("
+            CASE WHEN " . DEPT . ".status = '0'
+            THEN NULL
+            ELSE " . DEPT . ".department_name
+            END AS department_name
+        "),
+
+            DB::raw("
+            CASE WHEN " . EMG_TYP_DISA . ".status = '0'
+            THEN NULL
+            ELSE " . EMG_TYP_DISA . ".typeof_disasters
+            END AS typeof_disasters
+        ")
+        );
+
+        if (in_array($user_type, $MeetingPermission['view_supadmin'])) {
+
+            $query->where('e.status', 1);
+        } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
+
+            $query->where('e.company_id', $user_clid);
+        } else {
+
+            $query->where(function ($q) use ($userid) {
+
+                $q->whereRaw("FIND_IN_SET(?, e.employess)", [$userid])
+                    ->orWhere('e.created_by', $userid);
+            });
+        }
+
+        $query->orderBy('e.emgcy_alert_id', 'DESC');
+
+        $data = $query->get();
+
+        return [
+            'status' => true,
+            'message' => 'Emergency Alert List',
+            'data' => $data
+        ];
     }
     public function getProjectByMonthAndStatus()
     {
@@ -344,7 +429,7 @@ class Emergency_Alert_Model extends Model
                 $query->where('e.company_id', $user_clid);
             } else {
                 $query->where('e.status', '1')
-                    ->where(function($q) use ($userid) {
+                    ->where(function ($q) use ($userid) {
                         $q->whereRaw("FIND_IN_SET(?, e.employess)", [$userid])
                             ->orWhere('e.created_by', $userid);
                     });
@@ -381,7 +466,7 @@ class Emergency_Alert_Model extends Model
                 $query->where('e.created_at', '<=', $endDate);
             }
 
-           if (!empty($request->search)) {
+            if (!empty($request->search)) {
 
                 $search = $request->search;
 
@@ -412,7 +497,7 @@ class Emergency_Alert_Model extends Model
                 $query = $query->where('e.department', decryptId($request->dashboard_dept));
             }
             if ($request->has('disaster_type') && $request->disaster_type) {
-                
+
                 $query = $query->where('e.disaster_type_id', decryptId($request->disaster_type));
             }
             if ($request->filled('dashboard_start_date')) {
@@ -527,7 +612,7 @@ class Emergency_Alert_Model extends Model
             ->get();
     }
 
-    public function getEmergencyStatusCount($company_id = null,$location_id = null,$unit_id = null,$department_id = null,$start_date = null,$end_date = null)
+    public function getEmergencyStatusCount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
             ->leftJoin(
@@ -603,7 +688,7 @@ class Emergency_Alert_Model extends Model
         return $result;
     }
 
-    public function getEmergencyTypeMonthReport($company_id = null,$location_id = null,$unit_id = null,$department_id = null,$start_date = null,$end_date = null)
+    public function getEmergencyTypeMonthReport($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
             ->leftJoin(

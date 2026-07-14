@@ -85,32 +85,32 @@ class Project_Controller extends Controller
                                 CheckUserPermission('edit') && ($user_role == ROLE_SUPERADMIN || $user_role == ROLE_ADMIN) &&
                                 !(($theoryStart < $currentDate && $theoryEnd < $currentDate) && $attendanceStatus === null)
                             ) {
-                                $btn .= '<a href="' . admin_url('project_management/edit/' . encryptId($row->project_id)) . '?action=edit" title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
+                                $btn .= '<a href="' . admin_url('project_management/edit/' . encryptId($row->project_id)) . '?action=edit" title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
                             if (
                                 ($user_role == ROLE_SUPERADMIN || $user_role == ROLE_ADMIN) &&
                                 ($theoryStart < $currentDate && $theoryEnd < $currentDate) &&
                                 $attendanceStatus === null
                             ) {
-                                $btn .= '<a href="' . admin_url('project_management/edit/' . encryptId($row->project_id)) . '?action=reassign"  title="Re-assign"><i class="fa-solid fa-exchange-alt"></i></a>';
+                                $btn .= '<a href="' . admin_url('project_management/edit/' . encryptId($row->project_id)) . '?action=reassign"  title="' . __('project.reassign') . '"><i class="fa-solid fa-exchange-alt"></i></a>';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('project_management/view/' . encryptId($row->project_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('project_management/view/' . encryptId($row->project_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= '<a href="' . admin_url('project_management/pdf/' . encryptId($row->project_id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
+                            $btn .= '<a href="' . admin_url('project_management/pdf/' . encryptId($row->project_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
 
                             if (($user_role == ROLE_SUPERADMIN || $user_role == ROLE_ADMIN) && CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->project_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->project_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             if (
                                 ($user_role == ROLE_SUPERADMIN || $user_role == ROLE_ADMIN) &&
                                 !(($theoryStart < $currentDate && $theoryEnd < $currentDate) && $attendanceStatus === null)
                             ) {
-                                $btn .= ' <a href="' . admin_url('project_management/assigntask/' . encryptId($row->project_id)) . '" title="Assign Task"><i class="fas fa-tasks"></i></a>';
+                                $btn .= ' <a href="' . admin_url('project_management/assigntask/' . encryptId($row->project_id)) . '" title="' . __('project.assign_task') . '"<i class="fas fa-tasks"></i></a>';
                             }
 
                             return $btn;
@@ -138,7 +138,7 @@ class Project_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -218,12 +218,12 @@ class Project_Controller extends Controller
             ];
 
             $messages = [
-                'cont_company.required' => 'company is required.',
-                'cont_unit.required' => 'unit is required.',
-                'cont_location.required' => 'location is required.',
-                'cont_dept.required' => 'department is required.',
-                'start_date.required' => 'Start date is required.',
-                'end_date.required' => 'End date is required.',
+                'cont_company.required' => "{{ __('administration.compname_req') }}",
+                'cont_unit.required' => "{{ __('administration.unitname_req') }}",
+                'cont_location.required' => "{{ __('administration.location_name_req') }}",
+                'cont_dept.required' => "{{ __('administration.department_name_req') }}",
+                'start_date.required' => "{{ __('administration.startdate_req') }}",
+                'end_date.required' => "{{ __('administration.enddate_req') }}",
 
             ];
 
@@ -257,7 +257,7 @@ class Project_Controller extends Controller
                 $emplist  = is_array($project_data['team_members'])
                     ? $project_data['team_members']
                     : explode(',', $project_data['team_members']); // convert string to array if CSV
-                $assignedUsers = array_unique(array_merge( $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -267,7 +267,7 @@ class Project_Controller extends Controller
                     new ProjectStoreAndUpdateEmail($details)
                 );
                 $notfid = $project_data['project_id'];
-                $message = 'New Project has been created';
+                $message = __('project.pro_notf_cre_message');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -275,9 +275,11 @@ class Project_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => (getUsername($project_data['reporter_id'])) . ' has created a Project on ' . displaydateformat($project_data['created_at']) . ' and
-                        Reported Date & Time' .
-                            Displaydatetimeformat($project_data['created_date_time']),
+                        'message' => __('project.project_created_by', [
+                            'user' => getUsername($project_data['reporter_id']),
+                            'date' => displaydateformat($project_data['created_at']),
+                            'datetime' => Displaydatetimeformat($project_data['created_date_time']),
+                        ]),
                         'icon' => $img,
                         'module' => 7,
                         'style' => 'font-size: 1rem;'
@@ -287,15 +289,15 @@ class Project_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success',  __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',  __('common.something_went_wrong'));
             }
             return redirect(admin_url('project_management/project/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',  __('common.something_went_wrong'));
             return redirect(admin_url('project_management/project/list'));
         }
     }
@@ -381,7 +383,7 @@ class Project_Controller extends Controller
             $emplist  = is_array($project_data['team_members'])
                 ? $project_data['team_members']
                 : explode(',', $project_data['team_members']); // convert string to array if CSV
-            $assignedUsers = array_unique(array_merge( $emplist));
+            $assignedUsers = array_unique(array_merge($emplist));
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
                 $officer_email = explode(',', $officer_email);
@@ -391,7 +393,7 @@ class Project_Controller extends Controller
                 new ProjectStoreAndUpdateEmail($details)
             );
             $notfid = $project_data['project_id'];
-            $message = 'The Project has been Updated';
+            $message = __('project.pro_notf_update_message');
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -399,9 +401,11 @@ class Project_Controller extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
-                    'message' => (getUsername($project_data['updated_by'])) . ' has upaded a Project on ' . displaydateformat($project_data['updated_at']) . ' and
-                    Reported Date & Time' .
-                        Displaydatetimeformat($project_data['created_date_time']),
+                    'message' => __('project.project_updated_by', [
+                        'user' => getUsername($project_data['reporter_id']),
+                        'date' => displaydateformat($project_data['created_at']),
+                        'datetime' => Displaydatetimeformat($project_data['created_date_time']),
+                    ]),
                     'icon' => $img,
                     'module' => 7,
                     'style' => 'font-size: 1rem;'
@@ -411,12 +415,12 @@ class Project_Controller extends Controller
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success',  __('common.updated_success_msg'));
             return redirect(admin_url('project_management/project/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error',  __('common.something_went_wrong'));
             return redirect(admin_url('project_management/project/list'));
         }
     }
@@ -438,21 +442,23 @@ class Project_Controller extends Controller
             $ProjectData = $this->project->find($id);
             $data = [
                 'ProjectData' => $ProjectData,
-                'pagetitle' => "Project"
+                'pagetitle' => __('project.pro_page_title')
             ];
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('project_management.projectviews.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Project.pdf";
+            $filename = __('project.pro_act_pdf_file');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -475,31 +481,31 @@ class Project_Controller extends Controller
         try {
             $allData = $this->project->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S No',
-                'Project ID',
-                'Company Name',
-                'Location Name',
-                'Unit Name',
-                'Department Name',
-                'Project Title',
-                'Start Date',
-                'End Date',
-                'Status',
+                __("common.sno"),
+                __('project.project_id'),
+                __('common.company_name'),
+                __('common.loc_name'),
+                __('common.unit_name'),
+                __('common.dept_name'),
+                __('project.project'),
+                __('common.start_date'),
+                __('common.end_date'),
+                __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Project",
+                'pagetitle' => __('project.pro_pdf_tit')
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -507,8 +513,10 @@ class Project_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('project_management.projectviews.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Project.pdf";
+            $filename = __('project.pro_pdf_file');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -516,25 +524,30 @@ class Project_Controller extends Controller
         }
     }
 
+
     public function project_ExportExcel(Request $request)
     {
         try {
             $allData = $this->project->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S No',
-                'Project ID',
-                'Company Name',
-                'Location Name',
-                'Unit Name',
-                'Department Name',
-                'Project Title',
-                'Start Date',
-                'End Date',
-                'Status',
+                __("common.sno"),
+                __('project.project_id'),
+                __('common.company_name'),
+                __('common.loc_name'),
+                __('common.unit_name'),
+                __('common.dept_name'),
+                __('project.project'),
+                __('common.start_date'),
+                __('common.end_date'),
+                __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $currentDate = date("Y-m-d");
@@ -563,14 +576,17 @@ class Project_Controller extends Controller
                 $export[] =  $data->location_name ?: '-';
                 $export[] =  $data->unit_name ?: '-';
                 $export[] =  $data->department_name ?: '-';
-                $export[] =  $data->project_title ?: '-';
-                $export[] = Displaydateformat($data->sdate);
-                $export[] = Displaydateformat($data->edate);
+                $export[] =  getProjectname($data->project_title) ?: '-';
+                $export[] =  Displaydateformat($data->sdate);
+                $export[] =  Displaydateformat($data->edate);
                 $export[] =  $titileStat1;
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Project.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('project.pro_excel_file_name') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -587,9 +603,9 @@ class Project_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->project->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Project deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('project.pro_del_suc')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 
@@ -638,7 +654,7 @@ class Project_Controller extends Controller
                     ? $task['assigned_to']
                     : explode(',', $task['assigned_to']);
 
-                $assignedUsers = array_unique(array_merge( $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -648,7 +664,7 @@ class Project_Controller extends Controller
                     new ProjectTaskAssEmail($details)
                 );
                 $notfid = $task['task_id'];
-                $message = 'Activity of the CA has been assigned';
+                $message = __('project.task_ass_mess');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -656,9 +672,11 @@ class Project_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($task['task_reporter_id']) . ' has been assigned CA to ' . getEmpUsername($task['assigned_to']) . ' and
-                        Target Date to complete CA' .
-                            Displaydatetimeformat($task['target_date']),
+                        'message' => __('project.task_assigned_to', [
+                            'user' => getUsername($task['task_reporter_id']),
+                            'assignee' => getEmpUsername($task['assigned_to']),
+                            'date' => Displaydatetimeformat($task['target_date']),
+                        ]),
                         'icon' => $img,
                         'module' => 7,
                         'style' => 'font-size: 1rem;'
@@ -670,11 +688,11 @@ class Project_Controller extends Controller
                 notificationSave($notificationData);
             }
 
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
         }
         return redirect(admin_url('project_management/project/list'));
     }
@@ -683,10 +701,10 @@ class Project_Controller extends Controller
         try {
             $id = $request->id;
             $this->task_project->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'Task deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('project.task_data_del')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 }

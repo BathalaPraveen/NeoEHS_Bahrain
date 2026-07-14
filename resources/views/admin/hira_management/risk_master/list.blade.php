@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Risk Matrix Master')
+@section('title', __('hira.risk_matrix'))
 @section('pageurl', admin_url('risk_matrix/list'))
 @section('content')
     <style>
@@ -7,16 +7,13 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .modal {
             overflow: visible !important;
         }
-
         .error {
             color: red;
         }
@@ -31,8 +28,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Risk Matrix</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('hira.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('hira.risk_matrix') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -46,7 +43,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Risk Matrix List</h5>
+                                            <h5 class="card-title">{{ __('hira.risk_matrix_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             {{-- @if (CheckUserPermission('add')) --}}
@@ -63,10 +60,10 @@
                                         <thead class="thead-primary">
                                             <tr>
                                                 <th>{{ __('common.sno') }}</th>
-                                                <th>Severity Rating</th>
-                                                <th>Likelihood Rating</th>
-                                                <th>Risk Rating</th>
-                                                <th>Color Code</th>
+                                                <th>{{ __('hira.label_severity') }}</th>
+                                                <th>{{ __('hira.label_likelihood') }}</th>
+                                                <th>{{ __('hira.label_risk_rate') }}</th>
+                                                <th>{{ __('hira.label_choose_color_code') }}</th>
                                                 <th>{{ __('common.created_date') }}</th>
                                                 <th>{{ __('common.action') }}</th>
                                             </tr>
@@ -84,53 +81,48 @@
                 <div class="modal-dialog bg-transparent">
                     <div class="modal-content bg-white">
                         <div class="modal-header bg-primary">
-                            <h5 class="modal-title" id="addLabel">Add Risk Matrix</h5>
+                            <h5 class="modal-title" id="addLabel">{{ __('hira.add_risk_matrix') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <form action="{{ admin_url('risk_matrix/add/submit') }}" method="POST"
                                 id="risk_matrix_add_form">
                                 @csrf
-
                                 <!-- Severity & Likelihood -->
                                 <div class="row mb-3">
                                     <div class="col-md-6 form-input">
-                                        <label class="form-label require">Severity</label>
+                                        <label class="form-label require">{{ __('hira.label_severity') }}</label>
                                         <select name="severity" id="SEVERITY" class="form-control select2" required
                                             style="width:100%">
-                                            <option value="">Select Severity</option>
+                                            <option value="">{{ __('hira.val_select_severity') }}</option>
                                             @foreach ($severity as $key => $value)
                                                 <option value="{{ $key }}">{{ $value }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-
                                     <div class="col-md-6 form-input">
-                                        <label class="form-label require">Likelihood</label>
+                                        <label class="form-label require">{{ __('hira.label_likelihood') }}</label>
                                         <select name="likelihood" id="LIKELIHOOD" class="form-control select2" required
                                             style="width:100%">
-                                            <option value="">Select Likelihood</option>
+                                            <option value="">{{ __('hira.val_select_likelihood') }}</option>
                                             @foreach ($likelihood as $key => $value)
                                                 <option value="{{ $key }}">{{ $value }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
-
                                 <!-- Risk Rate & Color -->
                                 <div class="row mb-3">
                                     <div class="col-md-6 form-input">
-                                        <label class="form-label require">Risk Rate</label>
+                                        <label class="form-label require">{{ __('hira.label_risk_rate') }}</label>
                                         <input type="text" name="risk_rate" id="RISK_RATE" class="form-control" readonly>
                                     </div>
-
                                     <div class="col-md-6 form-input">
-                                        <label class="form-label require">Choose Color Code</label><br>
+                                        <label class="form-label require">{{ __('hira.label_choose_color_code') }}</label><br>
                                         <input type="color" name="risk_level_col_code" id="COLOR_CODE" required
                                             value="#000000">
                                     </div>
                                 </div>
-
                                 <!-- Submit -->
                                 <div class="row">
                                     <div class="col-12 text-end">
@@ -139,8 +131,6 @@
                                 </div>
                             </form>
                         </div>
-
-
                     </div>
                 </div>
             </div>
@@ -151,21 +141,18 @@
                 <div class="modal-dialog bg-transparent">
                     <div class="modal-content bg-white">
                         <div class="modal-header bg-primary">
-                            <h5 class="modal-title" id="editRiskLabel">Edit Risk Matrix</h5>
+                            <h5 class="modal-title" id="editRiskLabel">{{ __('hira.edit_risk_matrix') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
-
                         <div class="modal-body">
                             <form action="{{ admin_url('risk_matrix/edit/submit') }}" method="POST"
                                 id="risk_matrix_edit_form">
                                 @csrf
-
                                 <input type="hidden" name="risk_rate_auto_id" id="EDIT_ID">
-
                                 <!-- Severity & Likelihood -->
                                 <div class="row mb-3">
                                     <div class="col-md-6 form-input">
-                                        <label class="form-label require">Severity</label>
+                                        <label class="form-label require">{{ __('hira.label_severity') }}</label>
                                         <select name="severity" id="EDIT_SEVERITY" class="form-control select2" required
                                             style="width:100%">
                                             @foreach ($severity as $key => $value)
@@ -173,9 +160,8 @@
                                             @endforeach
                                         </select>
                                     </div>
-
                                     <div class="col-md-6 form-input">
-                                        <label class="form-label require">Likelihood</label>
+                                        <label class="form-label require">{{ __('hira.label_likelihood') }}</label>
                                         <select name="likelihood" id="EDIT_LIKELIHOOD" class="form-control select2"
                                             required style="width:100%">
                                             @foreach ($likelihood as $key => $value)
@@ -184,21 +170,18 @@
                                         </select>
                                     </div>
                                 </div>
-
                                 <!-- Risk Rate & Color -->
                                 <div class="row mb-3">
                                     <div class="col-md-6 form-input">
-                                        <label class="form-label require">Risk Rate</label>
+                                        <label class="form-label require">{{ __('hira.label_risk_rate') }}</label>
                                         <input type="text" name="risk_rate" id="EDIT_RISK_RATE" class="form-control"
                                             readonly>
                                     </div>
-
                                     <div class="col-md-6 form-input">
-                                        <label class="form-label require">Choose Color Code</label><br>
+                                        <label class="form-label require">{{ __('hira.label_choose_color_code') }}</label><br>
                                         <input type="color" name="risk_level_col_code" id="EDIT_COLOR_CODE" required>
                                     </div>
                                 </div>
-
                                 <!-- Submit -->
                                 <div class="row">
                                     <div class="col-12 text-end">
@@ -207,11 +190,9 @@
                                 </div>
                             </form>
                         </div>
-
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 @stop
@@ -221,7 +202,6 @@
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
-
         function initSelect2(modalId) {
             $(modalId).find('.select2').select2({
                 dropdownParent: $(modalId),
@@ -230,40 +210,30 @@
                 $(this).valid(); // 🔥 trigger validation
             });
         }
-
-
         $('#add').on('shown.bs.modal', function() {
             initSelect2('#add');
         });
-
         $('#editRiskModal').on('shown.bs.modal', function() {
             initSelect2('#editRiskModal');
         });
-
-
         $(document).on('change', '#SEVERITY, #LIKELIHOOD', function() {
             let severity = $('#SEVERITY').val();
             let likelihood = $('#LIKELIHOOD').val();
-
             if (severity && likelihood) {
                 $('#RISK_RATE').val(severity * likelihood);
             } else {
                 $('#RISK_RATE').val('');
             }
         });
-
         $(document).on('change', '#EDIT_SEVERITY, #EDIT_LIKELIHOOD', function() {
             let editseverity = $('#EDIT_SEVERITY').val();
             let editlikelihood = $('#EDIT_LIKELIHOOD').val();
-
             if (editseverity && editlikelihood) {
                 $('#EDIT_RISK_RATE').val(editseverity * editlikelihood);
             } else {
                 $('#EDIT_RISK_RATE').val('');
             }
         });
-
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -297,7 +267,6 @@
                             .attr('content')
                     },
                     // data: function(d) {
-
                     // }
                 },
                 columns: [{
@@ -344,7 +313,7 @@
                 language: {
                     paginate: {
                         first: '<i title="{{ __('common.first') }}" class="fa fa-angle-double-left" aria-hidden="true"></i>',
-                        last: '<i title="{{ __('common.last') }}" title="Next" class="fa fa-angle-double-right" aria-hidden="true"></i>',
+                        last: '<i title="{{ __('common.last') }}" class="fa fa-angle-double-right" aria-hidden="true"></i>',
                         next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                         previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                     },
@@ -408,7 +377,6 @@
         });
         $(document).ready(function() {
             function validateForms(formId) {
-
                 $(formId).validate({
                     rules: {
                         severity: {
@@ -436,11 +404,11 @@
                     },
                     messages: {
                         severity: {
-                            required: "Severity is required"
+                            required: "{{ __('hira.val_severity_required') }}"
                         },
                         likelihood: {
-                            required: "Likelihood is required",
-                            remote: "This Severity and Likelihood combination already exists."
+                            required: "{{ __('hira.val_likelihood_required') }}",
+                            remote: "{{ __('hira.val_risk_combination_exists') }}"
                         }
                     },
                     errorElement: 'span',
@@ -460,33 +428,25 @@
             validateForms("#risk_matrix_edit_form");
         });
         $(document).on("click", ".edit-btn", function() {
-
             let id = $(this).data("id");
-
             $.ajax({
                 url: "{{ admin_url('risk_matrix/edit') }}/" + id,
                 type: "GET",
                 dataType: "json",
                 success: function(response) {
-
                     if (response.success) {
-
                         $("#EDIT_ID").val(response.data.risk_rate_auto_id);
-
                         $("#EDIT_SEVERITY").val(response.data.severity).trigger('change');
                         $("#EDIT_LIKELIHOOD").val(response.data.likelihood).trigger('change');
-
                         $("#EDIT_RISK_RATE").val(response.data.risk_rate);
                         $("#EDIT_COLOR_CODE").val(response.data.risk_level_col_code);
-
                         $("#editRiskModal").modal("show");
-
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('hira.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.failed_load_data') }}");
                 }
             });
         });

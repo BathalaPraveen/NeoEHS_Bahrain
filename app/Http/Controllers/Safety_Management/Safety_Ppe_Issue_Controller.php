@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Safety_Management;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -25,7 +23,6 @@ use App\Models\Safety_Models\Safety_Ppe_Supplier_Model;
 use App\Models\Safety_Models\Safety_Ppe_Equipment_Model;
 use App\Models\Safety_Models\Safety_Ppe_Eq_Details_Model;
 use App\Models\Safety_Models\Safety_Ppe_Issue_Model;
-
 class Safety_Ppe_Issue_Controller extends Controller
 {
     private $stock;
@@ -40,11 +37,8 @@ class Safety_Ppe_Issue_Controller extends Controller
     private $issue_details;
     private $employee;
     private $company;
-
-
     public function __construct()
     {
-
         $this->stock = new Safety_Ppe_Stock_Model();
         $this->unit = new Unit();
         $this->location = new Location();
@@ -58,7 +52,6 @@ class Safety_Ppe_Issue_Controller extends Controller
         $this->employee = new Employee();
         $this->company = new Company();
     }
-
     public function issue_list(Request $request)
     {
         if (Auth::check()) {
@@ -95,7 +88,6 @@ class Safety_Ppe_Issue_Controller extends Controller
             $supplier = $this->supplier->select('id', 'company_name')->where('supplier_status', '1')->get();
             $category = $this->category->select('id', 'category')->where('category_status', '1')->get();
             $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
-
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -112,7 +104,6 @@ class Safety_Ppe_Issue_Controller extends Controller
         }
         return view('safety.issue.list', $data);
     }
-
     public function issue_Add()
     {
         try {
@@ -126,7 +117,6 @@ class Safety_Ppe_Issue_Controller extends Controller
             $equipment = $this->equipment->select('id', 'equipment')->where('equipment_status', '1')->get();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $employeeList  = $this->employee->select('id', 'emp_name', 'user_role')->where('status', '2')->get();
-
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
@@ -152,7 +142,6 @@ class Safety_Ppe_Issue_Controller extends Controller
             dd($ex);
         }
     }
-
     public function getequipdataall(Request $request)
     {
         $id = $request->subcatId;
@@ -170,7 +159,6 @@ class Safety_Ppe_Issue_Controller extends Controller
             ->get();
         return response()->json($equipment);
     }
-
     public function  issue_store(Request $request)
     {
         $user = Auth::user();
@@ -204,7 +192,6 @@ class Safety_Ppe_Issue_Controller extends Controller
             return redirect(admin_url('safety/issue/list'));
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -249,13 +236,11 @@ class Safety_Ppe_Issue_Controller extends Controller
             report($ex);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
             // dd($request);
             $allData = $this->issue_details->exportdata();
-
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', 'No data found');
             }
@@ -276,7 +261,6 @@ class Safety_Ppe_Issue_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => "Equipment Issue Details",
             );
-
             $property = [
                 'tempDir' => 'public/pdf/temp/',
                 'mode' => 'c',
@@ -328,8 +312,6 @@ class Safety_Ppe_Issue_Controller extends Controller
             report($error->getMessage());
         }
     }
-
-
     public function Pdf(Request $request)
     {
         try {

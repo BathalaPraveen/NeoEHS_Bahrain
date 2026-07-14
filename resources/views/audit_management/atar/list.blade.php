@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Audit Report')
+@section('title', __('audit.audit_report'))
 @section('pageurl', admin_url('audit/atar/list'))
 @section('content')
     <style>
@@ -13,34 +13,28 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
@@ -55,8 +49,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Audit Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">ATAR</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('audit.audit_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('audit.audit_atar') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -69,7 +63,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">CA List</h5>
+                                        <h5 class="card-title">{{ __('common.ca_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-filter dataId="" class="search" href=""
@@ -126,19 +120,16 @@
                                                             <option value="">{{ __('common.select_unit') }}</option>
                                                         </select>
                                                     </div>
-                                                    <div class="col-md-3 mb-3 form-input"><label class="form-label">Non
-                                                            Conformity
-                                                            Type</label>
+                                                    <div class="col-md-3 mb-3 form-input"><label class="form-label">{{ __('common.select_nc_type') }}</label>
                                                         <select name="conformity_type" id="conformity_type"
                                                             class="form-control select2" style="width: 100%">
-                                                            <option value="">Select Non Conformity Type</option>
+                                                            <option value="">{{ __('common.select_non_conformity_type') }}</option>
                                                             @foreach ($conformity_type as $key => $value)
                                                                 <option value="{{ $key }}">{{ $value }}
                                                                 </option>
                                                             @endforeach
                                                         </select>
                                                     </div>
-
                                                     <div class="col-md-3 mb-3 form-input">
                                                         <div class="form-group form-input">
                                                             <label class="form-label">{{ __('common.start_date') }}</label>
@@ -158,7 +149,7 @@
                                                             <label class="form-label">{{ __('common.status') }}</label>
                                                             <select name="atar_status" id="atar_status"
                                                                 class=" form-control select2" style="width: 100%">
-                                                                <option value="">Select Status</option>
+                                                                <option value="">{{ __('common.select_status') }}</option>
                                                                 @foreach ($AuditPlanStatus as $status)
                                                                     <option value="{{ encryptId($status->status_id) }}">
                                                                         {{ $status->status_text }}</option>
@@ -183,15 +174,15 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>CA No</th>
-                                                    <th>Audit No</th>
-                                                    <th>Action By</th>
+                                                    <th>{{ __('common.ca_no') }}</th>
+                                                    <th>{{ __('common.audit_no') }}</th>
+                                                    <th>{{ __('common.action_by') }}</th>
                                                     <th>{{ __('common.company_name') }}</th>
                                                     <th>{{ __('common.loc_name') }}</th>
                                                     <th>{{ __('common.unit_name') }}</th>
-                                                    <th>Type</th>
-                                                    <th>Target Date</th>
-                                                    <th>Reported Date & Time</th>
+                                                    <th>{{ __('common.type') }}</th>
+                                                    <th>{{ __('common.target_date') }}</th>
+                                                    <th>{{ __('common.reported_date_time') }}</th>
                                                     <th>{{ __('common.status') }}</th>
                                                     <th>{{ __('common.action') }}</th>
                                                 </tr>
@@ -219,7 +210,6 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-
         $('#end_date').datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
@@ -233,21 +223,21 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
                                 .name + '</option>');
                         });
-                        $('#cont_location').trigger('change.');
+                        $('#cont_location').trigger('change');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert("{{ __('common.er_fet_loc') }}");
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
-                $('#cont_location').trigger('change.');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                $('#cont_location').trigger('change');
             }
         });
         $(document).on('change', '#cont_location', function() {
@@ -258,20 +248,20 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
                         });
-                        $('#cont_unit').trigger('change.');
+                        $('#cont_unit').trigger('change');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert("{{ __('common.er_fet_unit') }}");
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-                $('#cont_unit').trigger('change.');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                $('#cont_unit').trigger('change');
             }
         });
         $(function() {
@@ -377,7 +367,7 @@
                 language: {
                     paginate: {
                         first: '<i title="{{ __('common.first') }}" class="fa fa-angle-double-left" aria-hidden="true"></i>',
-                        last: '<i title="{{ __('common.last') }}" title="Next" class="fa fa-angle-double-right" aria-hidden="true"></i>',
+                        last: '<i title="{{ __('common.last') }}" class="fa fa-angle-double-right" aria-hidden="true"></i>',
                         next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                         previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                     },
@@ -411,7 +401,6 @@
                                     dashboard_status = $('#dashboard_status').val();
                                     dashboard_start_date = $('#dashboard_start_date').val();
                                     dashboard_end_date = $('#dashboard_end_date').val();
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -480,9 +469,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
@@ -495,7 +482,6 @@
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
-
                 setTimeout(function() {
                     table.draw();
                 }, 150);

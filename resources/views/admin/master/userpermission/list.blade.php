@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
 
-@section('title', 'User Permission')
+@section('title', __('administration.user_permission'))
 @section('pageurl', admin_url('administration/permission/list'))
 
 @section('content')
@@ -14,9 +14,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Administration</li>
-                        <li class="breadcrumb-item active" aria-current="page">Users</li>
-                        <li class="breadcrumb-item active" aria-current="page">Permission</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('administration.users_breadcrumb') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('administration.permission') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -30,7 +30,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">User Permission</h5>
+                                    <h5 class="card-title">{{ __('administration.user_permission') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                 </div>
@@ -45,7 +45,7 @@
                                 <div class="col-md-12">
                                     <div class="col-md-4 form-input">
                                         <select name="role" id="role" class="form-control select2" required>
-                                            <option value="">Select Role</option>
+                                            <option value="">{{ __('administration.select_role') }}</option>
                                             @foreach ($roleList as $role)
                                                 <option value="{{ encryptId($role->id) }}">{{ $role->role_name }}</option>
                                             @endforeach
@@ -60,12 +60,12 @@
                                 <table id="example2" class="table table-striped table-bordered datatable-list">
                                     <thead>
                                         <tr>
-                                            <th>Menu</th>
-                                            <th>Add</th>
-                                            <th>Edit</th>
-                                            <th>View</th>
-                                            <th>Delete</th>
-                                            <th>Export</th>
+                                            <th>{{ __('administration.menu') }}</th>
+                                            <th>{{ __('common.add') }}</th>
+                                            <th>{{ __('common.edit') }}</th>
+                                            <th>{{ __('common.view') }}</th>
+                                            <th>{{ __('common.delete') }}</th>
+                                            <th>{{ __('common.export') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -77,7 +77,7 @@
 
                                 <div class="card-bottom">
                                     <div class="col-12 mt-2 mb-3">
-                                        <button class="btn btn-primary" type="submit" data-bs-toggle="tooltip" title="Save">Submit</button>
+                                        <button class="btn btn-primary" type="submit" data-bs-toggle="tooltip" title="{{ __('common.save') }}">{{ __('common.submit') }}</button>
                                     </div>
                                 </div>
                             </div>
@@ -101,7 +101,7 @@
             },
             messages: {
                 role: {
-                    required: "Please select Role",
+                    required: "{{ __('administration.select_role_required') }}",
                 },
             },
             errorElement: 'span',

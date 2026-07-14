@@ -1,11 +1,9 @@
 @extends('admin.layouts.layout')
-@section('title', 'HIRA List')
+@section('title', __('hira.hira_list'))
 @section('pageurl', admin_url('hira/list'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <div class="">
                 <nav aria-label="breadcrumb">
@@ -13,177 +11,121 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">HIRA</li>
-                        <li class="breadcrumb-item active" aria-current="page">HIRA List</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('hira.hira_breadcrumb') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('hira.hira_list') }}</li>
                     </ol>
                 </nav>
             </div>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">HIRA List</h5>
+                                <h5 class="card-title">{{ __('hira.hira_list') }}</h5>
                             </div>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
-                                <x-button-add href="{{ admin_url('hira/add') }}" dataId=""
-                                    class=""></x-button-add>
+                                <x-button-add href="{{ admin_url('hira/add') }}" dataId="" class=""></x-button-add>
                             </div>
                         </div>
                     </div>
-
-                                <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp"
-                                    value="{{ $company }}">
-                                <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit"
-                                    value="{{ $unit }}">
-                                <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc"
-                                    value="{{ $location }}">
-                                <input type="hidden" class="" name="dashboard_department" id="dashboard_department"
-                                    value="{{ $department }}">
-                                <input type="hidden" class="" name="dashboard_project" id="dashboard_project"
-                                    value="{{ $fk_project_id }}">
-                                <input type="hidden" class="" name="dashboard_month" id="dashboard_month"
-                                    value="{{ $month }}">
-                                <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
-                                    value="{{ $start_date }}">
-                                <input type="hidden" class="" name="end_date" id="dashboard_end_date"
-                                    value="{{ $end_date }}">
-                                <input type="hidden" class="" name="dashboard_status" id="dashboard_status"
-                                    value="{{ $hira_status }}">
-                                <input type="hidden" class="" name="dashboard_likelihood" id="dashboard_likelihood"
-                                    value="{{ $dashboard_likelihood }}">
-                                <input type="hidden" class="" name="dashboard_severity" id="dashboard_severity"
-                                    value="{{ $dashboard_severity }}">
-                                <input type="hidden" class="" name="dashboard_risk" id="dashboard_risk"
-                                    value="{{ $dashboard_risk }}">
+                    <input type="hidden" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
+                    <input type="hidden" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
+                    <input type="hidden" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
+                    <input type="hidden" name="dashboard_department" id="dashboard_department" value="{{ $department }}">
+                    <input type="hidden" name="dashboard_project" id="dashboard_project" value="{{ $fk_project_id }}">
+                    <input type="hidden" name="dashboard_month" id="dashboard_month" value="{{ $month }}">
+                    <input type="hidden" name="dashboard_start_date" id="dashboard_start_date" value="{{ $start_date }}">
+                    <input type="hidden" name="end_date" id="dashboard_end_date" value="{{ $end_date }}">
+                    <input type="hidden" name="dashboard_status" id="dashboard_status" value="{{ $hira_status }}">
+                    <input type="hidden" name="dashboard_likelihood" id="dashboard_likelihood" value="{{ $dashboard_likelihood }}">
+                    <input type="hidden" name="dashboard_severity" id="dashboard_severity" value="{{ $dashboard_severity }}">
+                    <input type="hidden" name="dashboard_risk" id="dashboard_risk" value="{{ $dashboard_risk }}">
                     <div class="card-body">
                         <div id="search" class="collapse">
                             <form action="" id="formsearch">
                                 <div class="card-body">
                                     <div class="col-md-12">
                                         <div class="row">
-
                                             <div class="col-md-3 form-input">
-                                                <label class="form-label">Select Company</label>
-                                                <select name="cont_company" id="cont_company" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <label class="form-label">{{ __('hira.label_select_company') }}</label>
+                                                <select name="cont_company" id="cont_company" class="form-control select2">
                                                     <option value="">{{ __('common.select_comp') }}</option>
                                                     @foreach ($companyList as $company)
-                                                    <option value="{{ encryptId($company->id) }}">
-                                                        {{ $company->company_name }}
-                                                    </option>
+                                                        <option value="{{ encryptId($company->id) }}">{{ $company->company_name }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
-
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.loc_name') }}</label>
-                                                <select name="cont_location" id="cont_location" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <select name="cont_location" id="cont_location" class="form-control select2">
                                                     <option value="">{{ __('common.select_loc') }}</option>
-
                                                 </select>
                                             </div>
-
-
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.unit_name') }}</label>
-                                                <select name="cont_unit" id="cont_unit" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <select name="cont_unit" id="cont_unit" class="form-control select2">
                                                     <option value="">{{ __('common.select_unit') }}</option>
-
                                                 </select>
                                             </div>
-
-
-
                                             <div class="col-md-3 form-input">
                                                 <label class="form-label">{{ __('common.dept_name') }}</label>
-                                                <select name="cont_dept" id="cont_dept" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <select name="cont_dept" id="cont_dept" class="form-control select2">
                                                     <option value="">{{ __('common.select_dept') }}</option>
-
                                                 </select>
                                             </div>
-
-
                                             <div class="col-md-3 form-input mt-2">
-                                                <label class="form-label require">Project </label>
-                                                <select name="fk_project_id" id="fk_project_id"
-                                                    class=" form-control select2" style="width: 100%">
-                                                    <option value="">Select Project </option>
+                                                <label class="form-label">{{ __('common.project_name') }}</label>
+                                                <select name="fk_project_id" id="fk_project_id" class="form-control select2">
+                                                    <option value="">{{ __('common.select_proj') }}</option>
                                                     @foreach ($ProjectList as $project)
-                                                    <option value="{{ encryptId($project->id) }}">
-                                                        {{ $project->project_name }}
-                                                    </option>
+                                                        <option value="{{ encryptId($project->id) }}">{{ $project->project_name }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
-
-
-
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
-                                                <input type="text" name="start_date" id="start_date"
-                                                    class="form-control start_date">
+                                                <input type="text" name="start_date" id="start_date" class="form-control start_date">
                                             </div>
-
-
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.end_date') }}</label>
-                                                <input type="text" name="end_date" id="end_date"
-                                                    class="form-control end_date">
+                                                <input type="text" name="end_date" id="end_date" class="form-control end_date">
                                             </div>
-
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.status') }}</label>
-                                                <select name="hirarc_flow_status" id="hirarc_flow_status"
-                                                    class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Status</option>
-                                                   @foreach ($Hira_status as $key => $value)
-                                                        <option value="{{ encryptId($key) }}">
-                                                            {!! strip_tags($value) !!}
-                                                        </option>
+                                                <select name="hirarc_flow_status" id="hirarc_flow_status" class="form-control select2">
+                                                    <option value="">{{ __('common.select_status') }}</option>
+                                                    @foreach ($Hira_status as $key => $value)
+                                                        <option value="{{ encryptId($key) }}">{!! strip_tags($value) !!}</option>
                                                     @endforeach
-
                                                 </select>
                                             </div>
-
-
-
                                             <div class="col-md-3 mt-3 d-flex align-items-end gap-2">
                                                 <x-button-search class="me-2"></x-button-search>
-                                                <x-button-reset class=""></x-button-reset>
+                                                <x-button-reset></x-button-reset>
                                             </div>
-
                                         </div>
                                     </div>
                                 </div>
                             </form>
                             <hr>
                         </div>
-
                         <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                            <table id="datatable-list" class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>HIRA ID</th>
+                                        <th>{{ __('hira.label_hira_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Project</th>
-                                        <th>Doc No</th>
-                                        <th>Activity Details</th>
-                                        <th>Reported Date & Time </th>
+                                        <th>{{ __('common.project_name') }}</th>
+                                        <th>{{ __('hira.label_doc_no') }}</th>
+                                        <th>{{ __('hira.label_activity_details') }}</th>
+                                        <th>{{ __('common.created_date_time') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -196,8 +138,6 @@
         </div>
     </div>
 </div>
-
-
 @stop
 @push('script')
 <script type="text/javascript">
@@ -210,7 +150,6 @@
         format: 'dd-mm-yyyy',
         todayHighlight: true
     });
-
     $('#end_date').datepicker({
         autoclose: true,
         format: 'dd-mm-yyyy',
@@ -224,7 +163,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_location').append('<option value="' + value.id + '">' +
                             value
@@ -233,11 +172,11 @@
                     $('#cont_location').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert('{{ __("common.er_fet_loc") }}');
                 }
             });
         } else {
-            $('#cont_location').empty().append('<option value="">Select Location</option>');
+            $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
             $('#cont_location').trigger('change.');
         }
     });
@@ -249,7 +188,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_unit').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -257,11 +196,11 @@
                     $('#cont_unit').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert('{{ __("common.er_fet_unit") }}');
                 }
             });
         } else {
-            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+            $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
             $('#cont_unit').trigger('change.');
         }
     });
@@ -274,7 +213,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#cont_dept').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __("common.select_dept") }}</option>');
                     $.each(data, function(key, value) {
                         $('#cont_dept').append('<option value="' + value.id + '">' +
                             value
@@ -283,11 +222,11 @@
                     $('#cont_dept').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching Department. Please try again.');
+                    alert('{{ __("common.er_fet_dep") }}');
                 }
             });
         } else {
-            $('#cont_dept').empty().append('<option value="">Select Department</option>');
+            $('#cont_dept').empty().append('<option value="">{{ __("common.select_dept") }}</option>');
             $('#cont_dept').trigger('change.');
         }
     });
@@ -402,7 +341,6 @@
                     next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                     previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                 },
-
                 "info": "{{ __('common.dt_info') }}",
                 "infoEmpty": "{{ __('common.dt_infoEmpty') }}",
                 "infoFiltered": "{{ __('common.dt_infoFiltered') }}",
@@ -439,8 +377,6 @@
                                 dashboard_likelihood = $('#dashboard_likelihood').val();
                                 dashboard_severity = $('#dashboard_severity').val();
                                 dashboard_risk = $('#dashboard_risk').val();
-
-
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
                                 window.location.href =
@@ -493,7 +429,6 @@
                                 dashboard_likelihood = $('#dashboard_likelihood').val();
                                 dashboard_severity = $('#dashboard_severity').val();
                                 dashboard_risk = $('#dashboard_risk').val();
-
                                 $(".dt-button").removeClass('processing');
                                 $('body').click();
                                 window.location.href =
@@ -528,9 +463,7 @@
                     "text": "{{ __('common.show') }} 10 {{ __('common.records') }}"
                 }
             ],
-
         });
-
         table.on('length.dt', function(e, settings, len) {
             var text = "{{ __('common.show') }} " + len + " {{ __('common.records') }}";
             $('.buttons-page-length').find('span').text(text);
@@ -548,26 +481,21 @@
             }, 150);
         });
     });
-
     $(document).ready(function () {
         $('.start_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.end_date').datepicker('setStartDate', e.date);
         });
-
         $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.start_date').datepicker('setEndDate', e.date);
         });
-
     });
 </script>
 @endpush

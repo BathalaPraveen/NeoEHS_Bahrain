@@ -1,65 +1,52 @@
 @extends('admin.layouts.layout')
 @section('title', 'Employee List')
 @section('pageurl', admin_url('employee/list'))
-
-
 @section('content')
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <!--breadcrumb-->
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-
             <div class="">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-0 p-0">
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Employee Management</li>
-                        <li class="breadcrumb-item active" aria-current="page">Employee</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.emp_manag') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.employee_list') }} </li>
                     </ol>
                 </nav>
             </div>
         </div>
-        <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
+            <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
             <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
             <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
             <input type="hidden" class="" name="dashboard_department" id="dashboard_department"
                 value="{{ $department }}">
-
             <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
                 value="{{ $start_date }}">
             <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
                 value="{{ $end_date }}">
         <!--end breadcrumb-->
-
         <div class="row">
             <div class="col-12">
-
                 <div class="card mainCard">
                     <div class="card-body">
                         <div class="card-header">
-
                             <div class="d-lg-flex align-items-center gap-3">
-
                                 <div class="position-relative">
-                                    <h5 class="card-title">Employee List</h5>
+                                    <h5 class="card-title">{{ __('administration.employee_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
-
-
-                                     <x-button-add href="{{ admin_url('employee/add') }}" dataId=""
-                                    class=""></x-button-add>
-
-                                    <x-button-filter dataId="" class="search me-1"
+                                     <x-button-filter dataId="" class="search me-1"
                                         href=""></x-button-filter>
+                                     <x-button-add href="{{ admin_url('employee/add') }}" dataId=""
+                                        class=""></x-button-add>
                                     <!-- <x-button-import href="{{ admin_url('employee/import') }}"></x-button-import> -->
-
                                 </div>
                             </div>
                         </div>
-
                           <div id="search" class="collapse">
                     <form action="" id="formsearch">
                         <div class="card-body">
@@ -131,30 +118,30 @@
                                             </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                            <label class="form-label">{{ __('common.des_name') }} </label>
-                                            <select name="designation" id="designation"
-                                                class=" form-control select2" style="width: 100%">
-                                                <option value="">{{ __('common.select_des') }}</option>
-                                                @foreach ($designationList as $Designation)
-                                                <option value="{{ encryptId($Designation->id) }}">
-                                                    {{ $Designation->designation_name }}</option>
-                                                @endforeach
-                                            </select>
+                                        <label class="form-label">{{ __('common.des_name') }} </label>
+                                        <select name="designation" id="designation"
+                                            class=" form-control select2" style="width: 100%">
+                                            <option value="">{{ __('common.select_des') }}</option>
+                                            @foreach ($designationList as $Designation)
+                                            <option value="{{ encryptId($Designation->id) }}">
+                                                {{ $Designation->designation_name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Start Date</label>
+                                            <label class="form-label">{{ __('common.start_date') }}</label>
                                             <input type="date" name="start_date" id="start_date"  class="form-control start_date dates">
                                         </div>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
                                         <div class="form-group form-input">
-                                            <label class="form-label">End Date</label>
+                                            <label class="form-label">{{ __('common.end_date') }}</label>
                                             <input type="date" name="end_date" id="end_date" class="form-control end_date dates">
                                         </div>
                                     </div>
                                     {{-- <div class="col-md-3 mb-3 form-input">
-                                        <label class="form-label require">Designation </label>
+                                        <label class="form-label require">{{ __('common.des_name') }} </label>
                                         <select name="designation" id="designation"
                                             class=" form-control select2" style="width: 100%">
                                             <option value="">Select Designation </option>
@@ -169,10 +156,10 @@
                                         <label for="status" class="form-label ">{{ __('common.status') }}</label>
                                         <select name="status" id="status" style="width: 100%"
                                             class="form-control select2">
-                                            <option value="">Select Status</option>
-                                            <option value="{{ encryptId(1) }}">Pending</option>
-                                            <option value="{{ encryptId(2) }}">Active</option>
-                                            <option value="{{ encryptId(3) }}">De-Active</option>
+                                            <option value="">{{ __('common.select_status') }}</option>
+                                            <option value="{{ encryptId(1) }}">{{ __('common.pending') }}</option>
+                                            <option value="{{ encryptId(2) }}">{{ __('common.active') }}</option>
+                                            <option value="{{ encryptId(3) }}">{{ __('common.deactive') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mt-3">
@@ -186,9 +173,6 @@
                     <hr>
                 </div>
                         <hr />
-
-
-
                         <div class="table-responsive">
                             <table id="datatable-list"
                                 class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
@@ -212,7 +196,6 @@
                             </table>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
@@ -221,7 +204,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content bg-light modal-lg-custom">
                 <div class="modal-header btn-primary">
-                    <h5 class="modal-title" id="exampleModalLabel">Activate/Deactivate Employee</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">{{ __('administration.activedeactive_emp') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -231,50 +214,50 @@
                         <div class="row">
                             <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="emp_id">Employee ID</label>
+                                    <label class="form-label" for="emp_id">{{ __('common.emp_id') }}</label>
                                     <input type="text" name="emp_id" id="model_emp_id" class="form-control" value=""
                                         readonly>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="emp_name">Employee Name</label>
+                                    <label class="form-label" for="emp_name">{{ __('common.emp_name') }}</label>
                                     <input type="text" name="emp_name" id="model_emp_name" class="form-control"
                                         readonly>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="emp_type">Employee Type</label>
+                                    <label class="form-label" for="emp_type">{{ __('administration.emp_type') }}</label>
                                     <input type="text" name="emp_type" id="model_emp_type" class="form-control"
                                         readonly>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="designation">Designation</label>
+                                    <label class="form-label" for="designation">{{ __('common.des_name') }}</label>
                                     <input type="text" name="designation" id="model_designation" class="form-control"
                                         readonly>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="status">Status</label>
+                                    <label class="form-label" for="status">{{ __('common.status') }}</label>
                                     <button type="button" id="model_status_button" class="btn form-control"
-                                        style=" border-radius: 7px;"> Status</button>
+                                        style=" border-radius: 7px;"> {{ __('common.status') }}</button>
                                 </div>
                             </div>
                         </div>
                         <div id="passwordFields" class="row d-none">
                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
-                                    <label for="password">New Password</label>
+                                    <label for="password">{{ __('administration.new_password') }}</label>
                                     <input type="password" name="password" id="password" class="form-control" required>
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
-                                    <label for="confirm_password">Confirm Password</label>
+                                    <label for="confirm_password">{{ __('administration.confirm_new_password') }}</label>
                                     <input type="password" name="confirm_password" id="confirm_password"
                                         class="form-control" required>
                                 </div>
@@ -282,21 +265,21 @@
                             <div class="col-md-4 d-flex justify-content-left">
                                 <button type="submit"
                                     style="border-radius: 7px;" name="action"
-                                    value="change_password" class="btn btn-primary">Submit</button>
+                                    value="change_password" class="btn btn-primary">{{ __('common.submit') }}</button>
                             </div>
                         </div>
                         <div class="d-flex justify-content-left col-md-4 gap-2 mx-auto">
                             <button type="submit" style="border-radius: 7px; font-size: 14px;" name="action" value="activate"
                                 id="activate" class="btn btn-success custom-button">
-                                Activate Employee
+                              {{__('administration.activate_emp')}}
                             </button>
                             <button type="submit" style="border-radius: 7px; padding: 3px 6px; font-size: 14px;" name="action" value="deactivate"
                                 id="deactivate" class="btn btn-danger custom-button">
-                                De-Activate Employee
+                               {{__('administration.deactivate_emp')}}
                             </button>
                             <button type="submit" style="border-radius: 7px; padding: 3px 6px; font-size: 14px;" name="action" value="password"
                                 id="changePasswordButton" class="btn btn-warning custom-button">
-                                Change Password
+                               {{__('common.change_passw')}}
                             </button>
                         </div>
                         @if ($errors->any())
@@ -314,17 +297,13 @@
         </div>
     </div>
 </div>
-
-
 @stop
-
 @push('script')
 <script type="text/javascript">
     $(document).ready(function() {
         var firstTh = $('.datatable-list thead th:first');
         firstTh.removeClass('sorting_asc');
     });
-
        $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -333,7 +312,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -341,11 +320,11 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert(__('common.er_fet_loc'));
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#location_id').trigger('change.');
             }
         });
@@ -357,7 +336,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -365,11 +344,11 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert(__('common.er_fet_unit'));
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#unit_id').trigger('change.');
             }
         });
@@ -381,7 +360,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function (data) {
-                        $('#department_id').empty().append('<option value="">Select Department</option>');
+                        $('#department_id').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function (index, department) {
                             $('#department_id').append(
                                 '<option value="' + department.id + '">' + department.name + '</option>'
@@ -390,22 +369,20 @@
                         $('#department_id').trigger('change');
                     },
                     error: function (xhr, status, error) {
-                        console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        console.error(__('common.er_fet_dep'), status, error);
+                        alert(__('common.er_fet_dep'));
                     },
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#department_id').trigger('change');
             }
         });
-
     function initializeDataTable(stateSave) {
         var tableID = '#datatable-list';
         if ($.fn.DataTable.isDataTable(tableID)) {
             $(tableID).DataTable().destroy();
         }
-
         var table = $('.datatable-list').DataTable({
                 autoWidth: false,
                 responsive: true,
@@ -429,7 +406,6 @@
                     bottom2Start: 'info',
                     bottom2End: 'paging'
                 },
-
                 ajax: {
                     url: "{{ admin_url('employee/list') }}",
                     type: 'POST',
@@ -450,7 +426,7 @@
                         d.designation = $('#designation').val();
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
-                         d.dashboard_comp = $('#dashboard_comp').val();
+                        d.dashboard_comp = $('#dashboard_comp').val();
                         d.dashboard_unit = $('#dashboard_unit').val();
                         d.dashboard_loc = $('#dashboard_loc').val();
                         d.dashboard_department = $('#dashboard_department').val();
@@ -578,7 +554,6 @@
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date;
                                 }
-
                             },
                             {
                                 extend: 'excel',
@@ -649,17 +624,14 @@
             $('#formsearch .select2').trigger('change');
             $('#formsearch .dates').val('');
             $('#formsearch .dates').trigger('change');
-
             setTimeout(function() {
                 table.draw();
             }, 150);
         });
-
         $(document).on('click', '.emplStatus', function(e) {
             e.preventDefault();
             var url = $(this).attr('href');
             var employeeId = url.split('/').pop();
-
             $.ajax({
                 url: '{{admin_url('employee/getEmployee')}}',
                 method: 'post',
@@ -677,17 +649,17 @@
                     $('#model_emp_id_hidden').val(response.emp_id);
                     var statusButton = $('#model_status_button');
                     if (response.status == 1) {
-                        statusButton.text('Pending').removeClass('btn-success btn-danger').addClass('btn-warning');
+                        statusButton.text("{{ __('common.pending') }}").removeClass('btn-success btn-danger').addClass('btn-warning');
                         $('#regForm button[name="action"][value="activate"]').removeClass('d-none');
                         $('#regForm button[name="action"][value="deactivate"]').addClass('d-none');
                         $('#changePasswordButton').addClass('d-none');
                     } else if (response.status == 2) {
-                        statusButton.text('Activated').removeClass('btn-warning btn-danger').addClass('btn-success');
+                        statusButton.text("{{ __('administration.activated') }}").removeClass('btn-warning btn-danger').addClass('btn-success');
                         $('#regForm button[name="action"][value="activate"]').addClass('d-none');
                         $('#regForm button[name="action"][value="deactivate"]').removeClass('d-none');
                         $('#changePasswordButton').removeClass('d-none');
                     } else if (response.status == 3) {
-                        statusButton.text('Deactivated').removeClass('btn-warning btn-success').addClass('btn-danger');
+                        statusButton.text("{{ __('administration.deactivated') }}").removeClass('btn-warning btn-success').addClass('btn-danger');
                         $('#regForm button[name="action"][value="activate"]').removeClass('d-none');
                         $('#regForm button[name="action"][value="deactivate"]').addClass('d-none');
                         $('#changePasswordButton').addClass('d-none');
@@ -699,7 +671,6 @@
                 }
             });
         });
-
          $(function() {
                 $('#changePasswordButton').on('click', function(event) {
                     event.preventDefault();
@@ -727,12 +698,12 @@
                     },
                     messages: {
                         password: {
-                            required: "Password is required",
-                            minlength: "Password must be at least 6 characters long"
+                            required: "{{ __('administration.password_req') }}",
+                            minlength: "{{ __('administration.password_must_6char') }}"
                         },
                         confirm_password: {
-                            required: "Confirm Password is required",
-                            equalTo: "Passwords do not match!"
+                            required: "{{ __('administration.conf_password_req') }}",
+                            equalTo: "{{ __('administration.password_not_match') }}"
                         }
                     },
                     errorElement: 'span',
@@ -764,8 +735,8 @@
             });
         $(document).on('click', '#activate', function(e) {
             e.preventDefault();
-            var title = '{{ __('Do You want to Activate Employee') }}';
-            var text = '{{ __('YES') }}';
+            var title = '{{ __('administration.do_you_want_active_emp') }}';
+            var text = '{{ __('common.yes') }}';
             var btncolor = '#dc3545';
             Swal.fire({
                 title: title,
@@ -814,8 +785,7 @@
                             table.draw();
                         },
                         error: function(data) {
-                            let msg = "Something went wrong";
-
+                            let msg = "{{ __('common.something_went_wrong') }}";
                             if (data.responseJSON && data.responseJSON.msg) {
                                 msg = data.responseJSON.msg;
                             }
@@ -825,17 +795,16 @@
                                     text: msg
                                 });
                         }
-
                     });
                 } else if (result.isDenied) {
-                    Swal.fire('Something went wrong', '', 'info');
+                    Swal.fire(__('common.something_went_wrong'), '', 'info');
                 }
             });
         });
         $(document).on('click', '#deactivate', function(e) {
             e.preventDefault();
-            var title = '{{ __(' Do You want to De - Activate Employee ') }}';
-            var text = '{{ __('YES ') }}';
+            var title = '{{ __('administration.do_you_want_deactive_emp') }}';
+            var text = '{{ __('common.yes') }}';
             var btncolor = '#dc3545';
             Swal.fire({
                 title: title,
@@ -887,7 +856,7 @@
                                 Swal.fire({
                                     icon: 'error',
                                     title: 'Error',
-                                    text: 'Employee Activation Failed.',
+                                    text: '{{ __('administration.emp_activation_fail') }}',
                                 });
                             } else {
                                 $.notify(data.responseJSON.msg, "error");
@@ -895,13 +864,11 @@
                         }
                     });
                 } else if (result.isDenied) {
-                    Swal.fire('Something went wrong', '', 'info');
+                    Swal.fire(__('common.something_went_wrong'), '', 'info');
                 }
             });
         });
-      
     }
-
     $(document).ready(function() {
         var savedState = localStorage.getItem('saveStateCheckbox') === 'true';
         $('#saveStateCheckbox').prop('checked', savedState);
@@ -914,11 +881,6 @@
             }
             initializeDataTable(isChecked);
         });
-
-
-
     });
 </script>
-
-
 @endpush

@@ -47,7 +47,7 @@ class Emgcy_Contact_Controller extends Controller
                                     </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -61,7 +61,7 @@ class Emgcy_Contact_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $typ_disaster  = $this->typ_disaster->select('id', 'typeof_disasters')->where('status', '1')->get();
@@ -81,9 +81,9 @@ class Emgcy_Contact_Controller extends Controller
                 'disaster_type' => 'required',
             ];
             $messages = [
-                'emp_name' => 'Please enter Name',
-                'contact_no' => 'Please enter Contact Number',
-                'disaster_type' => 'Please select Disaster Type',
+                'emp_name' => __('emergency.emp_name_req'),
+                'contact_no' => __('emergency.emg_contact_req'),
+                'disaster_type' => __('emergency.enter_dis_typ'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -92,15 +92,15 @@ class Emgcy_Contact_Controller extends Controller
             $insert_array = [
                 'emp_name' => $request->emp_name,
                 'contact_no' => $request->contact_no,
-                'disaster_type' =>decryptId($request->disaster_type),
+                'disaster_type' => decryptId($request->disaster_type),
                 'created_by' => Auth::id()
             ];
             $this->emgcy_contact->create($insert_array);
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('emergency/emergency_contact'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('emergency/emergency_contact'));
         }
     }
@@ -128,10 +128,11 @@ class Emgcy_Contact_Controller extends Controller
                 'edit_contact_no' => 'required',
                 'edit_disaster_type' => 'required',
             ];
+
             $messages = [
-                'edit_emp_name' => 'Please enter Name',
-                'edit_contact_no' => 'Please enter Contact Number',
-                'edit_disaster_type' => 'Please select Disaster Type',
+                'edit_emp_name' =>  __('emergency.emp_name_req'),
+                'edit_contact_no' => __('emergency.emg_contact_req'),
+                'edit_disaster_type' => __('emergency.enter_dis_typ'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -141,13 +142,13 @@ class Emgcy_Contact_Controller extends Controller
             $update_array = [
                 'emp_name' => $request->edit_emp_name,
                 'contact_no' => $request->edit_contact_no,
-                'disaster_type' =>decryptId($request->edit_disaster_type),
+                'disaster_type' => decryptId($request->edit_disaster_type),
                 'created_by' => Auth::id()
             ];
             $this->emgcy_contact->where('id', $id)->update($update_array);
             Session::flash(
                 'success',
-                'Your data has been updated successfully!'
+                __('common.updated_success_msg')
             );
 
             return redirect(
@@ -161,7 +162,7 @@ class Emgcy_Contact_Controller extends Controller
 
             Session::flash(
                 'error',
-                'Something went wrong, Please try after sometime!'
+                __('common.something_went_wrong')
             );
 
             return redirect(
@@ -174,36 +175,36 @@ class Emgcy_Contact_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->emgcy_contact->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Emergency Contact deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('emergency.emg_cont_delete_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-    public function exportPdf(Request $request)
+  public function exportPdf(Request $request)
     {
         try {
             $allData = $this->emgcy_contact->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Number',
-                'Contact Number',
-                'Disaster Type',
+                __("common.emp_name"),
+                __("common.contact_no"),
+                __("emergency.disater_typ"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Emergency Contact Details",
+                'pagetitle' => __("emergency.emg_contact_details"),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -211,8 +212,10 @@ class Emgcy_Contact_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('emergency.master.emergency_contact.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Emergency Contact.pdf";
+            $filename = __('emergency.emg_contact') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -223,15 +226,20 @@ class Emgcy_Contact_Controller extends Controller
         try {
             $allData = $this->emgcy_contact->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Number',
-                'Contact Number',
-                'Disaster Type',
+                __("common.emp_name"),
+                __("common.contact_no"),
+                __("emergency.disater_typ"),
                 __("common.created_date"),
+
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -240,10 +248,13 @@ class Emgcy_Contact_Controller extends Controller
                 $export[] =  $data->contact_no;
                 $export[] =  $data->typeof_disasters;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Emergency Contact.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('emergency.emg_contact') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

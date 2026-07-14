@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Audit Plan PDF')
+@section('title', __('audit.audit_plan_pdf'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -84,24 +84,24 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    AUDIT ATAR DETAILS - {{ $AuditMainData->audit_id }}
+                    {{ __('audit.audit_atar_details') }} - {{ $AuditMainData->audit_id }}
                 </td>
             </tr>
         </table>
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Reporter Details
+                    {{ __('audit.reporter_details') }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('common.reporter_name') }}</td>
                 <td class="value-cell"> {{ getUsername($AuditMainData->audit_reporter_id) }}</td>
-                <td class="label-cell">Reporter's Designation</td>
+                <td class="label-cell">{{ __('audit.reporter_designation') }}</td>
                 <td class="value-cell"> {{ getDesignationname($AuditMainData->audit_reporter_desg_id) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Reported Date and Time</td>
+                <td class="label-cell">{{ __('audit.reported_date_time') }}</td>
                 <td class="full-value-cell" colspan="4">
                     {{ Displaydatetimeformat($AuditMainData->audit_report_datetime) }}
                 </td>
@@ -110,7 +110,7 @@
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Operating Management Details
+                    {{ __('common.operating_management_details') }}
                 </td>
             </tr>
             <tr>
@@ -132,43 +132,43 @@
          <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                   Audit Operational Details
+                   {{ __('audit.audit_operational_details') }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Department</td>
+                <td class="label-cell">{{ __('audit.department') }}</td>
                 <td class="value-cell">  {{ getDepartment($AuditReportData->audit_dept_id) ?? '-' }}</td>
-                <td class="label-cell">Start Date</td>
+                <td class="label-cell">{{ __('common.start_date') }}</td>
                 <td class="value-cell">
                    {{ Displaydateformat($AuditReportData->start_date) ?? '-' }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">End Date</td>
+                <td class="label-cell">{{ __('common.end_date') }}</td>
                 <td class="value-cell"> {{ Displaydateformat($AuditReportData->end_date) ?? '-' }}</td>
-                <td class="label-cell">Time</td>
+                <td class="label-cell">{{ __('audit.time') }}</td>
                 <td class="value-cell">
                    {{ Displaytimeformat($AuditReportData->time) ?? '-' }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Auditor</td>
+                <td class="label-cell">{{ __('audit.auditor') }}</td>
                 <td class="full-value-cell" colspan="4">  {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditor))) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Lead Auditor</td>
+                <td class="label-cell">{{ __('audit.lead_auditor') }}</td>
                 <td class="full-value-cell" colspan="4"> {{ $AuditReportData->lead_auditor ? getUsername($AuditReportData->lead_auditor) : '-' }}</td>
             </tr>
              <tr>
-                <td class="label-cell">Auditee</td>
+                <td class="label-cell">{{ __('audit.auditee') }}</td>
                 <td class="full-value-cell" colspan="4"> {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditee))) }}</td>
             </tr>
              <tr>
-                <td class="label-cell">Lead Auditee</td>
+                <td class="label-cell">{{ __('audit.lead_auditee') }}</td>
                 <td class="full-value-cell" colspan="4"> {{ $AuditReportData->lead_auditee ? getUsername($AuditReportData->lead_auditee) : '-' }}</td>
             </tr>
              <tr>
-                <td class="label-cell">Comment</td>
+                <td class="label-cell">{{ __('audit.comment') }}</td>
                 <td class="full-value-cell" colspan="4">   {{ $AuditReportData->comments ? $AuditReportData->comments : '-' }}</td>
             </tr>
         </table>
@@ -176,30 +176,30 @@
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                 Audit Details
+                {{ __('audit.audit_details') }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Audit ID</td>
+                <td class="label-cell">{{ __('audit.audit_id') }}</td>
                 <td class="value-cell"> {{ $AuditMainData->audit_id ? $AuditMainData->audit_id : '-' }}</td>
-                <td class="label-cell">Audit Type</td>
+                <td class="label-cell">{{ __('audit.audit_type') }}</td>
                 <td class="value-cell">
                     {{ getAuditTypename(isset($AuditMainData->audit_type) ? $AuditMainData->audit_type : '-') }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Standards</td>
+                <td class="label-cell">{{ __('audit.standards') }}</td>
                 <td class="full-value-cell" colspan="4">{!! $AuditMainData->standards !!}</td>
             </tr>
             <tr>
-                <td class="label-cell">Scope</td>
+                <td class="label-cell">{{ __('audit.scope') }}</td>
                 <td class="full-value-cell" colspan="4"> {!! $AuditMainData->scope !!}</td>
             </tr>
             <tr>
-                <td class="label-cell">Criteria</td>
+                <td class="label-cell">{{ __('audit.criteria') }}</td>
                 <td class="full-value-cell" colspan="4"> {!! $AuditMainData->criteria !!}</td>
             </tr>
             <tr>
-                <td class="label-cell">Objective</td>
+                <td class="label-cell">{{ __('audit.objective') }}</td>
                 <td class="full-value-cell" colspan="4"> {!! $AuditMainData->objective !!}</td>
             </tr>
         </table>
@@ -208,15 +208,15 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Action Details
+                        {{ __('common.action_details') }}
                     </td>
                 </tr>
                 <thead>
                     <tr>
-                        <th class="label-cell">S.No</th>
-                        <th class="label-cell">Action Description</th>
-                        <th class="label-cell">Date/Time</th>
-                        <th class="label-cell">Attachments</th>
+                        <th class="label-cell">{{ __('common.sno') }}</th>
+                        <th class="label-cell">{{ __('common.act_dec') }}</th>
+                        <th class="label-cell">{{ __('common.date_time') }}</th>
+                        <th class="label-cell">{{ __('common.attachments') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -248,13 +248,13 @@
                                             style="max-width: 100px; max-height: 100px;">
                                     @else
                                         <a href="{{ asset( $firstFile->audit_file_path) }}" target="_blank">
-                                            View Document
+                                            {{ __('common.view_doc') }}
                                         </a>
                                     @endif
                                 </td>
                             @else
                                 <td class="label-cell">
-                                    No attachments
+                                    {{ __('common.no_att') }}
                                 </td>
                             @endif
                         </tr>
@@ -269,7 +269,7 @@
                                             style="max-width: 100px; max-height: 100px;">
                                     @else
                                         <a href="{{ asset( $file->audit_file_path) }}" target="_blank">
-                                            View Document
+                                            {{ __('common.view_doc') }}
                                         </a>
                                     @endif
                                 </td>
@@ -283,39 +283,39 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Approver Approval Details
+                        {{ __('audit.approver_approval_details') }}
                     </td>
                 </tr>
                 @foreach ($PlantApprovalDetails as $Plantdata)
                     <tr>
-                        <td class="label-cell">Status</td>
+                        <td class="label-cell">{{ __('common.status') }}</td>
                         <td class="value-cell">
                             @if ($Plantdata->approval_type_id == 3)
-                                <span class="badge bg-success" style="color: green;">Approved</span>
+                                <span class="badge bg-success" style="color: green;">{{ __('common.approved') }}</span>
                             @else
-                                <span class="badge bg-danger" style="color: red;">Rejected</span>
+                                <span class="badge bg-danger" style="color: red;">{{ __('common.rejected') }}</span>
                             @endif
                         </td>
-                        <td class="label-cell">Approved/Rejected Date & Time</td>
+                        <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
                         <td class="value-cell">
                             {{ Displaydatetimeformat($Plantdata->fk_uh_datetime) ?? '-' }}
                         </td>
                     </tr>
                     <tr>
-                        <td class="label-cell">Approved/Rejected By</td>
+                        <td class="label-cell">{{ __('common.app_rej_by') }}</td>
                         <td class="value-cell">{{ getUsername($Plantdata->fk_uh_login_id) ?? '-' }}</td>
-                        <td class="label-cell">CA Assigned To</td>
+                        <td class="label-cell">{{ __('common.ca_assigned_to') }}</td>
                         <td class="value-cell"> {{ getUsername($Plantdata->fk_assigner_role_id) ?? '-' }}</td>
                     </tr>
                     @if ($Plantdata->approval_type_id == 4)
                         <tr>
-                            <td class="label-cell">Rejected for Reason</td>
+                            <td class="label-cell">{{ __('common.rej_for_res') }}</td>
                             <td class="full-value-cell" colspan="4"> {{ $Plantdata->fk_uh_app_desc }}</td>
                         </tr>
                     @endif
                     @if ($Plantdata->approval_type_id == 3)
                         <tr>
-                            <td class="label-cell">Approved Reason</td>
+                            <td class="label-cell">{{ __('common.app_res') }}</td>
                             <td class="full-value-cell" colspan="4"> {{ $Plantdata->fk_uh_app_desc }}</td>
                         </tr>
                     @endif

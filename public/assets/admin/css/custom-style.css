@@ -325,3 +325,72 @@ table.dataTable.dtr-inline.collapsed>tbody>tr>th.dtr-control:before {
 
     background-color: var(--color-gray) !important;
 }
+html[dir="rtl"] .side-menu__item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+html[dir="rtl"] .side-menu__label{
+    flex:1;
+    text-align:right;
+    margin-right:10px;
+}
+
+html[dir="rtl"] .side-menu__angle{
+    margin-left:10px;
+}
+
+
+/* ===== Global Dashboard RTL Fixes ===== */
+[dir="rtl"] .media-body,
+[dir="rtl"] .dashboard_metric_name,
+[dir="rtl"] .countclass {
+    text-align: right !important;
+}
+
+/* Flip ApexCharts legend marker/label order in RTL */
+[dir="rtl"] .apexcharts-legend-series {
+    display: inline-flex !important;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+}
+
+/* Right-align the legend text itself */
+[dir="rtl"] .apexcharts-legend-text {
+    margin-right: 0 !important;
+    margin-left: 6px !important;
+    text-align: right !important;
+}
+/* Align ApexCharts export dropdown menu under the icon in RTL (icon is on the left) */
+[dir="rtl"] .apexcharts-menu {
+    left: 0 !important;
+    right: auto !important;
+    text-align: right !important;
+}
+
+/* Fix DataTables export dropdown visibility (text color only — keep default left-aligned layout) */
+.dropdown-menu.dt-button-collection {
+    background-color: #ffffff !important;
+}
+
+.dropdown-menu.dt-button-collection a.dt-button.dropdown-item {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+}
+
+.dropdown-menu.dt-button-collection a.dt-button.dropdown-item span {
+    color: #000000 !important;
+}
+
+.dropdown-menu.dt-button-collection a.dt-button.dropdown-item:hover,
+.dropdown-menu.dt-button-collection a.dt-button.dropdown-item:hover span {
+    background-color: #f0f0f0 !important;
+    color: #000000 !important;
+}
+
+/* Only reposition the box to the correct side in RTL — leave text alignment as-is */
+[dir="rtl"] .dropdown-menu.dt-button-collection {
+    left: auto !important;
+    right: 0 !important;
+}

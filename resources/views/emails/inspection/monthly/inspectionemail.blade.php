@@ -16,43 +16,43 @@
                     <tr>
                         <td colspan="4" align="center"
                             style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Inspection Details</b>
+                            <b>{{ __('safety_inspection_management.inspection_details') }}</b>
                         </td>
                     </tr>
                     <tr>
-                        <td><b>Inspection ATAR Id</b></td>
+                        <td><b>{{ __('safety_inspection_management.inspection_atar_id') }}</b></td>
                         <td colspan="3">{{ $details['insp_atar_uni_id'] ?? 'N/A' }}</td>
                     </tr>
                     <tr>
-                        <td><b>Reporter Name</b></td>
+                        <td><b>{{ __('safety_inspection_management.reporter_name') }}</b></td>
                         <td colspan="3">{{ getUsername($details['insp_reporter_id'] ?? null) }}</td>
                     </tr>
                     <tr>
-                        <td><b>Reporter Designation</b></td>
+                        <td><b>{{ __('safety_inspection_management.reporters_designation') }}</b></td>
                         <td colspan="3">{{ getUserdesignation($details['insp_reporter_desg_id'] ?? null) }}</td>
                     </tr>
                     <tr>
-                        <td><b>Reported Date & Time</b></td>
+                        <td><b>{{ __('safety_inspection_management.reported_date_time_col') }}</b></td>
                         <td colspan="3">{{ Displaydatetimeformat($details['insp_report_datetime'] ?? null) }}</td>
                     </tr>
                     <tr>
-                        <td><b>Company Name</b></td>
+                        <td><b>{{ __('common.company_name') }}</b></td>
                         <td colspan="3">{{ getCompanyname($details['insp_comp_id'] ?? null) }}</td>
                     </tr>
                     <tr>
-                        <td><b>Location Name</b></td>
+                        <td><b>{{ __('common.loc_name') }}</b></td>
                         <td colspan="3">{{ getLocationname($details['insp_area_id'] ?? null) }}</td>
                     </tr>
                     <tr>
-                        <td><b>Unit Name</b></td>
+                        <td><b>{{ __('common.unit_name') }}</b></td>
                         <td colspan="3">{{ getUnitname($details['insp_building_id'] ?? null) }}</td>
                     </tr>
                     <tr>
-                        <td><b>Department Name</b></td>
+                        <td><b>{{ __('common.dept_name') }}</b></td>
                         <td colspan="3">{{ getDepartment($details['insp_dept_id'] ?? null) }}</td>
                     </tr>
                     <tr>
-                        <td><b>Category</b></td>
+                        <td><b>{{ __('safety_inspection_management.category') }}</b></td>
                         <td colspan="3">{{ $details['fk_item_cat_id'] ?? 'N/A' }}</td>
                     </tr>
                 </tbody>

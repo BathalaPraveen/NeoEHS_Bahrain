@@ -3,13 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Spatie\SimpleExcel\SimpleExcelWriter;
-
-
 use Str;
 use PDF;
 use Mail;
@@ -17,7 +14,6 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 use App\Models\User;
 use App\Models\UserRole;
 
@@ -30,32 +26,26 @@ class UserRoleController extends Controller
         $this->user_role = new UserRole();
         $this->user = new User();
     }
-
-
     public function index(Request $request)
     {
-
         if (Auth::check()) {
             if ($request->ajax()) {
                 try {
-
                     $data =  $this->user_role->list();
                     // dd($data);
-
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('status', function ($row) {
-                            $text = "<span style='color:red'>In-Active<span>";
+                            $text = "<span style='color:red'>" . __('common.inactive') . "<span>";
                             if ($row->id != 1) {
                                 if ($row->status == 1) {
-                                    $text = "<span style='color:green;cursor:pointer' class= 'statusChange' data-id='" . encryptId($row->id) . "' data-type = '1' >Active<span>";
+                                    $text = "<span style='color:green;cursor:pointer' class= 'statusChange' data-id='" . encryptId($row->id) . "' data-type = '1' >" . __('common.active') . "<span>";
                                 } else if ($row->status == 0) {
-                                    $text = "<span style='color:red;cursor:pointer' class= 'statusChange' data-id='" . encryptId($row->id) . "' data-type = '0' >In-Active<span>";
+                                    $text = "<span style='color:red;cursor:pointer' class= 'statusChange' data-id='" . encryptId($row->id) . "' data-type = '0' >" . __('common.inactive') . "<span>";
                                 }
                             } else {
                                 $text = '-';
                             }
-
                             return $text;
                         })
                         ->addColumn('role_name', function ($row) {
@@ -69,15 +59,13 @@ class UserRoleController extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-
                             if ($row->id != 1) {
-                                $btn = '<a href="' . admin_url('administration/role/view/' . encryptId($row->id)) . '"   class="" title="View"><i class="fa-solid fa-eye"></i></a> ';
-                                $btn .= '<a href="' . admin_url('administration/role/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square"></i> ';
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn = '<a href="' . admin_url('administration/role/view/' . encryptId($row->id)) . '"   class="" title="' . __('common.view') . '"><i class="fa-solid fa-eye"></i></a> ';
+                                $btn .= '<a href="' . admin_url('administration/role/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square"></i> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             } else {
                                 $btn .= '-';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date', 'created_by', 'status'])
@@ -88,21 +76,17 @@ class UserRoleController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     report($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
-
         $data = array(
             'delete_url' => admin_url('administration/role/delete')
         );
-
         return view('master.role.list', $data);
     }
-
     public function Add(Request $request)
     {
-
         try {
             $data = array();
             return view('master.role.add', $data);
@@ -110,52 +94,39 @@ class UserRoleController extends Controller
             report($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
-
             $rules = [
                 'role_id' => 'required',
                 'role_name' => 'required',
-
             ];
             $messages = [
-                'role_id.required' => 'Please enter User Role ID',
-                'role_name.required' => 'Please enter User Role Name',
+                'role_id.required' => __('administration.role_id_required'),
+                'role_name.required' => __('administration.role_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             try {
-
                 $this->user_role->store();
-
-                Session::flash('success', 'User Role added successfully!');
+                Session::flash('success', __('administration.role_added_success'));
             } catch (Exception $ex) {
-
-
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
-
             return redirect(admin_url('administration/role/list'));
         } catch (Exception $ex) {
-
-
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('administration/role/list'));
         }
     }
-
     public function View(Request $request)
     {
         try {
             $id = decryptId($request->id);
             if (Auth::check()) {
                 $role = $this->user_role->selectOne($id);
-
                 $data = array(
                     'role' => $role,
                 );
@@ -165,14 +136,11 @@ class UserRoleController extends Controller
             report($ex);
         }
     }
-
     public function Edit(Request $request)
     {
         try {
             $id = decryptId($request->id);
-
             $role = $this->user_role->selectOne($id);
-
             $data = array(
                 'role' => $role,
             );
@@ -181,45 +149,36 @@ class UserRoleController extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
             $id = decryptId($request->id);
-
             $rules = [
                 'role_id' => 'required',
                 'role_name' => 'required',
             ];
             $messages = [
-                'role_id.required' => 'Please enter User Role ID',
-                'role_name.required' => 'Please enter User Role Name',
+                'role_id.required' => __('administration.role_id_required'),
+                'role_name.required' => __('administration.role_name_required'),
             ];
-
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->user_role->updates($id);
-
-            Session::flash('success', 'User Role updated successfully!');
+            Session::flash('success', __('administration.role_updated_success'));
             return redirect(admin_url('administration/role/list'));
         } catch (Exception $ex) {
-
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('administration/role/list'));
         }
     }
-
-
     public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $role_name = $request->role_name;
             $id = $request->id;
             if ($id == '') {
-
-
                 $record = $this->user_role->uniqueCheck($role_name);
             } else {
                 $id = decryptId($id);
@@ -231,123 +190,101 @@ class UserRoleController extends Controller
             return Response::json(true);
         }
     }
-
-
     public function StatusChange(Request $request)
     {
-
         try {
             $id = decryptId($request->id);
-
             $this->user_role->statuschange($id);
-
-            return response()->json(['status' => 'success', 'msg' => 'User Role status changed'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.role_status_changed')], 200);
         } catch (Exception $ex) {
-
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function Delete(Request $request)
     {
-
         try {
             $id = decryptId($request->id);
             $this->user_role->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'User Role deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('administration.role_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
-
     public function ExportExcel(Request $request)
     {
-
         try {
-
             $allData = $this->user_role->exportdata();
-
             $header = [
-                'No.',
-                'User Role ID',
-                'User Role Name',
-                'User Role Status',
-                'Created Date',
+                __('common.sno'),
+                __('common.user_role_id'),
+                __('administration.role_name'),
+                __('common.status'),
+                __('common.created_date'),
             ];
-
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-
                 $export = [];
-                $export['No.'] =  $i;
-                $export['User Role ID'] =  $data->role_id;
-                $export['User Role Name'] =  $data->role_name;
-                $export['User Role Status'] =  $data->status == 1 ? 'Active' : 'In-Active';
+                $export[__('common.sno')] =  $i;
+                $export[__('common.user_role_id')] =  $data->role_id;
+                $export[__('administration.role_name')] =  $data->role_name;
+                $export[__('common.status')] =  $data->status == 1 ? __('common.active') : __('common.inactive');
                 // $export['Created User'] =  getusername($data->created_by);
-                $export['Created Date'] =  Displaydateformat($data->created_at);
-
+                $export[__('common.created_date')] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
-
                 $i++;
             }
-
-            $writer = SimpleExcelWriter::streamDownload('User Role.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('common.user_role') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
                 );
         } catch (Exception $ex) {
-
             report($ex);
         }
     }
-
     public function ExportPdf(Request $request)
     {
-
         try {
-
             $allData = $this->user_role->exportdata();
-
             $header = [
-                'No.',
-                'User Role ID',
-                'User Role Name',
-                'User Role Status',
-                'Created Date',
+                __('common.sno'),
+                __('common.user_role_id'),
+                __('administration.role_name'),
+                __('common.status'),
+                __('common.created_date'),
             ];
-
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "User Role Details",
+                'pagetitle' => __('administration.role_details_pdf'),
             );
-
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
-
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-
+            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('master.role.pdf', $data);
             $html = $view->render();
-
-
-
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-
-            $filename = "User Role.pdf";
+            $filename = __('common.user_role') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
-
             report($ex);
         }
     }

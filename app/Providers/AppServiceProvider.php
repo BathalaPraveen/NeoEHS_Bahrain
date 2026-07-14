@@ -774,10 +774,11 @@ class AppServiceProvider extends ServiceProvider
             } else {
                 $langid = env('APP_LOCALE');
             }
-
             $currentlanguage = Language::where('short_name', $langid)->first();
             View::share('currentlanguage', $currentlanguage);
-
+            $rtlLanguages = ['ar', 'ur', 'he', 'fa']; // adjust to whatever short_name codes you use
+            $isRtl = in_array($langid, $rtlLanguages);
+            View::share('isRtl', $isRtl);
             $languageDetails = Language::orderBy('sort_order', 'ASC')->get();
             View::share('languageDetails', $languageDetails);
 

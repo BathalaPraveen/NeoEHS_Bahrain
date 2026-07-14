@@ -1,11 +1,9 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assessment Q/A Master')
+@section('title', __('training.assessment_qa_master'))
 @section('pageurl', admin_url('trng/question/list'))
 @section('content')
-
       <div class="main-content app-content">
         <div class="container-fluid">
-
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -13,21 +11,20 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Assessment Q/A</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('training.assessment_qa') }}</li>
                         </ol>
                     </nav>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Question List</h5>
+                                    <h5 class="card-title">{{ __('training.question_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                     <x-button-add href="{{ admin_url('trng/question/add') }}" dataId=""
@@ -36,16 +33,14 @@
                             </div>
                         </div>
                         <div class="card-body">
-                         
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Type</th>
-                                            <th>Question</th>
+                                            <th>{{ __('training.type') }}</th>
+                                            <th>{{ __('training.exam_question') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -89,7 +84,6 @@
                         bottom2Start: 'info',
                         bottom2End: 'paging'
                     },
-
                     ajax: {
                         url: "{{ admin_url('trng/question/list') }}",
                         type: 'POST',
@@ -97,7 +91,6 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
                                 .attr('content')
                         },
-                       
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -112,7 +105,6 @@
                             data: 'question',
                             name: 'question'
                         },
-                        
                         {
                             data: 'created_at',
                             name: 'created_at'
@@ -158,25 +150,21 @@
                                     text: '{{ __('common.excel') }}',
                                     action: function(e, dt, button, config) {
                                         var searchValue = $('#datatable-list_filter input').val();
-                                       
                                         status = $('#status').val();
                                         $(".dt-button").removeClass('processing');
                                         $('body').click();
                                       window.location.href =
                                             "{{ admin_url('trng/question/export/excel') }}" +
                                             '?search=' + searchValue;
-                                            
                                     }
                                 },
                             ]
                         },
-
                         {
                             "extend": 'pageLength',
                             "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                         }
                     ],
-
                 });
                 table.on('length.dt', function(e, settings, len) {
                     var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
@@ -193,9 +181,6 @@
                         table.draw();
                     }, 150);
                 });
-
-           
-       
             });
     </script>
     @endpush

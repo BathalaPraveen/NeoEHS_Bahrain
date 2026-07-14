@@ -38,7 +38,7 @@ class Emergency_Alert_Controller extends Controller
     private $equipment_steps;
     private $disaster_procedures;
     private $emgcy_contact;
-    
+
 
     public function __construct()
     {
@@ -73,24 +73,24 @@ class Emergency_Alert_Controller extends Controller
                             $empId = $user->id;
                             // $user_type = $user->role;
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('emergency/alert/edit/' . encryptId($row->emgcy_alert_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('emergency/alert/edit/' . encryptId($row->emgcy_alert_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('emergency/alert/view/' . encryptId($row->emgcy_alert_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('emergency/alert/view/' . encryptId($row->emgcy_alert_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= '<a href="' . admin_url('emergency/alert/pdf/' . encryptId($row->emgcy_alert_id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
+                            $btn .= '<a href="' . admin_url('emergency/alert/pdf/' . encryptId($row->emgcy_alert_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
 
                             if (($user_role == ROLE_SUPERADMIN || $user_role == ROLE_ADMIN) && CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->emgcy_alert_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->emgcy_alert_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
 
                             return $btn;
                         })
-                        ->rawColumns(['action','created_date_time'])
+                        ->rawColumns(['action', 'created_date_time'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -99,7 +99,10 @@ class Emergency_Alert_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json([
+                        'status' => 'error',
+                        'msg' => __('common.tryafter')
+                    ], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -177,12 +180,12 @@ class Emergency_Alert_Controller extends Controller
             ];
 
             $messages = [
-                'cont_company.required' => 'company is required.',
-                'cont_unit.required' => 'unit is required.',
-                'cont_location.required' => 'location is required.',
-                'cont_dept.required' => 'department is required.',
-                'disaster.required' => 'disaster is required.',
-                'description.required' => 'description is required.',
+                'cont_company.required' => "{{ __('administration.compname_req') }}",
+                'cont_unit.required' => "{{ __('administration.unitname_req') }}",
+                'cont_location.required' => "{{ __('administration.location_name_req') }}",
+                'cont_dept.required' => "{{ __('administration.department_name_req') }}",
+                'disaster.required' => "{{ __('emergency.dis_typ_req') }}",
+                'description.required' => "{{ __('administration.description_req') }}",
 
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -211,7 +214,7 @@ class Emergency_Alert_Controller extends Controller
                 $emplist  = is_array($emergency['employess'])
                     ? $emergency['employess']
                     : explode(',', $emergency['employess']); // convert string to array if CSV
-                $assignedUsers = array_unique(array_merge( $emplist));
+                $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
                     $officer_email = explode(',', $officer_email);
@@ -221,7 +224,7 @@ class Emergency_Alert_Controller extends Controller
                     new EmergencyStoreAndUpdateEmail($details)
                 );
                 $notfid = $emergency['emgcy_alert_id'];
-                $message = 'New Emergency Alert has been created';
+                $message = __('emergency.emg_notf_cre_message');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -229,9 +232,11 @@ class Emergency_Alert_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => (getUsername($emergency['reporter_id'])) . ' has created a Emergency Alert on ' . displaydateformat($emergency['created_at']) . ' and
-                         Reported Date & Time' .
-                            Displaydatetimeformat($emergency['created_date_time']),
+                        'message' => __('emergency.emg_created_by', [
+                            'user' => getUsername($emergency['reporter_id']),
+                            'date' => displaydateformat($emergency['created_at']),
+                            'datetime' => Displaydatetimeformat($emergency['created_date_time']),
+                        ]),
                         'icon' => $img,
                         'module' => 14,
                         'style' => 'font-size: 1rem;'
@@ -241,15 +246,15 @@ class Emergency_Alert_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('emergency/alert'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('emergency/alert'));
         }
     }
@@ -323,12 +328,12 @@ class Emergency_Alert_Controller extends Controller
             ];
 
             $messages = [
-                'cont_company.required' => 'company is required.',
-                'cont_unit.required' => 'unit is required.',
-                'cont_location.required' => 'location is required.',
-                'cont_dept.required' => 'department is required.',
-                'disaster.required' => 'disaster is required.',
-                'description.required' => 'description is required.',
+                'cont_company.required' => "{{ __('administration.compname_req') }}",
+                'cont_unit.required' => "{{ __('administration.unitname_req') }}",
+                'cont_location.required' => "{{ __('administration.location_name_req') }}",
+                'cont_dept.required' => "{{ __('administration.department_name_req') }}",
+                'disaster.required' => "{{ __('emergency.dis_typ_req') }}",
+                'description.required' => "{{ __('administration.description_req') }}",
 
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -356,7 +361,7 @@ class Emergency_Alert_Controller extends Controller
             $emplist  = is_array($emergency['employess'])
                 ? $emergency['employess']
                 : explode(',', $emergency['employess']); // convert string to array if CSV
-            $assignedUsers = array_unique(array_merge( $emplist));
+            $assignedUsers = array_unique(array_merge($emplist));
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
                 $officer_email = explode(',', $officer_email);
@@ -366,7 +371,7 @@ class Emergency_Alert_Controller extends Controller
                 new EmergencyStoreAndUpdateEmail($details)
             );
             $notfid = $emergency['emgcy_alert_id'];
-            $message = 'The Emergency Alert has been Updated';
+            $message = __('emergency.emg_notf_update_message');
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -374,9 +379,11 @@ class Emergency_Alert_Controller extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
-                    'message' => (getUsername($emergency['updated_by'])) . ' has upaded a Emergency Alert on ' . displaydateformat($emergency['updated_at']) . ' and
-                    Reported Date & Time' .
-                        Displaydatetimeformat($emergency['created_date_time']),
+                    'message' => __('emergency.emg_updated_by', [
+                        'user' => getUsername($emergency['updated_by']),
+                        'date' => displaydateformat($emergency['updated_at']),
+                        'datetime' => Displaydatetimeformat($emergency['created_date_time']),
+                    ]),
                     'icon' => $img,
                     'module' => 7,
                     'style' => 'font-size: 1rem;'
@@ -386,12 +393,12 @@ class Emergency_Alert_Controller extends Controller
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('emergency/alert'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('emergency/alert'));
         }
     }
@@ -415,7 +422,7 @@ class Emergency_Alert_Controller extends Controller
         return view('emergency.alert.view', $data);
     }
 
-    public function pdf($emgcy_alert_id)
+     public function pdf($emgcy_alert_id)
     {
         try {
             $id = decryptId($emgcy_alert_id);
@@ -425,27 +432,28 @@ class Emergency_Alert_Controller extends Controller
             $equipmentUsage = $this->equipment_steps->getEqumentsUsages($equipmentIds);
             $procedures = $this->disaster_procedures->getprocedures($EmergencyData->disaster_type_id);
             $contacts = $this->emgcy_contact->getcontacts($EmergencyData->disaster_type_id);
-
             $data = [
                 'EmergencyData' => $EmergencyData,
                 'equipmentUsage' => $equipmentUsage,
                 'procedures' => $procedures,
                 'contacts' => $contacts,
-                'pagetitle' => "Emergency Alert"
+                'pagetitle' => __('emergency.emg_alert')
             ];
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('emergency.alert.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Emergency Alert.pdf";
+            $filename = __('emergency.emg_pdf_act_file_name');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -480,34 +488,34 @@ class Emergency_Alert_Controller extends Controller
         ]);
     }
 
-    public function emergency_exportPdf(Request $request)
+   public function emergency_exportPdf(Request $request)
     {
         try {
             $allData = $this->emergency_alert->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S No',
-                'Alert ID',
-                'Disaster Type',
-                'Company Name',
-                'Location Name',
-                'Unit Name',
-                'Department Name',
-                'Created Date',
+                __("common.sno"),
+                __('emergency.emg_alert_id'),
+                __('emergency.disater_typ'),
+                __('common.company_name'),
+                __('common.loc_name'),
+                __('common.unit_name'),
+                __('common.dept_name'),
+                __('common.created_date'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Emergency Alert",
+                'pagetitle' => __('emergency.emg_alert'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -515,8 +523,10 @@ class Emergency_Alert_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('emergency.alert.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Emergency Alert.pdf";
+            $filename = __('emergency.emg_pdf_file_name');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -529,18 +539,22 @@ class Emergency_Alert_Controller extends Controller
         try {
             $allData = $this->emergency_alert->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S No',
-                'Alert ID',
-                'Disaster Type',
-                'Company Name',
-                'Location Name',
-                'Unit Name',
-                'Department Name',
-                'Created Date',
+                __("common.sno"),
+                __('emergency.emg_alert_id'),
+                __('emergency.disater_typ'),
+                __('common.company_name'),
+                __('common.loc_name'),
+                __('common.unit_name'),
+                __('common.dept_name'),
+                __('common.created_date'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -552,10 +566,13 @@ class Emergency_Alert_Controller extends Controller
                 $export[] =  $data->unit_name ?: '-';
                 $export[] =  $data->department_name ?: '-';
                 $export[] = Displaydateformat($data->created_date_time);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Emergency Alert.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('emergency.emg_excel_file_name') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -572,9 +589,9 @@ class Emergency_Alert_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->emergency_alert->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Emergency Alert deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('emergency.emg_alert_delete')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 }

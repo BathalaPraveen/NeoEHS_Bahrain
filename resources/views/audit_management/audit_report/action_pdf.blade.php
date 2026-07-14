@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Audit Report PDF')
+@section('title', __('audit.audit_report_pdf'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -85,7 +85,7 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    AUDIT REPORT DETAILS -   {{ $AuditReportData->audit_plan_id }}
+                    {{ __('audit.audit_report_details') }} -   {{ $AuditReportData->audit_plan_id }}
                 </td>
             </tr>
         </table>
@@ -93,17 +93,17 @@
     <table class="info-table">
         <tr>
             <td colspan="4" class="section-header">
-                Reporter Details
+                {{ __('audit.reporter_details') }}
             </td>
         </tr>
         <tr>
-            <td class="label-cell">Reporter Name</td>
+            <td class="label-cell">{{ __('common.reporter_name') }}</td>
             <td class="value-cell">    {{ getUsername($AuditPlanData->audit_reporter_id) }}</td>
-            <td class="label-cell">Reporter's Designation</td>
+            <td class="label-cell">{{ __('audit.reporter_designation') }}</td>
             <td class="value-cell"> {{ getDesignationname($AuditPlanData->audit_reporter_desg_id) }}</td>
         </tr>
         <tr>
-            <td class="label-cell">Reported Date and Time</td>
+            <td class="label-cell">{{ __('common.reported_date_time') }}</td>
             <td class="full-value-cell" colspan="4" >  {{ Displaydatetimeformat($AuditPlanData->audit_report_datetime) }}</td>
 
         </tr>
@@ -111,7 +111,7 @@
     <table class="info-table">
         <tr>
             <td colspan="4" class="section-header">
-               Operating Management Details
+               {{ __('audit.operating_management_details') }}
             </td>
         </tr>
         <tr>
@@ -133,31 +133,31 @@
        <table class="info-table">
         <tr>
             <td colspan="4" class="section-header">
-              Audit Details
+              {{ __('audit.audit_details') }}
             </td>
         </tr>
         <tr>
-            <td class="label-cell">Audit ID</td>
+            <td class="label-cell">{{ __('audit.audit_id') }}</td>
             <td class="value-cell">{{ $AuditPlanData->audit_id ? $AuditPlanData->audit_id : '-' }}</td>
-            <td class="label-cell">Audit Type</td>
+            <td class="label-cell">{{ __('audit.audit_type') }}</td>
             <td class="value-cell">{{ getAuditTypename(isset($AuditPlanData->audit_type) ? $AuditPlanData->audit_type : '-') }}</td>
         </tr>
         <tr>
-            <td class="label-cell">Standards</td>
+            <td class="label-cell">{{ __('audit.standards') }}</td>
             <td class="value-full" colspan="4" >{{ $AuditPlanData->standards ? $AuditPlanData->standards : '-' }}</td>
 
         </tr>
         <tr>
-            <td class="label-cell">Scope</td>
+            <td class="label-cell">{{ __('audit.scope') }}</td>
             <td class="value-full" colspan="4"> {!! $AuditPlanData->scope !!}</td>
         </tr>
 
          <tr>
-            <td class="label-cell">Criteria</td>
+            <td class="label-cell">{{ __('audit.criteria') }}</td>
             <td class="value-full" colspan="4"> {!!$AuditPlanData->criteria !!}</td>
         </tr>
           <tr>
-            <td class="label-cell">Objective</td>
+            <td class="label-cell">{{ __('audit.objective') }}</td>
             <td class="value-full" colspan="4"> {!! $AuditPlanData->objective !!}</td>
         </tr>
     </table>
@@ -165,39 +165,39 @@
      <table class="info-table">
         <tr>
             <td colspan="4" class="section-header">
-                Audit Operational Details
+                {{ __('audit.audit_operational_details') }}
             </td>
         </tr>
         <tr>
-            <td class="label-cell">Department</td>
+            <td class="label-cell">{{ __('audit.department') }}</td>
             <td class="value-cell">{{ getDepartment($AuditReportData->audit_dept_id) ?? '-' }}</td>
-            <td class="label-cell">Start Date</td>
+            <td class="label-cell">{{ __('common.start_date') }}</td>
             <td class="value-cell">{{ Displaydateformat($AuditReportData->start_date) ?? '-' }}</td>
         </tr>
         <tr>
-            <td class="label-cell">End Date</td>
+            <td class="label-cell">{{ __('common.end_date') }}</td>
             <td class="value-cell"> {{ Displaydateformat($AuditReportData->end_date) ?? '-' }}</td>
-            <td class="label-cell">Time</td>
+            <td class="label-cell">{{ __('audit.time') }}</td>
             <td class="value-full" colspan="4">  {{ Displaytimeformat($AuditReportData->time) ?? '-' }}</td>
         </tr>
          <tr>
-            <td class="label-cell">Auditor</td>
+            <td class="label-cell">{{ __('audit.auditor') }}</td>
             <td class="value-full" colspan="4">  {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditor))) }}</td>
         </tr>
         <tr>
-            <td class="label-cell">Lead Auditor</td>
+            <td class="label-cell">{{ __('audit.lead_auditor') }}</td>
             <td class="value-full" colspan="4"> {{ $AuditReportData->lead_auditor ? getUsername($AuditReportData->lead_auditor) : '-' }}</td>
         </tr>
         <tr>
-            <td class="label-cell">Auditee</td>
+            <td class="label-cell">{{ __('audit.auditee') }}</td>
             <td class="value-full" colspan="4"> {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $AuditReportData->auditee))) }}</td>
         </tr>
          <tr>
-            <td class="label-cell">Lead Auditee</td>
+            <td class="label-cell">{{ __('audit.lead_auditee') }}</td>
             <td class="value-full" colspan="4">  {{ $AuditReportData->lead_auditee ? getUsername($AuditReportData->lead_auditee) : '-' }}</td>
         </tr>
         <tr>
-            <td class="label-cell">Comment</td>
+            <td class="label-cell">{{ __('audit.comment') }}</td>
             <td class="value-full" colspan="4"> {{ $AuditReportData->comments ? $AuditReportData->comments : '-' }}</td>
         </tr>
     </table>
@@ -208,13 +208,13 @@
                                         @if ($AuditReportData->audit_plan_app_status >= 7)
                                             <div class="col-12">
                                                 <div class="section-header ">
-                                                    <b>Audit Report Form</b>
+                                                    <b>{{ __('audit.audit_report_form') }}</b>
                                                 </div>
                                                 @if ($audit_ca->count() > 0 && $AuditReportData->req_ca == 1)
                                                     <div class="col-12">
                                                         <div class="card-header m-0"
                                                             style="background: #203669 !important; padding:10px; color:#ffffff; margin-top:10px;">
-                                                            <b>Required Corrective Action</b>
+                                                            <b>{{ __('audit.required_corrective_action') }}</b>
                                                         </div>
                                                         <table
                                                             style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 10px;">
@@ -222,32 +222,36 @@
                                                                 <tr>
                                                                     <th
                                                                         style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        S.No</th>
+                                                                        {{ __('common.sno') }}</th>
                                                                     <th
                                                                         style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        Non Conformity</th>
+                                                                        {{ __('audit.non_conformity') }}</th>
                                                                     <th
                                                                         style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        Description</th>
+                                                                        {{ __('audit.description') }}</th>
                                                                     <th
                                                                         style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        Image</th>
+                                                                        {{ __('audit.image') }}</th>
                                                                     <th
                                                                         style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        Send Atar</th>
+                                                                        {{ __('audit.send_atar') }}</th>
                                                                     <th
                                                                         style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        Action By</th>
+                                                                        {{ __('audit.action_by') }}</th>
                                                                     <th
                                                                         style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        Target Date</th>
+                                                                        {{ __('audit.target_date') }}</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 @foreach ($audit_ca as $index => $capa)
                                                                     @php
                                                                         $row = $index + 1;
-                                                                        $nc_types = ['Critical', 'Major', 'Minor'];
+                                                                        $nc_types = [
+                                                                                __('audit.critical'),
+                                                                                __('audit.major'),
+                                                                                __('audit.minor')
+                                                                            ];
                                                                     @endphp
                                                                     <tr>
                                                                         <td
@@ -269,7 +273,7 @@
                                                                         </td>
                                                                         <td
                                                                             style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                            {{ $capa->send_atar == 1 ? 'Yes' : 'No' }}
+                                                                            {{ $capa->send_atar == 1 ? __('common.yes') : __('common.no') }}
                                                                         </td>
                                                                         <td style="border: 1px solid #ddd; padding: 8px;">
                                                                             {{ getUsername($capa->action_by) ?? '-' }}</td>
@@ -286,7 +290,7 @@
                                                 @if ($audit_other_recom_rep->count() > 0)
                                                     <div class="col-12" style="margin-top: 10px;">
                                                         <div class="section-header">
-                                                            <b>Recommendation For Continual Improvement</b>
+                                                            <b>{{ __('audit.recommendation_for_continual_improvement') }}</b>
                                                         </div>
                                                         <table
                                                             style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top:10px;">
@@ -294,13 +298,13 @@
                                                                 <tr>
                                                                     <th
                                                                         style="width: 5%; border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        S.No</th>
+                                                                        {{ __('common.sno') }}</th>
                                                                     <th
                                                                         style="width: 60%; border: 1px solid #ddd; padding: 8px; text-align: left;">
-                                                                        Description</th>
+                                                                        {{ __('audit.description') }}</th>
                                                                     <th
                                                                         style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left;">
-                                                                        Action By</th>
+                                                                        {{ __('audit.action_by') }}</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -327,7 +331,7 @@
                                                 @if ($audit_other_folow_rep->count() > 0)
                                                     <div class="col-12" style="margin-top: 10px;">
                                                         <div class="section-header">
-                                                            <b>Follow Up Action</b>
+                                                            <b>{{ __('audit.follow_up_action') }}</b>
                                                         </div>
                                                         <table
                                                             style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 10px;">
@@ -335,13 +339,13 @@
                                                                 <tr>
                                                                     <th
                                                                         style="width: 5%; border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        S.No</th>
+                                                                        {{ __('common.sno') }}</th>
                                                                     <th
                                                                         style="width: 60%; border: 1px solid #ddd; padding: 8px; text-align: left;">
-                                                                        Description</th>
+                                                                        {{ __('audit.description') }}</th>
                                                                     <th
                                                                         style="width: 20%; border: 1px solid #ddd; padding: 8px; text-align: left;">
-                                                                        Action By</th>
+                                                                        {{ __('audit.action_by') }}</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -363,7 +367,7 @@
                                                 @if (!empty($AuditReportData->nc_overall_cmd))
                                                     <div class="col-12" style="margin-top: 10px;">
                                                         <div class="section-header">
-                                                            <b>Overall Remark</b>
+                                                            <b>{{ __('audit.overall_remark') }}</b>
                                                         </div>
                                                         <table
                                                             style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 10px;">
@@ -371,13 +375,13 @@
                                                                 <tr>
                                                                     <th
                                                                         style="width: 10%; border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        S.No</th>
+                                                                        {{ __('common.sno') }}</th>
                                                                     <th
                                                                         style="width: 60%; border: 1px solid #ddd; padding: 8px;">
-                                                                        Description</th>
+                                                                        {{ __('audit.description') }}</th>
                                                                     <th
                                                                         style="width: 30%; border: 1px solid #ddd; padding: 8px;">
-                                                                        Attachments</th>
+                                                                        {{ __('common.attachments') }}</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -401,15 +405,14 @@
                                                                                     <div
                                                                                         style="margin-bottom: 5px; border: 1px solid #ccc; padding: 5px; font-size: 12px;">
                                                                                         <strong>{{ strtoupper($multiExt) }}
-                                                                                            File</strong><br>
+                                                                                            {{ __('audit.file_label') }}</strong><br>
                                                                                         <a href="{{ asset('/' . $imgpath) }}"
-                                                                                            target="_blank">Download</a>
+                                                                                            target="_blank">{{ __('audit.download') }}</a>
                                                                                     </div>
                                                                                 @endif
                                                                             @endforeach
                                                                         @else
-                                                                            <span style="color: #777;">No attachments
-                                                                                available</span>
+                                                                            <span style="color: #777;">{{ __('audit.no_attachments_available') }}</span>
                                                                         @endif
                                                                     </td>
                                                                 </tr>
@@ -422,7 +425,7 @@
                                         @if (!empty($DeptapprovalDetails) && count($DeptapprovalDetails) > 0)
                                             <div class="col-12">
                                                 <div class="section-header">
-                                                    <b>Verifier Approval Details</b>
+                                                    <b>{{ __('audit.verifier_approve_details') }}</b>
                                                 </div>
                                                 <div class="row" style="margin: 0;">
                                                     <div class="col-12 table-responsive" style="margin-top: 0;">
@@ -433,7 +436,7 @@
                                                                     <tr>
                                                                         <td
                                                                             style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>Status</b>
+                                                                            <b>{{ __('audit.status') }}</b>
                                                                         </td>
                                                                         <td
                                                                             style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -442,15 +445,15 @@
                                                                             style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
                                                                             @if ($Deptdata->approval_type_id == 1)
                                                                                 <span class="badge bg-success"
-                                                                                    style="color: green">Approved</span>
+                                                                                    style="color: green">{{ __('common.approved') }}</span>
                                                                             @else
                                                                                 <span class="badge bg-danger"
-                                                                                    style="color: red">Rejected</span>
+                                                                                    style="color: red">{{ __('common.rejected') }}</span>
                                                                             @endif
                                                                         </td>
                                                                         <td
                                                                             style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>Approved/Rejected Date & Time</b>
+                                                                            <b>{{ __('audit.app_rej_dat_tim') }}</b>
                                                                         </td>
                                                                         <td
                                                                             style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -463,7 +466,7 @@
                                                                     <tr>
                                                                         <td
                                                                             style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>Approved/Rejected By</b>
+                                                                            <b>{{ __('audit.approved_rejected_by') }}</b>
                                                                         </td>
                                                                         <td
                                                                             style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -474,7 +477,7 @@
                                                                         </td>
                                                                         <td
                                                                             style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>Audit Report Completed By</b>
+                                                                            <b>{{ __('audit.audit_report_completed_by') }}</b>
                                                                         </td>
                                                                         <td
                                                                             style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -488,7 +491,7 @@
                                                                         <tr>
                                                                             <td
                                                                                 style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                                <b>Rejected for Reason</b>
+                                                                                <b>{{ __('common.rej_for_res') }}</b>
                                                                             </td>
                                                                             <td
                                                                                 style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -503,7 +506,7 @@
                                                                         <tr>
                                                                             <td
                                                                                 style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                                <b>Approved Reason</b>
+                                                                                <b>{{ __('common.app_res') }}</b>
                                                                             </td>
                                                                             <td
                                                                                 style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -525,7 +528,7 @@
                                         @if (!empty($PlantapprovalDetails) && count($PlantapprovalDetails) > 0)
                                             <div class="col-12">
                                                 <div class="section-header">
-                                                    <b>Approver Approval Details</b>
+                                                    <b>{{ __('audit.approver_approval_details') }}</b>
                                                 </div>
                                                 <div class="row" style="margin: 0;">
                                                     <div class="col-12 table-responsive" style="margin-top: 0;">
@@ -536,7 +539,7 @@
                                                                     <tr>
                                                                         <td
                                                                             style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>Status</b>
+                                                                            <b>{{ __('audit.status') }}</b>
                                                                         </td>
                                                                         <td
                                                                             style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -545,15 +548,15 @@
                                                                             style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
                                                                             @if ($Plantdata->approval_type_id == 3)
                                                                                 <span class="badge bg-success"
-                                                                                    style="color: green">Approved</span>
+                                                                                    style="color: green">{{ __('common.approved') }}</span>
                                                                             @else
                                                                                 <span class="badge bg-danger"
-                                                                                    style="color: red">Rejected</span>
+                                                                                    style="color: red">{{ __('common.rejected') }}</span>
                                                                             @endif
                                                                         </td>
                                                                         <td
                                                                             style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>Approved/Rejected Date & Time</b>
+                                                                            <b>{{ __('audit.app_rej_dat_tim') }}</b>
                                                                         </td>
                                                                         <td
                                                                             style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -566,7 +569,7 @@
                                                                     <tr>
                                                                         <td
                                                                             style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>Approved/Rejected By</b>
+                                                                            <b>{{ __('audit.approved_rejected_by') }}</b>
                                                                         </td>
                                                                         <td
                                                                             style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -577,7 +580,7 @@
                                                                         </td>
                                                                         <td
                                                                             style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>Audit Report Completed By</b>
+                                                                            <b>{{ __('audit.audit_report_completed_by') }}</b>
                                                                         </td>
                                                                         <td
                                                                             style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -591,7 +594,7 @@
                                                                         <tr>
                                                                             <td
                                                                                 style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                                <b>Rejected for Reason</b>
+                                                                                <b>{{ __('common.rej_for_res') }}</b>
                                                                             </td>
                                                                             <td
                                                                                 style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
@@ -606,7 +609,7 @@
                                                                         <tr>
                                                                             <td
                                                                                 style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                                <b>Approved Reason</b>
+                                                                                <b>{{ __('common.app_res') }}</b>
                                                                             </td>
                                                                             <td
                                                                                 style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">

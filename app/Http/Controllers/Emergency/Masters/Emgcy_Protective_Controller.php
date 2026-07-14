@@ -49,7 +49,7 @@ class Emgcy_Protective_Controller extends Controller
                                     </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->pro_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->pro_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -63,7 +63,7 @@ class Emgcy_Protective_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $equipment_type  = $this->equipment_type->select('id', 'equipment_type')->where('status', '1')->get();
@@ -85,8 +85,8 @@ class Emgcy_Protective_Controller extends Controller
                 'equipment_type_id.*' => 'required',
             ];
             $messages = [
-                'typ_disaster_id.required' => 'Please select Disaster Type',
-                'equipment_type_id.required' => 'Please select Equipment Type',
+                'typ_disaster_id.required' => __('emergency.select_disast_typ'),
+                'equipment_type_id.required' => __('emergency.select_equ_typ'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -148,16 +148,16 @@ class Emgcy_Protective_Controller extends Controller
 
                     $this->protective_equipment->create($insert_array);
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('emergency/protective_equipment'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('emergency/protective_equipment'));
         }
     }
@@ -204,11 +204,8 @@ class Emgcy_Protective_Controller extends Controller
             ];
 
             $messages = [
-                'edit_typ_disaster_id.required' =>
-                'Please select Disaster Type',
-
-                'edit_equipment_type_id.required' =>
-                'Please select Equipment Type',
+                'edit_typ_disaster_id.required' => __('emergency.select_disast_typ'),
+                'edit_equipment_type_id.required' => __('emergency.select_equ_typ')
             ];
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -243,10 +240,7 @@ class Emgcy_Protective_Controller extends Controller
             $this->protective_equipment
                 ->where('id', $id)
                 ->update($update_array);
-            Session::flash(
-                'success',
-                'Your data has been updated successfully!'
-            );
+            Session::flash('success', __('common.updated_success_msg'));
 
             return redirect(
                 admin_url('emergency/protective_equipment')
@@ -259,7 +253,7 @@ class Emgcy_Protective_Controller extends Controller
 
             Session::flash(
                 'error',
-                'Something went wrong, Please try after sometime!'
+                __('common.something_went_wrong')
             );
 
             return redirect(
@@ -272,35 +266,35 @@ class Emgcy_Protective_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->protective_equipment->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Protective Equipment deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('emergency.pro_equ_deletemsg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-    public function exportPdf(Request $request)
+   public function exportPdf(Request $request)
     {
         try {
             $allData = $this->protective_equipment->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Disaster Type',
-                'Equipment',
+                __("emergency.disater_typ"),
+                __("emergency.equ_typ"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Protective Equipment Details",
+                'pagetitle' => __('emergency.pro_equ_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -308,8 +302,10 @@ class Emgcy_Protective_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('emergency.master.protective_equipment.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Protective Equipment.pdf";
+            $filename = __('emergency.pro_equ') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -320,14 +316,18 @@ class Emgcy_Protective_Controller extends Controller
         try {
             $allData = $this->protective_equipment->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Disaster Type',
-                'Equipment',
+                __("emergency.disater_typ"),
+                __("emergency.equ_typ"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -335,10 +335,13 @@ class Emgcy_Protective_Controller extends Controller
                 $export[] =  $data->typeof_disasters;
                 $export[] =  $data->equipment_type;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Protective Equipment.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('emergency.pro_equ') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

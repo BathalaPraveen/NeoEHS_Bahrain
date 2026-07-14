@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Machinery_Management;
 use Illuminate\Support\Carbon;
 use App\Models\Machinery_Management\Maintenance_Type_Model;
@@ -44,7 +43,6 @@ class Machinery_Master_Controller extends Controller
         $this->department = new Department();
         $this->machine = new Mach_Machinery_Model();
         $this->machimgs = new Mach_Images();
-
     }
       public function index(Request $request)
     {
@@ -59,19 +57,16 @@ class Machinery_Master_Controller extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-
                             if (CheckUserPermission('edit')) {
                                 $btn .= '<a href="#" class="edit-btn" data-id="' . $row->id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
                             }
-
                             if (CheckUserPermission('delete')) {
                                 $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -161,7 +156,6 @@ class Machinery_Master_Controller extends Controller
             $this->maintenance_type->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Maintenance Type deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -249,13 +243,10 @@ class Machinery_Master_Controller extends Controller
             return Response::json(true);
         }
     }
-
     // Spare Parts Master start here
-
     public function spare_parts_list(Request $request)
     {
         if (Auth::check()) {
-
             if ($request->ajax()) {
                 try {
                     $subdata = $this->sparepart->list();
@@ -266,19 +257,16 @@ class Machinery_Master_Controller extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-
                             if (CheckUserPermission('edit')) {
                                 $btn .= '<a href="#" class="edit-btn" data-id="' . $row->id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
                             }
-
                             if (CheckUserPermission('delete')) {
                                 $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -289,7 +277,6 @@ class Machinery_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -299,7 +286,6 @@ class Machinery_Master_Controller extends Controller
         );
         return view('machinery_management.master.spare_parts.list',$data);
     }
-
      public function Spare_Parts_Store(Request $request)
     {
         try {
@@ -370,7 +356,6 @@ class Machinery_Master_Controller extends Controller
             $this->sparepart->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => 'Spare Part deleted successfully'], 200);
         } catch (Exception $ex) {
-
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
@@ -441,7 +426,6 @@ class Machinery_Master_Controller extends Controller
             report($ex);
         }
     }
-
   public function Spare_PartsUniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -459,8 +443,6 @@ class Machinery_Master_Controller extends Controller
             return Response::json(true);
         }
     }
-
-
     // supplier
     public function supplier_list(Request $request)
     {
@@ -561,7 +543,6 @@ class Machinery_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function supplier_update(Request $request)
     {
         try {
@@ -685,7 +666,6 @@ class Machinery_Master_Controller extends Controller
             report($ex);
         }
     }
-
  public function SupplierUniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -703,7 +683,6 @@ class Machinery_Master_Controller extends Controller
             return Response::json(true);
         }
     }
-
 //Machine Master
  public function machine_list(Request $request)
     {
@@ -778,7 +757,6 @@ class Machinery_Master_Controller extends Controller
                 'currentDateTime' => $currentDateTime,
                 'username' => $username,
                 'supplierList' => $supplierList,
-
             );
             return view('machinery_management.master.machine.add', $data );
         } catch (Exception $ex) {
@@ -787,9 +765,7 @@ class Machinery_Master_Controller extends Controller
     }
      public function Machine_Store(Request $request)
     {
-
         try {
-
                 $rules = [
                     'cont_company' => 'required|string|max:255',
                     'cont_location' => 'required|string|max:255',
@@ -806,7 +782,6 @@ class Machinery_Master_Controller extends Controller
                     'supplier.required' => 'Supplier Name is required.',
                     'machine_name.required' => 'Machine Name is required.',
                 ];
-
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
@@ -943,7 +918,6 @@ class Machinery_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
      public function machine_view(Request $request)
     {
         try {
@@ -995,7 +969,6 @@ class Machinery_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-
      public function machine_update(Request $request)
     {
         try {
@@ -1016,7 +989,6 @@ class Machinery_Master_Controller extends Controller
                     'supplier.required' => 'Supplier Name is required.',
                     'machine_name.required' => 'Machine Name is required.',
                 ];
-
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
@@ -1042,7 +1014,6 @@ class Machinery_Master_Controller extends Controller
                     }
                 }
             }
-
             Session::flash('success', 'Your data has been updated successfully!');
             return redirect(admin_url('machinary/machine'));
         } catch (Exception $ex) {

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Legal Compliance')
+@section('title', __('legal.view_legal_compliance'))
 @section('pageurl', admin_url('legal_compliance/list'))
 @push('style')
     <style>
@@ -8,36 +8,28 @@
             padding: 8px;
             text-align: center;
         }
-
         #atar_assigner_target_date:disabled,
         #fk_atar_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
-
-
-
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
-
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
-
         .btn-danger:hover,
         .btn-danger:focus {
             background-color: rgb(220, 53, 69);
@@ -55,10 +47,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Legal Compliance Management</li>
+                            <li class="breadcrumb-item">{{ __('legal.legal_compliance_management') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('legal_compliance/list') }}"
-                                    class="">Legal Compliance List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Legal Compliance view</li>
+                                    class="">{{ __('legal.legal_compliance_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('legal.legal_compliance_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -72,7 +64,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Legal Compliance View</h5>
+                                            <h5 class="card-title">{{ __('legal.legal_compliance_view') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('legal_compliance/list') }}"></x-button-back>
@@ -107,7 +99,7 @@
                                                 <div class="col-12">
                                                     <div class="card p-3">
                                                         <div class="container-bg p-9">
-                                                            <b>Basic Details</b>
+                                                            <b>{{ __('common.basic_detail') }}</b>
                                                         </div>
                                                         <div class="card-body p-0">
                                                             <div class="table-responsive table-bordered">
@@ -116,8 +108,7 @@
                                                                     <tbody>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Legal
-                                                                                    Compliance ID</b>
+                                                                                <b>{{ __('legal.legal_compliance_id') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -125,8 +116,7 @@
                                                                                 {{ $LegalComplianceData->atar_id }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reporter
-                                                                                    Name</b>
+                                                                                <b>{{ __('common.reporter_name') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -140,8 +130,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reporter's
-                                                                                    Designation</b>
+                                                                                <b>{{ __('common.reporter_dis') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -153,8 +142,7 @@
                                                                                     value="{{ $LegalComplianceData->atar_reporter_desg_id }}">
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reported
-                                                                                    Date and Time</b>
+                                                                                <b>{{ __('common.reported_date_time') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -200,8 +188,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Date of
-                                                                                    Legal Compliance</b>
+                                                                                <b>{{ __('legal.date_of_legal_compliance') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -209,8 +196,7 @@
                                                                                 {{ Displaydateformat($LegalComplianceData->atar_report_datetime) }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Legal
-                                                                                    Description</b>
+                                                                                <b>{{ __('legal.legal_compliance_description') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -222,7 +208,7 @@
                                                                 </table>
                                                             </div>
                                                             @if ($image->isNotEmpty())
-                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploads
+                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;{{ __('legal.uploads') }}
                                                                 </label>
                                                                 <div class="row col-md-12 ms-2">
                                                                     @foreach ($image as $images)
@@ -248,13 +234,12 @@
                                                                                             'png',
                                                                                         ];
                                                                                     @endphp
-
                                                                                     @if (in_array($extension, $imageExtensions))
                                                                                         {{-- IMAGE PREVIEW --}}
                                                                                         <a data-fancybox="gallery"
                                                                                             href="{{ $fileFullpath }}">
                                                                                             <img src="{{ $fileFullpath }}"
-                                                                                                alt="Legal Compliance Image"
+                                                                                                alt="{{ __('legal.legal_compliance_image') }}"
                                                                                                 style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
                                                                                         </a>
                                                                                     @else
@@ -273,17 +258,15 @@
                                                                                                 <i
                                                                                                     class="fa fa-file-o fa-3x"></i>
                                                                                             @endif
-
                                                                                             <br>
                                                                                             <a href="{{ $fileFullpath }}"
-                                                                                                target="_blank">View
-                                                                                                File</a>
+                                                                                                target="_blank">{{ __('legal.view_file') }}</a>
                                                                                         </div>
                                                                                     @endif
                                                                                 @else
                                                                                     {{-- DEFAULT IMAGE --}}
                                                                                     <img src="{{ asset('assets/images/photo.png') }}"
-                                                                                        alt="No file selected"
+                                                                                        alt="{{ __('legal.no_file_selected') }}"
                                                                                         style="max-width: 100%; max-height: 100%; border-radius: 5px;" />
                                                                                 @endif
                                                                             </div>
@@ -296,7 +279,7 @@
                                                     @if($atarlogstatus->isNotEmpty())
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Approval Details</b>
+                                                                <b>{{ __('legal.approval_details') }}</b>
                                                             </div>
                                                             <div class="card-body p-0">
                                                                 <div class="table-responsive table-bordered">
@@ -307,7 +290,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved By</b>
+                                                                                        <b>{{ __('legal.approved_by') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -318,7 +301,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved Person's Role</b>
+                                                                                        <b>{{ __('legal.approved_person_role') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -331,7 +314,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved Person's Designation</b>
+                                                                                        <b>{{ __('legal.approved_person_designation') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -342,7 +325,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved Date & Time</b>
+                                                                                        <b>{{ __('legal.approved_date_time') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -354,8 +337,7 @@
                                                                                 </tr>
                                                                                 @if($lgesc->atar_assigned_type_id == 1)
                                                                                     <tr>
-                                                                                        <td style="width: 20%; text-align: left;"><b>Department
-                                                                                                List</b>
+                                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('common.dept_list') }}</b>
                                                                                         </td>
                                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                                         <td style="width: 25%; text-align: left;">
@@ -363,7 +345,7 @@
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Assigned Employees</b>
+                                                                                            <b>{{ __('legal.assigned_employees') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -378,7 +360,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Renewel Date</b>
+                                                                                            <b>{{ __('legal.renewal_date') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -389,7 +371,7 @@
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Approval Status</b>
+                                                                                            <b>{{ __('legal.approval_status') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -398,13 +380,13 @@
                                                                                             style="width: 25%; text-align: left;">
                                                                                             @if ($lgesc->atar_assigned_type_id == 1)
                                                                                                 <span
-                                                                                                    class="badge bg-success">Approved</span>
+                                                                                                    class="badge bg-success">{{ __('common.approved') }}</span>
                                                                                             @elseif($lgesc->atar_assigned_type_id == 2)
                                                                                                 <span
-                                                                                                    class="badge bg-danger">Rejected</span>
+                                                                                                    class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                             @else
                                                                                                     <span
-                                                                                                    class="badge bg-danger">Overdue</span>
+                                                                                                    class="badge bg-danger">{{ __('legal.overdue') }}</span>
                                                                                             @endif
                                                                                         </td>
                                                                                     </tr>
@@ -412,7 +394,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Approval Status</b>
+                                                                                            <b>{{ __('legal.approval_status') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -421,13 +403,13 @@
                                                                                             style="width: 25%; text-align: left; " colspan="4">
                                                                                             @if ($lgesc->atar_assigned_type_id == 1)
                                                                                                 <span
-                                                                                                    class="badge bg-success">Approved</span>
+                                                                                                    class="badge bg-success">{{ __('common.approved') }}</span>
                                                                                             @elseif($lgesc->atar_assigned_type_id == 2)
                                                                                                 <span
-                                                                                                    class="badge bg-danger">Rejected</span>
+                                                                                                    class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                             @else
                                                                                                     <span
-                                                                                                    class="badge bg-danger">Overdue</span>
+                                                                                                    class="badge bg-danger">{{ __('legal.overdue') }}</span>
                                                                                             @endif
                                                                                         </td>
                                                                                     </tr>
@@ -435,7 +417,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Reason</b>
+                                                                                        <b>{{ __('common.reason') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -455,7 +437,7 @@
                                                     @if ($getLegalfinalApproval->isNotEmpty())
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Approval - Approver Details</b>
+                                                                <b>{{ __('legal.approval_approver_details') }}</b>
                                                             </div>
                                                             @foreach ($getLegalfinalApproval as $finalapproval)
                                                                 <div
@@ -467,7 +449,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Status</b>
+                                                                                        <b>{{ __('common.status') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -476,15 +458,15 @@
                                                                                         style="width: 25%; text-align: left;">
                                                                                         @if ($finalapproval->approval_type_id == 1)
                                                                                             <span
-                                                                                                class="badge bg-success">Approved</span>
+                                                                                                class="badge bg-success">{{ __('common.approved') }}</span>
                                                                                         @else
                                                                                             <span
-                                                                                                class="badge bg-danger">Rejected</span>
+                                                                                                class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                         @endif
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved/Rejected Date & Time</b>
+                                                                                        <b>{{ __('legal.approved_rejected_date_time') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -501,7 +483,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved/Rejected By</b>
+                                                                                        <b>{{ __('common.app_rej_by') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -512,7 +494,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approver/Rejecter Designation</b>
+                                                                                        <b>{{ __('legal.approver_rejecter_designation') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -526,7 +508,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b> Approved Reason</b></td>
+                                                                                            <b> {{ __('common.app_res') }}</b></td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
                                                                                             :</td>
@@ -540,8 +522,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Rejected
-                                                                                                 Reason</b>
+                                                                                            <b>{{ __('legal.rejected_reason') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -568,7 +549,7 @@
                                                             ($user_id == 1 || array_intersect($userRoleId, $Permission['view_ad'])))
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Status Details</b>
+                                                                <b>{{ __('legal.status_details') }}</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -581,7 +562,6 @@
                                                                     <input type="hidden" id="reporter_role_id"
                                                                         name="reporter_role_id"
                                                                         value="{{ $userrole }}">
-
                                                                     <div class="col-md-4">
                                                                         <label
                                                                             class="form-label require">{{ __('common.status') }}</label>
@@ -589,13 +569,13 @@
                                                                             checkSelect="select2" name="atar_app_statusS"
                                                                             id="atar_app_statusS"
                                                                             style="width: 100%">
-                                                                            <option value="">Select Status</option>
+                                                                            <option value="">{{ __('common.select_status') }}</option>
                                                                             <option value="5"
                                                                                 {{ $LegalComplianceData->approval_status == '5' ? 'selected' : '' }}>
-                                                                                Accept</option>
+                                                                                {{ __('legal.accept') }}</option>
                                                                             <option value="9"
                                                                                 {{ $LegalComplianceData->approval_status == '9' ? 'selected' : '' }}>
-                                                                                Reject</option>
+                                                                                {{ __('common.reject') }}</option>
                                                                         </select>
                                                                     </div>
                                                                     @if ($LegalComplianceData->atar_app_status == 8 || $LegalComplianceData->atar_app_status == 7)
@@ -615,10 +595,9 @@
                                                                                     style="font-size: 12px;"></span>
                                                                             </div>
                                                                         </div>
-
                                                                         <div class="col-md-4 mt-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Employee</label>
+                                                                                <label class="form-label require">{{ __('common.employee') }}</label>
                                                                                 <select name="employee[]" id="employee"
                                                                                     class="form-control select2" multiple style="width: 100%">
                                                                                 </select>
@@ -627,8 +606,7 @@
                                                                         </div>
                                                                         <div class="col-md-4 mt-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Renewel
-                                                                                    Date</label>
+                                                                                <label class="form-label require">{{ __('legal.renewal_date') }}</label>
                                                                                 <input type="text" name="atar_assigner_target_date"
                                                                                     class="form-control datepicker">
                                                                             </div>
@@ -637,10 +615,10 @@
                                                                 </div>
                                                                 <div class="col-md-12 mt-2">
                                                                     <div class="form-group form-input">
-                                                                        <label class="form-label require">Remarks</label>
-                                                                       <textarea id="assigner_desc" 
-                                                                            class="form-control" 
-                                                                            name="assigner_desc" 
+                                                                        <label class="form-label require">{{ __('common.remarks') }}</label>
+                                                                       <textarea id="assigner_desc"
+                                                                            class="form-control"
+                                                                            name="assigner_desc"
                                                                             rows="4" cols="4">{{ $LegalComplianceData->atar_hsse_descr ?? '' }}</textarea>
                                                                         <span
                                                                             class="text-danger other_cert_start_date_error"
@@ -655,7 +633,7 @@
                                                     @elseif($LegalComplianceData->atar_app_status == 1 && ($user_id == 1 || array_intersect($userRoleId, $Permission['view_ad'])))
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Status Details</b>
+                                                                <b>{{ __('legal.status_details') }}</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -668,7 +646,6 @@
                                                                     <input type="hidden" id="reporter_role_id"
                                                                         name="reporter_role_id"
                                                                         value="{{ $userrole }}">
-
                                                                     <div class="col-md-4">
                                                                         <label
                                                                             class="form-label require">{{ __('common.status') }}</label>
@@ -676,11 +653,11 @@
                                                                             checkSelect="select2" name="atar_app_statusS"
                                                                             id="atar_app_statusS"
                                                                             style="width: 100%">
-                                                                            <option value="">Select Status</option>
+                                                                            <option value="">{{ __('common.select_status') }}</option>
                                                                             <option value="5">
-                                                                                Accept</option>
+                                                                                {{ __('legal.accept') }}</option>
                                                                             <option value="9">
-                                                                                Reject</option>
+                                                                                {{ __('common.reject') }}</option>
                                                                         </select>
                                                                     </div>
                                                                     @if ($LegalComplianceData->atar_app_status == 8 || $LegalComplianceData->atar_app_status == 7)
@@ -700,10 +677,9 @@
                                                                                     style="font-size: 12px;"></span>
                                                                             </div>
                                                                         </div>
-
                                                                         <div class="col-md-4 mt-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Employee</label>
+                                                                                <label class="form-label require">{{ __('common.employee') }}</label>
                                                                                 <select name="employee[]" id="employee"
                                                                                     class="form-control select2" multiple style="width: 100%">
                                                                                 </select>
@@ -712,8 +688,7 @@
                                                                         </div>
                                                                         <div class="col-md-4 mt-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Renewel
-                                                                                    Date</label>
+                                                                                <label class="form-label require">{{ __('legal.renewal_date') }}</label>
                                                                                 <input type="text" name="atar_assigner_target_date"
                                                                                     class="form-control datepicker">
                                                                             </div>
@@ -722,10 +697,10 @@
                                                                 </div>
                                                                 <div class="col-md-12 mt-2">
                                                                     <div class="form-group form-input">
-                                                                        <label class="form-label require">Remarks</label>
-                                                                       <textarea id="assigner_desc" 
-                                                                            class="form-control" 
-                                                                            name="assigner_desc" 
+                                                                        <label class="form-label require">{{ __('common.remarks') }}</label>
+                                                                       <textarea id="assigner_desc"
+                                                                            class="form-control"
+                                                                            name="assigner_desc"
                                                                             rows="4" cols="4"></textarea>
                                                                         <span
                                                                             class="text-danger other_cert_start_date_error"
@@ -743,13 +718,13 @@
                                                             ($LegalComplianceData->atar_app_status == 5 && $user_id == 1))
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Approve Details</b>
+                                                                <b>{{ __('common.app_doc') }}</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Name</label>
+                                                                            <label class="form-label">{{ __('common.name') }}</label>
                                                                             <input type="text" readonly name="so_name"
                                                                                 id='so_name' class="form-control"
                                                                                 value="{{ getUsername($user_id) }}">
@@ -757,7 +732,7 @@
                                                                     </div>
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Designation</label>
+                                                                            <label class="form-label">{{ __('common.designation') }}</label>
                                                                             <input type="text" readonly
                                                                                 name="so_desg_name" id='atar_by_des'
                                                                                 class="form-control"
@@ -769,7 +744,7 @@
                                                                         value="{{ $LegalComplianceData->atar_reporter_type_id }}">
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Date and Time</label>
+                                                                            <label class="form-label">{{ __('common.date_and_time') }}</label>
                                                                             <input type="text" id="fk_atar_so_datetime"
                                                                                 name="fk_atar_so_datetime"
                                                                                 value="{{ Displaydatetimeformat(now()) }}"
@@ -782,7 +757,7 @@
                                                                     <div class="col-md-12 mt-2">
                                                                         <div class="form-group form-input">
                                                                             <label
-                                                                                class="form-label require">Reason</label>
+                                                                                class="form-label require">{{ __('common.reason') }}</label>
                                                                             <textarea id="atar_assign_hsse_desc" class="form-control" name='atar_assign_hsse_desc' rows="4"
                                                                                 cols="4"></textarea>
                                                                             <span
@@ -814,9 +789,9 @@
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
                                                                     <input type="submit" class="btn btn-success submit-buttons"
-                                                                        name="approve" value="Approve" />
+                                                                        name="approve" value="{{ __('common.approve') }}" />
                                                                     <input type="submit" class="btn btn-danger submit-buttons"
-                                                                        name="reject" value="Reject" />
+                                                                        name="reject" value="{{ __('common.reject') }}" />
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -838,15 +813,12 @@
     <script type="text/javascript">
         getmultidept("{{encryptId($LegalComplianceData->atar_loc_id)}}");
         let status = "{{ $LegalComplianceData->atar_app_status }}";
-
-        let editEmpIds = (status != 1 && "{{ $LegalComplianceData->mul_emp }}") 
+        let editEmpIds = (status != 1 && "{{ $LegalComplianceData->mul_emp }}")
             ? "{{ $LegalComplianceData->mul_emp }}".split(',')
             : [];
-
-        let editDate = (status != 1) 
-            ? "{{ $LegalComplianceData->atar_final_tar_date_time }}" 
+        let editDate = (status != 1)
+            ? "{{ $LegalComplianceData->atar_final_tar_date_time }}"
             : "";
-
         function dateData() {
             $(".datepicker").datepicker({
                 autoclose: true,
@@ -868,8 +840,8 @@
                         </div>
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change') }}</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>
@@ -973,50 +945,49 @@
                 },
                 messages: {
                     atar_assigner_id: {
-                        required: "{{ __('Select Assignee') }}"
+                        required: "{{ __('legal.select_assignee') }}"
                     },
                     assigner_desc: {
-                        required: "{{ __('Select Remarks') }}",
-                        minlength: "{{ __('Remarks must be at least 3 characters') }}",
-                        maxlength: "{{ __('Remarks must not exceed 255 characters') }}"
+                        required: "{{ __('legal.select_remarks') }}",
+                        minlength: "{{ __('legal.remarks_min_length') }}",
+                        maxlength: "{{ __('legal.remarks_max_length') }}"
                     },
                     'department[]': {
-                        required: "{{ __('Select Department') }}"
+                        required: "{{ __('common.select_dept') }}"
                     },
                     'employee[]': {
-                        required: "{{ __('Select Employee') }}"
+                        required: "{{ __('common.select_emp') }}"
                     },
                     atar_assigner_target_date: {
-                        required: "{{ __('Select Target Date') }}"
+                        required: "{{ __('legal.select_target_date') }}"
                     },
                     atar_app_statusS: {
-                        required: "{{ __('Please select status') }}"
+                        required: "{{ __('legal.please_select_status') }}"
                     },
                     atar_assigner_desc: {
-                        required: "{{ __('Description required') }}",
-                        minlength: "{{ __('Remarks must be at least 3 characters') }}",
-                        maxlength: "{{ __('Remarks must not exceed 255 characters') }}"
+                        required: "{{ __('common.des_req') }}",
+                        minlength: "{{ __('legal.remarks_min_length') }}",
+                        maxlength: "{{ __('legal.remarks_max_length') }}"
                     },
                     assigner_description: {
-                        required: "{{ __('Description required') }}"
+                        required: "{{ __('common.des_req') }}"
                     },
                     atar_assign_hsse_desc: {
-                        required: "{{ __('Reason required') }}",
-                        minlength: "{{ __('Remarks must be at least 3 characters') }}",
-                        maxlength: "{{ __('Remarks must not exceed 255 characters') }}"
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('legal.remarks_min_length') }}",
+                        maxlength: "{{ __('legal.remarks_max_length') }}"
                     },
                     'useeafterfix[]': {
-                        required: "{{ __('upload is required') }}",
-                        extension: "Accepts only PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG files",
+                        required: "{{ __('legal.upload_is_required') }}",
+                        extension: "{{ __('common.doc_limit') }}",
                     },
                     atar_hsse_es_type_id: {
-                        required: "{{ __('Reason required') }}"
+                        required: "{{ __('common.res_req') }}"
                     },
                 },
                 errorElement: 'span',
                 errorPlacement: function(error, element) {
                     error.addClass('invalid-feedback');
-
                     if (element.hasClass('select2')) {
                         error.insertAfter(element.next('.select2')); // ✅ FIX
                     } else {
@@ -1046,62 +1017,48 @@
                 },
             });
         });
-
         $(document).on("click", ".submit-buttons", function(e) {
-
             e.preventDefault();
-
             let btn = $(this);
             let btnName = btn.attr("name");
             let btnValue = btn.val();
             if (!$("#legalView").valid()) {
                 return;
             }
-
             Swal.fire({
-                title: "Are you sure?",
-                text: "Do you want to submit?",
+                title: "{{ __('common.are_you_sure') }}",
+                text: "{{ __('legal.do_you_want_to_submit') }}",
                 icon: "question",
                 showCancelButton: true,
                 confirmButtonColor: '#0cac1a',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No'
+                confirmButtonText: '{{ __('common.yes') }}',
+                cancelButtonText: '{{ __('common.no') }}'
             }).then((result) => {
-
                 if (result.isConfirmed) {
-
                     $("<input>")
                         .attr("type", "hidden")
                         .attr("name", btnName)
                         .val(btnValue)
                         .appendTo("#legalView");
-
                     $("#legalView")[0].submit();
                 }
             });
         });
         $('#department').on('change', function() {
-            var selected = $(this).val(); 
-
+            var selected = $(this).val();
             if (selected && selected.includes('all')) {
-
                 var allValues = [];
-
                 $('#department option').each(function() {
                     if ($(this).val() !== 'all') {
                         allValues.push($(this).val());
                     }
                 });
-
                 $('#department').val(allValues).trigger('change');
             }
-
             var filtered = selected ? selected.filter(v => v !== 'all') : [];
-
             getEmployee(filtered);
         });
-
         function getmultidept(cont_unit) {
             if (cont_unit) {
                 $.ajax({
@@ -1111,7 +1068,6 @@
                     success: function(data) {
                         var selectedDepartments = (status != 1) ? @json($selectedDepartment) : [];
                         console.log('Preselected Departments:', selectedDepartments);
-
                         var $department = $('#department').empty();
                         $.each(data, function(index, dept) {
                             var isSelected = selectedDepartments.includes(dept
@@ -1121,24 +1077,22 @@
                                 text: dept.name,
                                 selected: isSelected
                             }));
-                            
                         });
                         $department.append($('<option>', {
                             value: 'all',
-                            text: 'Select All'
+                            text: '{{ __('legal.select_all') }}'
                         }));
                         $department.trigger('change');
                     },
                     error: function() {
-                        alert('Error fetching departments. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#department').empty().append('<option value="">Select Department</option>')
+                $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>')
                     .trigger('change');
             }
         }
-        
         function getEmployee(deptIds) {
             $.ajax({
                 type: 'GET',
@@ -1148,14 +1102,11 @@
                     _token: '{{ csrf_token() }}'
                 },
                 success: function(response) {
-
                     var selectedEmployees = (status != 1) ? editEmpIds : [];
                     var $employeeSelect = $('#employee');
                     $employeeSelect.empty();
                     $.each(response.result, function(index, employee) {
-
                         var isSelected = selectedEmployees.includes(employee.user_id.toString());
-
                         $employeeSelect.append($('<option>', {
                             value: employee.user_id,
                             text: employee.emp_name,
@@ -1164,22 +1115,19 @@
                     });
                     $employeeSelect.append($('<option>', {
                         value: 'all',
-                        text: 'Select All'
+                        text: '{{ __('legal.select_all') }}'
                     }));
-
                     $employeeSelect.trigger('change.select2'); // 🔥 important
                 }
             });
         }
         $(document).ready(function() {
-
             if (editDate) {
                 let d = new Date(editDate);
                 let formatted =
                     ("0" + d.getDate()).slice(-2) + "-" +
                     ("0" + (d.getMonth() + 1)).slice(-2) + "-" +
                     d.getFullYear();
-
                 $('.datepicker').val(formatted);
             } else {
                 $('.datepicker').val('');
@@ -1187,17 +1135,13 @@
         });
         $('#employee').on('change', function() {
             var selected = $(this).val();
-
             if (selected && selected.includes('all')) {
-
                 var allValues = [];
-
                 $('#employee option').each(function() {
                     if ($(this).val() !== 'all') {
                         allValues.push($(this).val());
                     }
                 });
-
                 $('#employee').val(allValues).trigger('change.select2');
             }
         });

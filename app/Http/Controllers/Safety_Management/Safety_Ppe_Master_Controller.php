@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Safety_Management;
-
 use App\Models\Safety_Models\Safety_Ppe_Master_Model;
 use App\Models\Safety_Models\Safety_Ppe_Subcat_Model;
 use App\Models\Safety_Models\Safety_Ppe_Equipment_Model;
@@ -13,13 +11,10 @@ use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Safety_Ppe_Master_Controller extends Controller
 {
     private $category;
@@ -114,7 +109,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return response()->json(['success' => false, 'message' => 'Data not found']);
         }
     }
-
     public function update(Request $request)
     {
         try {
@@ -174,7 +168,6 @@ class Safety_Ppe_Master_Controller extends Controller
                 'margin_right' => 10,
                 'margin_top' => 10,
             ];
-
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.category.export_pdf', $data);
@@ -217,8 +210,6 @@ class Safety_Ppe_Master_Controller extends Controller
             report($ex);
         }
     }
-
-
     // Sub Category
     public function subcat_list(Request $request)
     {
@@ -249,7 +240,6 @@ class Safety_Ppe_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
                 }
             }
@@ -259,7 +249,6 @@ class Safety_Ppe_Master_Controller extends Controller
         );
         return view('safety.subcategory.list',$data);
     }
-
     public function sub_exportPdf(Request $request)
     {
         try {
@@ -330,7 +319,6 @@ class Safety_Ppe_Master_Controller extends Controller
             report($ex);
         }
     }
-
     public function Sub_Add()
     {
         try {
@@ -371,7 +359,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return redirect(admin_url('safety/ppe/subcat'));
         }
     }
-
     public function sub_delete(Request $request)
     {
         try {
@@ -383,7 +370,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function subcat_delete(Request $request)
     {
         try {
@@ -395,7 +381,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function sub_edit(Request $request)
     {
         try {
@@ -436,9 +421,7 @@ class Safety_Ppe_Master_Controller extends Controller
             return redirect(admin_url('safety/ppe/subcat'));
         }
     }
-
     // equipments start here
-
     public function equipment_list(Request $request)
     {
         if (Auth::check()) {
@@ -472,17 +455,14 @@ class Safety_Ppe_Master_Controller extends Controller
                 }
             }
         }
-
           $data = array(
             'delete_url' => admin_url('safety/ppe/equipment/delete'),
         );
         return view('safety.equipment.list',$data);
     }
-
     public function equipment_delete(Request $request)
     {
         try {
-
             $id = decryptId($request->id);
             $this->equipment->deleteeqip($id);
             return response()->json(['status' => 'success', 'msg' => 'Equipment deleted successfully'], 200);
@@ -491,7 +471,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
    public function equipment_exportPdf(Request $request)
     {
         try {
@@ -587,7 +566,6 @@ class Safety_Ppe_Master_Controller extends Controller
             ->get();
         return response()->json($subcategory);
     }
-
     public function equipment_store(Request $request)
     {
         try {
@@ -645,7 +623,6 @@ class Safety_Ppe_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function equipment_update(Request $request)
     {
         try {
@@ -692,32 +669,24 @@ class Safety_Ppe_Master_Controller extends Controller
             return redirect(admin_url('safety/ppe/equipment'));
         }
     }
-
      public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
-
             $company_name = $request->company_name;
             $id = $request->id;
-
             if (empty($id)) {
-
                 // Add mode
                 $exists = $this->supplier
                     ->where('company_name', $company_name)
                     ->exists();
-
             } else {
-
                 // Edit mode
                 $id = decryptId($id);
-
                 $exists = $this->supplier
                     ->where('company_name', $company_name)
                     ->where('id', '!=', $id)
                     ->exists();
             }
-
             return response()->json(!$exists);
         }
     }
@@ -731,7 +700,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     // supplier
     public function supplier_list(Request $request)
     {
@@ -831,7 +799,6 @@ class Safety_Ppe_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-
     public function supplier_update(Request $request)
     {
         try {
@@ -855,7 +822,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return redirect(admin_url('safety/ppe/supplier'));
         }
     }
-
   public function supplier_delete(Request $request)
     {
         try {
@@ -867,7 +833,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
         }
     }
-
     public function supplier_exportPdf(Request $request)
     {
         try {
@@ -942,7 +907,6 @@ class Safety_Ppe_Master_Controller extends Controller
             report($ex);
         }
     }
-
     public function supplier_view(Request $request)
     {
         try {
@@ -957,7 +921,6 @@ class Safety_Ppe_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-
      public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
@@ -975,11 +938,9 @@ class Safety_Ppe_Master_Controller extends Controller
             return Response::json(true);
         }
     }
-
     public function SubuniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             $sub_cat = trim($request->sub_cat);
             $category = decryptId($request->cat_id);
             $id = $request->id ?? null;
@@ -997,7 +958,6 @@ class Safety_Ppe_Master_Controller extends Controller
             return response()->json(!$exists);
         }
     }
-
     public function EquipuniqueCheck(Request $request)
     {
         if ($request->ajax()) {
@@ -1009,11 +969,9 @@ class Safety_Ppe_Master_Controller extends Controller
                 ->where('equipment', $equipment)
                 ->where('fk_cat_id', $catId)
                 ->where('fk_subcat_id', $subcatId);
-
             if ($id) {
                 $query->where('id', '!=', $id);
             }
-
             return response()->json(!$query->exists());
         }
     }

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View ATAR - Inspection')
+@section('title', __('safety_inspection_management.atar_inspection_view'))
 @section('pageurl', admin_url('monthly_inspection/atar'))
 @push('style')
     <style>
@@ -8,38 +8,31 @@
             padding: 8px;
             text-align: center;
         }
-
         #insp_assigner_target_date:disabled,
         #fk_insp_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
-
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
-
         .btn-danger:hover,
         .btn-danger:focus {
             background-color: rgb(220, 53, 69);
@@ -57,13 +50,12 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Inspection Management</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/atar') }}">ATAR - Inspection</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">ATAR - Inspection View</li>
+                            <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('monthly_inspection/atar') }}">{{ __('safety_inspection_management.atar_inspection') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_inspection_management.atar_inspection_view') }}</li>
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
@@ -82,16 +74,13 @@
                             }
                         }
                     @endphp
-                  
                         <div class="card mainCard">
                             <div class="card border-top border-0 border-4 border-primary">
-
                                 <div class="card-body">
                                     <div class="card-header">
                                         <div class="d-lg-flex align-items-center gap-3">
-
                                             <div class="position-relative">
-                                                <h5 class="card-title">ATAR - Inspection View</h5>
+                                                <h5 class="card-title">{{ __('safety_inspection_management.atar_inspection_view') }}</h5>
                                             </div>
                                             <div class="ms-auto">
                                                 <x-button-back
@@ -100,26 +89,24 @@
                                         </div>
                                     </div>
                                     <hr />
-
                                       <form method="POST" id="observationView" action="{{ admin_url($url) }}" enctype="multipart/form-data">
                                     @csrf
                                     <div class="col-12">
                                         <div class="card p-3">
                                             <div class="container-bg p-9">
-                                                <h5>Basic
-                                                    Details</h5>
+                                                <h5>{{ __('safety_inspection_management.basic_details') }}</h5>
                                             </div>
                                             <div class="card-body p-0">
                                                 <div class="table-responsive table-bordered">
                                                 <table class="table" style="width: 100%; margin-bottom: 0;">
                                                     <tbody>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Atar ID</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.atar_id') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $insAtarData->insp_atar_uni_id }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Reporter Name</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.reporter_name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -130,8 +117,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                    Designation</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.reporters_designation_label') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getDesignationname($insAtarData->insp_reporter_desg_id) }}
@@ -139,14 +125,12 @@
                                                                     name="fk_insp_supervisor_des_id"
                                                                     value="{{ $insAtarData->insp_reporter_desg_id }}">
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Reported Date and
-                                                                    Time</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.reported_date_time_label') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydatetimeformat($insAtarData->insp_report_datetime) }}
                                                             </td>
                                                         </tr>
-
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
                                                                 <b>{{ __('common.company_name') }}</b>
@@ -180,22 +164,20 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-
-                                                            <td style="width: 20%; text-align: left;"><b>Project</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.project') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{-- {{ $insAtarData->insp_project_id }} --}}
                                                                   {{ isset($insAtarData->insp_project_id) ? getProject($insAtarData->insp_project_id) : '-' }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Category</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.category') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $inspectioncat }}
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Date of
-                                                                    Inspection</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.date_of_inspection_label') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;" colspan="4">
@@ -210,36 +192,35 @@
                                 </div>
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>Inspection Details</h5>
+                                        <h5>{{ __('safety_inspection_management.inspection_details') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
                                             <table class="table" style="width: 100%; margin-bottom: 0;">
                                                 <tbody>
                                                     <tr>
-                                                        <td style="width: 20%; text-align: left;"><b>Items to be checked</b>
+                                                        <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.items_to_be_checked') }}</b>
                                                         </td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
                                                             {{ $sub_category_data_name }}
                                                         </td>
-                                                        <td style="width: 20%; text-align: left;"><b>Outcome</b></td>
+                                                        <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.outcome_label') }}</b></td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;">
                                                             {{ $insAtarData->insp_item_condition != '' ? $item_condition[$insAtarData->insp_item_condition] ?? '-' : '-' }}
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td style="width: 20%; text-align: left;"><b>Description</b></td>
+                                                        <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.description_label') }}</b></td>
                                                         <td style="width: 5%; text-align: center;">:</td>
                                                         <td style="width: 25%; text-align: left;" colspan="4">
                                                             {{ $insAtarData->insp_desc ?? '-' }}
                                                         </td>
-
                                                     </tr>
                                                     @if (!empty($evidenceimg))
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Evidence Images</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.evidence_images') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td colspan="4">
@@ -269,13 +250,10 @@
                                 @if ($insAtarData->insp_app_status >= 2)
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Assign / Re-Assign Log Details</h5>
-
+                                            <h5>{{ __('safety_inspection_management.assign_reassign_log') }}</h5>
                                         </div>
                                         <div class="card-header m-0 mt-2 "
-                                                style="background: orange !important;padding:10px;color:#ffffff;"><b>
-                                                    Assign
-                                                    Details</b></div>
+                                                style="background: orange !important;padding:10px;color:#ffffff;"><b>{{ __('safety_inspection_management.assign_details') }}</b></div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 @foreach ($obslogstatus as $esclog)
@@ -283,15 +261,13 @@
                                                         <tbody>
                                                             <tr>
                                                                 <td style="width: 20%; text-align: left;">
-                                                                    <b>Assign By</b>
+                                                                    <b>{{ __('safety_inspection_management.assign_by') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getUsername($esclog->fk_insp_supervisor_login_id) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Assigned
-                                                                        Person's
-                                                                        Role</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.assigned_persons_role') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getUsername($esclog->fk_insp_supervisor_login_id) }}
@@ -301,9 +277,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Assigned
-                                                                        Person's
-                                                                        Designation</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.assigned_persons_designation') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getDesignationname($esclog->fk_insp_supervisor_des_id) }}
@@ -311,9 +285,7 @@
                                                                         name="fk_insp_supervisor_des_id"
                                                                         value="{{ $insAtarData->insp_reporter_desg_id }}">
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Assigned Date
-                                                                        &
-                                                                        Time</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.assigned_date_time') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydatetimeformat($esclog->created_at) }}
@@ -321,27 +293,26 @@
                                                             </tr>
                                                             <tr>
                                                                 <td style="width: 20%; text-align: left;">
-                                                                    <b>Assign To</b>
+                                                                    <b>{{ __('safety_inspection_management.assign_to') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{-- @dd($esclog->fk_new_assigner_id) --}}
                                                                     {{ getEmployeename($esclog->fk_new_assigner_id) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Target Date for CA</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.target_date_for_ca') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydateformat($esclog->fk_insp_new_target_date) }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Reason for
-                                                                        Assign</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.reason_for_assign') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ strip_tags($esclog->fk_insp_supervisor_desc) }}
                                                                 </td>
-                                                                  <td style="width: 20%; text-align: left;"><b>Risk Rating</b></td>
+                                                                  <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.risk_rating') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                    {{ $risk_ratingdropdown[$esclog->insp_supervisor_risk_id] ?? '' }}
@@ -357,7 +328,7 @@
                                 @if ($insAtarData->insp_app_status == 1 || $insAtarData->insp_app_status == 8)
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Status Details</h5>
+                                            <h5>{{ __('safety_inspection_management.status_details') }}</h5>
                                         </div>
                                         <div class="card-body">
                                             <div class="row">
@@ -368,10 +339,10 @@
                                                 <!-- Risk Rating -->
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label require">Risk Rating</label>
+                                                        <label class="form-label require">{{ __('safety_inspection_management.risk_rating') }}</label>
                                                         <select name="insp_risk_id" id="insp_risk_id"
                                                             class="form-control select2" style="width: 100%">
-                                                            <option value="">Select Risk</option>
+                                                            <option value="">{{ __('safety_inspection_management.select_risk') }}</option>
                                                             @foreach ($risk_ratingdropdown as $id => $risk_level)
                                                                 <option value="{{ $id }}"
                                                                     @if ($insAtarData->insp_risk_id == $id) selected @endif>
@@ -386,10 +357,10 @@
                                                 <!-- Assignee -->
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label require">Assignee</label>
+                                                        <label class="form-label require">{{ __('safety_inspection_management.assignee') }}</label>
                                                         <select name="insp_assigner_id" id="insp_assigner_id"
                                                             class="form-control select2" style="width: 100%">
-                                                            <option value="">Select Assignee</option>
+                                                            <option value="">{{ __('safety_inspection_management.select_assignee') }}</option>
                                                             @foreach ($employeeList as $employee)
                                                                 <option value="{{ encryptId($employee->user_id) }}"
                                                                     @if ($employee->emp_name == $employee->user_id) selected @endif>
@@ -408,7 +379,7 @@
                                                 <!-- Target Date -->
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label">Target Date</label>
+                                                        <label class="form-label">{{ __('safety_inspection_management.target_date') }}</label>
                                                         <input type="text" id="insp_assigner_target_date"
                                                             name="insp_assigner_target_date" disabled
                                                             class="form-control datepicker">
@@ -419,7 +390,7 @@
                                             </div>
                                             <div class="col-md-12 mt-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Remarks</label>
+                                                    <label class="form-label require">{{ __('safety_inspection_management.remarks') }}</label>
                                                     <textarea id="assigner_desc" class="form-control" name='assigner_desc' rows="4" cols="4"></textarea>
                                                     <span class="text-danger other_cert_start_date_error"
                                                         style="font-size: 12px;"></span>
@@ -435,7 +406,7 @@
                                     @if ($obscastatus->isNotEmpty())
                                         <div class="card p-3">
                                             <div class="container-bg p-9">
-                                                <h5>Action Taken Log Details</h5>
+                                                <h5>{{ __('safety_inspection_management.action_taken_log') }}</h5>
                                             </div>
                                             @foreach ($obscastatus as $status)
                                                 <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
@@ -443,28 +414,24 @@
                                                         <table class="table" style="width: 100%; margin-bottom: 0;">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Assignee
-                                                                            Name</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.assignee_name') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getUsername($status->fk_insp_assigner_login_id) }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Assignee
-                                                                            Role</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.assignee_role') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getUserRoleName($status->fk_insp_assigner_login_id) }}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Assignee
-                                                                            Designation</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.assignee_designation') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getDesignationname($status->fk_insp_assigner_des_id) }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Submitted
-                                                                            Date</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.submitted_date') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaydateformat($status->fk_insp_ca_datetime) }}
@@ -472,8 +439,7 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Description
-                                                                            entered by Assignee</b></td>
+                                                                        <b>{{ __('safety_inspection_management.description_by_assignee') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 75%; text-align: left;"
                                                                         colspan="4">
@@ -482,34 +448,28 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Uploaded Images</b>
+                                                                        <b>{{ __('safety_inspection_management.uploaded_images') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 75%; text-align: left;" colspan="4">
                                                                         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-
                                                                             @php
                                                                                 $filteredImages = $actionimage->where(
                                                                                     'fk_ca_log_id',
                                                                                     $status->ca_log_id
                                                                                 );
                                                                             @endphp
-
                                                                             @if ($filteredImages->isNotEmpty())
                                                                                 @foreach ($filteredImages as $actimg)
-
                                                                                     @php
                                                                                         $filePath = $actimg->insp_file_path
                                                                                             ? asset('storage/' . $actimg->insp_file_path)
                                                                                             : asset('assets/images/photo.png');
-
                                                                                         $extension = strtolower(
                                                                                             pathinfo($actimg->insp_file_path, PATHINFO_EXTENSION)
                                                                                         );
-
                                                                                         $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
                                                                                     @endphp
-
                                                                                     @if (in_array($extension, $imageExtensions))
                                                                                         {{-- IMAGE FILE --}}
                                                                                         <div class="fileinput-preview img-thumbnail"
@@ -529,16 +489,13 @@
                                                                                             </a>
                                                                                         </div>
                                                                                     @endif
-
                                                                                 @endforeach
                                                                             @else
-                                                                                <p>No images uploaded.</p>
+                                                                                <p>{{ __('safety_inspection_management.no_images_uploaded') }}</p>
                                                                             @endif
-
                                                                         </div>
                                                                     </td>
                                                                 </tr>
-
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -550,7 +507,7 @@
                                 @if ($getObsApproval->isNotEmpty())
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5> Approval Log Details</h5>
+                                            <h5> {{ __('safety_inspection_management.approval_log') }}</h5>
                                         </div>
                                         @foreach ($getObsApproval as $approval)
                                             <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
@@ -564,14 +521,13 @@
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     @if ($approval->approval_type_id == 1)
-                                                                        <span class="badge bg-success">Approved</span>
+                                                                        <span class="badge bg-success">{{ __('safety_inspection_management.approved_badge') }}</span>
                                                                     @else
-                                                                        <span class="badge bg-danger">Rejected</span>
+                                                                        <span class="badge bg-danger">{{ __('safety_inspection_management.rejected_badge') }}</span>
                                                                     @endif
                                                                 </td>
                                                                 <td style="width: 20%; text-align: left;">
-                                                                    <b>Approved/Rejected
-                                                                        Date & Time</b></td>
+                                                                    <b>{{ __('safety_inspection_management.approved_rejected_date_time') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydatetimeformat($approval->approver_report_dt) }}
@@ -582,8 +538,7 @@
                                                             </tr>
                                                             <tr>
                                                                 <td style="width: 20%; text-align: left;">
-                                                                    <b>Approved/Rejected
-                                                                        By</b></td>
+                                                                    <b>{{ __('safety_inspection_management.approved_rejected_by') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getUsername($approval->approver_login_id) }}
@@ -591,19 +546,15 @@
                                                                         name="fk_insp_supervisor_des_id"
                                                                         value="{{ $insAtarData->insp_reporter_desg_id }}">
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>CA Completed
-                                                                        By</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.ca_completed_by') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getUsername($approval->fk_assigner_login_id) }}
-
                                                                 </td>
                                                             </tr>
                                                             @if ($approval->approval_type_id == 2)
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Rejected
-                                                                            for
-                                                                            Reason</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.rejected_for_reason') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 75%; text-align: left;"
                                                                         colspan="5">
@@ -611,11 +562,9 @@
                                                                     </td>
                                                                 </tr>
                                                             @endif
-
                                                             @if ($approval->approval_type_id == 1)
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Approved
-                                                                            Reason</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.approved_reason') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 75%; text-align: left;"
                                                                         colspan="5">
@@ -640,7 +589,7 @@
                                     )
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Action Taken</h5>
+                                            <h5>{{ __('safety_inspection_management.action_taken') }}</h5>
                                         </div>
                                         <div class="card-body">
                                             <div class="row">
@@ -656,8 +605,8 @@
                                                     <input type="hidden" id="user_des" name="user_des"
                                                         value="{{ $user_des }}">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label require">Description</label>
-                                                        <textarea id="insp_assigner_desc" class="form-control" placeholder="Enter Description" name='insp_assigner_desc'
+                                                        <label class="form-label require">{{ __('safety_inspection_management.description') }}</label>
+                                                        <textarea id="insp_assigner_desc" class="form-control" placeholder="{{ __('safety_inspection_management.enter_description') }}" name='insp_assigner_desc'
                                                             rows="4" cols="4"></textarea>
                                                         <span class="text-danger other_cert_start_date_error"
                                                             style="font-size: 12px;"></span>
@@ -665,12 +614,12 @@
                                                 </div>
                                                 <div class="col-md-12 mt-2 float-end">
                                                     <span class="btn btn-xs btn-success float-end addMorcerti"><i
-                                                            class="fa fa-plus-square"></i> Add More</span>
+                                                            class="fa fa-plus-square"></i> {{ __('safety_inspection_management.add_more') }}</span>
                                                 </div>
                                                 <div class="col-md-12 competency-details">
                                                     <div class="row">
                                                         <div class="col-md-4 mt-2">
-                                                            <label class="mb-2">Uploads</label>
+                                                            <label class="mb-2">{{ __('safety_inspection_management.uploads') }}</label>
                                                             <div class="form-group form-input">
                                                                 <div class="fileinput fileinput-new"
                                                                     data-provides="fileinput">
@@ -684,10 +633,9 @@
                                                                         <span class="btn-file"
                                                                             style="display: inline-block;">
                                                                             <span
-                                                                                class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                attachment</span>
+                                                                                class="btn btn-sm btn-primary fileinput-new">{{ __('safety_inspection_management.upload_attachment') }}</span>
                                                                             <span
-                                                                                class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change') }}</span>
                                                                             <input type="file" name="useeafterfix[]"
                                                                                 class="form-control other_competency_certi"
                                                                                 accept="image/*,application/pdf"><br>
@@ -705,7 +653,6 @@
                                         </div>
                                     </div>
                                 @endif
-           
                                 @if (
                                     in_array($insAtarData->insp_app_status, [5, 10]) &&
                                     (
@@ -716,13 +663,13 @@
                                 )
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Approve Details</h5>
+                                            <h5>{{ __('safety_inspection_management.approve_details') }}</h5>
                                         </div>
                                         <div class="card-body">
                                             <div class="row">
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label">Name</label>
+                                                        <label class="form-label">{{ __('safety_inspection_management.name') }}</label>
                                                         <input type="text" readonly name="so_name" id='so_name'
                                                             class="form-control"
                                                             value="{{ getUsername($user_id) }}">
@@ -733,7 +680,7 @@
                                                 </div>
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label">Designation</label>
+                                                        <label class="form-label">{{ __('safety_inspection_management.designation') }}</label>
                                                         <input type="text" readonly name="so_desg_name"
                                                             id='insp_by_des' class="form-control"
                                                             value="{{ getDesignationname($user->designation_id) }}">
@@ -743,7 +690,7 @@
                                                     value="{{  $user_type }}">
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label">Date and Time</label>
+                                                        <label class="form-label">{{ __('safety_inspection_management.date_and_time') }}</label>
                                                         <input type="text" id="fk_insp_so_datetime"
                                                             name="fk_insp_so_datetime"
                                                             value="{{ Displaydatetimeformat(now()) }}" disabled
@@ -756,7 +703,7 @@
                                                     value="{{$user_id }}">
                                                 <div class="col-md-12 mt-2">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label require">Reason</label>
+                                                        <label class="form-label require">{{ __('safety_inspection_management.reason') }}</label>
                                                         <textarea id="insp_hsse_es_type_id" class="form-control" name='insp_hsse_es_type_id' rows="4" cols="4"></textarea>
                                                         <span class="text-danger other_cert_start_date_error"
                                                             style="font-size: 12px;"></span>
@@ -776,15 +723,13 @@
                                                 value="{{ $insAtarData->fk_insp_main_auto_id }}" /> <input type="hidden"
                                                 name="aisi_target_date"
                                                 value="{{ $insAtarData->insp_final_tar_date_time }}" />
-
-
                                         </div>
                                         <div class="form-group m-t-10" style="text-align: center;">
                                             <div class="col-sm-offset-2 col-sm-12 submit-button">
                                                 <input type="submit" class="btn btn-success submit-buttons" name="approve"
-                                                    value="Approve" />
+                                                    value="{{ __('safety_inspection_management.approve') }}" />
                                                 <input type="submit" class="btn btn-danger submit-buttons" name="reject"
-                                                    value="Reject" />
+                                                    value="{{ __('safety_inspection_management.reject') }}" />
                                             </div>
                                         </div>
                             </div>
@@ -822,8 +767,8 @@
                         </div>
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                <span class="btn btn-sm btn-primary fileinput-new">{{ __('safety_inspection_management.upload_attachment') }}</span>
+                                <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change') }}</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,appl"><br>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>
@@ -835,11 +780,9 @@
         `;
             $('.competency-details .row').append(newFields);
         });
-
         $(document).ready(function() {
             dateData();
             setTargetDate();
-
             function setTargetDate() {
                 var riskRating = $('#insp_risk_id').val();
                 console.log('Risk Rating:', riskRating);
@@ -861,7 +804,6 @@
                 var formattedDate = ('0' + targetDate.getDate()).slice(-2) + '-' +
                     ('0' + (targetDate.getMonth() + 1)).slice(-2) + '-' +
                     targetDate.getFullYear();
-
                 $('#insp_assigner_target_date').val(formattedDate);
                 $('#insp_assigner_target_date').datepicker('update', formattedDate);
                 $('#insp_assigner_target_date_hidden').val(formattedDate)
@@ -870,8 +812,6 @@
                 setTargetDate();
             });
         });
-
-
         $(document).ready(function() {
             $('#observationView').validate({
                 ignore: [],
@@ -928,37 +868,37 @@
                 },
                 messages: {
                     insp_assigner_id: {
-                        required: "{{ __('Select Assignee') }}"
+                        required: "{{ __('safety_inspection_management.select_assignee') }}"
                     },
                     assigner_desc: {
-                        required: "{{ __('Select Remarks') }}",
-                        minlength: "Remarks must be at least 3 characters",
-                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
+                        required: "{{ __('safety_inspection_management.remarks_required') }}",
+                        minlength: "{{ __('safety_inspection_management.remarks_min') }}",
+                        maxlength: "{{ __('safety_inspection_management.max_255') }}"
                     },
                     insp_risk_id: {
-                        required: "{{ __('Select Risk Rating') }}"
+                        required: "{{ __('safety_inspection_management.select_risk_rating_msg') }}"
                     },
                     insp_assigner_desc: {
-                        required: "{{ __('Description required') }}",
-                        minlength: "Description must be at least 3 characters",
-                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
+                        required: "{{ __('safety_inspection_management.description_required') }}",
+                        minlength: "{{ __('safety_inspection_management.description_min_chars') }}",
+                        maxlength: "{{ __('safety_inspection_management.max_255') }}"
                     },
                     assigner_description: {
-                        required: "{{ __('Description required') }}",
-                        minlength: "Description must be at least 3 characters",
-                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
+                        required: "{{ __('safety_inspection_management.description_required') }}",
+                        minlength: "{{ __('safety_inspection_management.description_min_chars') }}",
+                        maxlength: "{{ __('safety_inspection_management.max_255') }}"
                     },
                     insp_hsse_type_id: {
-                        required: "{{ __('Reason required') }}"
+                        required: "{{ __('safety_inspection_management.reason_required') }}"
                     },
                     // 'useeafterfix[]': {
                     //     required: "{{ __('Image upload is required') }}",
                     //     extension: "Please upload a valid image (jpg, jpeg, png, gif, bmp).",
                     // },
                     insp_hsse_es_type_id: {
-                        required: "{{ __('Reason required') }}",
-                        minlength: "Reason must be at least 3 characters",
-                        maxlength: "{{ __('Maximum 255 characters allowed') }}"
+                        required: "{{ __('safety_inspection_management.reason_required') }}",
+                        minlength: "{{ __('safety_inspection_management.reason_min_chars') }}",
+                        maxlength: "{{ __('safety_inspection_management.max_255') }}"
                     },
                 },
                 errorElement: 'span',

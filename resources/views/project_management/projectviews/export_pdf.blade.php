@@ -1,7 +1,7 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Projects Details PDF')
+@section('title', __('project.project_pdf_title'))
 @section('pdf')
-    <div style="width:100%;">
+<div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         <table class="table" style="width:100%;border: 0.5px solid;">
             <thead>
                 <tr style="background-color: #f2f2f2;">
@@ -50,7 +50,7 @@
                             {{ $value->department_name }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{ $value->project_title }}
+                            {{ getProjectname($value->project_title) }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ Displaydateformat($value->sdate) }}

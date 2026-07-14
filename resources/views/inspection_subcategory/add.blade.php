@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Sub Category')
+@section('title', __('safety_inspection_management.add_sub_category'))
 @section('pageurl', admin_url('inspection_subcategory/list'))
 @section('content')
     <style>
@@ -17,26 +17,23 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Inspection Management</li>
-                            <li class="breadcrumb-item">Master</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('inspection_subcategory/list') }}">Sub Category List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Sub Category</li>
+                            <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                            <li class="breadcrumb-item">{{ __('safety_inspection_management.master') }}</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('inspection_subcategory/list') }}">{{ __('safety_inspection_management.sub_category_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_inspection_management.add_sub_category') }}</li>
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
-
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Sub Category</h5>
+                                            <h5 class="card-title">{{ __('safety_inspection_management.add_sub_category') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -52,10 +49,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4 m-3">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Category</label>
+                                                <label class="form-label require">{{ __('safety_inspection_management.category') }}</label>
                                                 <select name="category" id="category" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select Category</option>
+                                                    <option value="">{{ __('safety_inspection_management.select_category_msg') }}</option>
                                                     @foreach ($categoryList as $category)
                                                         <option value="{{ encryptId($category->id) }}">
                                                             {{ $category->category }}</option>
@@ -66,11 +63,10 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4" id="subcat-section">
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
-
                                                 <h5>
-                                                    Sub Category</h5>
+                                                    {{ __('safety_inspection_management.sub_category') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('safety_inspection_management.add_more') }}
                                                 </span>
                                             </div>
                                             <div class="col-md-12 mt-3 subcat-box">
@@ -78,8 +74,7 @@
                                                     <div class="flex-grow-1">
                                                         <input type="text" name="subcategory[1]"
                                                             class="form-control subcat-field"
-                                                            placeholder="Enter SubCategory">
-
+                                                            placeholder="{{ __('safety_inspection_management.enter_subcategory') }}">
                                                     </div>
                                                     <button type="button" class="btn btn-danger delete-subcat"
                                                         style="height: 100%;">
@@ -115,27 +110,19 @@
             });
         });
         jQuery.validator.addMethod("firstcharletter", function(value, element) {
-
             return this.optional(element) || /^[A-Za-z]/.test(value);
-
-        }, "First character must be a letter");
-
+        }, "{{ __('safety_inspection_management.first_char_letter') }}");
         $.validator.addMethod("uniqueSubCatInForm", function(value, element) {
-
             let currentVal = value.trim().toLowerCase();
             let isDuplicate = false;
-
             $('input[name^="subcategory["]').not(element).each(function() {
                 if ($(this).val().trim().toLowerCase() === currentVal) {
                     isDuplicate = true;
                     return false;
                 }
             });
-
             return !isDuplicate;
-
-        }, "Duplicate Sub Category in the form");
-
+        }, "{{ __('safety_inspection_management.subcategory_duplicate') }}");
         $(document).ready(function() {
             $(document).on('submit', '#subcategoryadd', function(e) {
                 e.preventDefault();
@@ -170,13 +157,13 @@
                 },
                 messages: {
                     category: {
-                        required: "Category is required",
+                        required: "{{ __('safety_inspection_management.category_required') }}",
                     },
                     'subcategory[1]': {
-                        required: "SubCategory is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        remote: "SubCategory already exists for selected category"
+                        required: "{{ __('safety_inspection_management.subcategory_required') }}",
+                        minlength: "{{ __('safety_inspection_management.subcategory_min') }}",
+                        maxlength: "{{ __('safety_inspection_management.subcategory_max') }}",
+                        remote: "{{ __('safety_inspection_management.subcategory_exists') }}"
                     },
                 },
                 errorElement: 'span',
@@ -188,7 +175,6 @@
                         error.insertAfter(element);
                     }
                 },
-
                 highlight: function(element, errorClass, validClass) {
                     $(element).addClass('is-invalid');
                 },
@@ -203,7 +189,6 @@
                     return false;
                 }
             });
-
             // Add More Subcategories
             var id = 1;
             $('.addMorcerti').click(function() {
@@ -212,7 +197,7 @@
                     <div class="col-md-12 mt-3 subcat-box">
                         <div class="d-flex position-relative gap-2">
                             <div class="flex-grow-1">
-                                <input type="text" name="subcategory[${id}]" class="form-control subcat-field" placeholder="Enter Subcategory">
+                                <input type="text" name="subcategory[${id}]" class="form-control subcat-field" placeholder="{{ __('safety_inspection_management.enter_subcategory') }}">
                                 <input type="hidden" name="sub_cat_id[${id}]">
                             </div>
                             <button type="button" class="btn btn-danger delete-subcat" style="height: 100%;">
@@ -244,24 +229,22 @@
                         }
                     },
                     messages: {
-                        required: "SubCategory is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        remote: "SubCategory already exists for selected category"
+                        required: "{{ __('safety_inspection_management.subcategory_required') }}",
+                        minlength: "{{ __('safety_inspection_management.subcategory_min') }}",
+                        maxlength: "{{ __('safety_inspection_management.subcategory_max') }}",
+                        remote: "{{ __('safety_inspection_management.subcategory_exists') }}"
                     }
                 });
             });
-
             $(document).on('click', '.delete-subcat', function() {
                 if ($('.subcat-box').length > 1) {
                     $(this).closest('.subcat-box').remove();
                 } else {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'At least one subcategory is required!',
+                        title: "{{ __('safety_inspection_management.at_least_one_subcategory') }}",
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'OK'
-
+                        confirmButtonText: "{{ __('common.ok') }}"
                     });
                 }
             });

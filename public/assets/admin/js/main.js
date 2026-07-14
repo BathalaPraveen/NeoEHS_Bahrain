@@ -5,16 +5,17 @@
     document.querySelector("html").setAttribute("data-menu-styles", "dark");
     document.querySelector("html").setAttribute("data-header-styles", "transparent");
   }
-  if (localStorage.xintrartl) {
+ if (localStorage.xintrartl) {
     let html = document.querySelector("html");
     html.setAttribute("dir", "rtl");
+
     document
-      .querySelector("#style")
-      ?.setAttribute(
-        "href",
-        "../assets/libs/bootstrap/css/bootstrap.rtl.min.css"
-      );
-  }
+        .querySelector("#style")
+        ?.setAttribute(
+            "href",
+            window.assetBase + "assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css"
+        );
+}
   if (localStorage.xintralayout) {
     let html = document.querySelector("html");
     html.setAttribute("data-nav-layout", "horizontal");
@@ -277,3 +278,62 @@
   }
   localStorageBackup();
 })();
+ function getCalendarDirection() {
+      return window.isRtl ? 'rtl' : 'ltr';
+  }
+  function getCalendarLocale() {
+      return window.isRtl ? 'ar' : 'en';
+  }
+  function rtlAdjust(categories, series) {
+      if (!window.isRtl) return { categories, series };
+      return {
+          categories: [...categories].reverse(),
+          series: series.map(s => ({ ...s, data: [...s.data].reverse() }))
+      };
+  }
+  // ===== Force ApexCharts toolbar position in RTL (works across all dashboards) =====
+// ===== Force ApexCharts toolbar position in RTL (works across all dashboards) =====
+function fixApexToolbarRTL() {
+    if (!window.isRtl) return;
+    document.querySelectorAll('.apexcharts-toolbar').forEach(function (toolbar) {
+        toolbar.style.setProperty('left', '0px', 'important');
+        toolbar.style.setProperty('right', 'auto', 'important');
+    });
+}
+
+// Wait until <body> exists before observing it
+document.addEventListener('DOMContentLoaded', function () {
+    const apexToolbarObserver = new MutationObserver(fixApexToolbarRTL);
+    apexToolbarObserver.observe(document.body, { childList: true, subtree: true });
+});
+
+// ===== Global month-name translator =====
+
+function translateMonths(categories) {
+    if (!categories) return categories;
+
+    return categories.map(month =>
+        window.MONTH_TRANSLATIONS[month] || month
+    );
+}
+
+function getApexLocaleConfig() {
+    return {
+        locales: [window.APEX_LOCALE],
+        defaultLocale: window.APEX_LOCALE.name
+    };
+}
+
+function prepareMonthChartData(formattedData) {
+    let categories = translateMonths(formattedData.categories);
+    let series = formattedData.series;
+    let months = formattedData.months || [];
+
+    if (window.isRtl) {
+        categories = [...categories].reverse();
+        series = series.map(s => ({ ...s, data: [...s.data].reverse() }));
+        months = [...months].reverse();
+    }
+
+    return { categories, series, months };
+}

@@ -1,87 +1,70 @@
 @extends('admin.layouts.layout')
-@section('title', 'User Role List')
+@section('title', __('common.user_role_list'))
 @section('pageurl', admin_url('administration/role/list'))
-
 @section('content')
 <div class="main-content app-content">
     <div class="container-fluid">
-
         <!--breadcrumb-->
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-
             <div class="">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-0 p-0">
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-
-                        <li class="breadcrumb-item" aria-current="page">Administrator</li>
-                        <li class="breadcrumb-item active" aria-current="page">User Role</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.administration') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.oper_mang') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('administration.access_control') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('common.user_role') }}</li>
                     </ol>
                 </nav>
             </div>
         </div>
         <!--end breadcrumb-->
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     <div class="card mainCard">
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
-                                        <h5 class="card-title">Role List</h5>
+                                        <h5 class="card-title">{{ __('administration.role_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
-
                                         <x-button-add href="{{ admin_url('administration/role/add') }}" dataId=""
                                             class=""></x-button-add>
-
                                     </div>
                                 </div>
                             </div>
                             <hr />
-
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                     <thead class="thead-primary">
                                         <tr>
-                                            <th>S No</th>
-                                            <th>Role ID</th>
-                                            <th>Role Name</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>{{ __('administration.role_id') }}</th>
+                                            <th>{{ __('administration.role_name') }}</th>
+                                            <th>{{ __('common.status') }}</th>
+                                            <th>{{ __('common.action') }}</th>
                                         </tr>
                                     </thead>
                                 </table>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-
 @stop
-
-
 @push('script')
 <script type="text/javascript">
     $(document).ready(function() {
-
         var firstTh = $(".datatable-list thead th:first");
         firstTh.removeClass("sorting_asc");
-
         var table = $(".datatable-list").DataTable({
             autoWidth: false,
             responsive: true,
@@ -91,7 +74,6 @@
             ordering: true,
             stateSave: true,
             dom: "Bfrtip",
-
             layout: {
                 top2Start: "buttons",
                 top2End: {
@@ -106,7 +88,6 @@
                 bottom2Start: "info",
                 bottom2End: "paging"
             },
-
             ajax: {
                 url: "{{ admin_url('administration/role/list') }}",
                 type: "POST",
@@ -119,7 +100,6 @@
                     d.end_date = $("#end_date").val();
                 }
             },
-
             columns: [{
                     data: 'DT_RowIndex',
                     orderable: false,
@@ -133,8 +113,6 @@
                     data: 'role_name',
                     name: 'role_name'
                 },
-
-
                 {
                     data: 'status',
                     name: 'status'
@@ -145,7 +123,6 @@
                     orderable: false,
                 },
             ],
-
             language: {
                 paginate: {
                     first: "<i title='{{ __('common.first') }}' class='fa fa-angle-double-left'></i>",
@@ -157,12 +134,10 @@
                 infoEmpty: "{{ __('common.dt_infoEmpty') }}",
                 infoFiltered: "{{ __('common.dt_infoFiltered') }}"
             },
-
             aLengthMenu: [
                 [10, 25, 50, 100],
                 [10, 25, 50, 100]
             ],
-
             buttons: [{
                     extend: "collection",
                     text: "{{ __('common.export') }}",
@@ -198,39 +173,32 @@
                 }
             ]
         });
-
         table.on("length.dt", function(e, settings, len) {
             $(".buttons-page-length span").text(
                 "{{ __('common.show') }} " + len + " {{ __('common.records') }}"
             );
         });
-
         $(document).on("click", "#searchform", function() {
             table.draw();
         });
-
         $(document).on("click", "#resetform", function() {
             $("#formsearch .single-select").val("").trigger("change");
             setTimeout(function() {
                 table.draw();
             }, 150);
         });
-
         $(document).on('click', '.statusChange', function() {
-
             var id = $(this).data('id');
             var types = $(this).data('type');
             if (types == 1) {
-                var title = 'Do you want to In-Activate this Role';
-                var text = 'In-Activate';
+                var title = '{{ __('administration.role_inactive_msg') }}';
+                var text = '{{ __('administration.inactivate_btn') }}';
                 var btncolor = '#dc3545'
-
             } else {
-                var title = 'Do you want to Activate this Role';
-                var text = 'Activate';
+                var title = '{{ __('administration.role_active_msg') }}';
+                var text = '{{ __('administration.activate_btn') }}';
                 var btncolor = '#7ddc35'
             }
-
             Swal.fire({
                 title: title,
                 icon: 'warning',
@@ -242,9 +210,6 @@
                     cancelButton: 'btn-skew'
                 },
             }).then((result) => {
-
-
-
                 if (result.value) {
                     $.ajax({
                         url: "{{ admin_url('administration/role/status') }}",
@@ -285,12 +250,10 @@
                         }
                     });
                 } else if (result.isDenied) {
-                    Swal.fire('Something went wrong', '', 'info');
+                    Swal.fire('{{ __('common.something_went_wrong_short') }}', '', 'info');
                 }
             })
-
         });
     });
 </script>
-
 @endpush

@@ -69,23 +69,23 @@ class Audit_Plan_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('audit/view/' . encryptId($row->audit_auto_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('audit/view/' . encryptId($row->audit_auto_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('edit') && ($row->audit_app_status == 1 || $row->audit_app_status == 0)) {
-                                $btn .= '<a href="' . admin_url('audit/edit/' . encryptId($row->audit_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('audit/edit/' . encryptId($row->audit_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('edit') && ($row->audit_app_status == 3)) {
-                                $btn .= '<a href="' . admin_url('audit/edit_reject/' . encryptId($row->audit_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('audit/edit_reject/' . encryptId($row->audit_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->audit_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->audit_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= ' <a href="' . admin_url('audit/pdf/' . encryptId($row->audit_auto_id)) . '" class="" title="PDF">
+                            $btn .= ' <a href="' . admin_url('audit/pdf/' . encryptId($row->audit_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
@@ -99,7 +99,7 @@ class Audit_Plan_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -169,10 +169,10 @@ class Audit_Plan_Controller extends Controller
             $id = decryptId($request->id);
             $this->audit_plan->deleterecord($id);
             $this->audit_report->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Audit Plan deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('audit.audit_plan_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function view(Request $request)
@@ -200,22 +200,23 @@ class Audit_Plan_Controller extends Controller
             $data = array(
                 'AuditPlanData' => $AuditPlanData,
                 'AuditOpertionalData' => $AuditOpertionalData,
-                'pagetitle' => "Audit Plan Report",
+                'pagetitle' => __('audit.audit_plan_report_pagetitle'),
             );
-
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('audit_management.audit.audit_plan_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Audit Plan.pdf";
+            $filename = __('audit.audit_plan_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -225,16 +226,16 @@ class Audit_Plan_Controller extends Controller
     public function Store(Request $request)
     {
         try {
-           $rules = [
+            $rules = [
                 'cont_company' => 'required',
                 'cont_unit' => 'required|string|max:255',
                 'cont_location' => 'required|string|max:255',
             ];
 
             $messages = [
-                'cont_company.required' => 'company is required.',
-                'cont_unit.required' => 'Select Unit.',
-                'cont_location.required' => 'Select Location.',
+                'cont_company.required' => __('audit.select_company_required'),
+                'cont_unit.required' => __('audit.select_unit_required'),
+                'cont_location.required' => __('audit.select_location_required'),
             ];
 
             if ($request->input('action_type') != 0) {
@@ -255,20 +256,20 @@ class Audit_Plan_Controller extends Controller
                 ]);
 
                 $messages = array_merge($messages, [
-                    'audit_type.required' => 'Please select an audit type.',
-                    'standards.required' => 'Please enter standards.',
-                    'auditplans.0.department.required' => 'Please select a department.',
-                    'auditplans.0.start_date.required' => 'Please select start date.',
-                    'auditplans.0.start_date.date' => 'Start date must be a valid date.',
-                    'auditplans.0.end_date.required' => 'Please select end date.',
-                    'auditplans.0.end_date.date' => 'End date must be a valid date.',
-                    'auditplans.0.end_date.after' => 'End date must be after start date.',
-                    'auditplans.0.auditor.required' => 'Please select at least one auditor.',
-                    'auditplans.0.auditor.min' => 'Please select at least one auditor.',
-                    'auditplans.0.lead_auditor.required' => 'Please select a lead auditor.',
-                    'auditplans.0.auditee.required' => 'Please select at least one auditee.',
-                    'auditplans.0.auditee.min' => 'Please select at least one auditee.',
-                    'auditplans.0.lead_auditee.required' => 'Please select a lead auditee.',
+                    'audit_type.required' => __('audit.select_audit_type_required'),
+                    'standards.required' => __('audit.enter_standards_required'),
+                    'auditplans.0.department.required' => __('audit.select_department_required'),
+                    'auditplans.0.start_date.required' => __('audit.enter_start_date_required'),
+                    'auditplans.0.start_date.date' => __('audit.enter_start_date_required'),
+                    'auditplans.0.end_date.required' => __('audit.enter_end_date_required'),
+                    'auditplans.0.end_date.date' => __('audit.enter_end_date_required'),
+                    'auditplans.0.end_date.after' => __('audit.end_date_after_start'),
+                    'auditplans.0.auditor.required' => __('audit.select_auditor_required'),
+                    'auditplans.0.auditor.min' => __('audit.select_auditor_required'),
+                    'auditplans.0.lead_auditor.required' => __('audit.select_lead_auditor_required'),
+                    'auditplans.0.auditee.required' => __('audit.select_auditee_required'),
+                    'auditplans.0.auditee.min' => __('audit.select_auditee_required'),
+                    'auditplans.0.lead_auditee.required' => __('audit.select_lead_auditee_required'),
                 ]);
             }
 
@@ -279,7 +280,7 @@ class Audit_Plan_Controller extends Controller
 
             $data = $this->audit_plan->store();
 
-            $audit_report=  $this->audit_report->store($data);
+            $audit_report =  $this->audit_report->store($data);
             // Notification
             if ($audit_report->audit_plan_app_status != 0) {
 
@@ -321,7 +322,7 @@ class Audit_Plan_Controller extends Controller
                     // Merge into main array
                     $dept_heads = array_merge($dept_heads, $head_ids);
 
-                    $message = 'Waiting For Audit Plan Approval';
+                    $message = __('audit.audit_plan_waiting_approval_notif');
                     $img = asset('assets/images/notifcation.png');
 
                     $notificationData = [
@@ -330,9 +331,9 @@ class Audit_Plan_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title' => $message,
-                            'message' => $item['audit_plan_id'] . ' Audit has been Created From the Department ' .
-                                getDepartment($item['audit_dept_id']) . ' and Start Date ' .
-                                Displaydateformat($item['start_date']) . ' To End Date ' . Displaydateformat($item['end_date']),
+                            'message' => $item['audit_plan_id'] . ' ' . __('audit.plan_created_from_dept') . ' ' .
+                                getDepartment($item['audit_dept_id']) . ' ' . __('audit.plan_start_date_label') . ' ' .
+                                Displaydateformat($item['start_date']) . ' ' . __('audit.plan_end_date_label') . ' ' . Displaydateformat($item['end_date']),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;',
@@ -345,15 +346,15 @@ class Audit_Plan_Controller extends Controller
                 }
             }
 
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('audit/audit_plan/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, please try again later!');
+            Session::flash('error', __('audit.something_went_wrong_retry'));
             return redirect(admin_url('audit/audit_plan/list'));
         }
     }
-   public function Edit(Request $request)
+    public function Edit(Request $request)
     {
         try {
             $id = decryptId($request->audit_auto_id);
@@ -447,8 +448,8 @@ class Audit_Plan_Controller extends Controller
                 'cont_location' => 'required|string|max:255',
             ];
             $messages = [
-                'cont_unit.required' => 'Select Unit.',
-                'cont_location.required' => 'Select Location.',
+                'cont_unit.required' => __('audit.select_unit_required'),
+                'cont_location.required' => __('audit.select_location_required'),
             ];
             if ($request->input('action_type') != 0) {
                 $rules = array_merge($rules, [
@@ -456,8 +457,8 @@ class Audit_Plan_Controller extends Controller
                     'standards' => 'required|string|max:255',
                 ]);
                 $messages = array_merge($messages, [
-                    'audit_type.required' => 'Please select an audit type.',
-                    'standards.required' => 'Please enter standards.',
+                    'audit_type.required' => __('audit.select_audit_type_required'),
+                    'standards.required' => __('audit.enter_standards_required'),
                 ]);
             }
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -498,7 +499,7 @@ class Audit_Plan_Controller extends Controller
                     Mail::to($officer_email)->queue(new AuditPlanUpdateEmail($item));
                     // Merge into main array
                     $dept_heads = array_merge($dept_heads, $head_ids);
-                    $message = 'Waiting For Audit Plan Approval';
+                    $message = __('audit.audit_plan_waiting_approval_notif');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type' => 1,
@@ -506,9 +507,9 @@ class Audit_Plan_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode([
                             'title' => $message,
-                            'message' => $item['audit_plan_id'] . ' Audit has been Updated From the Department ' .
-                                getDepartment($item['audit_dept_id']) . ' and Start Date ' .
-                                Displaydateformat($item['start_date']) . ' To End Date ' . Displaydateformat($item['end_date']),
+                            'message' => $item['audit_plan_id'] . ' ' . __('audit.plan_updated_from_dept') . ' ' .
+                                getDepartment($item['audit_dept_id']) . ' ' . __('audit.plan_start_date_label') . ' ' .
+                                Displaydateformat($item['start_date']) . ' ' . __('audit.plan_end_date_label') . ' ' . Displaydateformat($item['end_date']),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;',
@@ -520,12 +521,12 @@ class Audit_Plan_Controller extends Controller
                     notificationSave($notificationData);
                 }
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('audit/audit_plan/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong. Please try again later.');
+            Session::flash('error', __('audit.something_went_wrong_later'));
             return redirect(admin_url('audit/audit_plan/list'));
         }
     }
@@ -535,12 +536,12 @@ class Audit_Plan_Controller extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->audit_report->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('audit.contractor_deleted_success')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('audit.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('audit.error_occurred_retry')], 500);
         }
     }
 
@@ -549,18 +550,22 @@ class Audit_Plan_Controller extends Controller
         try {
             $allData = $this->audit_plan->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Audit Plan ID',
+                __('audit.audit_plan_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
-                'Audit Type',
-                'Reported Date & Time',
-                'Status',
+                __('audit.audit_type'),
+                __('audit.reported_date_time'),
+                __('common.status'),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -572,16 +577,19 @@ class Audit_Plan_Controller extends Controller
                 $export[] =   $data->audit_type;
                 $export[] =   Displaydatetimeformat($data->audit_report_datetime);
                 $export[] =   strip_tags($data->status_text);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            SimpleExcelWriter::streamDownload('AuditPlan Report.xlsx')
+            SimpleExcelWriter::streamDownload(__('audit.audit_plan_xlsx_filename'))
                 ->addHeader($header)
                 ->addRows($exportData);
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            return redirect()->back()->with('error', 'An error occurred while generating the report.');
+            return redirect()->back()->with('error', __('audit.report_generation_error'));
         }
     }
 
@@ -590,29 +598,29 @@ class Audit_Plan_Controller extends Controller
         try {
             $allData = $this->audit_plan->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Audit Plan ID',
+                __('audit.audit_plan_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
-                'Audit Type',
-                'Reported Date & Time',
-                'Status',
+                __('audit.audit_type'),
+                __('audit.reported_date_time'),
+                __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Audit Plan Details",
+                'pagetitle' => __('audit.audit_plan_pdf_details_pagetitle'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -620,13 +628,13 @@ class Audit_Plan_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('audit_management.audit.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Auditplan Report.pdf";
+            $filename = __('audit.audit_plan_report_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
         }
     }
-
-
 }

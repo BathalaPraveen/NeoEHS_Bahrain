@@ -1,15 +1,12 @@
 @extends('admin.layouts.layout')
-@section('title', 'Designation List')
+@section('title', __('training.des_list'))
 @section('pageurl', admin_url('trng/des/list'))
 @section('content')
-
-
 <style>
     .custom-add-btn {
         background-color: #4b65fb;
         color: #ffffff;
     }
-
     .custom-add-btn:hover {
         background-color: #9ea3ea !important;
         color: #ffffff;
@@ -17,7 +14,6 @@
 </style>
       <div class="main-content app-content">
         <div class="container-fluid">
-
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -25,22 +21,21 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Training Management</li>
-                            <li class="breadcrumb-item" aria-current="page">HSE Induction</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Designation List</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.training_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('training.hse_induction') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('training.des_list') }}</li>
                         </ol>
                     </nav>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Designation List</h5>
+                                    <h5 class="card-title">{{ __('training.des_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                    <button class=" add popupwindow btn custom-add-btn" data-bs-toggle="modal"
@@ -49,15 +44,13 @@
                             </div>
                         </div>
                         <div class="card-body">
-                         
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Designation</th>
+                                            <th>{{ __('training.designation') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -70,12 +63,11 @@
             </div>
         </div>
     </div>
-
       <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Designation</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('training.des_add') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -84,9 +76,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Designation</label>
+                                <label class="form-label require">{{ __('training.designation') }}</label>
                                 <input type="text" name="des" id="des" class="form-control"
-                                    placeholder="Enter Designation">
+                                    placeholder="{{ __('training.enter_des') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align:center;">
@@ -103,7 +95,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Designation</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('training.des_edit') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -112,7 +104,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Designation</label>
+                            <label class="form-label require">{{ __('training.designation') }}</label>
                             <input type="text" name="des" id="editdes" class="form-control" required>
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -123,7 +115,6 @@
             </div>
         </div>
     </div>
-
     @stop
     @push('script')
     <script type="text/javascript" nonce="projectcab">
@@ -155,7 +146,6 @@
                         bottom2Start: 'info',
                         bottom2End: 'paging'
                     },
-
                     ajax: {
                         url: "{{ admin_url('trng/des/list') }}",
                         type: 'POST',
@@ -163,7 +153,6 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]')
                                 .attr('content')
                         },
-                       
                     },
                     columns: [{
                             data: 'DT_RowIndex',
@@ -174,7 +163,6 @@
                             data: 'designation',
                             name: 'designation'
                         },
-                       
                         {
                             data: 'created_at',
                             name: 'created_at'
@@ -211,7 +199,6 @@
                                         location_id = $('#location_id').val();
                                         company_id = $('#company_id').val();
                                         location_name = $('#location_name').val();
-
                                         $(".dt-button").removeClass('processing');
                                         $('body').click();
                                         window.location.href =
@@ -237,13 +224,11 @@
                                 },
                             ]
                         },
-
                         {
                             "extend": 'pageLength',
                             "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                         }
                     ],
-
                 });
                 table.on('length.dt', function(e, settings, len) {
                     var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
@@ -260,17 +245,8 @@
                         table.draw();
                     }, 150);
                 });
-
-             
-
-                  
-       
             });
-
-            
         $(document).ready(function() {
-
-
             function validateForms(formId) {
                             $.validator.addMethod(
                     "pattern",
@@ -280,7 +256,7 @@
                         }
                         return regex.test(value);
                     },
-                    "Invalid format"
+                    "{{ __('training.val_invalid_format') }}"
                 );
                 $(formId).validate({
                     rules: {
@@ -303,20 +279,17 @@
                                     return $('#edit_id').val();
                                 },
                                 _token: '{{ csrf_token() }}'
-
                             }
                         }
-                            
                         },
                     },
                     messages: {
                         des: {
-                            required: "Designation is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Designation  already exists"
-
+                            required: "{{ __('training.val_des_required') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('training.val_des_exists') }}"
                         },
                     },
                     errorElement: 'span',
@@ -338,7 +311,6 @@
             validateForms("#desadd");
             validateForms("#desedit");
         });
-
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({
@@ -352,11 +324,11 @@
                         $("#editdes").val(response.data.designation);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('training.err_fetch_record') }}");
                 }
             });
         });

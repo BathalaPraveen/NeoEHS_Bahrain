@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'PPE PDF')
+@section('title', __('training.ppe_pdf'))
 @section('pdf')
 <div style="width:100%;">
     <table class="table" style="width:100%;border: 0.5px solid;">
@@ -21,7 +21,6 @@
                 <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                     {{ $i }}
                 </td>
-
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ ($value->ppe) }}
                 </td>

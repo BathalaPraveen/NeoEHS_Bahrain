@@ -1,5 +1,5 @@
 @extends('admin.layouts.admin')
-@section('title', 'Mark Attendance')
+@section('title', __('project.mark_att'))
 @section('pageurl', admin_url('meeting/list'))
 @push('style')
     <style>
@@ -50,7 +50,7 @@
                     <div class="col-12">
                         <div class="card mb-2 p-2">
                             <div class="d-flex justify-content-between align-items-center">
-                                <h4>Mark Attendance</h4>
+                                <h4>{{__('project.mark_att')}}</h4>
                                 <x-button-back href="{{ admin_url('meeting/list') }}"></x-button-back>
                             </div>
                         </div>
@@ -60,8 +60,7 @@
                                     <div class="col-12">
                                         <div class="card p-3">
                                             <div class="card-header m-0 "
-                                                style="background: #203669 !important;padding:10px;color:#ffffff;"><b>Basic
-                                                    Details</b></div>
+                                                style="background: #203669 !important;padding:10px;color:#ffffff;"><b>{{__('common.basic_detail')}}</b></div>
                                             <div class="card-body p-0">
                                                 <div class="table-responsive">
                                                     <table class="table table-bordered"
