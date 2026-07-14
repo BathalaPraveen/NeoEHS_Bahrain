@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Machinery_Management;
+
 use App\Http\Controllers\Controller;
 use App\Mail\Audit\CronAtarEmail;
 use App\Mail\Machinary_Management\ScheApprovalEmail;
@@ -32,6 +34,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Response;
 use Spatie\SimpleExcel\SimpleExcelWriter;
+
 class Machinery_Schedule_Controller extends Controller
 {
     private $maintenance_type;
@@ -65,7 +68,7 @@ class Machinery_Schedule_Controller extends Controller
         $this->schedulestatus = new ScheduleStatus();
         $this->approvallog = new Mach_Schedule_Approval_Log();
     }
- public function index(Request $request)
+    public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -77,32 +80,32 @@ class Machinery_Schedule_Controller extends Controller
                         ->addColumn('created_date', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
-                         ->addColumn('maintenance_date', function ($row) {
+                        ->addColumn('maintenance_date', function ($row) {
                             return Displaydateformat($row->maintenance_date);
                         })
-                         ->addColumn('engineer_name', function ($row) {
+                        ->addColumn('engineer_name', function ($row) {
                             return getUsername($row->engineer_name);
                         })
-                         ->editColumn('status_text', function ($row) {
+                        ->editColumn('status_text', function ($row) {
                             return $row->status_text;
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit') && $row->opertional_status == 5) {
                                 $btn .= '<a href="' . admin_url('machinary/schedule/edit/' . encryptId($row->id)) . '"
-                                    title="Edit">
+                                    title="' . __('common.edit') . '">
                                     <i class="fa-solid fa-pen-to-square text-info"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= '<a href="' . admin_url('machinary/schedule/view/' . encryptId($row->id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('machinary/schedule/view/' . encryptId($row->id)) . '" class=" " title="' . __('common.view') . '"><i class="fa-solid fa-eye text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'created_date','maintenance_date','engineer_name','status_text'])
+                        ->rawColumns(['action', 'created_date', 'maintenance_date', 'engineer_name', 'status_text'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -110,7 +113,7 @@ class Machinery_Schedule_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -140,9 +143,9 @@ class Machinery_Schedule_Controller extends Controller
             'opertional_status' => $request->get('opertional_status'),
             'delete_url' => admin_url('machinary/schedule/delete'),
         );
-        return view('machinery_management.schedule.list',$data);
+        return view('machinery_management.schedule.list', $data);
     }
- public function Add()
+    public function Add()
     {
         try {
             $MachineList  = $this->machine->select('id', 'machine_name')->where('status', '1')->get();
@@ -161,22 +164,22 @@ class Machinery_Schedule_Controller extends Controller
                 'MantenacetypeList' => $MantenacetypeList,
                 'EmployeeList' => $EmployeeList,
             );
-            return view('machinery_management.schedule.add', $data );
+            return view('machinery_management.schedule.add', $data);
         } catch (Exception $ex) {
             report($ex);
         }
     }
-     public function Store(Request $request)
+    public function Store(Request $request)
     {
         try {
-                $rules = [
-                    'engineer_name' => 'required|string|max:255',
-                    'machine_name' => 'required|string|max:255',
-                ];
-                $messages = [
-                    'engineer_name.required' => 'Engineer Name is required.',
-                    'machine_name.required' => 'Machine Name is required.',
-                ];
+            $rules = [
+                'engineer_name' => 'required|string|max:255',
+                'machine_name' => 'required|string|max:255',
+            ];
+            $messages = [
+                'engineer_name.required' => __('machinery.engineer_name_required'),
+                'machine_name.required' => __('machinery.machine_name_required'),
+            ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
@@ -199,7 +202,7 @@ class Machinery_Schedule_Controller extends Controller
                 $officer_email = getUseremail($id->engineer_name);
                 Mail::to($officer_email)->queue(new ScheduleStoreAndUpdateEmail($details));
                 // Notification
-                $message = 'Machinary has been Scheduled';
+                $message = __('machinery.schedule_created_notif');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -207,8 +210,7 @@ class Machinery_Schedule_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['reported_by']) . ' has Scheduled a Machinary on ' . displaydateformat($details['created_at']) . ' and
-                            Maintenance Date ' . Displaydateformat($details['maintenance_date']),
+                        'message' => getUsername($details['reported_by']) . __('machinery.scheduled_on_text') . displaydateformat($details['created_at']) . __('machinery.and_maintenance_date_text') . Displaydateformat($details['maintenance_date']),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -218,24 +220,24 @@ class Machinery_Schedule_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('machinary/schedule'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('machinary/schedule'));
         }
     }
-      public function edit($id)
+    public function edit($id)
     {
         try {
             $type_id = decryptId($id);
             $scheduledata = $this->schedule->where('id', '=', $type_id)->first();
-             $MachineList  = $this->machine->select('id', 'machine_name')->where('status', '1')->get();
+            $MachineList  = $this->machine->select('id', 'machine_name')->where('status', '1')->get();
             $MantenacetypeList  = $this->maintenance_type->select('id', 'maintenance_type')->where('maintenance_status', '1')->get();
             $EmployeeList  =  $this->employee->getEmployeesByRole();
             $scheduleuniq = getsequence('schedule');
@@ -243,9 +245,9 @@ class Machinery_Schedule_Controller extends Controller
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
             $username = getUserRoleName($user_id);
             //  dd( $scheduledata );
-                $data = array(
+            $data = array(
                 'scheduledata' => $scheduledata,
-                 'scheduleuniq' => $scheduleuniq,
+                'scheduleuniq' => $scheduleuniq,
                 'user_id' => $user_id,
                 'currentDateTime' => $currentDateTime,
                 'username' => $username,
@@ -259,93 +261,92 @@ class Machinery_Schedule_Controller extends Controller
             report($error->getMessage());
         }
     }
-      public function update(Request $request)
+    public function update(Request $request)
     {
         try {
             $id = decryptId($request->id);
-              $rules = [
-                    'engineer_name' => 'required|string|max:255',
-                    'machine_name' => 'required|string|max:255',
-                ];
-                $messages = [
-                    'engineer_name.required' => 'Engineer Name is required.',
-                    'machine_name.required' => 'Machine Name is required.',
-                ];
+            $rules = [
+                'engineer_name' => 'required|string|max:255',
+                'machine_name' => 'required|string|max:255',
+            ];
+            $messages = [
+                'engineer_name.required' => __('machinery.engineer_name_required'),
+                'machine_name.required' => __('machinery.machine_name_required'),
+            ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->schedule->updates();
-                $notfid = $request->main_id;
-                $details = [
-                    'id' => $request->main_id,
-                    'schedule_un_id' => $request->schedule_un_id,
-                    'reported_by' => $request->reported_by,
-                    'machine_name' => $request->machine_name,
-                    'maintenance_type' => $request->maintenance_type,
-                    'maintenance_date' => $request->maintenance_date,
-                    'schedule_desc' => $request->schedule_desc,
-                    'UpdateorCreate' == 2,
-                    'web_link' => admin_url('machinary/schedule/view/' . encryptId($notfid)),
-                ];
-                $officer_email = getUseremail($request->engineer_name);
-                Mail::to($officer_email)->queue(new ScheduleStoreAndUpdateEmail($details));
-                // Notification
-                $message = 'Machinary Schedule has been Updated';
-                $img = asset('assets/images/notifcation.png');
-                $notificationData = array(
-                    'notification_type' => 1,
-                    'module_type' => 11,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode(value: array(
-                        'title' => $message,
-                        'message' => getUsername($details['reported_by']) . ' has Updated a Scheduled ' . ' and the
-                            Maintenance Date ' . Displaydateformat($details['maintenance_date']),
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;'
-                    )),
-                    'web_link' => ('machinary/schedule/view/' . encryptId($notfid)),
-                    'assigned_user' => $request->engineer_name,
-                    'created_by' => Auth::id(),
-                );
-                notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            $notfid = $request->main_id;
+            $details = [
+                'id' => $request->main_id,
+                'schedule_un_id' => $request->schedule_un_id,
+                'reported_by' => $request->reported_by,
+                'machine_name' => $request->machine_name,
+                'maintenance_type' => $request->maintenance_type,
+                'maintenance_date' => $request->maintenance_date,
+                'schedule_desc' => $request->schedule_desc,
+                'UpdateorCreate' == 2,
+                'web_link' => admin_url('machinary/schedule/view/' . encryptId($notfid)),
+            ];
+            $officer_email = getUseremail($request->engineer_name);
+            Mail::to($officer_email)->queue(new ScheduleStoreAndUpdateEmail($details));
+            // Notification
+            $message = __('machinery.schedule_updated_notif');
+            $img = asset('assets/images/notifcation.png');
+            $notificationData = array(
+                'notification_type' => 1,
+                'module_type' => 11,
+                'notification_message' => $message,
+                'mobile_notification' => json_encode(value: array(
+                    'title' => $message,
+                    'message' => getUsername($details['reported_by']) . __('machinery.updated_scheduled_text') . __('machinery.and_the_maintenance_date_text') . Displaydateformat($details['maintenance_date']),
+                    'icon' => $img,
+                    'module' => 1,
+                    'style' => 'font-size: 1rem;'
+                )),
+                'web_link' => ('machinary/schedule/view/' . encryptId($notfid)),
+                'assigned_user' => $request->engineer_name,
+                'created_by' => Auth::id(),
+            );
+            notificationSave($notificationData);
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('machinary/schedule'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('machinary/schedule'));
         }
     }
- public function exportPdf(Request $request)
+    public function exportPdf(Request $request)
     {
         try {
             $allData = $this->schedule->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Schedule ID',
-                'Machine Name',
-                'Engineer Name',
-                'Maintenance Date',
-                'Maintenance type',
-                'Status',
-                'Created Date'
+                __("machinery.schedule_id"),
+                __("machinery.machine_name"),
+                __("machinery.engineer_name"),
+                __("machinery.maintenance_date"),
+                __("machinery.maintenance_type"),
+                __("common.status"),
+                __("common.created_date")
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Schedule Details",
+                'pagetitle' => __("machinery.schedule_details"),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -354,7 +355,7 @@ class Machinery_Schedule_Controller extends Controller
             $view = view('machinery_management.schedule.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Schedule.pdf";
+            $filename = __('machinery.schedule') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -365,17 +366,17 @@ class Machinery_Schedule_Controller extends Controller
         try {
             $allData = $this->schedule->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                  __("common.sno"),
-                'Schedule ID',
-                'Machine Name',
-                'Engineer Name',
-                'Maintenance Date',
-                'Maintenance type',
-                'Status',
-                'Created Date'
+                __("common.sno"),
+                __("machinery.schedule_id"),
+                __("machinery.machine_name"),
+                __("machinery.engineer_name"),
+                __("machinery.maintenance_date"),
+                __("machinery.maintenance_type"),
+                __("common.status"),
+                __("common.created_date")
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -388,11 +389,14 @@ class Machinery_Schedule_Controller extends Controller
                 $export[] = $data->maintenance_type ?? '-';
                 $export[] = strip_tags(getMachScheStatus($data->opertional_status) ?? '-');
                 $export[] = $data->created_at ? Displaydateformat($data->created_at) : '-';
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Schedule.xlsx')
-                ->addHeader($header)
+            $writer = SimpleExcelWriter::streamDownload(__('machinery.schedule') . '.xlsx')
+            ->addHeader($header)
                 ->addRows(
                     $exportData
                 );
@@ -400,18 +404,18 @@ class Machinery_Schedule_Controller extends Controller
             report($ex);
         }
     }
-     public function delete(Request $request)
+    public function delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $this->schedule->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Schedule  Details deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('machinery.schedule_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-     public function view(Request $request)
+    public function view(Request $request)
     {
         try {
             $id = decryptId($request->id);
@@ -423,14 +427,14 @@ class Machinery_Schedule_Controller extends Controller
             $ScheduleReportdata = $this->schedulereport->getschedulereportdata($id);
             $ApprovalLogData = $this->approvallog->approvelogdata($id);
             $warrantyTypes = [
-                1 => 'Days',
-                2 => 'Week',
-                3 => 'Month',
-                4 => 'Year',
+                1 => __('machinery.days'),
+                2 => __('machinery.week'),
+                3 => __('machinery.month'),
+                4 => __('machinery.year'),
             ];
             $AlertFormate = [
-                1 => 'E-Mail',
-                2 => 'SMS',
+                1 => __('machinery.e_mail'),
+                2 => __('machinery.sms'),
             ];
             $data = array(
                 'listScheduledata' => $listScheduledata,
@@ -449,20 +453,20 @@ class Machinery_Schedule_Controller extends Controller
             report($error->getMessage());
         }
     }
-   public function Report(Request $request)
+    public function Report(Request $request)
     {
         try {
-                $rules = [
-                    'spare_part'   => 'required|array',
-                    'spare_part.*' => 'required',
-                    'status' => 'required',
-                    // 'schedule_desc' => 'required|string|max:255',
-                ];
-                $messages = [
-                    'spare_part.required' => 'Spare Part is required.',
-                    'status.required' => 'Status is required.',
-                    // 'schedule_desc.required' => 'Description is required.',
-                ];
+            $rules = [
+                'spare_part'   => 'required|array',
+                'spare_part.*' => 'required',
+                'status' => 'required',
+                // 'schedule_desc' => 'required|string|max:255',
+            ];
+            $messages = [
+                'spare_part.required' => __('machinery.spare_part_required'),
+                'status.required' => __('machinery.status_required'),
+                // 'schedule_desc.required' => 'Description is required.',
+            ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
@@ -470,7 +474,7 @@ class Machinery_Schedule_Controller extends Controller
             try {
                 $id = $this->schedule->statusupdate();
                 $schedulereport = $this->schedulereport->store();
-                $notfid =$request->sche_main_id;
+                $notfid = $request->sche_main_id;
                 $spareParts = array_map(
                     'decryptId',
                     $request->spare_part ?? []
@@ -482,7 +486,7 @@ class Machinery_Schedule_Controller extends Controller
                     'spare_part'    => $data['spare_part'],
                     'scheduled_by' => $request->scheduled_by,
                     'status' => $request->status,
-                    'schedule_desc' =>$request->schedule_desc,
+                    'schedule_desc' => $request->schedule_desc,
                     'UpdateorCreate' => 1,
                     'web_link' => admin_url('machinary/schedule/view/' . encryptId($notfid)),
                 ];
@@ -492,7 +496,7 @@ class Machinery_Schedule_Controller extends Controller
                 $assigned_user = implode(',', array_keys($officer));
                 Mail::to($officer_email)->queue(new ScheduleReportEmail($details));
                 // // Notification
-                $message = 'Spare Part has been Listed';
+                $message = __('machinery.spare_part_listed_notif');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -500,7 +504,7 @@ class Machinery_Schedule_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['reported_by']) . ' has Listed Out The Spare Parts ',
+                        'message' => getUsername($details['reported_by']) . __('machinery.listed_spare_parts_text'),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -510,31 +514,31 @@ class Machinery_Schedule_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('machinary/schedule'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('machinary/schedule'));
         }
     }
- public function ReportUpdate(Request $request)
+    public function ReportUpdate(Request $request)
     {
         try {
-                $rules = [
-                    'spare_part'   => 'required|array',
-                    'spare_part.*' => 'required',
-                    // 'schedule_desc' => 'required|string|max:255',
-                ];
-                $messages = [
-                    'spare_part.required' => 'Spare Part is required.',
-                    'status.required' => 'Status is required.',
-                    // 'schedule_desc.required' => 'Description is required.',
-                ];
+            $rules = [
+                'spare_part'   => 'required|array',
+                'spare_part.*' => 'required',
+                // 'schedule_desc' => 'required|string|max:255',
+            ];
+            $messages = [
+                'spare_part.required' => __('machinery.spare_part_required'),
+                'status.required' => __('machinery.status_required'),
+                // 'schedule_desc.required' => 'Description is required.',
+            ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
@@ -542,8 +546,8 @@ class Machinery_Schedule_Controller extends Controller
             try {
                 $id = $this->schedule->statusupdate();
                 $schedulereport = $this->schedulereport->reportupdate();
-                $notfid =$request->sche_main_id;
-                 $spareParts = array_map(
+                $notfid = $request->sche_main_id;
+                $spareParts = array_map(
                     'decryptId',
                     $request->spare_part ?? []
                 );
@@ -554,7 +558,7 @@ class Machinery_Schedule_Controller extends Controller
                     'spare_part'    => $data['spare_part'],
                     'scheduled_by' => $request->scheduled_by,
                     'status' => $request->status,
-                    'schedule_desc' =>$request->schedule_desc,
+                    'schedule_desc' => $request->schedule_desc,
                     'UpdateorCreate' == 2,
                     'web_link' => admin_url('machinary/schedule/view/' . encryptId($notfid)),
                 ];
@@ -564,7 +568,7 @@ class Machinery_Schedule_Controller extends Controller
                 $assigned_user = implode(',', array_keys($officer));
                 Mail::to($officer_email)->queue(new ScheduleReportEmail($details));
                 // // Notification
-                $message = 'Spare Part has been Listed';
+                $message = __('machinery.spare_part_listed_notif');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -572,7 +576,7 @@ class Machinery_Schedule_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['reported_by']) . ' has Listed Out The Spare Parts ',
+                        'message' => getUsername($details['reported_by']) . __('machinery.listed_spare_parts_text'),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -582,195 +586,195 @@ class Machinery_Schedule_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('machinary/schedule'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('machinary/schedule'));
         }
     }
- public function Approve(Request $request)
-  {
-      try {
-          $rules = [
-              'approve_des' => 'required|string|max:255',
-          ];
-          $messages = [
-              'approve_des.required' => 'Remarks is required.',
-          ];
-          $validator = Validator::make($request->all(), $rules, $messages);
-          if ($validator->fails()) {
-              return redirect()->back()->withErrors($validator)->withInput();
-          }
-          try {
-            $id = $this->schedule->approvestatus();
-            $data = $this->approvallog->approve();
-          // Notification
-          $notid = $request->sche_main_id;
-          if ($request->approve == "Approve") {
-              $message = 'Schedule has been Approved And Closed, details are as follows:';
-                 $assigned_user = $request->scheduled_by;  // schedule for submited person
-          } else {
-              $message = 'Schedule rejected. Details are as follows:';
-                  $assigned_user = $request->engineer;   // spare parts tast done by
-          }
-            $details = [
-                'so_name' =>$request->so_name,
-                'desg_name' => $request->desg_name,
-                'role' =>  $request->role,
-                'datetime' =>  $request->datetime,
-                'approve_des' =>  $request->approve_des,
-                'scheduled_by' =>  $request->scheduled_by,
-                'approve' =>  $request->approve,
+    public function Approve(Request $request)
+    {
+        try {
+            $rules = [
+                'approve_des' => 'required|string|max:255',
             ];
-        $officer_email = getUseremail($assigned_user);
-        Mail::to($officer_email)->queue(new ScheApprovalEmail($details));
-          $img = asset('assets/images/notifcation.png');
-          $notificationMessage = getUsername($request->reported_by) . ' Was ' ;
-          if ($request->approve == "Approve") {
-              $notificationMessage .= 'Schedule';
-          } else {
-              $notificationMessage .= 'Rejected Schedule. Details are as follows:';
-          }
-          $notificationData = [
-              'notification_type' => 1,
-              'module_type' => 11,
-              'notification_message' => $message,
-              'mobile_notification' => json_encode([
-                  'title' => $message,
-                  'message' => $notificationMessage,
-                  'icon' => $img,
-                  'module' => 1,
-                  'style' => 'font-size: 1rem;',
-              ]),
-              'web_link' => admin_url('machinary/schedule/view/' . encryptId($notid)),
-              'assigned_user' => $assigned_user,
-              'updated_by' => Auth::id(),
-          ];
-          notificationSave($notificationData);
-              Session::flash('success', 'Your data has been Updated successfully!');
-          } catch (Exception $ex) {
-              dd($ex);
-              Session::flash('error', 'Something went wrong, Please try after sometimes!');
-          }
-          return redirect(admin_url('machinary/schedule'));
-      } catch (Exception $ex) {
-          dd($ex);
-          Session::flash('error', 'Something went wrong, Please try after sometimes!');
-          return redirect(admin_url('machinary/schedule'));
-      }
-  }
-public function taskOverdueStatusCron()
-{
-    try {
-        $currentDate = todayDbdate(); // YYYY-MM-DD
-        $currentTs   = Carbon::parse($currentDate)->startOfDay()->timestamp;
-        $taskData = $this->schedule
-            ->whereIn('opertional_status', [1, 6])
-            ->whereNotNull('alert_before')
-            ->whereNotNull('alert_interval')
-            ->get();
-        foreach ($taskData as $task) {
-            $maintenanceTs = Carbon::parse($task->maintenance_date)
-                ->startOfDay()->timestamp;
-            /* =====================================================
+            $messages = [
+                'approve_des.required' => __('machinery.remarks_required'),
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            try {
+                $id = $this->schedule->approvestatus();
+                $data = $this->approvallog->approve();
+                // Notification
+                $notid = $request->sche_main_id;
+                if ($request->approve == "Approve") {
+                    $message = __('machinery.schedule_approved_closed_notif');
+                    $assigned_user = $request->scheduled_by;  // schedule for submited person
+                } else {
+                    $message = __('machinery.schedule_rejected_notif');
+                    $assigned_user = $request->engineer;   // spare parts tast done by
+                }
+                $details = [
+                    'so_name' => $request->so_name,
+                    'desg_name' => $request->desg_name,
+                    'role' =>  $request->role,
+                    'datetime' =>  $request->datetime,
+                    'approve_des' =>  $request->approve_des,
+                    'scheduled_by' =>  $request->scheduled_by,
+                    'approve' =>  $request->approve,
+                ];
+                $officer_email = getUseremail($assigned_user);
+                Mail::to($officer_email)->queue(new ScheApprovalEmail($details));
+                $img = asset('assets/images/notifcation.png');
+                $notificationMessage = getUsername($request->reported_by) . __('machinery.was_text');
+                if ($request->approve == "Approve") {
+                    $notificationMessage .= __('machinery.schedule_text');
+                } else {
+                    $notificationMessage .= __('machinery.rejected_schedule_details_text');
+                }
+                $notificationData = [
+                    'notification_type' => 1,
+                    'module_type' => 11,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode([
+                        'title' => $message,
+                        'message' => $notificationMessage,
+                        'icon' => $img,
+                        'module' => 1,
+                        'style' => 'font-size: 1rem;',
+                    ]),
+                    'web_link' => admin_url('machinary/schedule/view/' . encryptId($notid)),
+                    'assigned_user' => $assigned_user,
+                    'updated_by' => Auth::id(),
+                ];
+                notificationSave($notificationData);
+                Session::flash('success', __('common.updated_success_msg'));
+            } catch (Exception $ex) {
+                dd($ex);
+                Session::flash('error', __('common.something_went_wrong'));
+            }
+            return redirect(admin_url('machinary/schedule'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect(admin_url('machinary/schedule'));
+        }
+    }
+    public function taskOverdueStatusCron()
+    {
+        try {
+            $currentDate = todayDbdate(); // YYYY-MM-DD
+            $currentTs   = Carbon::parse($currentDate)->startOfDay()->timestamp;
+            $taskData = $this->schedule
+                ->whereIn('opertional_status', [1, 6])
+                ->whereNotNull('alert_before')
+                ->whereNotNull('alert_interval')
+                ->get();
+            foreach ($taskData as $task) {
+                $maintenanceTs = Carbon::parse($task->maintenance_date)
+                    ->startOfDay()->timestamp;
+                /* =====================================================
                 CASE 1: OVERDUE → REPORTED PERSON
             ===================================================== */
-            if ($currentTs >= $maintenanceTs) {
+                if ($currentTs >= $maintenanceTs) {
+                    if ($task->cron_sent_data === $currentDate) {
+                        continue;
+                    }
+                    $message = __('machinery.schedule_overdue_notif');
+                    $img = asset('assets/images/notifcation.png');
+                    // 📧 Email
+                    $reportedEmail = getUseremail($task->reported_by);
+                    Mail::to($reportedEmail)->queue(new CronScheEmail($task));
+                    // 🔔 Notification
+                    notificationSave([
+                        'notification_type'    => 1,
+                        'module_type'          => 11,
+                        'notification_message' => $message,
+                        'mobile_notification'  => json_encode([
+                            'title'   => $message,
+                            'message' => __('machinery.overdue_reported_by_text')
+                                . getUsername($task->reported_by)
+                                . __('machinery.was_assigned_to_text')
+                                . getUsername($task->engineer_name)
+                                . __('machinery.previous_maintenance_date_text')
+                                . Displaydatetimeformat($task->maintenance_date)
+                                . __('machinery.please_update_reassign_text'),
+                            'icon'    => $img,
+                            'module'  => 1,
+                            'style'   => 'font-size:1rem;'
+                        ]),
+                        'web_link'      => admin_url('machinary/schedule/view/' . encryptId($task->id)),
+                        'assigned_user' => $task->reported_by,
+                        'created_by'    => 1,
+                    ]);
+                    $this->schedule->cronststus($task->id, $currentDate);
+                    $this->approvallog->Overdue($task, $reportedEmail);
+                    continue;
+                }
+                /* =====================================================
+                CASE 2: BEFORE ALERT → ENGINEER
+            ===================================================== */
+                $beforeDays = $task->alert_before * alertUnitDays($task->alert_before_type);
+                $intervalDays = $task->alert_interval * alertUnitDays($task->alert_interval_type);
+                if ($beforeDays <= 0 || $intervalDays <= 0) {
+                    continue;
+                }
+                $alertStartTs = Carbon::parse($task->maintenance_date)
+                    ->subDays($beforeDays)
+                    ->startOfDay()
+                    ->timestamp;
+                if ($currentTs < $alertStartTs) {
+                    continue;
+                }
+                $daysFromStart = (int)(($currentTs - $alertStartTs) / 86400);
+                if ($daysFromStart % $intervalDays !== 0) {
+                    continue;
+                }
                 if ($task->cron_sent_data === $currentDate) {
                     continue;
                 }
-                $message = 'The Machinery Schedule is overdue. Please update or reassign.';
+                $message = __('machinery.upcoming_maintenance_alert_notif');
                 $img = asset('assets/images/notifcation.png');
-                // 📧 Email
-                $reportedEmail = getUseremail($task->reported_by);
-                Mail::to($reportedEmail)->queue(new CronScheEmail($task));
-                // 🔔 Notification
+                // Email
+                $engineerEmail = getUseremail($task->engineer_name);
+                Mail::to($engineerEmail)->queue(new CronScheEmail($task));
+                // Notification
                 notificationSave([
                     'notification_type'    => 1,
                     'module_type'          => 11,
                     'notification_message' => $message,
                     'mobile_notification'  => json_encode([
                         'title'   => $message,
-                        'message' => 'An overdue Machinery Schedule reported by '
-                            . getUsername($task->reported_by)
-                            . ' was assigned to '
-                            . getUsername($task->engineer_name)
-                            . '. The previous maintenance date was '
+                        'message' => __('machinery.maintenance_scheduled_on_text')
                             . Displaydatetimeformat($task->maintenance_date)
-                            . '. Please update the date or reassign.',
+                            . __('machinery.please_ensure_timely_text'),
                         'icon'    => $img,
                         'module'  => 1,
                         'style'   => 'font-size:1rem;'
                     ]),
                     'web_link'      => admin_url('machinary/schedule/view/' . encryptId($task->id)),
-                    'assigned_user' => $task->reported_by,
+                    'assigned_user' => $task->engineer_name,
                     'created_by'    => 1,
                 ]);
-              $this->schedule->cronststus($task->id, $currentDate);
-              $this->approvallog->Overdue($task, $reportedEmail);
-                continue;
+                $this->schedule->alertstus($task->id, $currentDate);
+                $this->approvallog->AlertCron($task, $engineerEmail);
             }
-            /* =====================================================
-                CASE 2: BEFORE ALERT → ENGINEER
-            ===================================================== */
-            $beforeDays = $task->alert_before * alertUnitDays($task->alert_before_type);
-            $intervalDays = $task->alert_interval * alertUnitDays($task->alert_interval_type);
-            if ($beforeDays <= 0 || $intervalDays <= 0) {
-                continue;
-            }
-            $alertStartTs = Carbon::parse($task->maintenance_date)
-                ->subDays($beforeDays)
-                ->startOfDay()
-                ->timestamp;
-            if ($currentTs < $alertStartTs) {
-                continue;
-            }
-            $daysFromStart = (int)(($currentTs - $alertStartTs) / 86400);
-            if ($daysFromStart % $intervalDays !== 0) {
-                continue;
-            }
-            if ($task->cron_sent_data === $currentDate) {
-                continue;
-            }
-            $message = 'Upcoming Machinery Maintenance Schedule Alert';
-             $img = asset('assets/images/notifcation.png');
-            // Email
-            $engineerEmail = getUseremail($task->engineer_name);
-            Mail::to($engineerEmail)->queue(new CronScheEmail($task));
-            // Notification
-            notificationSave([
-                'notification_type'    => 1,
-                'module_type'          => 11,
-                'notification_message' => $message,
-                'mobile_notification'  => json_encode([
-                    'title'   => $message,
-                    'message' => 'Machinery maintenance scheduled on '
-                        . Displaydatetimeformat($task->maintenance_date)
-                        . '. Please ensure timely completion.',
-                    'icon'    => $img,
-                    'module'  => 1,
-                    'style'   => 'font-size:1rem;'
-                ]),
-                'web_link'      => admin_url('machinary/schedule/view/' . encryptId($task->id)),
-                'assigned_user' => $task->engineer_name,
-                'created_by'    => 1,
+        } catch (\Exception $e) {
+            \Log::error('Schedule Alert Cron Failed', [
+                'error' => $e->getMessage()
             ]);
-            $this->schedule->alertstus($task->id, $currentDate);
-            $this->approvallog->AlertCron($task, $engineerEmail);
         }
-    } catch (\Exception $e) {
-        \Log::error('Schedule Alert Cron Failed', [
-            'error' => $e->getMessage()
-        ]);
     }
-}
- public function reportlist(Request $request)
+    public function reportlist(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -781,13 +785,13 @@ public function taskOverdueStatusCron()
                         ->addColumn('created_date', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
-                         ->addColumn('maintenance_date', function ($row) {
+                        ->addColumn('maintenance_date', function ($row) {
                             return Displaydateformat($row->maintenance_date);
                         })
-                         ->addColumn('engineer_name', function ($row) {
+                        ->addColumn('engineer_name', function ($row) {
                             return getUsername($row->engineer_name);
                         })
-                        ->rawColumns(['created_date','maintenance_date','engineer_name'])
+                        ->rawColumns(['created_date', 'maintenance_date', 'engineer_name'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -795,7 +799,7 @@ public function taskOverdueStatusCron()
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -806,29 +810,29 @@ public function taskOverdueStatusCron()
         try {
             $allData = $this->schedule->reportexportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Schedule ID',
-                'Machine Name',
-                'Engineer Name',
-                'Maintenance Date',
-                'Maintenance type',
-                'Spare Parts',
-                'Created Date'
+                __("machinery.schedule_id"),
+                __("machinery.machine_name"),
+                __("machinery.engineer_name"),
+                __("machinery.maintenance_date"),
+                __("machinery.maintenance_type"),
+                __("machinery.spare_parts"),
+                __("common.created_date")
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Schedule Report Details",
+                'pagetitle' => __("machinery.schedule_report_details"),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -837,7 +841,7 @@ public function taskOverdueStatusCron()
             $view = view('machinery_management.report.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "ScheduleReport.pdf";
+$filename = __('machinery.schedule_report') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -848,17 +852,17 @@ public function taskOverdueStatusCron()
         try {
             $allData = $this->schedule->reportexportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                  __("common.sno"),
-                'Schedule ID',
-                'Machine Name',
-                'Engineer Name',
-                'Maintenance Date',
-                'Maintenance type',
-                'Spare Parts',
-                'Created Date'
+                __("common.sno"),
+                __("machinery.schedule_id"),
+                __("machinery.machine_name"),
+                __("machinery.engineer_name"),
+                __("machinery.maintenance_date"),
+                __("machinery.maintenance_type"),
+                __("machinery.spare_parts"),
+                __("common.created_date")
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -871,10 +875,13 @@ public function taskOverdueStatusCron()
                 $export[] = $data->maintenance_type ?? '-';
                 $export[] = $data->spare_parts ?? '-';
                 $export[] = $data->created_at ? Displaydateformat($data->created_at) : '-';
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('ScheduleReport.xlsx')
+$writer = SimpleExcelWriter::streamDownload(__('machinery.schedule_report') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

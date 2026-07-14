@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Machine')
+@section('title', __('machinery.add_machine'))
 @section('pageurl', admin_url('machinary/machine'))
 @section('content')
     <div class="main-content app-content">
@@ -12,10 +12,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Machinery Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('machinery.machinery_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('machinary/machine') }}"
-                                    class="">Machine List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Machine Edit</li>
+                                    class="">{{ __('machinery.machine_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.machine_edit') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -29,7 +29,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Machine</h5>
+                                            <h5 class="card-title">{{ __('machinery.edit_machine') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('machinary/machine') }}"></x-button-back>
@@ -46,11 +46,10 @@
                                                 <div>
                                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
-                                                            style="color:white; font-size:18px;" id="card-header-box">Basic
-                                                            Details</label>
+                                                            style="color:white; font-size:18px;" id="card-header-box">{{ __('common.basic_detail') }}</label>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Stock ID</label>
+                                                                <label class="form-label">{{ __('machinery.stock_id') }}</label>
                                                                 <input type="text" readonly name="stock_id"
                                                                     id='stock_id' class="form-control"
                                                                     value="{{ $machine->mach_unique_id }}">
@@ -64,7 +63,7 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Reported By</label>
+                                                                <label class="form-label">{{ __('machinery.reported_by') }}</label>
                                                                 <input type="text" readonly name="DES_NAME"
                                                                     id='DES_NAME' class="form-control"
                                                                     value="{{ $username }}">
@@ -72,7 +71,7 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Reported Date & Time</label>
+                                                                <label class="form-label">{{ __('common.reported_date_time') }}</label>
                                                                 <input type="text" readonly name="reported_date"
                                                                     id='reported_date' class="form-control"
                                                                     value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -84,7 +83,7 @@
                                                     <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style="color:white; font-size:18px;"
-                                                            id="card-header-box">Operating Management Details</label>
+                                                            id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                         <div class="col-md-3 form-input">
                                                             <label
                                                                 class="form-label require">{{ __('common.company_name') }}</label>
@@ -147,35 +146,35 @@
                                                     <div class="row g-3 border rounded m-2 my-2 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style="color:white; font-size:18px;"
-                                                            id="card-header-box">Machine List Detail</label>
+                                                            id="card-header-box">{{ __('machinery.machine_list_detail') }}</label>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label require">Machine Name</label>
+                                                                <label class="form-label require">{{ __('machinery.machine_name') }}</label>
                                                                 <input type="text" name="machine_name"
                                                                     id='machine_name' class="form-control"
-                                                                    placeholder="Enter Machine Name"value="{{ $machine->machine_name }}">
+                                                                    placeholder="{{ __('machinery.enter_machine_name') }}"value="{{ $machine->machine_name }}">
                                                             </div>
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label">Model Name</label>
+                                                                <label class="form-label">{{ __('machinery.model_name') }}</label>
                                                                 <input type="text" name="model_name" id='model_name'
                                                                     class="form-control"
-                                                                    placeholder="Enter Model Name"value="{{ $machine->model_name }}">
+                                                                    placeholder="{{ __('machinery.enter_model_name') }}"value="{{ $machine->model_name }}">
                                                             </div>
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label">Machine No</label>
+                                                                <label class="form-label">{{ __('machinery.machine_no') }}</label>
                                                                 <input type="text" name="machine_no" id='machine_no'
                                                                     class="form-control"
-                                                                    placeholder="Enter Machine Number"value="{{ $machine->machine_no }}">
+                                                                    placeholder="{{ __('machinery.enter_machine_number') }}"value="{{ $machine->machine_no }}">
                                                             </div>
                                                         </div>
                                                         {{-- @dd($supplierList); --}}
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Supplier Name</label>
+                                                                <label class="form-label require">{{ __('machinery.supplier_name') }}</label>
                                                                 <select name="supplier" id="supplier"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">{{ __('common.select_comp') }}
@@ -193,15 +192,15 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label">Manufacturer Name</label>
+                                                                <label class="form-label">{{ __('machinery.manufacturer_name') }}</label>
                                                                 <input type="text" name="manufacturer_name"
                                                                     id='manufacturer_name' class="form-control"
                                                                     value="{{ $machine->manufacturer_name }}"
-                                                                    placeholder="Enter Manufacturer Name">
+                                                                    placeholder="{{ __('machinery.enter_manufacturer_name') }}">
                                                             </div>
                                                         </div>
                                                         <div class="col-md-4 form-input">
-                                                            <label class="form-label">Manufacturing Date</label>
+                                                            <label class="form-label">{{ __('machinery.manufacturing_date') }}</label>
                                                             <input type="text" name="machine_date" id="machine_date"
                                                                 class="form-control"
                                                                 value="{{ Displaydateformat($machine->machine_date) }}">
@@ -210,7 +209,7 @@
                                                         </div>
                                                         {{-- @dd( $machine); --}}
                                                         <div class="col-md-4 form-input">
-                                                            <label class="form-label">Insurance Date</label>
+                                                            <label class="form-label">{{ __('machinery.insurance_date') }}</label>
                                                             <input type="text" name="insurance_date"
                                                                 id="insurance_date" class="form-control"
                                                                 value="{{ Displaydateformat($machine->insurance_date) }}">
@@ -219,38 +218,38 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label ">Warrenty Period</label>
+                                                                <label class="form-label ">{{ __('machinery.warrenty_period') }}</label>
                                                                 <input type="text"
                                                                     name="warrenty_period"value="{{ $machine->warrenty_period }}"
                                                                     id='warrenty_period' class="form-control"
-                                                                    placeholder="Enter Warrenty Period">
+                                                                    placeholder="{{ __('machinery.enter_warrenty_period') }}">
                                                             </div>
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label ">Warrenty Type</label>
+                                                                <label class="form-label ">{{ __('machinery.warrenty_type') }}</label>
                                                                 <select name="warrenty_type" id="warrenty_type"
                                                                     class="form-control select2">
-                                                                    <option value="">Select Warranty Type</option>
+                                                                    <option value="">{{ __('machinery.select_warranty_type') }}</option>
                                                                     <option value="1"
                                                                         @if ($machine->warrenty_type == 1) selected @endif>
-                                                                        Days</option>
+                                                                        {{ __('machinery.days') }}</option>
                                                                     <option value="2"
                                                                         @if ($machine->warrenty_type == 2) selected @endif>
-                                                                        Week</option>
+                                                                        {{ __('machinery.week') }}</option>
                                                                     <option value="3"
                                                                         @if ($machine->warrenty_type == 3) selected @endif>
-                                                                        Month</option>
+                                                                        {{ __('machinery.month') }}</option>
                                                                     <option value="4"
                                                                         @if ($machine->warrenty_type == 4) selected @endif>
-                                                                        Year</option>
+                                                                        {{ __('machinery.year') }}</option>
                                                                 </select>
                                                                 <span class="text-danger warrenty_type_error"
                                                                     style="font-size: 12px;"></span>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12 form-input">
-                                                            <label class="form-label">Description</label>
+                                                            <label class="form-label">{{ __('common.description') }}</label>
                                                             <textarea name="machine_desc" id="machine_desc" ckedit="ckeditor">
                                                             {!! $machine->machine_desc !!}
                                                             </textarea>
@@ -261,10 +260,10 @@
                                                     <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style="color:white; font-size:18px;" id="card-header-box">
-                                                            PHOTO DETAILS
+                                                            {{ __('machinery.photo_details') }}
                                                             <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                 id="">
-                                                                <i class="fa fa-plus-square"></i>Add More
+                                                                <i class="fa fa-plus-square"></i>{{ __('common.add_more') }}
                                                             </span>
                                                         </label>
                                                         <div class="competency-details">
@@ -302,7 +301,7 @@
                                                                         @endphp
 
                                                                         <div class="col-md-4 mt-2">
-                                                                            <label class="mb-2">Image Upload</label>
+                                                                            <label class="mb-2">{{ __('common.image_upload') }}</label>
                                                                             <div class="form-group form-input">
                                                                                 <div class="fileinput fileinput-new"
                                                                                     data-provides="fileinput">
@@ -324,7 +323,7 @@
 
                                                                                         {{-- PDF PREVIEW --}}
                                                                                         @if ($isPDF)
-                                                                                            <p>PDF File</p>
+                                                                                            <p>{{ __('machinery.pdf_file') }}</p>
                                                                                             <a href="{{ $fileUrl }}"
                                                                                                 target="_blank"
                                                                                                 class="btn btn-sm btn-info">
@@ -336,10 +335,9 @@
                                                                                         <span class="btn-file"
                                                                                             style="display: inline-block;">
                                                                                             <span
-                                                                                                class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                                attachment</span>
+                                                                                                class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                                             <span
-                                                                                                class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                                class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                                                                             <input type="file"
                                                                                                 name="useeafterfix[]"
                                                                                                 class="form-control other_competency_certi"
@@ -352,7 +350,7 @@
                                                                     @endforeach
                                                                 @else
                                                                     <div class="col-md-4 mt-2">
-                                                                        <label class="mb-2">Image Uploads</label>
+                                                                        <label class="mb-2">{{ __('machinery.image_uploads') }}</label>
                                                                         <div class="form-group form-input">
                                                                             <div class="fileinput fileinput-new"
                                                                                 data-provides="fileinput">
@@ -366,10 +364,9 @@
                                                                                     <span class="btn-file"
                                                                                         style="display: inline-block;">
                                                                                         <span
-                                                                                            class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                            attachment</span>
+                                                                                            class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                                         <span
-                                                                                            class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                            class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                                                                         <input type="file"
                                                                                             name="useeafterfix[]"
                                                                                             class="form-control useeafterfix"
@@ -380,7 +377,7 @@
                                                                                 </div>
                                                                             </div>
                                                                             <div style="font-size: 12px; color: #6c757d;">
-                                                                                Accepted formats: JPG, JPEG, PNG, GIF
+                                                                                {{ __('machinery.accepted_formats_jpg_png_gif') }}
                                                                             </div>
                                                                             <span class="error fileuploaderror"></span>
                                                                         </div><br>
@@ -437,8 +434,8 @@
                                 </div>
                                 <div style="margin-right: 5px;">
                                     <span class="btn-file" style="display: inline-block;">
-                                        <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                        <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                        <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                        <span class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                         <input type="file" name="useeafterfix[]" class="form-control useeafterfix" accept="image/*"><br>
                                         <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                                     </span>
@@ -507,7 +504,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_location').empty().append(
-                                '<option value="">Select Location</option>');
+                                '<option value="">{{ __('machinery.select_location') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (value.id == preselectedLocationId) ?
                                     'selected' : '';
@@ -518,7 +515,7 @@
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('machinery.select_location') }}</option>');
                 }
             }
 
@@ -530,7 +527,7 @@
                         type: 'GET',
                         dataType: 'json',
                         success: function(data) {
-                            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                            $('#cont_unit').empty().append('<option value="">{{ __('machinery.select_unit_plain') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (value.id == preselectedUnitId) ? 'selected' :
                                     '';
@@ -541,7 +538,7 @@
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('machinery.select_unit_plain') }}</option>');
                 }
             }
 
@@ -554,7 +551,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_dept').empty().append(
-                                '<option value="">Select Department</option>');
+                                '<option value="">{{ __('machinery.select_department_plain') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (value.id == preselectedDepartmentId) ?
                                     'selected' : '';
@@ -565,7 +562,7 @@
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('machinery.select_department_plain') }}</option>');
                 }
             }
         });
@@ -600,23 +597,23 @@
                 },
                 messages: {
                     cont_company: {
-                        required: "Company Name is required",
+                        required: "{{ __('administration.compname_req') }}",
                     },
                     cont_location: {
-                        required: "Location Name is required",
+                        required: "{{ __('administration.location_name_req') }}",
                     },
                     cont_unit: {
-                        required: "Unit Name is required",
+                        required: "{{ __('administration.unitname_req') }}",
                     },
                     cont_dept: {
-                        required: "Location Name is required",
+                        required: "{{ __('administration.location_name_req') }}",
                     },
                     supplier: {
-                        required: "Supplier Name is required",
+                        required: "{{ __('machinery.supplier_name_required_js') }}",
                     },
                     machine_name: {
-                        required: "Machine Name is required",
-                        minlength: "Minimum 3 characters required"
+                        required: "{{ __('machinery.machine_name_required_js') }}",
+                        minlength: "{{ __('common.validate_min_length') }}"
                     },
                 },
                 errorElement: 'span',

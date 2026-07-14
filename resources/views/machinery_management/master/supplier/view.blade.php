@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Supplier Details')
+@section('title', __('machinery.view_supplier_details'))
 @section('pageurl', admin_url('machinary/supplier'))
 @push('style')
     <style>
@@ -57,10 +57,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Machinery Management</li>
+                            <li class="breadcrumb-item">{{ __('machinery.machinery_management') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('machinary/supplier') }}"
-                                    class="">Supplier</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Supplier View</li>
+                                    class="">{{ __('machinery.supplier') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.supplier_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -74,7 +74,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Supplier Details</h5>
+                                            <h5 class="card-title">{{ __('machinery.view_supplier_details') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('machinary/supplier') }}"></x-button-back>
@@ -88,7 +88,7 @@
                                             <div class="col-12">
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <b>Basic Details</b>
+                                                        <b>{{ __('machinery.basic_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -96,15 +96,14 @@
                                                                 <tbody>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Supplier ID</b>
+                                                                            <b>{{ __('machinery.supplier_id') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->supplier_un_id }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Supplier
-                                                                                Name</b></td>
+                                                                            <b>{{ __('machinery.supplier_name') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->company_name ?: '-' }}
@@ -112,43 +111,38 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Supplier
-                                                                                Email</b></td>
+                                                                            <b>{{ __('machinery.supplier_email') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->email_id ?: '-' }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Supplier
-                                                                                Address</b></td>
+                                                                            <b>{{ __('machinery.supplier_address') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->address_1 ?: '-' }}
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td style="width: 20%; text-align: left;"><b>Contact
-                                                                                Person</b></td>
+                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('machinery.contact_person') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->contact_person ?: '-' }}
                                                                         </td>
-                                                                        <td style="width: 20%; text-align: left;"><b>Mobile
-                                                                                Number</b></td>
+                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('machinery.mobile_number') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->mobile_number ?: '-' }}
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td style="width: 20%; text-align: left;"><b>Phone
-                                                                                Number</b></td>
+                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('machinery.phone_number') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->phone_number ?: '-' }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>City</b></td>
+                                                                            <b>{{ __('machinery.city') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->city ?: '-' }}
@@ -156,13 +150,13 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>State</b></td>
+                                                                            <b>{{ __('machinery.state') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->state ?: '-' }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Country</b>
+                                                                            <b>{{ __('machinery.country') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
@@ -170,8 +164,7 @@
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td style="width: 20%; text-align: left;"><b>Zip
-                                                                                Code</b>
+                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('machinery.zip_code') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td colspan="4"

@@ -472,8 +472,8 @@ class   LegalCompliance_Controller extends Controller
                 $export[] =  Displaydateformat($data->atar_hsse_date);
                 $export[] =  Displaydatetimeformat($data->atar_report_datetime);
                 $export[] =  strip_tags($data->status_text);
-                if (app()->getLocale() == 'ar') {
-                    $header = array_reverse($header);
+               if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
                 }
                 $exportData[] = $export;
                 $i++;

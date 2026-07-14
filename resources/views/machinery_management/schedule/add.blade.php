@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Schedule')
+@section('title', __('machinery.add_schedule'))
 @section('pageurl', admin_url('machinary/schedule'))
 @section('content')
     <div class="main-content app-content">
@@ -12,10 +12,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Machinery Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('machinery.machinery_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('machinary/schedule') }}"
-                                    class="">Schedule List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Schedule Add</li>
+                                    class="">{{ __('machinery.schedule_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.schedule_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -29,7 +29,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Schedule</h5>
+                                            <h5 class="card-title">{{ __('machinery.add_schedule') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('machinary/schedule') }}"></x-button-back>
@@ -49,10 +49,10 @@
                                                     <div class="row g-3 border rounded m-2 my-2 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style="color:white; font-size:18px;"
-                                                            id="card-header-box">Schedule List Detail</label>
+                                                            id="card-header-box">{{ __('machinery.schedule_list_detail') }}</label>
                                                              <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Schedule ID</label>
+                                                                <label class="form-label">{{ __('machinery.schedule_id') }}</label>
                                                                 <input type="text" readonly name="schedule_id"
                                                                     id='schedule_id' class="form-control"
                                                                     value="{{ $scheduleuniq }}">
@@ -65,11 +65,11 @@
 
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label require">Machine Name</label>
+                                                                <label class="form-label require">{{ __('machinery.machine_name') }}</label>
                                                                  <select name="machine_name" id="machine_name"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Machine Name</option>
+                                                                        {{ __('machinery.select_machine_name') }}</option>
                                                                     @foreach ($MachineList as $machine)
                                                                         <option value="{{ encryptId($machine->id) }}">
                                                                             {{ $machine->machine_name }}</option>
@@ -79,11 +79,11 @@
                                                         </div>
                                                          <div class="col-md-4">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label">Maintenance Type</label>
+                                                                <label class="form-label">{{ __('machinery.maintenance_type') }}</label>
                                                                  <select name="maintenance_type" id="maintenance_type"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Maintenance Type</option>
+                                                                        {{ __('machinery.select_maintenance_type') }}</option>
                                                                     @foreach ($MantenacetypeList as $type)
                                                                         <option value="{{ encryptId($type->id) }}">
                                                                             {{ $type->maintenance_type }}</option>
@@ -92,7 +92,7 @@
                                                             </div>
                                                         </div>
                                                          <div class="col-md-4 form-input">
-                                                            <label class="form-label">Maintenance Date</label>
+                                                            <label class="form-label">{{ __('machinery.maintenance_date') }}</label>
                                                             <input type="text" name="maintenance_date" id="maintenance_date"
                                                                 class="form-control">
                                                             <span class="text-danger other_cert_start_date_error"
@@ -100,11 +100,11 @@
                                                         </div>
                                                          <div class="col-md-4">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label require">Engineer Name </label>
+                                                                <label class="form-label require">{{ __('machinery.engineer_name') }} </label>
                                                                  <select name="engineer_name" id="engineer_name"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Maintenance Type</option>
+                                                                        {{ __('machinery.select_maintenance_type') }}</option>
                                                                     @foreach ($EmployeeList as $emp)
                                                                         <option value="{{ encryptId($emp->user_id) }}">
                                                                             {{ $emp->emp_name }}</option>
@@ -114,10 +114,10 @@
                                                         </div>
                                                          <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label ">Alert Before</label>
+                                                                <label class="form-label ">{{ __('machinery.alert_before') }}</label>
                                                                 <select name="alert_before" id="alert_before"
                                                                     class=" form-control select2" style="width: 100%">
-                                                                    <option value=""> Select</option>
+                                                                    <option value=""> {{ __('common.select') }}</option>
                                                                     <option value="1">1</option>
                                                                     <option value="2">2</option>
                                                                     <option value="3">3</option>
@@ -138,14 +138,14 @@
 
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label ">Alert Before Type</label>
+                                                                <label class="form-label ">{{ __('machinery.alert_before_type') }}</label>
                                                                 <select name="alert_before_type" id="alert_before_type"
                                                                     class=" form-control select2" style="width: 100%">
-                                                                    <option value=""> Select Type</option>
-                                                                    <option value="1">Days</option>
-                                                                    <option value="2">Week</option>
-                                                                    <option value="3">Month</option>
-                                                                    <option value="4">Year</option>
+                                                                    <option value=""> {{ __('machinery.select_type') }}</option>
+                                                                    <option value="1">{{ __('machinery.days') }}</option>
+                                                                    <option value="2">{{ __('machinery.week') }}</option>
+                                                                    <option value="3">{{ __('machinery.month') }}</option>
+                                                                    <option value="4">{{ __('machinery.year') }}</option>
 
                                                                 </select>
                                                                 <span class="text-danger alert_before_type_error"
@@ -154,10 +154,10 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label ">Alert Interval</label>
+                                                                <label class="form-label ">{{ __('machinery.alert_interval') }}</label>
                                                                 <select name="alert_interval" id="alert_interval"
                                                                     class=" form-control select2" style="width: 100%">
-                                                                    <option value=""> Select</option>
+                                                                    <option value=""> {{ __('common.select') }}</option>
                                                                     <option value="1">1</option>
                                                                     <option value="2">2</option>
                                                                     <option value="3">3</option>
@@ -175,14 +175,14 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label ">Alert Interval Type</label>
+                                                                <label class="form-label ">{{ __('machinery.alert_interval_type') }}</label>
                                                                 <select name="alert_interval_type" id="alert_interval_type"
                                                                     class=" form-control select2" style="width: 100%">
-                                                                    <option value=""> Select Type</option>
-                                                                    <option value="1">Days</option>
-                                                                    <option value="2">Week</option>
-                                                                    <option value="3">Month</option>
-                                                                    <option value="4">Year</option>
+                                                                    <option value=""> {{ __('machinery.select_type') }}</option>
+                                                                    <option value="1">{{ __('machinery.days') }}</option>
+                                                                    <option value="2">{{ __('machinery.week') }}</option>
+                                                                    <option value="3">{{ __('machinery.month') }}</option>
+                                                                    <option value="4">{{ __('machinery.year') }}</option>
                                                                 </select>
                                                                 <span class="text-danger alert_interval_type_error"
                                                                     style="font-size: 12px;"></span>
@@ -190,19 +190,19 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require ">Alert Format</label>
+                                                                <label class="form-label require ">{{ __('machinery.alert_format') }}</label>
                                                                 <select name="alert_format" id="alert_format"
                                                                     class=" form-control select2" style="width: 100%">
-                                                                    <option value=""> Select Type</option>
-                                                                    <option value="1">Email</option>
-                                                                    <option value="2">SMS</option>
+                                                                    <option value=""> {{ __('machinery.select_type') }}</option>
+                                                                    <option value="1">{{ __('common.email') }}</option>
+                                                                    <option value="2">{{ __('machinery.sms') }}</option>
                                                                 </select>
                                                                 <span class="text-danger alert_format_error"
                                                                     style="font-size: 12px;"></span>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12 form-input">
-                                                            <label class="form-label">Description</label>
+                                                            <label class="form-label">{{ __('common.description') }}</label>
                                                             <textarea name="schedule_desc" id="schedule_desc" ckedit="ckeditor"></textarea>
                                                         </div>
                                                     </div>
@@ -258,7 +258,7 @@ function reinitSelect2(id) {
 /* ================= RESET ================= */
 function resetAlerts() {
 
-    $('#alert_before').html('<option value="">Select</option>').prop('disabled', true);
+    $('#alert_before').html('<option value="">{{ __("common.select") }}</option>').prop('disabled', true);
     $('#alert_before_type').val('').prop('disabled', true);
     $('#alert_interval').val('').prop('disabled', true);
     $('#alert_interval_type').val('').prop('disabled', true);
@@ -271,7 +271,7 @@ function resetAlerts() {
 
 /* ================= BUILD ALERT BEFORE ================= */
 function buildAlertBefore(maxDays) {
-    let html = '<option value="">Select</option>';
+let html = '<option value="">{{ __("common.select") }}</option>';
     for (let i = 1; i <= 10; i++) {
         if (i <= maxDays) html += `<option value="${i}">${i}</option>`;
     }
@@ -404,12 +404,12 @@ $('#schedule_form').validate({
         maintenance_date: { required:true },
         alert_format: { required:true }
     },
-    messages: {
-        machine_name: "Machine Name is required",
-        engineer_name: "Engineer Name is required",
-        maintenance_date: "Maintenance Date is required",
-        alert_format: "Alert Format is required"
-    },
+   messages: {
+    machine_name: "{{ __('machinery.machine_name_required_js') }}",
+    engineer_name: "{{ __('machinery.engineer_name_required_js') }}",
+    maintenance_date: "{{ __('machinery.maintenance_date_required_js') }}",
+    alert_format: "{{ __('machinery.alert_format_required_js') }}"
+}
     errorElement: 'span',
     errorPlacement: function (error, element) {
         error.addClass('invalid-feedback');
@@ -424,8 +424,4 @@ $('#schedule_form').validate({
 });
 
 </script>
-
-
-
-
 @endpush

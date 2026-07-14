@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Supplier')
+@section('title', __('machinery.edit_supplier'))
 @section('pageurl', admin_url('machinary/supplier'))
 @section('content')
     <div class="main-content app-content">
@@ -12,10 +12,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Machinery Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('machinery.machinery_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('machinary/supplier') }}"
-                                    class="">Supplier</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Supplier Edit</li>
+                                    class="">{{ __('machinery.supplier') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.supplier_edit') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -29,7 +29,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Supplier</h5>
+                                            <h5 class="card-title">{{ __('machinery.edit_supplier') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('machinary/supplier') }}"></x-button-back>
@@ -47,10 +47,10 @@
                                                 <div class="row">
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Supplier Company Name</label>
+                                                            <label class="form-label require">{{ __('machinery.supplier_company_name') }}</label>
                                                             <input type="text" name="company_name" id='company_name'
                                                                 class="form-control"
-                                                                placeholder="Enter Supplier Company Name"
+                                                                placeholder="{{ __('machinery.enter_supplier_company_name') }}"
                                                                 value="{{ $supplier->company_name }}">
                                                         </div>
                                                     </div>
@@ -58,81 +58,81 @@
                                                         value="{{ $supplier->id }}">
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Contact Person</label>
+                                                            <label class="form-label">{{ __('machinery.contact_person') }}</label>
                                                             <input type="text" name="contact_person" id='contact_person'
-                                                                class="form-control" placeholder="Enter Contact Person"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_contact_person') }}"
                                                                 value="{{ $supplier->contact_person }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Mobile Number</label>
+                                                            <label class="form-label">{{ __('machinery.mobile_number') }}</label>
                                                             <input type="text" name="mobile_number" id='mobile_number'
-                                                                class="form-control" placeholder="Enter Mobile Number"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_mobile_number') }}"
                                                                 value="{{ $supplier->mobile_number }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Phone Number</label>
+                                                            <label class="form-label">{{ __('machinery.phone_number') }}</label>
                                                             <input type="text" name="phone_number" id='phone_number'
-                                                                class="form-control" placeholder="Enter Phone Number"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_phone_number') }}"
                                                                 value="{{ $supplier->phone_number }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Email ID</label>
+                                                            <label class="form-label">{{ __('machinery.email_id') }}</label>
                                                             <input type="text" name="email" id='email'
-                                                                class="form-control" placeholder="Enter email Id"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_email_id') }}"
                                                                 value="{{ $supplier->email_id }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Address 1</label>
+                                                            <label class="form-label">{{ __('machinery.address_1') }}</label>
                                                             <input type="text" name="address1" id='address1'
-                                                                class="form-control" placeholder="Enter Address 1"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_address_1') }}"
                                                                 value="{{ $supplier->address_1 }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Address 2</label>
+                                                            <label class="form-label">{{ __('machinery.address_2') }}</label>
                                                             <input type="text" name="address2" id='address2'
-                                                                class="form-control" placeholder="Enter Address 2"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_address_2') }}"
                                                                 value="{{ $supplier->address_2 }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">City</label>
+                                                            <label class="form-label">{{ __('machinery.city') }}</label>
                                                             <input type="text" name="city" id='city'
-                                                                class="form-control" placeholder="Enter city"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_city') }}"
                                                                 value="{{ $supplier->city }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">State</label>
+                                                            <label class="form-label">{{ __('machinery.state') }}</label>
                                                             <input type="text" name="state" id='state'
-                                                                class="form-control" placeholder="Enter Sate"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_state') }}"
                                                                 value="{{ $supplier->state }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Country</label>
+                                                            <label class="form-label">{{ __('machinery.country') }}</label>
                                                             <input type="text" name="country" id='country'
-                                                                class="form-control" placeholder="Enter Country"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_country') }}"
                                                                 value="{{ $supplier->country }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Zip Code</label>
+                                                            <label class="form-label">{{ __('machinery.zip_code') }}</label>
                                                             <input type="text" name="zip_code" id='zip_code'
-                                                                class="form-control" placeholder="Enter Zipcode"
+                                                                class="form-control" placeholder="{{ __('machinery.enter_zip_code') }}"
                                                                 value="{{ $supplier->zip_code }}">
                                                         </div>
                                                     </div>
@@ -192,9 +192,9 @@
                 },
                 messages: {
                     company_name: {
-                        required: "Supplier Company Name is required",
-                        minlength: "Minimum 3 characters required",
-                        remote: "Supplier Company Name already exists"
+                        required: "{{ __('machinery.supplier_company_name_required_js') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        remote: "{{ __('machinery.supplier_company_name_exists') }}"
                     },
                 },
                 errorElement: 'span',

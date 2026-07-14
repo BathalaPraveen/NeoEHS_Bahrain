@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Schedule List')
+@section('title', __('machinery.schedule_list'))
 @section('pageurl', admin_url('machinary/schedule'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Machinery Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Schedule </li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('machinery.machinery_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.schedule_list') }} </li>
                         </ol>
                     </nav>
                 </div>
@@ -69,14 +69,14 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Schedule List</h5>
+                                        <h5 class="card-title">{{ __('machinery.schedule_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <x-button-filter dataId="" class="search me-1"
                                                 href=""></x-button-filter>
                                             <x-button-add dataId="" class="add btn btn-primary"
-                                                href="{{ admin_url('machinary/schedule/add') }}">Add Schedule</x-button-add>
+                                                href="{{ admin_url('machinary/schedule/add') }}">{{ __('machinery.add_schedule') }}</x-button-add>
                                         @endif
                                     </div>
                                 </div>
@@ -107,11 +107,11 @@
                                                     <div class="row">
                                                         <div class="col-md-3">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label">Machine Name</label>
+                                                                <label class="form-label">{{ __('machinery.machine_name') }}</label>
                                                                 <select name="machine_name" id="machine_name"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Machine Name</option>
+                                                                        {{ __('machinery.select_machine_name') }}</option>
                                                                     @foreach ($MachineList as $machine)
                                                                         <option value="{{ encryptId($machine->id) }}">
                                                                             {{ $machine->machine_name }}</option>
@@ -121,11 +121,11 @@
                                                         </div>
                                                         <div class="col-md-3">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label">Engineer Name </label>
+                                                                <label class="form-label">{{ __('machinery.engineer_name') }}</label>
                                                                 <select name="engineer_name" id="engineer_name"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Maintenance Type</option>
+                                                                        {{ __('machinery.select_maintenance_type') }}</option>
                                                                     @foreach ($EmployeeList as $emp)
                                                                         <option value="{{ encryptId($emp->user_id) }}">
                                                                             {{ $emp->emp_name }}</option>
@@ -135,11 +135,11 @@
                                                         </div>
                                                         <div class="col-md-3">
                                                             <div class="form-group form-input ">
-                                                                <label class="form-label">Maintenance Type</label>
+                                                                <label class="form-label">{{ __('machinery.maintenance_type') }}</label>
                                                                 <select name="maintenance_type" id="maintenance_type"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Maintenance Type</option>
+                                                                        {{ __('machinery.select_maintenance_type') }}</option>
                                                                     @foreach ($MantenacetypeList as $type)
                                                                         <option value="{{ encryptId($type->id) }}">
                                                                             {{ $type->maintenance_type }}</option>
@@ -149,7 +149,7 @@
                                                         </div>
                                                          <div class="col-md-3 form-input">
                                                                 <label
-                                                                    class="form-label">Maintenance Date</label>
+                                                                    class="form-label">{{ __('machinery.maintenance_date') }}</label>
                                                                 <input type="text" name="maintanace_date" id="maintanace_date"
                                                                     class="form-control maintanace_date dates">
                                                             </div>
@@ -173,7 +173,7 @@
                                                                 <label class="form-label">{{ __('common.status') }}</label>
                                                                 <select name="status" id="status"
                                                                     class="form-control select2" style="width: 100%">
-                                                                    <option value="">Select Status</option>
+                                                                    <option value="">{{ __('common.select_status') }}</option>
                                                                     @foreach ($schedule_status as $stus)
                                                                         <option value="{{ encryptId($stus->status_id) }}">
                                                                             {{ $stus->status_text }}
@@ -202,11 +202,11 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>Schedule ID</th>
-                                                    <th>Machine Name</th>
-                                                    <th>Engineer Name</th>
-                                                    <th>Maintenance Date</th>
-                                                    <th>Maintenance Type</th>
+                                                    <th>{{ __('machinery.schedule_id') }}</th>
+                                                    <th>{{ __('machinery.machine_name') }}</th>
+                                                    <th>{{ __('machinery.engineer_name') }}</th>
+                                                    <th>{{ __('machinery.maintenance_date') }}</th>
+                                                    <th>{{ __('machinery.maintenance_type') }}</th>
                                                     <th>{{ __('common.status') }}</th>
                                                     <th>{{ __('common.created_date') }}</th>
                                                     <th>{{ __('common.action') }}</th>

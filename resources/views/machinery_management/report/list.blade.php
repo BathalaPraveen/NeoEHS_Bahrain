@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Maintanence Report')
+@section('title', __('machinery.maintenance_report'))
 @section('pageurl', admin_url('machinary/report'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Machinery Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Maintanence Report </li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('machinery.machinery_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.maintenance_report') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -69,7 +69,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Maintanence Report List</h5>
+                                        <h5 class="card-title">{{ __('machinery.maintenance_report_list') }}</h5>
                                     </div>
                                    
                                 </div>
@@ -84,12 +84,12 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>Schedule ID</th>
-                                                    <th>Machine Name</th>
-                                                    <th>Engineer Name</th>
-                                                    <th>Maintenance Date</th>
-                                                    <th>Maintenance Type</th>
-                                                    <th>Spart Parts</th>
+                                                    <th>{{ __('machinery.schedule_id') }}</th>
+                                                    <th>{{ __('machinery.machine_name') }}</th>
+                                                    <th>{{ __('machinery.engineer_name') }}</th>
+                                                    <th>{{ __('machinery.maintenance_date') }}</th>
+                                                    <th>{{ __('machinery.maintenance_type') }}</th>
+                                                    <th>{{ __('machinery.spare_parts') }}</th>
                                                     <th>{{ __('common.created_date') }}</th>
 
                                                 </tr>
@@ -307,19 +307,19 @@
                 var login_id = $(this).data('login_id');
                 // First confirmation
                 Swal.fire({
-                    title: "Are you sure?",
-                    text: "You want to delete",
+                    title: "{{ __('common.are_you_sure') }}",
+                    text: "{{ __('machinery.want_to_delete_confirm_js') }}",
                     icon: "warning",
                     showCancelButton: true,
-                    confirmButtonText: "Yes",
-                    cancelButtonText: "No"
+                    confirmButtonText: "{{ __('common.yes') }}",
+                    cancelButtonText: "{{ __('common.no') }}"
                 }).then((result) => {
                     if (result.isConfirmed) {
                         Swal.fire({
-                            title: "Success",
-                            text: "Schedule  has been deleted successfully",
+                            title: "{{ __('common.success') }}",
+                            text: "{{ __('machinery.schedule_deleted_success') }}",
                             icon: "success",
-                            confirmButtonText: "OK",
+                            confirmButtonText: "{{ __('common.ok') }}",
                             allowOutsideClick: false,
                             allowEscapeKey: false
                         }).then((secondResult) => {
@@ -364,10 +364,10 @@
                                     },
                                     error: function(xhr, status, error) {
                                         Swal.fire({
-                                            title: "Error",
-                                            text: "Something went wrong!",
+                                            title: "{{ __('common.error') }}",
+                                            text: "{{ __('common.went_wrong') }}",
                                             icon: "error",
-                                            confirmButtonText: "OK"
+                                            confirmButtonText: "{{ __('common.ok') }}"
                                         });
                                     }
                                 });
