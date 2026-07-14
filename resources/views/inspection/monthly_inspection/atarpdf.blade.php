@@ -1,7 +1,7 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'ATAR Inspection Report PDF')
+@section('title', __('safety_inspection_management.inspection_atar_pdf'))
 @section('pdf')
-    <div style="width:100%;">
+    <div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         <table class="table" style="width:100%;border: 0.5px solid;">
             <thead>
                 <tr style="background-color: #f2f2f2;">
@@ -44,7 +44,6 @@
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                        {{ strip_tags(getInsRiskLevel(($value->insp_supervisor_risk_id))) ?? '-' }}
-
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ Displaydatetimeformat($value->insp_report_datetime) }}

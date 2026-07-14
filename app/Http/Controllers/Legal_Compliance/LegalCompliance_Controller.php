@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Legal_Compliance;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -32,7 +30,6 @@ use App\Mail\Legal\CronLegalEmail;
 use App\Mail\Legal\LegalComplianceEmail;
 use App\Mail\Legal\LegalComplianceUpdateEmail;
 use App\Mail\Legal\LegalCaAssignEmail;
-
 class   LegalCompliance_Controller extends Controller
 {
     private $legal_compliance;
@@ -529,7 +526,6 @@ class   LegalCompliance_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('legal_compliance.exportpdf', $data);
             $html = $view->render();
-           
             $mpdf->WriteHTML($html);
             $filename = __('legal.legal_compliance_pdf_filename');
             $mpdf->Output($filename, 'D');

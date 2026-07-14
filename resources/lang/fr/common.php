@@ -322,5 +322,5 @@ return [
     'password' => 'Mot de passe',
     'login_url' => 'URL de connexion',
     'dear' => 'Cher/Chère',
-
+    'page' => 'Page',
 ];

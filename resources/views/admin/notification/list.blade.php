@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Notification List')
+@section('title', __('administration.notification_list'))
 @section('pageurl', admin_url('administration/notification/list'))
 @section('content')
     <div class="main-content app-content">
@@ -12,7 +12,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page">Notification</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('administration.notification') }}
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -24,7 +25,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Notification List</h5>
+                                    <h5 class="card-title">{{ __('administration.notification_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                 </div>
@@ -37,12 +38,12 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Module Name</th>
-                                            <th>Notification</th>
-                                            <th>Received </th>
-                                            <th>Action</th>
+                                            <th>{{ __('administration.module_name') }}</th>
+                                            <th>{{ __('administration.notification') }}</th>
+                                            <th>{{ __('administration.received') }} </th>
+                                            <th>{{ __('common.action') }}</th>
                                         </tr>
-                                    </thead>
+                                    </thead> 
                                     <tbody>
                                     </tbody>
                                 </table>
@@ -138,39 +139,43 @@
                         searchable: false
                     }
                 ],
+                language: {
+                    paginate: {
+                        first: '<i title="{{ __('common.first') }}" class="fa fa-angle-double-left" aria-hidden="true"></i>',
+                        last: '<i title="{{ __('common.last') }}" title="Next" class="fa fa-angle-double-right" aria-hidden="true"></i>',
+                        next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
+                        previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
+                    },
+                    "info": "{{ __('common.dt_info') }}",
+                    "infoEmpty": "{{ __('common.dt_infoEmpty') }}",
+                    "infoFiltered": "{{ __('common.dt_infoFiltered') }}",
+                },
                 lengthMenu: [
                     [10, 25, 50, 100],
                     [10, 25, 50, 100]
                 ],
-                buttons: [
-                    {
-                        extend: 'pageLength',
-                        text: '{{ __('common.show') }} 10 {{ __('common.records') }}'
-                    }
-                ]
+                buttons: [{
+                    extend: 'pageLength',
+                    text: '{{ __('common.show') }} 10 {{ __('common.records') }}'
+                }]
             });
-
             table.on('length.dt', function(e, settings, len) {
                 const text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
             });
-
             $('#searchform').on('click', function() {
                 table.draw();
             });
-
             $('#resetform').on('click', function() {
                 $('#formsearch')[0].reset();
                 $('.select2').val('').trigger('change');
                 setTimeout(() => table.draw(), 150);
             });
         }
-
         $(function() {
             const savedState = localStorage.getItem('saveStateCheckbox') === 'true';
             $('#saveStateCheckbox').prop('checked', savedState);
             initializeDataTable(savedState);
-
             $('#saveStateCheckbox').on('change', function() {
                 const isChecked = $(this).is(':checked');
                 localStorage.setItem('saveStateCheckbox', isChecked);

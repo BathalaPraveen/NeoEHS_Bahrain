@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Inspection Atar')
+@section('title', __('safety_inspection_management.atar_monthly_inspection'))
 @section('pageurl', admin_url('monthly_inspection/atar'))
 @section('content')
     <style>
@@ -13,41 +13,34 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
     </style>
             <div class="main-content app-content">
     <div class="container-fluid">
-
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -55,26 +48,23 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Inspection Management</li>
-                    <li class="breadcrumb-item active">ATAR - Monthly Inspection</li>
+                    <li class="breadcrumb-item">{{ __('safety_inspection_management.inspection_management') }}</li>
+                    <li class="breadcrumb-item active">{{ __('safety_inspection_management.atar_monthly_inspection') }}</li>
                 </ol>
             </nav>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">ATAR - Inspection</h5>
+                            <h5 class="card-title">{{ __('safety_inspection_management.atar_inspection') }}</h5>
                             <div class="ms-auto">
                                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                             </div>
                         </div>
                     </div>
-
                      <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
                     <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
                     <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
@@ -86,8 +76,6 @@
                     <input type="hidden" class="" name="dashboard_is_closed" id="dashboard_is_closed" value="{{ $is_closed }}">
                     <input type="hidden" class="" name="dashboard_insp_supervisor_risk_id" id="dashboard_insp_supervisor_risk_id" value="{{ $dashboard_insp_supervisor_risk_id }}">
                     <input type="hidden" class="" name="dashboard_status" id="dashboard_status" value="{{ $insp_app_status }}">
-
-
                     <div class="card-body">
                         <div id="search" class="collapse">
                             <form action="" id="formsearch">
@@ -129,10 +117,10 @@
                                             </select>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
-                                            <label class="form-label">Project </label>
+                                            <label class="form-label">{{ __('safety_inspection_management.project') }}</label>
                                             <select name="insp_project_id" id="insp_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Project</option> 
+                                                <option value="">{{ __('safety_inspection_management.select_project') }}</option>
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
@@ -142,10 +130,10 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input d-none">
                                             <div class="form-group form-input">
-                                                <label class="form-label ">Responsible Person</label>
+                                                <label class="form-label ">{{ __('safety_inspection_management.responsible_person') }}</label>
                                                 <select name="insp_assigner_id" id="insp_assigner_id"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Responsible Person</option>
+                                                    <option value="">{{ __('safety_inspection_management.select_responsible_person') }}</option>
                                                     @foreach ($employeeList as $employee)
                                                         <option value="{{ encryptId($employee->id) }}"
                                                             @if ($employee->emp_name == $employee->id) selected @endif>
@@ -156,10 +144,10 @@
                                             </div>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
-                                            <label class="form-label ">Category</label>
+                                            <label class="form-label ">{{ __('safety_inspection_management.category') }}</label>
                                             <select name="insp_cat_id" id="insp_cat_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Category</option>
+                                                <option value="">{{ __('safety_inspection_management.select_category_msg') }}</option>
                                                 @foreach ($inspection_category as $category)
                                                     <option value="{{ encryptId($category->id) }}">
                                                         {{ $category->category }}</option>
@@ -167,17 +155,16 @@
                                             </select>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
-                                            <label class="form-label ">Risk Rating</label>
+                                            <label class="form-label ">{{ __('safety_inspection_management.risk_rating') }}</label>
                                             <select name="insp_risk_id" id="insp_risk_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">Select Risk</option>
+                                                <option value="">{{ __('safety_inspection_management.select_risk') }}</option>
                                                 @foreach ($risk_rating as $id => $risk)
                                                     <option value="{{ encryptId($id) }}">
                                                         {{ $risk }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
-
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
@@ -197,14 +184,14 @@
                                                 <label class="form-label">{{ __('common.status') }}</label>
                                                 <select name="insp_app_status" id="insp_app_status"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Status</option>
+                                                    <option value="">{{ __('safety_inspection_management.select_status') }}</option>
                                                     <!-- <option value="0" >Drafted</option> -->
-                                                    <option value="1">Waiting for CA Assign</option>
-                                                    <option value="3">Inspection Closed</option>
-                                                    <option value="4">CA Pending</option>
-                                                    <option value="5">Waiting for Approval</option>
-                                                    <option value="7">CA Rejected</option>
-                                                    <option value="8">Overdue</option>
+                                                    <option value="1">{{ __('safety_inspection_management.waiting_for_ca_assign') }}</option>
+                                                    <option value="3">{{ __('safety_inspection_management.inspection_closed') }}</option>
+                                                    <option value="4">{{ __('safety_inspection_management.ca_pending') }}</option>
+                                                    <option value="5">{{ __('safety_inspection_management.waiting_for_approval') }}</option>
+                                                    <option value="7">{{ __('safety_inspection_management.ca_rejected') }}</option>
+                                                    <option value="8">{{ __('safety_inspection_management.overdue') }}</option>
                                                     <!-- <option value="9">PC/OE - HSSE Action Pending</option> -->
                                                     <!-- <option value="10">PC/OE - HSSE Action Taken</option> -->
                                                 </select>
@@ -212,12 +199,12 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">ATAR Status</label>
+                                                <label class="form-label">{{ __('safety_inspection_management.atar_status_label') }}</label>
                                                 <select name="main_status" id="main_status"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select ATAR Status</option>
-                                                    <option value="0">Open</option>
-                                                    <option value="1">Closed</option>
+                                                    <option value="">{{ __('safety_inspection_management.select_atar_status') }}</option>
+                                                    <option value="0">{{ __('safety_inspection_management.open') }}</option>
+                                                    <option value="1">{{ __('safety_inspection_management.closed') }}</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -237,15 +224,15 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Atar ID</th>
+                                        <th>{{ __('safety_inspection_management.atar_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Project</th>
-                                        <th>Category</th>
-                                        <th>Risk Level</th>
-                                        <th>Reported Date & Time </th>
+                                        <th>{{ __('safety_inspection_management.project') }}</th>
+                                        <th>{{ __('safety_inspection_management.category') }}</th>
+                                        <th>{{ __('safety_inspection_management.risk_level') }}</th>
+                                        <th>{{ __('safety_inspection_management.reported_date_time_col') }} </th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -257,7 +244,6 @@
                 </div>
             </div>
         </div>
-
     </div>
 </div>
 @stop
@@ -299,7 +285,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -308,11 +294,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('safety_inspection_management.failed_to_load') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('safety_inspection_management.select_location_msg') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -324,7 +310,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -332,11 +318,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('safety_inspection_management.failed_to_load') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('safety_inspection_management.select_unit_msg') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -349,7 +335,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('safety_inspection_management.select_department_msg') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -358,11 +344,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('safety_inspection_management.failed_to_load') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('safety_inspection_management.select_department_msg') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -425,7 +411,6 @@
                         d.dashboard_is_closed = $('#dashboard_is_closed').val();
                         d.dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
                         d.insp_app_status = $('#dashboard_status').val();
-                     
                         //dashboard_insp_supervisor_risk_id
                     }
                 },
@@ -522,8 +507,6 @@
                                     dashboard_obsstatus = $('#dashboard_obsstatus').val();
                                     dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
                                     dashboard_is_closed = $('#dashboard_is_closed').val();
-                               
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -546,8 +529,8 @@
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_month=' + dashboard_month +
                                         '&dashboard_status=' + dashboard_status +
-                                        '&dashboard_is_closed='+ dashboard_is_closed + 
-                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id + 
+                                        '&dashboard_is_closed='+ dashboard_is_closed +
+                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id +
                                         '&dashboard_inspstatus=' + dashboard_inspstatus;
                                 }
                             },
@@ -579,8 +562,6 @@
                                     dashboard_obsstatus = $('#dashboard_obsstatus').val();
                                     dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
                                     dashboard_is_closed = $('#dashboard_is_closed').val();
-
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -602,10 +583,9 @@
                                         '&dashboard_loc=' + dashboard_loc +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_month=' + dashboard_month +
-                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id + 
-                                        '&dashboard_is_closed ='+ dashboard_is_closed + 
+                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id +
+                                        '&dashboard_is_closed ='+ dashboard_is_closed +
                                         '&dashboard_inspstatus=' + dashboard_inspstatus;
-
                                 }
                             },
                         ]
@@ -615,9 +595,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

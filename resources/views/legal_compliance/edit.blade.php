@@ -279,7 +279,6 @@
                                                                                         $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
                                                                                         $imageExtensions = ['jpg','jpeg','png'];
                                                                                     @endphp
-
                                                                                     @if(in_array($extension, $imageExtensions))
                                                                                         <img src="{{ $fileUrl }}" style="max-width:100%; max-height:100%;" />
                                                                                     @else
@@ -689,10 +688,8 @@
                             CKEDITOR.instances[instance].updateElement();
                         }
                         if (!isDraft) {
-
                           let fileRequiredValid = validateFieldGroup('.useeafterfix', '{{ __('legal.upload_is_required') }}');
                           if (!fileRequiredValid) return false;
-
                         let fileTypeValid = validateFileTypes('input[name="useeafterfix[]"]');
                         if (!fileTypeValid) return false;
                         }

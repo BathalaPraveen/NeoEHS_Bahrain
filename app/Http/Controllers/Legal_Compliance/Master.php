@@ -154,7 +154,6 @@ class Master extends Controller
                 'mode' => 'utf-8',
                 'format' => 'A4',
                 'default_font' => 'dejavusans',
-                
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';

@@ -324,6 +324,9 @@ return [
     'login_url' => 'Login Url',
     'dear' => 'Dear',
 
+    'page' => 'Page',
+
+// g
     'irrelevant' => 'Irrelevant',
     'waiting_for_approval' => 'Waiting For Approval',
     'rejected_approver' => 'Rejected - Approver',

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Inspection;
-
 use App\Http\Controllers\Controller;
 use App\Models\Inspection\Inspection_SubCategory_Model;
 use App\Models\Inspection\Inspection_Category_Model;
@@ -14,7 +12,6 @@ use Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Inspection_SubCategory extends Controller
 {
     private $inspection_subcategory;
@@ -56,8 +53,7 @@ class Inspection_SubCategory extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -66,7 +62,6 @@ class Inspection_SubCategory extends Controller
         );
         return view('inspection_subcategory.list',$data);
     }
-
     public function Add()
     {
         try {
@@ -79,7 +74,6 @@ class Inspection_SubCategory extends Controller
             report($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -87,7 +81,7 @@ class Inspection_SubCategory extends Controller
                 'category' => 'required',
             ];
             $messages = [
-                'category.required' => 'Please Select Category',
+                'category.required' => __('safety_inspection_management.please_select_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -95,42 +89,39 @@ class Inspection_SubCategory extends Controller
             }
             try {
                 $subcategory = $this->inspection_subcategory->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',__('common.message_error'));
             }
             return redirect(admin_url('inspection_subcategory/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',__('common.message_error'));
             return redirect(admin_url('inspection_subcategory/list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $this->inspection_subcategory->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Sub Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' =>  __('safety_inspection_management.subcategory_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function Delete_subcategory(Request $request)
     {
         try {
             $id = $request->id;
             $this->inspection_subcategory->deletesinglerecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Sub Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' =>  __('safety_inspection_management.subcategory_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -146,7 +137,6 @@ class Inspection_SubCategory extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -154,7 +144,7 @@ class Inspection_SubCategory extends Controller
                 'category' => 'required',
             ];
             $messages = [
-                'category.required' => 'Please Select Category',
+                'category.required' => __('safety_inspection_management.please_select_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -162,71 +152,75 @@ class Inspection_SubCategory extends Controller
             }
             try {
                 $subcategory = $this->inspection_subcategory->updates();
-                Session::flash('success', 'Your data has been updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',  __('common.message_error'));
             }
             return redirect(admin_url('inspection_subcategory/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',  __('common.message_error'));
             return redirect(admin_url('inspection_subcategory/list'));
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
             $allData = $this->inspection_subcategory->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('safety_inspection_management.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
+               __('safety_inspection_management.category'),
+               __('safety_inspection_management.sub_category'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Sub Category Details",
+                'pagetitle' => __('safety_inspection_management.pagetitle_subcategory'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('inspection_subcategory.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Inspection_subcategory.pdf";
+            $filename =  __('safety_inspection_management.filename_subcategory_pdf');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
             $allData = $this->inspection_subcategory->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('safety_inspection_management.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
+                __('safety_inspection_management.category'),
+                __('safety_inspection_management.sub_category'),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -234,10 +228,13 @@ class Inspection_SubCategory extends Controller
                 $export[] =  $data->category;
                 $export[] =  $data->subcategories;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Inspection_subcategory.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_inspection_management.filename_subcategory_xlsx'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -246,8 +243,6 @@ class Inspection_SubCategory extends Controller
             report($ex);
         }
     }
-
-
     public function getSubcategories($category_id): JsonResponse
     {
         try {
@@ -265,36 +260,27 @@ class Inspection_SubCategory extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => 'Something went wrong while fetching subcategories.'
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
-
     public function SubuniqueCheck(Request $request)
     {
         if ($request->ajax()) {
-
             if (!$request->category) {
                 return response()->json(true);
             }
-
             $subcategory = trim($request->subcategory);
             $category = decryptId($request->category);
-
             $id = $request->id ?? null;
-
             $query = $this->inspection_subcategory
                 ->whereRaw('LOWER(subcategory) = ?', [strtolower($subcategory)])
                 ->where('fk_category_id', $category);
-
             if ($id) {
                 $query->where('id', '!=', decryptId($id));
             }
-
             $exists = $query->exists();
-
             return response()->json(!$exists);
         }
     }
-
 }
