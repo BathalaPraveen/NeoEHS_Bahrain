@@ -43,7 +43,7 @@
                                             <th>{{ __('administration.received') }} </th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
-                                    </thead>
+                                    </thead> 
                                     <tbody>
                                     </tbody>
                                 </table>
@@ -70,7 +70,6 @@
                 searching: false,
                 ordering: true,
                 stateSave: stateSave,
-
                 stateSaveCallback: function(settings, data) {
                     if ($('#saveStateCheckbox').is(':checked')) {
                         $('input, select').each(function() {
@@ -160,28 +159,23 @@
                     text: '{{ __('common.show') }} 10 {{ __('common.records') }}'
                 }]
             });
-
             table.on('length.dt', function(e, settings, len) {
                 const text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
             });
-
             $('#searchform').on('click', function() {
                 table.draw();
             });
-
             $('#resetform').on('click', function() {
                 $('#formsearch')[0].reset();
                 $('.select2').val('').trigger('change');
                 setTimeout(() => table.draw(), 150);
             });
         }
-
         $(function() {
             const savedState = localStorage.getItem('saveStateCheckbox') === 'true';
             $('#saveStateCheckbox').prop('checked', savedState);
             initializeDataTable(savedState);
-
             $('#saveStateCheckbox').on('change', function() {
                 const isChecked = $(this).is(':checked');
                 localStorage.setItem('saveStateCheckbox', isChecked);
