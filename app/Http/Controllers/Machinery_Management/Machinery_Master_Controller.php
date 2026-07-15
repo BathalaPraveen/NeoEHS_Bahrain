@@ -189,6 +189,8 @@ class Machinery_Master_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.master.maintenance_type.export_pdf', $data);
             $html = $view->render();
+             $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('machinery.maintenance_type') . ".pdf";
             $mpdf->Output($filename, 'D');
@@ -392,6 +394,8 @@ class Machinery_Master_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.master.spare_parts.export_pdf', $data);
             $html = $view->render();
+             $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('machinery.spare_part') . ".pdf";
             $mpdf->Output($filename, 'D');
@@ -629,6 +633,8 @@ class Machinery_Master_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.master.supplier.export_pdf', $data);
             $html = $view->render();
+             $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('machinery.supplier') . ".pdf";
             $mpdf->Output($filename, 'D');
@@ -867,6 +873,8 @@ class Machinery_Master_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.master.machine.export_pdf', $data);
             $html = $view->render();
+             $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('machinery.machine') . ".pdf";
             $mpdf->Output($filename, 'D');
