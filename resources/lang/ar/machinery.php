@@ -1,14 +1,11 @@
 <?php
-
 return [
     'engineer_name_required' => 'اسم المهندس مطلوب.',
     'machine_name_required' => 'اسم الآلة مطلوب.',
     'spare_part_required' => 'قطعة الغيار مطلوبة.',
     'status_required' => 'الحالة مطلوبة.',
     'remarks_required' => 'الملاحظات مطلوبة.',
-
     'schedule_deleted_success' => 'تم حذف تفاصيل الجدول بنجاح',
-
     'schedule_id' => 'معرف الجدول',
     'machine_name' => 'اسم الآلة',
     'engineer_name' => 'اسم المهندس',
@@ -17,14 +14,12 @@ return [
     'spare_parts' => 'قطع الغيار',
     'schedule_details' => 'تفاصيل الجدول',
     'schedule_report_details' => 'تفاصيل تقرير الجدول',
-
     'days' => 'أيام',
     'week' => 'أسبوع',
     'month' => 'شهر',
     'year' => 'سنة',
     'e_mail' => 'البريد الإلكتروني',
     'sms' => 'رسالة نصية',
-
     'schedule_created_notif' => 'تم جدولة الآلة',
     'schedule_updated_notif' => 'تم تحديث جدول الآلة',
     'spare_part_listed_notif' => 'تم إدراج قطعة الغيار',
@@ -32,7 +27,6 @@ return [
     'schedule_rejected_notif' => 'تم رفض الجدول. التفاصيل كالتالي:',
     'schedule_overdue_notif' => 'جدول الآلة متأخر. يرجى التحديث أو إعادة التعيين.',
     'upcoming_maintenance_alert_notif' => 'تنبيه جدول صيانة الآلة القادم',
-
     'scheduled_on_text' => ' قام بجدولة آلة في ',
     'and_maintenance_date_text' => ' وتاريخ الصيانة ',
     'updated_scheduled_text' => ' قام بتحديث جدول ',
@@ -47,7 +41,6 @@ return [
     'please_update_reassign_text' => '. يرجى تحديث التاريخ أو إعادة التعيين.',
     'maintenance_scheduled_on_text' => 'صيانة الآلة مجدولة في ',
     'please_ensure_timely_text' => '. يرجى ضمان الإنجاز في الوقت المحدد.',
-
     'add_schedule' => 'إضافة جدول',
     'edit_schedule' => 'تعديل الجدول',
     'machinery_management' => 'إدارة الآلات',
@@ -62,11 +55,9 @@ return [
     'alert_interval_type' => 'نوع فاصل التنبيه',
     'alert_format' => 'تنسيق التنبيه',
     'select_type' => 'اختر النوع',
-
     'engineer_name_required_js' => 'اسم المهندس مطلوب',
     'maintenance_date_required_js' => 'تاريخ الصيانة مطلوب',
     'alert_format_required_js' => 'تنسيق التنبيه مطلوب',
-
     'view_schedule_details' => 'عرض تفاصيل الجدول',
     'schedule_view' => 'عرض الجدول',
     'approver_designation' => 'مسمى الموافق',
@@ -77,12 +68,10 @@ return [
     'status_required_js' => 'الحالة مطلوبة',
     'reason_min_length_js' => 'يجب أن يكون السبب 3 أحرف على الأقل',
     'reason_max_length_js' => 'يجب ألا يتجاوز السبب 255 حرفًا',
-
     'maintenance_report' => 'تقرير الصيانة',
     'maintenance_report_list' => 'قائمة تقارير الصيانة',
     'want_to_delete_confirm_js' => 'تريد حذف',
     'schedule_report_pdf' => 'تقرير الجدول PDF',
-
     'add_machine' => 'إضافة آلة',
     'edit_machine' => 'تعديل آلة',
     'machine_list' => 'قائمة الآلات',
@@ -114,28 +103,23 @@ return [
     'select_location' => 'اختر الموقع',
     'select_unit_plain' => 'اختر الوحدة',
     'select_department_plain' => 'اختر القسم',
-
     'supplier_name_required_js' => 'اسم المورد مطلوب',
-
     'machine_pdf' => 'الآلة PDF',
     'machine' => 'آلة',
     'add_supplier' => 'إضافة مورد',
     'machine_id' => 'معرف الآلة',
-
     'maintenance_type_pdf' => 'نوع الصيانة PDF',
     'add_maintenance_type' => 'إضافة نوع صيانة',
     'edit_maintenance_type' => 'تعديل نوع صيانة',
     'enter_maintenance_type' => 'أدخل نوع الصيانة',
     'maintenance_type_exists' => 'نوع الصيانة موجود بالفعل',
     'maintenance_type_required_js' => 'نوع الصيانة مطلوب',
-
     'spare_part_name' => 'اسم قطعة الغيار',
     'spare_part_pdf' => 'قطع الغيار PDF',
     'add_spare_part' => 'إضافة قطعة غيار',
     'edit_spare_part' => 'تعديل قطعة غيار',
     'enter_spare_part' => 'أدخل قطعة الغيار',
     'spare_part_exists' => 'قطعة الغيار موجودة بالفعل',
-
     'supplier' => 'المورد',
     'supplier_add' => 'إضافة مورد',
     'supplier_edit' => 'تعديل مورد',
@@ -164,31 +148,25 @@ return [
     'enter_country' => 'أدخل الدولة',
     'zip_code' => 'الرمز البريدي',
     'enter_zip_code' => 'أدخل الرمز البريدي',
-
     'supplier_list' => 'قائمة الموردين',
     'supplier_id' => 'معرف المورد',
     'supplier_pdf' => 'المورد PDF',
-
     'view_supplier_details' => 'عرض تفاصيل المورد',
     'supplier_view' => 'عرض المورد',
     'basic_details' => 'التفاصيل الأساسية',
     'supplier_email' => 'بريد المورد الإلكتروني',
     'supplier_address' => 'عنوان المورد',
-
     'view_machine_details' => 'عرض تفاصيل الآلة',
     'machine_view' => 'عرض الآلة',
     'machine_details' => 'تفاصيل الآلة',
-
     'company_name' => 'اسم الشركة',
     'loc_name' => 'اسم الموقع',
     'unit_name' => 'اسم الوحدة',
     'dept_name' => 'اسم القسم',
     'description' => 'الوصف',
-
     'uploaded_images' => 'الصور المرفوعة',
     'machine_image' => 'صورة الآلة',
     'no_image' => 'لا توجد صورة',
-
     'machinery_dashboard' => 'لوحة تحكم الآلات',
     'closure_percentage' => 'نسبة الإنجاز',
     'machine_based_on_months' => 'الآلات - حسب الأشهر',
@@ -201,19 +179,15 @@ return [
     'schedule_s' => 'جدول(ات)',
     'status' => 'الحالة',
     'count' => 'العدد',
-
     'maintenance_type_required' => 'يرجى إدخال نوع الصيانة',
     'maintenance_type_deleted_success' => 'تم حذف نوع الصيانة بنجاح',
     'maintenance_type_details' => 'تفاصيل نوع الصيانة',
-
     'spare_part_name_required' => 'يرجى إدخال اسم قطعة الغيار',
     'spare_part_deleted_success' => 'تم حذف قطعة الغيار بنجاح',
     'spare_part_details' => 'تفاصيل قطع الغيار',
-
     'supplier_company_name_required' => 'يرجى إدخال اسم شركة المورد',
     'supplier_deleted_success' => 'تم حذف المورد بنجاح',
     'supplier_details' => 'تفاصيل المورد',
-
     'company_name_required' => 'اسم الشركة مطلوب.',
     'location_name_required' => 'اسم الموقع مطلوب.',
     'unit_name_required' => 'اسم الوحدة مطلوب.',
@@ -227,5 +201,4 @@ return [
     'status_completed' => 'مكتمل',
     'status_over_due' => 'متأخر',
     'status_rejected' => 'مرفوض',
-
 ];
