@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Machine List')
+@section('title', __('machinery.machine_list'))
 @section('pageurl', admin_url('machinary/machine'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Machine </li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.machine') }} </li>
                         </ol>
                     </nav>
                 </div>
@@ -69,14 +69,14 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Machine List</h5>
+                                        <h5 class="card-title">{{ __('machinery.machine_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <x-button-filter dataId="" class="search me-1"
                                                 href=""></x-button-filter>
                                             <x-button-add dataId="" class="add btn btn-primary"
-                                                href="{{ admin_url('machinary/machine/add') }}">Add Supplier</x-button-add>
+                                                href="{{ admin_url('machinary/machine/add') }}">{{ __('machinery.add_supplier') }}</x-button-add>
                                         @endif
                                     </div>
                                 </div>
@@ -106,7 +106,7 @@
                                                     <div class="row">
 
                                                         <div class="col-md-3 form-input">
-                                                            <label class="form-label">Company Name</label>
+                                                            <label class="form-label">{{ __('common.company_name') }}</label>
                                                             <select name="cont_company" id="cont_company"
                                                                 class=" form-control select2" style="width: 100%">
                                                                 <option value="">{{ __('common.select_comp') }}
@@ -171,9 +171,9 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>Machine ID</th>
-                                                    <th>Machine Name</th>
-                                                    <th>Supplier Name</th>
+                                                    <th>{{ __('machinery.machine_id') }}</th>
+                                                    <th>{{ __('machinery.machine_name') }}</th>
+                                                    <th>{{ __('machinery.supplier_name') }}</th>
                                                     <th>{{ __('common.company_name') }}</th>
                                                     <th>{{ __('common.loc_name') }}</th>
                                                     <th>{{ __('common.unit_name') }}</th>
@@ -203,7 +203,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('machinery.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -212,11 +212,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('machinery.select_location') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -228,7 +228,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('machinery.select_unit_plain') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -236,11 +236,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('machinery.select_unit_plain') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -253,7 +253,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('machinery.select_department_plain') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -262,11 +262,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('machinery.select_department_plain') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });

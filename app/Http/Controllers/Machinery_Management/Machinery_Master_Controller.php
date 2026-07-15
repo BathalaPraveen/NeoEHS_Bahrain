@@ -63,7 +63,7 @@ class Machinery_Master_Controller extends Controller
                                     </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -77,7 +77,7 @@ class Machinery_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.something_went_wrong')], 406);
                 }
             }
         }
@@ -93,7 +93,7 @@ class Machinery_Master_Controller extends Controller
                 'maintenance_type' => 'required',
             ];
             $messages = [
-                'maintenance_type' => 'Please enter the Maintenance Type ',
+                'maintenance_type' => __('machinery.maintenance_type_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -101,16 +101,16 @@ class Machinery_Master_Controller extends Controller
             }
             try {
                 $categorydata = $this->maintenance_type->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('machinary/maintenance_type'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('machinary/maintenance_type'));
         }
     }
@@ -122,7 +122,7 @@ class Machinery_Master_Controller extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
     public function update(Request $request)
@@ -133,19 +133,19 @@ class Machinery_Master_Controller extends Controller
                 'edit_maintenance_type' => 'required',
             ];
             $messages = [
-                'edit_maintenance_type.required' => 'Please enter Maintenance Type',
+                'edit_maintenance_type.required' => __('machinery.maintenance_type_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->maintenance_type->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('machinary/maintenance_type'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('machinary/maintenance_type'));
         }
     }
@@ -154,9 +154,9 @@ class Machinery_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->maintenance_type->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Maintenance Type deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('machinery.maintenance_type_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.something_went_wrong')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -164,24 +164,24 @@ class Machinery_Master_Controller extends Controller
         try {
             $allData = $this->maintenance_type->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                 'Maintenance Type',
+                __('machinery.maintenance_type'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Maintenance Type Details",
+                'pagetitle' => __('machinery.maintenance_type_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -189,8 +189,12 @@ class Machinery_Master_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.master.maintenance_type.export_pdf', $data);
             $html = $view->render();
+            if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-            $filename = "Maintenance Type.pdf";
+            $filename = __('machinery.maintenance_type') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -201,11 +205,11 @@ class Machinery_Master_Controller extends Controller
         try {
             $allData = $this->maintenance_type->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Maintenance Type',
+                __('machinery.maintenance_type'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -214,10 +218,13 @@ class Machinery_Master_Controller extends Controller
                 $export[] =  $i;
                 $export[] =  $data->maintenance_type;
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Maintenance Type.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('machinery.maintenance_type') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -263,7 +270,7 @@ class Machinery_Master_Controller extends Controller
                                     </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -277,7 +284,7 @@ class Machinery_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.something_went_wrong')], 406);
                 }
             }
         }
@@ -293,7 +300,7 @@ class Machinery_Master_Controller extends Controller
                 'sparepart_name' => 'required',
             ];
             $messages = [
-                'sparepart_name' => 'Please enter the Spare Part Name',
+                'sparepart_name' => __('machinery.spare_part_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -301,16 +308,16 @@ class Machinery_Master_Controller extends Controller
             }
             try {
                 $spareparts = $this->sparepart->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('machinary/spare_parts'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('machinary/spare_parts'));
         }
     }
@@ -322,7 +329,7 @@ class Machinery_Master_Controller extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
     public function Spare_Parts_update(Request $request)
@@ -333,19 +340,19 @@ class Machinery_Master_Controller extends Controller
                 'edit_sparepart_name' => 'required',
             ];
             $messages = [
-                'edit_sparepart_name.required' => 'Please enter Spare Part Name',
+                'edit_sparepart_name.required' => __('machinery.spare_part_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->sparepart->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('machinary/spare_parts'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('machinary/spare_parts'));
         }
     }
@@ -354,9 +361,9 @@ class Machinery_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->sparepart->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Spare Part deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('machinery.spare_part_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.something_went_wrong')], 406);
         }
     }
     public function Spare_Parts_exportPdf(Request $request)
@@ -364,24 +371,24 @@ class Machinery_Master_Controller extends Controller
         try {
             $allData = $this->sparepart->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                 'Spare Part Name',
+                __('machinery.spare_part_name'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Spare Parts Details",
+                'pagetitle' => __('machinery.spare_part_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+           $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -389,8 +396,12 @@ class Machinery_Master_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.master.spare_parts.export_pdf', $data);
             $html = $view->render();
+             if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-            $filename = "Spare Part.pdf";
+            $filename = __('machinery.spare_part') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -401,11 +412,11 @@ class Machinery_Master_Controller extends Controller
         try {
             $allData = $this->sparepart->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                  'Spare Part Name',
+                __('machinery.spare_part_name'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -414,10 +425,13 @@ class Machinery_Master_Controller extends Controller
                 $export[] =  $i;
                 $export[] =  $data->sparepart_name;
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Spare Parts.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('machinery.spare_part') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -464,13 +478,13 @@ class Machinery_Master_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('machinary/supplier/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('machinary/supplier/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= '<a href="' . admin_url('machinary/supplier/view/' . encryptId($row->id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('machinary/supplier/view/' . encryptId($row->id)) . '" class=" " title="' . __('common.view') . '"><i class="fa-solid fa-eye text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -482,7 +496,7 @@ class Machinery_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.something_went_wrong')], 406);
                 }
             }
         }
@@ -506,7 +520,7 @@ class Machinery_Master_Controller extends Controller
                 'company_name' => 'required',
             ];
             $messages = [
-                'company_name' => 'Please enter the Supplier Company Name',
+                'company_name' => __('machinery.supplier_company_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -514,16 +528,16 @@ class Machinery_Master_Controller extends Controller
             }
             try {
                 $supplier = $this->supplier->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('machinary/supplier'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('machinary/supplier'));
         }
     }
@@ -550,18 +564,18 @@ class Machinery_Master_Controller extends Controller
                 'company_name' => 'required',
             ];
             $messages = [
-                'company_name.required' => 'Enter Supllier Company Name',
+                'company_name.required' => __('machinery.supplier_company_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->supplier->updates();
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('machinary/supplier'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('machinary/supplier'));
         }
     }
@@ -570,10 +584,10 @@ class Machinery_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->supplier->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Supplier Details deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('machinery.supplier_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.something_went_wrong')], 406);
         }
     }
    public function supplier_view(Request $request)
@@ -595,27 +609,27 @@ class Machinery_Master_Controller extends Controller
         try {
             $allData = $this->supplier->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Supplier ID',
-                'Supplier Company Name',
-                'Contact Person',
-                'Email ID',
-                'Created Date'
+                __('machinery.supplier_id'),
+                __('machinery.supplier_company_name'),
+                __('machinery.contact_person'),
+                __('machinery.email_id'),
+                __('common.created_date')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Supplier Details",
+                'pagetitle' => __('machinery.supplier_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -623,8 +637,12 @@ class Machinery_Master_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.master.supplier.export_pdf', $data);
             $html = $view->render();
+            if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-            $filename = "Supplier.pdf";
+            $filename = __('machinery.supplier') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -635,15 +653,15 @@ class Machinery_Master_Controller extends Controller
         try {
             $allData = $this->supplier->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Supplier ID',
-                'Supplier Company Name',
-                'Contact Person',
-                'Email ID',
-                'Created Date'
+                __('machinery.supplier_id'),
+                __('machinery.supplier_company_name'),
+                __('machinery.contact_person'),
+                __('machinery.email_id'),
+                __('common.created_date')
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -654,10 +672,13 @@ class Machinery_Master_Controller extends Controller
                 $export[] = $data->contact_person ?? '-';
                 $export[] = $data->email_id ?? '-';
                 $export[] = $data->created_at ? Displaydateformat($data->created_at) : '-';
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Supplier.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('machinery.supplier') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -705,13 +726,13 @@ class Machinery_Master_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('machinary/machine/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('machinary/machine/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= '<a href="' . admin_url('machinary/machine/view/' . encryptId($row->id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('machinary/machine/view/' . encryptId($row->id)) . '" class=" " title="' . __('common.view') . '"><i class="fa-solid fa-eye text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -723,7 +744,7 @@ class Machinery_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.something_went_wrong')], 406);
                 }
             }
         }
@@ -775,12 +796,12 @@ class Machinery_Master_Controller extends Controller
                     'machine_name' => 'required|string|max:255',
                 ];
                 $messages = [
-                    'cont_company.required' => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required' => 'Unit Name is required.',
-                    'cont_dept.required' => 'Department Name is required.',
-                    'supplier.required' => 'Supplier Name is required.',
-                    'machine_name.required' => 'Machine Name is required.',
+                    'cont_company.required' => __('machinery.company_name_required'),
+                    'cont_location.required' => __('machinery.location_name_required'),
+                    'cont_unit.required' => __('machinery.unit_name_required'),
+                    'cont_dept.required' => __('machinery.department_name_required'),
+                    'supplier.required' => __('machinery.supplier_name_required'),
+                    'machine_name.required' => __('machinery.machine_name_required'),
                 ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -810,15 +831,15 @@ class Machinery_Master_Controller extends Controller
                         throw new Exception("No images uploaded.");
                     }
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('machinary/machine'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('machinary/machine'));
         }
     }
@@ -827,30 +848,30 @@ class Machinery_Master_Controller extends Controller
         try {
             $allData = $this->machine->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Machine ID',
-                'Machine Name',
-                'Supplier Name',
+                __('machinery.machine_id'),
+                __('machinery.machine_name'),
+                __('machinery.supplier_name'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Created Date'
+                __('common.created_date')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Machine Details",
+                'pagetitle' => __('machinery.machine_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -858,8 +879,12 @@ class Machinery_Master_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.master.machine.export_pdf', $data);
             $html = $view->render();
+             if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-            $filename = "Machine.pdf";
+            $filename = __('machinery.machine') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -870,18 +895,18 @@ class Machinery_Master_Controller extends Controller
         try {
             $allData = $this->machine->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Machine ID',
-                'Machine Name',
-                'Supplier Name',
+                __('machinery.machine_id'),
+                __('machinery.machine_name'),
+                __('machinery.supplier_name'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Created Date'
+                __('common.created_date')
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -895,10 +920,13 @@ class Machinery_Master_Controller extends Controller
                 $export[] = $data->unit_name ?? '-';
                 $export[] = $data->department_name ?? '-';
                 $export[] = $data->created_at ? Displaydateformat($data->created_at) : '-';
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Machine.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('machinery.machine') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -912,10 +940,10 @@ class Machinery_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->machine->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Machine  Details deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('machinery.machine_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.something_went_wrong')], 406);
         }
     }
      public function machine_view(Request $request)
@@ -925,10 +953,10 @@ class Machinery_Master_Controller extends Controller
             $listMachinedata = $this->machine->getmachinedata($id);
             $image = $this->machimgs->view($id);
             $warrantyTypes = [
-                1 => 'Days',
-                2 => 'Week',
-                3 => 'Month',
-                4 => 'Year',
+                1 => __('machinery.days'),
+                2 => __('machinery.week'),
+                3 => __('machinery.month'),
+                4 => __('machinery.year'),
             ];
             $data = array(
                 'listMachinedata' => $listMachinedata,
@@ -982,12 +1010,12 @@ class Machinery_Master_Controller extends Controller
                     'machine_name' => 'required|string|max:255',
                 ];
                 $messages = [
-                    'cont_company.required' => 'Company Name is required.',
-                    'cont_location.required' => 'Location Name is required.',
-                    'cont_unit.required' => 'Unit Name is required.',
-                    'cont_dept.required' => 'Department Name is required.',
-                    'supplier.required' => 'Supplier Name is required.',
-                    'machine_name.required' => 'Machine Name is required.',
+                    'cont_company.required' => __('machinery.company_name_required'),
+                    'cont_location.required' => __('machinery.location_name_required'),
+                    'cont_unit.required' => __('machinery.unit_name_required'),
+                    'cont_dept.required' => __('machinery.department_name_required'),
+                    'supplier.required' => __('machinery.supplier_name_required'),
+                    'machine_name.required' => __('machinery.machine_name_required'),
                 ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -1014,11 +1042,11 @@ class Machinery_Master_Controller extends Controller
                     }
                 }
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('machinary/machine'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('machinary/machine'));
         }
     }

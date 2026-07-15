@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Machinary Dasboard')
+@section('title', __('machinery.machinery_dashboard'))
 @section('pageurl', admin_url('machinary/dashboard'))
 @section('content')
     <style>
@@ -54,8 +54,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">Machinery Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Machinery Dashboard</li>
+                            <li class="breadcrumb-item " aria-current="page">{{ __('machinery.machinery_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.machinery_dashboard') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -63,7 +63,7 @@
             <div class="card mainCard border-top border-0 border-4 border-primary">
                 <div class="card-header">
                     <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                        <h5 class="card-title mb-0">Machinery Dashboard</h5>
+                        <h5 class="card-title mb-0">{{ __('machinery.machinery_dashboard') }}</h5>
                         <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                     </div>
                 </div>
@@ -73,10 +73,10 @@
                             <div class="col-md-12">
                                 <div class="row location-group-data">
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="company_id" class="form-label ">Company Name</label>
+                                        <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                         <select name="company_id" id="company_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Company Name</option>
+                                            <option value="">{{ __('common.select_comp') }}</option>
                                             @foreach ($companyList as $company)
                                                 <option value="{{ encryptId($company->id) }}">
                                                     {{ $company->company_name }}
@@ -85,24 +85,24 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="location_id" class="form-label ">Location Name </label>
+                                        <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                         <select name="location_id" id="location_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Location Name</option>
+                                            <option value="">{{ __('common.select_loc') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="unit_id" class="form-label ">Unit Name </label>
+                                        <label for="unit_id" class="form-label ">{{ __('common.unit_name') }}</label>
                                         <select name="unit_id" id="unit_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Unit Name</option>
+                                            <option value="">{{ __('common.select_unit') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="department_id" class="form-label ">Department Name </label>
+                                        <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                         <select name="department_id" id="department_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Department Name</option>
+                                            <option value="">{{ __('common.select_dept') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
@@ -121,7 +121,7 @@
                                     </div>
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
-                                            Search
+                                            {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
@@ -149,8 +149,7 @@
                                                             {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13"id="machinecard">Closure
-                                                        Percentage <span class="text-success font-14"
+                                                    <p class="text-success mt-1 mb-0 font-13"id="machinecard">{{ __('machinery.closure_percentage') }} <span class="text-success font-14"
                                                             id="machsche_closure">0.00</span>%
                                                     </p>
                                                 </div>
@@ -176,8 +175,7 @@
                                                             {{ isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13"id="auditplancard">Closure
-                                                        Percentage <span class="text-success font-14"
+                                                    <p class="text-success mt-1 mb-0 font-13"id="auditplancard">{{ __('machinery.closure_percentage') }} <span class="text-success font-14"
                                                             id="sche_closure">0.00</span>%
                                                     </p>
                                                 </div>
@@ -198,7 +196,7 @@
                 <div class="col-md-12 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Machine - Based on Months</h5>
+                            <h5 class="card-title">{{ __('machinery.machine_based_on_months') }}</h5>
                         </div>
                         <div class="card-body" id="machinebarchat"></div>
                     </div>
@@ -208,7 +206,7 @@
                 <div class="col-lg-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Schedule - Based on Months</h5>
+                            <h5 class="card-title">{{ __('machinery.schedule_based_on_months') }}</h5>
                         </div>
                         <div class="card-body" id="scheMonthChart">
                         </div>
@@ -217,7 +215,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Schedule - Based on Status</h5>
+                            <h5 class="card-title">{{ __('machinery.schedule_based_on_status') }}</h5>
                         </div>
                         <div class="card-body" id="schepiechart"></div>
                     </div>
@@ -296,7 +294,7 @@
                     }
                 },
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -333,16 +331,18 @@
                     ) {
                         $('#machinebarchat').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     MachineMonthchart = new ApexCharts(
                         document.querySelector("#machinebarchat"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                 ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -350,15 +350,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Machine_Monthwise",
-                                            headerCategory: "Month",
-                                            headerValue: "Machine"
+                                            filename: "{{ __('machinery.machine_monthwise') }}",
+                                            headerCategory: "{{ __('machinery.month') }}",
+                                            headerValue: "{{ __('machinery.machine') }}"
                                         },
                                         svg: {
-                                            filename: "Machine_Monthwise"
+                                            filename: "{{ __('machinery.machine_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Machine_Monthwise"
+                                            filename: "{{ __('machinery.machine_monthwise') }}"
                                         }
                                     }
                                 },
@@ -366,11 +366,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                         let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -384,24 +383,18 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
                                 }
                             },
-                            yaxis: {
-                                min: 0,
-                                tickAmount: maxValue <= 5 ? maxValue : 6,
-                                forceNiceScale: true,
-                                labels: {
-                                    formatter: function(val) {
-                                        return Number.isInteger(val) ? val : '';
-                                    }
-                                }
-                            },
+                                                       yaxis: {
+                                opposite: window.isRtl
+
+                                                       },
                             plotOptions: {
                                 bar: {
                                     borderRadius: 4,
@@ -417,7 +410,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Machine"
+                                    formatter: val => val + "{{ __('machinery.machine') }}"
                                 }
                             }
                         }
@@ -425,9 +418,9 @@
                     MachineMonthchart.render();
                 },
                 error: function(xhr) {
-                    console.error("AJAX error:", xhr.responseText);
+                    console.error("{{ __('common.er_fet_data') }}", xhr.responseText);
                     $('#machinebarchat').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.er_fet_data') }}</div>"
                     );
                 }
             });
@@ -467,16 +460,18 @@
                     ) {
                         $('#scheMonthChart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     scheMonthChart = new ApexCharts(
                         document.querySelector("#scheMonthChart"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                 ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -484,15 +479,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Schedule_MonthWise",
-                                            headerCategory: "Month",
-                                            headerValue: "Count"
+                                            filename: "{{ __('machinery.schedule_monthwise') }}",
+                                            headerCategory: "{{ __('machinery.month') }}",
+                                            headerValue: "{{ __('machinery.count') }}"
                                         },
                                         svg: {
-                                            filename: "Schedule_MonthWise"
+                                            filename: "{{ __('machinery.schedule_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Schedule_MonthWise"
+                                            filename: "{{ __('machinery.schedule_monthwise') }}"
                                         }
                                     }
                                 },
@@ -500,11 +495,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -518,24 +512,18 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
                                 }
                             },
-                            yaxis: {
-                                min: 0,
-                                tickAmount: maxValue <= 5 ? maxValue : 6,
-                                forceNiceScale: true,
-                                labels: {
-                                    formatter: function(val) {
-                                        return Number.isInteger(val) ? val : '';
-                                    }
-                                }
-                            },
+                             yaxis: {
+                                opposite: window.isRtl
+
+                             },
                             plotOptions: {
                                 bar: {
                                     borderRadius: 4,
@@ -551,7 +539,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Schedule"
+                                    formatter: val => val + "{{ __('machinery.schedule') }}"
                                 }
                             }
                         }
@@ -559,9 +547,9 @@
                     scheMonthChart.render();
                 },
                 error: function(xhr) {
-                    console.error("AJAX error:", xhr.responseText);
+                    console.error("{{ __('common.er_fet_data') }}", xhr.responseText);
                     $('#scheMonthChart').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.er_fet_data') }}</div>"
                     );
                 }
             });
@@ -595,38 +583,48 @@
 
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#schepiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
 
-                    let labels = data.map(v => v.status);
-                    let values = data.map(v => Number(v.count));
+                                            // Map English status to translated status for display
+                        let statusTranslationMap = {
+                            'Scheduled': '{{ __('machinery.status_scheduled') }}',
+                            'In Progress': '{{ __('machinery.status_in_progress') }}',
+                            'Waiting For Approval': '{{ __('machinery.status_waiting_for_approval') }}',
+                            'Completed': '{{ __('machinery.status_completed') }}',
+                            'Over Due': '{{ __('machinery.status_over_due') }}',
+                            'Rejected': '{{ __('machinery.status_rejected') }}'
+                        };
+                        let labels = data.map(v => statusTranslationMap[v.status] || v.status);
+                                            let values = data.map(v => Number(v.count));
 
                     // ✅ IMPORTANT: Check total count
                     let total = values.reduce((a, b) => a + b, 0);
 
                     if (total === 0) {
                         $('#schepiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
 
                     let statusMap = {
-                        'Scheduled': 1,
-                        'In Progress': 2,
-                        'Waiting For Approval': 3,
-                        'Completed': 4,
-                        'Over Due': 5,
-                        'Rejected': 6
-                    };
+                    '{{ __('machinery.status_scheduled') }}': 1,
+                    '{{ __('machinery.status_in_progress') }}': 2,
+                    '{{ __('machinery.status_waiting_for_approval') }}': 3,
+                    '{{ __('machinery.status_completed') }}': 4,
+                    '{{ __('machinery.status_over_due') }}': 5,
+                    '{{ __('machinery.status_rejected') }}': 6
+                };
 
                     schepiechart = new ApexCharts(
                         document.querySelector("#schepiechart"), {
                             chart: {
                                 type: 'pie',
                                 height: 300,
+                                 ...getApexLocaleConfig(),
                                toolbar: {
                                     show: true,
                                     tools: {
@@ -634,15 +632,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Schedule_Status",
-                                            headerCategory: "Status",
-                                            headerValue: "Count"
+                                            filename: "{{ __('machinery.schedule_status') }}",
+                                            headerCategory: "{{ __('machinery.status') }}",
+                                            headerValue: "{{ __('machinery.count') }}"
                                         },
                                         svg: {
-                                            filename: "Schedule_Status"
+                                            filename: "{{ __('machinery.schedule_status') }}"
                                         },
                                         png: {
-                                            filename: "Schedule_Status"
+                                            filename: "{{ __('machinery.schedule_status') }}"
                                         }
                                     }
                                 },
@@ -687,7 +685,7 @@
                             ],
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " Schedule(s)"
+                                    formatter: val => val + " {{ __('machinery.schedule_s') }}"
                                 }
                             }
                         }
@@ -697,9 +695,9 @@
                 },
 
                 error: function(xhr) {
-                    console.error("Schedule status error:", xhr.responseText);
+                    console.error("{{ __('common.er_fet_data') }}", xhr.responseText);
                     $('#schepiechart').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.er_fet_data') }}</div>"
                     );
                 }
             });
@@ -712,7 +710,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -720,11 +718,11 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#location_id').trigger('change.');
             }
         });
@@ -736,7 +734,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -744,11 +742,11 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#unit_id').trigger('change.');
             }
         });
@@ -761,7 +759,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#department_id').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(index, department) {
                             $('#department_id').append(
                                 '<option value="' + department.id + '">' + department.name +
@@ -771,12 +769,12 @@
                         $('#department_id').trigger('change');
                     },
                     error: function(xhr, status, error) {
-                        console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        console.error("{{ __('common.er_fet_dep') }}", status, error);
+                        alert('{{ __('common.er_fet_dep') }}');
                     },
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#department_id').trigger('change');
             }
         });

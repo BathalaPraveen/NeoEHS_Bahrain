@@ -472,8 +472,8 @@ class   LegalCompliance_Controller extends Controller
                 $export[] =  Displaydateformat($data->atar_hsse_date);
                 $export[] =  Displaydatetimeformat($data->atar_report_datetime);
                 $export[] =  strip_tags($data->status_text);
-                if (app()->getLocale() == 'ar') {
-                    $header = array_reverse($header);
+               if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
                 }
                 $exportData[] = $export;
                 $i++;
@@ -526,6 +526,10 @@ class   LegalCompliance_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('legal_compliance.exportpdf', $data);
             $html = $view->render();
+             if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
             $filename = __('legal.legal_compliance_pdf_filename');
             $mpdf->Output($filename, 'D');
@@ -739,8 +743,10 @@ class   LegalCompliance_Controller extends Controller
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('legal_compliance.action_pdf', $data);
             $html = $view->render();
-            $mpdf->autoScriptToLang = true;
-            $mpdf->autoLangToFont = true;
+            if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
             $filename = __('legal.legal_compliance_pdf_filename_lower');
             $mpdf->Output($filename, 'D');
