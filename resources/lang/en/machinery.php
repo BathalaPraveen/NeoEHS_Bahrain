@@ -1,14 +1,11 @@
 <?php
-
 return [
     'engineer_name_required' => 'Engineer Name is required.',
     'machine_name_required' => 'Machine Name is required.',
     'spare_part_required' => 'Spare Part is required.',
     'status_required' => 'Status is required.',
     'remarks_required' => 'Remarks is required.',
-
     'schedule_deleted_success' => 'Schedule Details deleted successfully',
-
     'schedule_id' => 'Schedule ID',
     'machine_name' => 'Machine Name',
     'engineer_name' => 'Engineer Name',
@@ -17,14 +14,12 @@ return [
     'spare_parts' => 'Spare Parts',
     'schedule_details' => 'Schedule Details',
     'schedule_report_details' => 'Schedule Report Details',
-
     'days' => 'Days',
     'week' => 'Week',
     'month' => 'Month ',
     'year' => 'Year',
     'e_mail' => 'E-Mail',
     'sms' => 'SMS',
-
     'schedule_created_notif' => 'Machinary has been Scheduled',
     'schedule_updated_notif' => 'Machinary Schedule has been Updated',
     'spare_part_listed_notif' => 'Spare Part has been Listed',
@@ -32,7 +27,6 @@ return [
     'schedule_rejected_notif' => 'Schedule rejected. Details are as follows:',
     'schedule_overdue_notif' => 'The Machinery Schedule is overdue. Please update or reassign.',
     'upcoming_maintenance_alert_notif' => 'Upcoming Machinery Maintenance Schedule Alert',
-
     'scheduled_on_text' => ' has Scheduled a Machinary on ',
     'and_maintenance_date_text' => ' and Maintenance Date ',
     'updated_scheduled_text' => ' has Updated a Scheduled ',
@@ -47,7 +41,6 @@ return [
     'please_update_reassign_text' => '. Please update the date or reassign.',
     'maintenance_scheduled_on_text' => 'Machinery maintenance scheduled on ',
     'please_ensure_timely_text' => '. Please ensure timely completion.',
-
     'add_schedule' => 'Add Schedule',
     'edit_schedule' => 'Edit Schedule',
     'machinery_management' => 'Machinery Management',
@@ -62,11 +55,9 @@ return [
     'alert_interval_type' => 'Alert Interval Type',
     'alert_format' => 'Alert Format',
     'select_type' => 'Select Type',
-
     'engineer_name_required_js' => 'Engineer Name is required',
     'maintenance_date_required_js' => 'Maintenance Date is required',
     'alert_format_required_js' => 'Alert Format is required',
-
     'view_schedule_details' => 'View Schedule Details',
     'schedule_view' => 'Schedule View',
     'approver_designation' => 'Approver Designation',
@@ -77,12 +68,10 @@ return [
     'status_required_js' => 'Status is required',
     'reason_min_length_js' => 'Reason must be at least 3 characters',
     'reason_max_length_js' => 'Reason must not exceed 255 characters',
-
     'maintenance_report' => 'Maintanence Report',
     'maintenance_report_list' => 'Maintanence Report List',
     'want_to_delete_confirm_js' => 'You want to delete',
     'schedule_report_pdf' => 'Schedule Report PDF',
-
     'add_machine' => 'Add Machine',
     'edit_machine' => 'Edit Machine',
     'machine_list' => 'Machine List',
@@ -114,28 +103,23 @@ return [
     'select_location' => 'Select Location',
     'select_unit_plain' => 'Select Unit',
     'select_department_plain' => 'Select Department',
-
     'supplier_name_required_js' => 'Supplier Name is required',
-
     'machine_pdf' => 'Machine PDF',
     'machine' => 'Machine',
     'add_supplier' => 'Add Supplier',
     'machine_id' => 'Machine ID',
-
     'maintenance_type_pdf' => 'Maintenance Type PDF',
     'add_maintenance_type' => 'Add Maintenance Type',
     'edit_maintenance_type' => 'Edit Maintenance Type',
     'enter_maintenance_type' => 'Enter The Maintenance Type',
     'maintenance_type_exists' => 'Maintenance Type already exists',
     'maintenance_type_required_js' => 'Maintenance Type is required',
-
     'spare_part_name' => 'Spare Part Name',
     'spare_part_pdf' => 'Spare Parts PDF',
     'add_spare_part' => 'Add Spare Part',
     'edit_spare_part' => 'Edit Spare Part',
     'enter_spare_part' => 'Enter The Spare Part',
     'spare_part_exists' => 'Spare Part already exists',
-
     'supplier' => 'Supplier',
     'supplier_add' => 'Supplier Add',
     'supplier_edit' => 'Supplier Edit',
@@ -164,32 +148,25 @@ return [
     'enter_country' => 'Enter Country',
     'zip_code' => 'Zip Code',
     'enter_zip_code' => 'Enter Zipcode',
-
     'supplier_list' => 'Supplier List',
     'supplier_id' => 'Supplier ID',
     'supplier_pdf' => 'Supplier PDF',
-
     'view_supplier_details' => 'View Supplier Details',
     'supplier_view' => 'Supplier View',
     'basic_details' => 'Basic Details',
     'supplier_email' => 'Supplier Email',
     'supplier_address' => 'Supplier Address',
-
     'view_machine_details' => 'View Machine Details',
     'machine_view' => 'Machine View',
     'machine_details' => 'Machine Details',
-
     'company_name' => 'Company Name',
     'loc_name' => 'Location Name',
     'unit_name' => 'Unit Name',
     'dept_name' => 'Department Name',
     'description' => 'Description',
-
     'uploaded_images' => 'Uploaded Images',
     'machine_image' => 'Machine Image',
     'no_image' => 'No Image',
-
-
     'machinery_dashboard' => 'Machinery Dashboard',
     'closure_percentage' => 'Closure Percentage',
     'machine_based_on_months' => 'Machine - Based on Months',
@@ -202,19 +179,15 @@ return [
     'schedule_s' => 'Schedule(s)',
     'status' => 'Status',
     'count' => 'Count',
-
     'maintenance_type_required' => 'Please enter the Maintenance Type',
     'maintenance_type_deleted_success' => 'Maintenance Type deleted successfully',
     'maintenance_type_details' => 'Maintenance Type Details',
-
     'spare_part_name_required' => 'Please enter the Spare Part Name',
     'spare_part_deleted_success' => 'Spare Part deleted successfully',
     'spare_part_details' => 'Spare Parts Details',
-
     'supplier_company_name_required' => 'Please enter the Supplier Company Name',
     'supplier_deleted_success' => 'Supplier Details deleted successfully',
     'supplier_details' => 'Supplier Details',
-
     'company_name_required' => 'Company Name is required.',
     'location_name_required' => 'Location Name is required.',
     'unit_name_required' => 'Unit Name is required.',
@@ -222,7 +195,6 @@ return [
     'supplier_name_required' => 'Supplier Name is required.',
     'machine_deleted_success' => 'Machine Details deleted successfully',
     'schedule_report' => 'Schedule Report',
-
     'status_scheduled' => 'Scheduled',
     'status_in_progress' => 'In Progress',
     'status_waiting_for_approval' => 'Waiting For Approval',
