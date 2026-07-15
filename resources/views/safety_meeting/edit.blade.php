@@ -291,7 +291,7 @@
         });
         $('.clockpicker').clockpicker({
             autoclose: true,
-            donetext: 'Done',
+            donetext: "{{ __('common.done') }}",
             afterDone: function() {
                 $('#meetingAdd').validate().element('#start_time');
                 $('#meetingAdd').validate().element('#end_time');

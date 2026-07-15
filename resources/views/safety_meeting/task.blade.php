@@ -438,8 +438,7 @@
                                                                         </div>
                                                                         <div class="col-md-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Target
-                                                                                    Date</label>
+                                                                                <label class="form-label require">{{ __('safety_meeting.target_date') }}</label>
                                                                                 <input type="date"
                                                                                     name="target_date[{{ $index + 1 }}]"
                                                                                     class="form-control target-date"

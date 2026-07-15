@@ -381,11 +381,17 @@
                     meetingCalendar = new FullCalendar.Calendar(
                         document.getElementById('meetingCalendar'), {
                             initialView: 'dayGridMonth',
+                            direction: getCalendarDirection(),
+                            locale: getCalendarLocale(),
                             height: 'auto',          // 👈 KEY
                             expandRows: true,        // fill available space
                             contentHeight: 'auto',   // no internal scroll
-                            aspectRatio: 1.8,        // optional: controls height/width ratio
-                            headerToolbar: {
+                            aspectRatio: 1.8,
+                            headerToolbar: window.isRtl ? {
+                                left: '',
+                                center: 'title',
+                                right: 'prev,next today'
+                            } : {
                                 left: 'prev,next today',
                                 center: 'title',
                                 right: ''
@@ -457,11 +463,13 @@
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     meetingMonthchart = new ApexCharts(
                         document.querySelector("#meeting_month"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -469,15 +477,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Meeting_Monthwise",
-                                            headerCategory: "Month",
+                                            filename: "{{ __('safety_meeting.meeting_monthwise') }}",
+                                            headerCategory: "{{ __('common.month') }}",
                                             headerValue: "{{ __('safety_meeting.meeting_count') }}"
                                         },
                                         svg: {
-                                            filename: "Meeting_Monthwise"
+                                            filename: "{{ __('safety_meeting.meeting_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Meeting_Monthwise"
+                                            filename: "{{ __('safety_meeting.meeting_monthwise') }}"
                                         }
                                     }
                                 },
@@ -485,11 +493,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -503,9 +510,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -513,6 +520,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -611,6 +619,7 @@
                         chart: {
                             type: 'pie',
                             height: 340,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -618,15 +627,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Meeting_Status",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('safety_meeting.meeting_status_export') }}",
+                                        headerCategory: "{{ __('common.status') }}",
+                                        headerValue: "{{ __('common.count') }}"
                                     },
                                     svg: {
-                                        filename: "Meeting_Status"
+                                        filename: "{{ __('safety_meeting.meeting_status_export') }}"
                                     },
                                     png: {
-                                        filename: "Meeting_Status"
+                                        filename: "{{ __('safety_meeting.meeting_status_export') }}"
                                     }
                                 }
                             },
@@ -637,11 +646,10 @@
                                         chartContext.w.globals.labels[config.dataPointIndex];
 
                                     let statusMap = {
-                                        'Scheduled': 1,
-                                        'In Progress': 2,
-                                        'Over Due': 3,
-                                        'Completed': 4,
-
+                                        "{{ __('safety_meeting.status_scheduled') }}": 1,
+                                        "{{ __('safety_meeting.status_in_progress') }}": 2,
+                                        "{{ __('safety_meeting.status_overdue') }}": 3,
+                                        "{{ __('safety_meeting.status_completed') }}": 4,
                                     }
 
                                     let task_status = statusMap[selectedStatus];
@@ -668,7 +676,8 @@
                         labels: labels,
                         series: values,
                         legend: {
-                            position: 'bottom'
+                            position: 'bottom',
+                            inverseOrder: window.isRtl
                         },
                         colors: [
                             '#f39c12', // Scheduled  (Orange)
@@ -726,11 +735,13 @@
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     taskMonthchart = new ApexCharts(
                         document.querySelector("#task_month"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -738,15 +749,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Task_Monthwise",
-                                            headerCategory: "Month",
+                                            filename: "{{ __('safety_meeting.task_monthwise') }}",
+                                            headerCategory: "{{ __('safety_meeting.month') }}",
                                             headerValue: "{{ __('safety_meeting.task_count') }}"
                                         },
                                         svg: {
-                                            filename: "Task_Monthwise"
+                                            filename: "{{ __('safety_meeting.task_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Task_Monthwise"
+                                            filename: "{{ __('safety_meeting.task_monthwise') }}"
                                         }
                                     }
                                 },
@@ -754,11 +765,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -772,15 +782,16 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
                                 }
                             },
                             yaxis: {
+                                opposite: window.isRtl,
                                 min: 0,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
@@ -805,7 +816,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Task"
+                                    formatter: val => val + "{{ __('safety_meeting.task_label') }}"
                                 }
                             }
                         }
@@ -880,6 +891,7 @@
                         chart: {
                             type: 'pie',
                             height: 340,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -887,15 +899,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Task_Status",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('safety_meeting.task_status_export') }}",
+                                        headerCategory: "{{ __('common.status') }}",
+                                        headerValue: "{{ __('common.count') }}"
                                     },
                                     svg: {
-                                        filename: "Task_Status"
+                                        filename: "{{ __('safety_meeting.task_status_export') }}"
                                     },
                                     png: {
-                                        filename: "Task_Status"
+                                        filename: "{{ __('safety_meeting.task_status_export') }}"
                                     }
                                 }
                             },
@@ -906,14 +918,14 @@
                                         chartContext.w.globals.labels[config.dataPointIndex];
 
                                     let statusMap = {
-                                        'Pending': 1,
-                                        'Irrelevant': 2,
-                                        'Approved & Closed': 3,
-                                        'CA Pending': 4,
-                                        'Waiting For Approval': 5,
-                                        'Approved': 6,
-                                        'Rejected': 7,
-                                        'Overdue': 8,
+                                        "{{ __('common.pending') }}": 1,
+                                        "{{ __('common.irrelevant') }}": 2,
+                                        "{{ __('safety_meeting.approved_closed') }}": 3,
+                                        "{{ __('safety_meeting.ca_pending') }}": 4,
+                                        "{{ __('common.waiting_for_approval') }}": 5,
+                                        "{{ __('common.approved') }}": 6,
+                                        "{{ __('common.rejected') }}": 7,
+                                        "{{ __('safety_meeting.overdue') }}": 8,
                                     }
                                     let task_status = statusMap[selectedStatus];
 
@@ -939,7 +951,8 @@
                         labels: labels,
                         series: values,
                         legend: {
-                            position: 'bottom'
+                            position: 'bottom',
+                            inverseOrder: window.isRtl
                         },
                         colors: [
                             '#95a5a6', // Drafted (grey)
@@ -982,7 +995,7 @@
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
                         });
-                        $('#location_id').trigger('change.');
+                        $('#location_id').trigger('change');
                     },
                     error: function(xhr) {
                         alert('{{ __('safety_meeting.er_fet_loc') }}');
@@ -990,7 +1003,7 @@
                 });
             } else {
                 $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
-                $('#location_id').trigger('change.');
+                $('#location_id').trigger('change');
             }
         });
         $(document).on('change', '#location_id', function() {
@@ -1006,7 +1019,7 @@
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
                         });
-                        $('#unit_id').trigger('change.');
+                        $('#unit_id').trigger('change');
                     },
                     error: function(xhr) {
                         alert('{{ __('safety_meeting.er_fet_unit') }}');
@@ -1014,7 +1027,7 @@
                 });
             } else {
                 $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
-                $('#unit_id').trigger('change.');
+                $('#unit_id').trigger('change');
             }
         });
         $(document).on('change', '#unit_id', function() {

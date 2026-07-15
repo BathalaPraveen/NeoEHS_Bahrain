@@ -179,7 +179,7 @@
                                 value
                                 .name + '</option>');
                         });
-                        $('#cont_location').trigger('change.');
+                        $('#cont_location').trigger('change');
                     },
                     error: function(xhr) {
                         alert('{{ __('safety_meeting.er_fet_loc') }}');
@@ -187,7 +187,7 @@
                 });
             } else {
                 $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
-                $('#cont_location').trigger('change.');
+                $('#cont_location').trigger('change');
             }
         });
         $(document).on('change', '#cont_location', function() {
@@ -203,7 +203,7 @@
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
                         });
-                        $('#cont_unit').trigger('change.');
+                        $('#cont_unit').trigger('change');
                     },
                     error: function(xhr) {
                         alert('{{ __('safety_meeting.er_fet_unit') }}');
@@ -211,7 +211,7 @@
                 });
             } else {
                 $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
-                $('#cont_unit').trigger('change.');
+                $('#cont_unit').trigger('change');
             }
         });
         $(document).on('change', '#cont_unit', function() {
@@ -229,7 +229,7 @@
                                 value
                                 .name + '</option>');
                         });
-                        $('#cont_dept').trigger('change.');
+                        $('#cont_dept').trigger('change');
                     },
                     error: function(xhr) {
                         alert('{{ __('safety_meeting.er_fet_dep') }}');
@@ -237,7 +237,7 @@
                 });
             } else {
                 $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
-                $('#cont_dept').trigger('change.');
+                $('#cont_dept').trigger('change');
             }
 
         });
