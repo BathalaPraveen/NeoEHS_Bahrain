@@ -345,15 +345,19 @@ class Machinery_Schedule_Controller extends Controller
                 'tempDir' => public_path('pdf/temp/'),
                 'mode' => 'utf-8',
                 'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
+                'default_font' => 'dejavusans'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
+            // dd($header);
             $view = view('machinery_management.schedule.export_pdf', $data);
             $html = $view->render();
+            if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
             $filename = __('machinery.schedule') . ".pdf";
             $mpdf->Output($filename, 'D');
@@ -396,7 +400,7 @@ class Machinery_Schedule_Controller extends Controller
                 $i++;
             }
             $writer = SimpleExcelWriter::streamDownload(__('machinery.schedule') . '.xlsx')
-            ->addHeader($header)
+                ->addHeader($header)
                 ->addRows(
                     $exportData
                 );
@@ -840,8 +844,12 @@ class Machinery_Schedule_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('machinery_management.report.export_pdf', $data);
             $html = $view->render();
+            if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-$filename = __('machinery.schedule_report') . ".pdf";
+            $filename = __('machinery.schedule_report') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -881,7 +889,7 @@ $filename = __('machinery.schedule_report') . ".pdf";
                 $exportData[] = $export;
                 $i++;
             }
-$writer = SimpleExcelWriter::streamDownload(__('machinery.schedule_report') . '.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('machinery.schedule_report') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

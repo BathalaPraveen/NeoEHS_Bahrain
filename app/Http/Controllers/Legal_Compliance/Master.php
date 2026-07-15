@@ -160,6 +160,10 @@ class Master extends Controller
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $view = view('legal_compliance.master.export_pdf',$data);
             $html = $view->render();
+             if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
             $filename = __('legal.type_of_legal_compliance') . ".pdf";
             $mpdf->Output($filename, 'D');
