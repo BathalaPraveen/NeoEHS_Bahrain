@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Waste Management')
+@section('title', __('waste_management.waste_management_title'))
 @section('pageurl', admin_url('waste_management/disposal'))
 @section('content')
     <style>
@@ -29,8 +29,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Waste Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Disposal</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.waste_management_title') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.disposal') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -43,14 +43,14 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title"> Waste Management </h5>
+                                            <h5 class="card-title"> {{ __('waste_management.waste_management_title') }} </h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-filter dataId="" class="search" href=""
                                                 style="margin-right: 2px;"></x-button-filter>
                                             <x-button-add dataId="" class="add btn btn-primary"
                                                 href="{{ admin_url('waste_management/add_disposal') }}"
-                                                style="margin-left: 2px;">Add
+                                                style="margin-left: 2px;">{{ __('common.add') }}
                                             </x-button-add>
                                         </div>
                                     </div>
@@ -118,10 +118,10 @@
                                                         </div>
                                                         <div class="col-md-3 mb-3 form-input">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Category</label>
+                                                                <label class="form-label">{{ __('waste_management.category_col') }}</label>
                                                                 <select name="category" id="category"
                                                                     class="form-control select2" style="width: 100%">
-                                                                    <option value="">Select Category</option>
+                                                                    <option value="">{{ __('waste_management.select_category_opt') }}</option>
                                                                     @foreach ($categories as $category)
                                                                         <option value="{{ $category->was_main_cat_id }}">
                                                                             {{ $category->was_main_cat_name }}
@@ -132,19 +132,19 @@
                                                         </div>
                                                         <div class="col-md-3 mb-3 form-input">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Sub Category</label>
+                                                                <label class="form-label">{{ __('waste_management.waste_subcategory_col') }}</label>
                                                                 <select name="subcategory" id="subcategory"
                                                                     class="form-control select2" style="width: 100%">
-                                                                    <option value="">Select subcategory</option>
+                                                                    <option value="">{{ __('waste_management.select_subcategory_opt') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-3 mb-3 form-input">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label ">Type</label>
+                                                                <label class="form-label ">{{ __('waste_management.waste_type_title') }}</label>
                                                                 <select name="waste_type" id="waste_type"
                                                                     class="form-control select2" style="width: 100%">
-                                                                    <option value="">Select type</option>
+                                                                    <option value="">{{ __('waste_management.select_type_opt') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -165,12 +165,12 @@
                                                 <thead class="thead-primary">
                                                     <tr>
                                                         <th>{{ __('common.sno') }}</th>
-                                                        <th>Disposal Entry Id</th>
-                                                        <th>Category Name</th>
-                                                        <th>Sub Category Name</th>
-                                                        <th>Waste Type Name</th>
-                                                        <th>Quantity</th>
-                                                        <th>Disposed Date</th>
+                                                        <th>{{ __('waste_management.disposal_entry_id_col') }}</th>
+                                                        <th>{{ __('waste_management.category_name_col') }}</th>
+                                                        <th>{{ __('waste_management.sub_category_name_col') }}</th>
+                                                        <th>{{ __('waste_management.waste_type_name_col') }}</th>
+                                                        <th>{{ __('waste_management.quantity') }}</th>
+                                                        <th>{{ __('waste_management.disposed_date_col') }}</th>
                                                         <th>{{ __('common.action') }}</th>
                                                     </tr>
                                                 </thead>
@@ -182,7 +182,7 @@
                                         <div class="modal-dialog">
                                             <div class="modal-content">
                                                 <div class="modal-header bg-primary">
-                                                    <h5 class="modal-title">Dispose Waste</h5>
+                                                    <h5 class="modal-title">{{ __('waste_management.dispose_waste_modal') }}</h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                         aria-label="Close"></button>
                                                 </div>
@@ -204,12 +204,11 @@
                                                         <!-- Location Name -->
                                                         <div class="row mb-3">
                                                             <label for="company_name"
-                                                                class="col-sm-3 col-form-label">Company
-                                                                Name:</label>
+                                                                class="col-sm-3 col-form-label">{{ __('common.company_name') }}:</label>
                                                             <div class="col-sm-9">
                                                                 <input type="text" name="waste[company_name]"
                                                                     id="company_name" class="form-control"
-                                                                    placeholder="Company Name" readonly>
+                                                                    placeholder="{{ __('waste_management.company_name_ph') }}" readonly>
                                                             </div>
                                                             <input type="hidden" name="waste[company_id]"
                                                                 id="company_id">
@@ -217,35 +216,33 @@
                                                         <!-- Location -->
                                                         <div class="row mb-3">
                                                             <label for="location_name"
-                                                                class="col-sm-3 col-form-label">Location
-                                                                Name:</label>
+                                                                class="col-sm-3 col-form-label">{{ __('common.loc_name') }}:</label>
                                                             <div class="col-sm-9">
                                                                 <input type="text" name="waste[location_name]"
                                                                     id="location_name" class="form-control"
-                                                                    placeholder="Location Name" readonly>
+                                                                    placeholder="{{ __('waste_management.location_name_ph') }}" readonly>
                                                             </div>
                                                             <input type="hidden" name="waste[location_id]"
                                                                 id="location_id">
                                                         </div>
                                                         <!-- Unit -->
                                                         <div class="row mb-3">
-                                                            <label for="unit_name" class="col-sm-3 col-form-label">Unit
-                                                                Name:</label>
+                                                            <label for="unit_name" class="col-sm-3 col-form-label">{{ __('common.unit_name') }}:</label>
                                                             <div class="col-sm-9">
                                                                 <input type="text" name="waste[unit_name]"
                                                                     id="unit_name" class="form-control"
-                                                                    placeholder="Unit Name" readonly>
+                                                                    placeholder="{{ __('waste_management.unit_name_ph') }}" readonly>
                                                             </div>
                                                             <input type="hidden" name="waste[unit_id]" id="unit_id">
                                                         </div>
                                                         <!-- Department -->
                                                         <div class="row mb-3">
                                                             <label for="department"
-                                                                class="col-sm-3 col-form-label">Department:</label>
+                                                                class="col-sm-3 col-form-label">{{ __('common.dept') }}:</label>
                                                             <div class="col-sm-9">
                                                                 <input type="text" name="waste[department]"
                                                                     id="department" class="form-control"
-                                                                    placeholder="Department" readonly>
+                                                                    placeholder="{{ __('common.dept') }}" readonly>
                                                             </div>
                                                             <input type="hidden" name="waste[department_id]"
                                                                 id="department_id">
@@ -253,11 +250,11 @@
                                                         {{-- category --}}
                                                         <div class="row mb-3">
                                                             <label for="category"
-                                                                class="col-sm-3 col-form-label">Category:</label>
+                                                                class="col-sm-3 col-form-label">{{ __('waste_management.category_col') }}:</label>
                                                             <div class="col-sm-9">
                                                                 <input type="text" name="waste[category]"
                                                                     id="category_modal" class="form-control"
-                                                                    placeholder="Category" readonly>
+                                                                    placeholder="{{ __('waste_management.category_ph') }}" readonly>
                                                             </div>
                                                             <input type="hidden" name="waste[category_id]"
                                                                 id="category_id">
@@ -265,31 +262,29 @@
                                                         <!-- Subcategory -->
                                                         <div class="row mb-3">
                                                             <label for="subcategory"
-                                                                class="col-sm-3 col-form-label">Subcategory:</label>
+                                                                class="col-sm-3 col-form-label">{{ __('waste_management.waste_subcategory_col') }}:</label>
                                                             <div class="col-sm-9">
                                                                 <input type="text" name="waste[subcategory]"
                                                                     id="subcategory_modal" class="form-control"
-                                                                    placeholder="Subcategory" readonly>
+                                                                    placeholder="{{ __('waste_management.subcategory_ph') }}" readonly>
                                                             </div>
                                                             <input type="hidden" name="waste[subcategory_id]"
                                                                 id="subcategory_id">
                                                         </div>
                                                         <!-- Waste Type -->
                                                         <div class="row mb-3">
-                                                            <label for="waste_type" class="col-sm-3 col-form-label">Waste
-                                                                Type:</label>
+                                                            <label for="waste_type" class="col-sm-3 col-form-label">{{ __('waste_management.waste_type_title') }}:</label>
                                                             <div class="col-sm-9">
                                                                 <input type="text" name="waste[waste_type]"
                                                                     id="waste_type_modal" class="form-control"
-                                                                    placeholder="Waste Type" readonly>
+                                                                    placeholder="{{ __('waste_management.waste_type_ph') }}" readonly>
                                                             </div>
                                                             <input type="hidden" name="waste[waste_type_id]"
                                                                 id="waste_type_id">
                                                         </div>
                                                         <div class="form-group row mb-3">
                                                             <label for="total_quatity"
-                                                                class="col-sm-3 col-form-label">Total
-                                                                Quantity:</label>
+                                                                class="col-sm-3 col-form-label">{{ __('waste_management.total_quantity_label') }}</label>
                                                             <div class="col-sm-3">
                                                                 <input type="text" name="waste[total_quatity]"
                                                                     id="total_quatity" class="form-control"
@@ -305,8 +300,7 @@
                                                         </div>
                                                         <div class="form-group row mb-3">
                                                             <label for="quantity_to_dispose"
-                                                                class="col-sm-3 col-form-label">Quantity To
-                                                                Dispose :</label>
+                                                                class="col-sm-3 col-form-label">{{ __('waste_management.quantity_to_dispose_label') }}</label>
                                                             <div class="col-sm-3">
                                                                 <input type="number" name="waste[quantity_to_dispose]"
                                                                     id="quantity_to_dispose" class="form-control"min="1"
@@ -320,11 +314,11 @@
                                                         </div>
                                                         <div class="row mb-3">
                                                             <label for="vendor_name"
-                                                                class="col-sm-3 col-form-label">Vendor Name:</label>
+                                                                class="col-sm-3 col-form-label">{{ __('waste_management.vendor_name_colon') }}</label>
                                                             <div class="col-sm-9">
                                                                 <select name="waste[vendor_name]" id="waste[vendor_name]"
                                                                     class="form-control" style="width: 100%">
-                                                                    <option value="">Select Vendor</option>
+                                                                    <option value="">{{ __('waste_management.select_vendor') }}</option>
                                                                     @foreach ($vendor_name as $vendor_name)
                                                                         <option
                                                                             value="{{ $vendor_name->vendor_auto_id }}">
@@ -419,13 +413,13 @@
                 },
                 messages: {
                     "waste[quantity_to_dispose]": {
-                        required: "Quantity to dispose is required",
-                        number: "Please enter a valid number",
-                        min: "Quantity must be at least 1",
-                        max: "Quantity to dispose cannot be greater than total quantity"
+                        required: "{{ __('waste_management.quantity_to_dispose_required') }}",
+                        number: "{{ __('waste_management.valid_number_required') }}",
+                        min: "{{ __('waste_management.quantity_min_1') }}",
+                        max: "{{ __('waste_management.quantity_max_total') }}"
                     },
                     "waste[vendor_name]": {
-                        required: "Vendor Name is required"
+                        required: "{{ __('waste_management.vendor_name_required_msg') }}"
                     },
                 },
                 errorPlacement: function(error, element) {
@@ -452,7 +446,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -461,11 +455,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -477,7 +471,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -485,11 +479,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -502,7 +496,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -511,11 +505,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -530,7 +524,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#subcategory').empty().append('<option value="">Select</option>');
+                        $('#subcategory').empty().append('<option value="">{{ __('common.select') }}</option>');
                         $.each(data, function(key, value) {
                             $('#subcategory').append('<option value="' + value.id + '">' +
                                 value
@@ -539,11 +533,11 @@
                         $('#subcategory').trigger('subcategory.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching subcategory. Please try again.');
+                        alert('{{ __('waste_management.er_fet_subcategory') }}');
                     }
                 });
             } else {
-                $('#subcategory').empty().append('<option value="">Select Category</option>');
+                $('#subcategory').empty().append('<option value="">{{ __('waste_management.select_category_opt') }}</option>');
                 $('#subcategory').trigger('change.');
             }
         });
@@ -558,7 +552,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#waste_type').empty().append('<option value="">Select</option>');
+                        $('#waste_type').empty().append('<option value="">{{ __('common.select') }}</option>');
                         $.each(data, function(key, value) {
                             $('#waste_type').append('<option value="' + value.id + '">' +
                                 value
@@ -567,11 +561,11 @@
                         $('#waste_type').trigger('waste_type.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching waste_type. Please try again.');
+                        alert('{{ __('waste_management.er_fet_wastetype') }}');
                     }
                 });
             } else {
-                $('#waste_type').empty().append('<option value="">Select Category</option>');
+                $('#waste_type').empty().append('<option value="">{{ __('waste_management.select_category_opt') }}</option>');
                 $('#waste_type').trigger('change.');
             }
         });
@@ -593,7 +587,7 @@
                         }
                     },
                     error: function(xhr) {
-                        alert('Error fetching department name.');
+                        alert('{{ __('waste_management.er_fet_dept_name') }}');
                     }
                 });
             } else {
@@ -818,24 +812,24 @@
                 var id = $(this).data('id');
                 var login_id = $(this).data('login_id');
                 Swal.fire({
-                    title: "Are you sure",
-                    text: "You want to delete",
+                    title: "{{ __('common.are_you_sure') }}",
+                    text: "{{ __('waste_management.you_want_to_delete') }}",
                     icon: "warning",
                     showCancelButton: true,
                     confirmButtonClass: "btn-success",
                     cancelButtonClass: "btn-danger",
-                    confirmButtonText: "Yes",
-                    cancelButtonText: "No",
+                    confirmButtonText: "{{ __('common.yes') }}",
+                    cancelButtonText: "{{ __('common.no') }}",
                     closeOnConfirm: false,
                     closeOnCancel: true,
                 }).then((result) => {
                     if (result.isConfirmed) {
                         Swal.fire({
-                            title: "Success",
-                            text: "Legal Compliance has been deleted successfully",
+                            title: "{{ __('common.success') }}",
+                            text: "{{ __('waste_management.legal_compliance_deleted') }}",
                             icon: "success",
                             confirmButtonClass: "btn-primary",
-                            confirmButtonText: "OK",
+                            confirmButtonText: "{{ __('common.ok') }}",
                             closeOnConfirm: false,
                         }).then(() => {
                             $.ajax({

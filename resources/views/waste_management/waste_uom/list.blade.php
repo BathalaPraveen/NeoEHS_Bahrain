@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Waste UOM')
+@section('title', __('waste_management.waste_uom_title'))
 @section('pageurl', admin_url('waste_uom/list'))
 @section('content')
     <style>
@@ -22,8 +22,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">UOM</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.uom') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -36,7 +36,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Waste UOM List</h5>
+                                            <h5 class="card-title">{{ __('waste_management.waste_uom_list') }}</h5>
                                         </div>
                                          <div class="ms-auto">
                                             <button class=" add popupwindow btn custom-add-btn" data-bs-toggle="modal"
@@ -52,8 +52,8 @@
                                         <thead class="thead-primary">
                                             <tr>
                                                 <th>{{ __('common.sno') }}</th>
-                                                <th>Waste UOM Id</th>
-                                                <th>Waste UOM</th>
+                                                <th>{{ __('waste_management.waste_uom_id_col') }}</th>
+                                                <th>{{ __('waste_management.waste_uom_col') }}</th>
                                                 <th>{{ __('common.created_date') }}</th>
                                                 <th>{{ __('common.action') }}</th>
                                             </tr>
@@ -70,7 +70,7 @@
                 <div class="modal-dialog bg-transparent">
                     <div class="modal-content bg-white">
                         <div class="modal-header bg-primary">
-                            <h5 class="modal-title" id="addLabel">Add UOM</h5>
+                            <h5 class="modal-title" id="addLabel">{{ __('waste_management.add_uom_modal') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
@@ -78,9 +78,9 @@
                                 @csrf
                                 <div class="mb-3">
                                     <div class="form-group form-input mb-2">
-                                        <label class="form-label require">Waste UOM</label>
+                                        <label class="form-label require">{{ __('waste_management.waste_uom_col') }}</label>
                                         <input type="text" name="was_uom_name" id="was_uom_name" class="form-control"
-                                            placeholder="Enter Waste UOM">
+                                            placeholder="{{ __('waste_management.enter_waste_uom') }}">
                                     </div>
                                 </div>
                                 <div class="submit-button" style="text-align: center;">
@@ -97,7 +97,7 @@
                 <div class="modal-dialog">
                     <div class="modal-content bg-white">
                         <div class="modal-header btn-primary">
-                            <h5 class="modal-title" id="addLabel">Edit Waste UOM</h5>
+                            <h5 class="modal-title" id="addLabel">{{ __('waste_management.edit_waste_uom_modal') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
@@ -106,9 +106,9 @@
                                 <input type="hidden" name="was_uom_id" id="edit_id">
                                 <div class="mb-2">
                                     <div class="form-group form-input mb-2">
-                                        <label class="form-label require">Waste UOM</label>
+                                        <label class="form-label require">{{ __('waste_management.waste_uom_col') }}</label>
                                         <input type="text" name="was_uom_name" id="edit_was_uom_name"
-                                            class="form-control" placeholder="Enter Waste UOM">
+                                            class="form-control" placeholder="{{ __('waste_management.enter_waste_uom') }}">
                                     </div>
                                 </div>
                                 <div class="submit-button" style="text-align: center;">
@@ -267,10 +267,10 @@
                     },
                     messages: {
                         was_uom_name: {
-                            required: "UOM is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
+                            required: "{{ __('waste_management.uom_required') }}",
+                            minlength: "{{ __('common.validate_min_length') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
                         },
                     },
                     errorElement: 'span',
@@ -305,11 +305,11 @@
                         $("#edit_was_uom_name").val(response.data.was_uom_name);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.er_fet_data') }}");
                 }
             });
         });
