@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     // Page titles / breadcrumbs
     'safety_meeting' => 'பாதுகாப்பு கூட்டம்',
     'safety_meeting_list' => 'பாதுகாப்பு கூட்ட பட்டியல்',
@@ -13,13 +11,11 @@ return [
     'meeting_dashboard' => 'பாதுகாப்பு கூட்ட டாஷ்போர்டு',
     'meeting_details_pdf' => 'பாதுகாப்பு கூட்ட விவரங்கள் PDF',
     'meeting_pdf' => 'பாதுகாப்பு கூட்டம் PDF',
-
     // Basic details
     'meeting_id' => 'கூட்ட ஐடி',
     'reporter_name' => 'அறிக்கையிட்டவர் பெயர்',
     'reporter_designation' => 'அறிக்கையிட்டவரின் பதவி',
     'created_date_time' => 'உருவாக்கப்பட்ட தேதி மற்றும் நேரம்',
-
     // Section headers
     'operating_management_details' => 'செயல்பாட்டு மேலாண்மை விவரங்கள்',
     'meeting_details' => 'கூட்ட விவரங்கள்',
@@ -28,7 +24,6 @@ return [
     'event_details' => 'நிகழ்வு விவரங்கள்',
     'task_details_section' => 'பணி விவரங்கள்',
     'mom_section' => 'கூட்டக் குறிப்புகள் (MOM)',
-
     // Meeting form fields
     'meeting_title' => 'கூட்டத்தின் தலைப்பு',
     'meeting_title_placeholder' => 'கூட்டத்தின் தலைப்பை உள்ளிடவும்',
@@ -38,7 +33,6 @@ return [
     'employee' => 'பணியாளர்',
     'employee_list' => 'பணியாளர் பட்டியல்',
     'meeting_title_col' => 'கூட்டத் தலைப்பு',
-
     // Dashboard
     'meeting_calendar' => 'கூட்ட காலண்டர்',
     'meeting_based_on_months' => 'கூட்டம் - மாதங்களின் அடிப்படையில்',
@@ -52,7 +46,6 @@ return [
     'failed_to_load_data' => 'தரவை ஏற்ற முடியவில்லை',
     'no_data_found' => 'தரவு எதுவும் இல்லை',
     'select_status' => 'நிலையைத் தேர்ந்தெடுக்கவும்',
-
     // Attendance
     'attendance_status' => 'வருகை நிலை',
     'attendance_present' => 'வருகை',
@@ -61,7 +54,6 @@ return [
     'attendance_present_absent' => 'வருகை (வருகை / வரவில்லை)',
     'attendance_required' => 'வருகை பதிவு அவசியம்',
     'no_records_found' => 'பதிவுகள் எதுவும் இல்லை.',
-
     // Event
     'event_title' => 'நிகழ்வின் தலைப்பு',
     'image' => 'படம்',
@@ -75,12 +67,10 @@ return [
     'at_least_one_event' => 'குறைந்தது ஒரு நிகழ்வு அவசியம்.',
     'confirm_delete_event' => 'இந்த நிகழ்வை நீக்க விரும்புகிறீர்களா?',
     'unable_delete_event' => 'நிகழ்வை நீக்க முடியவில்லை.',
-
     // MOM
     'create_new_mom' => 'புதிய MOM உருவாக்கவும்',
     'mom_required' => 'MOM அவசியம்',
     'mom_length' => 'குறைந்தது 5 மற்றும் அதிகபட்சம் 600 எழுத்துகள் தேவை',
-
     // Task
     'title' => 'தலைப்பு',
     'task_details_label' => 'பணி விவரங்கள்',
@@ -98,14 +88,12 @@ return [
     'at_least_one_task' => 'குறைந்தது ஒரு பணி அவசியம்.',
     'confirm_delete_task' => 'இந்தப் பணி விவரத்தை நீக்க விரும்புகிறீர்களா?',
     'unable_delete_task' => 'பணியை நீக்க முடியவில்லை.',
-
     // Meeting status labels (list/pdf)
     'status_in_progress' => 'நடைபெற்று வருகிறது',
     'status_scheduled' => 'திட்டமிடப்பட்டது',
     'status_overdue' => 'காலாவதியானது',
     'status_completed' => 'முடிக்கப்பட்டது',
     'status_unknown' => 'தெரியவில்லை',
-
     // Validation messages
     'company_required' => 'நிறுவனம் அவசியம்',
     'unit_required' => 'யூனிட் அவசியம்',
@@ -123,7 +111,6 @@ return [
     'meeting_agenda_max' => 'அதிகபட்சம் 600 எழுத்துகள் அனுமதிக்கப்படும்',
     'greater_end_time' => 'முடிவுத் தேதி/நேரம் தொடக்கத் தேதி/நேரத்தை விட அதிகமாக இருக்க வேண்டும்',
     'done' => 'முடிந்தது',
-
     // Generic ajax error / confirm messages
     'er_fet_loc' => 'இடங்களைப் பெறுவதில் பிழை. மீண்டும் முயற்சிக்கவும்.',
     'er_fet_unit' => 'யூனிட்டைப் பெறுவதில் பிழை. மீண்டும் முயற்சிக்கவும்.',
@@ -134,7 +121,6 @@ return [
     'warning' => 'எச்சரிக்கை',
     'error' => 'பிழை',
     'server_error' => 'சேவையக பிழை ஏற்பட்டது.',
-
     // Task List / View (meeting_task module)
     'task_list' => 'பணி பட்டியல்',
     'view_task' => 'பணியைப் பார்க்கவும்',
@@ -176,11 +162,9 @@ return [
     'description_required' => 'விளக்கம் அவசியம்',
     'reason_required' => 'காரணம் அவசியம்',
     'task_max_255' => 'அதிகபட்சம் 255 எழுத்துகள் அனுமதிக்கப்படும்',
-
     // Controller: action button titles
     'reassign' => 'மீண்டும் ஒதுக்கு',
     'reassign_task' => 'மீண்டும் ஒதுக்கு',
-
     // Controller: meeting create/update notifications
     'meet_notf_cre_message' => 'புதிய பாதுகாப்பு கூட்டம் உருவாக்கப்பட்டுள்ளது',
     'meeting_created_by' => ':user :date அன்று ஒரு புதிய பாதுகாப்பு கூட்டத்தை உருவாக்கினார் மற்றும் அறிக்கையிடப்பட்ட தேதி & நேரம் :datetime',
@@ -191,14 +175,12 @@ return [
     'meet_del_suc' => 'பாதுகாப்பு கூட்டம் வெற்றிகரமாக நீக்கப்பட்டது',
     'attendance_updated_success' => 'வருகை வெற்றிகரமாக புதுப்பிக்கப்பட்டது!',
     'select_attendance' => 'வருகையைத் தேர்ந்தெடுக்கவும்',
-
     // Controller: meeting pdf / excel titles & filenames
     'meet_page_title' => 'பாதுகாப்பு கூட்டம்',
     'meet_pdf_tit' => 'பாதுகாப்பு கூட்டம்',
     'meet_act_pdf_file' => 'பாதுகாப்பு கூட்டம் .pdf',
     'meet_pdf_file' => 'பாதுகாப்பு கூட்டம்.pdf',
     'meet_excel_file_name' => 'பாதுகாப்பு கூட்டம்',
-
     // Controller: task create/assign notifications
     'task_ass_mess' => 'CA-வின் செயல்பாடு ஒதுக்கப்பட்டுள்ளது',
     'task_assigned_to' => ':user CA-வை :assignee க்கு ஒதுக்கினார் மற்றும் CA-வை முடிக்க வேண்டிய இலக்கு தேதி :date',
@@ -207,7 +189,6 @@ return [
     'task_pdf_filename' => 'பணி.pdf',
     'task_excel_filename' => 'பணி',
     'task_view_pdf_filename' => 'பாதுகாப்பு கூட்டப் பணி.pdf',
-
     // Controller: CA approval / rejection flow
     'ca_waiting_approval_message' => 'அனுமதி வழங்குபவரின் ஒப்புதலுக்காகக் காத்திருக்கிறது, விவரங்கள் பின்வருமாறு:',
     'ca_waiting_approval_notification' => ':user CA-வை :assignee க்கு ஒதுக்கினார் மற்றும் CA-வை முடிக்க வேண்டிய இலக்கு தேதி :date அனுமதி வழங்குபவரின் ஒப்புதலுக்காகக் காத்திருக்கிறது',
@@ -216,14 +197,12 @@ return [
     'ca_rejected_message' => 'CA நிராகரிக்கப்பட்டது. விவரங்கள் பின்வருமாறு:',
     'ca_closed_notification_suffix' => 'CA-வை மூடினார்',
     'ca_rejected_notification_suffix' => 'CA-வை நிராகரித்தார். விவரங்கள் பின்வருமாறு:',
-
     // Controller: overdue cron task
     'overdue_task_message' => 'பணி காலாவதியானது. இலக்கு தேதியைப் புதுப்பிக்கவும்.',
     'overdue_notification_message' => ':reporter அறிக்கையிட்ட காலாவதியான பணி :assignee க்கு ஒதுக்கப்பட்டிருந்தது. முந்தைய இலக்கு தேதி :date ஆக இருந்தது. தயவுசெய்து இலக்கு தேதியைப் புதுப்பித்து பணியாளரை மீண்டும் ஒதுக்கவும்.',
     'overdue_processed_success' => 'காலாவதியான பணிகள் வெற்றிகரமாக செயலாக்கப்பட்டன!',
     'overdue_processing_error' => 'ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.',
     'no_images_uploaded' => 'எந்தப் படமும் பதிவேற்றப்படவில்லை.',
-
     'month' => 'மாதம்',
     'status' => 'நிலை',
     'meeting_monthwise' => 'மாதவாரி கூட்டங்கள்',
@@ -233,7 +212,6 @@ return [
     'approved_closed' => 'ஒப்புதல் அளிக்கப்பட்டு மூடப்பட்டது',
     'ca_pending' => 'CA நிலுவையில்',
     'overdue' => 'காலாவதியானது',
-
     'overdue_task_email_subject' => 'பணி காலாவதியானது, விவரங்கள் பின்வருமாறு:',
     'ca_closed_email_subject' => 'கூட்டம் ஒப்புதல் அளிக்கப்பட்டு, சரிசெய்யும் நடவடிக்கை மூடப்பட்டுள்ளது. விவரங்கள் பின்வருமாறு:',
     'ca_rejected_email_subject' => 'கூட்டம் நிராகரிக்கப்பட்டுள்ளது. விவரங்கள் பின்வருமாறு:',

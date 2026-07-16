@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     // Page titles / breadcrumbs
     'safety_meeting' => 'اجتماع السلامة',
     'safety_meeting_list' => 'قائمة اجتماعات السلامة',
@@ -13,13 +11,11 @@ return [
     'meeting_dashboard' => 'لوحة تحكم اجتماعات السلامة',
     'meeting_details_pdf' => 'ملف PDF لتفاصيل اجتماع السلامة',
     'meeting_pdf' => 'ملف PDF لاجتماع السلامة',
-
     // Basic details
     'meeting_id' => 'معرف الاجتماع',
     'reporter_name' => 'اسم المُبلغ',
     'reporter_designation' => 'المسمى الوظيفي للمُبلغ',
     'created_date_time' => 'تاريخ ووقت الإنشاء',
-
     // Section headers
     'operating_management_details' => 'تفاصيل إدارة التشغيل',
     'meeting_details' => 'تفاصيل الاجتماع',
@@ -28,7 +24,6 @@ return [
     'event_details' => 'تفاصيل الحدث',
     'task_details_section' => 'تفاصيل المهمة',
     'mom_section' => 'محضر الاجتماع (MOM)',
-
     // Meeting form fields
     'meeting_title' => 'عنوان الاجتماع',
     'meeting_title_placeholder' => 'أدخل عنوان الاجتماع',
@@ -38,7 +33,6 @@ return [
     'employee' => 'الموظف',
     'employee_list' => 'قائمة الموظفين',
     'meeting_title_col' => 'عنوان الاجتماع',
-
     // Dashboard
     'meeting_calendar' => 'تقويم الاجتماعات',
     'meeting_based_on_months' => 'الاجتماعات - حسب الأشهر',
@@ -52,7 +46,6 @@ return [
     'failed_to_load_data' => 'فشل في تحميل البيانات',
     'no_data_found' => 'لا توجد بيانات',
     'select_status' => 'اختر الحالة',
-
     // Attendance
     'attendance_status' => 'حالة الحضور',
     'attendance_present' => 'حاضر',
@@ -61,7 +54,6 @@ return [
     'attendance_present_absent' => 'الحضور (حاضر / غائب)',
     'attendance_required' => 'الحضور مطلوب',
     'no_records_found' => 'لا توجد سجلات.',
-
     // Event
     'event_title' => 'عنوان الحدث',
     'image' => 'الصورة',
@@ -75,12 +67,10 @@ return [
     'at_least_one_event' => 'يجب إضافة حدث واحد على الأقل.',
     'confirm_delete_event' => 'هل تريد حذف هذا الحدث؟',
     'unable_delete_event' => 'تعذر حذف الحدث.',
-
     // MOM
     'create_new_mom' => 'إنشاء محضر اجتماع جديد',
     'mom_required' => 'محضر الاجتماع مطلوب',
     'mom_length' => 'يجب أن يتراوح بين 5 و600 حرف',
-
     // Task
     'title' => 'العنوان',
     'task_details_label' => 'تفاصيل المهمة',
@@ -98,19 +88,16 @@ return [
     'at_least_one_task' => 'يجب إضافة مهمة واحدة على الأقل.',
     'confirm_delete_task' => 'هل تريد حذف تفاصيل هذه المهمة؟',
     'unable_delete_task' => 'تعذر حذف المهمة.',
-
     // Meeting Status
     'status_in_progress' => 'قيد التنفيذ',
     'status_scheduled' => 'مجدول',
     'status_overdue' => 'متأخر',
     'status_completed' => 'مكتمل',
     'status_unknown' => 'غير معروف',
-
     // Dashboard Status
     'approved_closed' => 'تمت الموافقة والإغلاق',
     'ca_pending' => 'الإجراء التصحيحي قيد الانتظار',
     'overdue' => 'متأخر',
-
     // Email Subjects
     'overdue_task_email_subject' => 'المهمة متأخرة، التفاصيل كما يلي:',
     'ca_closed_email_subject' => 'تمت الموافقة على الاجتماع وإغلاق الإجراء التصحيحي، التفاصيل كما يلي:',
@@ -119,7 +106,6 @@ return [
     'approval_pending_email_subject' => 'الموافقة قيد الانتظار، التفاصيل كما يلي:',
     'meeting_created_email_subject' => 'تم إنشاء اجتماع جديد، التفاصيل كما يلي:',
     'meeting_updated_email_subject' => 'تم تحديث الاجتماع، التفاصيل كما يلي:',
-
     // Validation messages
     'company_required' => 'الشركة مطلوبة',
     'unit_required' => 'الوحدة مطلوبة',
@@ -137,7 +123,6 @@ return [
     'meeting_agenda_max' => 'الحد الأقصى 600 حرف',
     'greater_end_time' => 'يجب أن يكون تاريخ/وقت الانتهاء أكبر من تاريخ/وقت البدء',
     'done' => 'تم',
-
     // Ajax / Common
     'er_fet_loc' => 'حدث خطأ أثناء جلب المواقع. يرجى المحاولة مرة أخرى.',
     'er_fet_unit' => 'حدث خطأ أثناء جلب الوحدات. يرجى المحاولة مرة أخرى.',
@@ -148,7 +133,6 @@ return [
     'warning' => 'تحذير',
     'error' => 'خطأ',
     'server_error' => 'حدث خطأ في الخادم.',
-
     // Task List / View
     'task_list' => 'قائمة المهام',
     'view_task' => 'عرض المهمة',
@@ -190,11 +174,9 @@ return [
     'description_required' => 'الوصف مطلوب',
     'reason_required' => 'السبب مطلوب',
     'task_max_255' => 'الحد الأقصى 255 حرفًا',
-
     // Controller
     'reassign' => 'إعادة تعيين',
     'reassign_task' => 'إعادة تعيين المهمة',
-
     'meet_notf_cre_message' => 'تم إنشاء اجتماع سلامة جديد',
     'meeting_created_by' => 'قام :user بإنشاء اجتماع سلامة جديد بتاريخ :date ووقت الإبلاغ :datetime',
     'meet_notf_update_message' => 'تم تحديث اجتماع السلامة',
@@ -204,14 +186,12 @@ return [
     'meet_del_suc' => 'تم حذف اجتماع السلامة بنجاح',
     'attendance_updated_success' => 'تم تحديث الحضور بنجاح!',
     'select_attendance' => 'اختر الحضور',
-
     // PDF / Excel
     'meet_page_title' => 'اجتماع السلامة',
     'meet_pdf_tit' => 'اجتماع السلامة',
     'meet_act_pdf_file' => 'اجتماع السلامة.pdf',
     'meet_pdf_file' => 'اجتماع السلامة.pdf',
     'meet_excel_file_name' => 'اجتماع السلامة',
-
     // Task
     'task_ass_mess' => 'تم تعيين نشاط الإجراء التصحيحي',
     'task_assigned_to' => 'تم تعيين إجراء تصحيحي بواسطة :user إلى :assignee مع تاريخ مستهدف :date',
@@ -220,7 +200,6 @@ return [
     'task_pdf_filename' => 'المهمة.pdf',
     'task_excel_filename' => 'المهمة',
     'task_view_pdf_filename' => 'مهمة اجتماع السلامة.pdf',
-
     // CA
     'ca_waiting_approval_message' => 'بانتظار موافقة المسؤول، التفاصيل كما يلي:',
     'ca_waiting_approval_notification' => 'تم تعيين إجراء تصحيحي بواسطة :user إلى :assignee مع تاريخ مستهدف :date بانتظار الموافقة',
@@ -229,14 +208,12 @@ return [
     'ca_rejected_message' => 'تم رفض الإجراء التصحيحي، التفاصيل كما يلي:',
     'ca_closed_notification_suffix' => 'تم إغلاق الإجراء التصحيحي',
     'ca_rejected_notification_suffix' => 'تم رفض الإجراء التصحيحي. التفاصيل كما يلي:',
-
     // Overdue
     'overdue_task_message' => 'المهمة متأخرة. يرجى تحديث التاريخ المستهدف.',
     'overdue_notification_message' => 'تم تعيين مهمة متأخرة أبلغ عنها :reporter إلى :assignee. كان التاريخ المستهدف السابق :date. يرجى تحديث التاريخ المستهدف وإعادة تعيين الموظف.',
     'overdue_processed_success' => 'تمت معالجة المهام المتأخرة بنجاح!',
     'overdue_processing_error' => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
     'no_images_uploaded' => 'لم يتم رفع أي صور.',
-
     // Export
     'month' => 'الشهر',
     'status' => 'الحالة',

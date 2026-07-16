@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     // Page titles / breadcrumbs
     'safety_meeting' => 'Réunion de Sécurité',
     'safety_meeting_list' => 'Liste des Réunions de Sécurité',
@@ -13,13 +11,11 @@ return [
     'meeting_dashboard' => 'Tableau de Bord des Réunions de Sécurité',
     'meeting_details_pdf' => 'PDF des Détails de la Réunion de Sécurité',
     'meeting_pdf' => 'PDF de la Réunion de Sécurité',
-
     // Basic details
     'meeting_id' => 'ID de la Réunion',
     'reporter_name' => 'Nom du Rapporteur',
     'reporter_designation' => 'Poste du Rapporteur',
     'created_date_time' => 'Date et Heure de Création',
-
     // Section headers
     'operating_management_details' => 'Détails de la Gestion Opérationnelle',
     'meeting_details' => 'Détails de la Réunion',
@@ -28,7 +24,6 @@ return [
     'event_details' => 'Détails de l\'Événement',
     'task_details_section' => 'Détails de la Tâche',
     'mom_section' => 'Procès-Verbal de la Réunion (PV)',
-
     // Meeting form fields
     'meeting_title' => 'Titre de la Réunion',
     'meeting_title_placeholder' => 'Entrez le Titre de la Réunion',
@@ -38,7 +33,6 @@ return [
     'employee' => 'Employé',
     'employee_list' => 'Liste des Employés',
     'meeting_title_col' => 'Titre de la Réunion',
-
     // Dashboard
     'meeting_calendar' => 'Calendrier des Réunions',
     'meeting_based_on_months' => 'Réunions - Par Mois',
@@ -52,7 +46,6 @@ return [
     'failed_to_load_data' => 'Échec du chargement des données',
     'no_data_found' => 'Aucune Donnée Trouvée',
     'select_status' => 'Sélectionner le Statut',
-
     // Attendance
     'attendance_status' => 'Statut de Présence',
     'attendance_present' => 'Présent',
@@ -61,7 +54,6 @@ return [
     'attendance_present_absent' => 'Présence (Présent / Absent)',
     'attendance_required' => 'La présence est requise',
     'no_records_found' => 'Aucun enregistrement trouvé.',
-
     // Event
     'event_title' => 'Titre de l\'Événement',
     'image' => 'Image',
@@ -75,12 +67,10 @@ return [
     'at_least_one_event' => 'Au moins un Événement est requis.',
     'confirm_delete_event' => 'Voulez-vous vraiment supprimer cet Événement ?',
     'unable_delete_event' => 'Impossible de supprimer l\'Événement.',
-
     // MOM
     'create_new_mom' => 'Créer un Nouveau PV',
     'mom_required' => 'Le PV est requis',
     'mom_length' => 'Minimum 5 et maximum 600 caractères requis',
-
     // Task
     'title' => 'Titre',
     'task_details_label' => 'Détails de la Tâche',
@@ -98,14 +88,12 @@ return [
     'at_least_one_task' => 'Au moins une Tâche est requise.',
     'confirm_delete_task' => 'Voulez-vous vraiment supprimer ces Détails de Tâche ?',
     'unable_delete_task' => 'Impossible de supprimer la Tâche.',
-
     // Meeting status labels (list/pdf)
     'status_in_progress' => 'En Cours',
     'status_scheduled' => 'Planifié',
     'status_overdue' => 'En Retard',
     'status_completed' => 'Terminé',
     'status_unknown' => 'Inconnu',
-
     // Validation messages
     'company_required' => 'L\'entreprise est requise',
     'unit_required' => 'L\'unité est requise',
@@ -123,7 +111,6 @@ return [
     'meeting_agenda_max' => 'Maximum 600 caractères autorisés',
     'greater_end_time' => 'La date/heure de fin doit être supérieure à la date/heure de début',
     'done' => 'Terminé',
-
     // Generic ajax error / confirm messages
     'er_fet_loc' => 'Erreur lors de la récupération des emplacements. Veuillez réessayer.',
     'er_fet_unit' => 'Erreur lors de la récupération de l\'unité. Veuillez réessayer.',
@@ -134,7 +121,6 @@ return [
     'warning' => 'Avertissement',
     'error' => 'Erreur',
     'server_error' => 'Une erreur serveur est survenue.',
-
     // Task List / View (meeting_task module)
     'task_list' => 'Liste des Tâches',
     'view_task' => 'Voir la Tâche',
@@ -176,11 +162,9 @@ return [
     'description_required' => 'La description est requise',
     'reason_required' => 'La raison est requise',
     'task_max_255' => 'Maximum 255 caractères autorisés',
-
     // Controller: action button titles
     'reassign' => 'Réassigner',
     'reassign_task' => 'Réassigner',
-
     // Controller: meeting create/update notifications
     'meet_notf_cre_message' => 'Une nouvelle Réunion de Sécurité a été créée',
     'meeting_created_by' => ':user a créé une nouvelle Réunion de Sécurité le :date et Date & Heure du Rapport :datetime',
@@ -191,14 +175,12 @@ return [
     'meet_del_suc' => 'Réunion de Sécurité supprimée avec succès',
     'attendance_updated_success' => 'La présence a été mise à jour avec succès !',
     'select_attendance' => 'Sélectionner la Présence',
-
     // Controller: meeting pdf / excel titles & filenames
     'meet_page_title' => 'Réunion de Sécurité',
     'meet_pdf_tit' => 'Réunion de Sécurité',
     'meet_act_pdf_file' => 'Réunion de Sécurité .pdf',
     'meet_pdf_file' => 'Réunion de Sécurité.pdf',
     'meet_excel_file_name' => 'Réunion de Sécurité',
-
     // Controller: task create/assign notifications
     'task_ass_mess' => 'L\'activité de l\'AC a été assignée',
     'task_assigned_to' => ':user a assigné l\'AC à :assignee et la Date Cible pour compléter l\'AC :date',
@@ -207,7 +189,6 @@ return [
     'task_pdf_filename' => 'Tâche.pdf',
     'task_excel_filename' => 'Tâche',
     'task_view_pdf_filename' => 'Tâche de la Réunion de Sécurité.pdf',
-
     // Controller: CA approval / rejection flow
     'ca_waiting_approval_message' => 'En attente de l\'approbation de l\'approbateur, détails ci-après :',
     'ca_waiting_approval_notification' => ':user a assigné l\'AC à :assignee et la Date Cible pour compléter l\'AC :date En attente de l\'approbation de l\'approbateur',
@@ -216,14 +197,12 @@ return [
     'ca_rejected_message' => 'AC rejetée. Détails ci-après :',
     'ca_closed_notification_suffix' => 'a Clôturé l\'AC',
     'ca_rejected_notification_suffix' => 'a Rejeté l\'AC. Détails ci-après :',
-
     // Controller: overdue cron task
     'overdue_task_message' => 'La tâche est en retard. Veuillez mettre à jour la date cible.',
     'overdue_notification_message' => 'Une tâche en retard signalée par :reporter a été assignée à :assignee. La date cible précédente était :date. Veuillez mettre à jour la date cible et réassigner l\'employé.',
     'overdue_processed_success' => 'Les tâches en retard ont été traitées avec succès !',
     'overdue_processing_error' => 'Une erreur est survenue. Veuillez réessayer.',
     'no_images_uploaded' => 'Aucune image téléversée.',
-
     'month' => 'Mois',
     'status' => 'Statut',
     'meeting_monthwise' => 'Réunions par Mois',
@@ -233,7 +212,6 @@ return [
     'approved_closed' => 'Approuvé et Clôturé',
     'ca_pending' => 'AC en Attente',
     'overdue' => 'En Retard',
-
     'overdue_task_email_subject' => 'La tâche est en retard, détails ci-après :',
     'ca_closed_email_subject' => 'La réunion a été approuvée et l\'action corrective a été clôturée. Détails ci-après :',
     'ca_rejected_email_subject' => 'La réunion a été rejetée. Détails ci-après :',

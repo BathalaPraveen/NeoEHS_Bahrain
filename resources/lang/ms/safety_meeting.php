@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     // Page titles / breadcrumbs
     'safety_meeting' => 'Mesyuarat Keselamatan',
     'safety_meeting_list' => 'Senarai Mesyuarat Keselamatan',
@@ -13,13 +11,11 @@ return [
     'meeting_dashboard' => 'Papan Pemuka Mesyuarat Keselamatan',
     'meeting_details_pdf' => 'PDF Butiran Mesyuarat Keselamatan',
     'meeting_pdf' => 'PDF Mesyuarat Keselamatan',
-
     // Basic details
     'meeting_id' => 'ID Mesyuarat',
     'reporter_name' => 'Nama Pelapor',
     'reporter_designation' => 'Jawatan Pelapor',
     'created_date_time' => 'Tarikh dan Masa Dicipta',
-
     // Section headers
     'operating_management_details' => 'Butiran Pengurusan Operasi',
     'meeting_details' => 'Butiran Mesyuarat',
@@ -28,7 +24,6 @@ return [
     'event_details' => 'Butiran Acara',
     'task_details_section' => 'Butiran Tugasan',
     'mom_section' => 'Minit Mesyuarat (MOM)',
-
     // Meeting form fields
     'meeting_title' => 'Tajuk Mesyuarat',
     'meeting_title_placeholder' => 'Masukkan Tajuk Mesyuarat',
@@ -38,7 +33,6 @@ return [
     'employee' => 'Pekerja',
     'employee_list' => 'Senarai Pekerja',
     'meeting_title_col' => 'Tajuk Mesyuarat',
-
     // Dashboard
     'meeting_calendar' => 'Kalendar Mesyuarat',
     'meeting_based_on_months' => 'Mesyuarat - Mengikut Bulan',
@@ -52,7 +46,6 @@ return [
     'failed_to_load_data' => 'Gagal memuatkan data',
     'no_data_found' => 'Tiada Data Ditemui',
     'select_status' => 'Pilih Status',
-
     // Attendance
     'attendance_status' => 'Status Kehadiran',
     'attendance_present' => 'Hadir',
@@ -61,7 +54,6 @@ return [
     'attendance_present_absent' => 'Kehadiran (Hadir / Tidak Hadir)',
     'attendance_required' => 'Kehadiran diperlukan',
     'no_records_found' => 'Tiada rekod ditemui.',
-
     // Event
     'event_title' => 'Tajuk Acara',
     'image' => 'Imej',
@@ -75,12 +67,10 @@ return [
     'at_least_one_event' => 'Sekurang-kurangnya satu Acara diperlukan.',
     'confirm_delete_event' => 'Adakah anda pasti mahu memadam Acara ini?',
     'unable_delete_event' => 'Tidak dapat memadam Acara.',
-
     // MOM
     'create_new_mom' => 'Cipta MOM Baharu',
     'mom_required' => 'MOM diperlukan',
     'mom_length' => 'Minimum 5 dan maksimum 600 aksara diperlukan',
-
     // Task
     'title' => 'Tajuk',
     'task_details_label' => 'Butiran Tugasan',
@@ -98,14 +88,12 @@ return [
     'at_least_one_task' => 'Sekurang-kurangnya satu Tugasan diperlukan.',
     'confirm_delete_task' => 'Adakah anda pasti mahu memadam Butiran Tugasan ini?',
     'unable_delete_task' => 'Tidak dapat memadam Tugasan.',
-
     // Meeting status labels (list/pdf)
     'status_in_progress' => 'Dalam Proses',
     'status_scheduled' => 'Dijadualkan',
     'status_overdue' => 'Tertunggak',
     'status_completed' => 'Selesai',
     'status_unknown' => 'Tidak Diketahui',
-
     // Validation messages
     'company_required' => 'Syarikat diperlukan',
     'unit_required' => 'Unit diperlukan',
@@ -123,7 +111,6 @@ return [
     'meeting_agenda_max' => 'Maksimum 600 aksara dibenarkan',
     'greater_end_time' => 'Tarikh/Masa tamat mesti lebih besar daripada Tarikh/Masa mula',
     'done' => 'Selesai',
-
     // Generic ajax error / confirm messages
     'er_fet_loc' => 'Ralat semasa mendapatkan lokasi. Sila cuba lagi.',
     'er_fet_unit' => 'Ralat semasa mendapatkan unit. Sila cuba lagi.',
@@ -134,7 +121,6 @@ return [
     'warning' => 'Amaran',
     'error' => 'Ralat',
     'server_error' => 'Ralat pelayan berlaku.',
-
     // Task List / View (meeting_task module)
     'task_list' => 'Senarai Tugasan',
     'view_task' => 'Lihat Tugasan',
@@ -176,11 +162,9 @@ return [
     'description_required' => 'Keterangan diperlukan',
     'reason_required' => 'Sebab diperlukan',
     'task_max_255' => 'Maksimum 255 aksara dibenarkan',
-
     // Controller: action button titles
     'reassign' => 'Tugaskan Semula',
     'reassign_task' => 'Tugaskan Semula',
-
     // Controller: meeting create/update notifications
     'meet_notf_cre_message' => 'Mesyuarat Keselamatan baharu telah dicipta',
     'meeting_created_by' => ':user telah mencipta Mesyuarat Keselamatan baharu pada :date dan Tarikh & Masa Dilaporkan :datetime',
@@ -191,14 +175,12 @@ return [
     'meet_del_suc' => 'Mesyuarat Keselamatan berjaya dipadam',
     'attendance_updated_success' => 'Kehadiran telah berjaya dikemas kini!',
     'select_attendance' => 'Pilih Kehadiran',
-
     // Controller: meeting pdf / excel titles & filenames
     'meet_page_title' => 'Mesyuarat Keselamatan',
     'meet_pdf_tit' => 'Mesyuarat Keselamatan',
     'meet_act_pdf_file' => 'Mesyuarat Keselamatan .pdf',
     'meet_pdf_file' => 'Mesyuarat Keselamatan.pdf',
     'meet_excel_file_name' => 'Mesyuarat Keselamatan',
-
     // Controller: task create/assign notifications
     'task_ass_mess' => 'Aktiviti CA telah ditugaskan',
     'task_assigned_to' => ':user telah menugaskan CA kepada :assignee dan Tarikh Sasaran untuk menyelesaikan CA :date',
@@ -207,7 +189,6 @@ return [
     'task_pdf_filename' => 'Tugasan.pdf',
     'task_excel_filename' => 'Tugasan',
     'task_view_pdf_filename' => 'Tugasan Mesyuarat Keselamatan.pdf',
-
     // Controller: CA approval / rejection flow
     'ca_waiting_approval_message' => 'Menunggu Kelulusan Pelulus, butiran adalah seperti berikut:',
     'ca_waiting_approval_notification' => ':user telah menugaskan CA kepada :assignee dan Tarikh Sasaran untuk menyelesaikan CA :date Menunggu Kelulusan Pelulus',
@@ -216,14 +197,12 @@ return [
     'ca_rejected_message' => 'CA ditolak. Butiran adalah seperti berikut:',
     'ca_closed_notification_suffix' => 'telah Menutup CA',
     'ca_rejected_notification_suffix' => 'telah Menolak CA. Butiran adalah seperti berikut:',
-
     // Controller: overdue cron task
     'overdue_task_message' => 'Tugasan telah tertunggak. Sila kemas kini tarikh sasaran.',
     'overdue_notification_message' => 'Tugasan tertunggak yang dilaporkan oleh :reporter telah ditugaskan kepada :assignee. Tarikh sasaran sebelumnya ialah :date. Sila kemas kini tarikh sasaran dan tugaskan semula pekerja tersebut.',
     'overdue_processed_success' => 'Tugasan tertunggak telah berjaya diproses!',
     'overdue_processing_error' => 'Sesuatu telah berlaku. Sila cuba lagi.',
     'no_images_uploaded' => 'Tiada imej dimuat naik.',
-
     'month' => 'Bulan',
     'status' => 'Status',
     'meeting_monthwise' => 'Mesyuarat Mengikut Bulan',
@@ -233,7 +212,6 @@ return [
     'approved_closed' => 'Diluluskan & Ditutup',
     'ca_pending' => 'CA Belum Selesai',
     'overdue' => 'Tertunggak',
-
     'overdue_task_email_subject' => 'Tugasan telah tertunggak, butiran adalah seperti berikut:',
     'ca_closed_email_subject' => 'Mesyuarat telah diluluskan dan tindakan pembetulan telah ditutup. Butiran adalah seperti berikut:',
     'ca_rejected_email_subject' => 'Mesyuarat telah ditolak. Butiran adalah seperti berikut:',
