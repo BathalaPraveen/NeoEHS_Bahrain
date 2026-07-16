@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Safety Meeting PDF')
+@section('title', __('safety_meeting.meeting_pdf'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -101,28 +101,28 @@
         </table>
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Basic Details</td>
+                <td colspan="4" class="section-header">{{ __('common.basic_detail') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Meeting ID</td>
+                <td class="label-cell">{{ __('safety_meeting.meeting_id') }}</td>
                 <td class="value-cell">
                     {{ $MeetingData->meeting_unique_id }}
                 </td>
 
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('safety_meeting.reporter_name') }}</td>
                 <td class="value-cell">
                     {{ getUsername($MeetingData->reporter_id) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Reporter's Designation</td>
+                <td class="label-cell">{{ __('safety_meeting.reporter_designation') }}</td>
                 <td class="value-cell">
                     {{ getDesignationname($MeetingData->designation) }}
                 </td>
 
-                <td class="label-cell">Created Date and Time</td>
+                <td class="label-cell">{{ __('safety_meeting.created_date_time') }}</td>
                 <td class="value-cell">
                     {{ Displaydatetimeformat($MeetingData->created_date_time) }}
                 </td>
@@ -155,7 +155,7 @@
 
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Meeting Details</td>
+                <td colspan="4" class="section-header">{{ __('safety_meeting.meeting_details') }}</td>
             </tr>
 
             <tr>
@@ -164,7 +164,7 @@
                     {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $MeetingData->department_group))) }}
                 </td>
 
-                <td class="label-cell">Employee List</td>
+                <td class="label-cell">{{ __('safety_meeting.employee_list') }}</td>
                 <td class="value-cell">
                     {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $MeetingData->emplist))) }}
                 </td>
@@ -183,19 +183,19 @@
             </tr>
 
             <tr>
-                <td class="label-cell">Start Time</td>
+                <td class="label-cell">{{ __('safety_meeting.start_time') }}</td>
                 <td class="value-cell">
                     {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                 </td>
 
-                <td class="label-cell">End Time</td>
+                <td class="label-cell">{{ __('safety_meeting.end_time') }}</td>
                 <td class="value-cell">
                     {{ Displaytimeformat($MeetingData->meetingendtime) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Meeting Agenda</td>
+                <td class="label-cell">{{ __('safety_meeting.meeting_agenda') }}</td>
                 <td class="value-cell" colspan="3">
                     {!! $MeetingData->meeting_agenda !!}
                 </td>
@@ -204,35 +204,35 @@
 
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Task Details</td>
+                <td colspan="4" class="section-header">{{ __('safety_meeting.task_details_section') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Assigned By</td>
+                <td class="label-cell">{{ __('safety_meeting.assigned_by') }}</td>
                 <td class="value-cell">
                     {{ getUsername($taskData->task_reporter_id) }}
                 </td>
 
-                <td class="label-cell">Assign To</td>
+                <td class="label-cell">{{ __('safety_meeting.assign_to_label') }}</td>
                 <td class="value-cell">
                     {{ getUsername($taskData->assigned_to) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Target Date</td>
+                <td class="label-cell">{{ __('safety_meeting.target_date') }}</td>
                 <td class="value-cell">
                     {{ Displaydateformat($taskData->target_date) }}
                 </td>
 
-                <td class="label-cell">Title</td>
+                <td class="label-cell">{{ __('safety_meeting.title') }}</td>
                 <td class="value-cell">
                     {{ $taskData->task_title }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Task</td>
+                <td class="label-cell">{{ __('safety_meeting.task_label') }}</td>
                 <td class="value-cell" colspan="3">
                     {{ $taskData->task_description }}
                 </td>
@@ -242,16 +242,16 @@
         @if ($actiontaken_log_data->count() > 0)
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">Action Log Details</td>
+                    <td colspan="4" class="section-header">{{ __('safety_meeting.action_log_details') }}</td>
                 </tr>
             </table>
             <table class="info-table">
                 <thead>
                     <tr>
-                        <th class="text-center" style="width:10%;">S.No</th>
-                        <th style="width:40%;">Action Description</th>
-                        <th style="width:20%;">Date / Time</th>
-                        <th style="width:30%;">Attachments</th>
+                        <th class="text-center" style="width:10%;">{{ __('common.sno') }}</th>
+                        <th style="width:40%;">{{ __('safety_meeting.action_description') }}</th>
+                        <th style="width:20%;">{{ __('safety_meeting.date_time_slash') }}</th>
+                        <th style="width:30%;">{{ __('safety_meeting.attachments') }}</th>
                     </tr>
                 </thead>
 
@@ -287,13 +287,13 @@
                                             style="max-width:100px; max-height:100px;">
                                     @else
                                         <a href="{{ asset('/' . $firstFile->task_file_path) }}" target="_blank">
-                                            View Document
+                                            {{ __('safety_meeting.view_document') }}
                                         </a>
                                     @endif
                                 </td>
                             @else
                                 <td class="text-center text-muted">
-                                    No attachments
+                                    {{ __('safety_meeting.no_attachments') }}
                                 </td>
                             @endif
                         </tr>
@@ -310,7 +310,7 @@
                                             style="max-width:100px; max-height:100px;">
                                     @else
                                         <a href="{{ asset('/' . $file->task_file_path) }}" target="_blank">
-                                            View Document
+                                            {{ __('safety_meeting.view_document') }}
                                         </a>
                                     @endif
                                 </td>
@@ -322,7 +322,7 @@
         @endif
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Approval Log Details</td>
+                <td colspan="4" class="section-header">{{ __('safety_meeting.approval_log_details') }}</td>
             </tr>
         </table>
 
@@ -330,28 +330,28 @@
             <table class="info-table approval-block">
                 <tbody>
                     <tr>
-                        <td class="label-cell">Status</td>
+                        <td class="label-cell">{{ __('common.status') }}</td>
                         <td class="value-cell nowrap">
                             @if ($approval->approval_type_id == 1)
-                                <span style="color:#16a34a;font-weight:bold;">Approved</span>
+                                <span style="color:#16a34a;font-weight:bold;">{{ __('safety_meeting.approved') }}</span>
                             @else
-                                <span style="color:#dc2626;font-weight:bold;">Rejected</span>
+                                <span style="color:#dc2626;font-weight:bold;">{{ __('safety_meeting.rejected') }}</span>
                             @endif
                         </td>
 
-                        <td class="label-cell">Approved / Rejected Date & Time</td>
+                        <td class="label-cell">{{ __('safety_meeting.approved_rejected_date_time') }}</td>
                         <td class="value-cell nowrap">
                             {{ Displaydatetimeformat($approval->fk_uh_datetime) ?? '-' }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td class="label-cell">Approved / Rejected By</td>
+                        <td class="label-cell">{{ __('safety_meeting.approved_rejected_by') }}</td>
                         <td class="value-cell nowrap">
                             {{ getUsername($approval->fk_uh_login_id) ?? '-' }}
                         </td>
 
-                        <td class="label-cell">CA Completed By</td>
+                        <td class="label-cell">{{ __('safety_meeting.ca_completed_by') }}</td>
                         <td class="value-cell nowrap">
                             {{ getUsername($approval->fk_uh_login_id) ?? '-' }}
                         </td>
@@ -359,7 +359,7 @@
 
                     @if ($approval->approval_type_id == 2)
                         <tr>
-                            <td class="label-cell">Rejected Reason</td>
+                            <td class="label-cell">{{ __('safety_meeting.rejected_for_reason') }}</td>
                             <td class="value-cell" colspan="3">
                                 {{ $approval->fk_uh_app_desc }}
                             </td>
@@ -368,7 +368,7 @@
 
                     @if ($approval->approval_type_id == 1)
                         <tr>
-                            <td class="label-cell">Approved Reason</td>
+                            <td class="label-cell">{{ __('safety_meeting.approved_reason') }}</td>
                             <td class="value-cell" colspan="3">
                                 {{ $approval->fk_uh_app_desc }}
                             </td>

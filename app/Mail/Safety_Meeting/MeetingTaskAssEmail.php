@@ -33,7 +33,7 @@ class MeetingTaskAssEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Meeting Task has been created, details are as follows :',
+            subject: __('safety_meeting.task_created_email_subject'),
         );
     }
 

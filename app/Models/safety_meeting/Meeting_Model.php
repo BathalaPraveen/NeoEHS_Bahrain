@@ -721,23 +721,23 @@ class Meeting_Model extends Model
             ->count();
 
         return [
-            [
-                'status' => 'Scheduled',
-                'count'  => $scheduled
-            ],
-            [
-                'status' => 'In Progress',
-                'count'  => $inProgress
-            ],
-            [
-                'status' => 'Over Due',
-                'count'  => $overDue
-            ],
-            [
-                'status' => 'Completed',
-                'count'  => $completed
-            ]
-        ];
+                [
+                    'status' => __('safety_meeting.status_scheduled'),
+                    'count'  => $scheduled,
+                ],
+                [
+                    'status' => __('safety_meeting.status_in_progress'),
+                    'count'  => $inProgress,
+                ],
+                [
+                    'status' => __('safety_meeting.status_overdue'),
+                    'count'  => $overDue,
+                ],
+                [
+                    'status' => __('safety_meeting.status_completed'),
+                    'count'  => $completed,
+                ],
+            ];
     }
 
     protected static function booted()

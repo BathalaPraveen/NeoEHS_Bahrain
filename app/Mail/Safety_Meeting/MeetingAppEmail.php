@@ -31,9 +31,8 @@ class MeetingAppEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         $subject = ($this->details['status'] == 3)
-            ? 'Meeting has been "Approved" the CA "Closed", details are as follows :
-'
-            : 'Meeting has been "Rejected", details are as follows :';
+            ? __('safety_meeting.ca_closed_email_subject')
+            : __('safety_meeting.ca_rejected_email_subject');
 
         return new Envelope(subject: $subject);
     }

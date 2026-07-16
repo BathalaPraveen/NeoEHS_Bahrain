@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Safety Meeting Task Details PDF')
+@section('title', __('safety_meeting.meeting_task_details_pdf'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">

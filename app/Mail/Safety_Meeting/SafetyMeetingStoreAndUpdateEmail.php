@@ -31,9 +31,8 @@ class SafetyMeetingStoreAndUpdateEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         $subject = ($this->details['UpdateorCreate'] == 1)
-            ? 'New Meeting has been Updated, details are as follows :
-'
-            : 'Meeting has been Updated, details are as follows :';
+            ? __('safety_meeting.meeting_created_email_subject')
+            : __('safety_meeting.meeting_updated_email_subject');
 
         return new Envelope(subject: $subject);
     }

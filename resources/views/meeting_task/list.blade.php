@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Task List')
+@section('title', __('safety_meeting.task_list'))
 @section('pageurl', admin_url('meeting/task_list'))
 @section('content')
     <style>
@@ -74,8 +74,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Safety Meeting</li>
-                    <li class="breadcrumb-item active">Task List</li>
+                    <li class="breadcrumb-item">{{ __('safety_meeting.safety_meeting') }}</li>
+                    <li class="breadcrumb-item active">{{ __('safety_meeting.task_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -85,7 +85,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Task List</h5>
+                            <h5 class="card-title">{{ __('safety_meeting.task_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                             </div>
@@ -141,10 +141,10 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Responsible Person</label>
+                                                <label class="form-label">{{ __('safety_meeting.responsible_person') }}</label>
                                                 <select name="task_assigner_id" id="task_assigner_id"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Responsible Person</option>
+                                                    <option value="">{{ __('safety_meeting.select_responsible_person') }}</option>
                                                     @foreach ($employeeList as $employee)
                                                         <option value="{{ encryptId($employee->user_id) }}"
                                                             @if ($employee->emp_name == $employee->user_id) selected @endif>
@@ -170,10 +170,10 @@
                                         </div>
                                         <div class="col-md-3 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Status</label>
+                                                <label class="form-label">{{ __('common.status') }}</label>
                                                 <select name="statuslist" id="statuslist"
                                                     class="form-control select2 status_id" style="width: 100%">
-                                                    <option value="">Select Status</option>
+                                                    <option value="">{{ __('safety_meeting.select_status') }}</option>
                                                     @foreach ($ListSatus as $status)
                                                         <option value="{{ $status->status_id }}">
                                                             {{ strip_tags($status->status_text) }}
@@ -199,15 +199,15 @@
                                  <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Task ID</th>
-                                        <th>Meeting ID</th>
+                                        <th>{{ __('safety_meeting.task_id_col') }}</th>
+                                        <th>{{ __('safety_meeting.meeting_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Task Title</th>
-                                        <th>Assigned Person</th>
-                                        <th>Target Date</th>
+                                        <th>{{ __('safety_meeting.task_title_col') }}</th>
+                                        <th>{{ __('safety_meeting.assigned_person') }}</th>
+                                        <th>{{ __('safety_meeting.target_date') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -247,21 +247,21 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
                                 .name + '</option>');
                         });
-                        $('#cont_location').trigger('change.');
+                        $('#cont_location').trigger('change');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('safety_meeting.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
-                $('#cont_location').trigger('change.');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                $('#cont_location').trigger('change');
             }
         });
         $(document).on('change', '#cont_location', function() {
@@ -272,20 +272,20 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
                         });
-                        $('#cont_unit').trigger('change.');
+                        $('#cont_unit').trigger('change');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('safety_meeting.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
-                $('#cont_unit').trigger('change.');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                $('#cont_unit').trigger('change');
             }
         });
         $(document).on('change', '#cont_unit', function() {
@@ -297,21 +297,21 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
                                 .name + '</option>');
                         });
-                        $('#cont_dept').trigger('change.');
+                        $('#cont_dept').trigger('change');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('safety_meeting.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
-                $('#cont_dept').trigger('change.');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                $('#cont_dept').trigger('change');
             }
         });
         $(function() {

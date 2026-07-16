@@ -31,7 +31,7 @@ class CronTaskEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ('The task is overdue, details are as follows :'),
+            subject: __('safety_meeting.overdue_task_email_subject'),
         );
     }
 

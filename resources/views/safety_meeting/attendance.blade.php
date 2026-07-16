@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Mark Attendance')
+@section('title', __('safety_meeting.mark_attendance'))
 @section('pageurl', admin_url('meeting/list'))
 @push('style')
     <style>
@@ -57,10 +57,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety Meeting</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">Safety
-                                    Meeting List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Mark Attendance</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.mark_attendance') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -76,7 +75,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Mark Attendance</h5>
+                                            <h5 class="card-title">{{ __('safety_meeting.mark_attendance') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('meeting/list') }}"></x-button-back>
@@ -87,22 +86,20 @@
                                 <div class="col-12">
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Basic
-                                                Details</h5>
+                                            <h5>{{ __('common.basic_detail') }}</h5>
                                         </div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <table class="table" style="width: 100%; margin-bottom: 0;">
                                                     <tbody>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Meeting ID</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.meeting_id') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $MeetingData->meeting_unique_id }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                    Name</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.reporter_name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -110,15 +107,13 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                    Designation</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.reporter_designation') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getDesignationname($MeetingData->designation) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Created Date and
-                                                                    Time</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.created_date_time') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydatetimeformat($MeetingData->created_date_time) }}
@@ -160,8 +155,7 @@
                                     </div>
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Meeting
-                                                Details</h5>
+                                            <h5>{{ __('safety_meeting.meeting_details') }}</h5>
                                         </div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
@@ -174,7 +168,7 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $MeetingData->department_group))) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Employee List</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.employee_list') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -189,7 +183,7 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydateformat($MeetingData->sdate) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>End Date</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.end_date') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -197,13 +191,13 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Start Time</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.start_time') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>End Time</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.end_time') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -211,7 +205,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Meeting Agenda</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.meeting_agenda') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td colspan="4" style="width: 25%; text-align: left;">
@@ -229,7 +223,7 @@
                                         <div class="col-12">
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <h5>Attendance Details</b>
+                                                    <h5>{{ __('safety_meeting.attendance_details') }}</h5>
                                                 </div>
                                                 <div class="card-body">
                                                     <div class="row viewpage">
@@ -238,11 +232,10 @@
                                                                 class="table table-bordered text-center align-middle mb-0">
                                                                 <thead class="table-light">
                                                                     <tr>
-                                                                        <th class="text-center">S.No</th>
-                                                                        <th class="text-center">Employee Id</th>
-                                                                        <th class="text-center">Employee Name</th>
-                                                                        <th class="text-center">Attendance (Present /
-                                                                            Absent)</th>
+                                                                        <th class="text-center">{{ __('common.sno') }}</th>
+                                                                        <th class="text-center">{{ __('common.emp_id') }}</th>
+                                                                        <th class="text-center">{{ __('common.emp_name') }}</th>
+                                                                        <th class="text-center">{{ __('safety_meeting.attendance_present_absent') }}</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -285,9 +278,7 @@
                                                                         @endforeach
                                                                     @else
                                                                         <tr>
-                                                                            <td colspan="5" class="text-center">No
-                                                                                records
-                                                                                found.</td>
+                                                                            <td colspan="5" class="text-center">{{ __('safety_meeting.no_records_found') }}</td>
                                                                         </tr>
                                                                     @endif
                                                                 </tbody>
@@ -350,7 +341,7 @@
                     // Adjust based on your values
                     if (!selectedValue || selectedValue === '' || selectedValue === 'P') {
                         isValid = false;
-                        $("#attendance_error_" + index).text("Attendance is required");
+                        $("#attendance_error_" + index).text("{{ __('safety_meeting.attendance_required') }}");
                     }
 
                 });

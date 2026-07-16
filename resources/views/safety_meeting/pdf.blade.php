@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Safety Meeting PDF')
+@section('title', __('safety_meeting.meeting_pdf'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -96,35 +96,35 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    Safety Meeting
+                    {{ __('safety_meeting.safety_meeting') }}
                 </td>
             </tr>
         </table>
         {{-- Basic Details Section --}}
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Basic Details</td>
+                <td colspan="4" class="section-header">{{ __('common.basic_detail') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Meeting ID</td>
+                <td class="label-cell">{{ __('safety_meeting.meeting_id') }}</td>
                 <td class="value-cell">
                     {{ $MeetingData->meeting_unique_id }}
                 </td>
 
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('safety_meeting.reporter_name') }}</td>
                 <td class="value-cell">
                     {{ getUsername($MeetingData->reporter_id) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Reporter's Designation</td>
+                <td class="label-cell">{{ __('safety_meeting.reporter_designation') }}</td>
                 <td class="value-cell">
                     {{ getDesignationname($MeetingData->designation) }}
                 </td>
 
-                <td class="label-cell">Created Date and Time</td>
+                <td class="label-cell">{{ __('safety_meeting.created_date_time') }}</td>
                 <td class="value-cell">
                     {{ Displaydatetimeformat($MeetingData->created_date_time) }}
                 </td>
@@ -148,7 +148,7 @@
                     {{ getUnitname($MeetingData->plant_id) }}
                 </td>
 
-                <td class="label-cell">Department</td>
+                <td class="label-cell">{{ __('common.dept_name') }}</td>
                 <td class="value-cell">
                     {{ getDepartment($MeetingData->department) }}
                 </td>
@@ -158,7 +158,7 @@
 
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Meeting Details</td>
+                <td colspan="4" class="section-header">{{ __('safety_meeting.meeting_details') }}</td>
             </tr>
 
             <tr>
@@ -167,38 +167,38 @@
                     {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $MeetingData->department_group))) }}
                 </td>
 
-                <td class="label-cell">Employee List</td>
+                <td class="label-cell">{{ __('safety_meeting.employee_list') }}</td>
                 <td class="value-cell">
                     {{ implode(', ', array_map(fn($id) => getUsername($id), explode(',', $MeetingData->emplist))) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Start Date</td>
+                <td class="label-cell">{{ __('common.start_date') }}</td>
                 <td class="value-cell">
                     {{ Displaydateformat($MeetingData->sdate) }}
                 </td>
 
-                <td class="label-cell">End Date</td>
+                <td class="label-cell">{{ __('common.end_date') }}</td>
                 <td class="value-cell">
                     {{ Displaydateformat($MeetingData->edate) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Start Time</td>
+                <td class="label-cell">{{ __('safety_meeting.start_time') }}</td>
                 <td class="value-cell">
                     {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                 </td>
 
-                <td class="label-cell">End Time</td>
+                <td class="label-cell">{{ __('safety_meeting.end_time') }}</td>
                 <td class="value-cell">
                     {{ Displaytimeformat($MeetingData->meetingendtime) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Meeting Agenda</td>
+                <td class="label-cell">{{ __('safety_meeting.meeting_agenda') }}</td>
                 <td class="value-cell" colspan="3">
                     {!! $MeetingData->meeting_agenda !!}
                 </td>
@@ -206,16 +206,16 @@
         </table>
         <table class="info-table">
             <tr>
-                <td colspan="5" class="section-header">Attendance Details</td>
+                <td colspan="5" class="section-header">{{ __('safety_meeting.attendance_details') }}</td>
             </tr>
         </table>
         <table class="info-table acknowledge-table">
             <thead>
                 <tr>
-                    <th>S.No</th>
-                    <th>Employee ID</th>
-                    <th>Employee Name</th>
-                    <th>Attendance Status</th>
+                    <th>{{ __('common.sno') }}</th>
+                    <th>{{ __('common.emp_id') }}</th>
+                    <th>{{ __('common.emp_name') }}</th>
+                    <th>{{ __('safety_meeting.attendance_status') }}</th>
                 </tr>
             </thead>
 
@@ -225,9 +225,9 @@
                         @php
                             $attStatus = $data->attendance_status;
                             $attText = match ($attStatus) {
-                                'Y' => 'Present',
-                                'P' => 'Pending',
-                                'N' => 'Absent',
+                                'Y' => __('safety_meeting.attendance_present'),
+                                'P' => __('safety_meeting.attendance_pending'),
+                                'N' => __('safety_meeting.attendance_absent'),
                                 default => '-',
                             };
                             $attClass = match ($attStatus) {
@@ -253,7 +253,7 @@
                 @else
                     <tr>
                         <td colspan="5" class="text-center text-muted">
-                            No records found.
+                            {{ __('safety_meeting.no_records_found') }}
                         </td>
                     </tr>
                 @endif

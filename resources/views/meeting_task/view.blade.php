@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Task')
+@section('title', __('safety_meeting.view_task'))
 @section('pageurl', admin_url('meeting/task_list'))
 @push('style')
     <style>
@@ -56,9 +56,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety Meeting</li>
-                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('meeting/task_list') }}">Task List</a></li>
-                            <li class="breadcrumb-item" aria-current="page">View Task</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('meeting/task_list') }}">{{ __('safety_meeting.task_list') }}</a></li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_meeting.view_task') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -73,7 +73,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Task</h5>
+                                            <h5 class="card-title">{{ __('safety_meeting.view_task') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('meeting/task_list') }}"></x-button-back>
@@ -99,22 +99,20 @@
                                         <div class="col-12">
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <h5>Safety Meeting - Basic Details</h5>
+                                                    <h5>{{ __('safety_meeting.meeting_basic_details') }}</h5>
                                                 </div>
                                                 <div class="card-body p-0">
                                                     <div class="table-responsive table-bordered">
                                                         <table class="table " style="width: 100%; margin-bottom: 0;">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Meeting
-                                                                            ID</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.meeting_id') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $MeetingData->meeting_unique_id }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                            Name</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.reporter_name') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -122,15 +120,13 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                            Designation</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.reporter_designation') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getDesignationname($MeetingData->designation) }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Created
-                                                                            Date and Time</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.created_date_time') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaydatetimeformat($MeetingData->created_date_time) }}
@@ -172,7 +168,7 @@
                                             </div>
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <h5>Meeting Details</h5>
+                                                    <h5>{{ __('safety_meeting.meeting_details') }}</h5>
                                                 </div>
                                                 <div class="card-body p-0">
                                                     <div class="table-responsive table-bordered">
@@ -186,8 +182,7 @@
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $MeetingData->department_group))) }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Employee
-                                                                            List</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.employee_list') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -202,8 +197,7 @@
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaydateformat($MeetingData->sdate) }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>End
-                                                                            Date</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.end_date') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -212,14 +206,14 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>Start Time</b>
+                                                                        <b>{{ __('safety_meeting.start_time') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                                                                     </td>
                                                                     <td style="width: 20%; text-align: left;">
-                                                                        <b>End Time</b>
+                                                                        <b>{{ __('safety_meeting.end_time') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -227,8 +221,7 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Meeting
-                                                                            Agenda</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.meeting_agenda') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td colspan="4"
@@ -243,22 +236,20 @@
                                             </div>
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <h5>Task - Basic Details</h5>
+                                                    <h5>{{ __('safety_meeting.task_basic_details') }}</h5>
                                                 </div>
                                                 <div class="card-body p-0">
                                                     <div class="table-responsive table-bordered">
                                                         <table class="table" style="width: 100%; margin-bottom: 0;">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Assigned
-                                                                            By</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.assigned_by') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getUsername($taskData->task_reporter_id) }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Assign
-                                                                            To</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.assign_to_label') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -266,14 +257,13 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Target
-                                                                            Date</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.target_date') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaydateformat($taskData->target_date) }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b> Title</b>
+                                                                    <td style="width: 20%; text-align: left;"><b> {{ __('safety_meeting.title') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
@@ -281,8 +271,7 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Task
-                                                                            Description</b>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.task_description') }}</b>
                                                                     </td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 75%; text-align: left;"
@@ -298,7 +287,7 @@
                                             @if ($actiontaken_log_data->count() > 0)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Action Log Details</h5>
+                                                        <h5>{{ __('safety_meeting.action_log_details') }}</h5>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -306,15 +295,14 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th class="align-middle text-center"
-                                                                            style="border:1px solid #ccc">S.No</th>
+                                                                            style="border:1px solid #ccc">{{ __('common.sno') }}</th>
                                                                         <th class="align-middle text-center"
-                                                                            style="border:1px solid #ccc">Action
-                                                                            Description
+                                                                            style="border:1px solid #ccc">{{ __('safety_meeting.action_description') }}
                                                                         </th>
                                                                         <th class="align-middle text-center"
-                                                                            style="border:1px solid #ccc">Date</th>
+                                                                            style="border:1px solid #ccc">{{ __('common.date') }}</th>
                                                                         <th class="align-middle text-center"
-                                                                            style="border:1px solid #ccc">Attachments
+                                                                            style="border:1px solid #ccc">{{ __('safety_meeting.attachments') }}
                                                                         </th>
                                                                     </tr>
                                                                 </thead>
@@ -356,12 +344,12 @@
                                                                                     @else
                                                                                         <a href="{{ asset('/' . $firstFile->task_file_path) }}"
                                                                                             target="_blank">
-                                                                                            📄 View Document
+                                                                                            📄 {{ __('safety_meeting.view_document') }}
                                                                                         </a>
                                                                                     @endif
                                                                                 </td>
                                                                             @else
-                                                                                <td>No attachments</td>
+                                                                                <td>{{ __('safety_meeting.no_attachments') }}</td>
                                                                             @endif
                                                                         </tr>
 
@@ -383,7 +371,7 @@
                                                                                     @else
                                                                                         <a href="{{ asset($file->task_file_path) }}"
                                                                                             target="_blank">
-                                                                                            📄 View Document
+                                                                                            📄 {{ __('safety_meeting.view_document') }}
                                                                                         </a>
                                                                                     @endif
                                                                                 </td>
@@ -399,7 +387,7 @@
                                             @if ($approval_log_data->isNotEmpty())
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Approval Log Details</h5>
+                                                        <h5>{{ __('safety_meeting.approval_log_details') }}</h5>
                                                     </div>
                                                     @foreach ($approval_log_data as $approval)
                                                         <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
@@ -416,14 +404,14 @@
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 @if ($approval->approval_type_id == 1)
                                                                                     <span
-                                                                                        class="badge bg-success">Approved</span>
+                                                                                        class="badge bg-success">{{ __('safety_meeting.approved') }}</span>
                                                                                 @else
                                                                                     <span
-                                                                                        class="badge bg-danger">Rejected</span>
+                                                                                        class="badge bg-danger">{{ __('safety_meeting.rejected') }}</span>
                                                                                 @endif
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Approved/Rejected Date & Time</b>
+                                                                                <b>{{ __('safety_meeting.approved_rejected_date_time') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -437,7 +425,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Approved/Rejected By</b>
+                                                                                <b>{{ __('safety_meeting.approved_rejected_by') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -448,9 +436,7 @@
                                                                                     name="fk_insp_supervisor_des_id"
                                                                                     value="{{ $taskData->task_reporter_desg_id }}">
                                                                             </td>
-                                                                            <td style="width: 20%; text-align: left;"><b>CA
-                                                                                    Completed
-                                                                                    By</b></td>
+                                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.ca_completed_by') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -461,8 +447,7 @@
                                                                         @if ($approval->approval_type_id == 2)
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Rejected
-                                                                                        for Reason</b>
+                                                                                    <b>{{ __('safety_meeting.rejected_for_reason') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :
@@ -477,8 +462,7 @@
                                                                         @if ($approval->approval_type_id == 1)
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Approved
-                                                                                        Reason</b>
+                                                                                    <b>{{ __('safety_meeting.approved_reason') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :
@@ -502,7 +486,7 @@
                                                     (in_array((int) $user_type, $atarPermission['view_supadmin']) || $taskData->assigned_to == $employeeId))
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Action Taken</h5>
+                                                        <h5>{{ __('safety_meeting.action_taken') }}</h5>
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
@@ -522,8 +506,8 @@
                                                                 value="{{ Displaydatetimeformat(date: now()) }}" />
                                                             <div class="col-md-12">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Description</label>
-                                                                    <textarea id="assigner_desc" class="form-control" placeholder="Enter Description" name='assigner_desc'
+                                                                    <label class="form-label require">{{ __('safety_meeting.description') }}</label>
+                                                                    <textarea id="assigner_desc" class="form-control" placeholder="{{ __('safety_meeting.enter_description') }}" name='assigner_desc'
                                                                         rows="4" cols="4"></textarea>
                                                                     <span class="text-danger assigner_desc_error"
                                                                         style="font-size: 12px;"></span>
@@ -532,13 +516,12 @@
                                                             <div class="col-md-12 mt-2 float-end">
                                                                 <span
                                                                     class="btn btn-success float-end addMorcerti btn-add-small"><i
-                                                                        class="fa fa-plus-square"></i> Add
-                                                                    More</span>
+                                                                        class="fa fa-plus-square"></i> {{ __('safety_meeting.add_more') }}</span>
                                                             </div>
                                                             <div class="col-md-12 competency-details">
                                                                 <div class="row">
                                                                     <div class="col-md-4 mt-2">
-                                                                        <label class="mb-2">Upload</label>
+                                                                        <label class="mb-2">{{ __('safety_meeting.upload') }}</label>
                                                                         <div class="form-group form-input">
                                                                             <div class="fileinput fileinput-new"
                                                                                 data-provides="fileinput">
@@ -552,10 +535,9 @@
                                                                                     <span class="btn-file"
                                                                                         style="display: inline-block;">
                                                                                         <span
-                                                                                            class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                            attachment</span>
+                                                                                            class="btn btn-sm btn-primary fileinput-new">{{ __('safety_meeting.upload_attachment') }}</span>
                                                                                         <span
-                                                                                            class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                            class="btn btn-sm btn-warning fileinput-exists">{{ __('safety_meeting.change') }}</span>
                                                                                             <input type="file"
                                                                                                 name="useeafterfix[]"
                                                                                                 class="form-control other_competency_certi"
@@ -569,9 +551,7 @@
                                                                                                         image/jpg,
                                                                                                         image/png
                                                                                                     "><br>
-                                                                                    <p class="mini-txt">Accepts only PDF, DOC,
-                                                                                        DOCX, XLS, XLSX, JPG, JPEG, PNG files
-                                                                                    </p>
+                                                                                    <p class="mini-txt">{{ __('safety_meeting.accepts_file_types') }}</p>
                                                                                 </div>
                                                                             </div>
                                                                             <span class="error fileuploaderror"></span>
@@ -594,7 +574,7 @@
                                                     array_intersect($userRoleId, $atarPermission['view_supadmin'])) && $taskData->task_status == 5)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Approve Details</h5>
+                                                        <h5>{{ __('safety_meeting.approve_details') }}</h5>
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row mb-2">
@@ -614,7 +594,7 @@
                                                                 value="{{ $taskData->created_by }}">
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Name</label>
+                                                                    <label class="form-label">{{ __('safety_meeting.name') }}</label>
                                                                     <input type="text" readonly name="so_name"
                                                                         id='so_name' class="form-control"
                                                                         value="{{ getUsername($user_id) }}">
@@ -622,7 +602,7 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Designation</label>
+                                                                    <label class="form-label">{{ __('common.des_name') }}</label>
                                                                     <input type="text" readonly name="designation"
                                                                         id='designation' class="form-control"
                                                                         value="{{ getDesignationname($user->designation_id) }}">
@@ -630,15 +610,15 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Date and Time</label>
+                                                                    <label class="form-label">{{ __('common.date_time') }}</label>
                                                                     <input type="text" id="datetime" name="datetime"
                                                                         value="{{ Displaydatetimeformat($currentDateTime) }}"
                                                                         disabled class="form-control datepicker">
                                                                 </div>
                                                             </div>
                                                             <div class="col-md-12 mt-2">
-                                                                <label class="form-label require">Reason</label>
-                                                                <textarea name="reason" id="reason" class="form-control" rows="5" placeholder="Enter Reason"
+                                                                <label class="form-label require">{{ __('safety_meeting.reason') }}</label>
+                                                                <textarea name="reason" id="reason" class="form-control" rows="5" placeholder="{{ __('safety_meeting.enter_reason') }}"
                                                                     style="resize: none;"></textarea>
                                                             </div>
                                                         </div>
@@ -646,9 +626,9 @@
                                                         <div class="form-group mt-10" style="text-align: center;">
                                                             <div class="col-sm-offset-2 col-sm-12 submit-button">
                                                                 <input type="submit" class="btn btn-success submit-buttons"
-                                                                    name="approve" value="Approve" />
+                                                                    name="approve" value="{{ __('common.approve') }}" />
                                                                 <input type="submit" class="btn btn-danger submit-buttons"
-                                                                    name="reject" value="Reject" />
+                                                                    name="reject" value="{{ __('common.reject') }}" />
                                                             </div>
                                                         </div>
                                                     </div>
@@ -657,7 +637,7 @@
                                             @if (in_array((int) $user_type, $atarPermission['view_supadmin']) && $taskData->task_status == 8)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Task Details</h5>
+                                                        <h5>{{ __('safety_meeting.task_details_section') }}</h5>
                                                     </div>
                                                     <div>
                                                         <div class="row g-3 rounded m-2 my-1 p-2 pb-4" id="stock-section">
@@ -672,24 +652,23 @@
                                                                             <div class="col-md-3">
                                                                                 <div class="form-group form-input">
                                                                                     <label
-                                                                                        class="form-label require">Title</label>
+                                                                                        class="form-label require">{{ __('safety_meeting.title') }}</label>
                                                                                     <input type="text"
                                                                                         name="title[{{ $index + 1 }}]"
                                                                                         id="title"
                                                                                         class="form-control"
-                                                                                        placeholder="Enter Title"
+                                                                                        placeholder="{{ __('safety_meeting.enter_title') }}"
                                                                                         value="{{ $task->task_title }}">
                                                                                 </div>
                                                                             </div>
                                                                             <div class="col-md-3 mt">
                                                                                 <div class="form-group form-input">
-                                                                                    <label class="form-label require">Task
-                                                                                        Details</label>
+                                                                                    <label class="form-label require">{{ __('safety_meeting.task_details_label') }}</label>
                                                                                     <input type="text"
                                                                                         name="task_details[{{ $index + 1 }}]"
                                                                                         id="task_details"
                                                                                         class="form-control"
-                                                                                        placeholder="Enter Task Details"
+                                                                                        placeholder="{{ __('safety_meeting.enter_task_details') }}"
                                                                                         value="{{ $task->task_description }}">
                                                                                 </div>
                                                                             </div>
@@ -699,14 +678,12 @@
                                                                             <div class="col-md-3">
                                                                                 <div class="form-group form-input">
                                                                                     <label
-                                                                                        class="form-label require">Assigned
-                                                                                        To</label>
+                                                                                        class="form-label require">{{ __('safety_meeting.assigned_to') }}</label>
                                                                                     <select
                                                                                         name="assigned_to[{{ $index + 1 }}]"
                                                                                         class="form-control select2 assigned_to"
                                                                                         style="width: 100%">
-                                                                                        <option value="">Select
-                                                                                            Employee</option>
+                                                                                        <option value="">{{ __('common.select_emp') }}</option>
                                                                                         @foreach ($allemployee->whereIn('user_id', $teamMembers) as $value)
                                                                                             <option value="{{ $value->user_id }}" selected>
                                                                                                 {{ $value->emp_name }}
@@ -721,8 +698,7 @@
                                                                             <div class="col-md-3">
                                                                                 <div class="form-group form-input">
                                                                                     <label
-                                                                                        class="form-label require">Target
-                                                                                        Date</label>
+                                                                                        class="form-label require">{{ __('safety_meeting.target_date') }}</label>
                                                                                     <input type="date"
                                                                                         name="target_date[{{ $index + 1 }}]"
                                                                                         class="form-control target-date"
@@ -781,14 +757,14 @@
                 },
                 messages: {
                     assigner_desc: {
-                        required: "Description is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed"
+                        required: "{{ __('safety_meeting.description_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
+                        maxlength: "{{ __('safety_meeting.task_max_255') }}"
                     },
                     reason: {
-                        required: "Reason is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed"
+                        required: "{{ __('safety_meeting.reason_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
+                        maxlength: "{{ __('safety_meeting.task_max_255') }}"
                     },
 
                 },
@@ -830,8 +806,8 @@
                             </div>
                             <div style="margin-right: 5px;">
                                 <span class="btn-file" style="display: inline-block;">
-                                    <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                    <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                    <span class="btn btn-sm btn-primary fileinput-new">{{ __('safety_meeting.upload_attachment') }}</span>
+                                    <span class="btn btn-sm btn-warning fileinput-exists">{{ __('safety_meeting.change') }}</span>
                                     <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="
                                         application/pdf,
                                         application/msword,
@@ -842,9 +818,7 @@
                                         image/jpg,
                                         image/png
                                     "><br>
-                                    <p class="mini-txt">Accepts only PDF, DOC,
-                                        DOCX, XLS, XLSX, JPG, JPEG, PNG files
-                                    </p>
+                                    <p class="mini-txt">{{ __('safety_meeting.accepts_file_types') }}</p>
                                     <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                                 </span>
                             </div>
@@ -897,7 +871,7 @@
                 $(this).rules('add', {
                     required: true,
                     messages: {
-                        required: "Task title is required",
+                        required: "{{ __('safety_meeting.task_title_required') }}",
                     }
                 });
             });
@@ -906,7 +880,7 @@
                 $(this).rules('add', {
                     required: true,
                     messages: {
-                        required: "Task description is required",
+                        required: "{{ __('safety_meeting.task_desc_required') }}",
                     }
                 });
             });
@@ -915,7 +889,7 @@
                 $(this).rules('add', {
                     required: true,
                     messages: {
-                        required: "Please select an employee",
+                        required: "{{ __('safety_meeting.select_employee_required') }}",
                     }
                 });
             });
@@ -924,7 +898,7 @@
                 $(this).rules('add', {
                     required: true,
                     messages: {
-                        required: "Target date is required",
+                        required: "{{ __('safety_meeting.target_date_required') }}",
                     }
                 });
             });

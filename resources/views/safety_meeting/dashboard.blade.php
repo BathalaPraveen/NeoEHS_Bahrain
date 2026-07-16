@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Safety Meeting Dashboard')
+@section('title', __('safety_meeting.meeting_dashboard'))
 @section('pageurl', admin_url('meeting/dashboard'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">Safety Meeting</li>
-                            <li class="breadcrumb-item active" aria-current="page">Safety Meeting Dashboard</li>
+                            <li class="breadcrumb-item " aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.meeting_dashboard') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -64,7 +64,7 @@
             <div class="card mainCard border-top border-0 border-4 border-primary">
                 <div class="card-header">
                     <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                        <h5 class="card-title mb-0">Safety Meeting Dashboard</h5>
+                        <h5 class="card-title mb-0">{{ __('safety_meeting.meeting_dashboard') }}</h5>
                         <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                     </div>
                 </div>
@@ -74,10 +74,10 @@
                             <div class="col-md-12">
                                 <div class="row location-group-data">
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="company_id" class="form-label ">Company Name</label>
+                                        <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                         <select name="company_id" id="company_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Company Name</option>
+                                            <option value="">{{ __('common.select_comp') }}</option>
                                             @foreach ($companyList as $company)
                                                 <option value="{{ encryptId($company->id) }}">
                                                     {{ $company->company_name }}
@@ -86,24 +86,24 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="location_id" class="form-label ">Location Name </label>
+                                        <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                         <select name="location_id" id="location_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Location Name</option>
+                                            <option value="">{{ __('common.select_loc') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="unit_id" class="form-label ">Unit Name </label>
+                                        <label for="unit_id" class="form-label ">{{ __('common.unit_name') }}</label>
                                         <select name="unit_id" id="unit_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Unit Name</option>
+                                            <option value="">{{ __('common.select_unit') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="department_id" class="form-label ">Department Name </label>
+                                        <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                         <select name="department_id" id="department_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Department Name</option>
+                                            <option value="">{{ __('common.select_dept') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
@@ -123,7 +123,7 @@
 
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
-                                            Search
+                                            {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
@@ -151,7 +151,7 @@
                                                             {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('safety_meeting.closure_percentage') }} <span
                                                             class="text-success font-14" id="meeting_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -176,7 +176,7 @@
                                                             {{ isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('safety_meeting.closure_percentage') }} <span
                                                             class="text-success font-14" id="task_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -197,7 +197,7 @@
                 <div class="col-md-12 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Meeting Calendar</h5>
+                            <h5 class="card-title">{{ __('safety_meeting.meeting_calendar') }}</h5>
                         </div>
                         <div class="card-body" id="meetingCalendar"></div>
                     </div>
@@ -207,7 +207,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Meeting - Based on Months</h5>
+                            <h5 class="card-title">{{ __('safety_meeting.meeting_based_on_months') }}</h5>
                         </div>
                         <div class="card-body" id="meeting_month"></div>
                     </div>
@@ -215,7 +215,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Meeting - Based on Status</h5>
+                            <h5 class="card-title">{{ __('safety_meeting.meeting_based_on_status') }}</h5>
                         </div>
                         <div class="card-body" id="meeting_status"></div>
                     </div>
@@ -225,7 +225,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Task - Based on Months</h5>
+                            <h5 class="card-title">{{ __('safety_meeting.task_based_on_months') }}</h5>
                         </div>
                         <div class="card-body" id="task_month"></div>
                     </div>
@@ -233,7 +233,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Task - Based on Status</h5>
+                            <h5 class="card-title">{{ __('safety_meeting.task_based_on_status') }}</h5>
                         </div>
                         <div class="card-body" id="task_status"></div>
                     </div>
@@ -372,7 +372,7 @@
                     if (!events || events.length === 0) {
                         $('#meetingCalendar').html(`
                 <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                    No Data Found
+                    {{ __('safety_meeting.no_data_found') }}
                 </div>
             `);
                         return;
@@ -381,11 +381,17 @@
                     meetingCalendar = new FullCalendar.Calendar(
                         document.getElementById('meetingCalendar'), {
                             initialView: 'dayGridMonth',
+                            direction: getCalendarDirection(),
+                            locale: getCalendarLocale(),
                             height: 'auto',          // 👈 KEY
                             expandRows: true,        // fill available space
                             contentHeight: 'auto',   // no internal scroll
-                            aspectRatio: 1.8,        // optional: controls height/width ratio
-                            headerToolbar: {
+                            aspectRatio: 1.8,
+                            headerToolbar: window.isRtl ? {
+                                left: '',
+                                center: 'title',
+                                right: 'prev,next today'
+                            } : {
                                 left: 'prev,next today',
                                 center: 'title',
                                 right: ''
@@ -417,7 +423,7 @@
                 error: function(xhr) {
                     console.error("Calendar error:", xhr.responseText);
                     $('#meetingCalendar').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('safety_meeting.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -452,16 +458,18 @@
                     ) {
                         $('#meeting_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('safety_meeting.no_data_found') }}
                             </div>
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     meetingMonthchart = new ApexCharts(
                         document.querySelector("#meeting_month"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -469,15 +477,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Meeting_Monthwise",
-                                            headerCategory: "Month",
-                                            headerValue: "Meeting Count"
+                                            filename: "{{ __('safety_meeting.meeting_monthwise') }}",
+                                            headerCategory: "{{ __('common.month') }}",
+                                            headerValue: "{{ __('safety_meeting.meeting_count') }}"
                                         },
                                         svg: {
-                                            filename: "Meeting_Monthwise"
+                                            filename: "{{ __('safety_meeting.meeting_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Meeting_Monthwise"
+                                            filename: "{{ __('safety_meeting.meeting_monthwise') }}"
                                         }
                                     }
                                 },
@@ -485,11 +493,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -503,9 +510,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -513,6 +520,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -536,7 +544,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Meeting"
+                                    formatter: val => val + "{{ __('safety_meeting.meeting_word') }}"
                                 }
                             }
                         }
@@ -547,7 +555,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#meeting_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('safety_meeting.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -583,7 +591,7 @@
 
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#meeting_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_meeting.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -594,7 +602,7 @@
 
                     if (total === 0) {
                         $('#meeting_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_meeting.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -611,6 +619,7 @@
                         chart: {
                             type: 'pie',
                             height: 340,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -618,15 +627,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Meeting_Status",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('safety_meeting.meeting_status_export') }}",
+                                        headerCategory: "{{ __('common.status') }}",
+                                        headerValue: "{{ __('common.count') }}"
                                     },
                                     svg: {
-                                        filename: "Meeting_Status"
+                                        filename: "{{ __('safety_meeting.meeting_status_export') }}"
                                     },
                                     png: {
-                                        filename: "Meeting_Status"
+                                        filename: "{{ __('safety_meeting.meeting_status_export') }}"
                                     }
                                 }
                             },
@@ -637,11 +646,10 @@
                                         chartContext.w.globals.labels[config.dataPointIndex];
 
                                     let statusMap = {
-                                        'Scheduled': 1,
-                                        'In Progress': 2,
-                                        'Over Due': 3,
-                                        'Completed': 4,
-
+                                        "{{ __('safety_meeting.status_scheduled') }}": 1,
+                                        "{{ __('safety_meeting.status_in_progress') }}": 2,
+                                        "{{ __('safety_meeting.status_overdue') }}": 3,
+                                        "{{ __('safety_meeting.status_completed') }}": 4,
                                     }
 
                                     let task_status = statusMap[selectedStatus];
@@ -668,7 +676,8 @@
                         labels: labels,
                         series: values,
                         legend: {
-                            position: 'bottom'
+                            position: 'bottom',
+                            inverseOrder: window.isRtl
                         },
                         colors: [
                             '#f39c12', // Scheduled  (Orange)
@@ -686,7 +695,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#meeting_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('safety_meeting.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -721,16 +730,18 @@
                     ) {
                         $('#task_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('safety_meeting.no_data_found') }}
                             </div>
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     taskMonthchart = new ApexCharts(
                         document.querySelector("#task_month"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -738,15 +749,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Task_Monthwise",
-                                            headerCategory: "Month",
-                                            headerValue: "Task Count"
+                                            filename: "{{ __('safety_meeting.task_monthwise') }}",
+                                            headerCategory: "{{ __('safety_meeting.month') }}",
+                                            headerValue: "{{ __('safety_meeting.task_count') }}"
                                         },
                                         svg: {
-                                            filename: "Task_Monthwise"
+                                            filename: "{{ __('safety_meeting.task_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Task_Monthwise"
+                                            filename: "{{ __('safety_meeting.task_monthwise') }}"
                                         }
                                     }
                                 },
@@ -754,11 +765,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -772,15 +782,16 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
                                 }
                             },
                             yaxis: {
+                                opposite: window.isRtl,
                                 min: 0,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
@@ -805,7 +816,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Task"
+                                    formatter: val => val + "{{ __('safety_meeting.task_label') }}"
                                 }
                             }
                         }
@@ -816,7 +827,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#task_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('safety_meeting.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -852,7 +863,7 @@
 
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#task_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_meeting.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -863,7 +874,7 @@
 
                     if (total === 0) {
                         $('#task_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('safety_meeting.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -880,6 +891,7 @@
                         chart: {
                             type: 'pie',
                             height: 340,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -887,15 +899,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Task_Status",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('safety_meeting.task_status_export') }}",
+                                        headerCategory: "{{ __('common.status') }}",
+                                        headerValue: "{{ __('common.count') }}"
                                     },
                                     svg: {
-                                        filename: "Task_Status"
+                                        filename: "{{ __('safety_meeting.task_status_export') }}"
                                     },
                                     png: {
-                                        filename: "Task_Status"
+                                        filename: "{{ __('safety_meeting.task_status_export') }}"
                                     }
                                 }
                             },
@@ -906,14 +918,14 @@
                                         chartContext.w.globals.labels[config.dataPointIndex];
 
                                     let statusMap = {
-                                        'Pending': 1,
-                                        'Irrelevant': 2,
-                                        'Approved & Closed': 3,
-                                        'CA Pending': 4,
-                                        'Waiting For Approval': 5,
-                                        'Approved': 6,
-                                        'Rejected': 7,
-                                        'Overdue': 8,
+                                        "{{ __('common.pending') }}": 1,
+                                        "{{ __('common.irrelevant') }}": 2,
+                                        "{{ __('safety_meeting.approved_closed') }}": 3,
+                                        "{{ __('safety_meeting.ca_pending') }}": 4,
+                                        "{{ __('common.waiting_for_approval') }}": 5,
+                                        "{{ __('common.approved') }}": 6,
+                                        "{{ __('common.rejected') }}": 7,
+                                        "{{ __('safety_meeting.overdue') }}": 8,
                                     }
                                     let task_status = statusMap[selectedStatus];
 
@@ -939,7 +951,8 @@
                         labels: labels,
                         series: values,
                         legend: {
-                            position: 'bottom'
+                            position: 'bottom',
+                            inverseOrder: window.isRtl
                         },
                         colors: [
                             '#95a5a6', // Drafted (grey)
@@ -963,7 +976,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#task_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('safety_meeting.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -977,20 +990,20 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
                         });
-                        $('#location_id').trigger('change.');
+                        $('#location_id').trigger('change');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('safety_meeting.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
-                $('#location_id').trigger('change.');
+                $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                $('#location_id').trigger('change');
             }
         });
         $(document).on('change', '#location_id', function() {
@@ -1001,20 +1014,20 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
                         });
-                        $('#unit_id').trigger('change.');
+                        $('#unit_id').trigger('change');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('safety_meeting.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
-                $('#unit_id').trigger('change.');
+                $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                $('#unit_id').trigger('change');
             }
         });
         $(document).on('change', '#unit_id', function() {
@@ -1026,7 +1039,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#department_id').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(index, department) {
                             $('#department_id').append(
                                 '<option value="' + department.id + '">' + department.name +
@@ -1037,11 +1050,11 @@
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('safety_meeting.er_fet_dep') }}');
                     },
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#department_id').trigger('change');
             }
         });

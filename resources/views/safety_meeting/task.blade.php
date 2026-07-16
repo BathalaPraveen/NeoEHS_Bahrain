@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assign Task')
+@section('title', __('safety_meeting.assign_task'))
 @section('pageurl', admin_url('meeting/list'))
 @push('style')
     <style>
@@ -57,9 +57,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety Meeting</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">Safety Meeting List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Assign Task</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.assign_task') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -75,7 +75,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Assign Task</h5>
+                                            <h5 class="card-title">{{ __('safety_meeting.assign_task') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('meeting/list') }}"></x-button-back>
@@ -86,22 +86,20 @@
                                 <div class="col-12">
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Basic
-                                                    Details</h5>
+                                            <h5>{{ __('common.basic_detail') }}</h5>
                                         </div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <table class="table" style="width: 100%; margin-bottom: 0;">
                                                     <tbody>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Meeting ID</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.meeting_id') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $MeetingData->meeting_unique_id }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                    Name</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.reporter_name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -109,15 +107,13 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                    Designation</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.reporter_designation') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getDesignationname($MeetingData->designation) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Created Date
-                                                                    and Time</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.created_date_time') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydatetimeformat($MeetingData->created_date_time) }}
@@ -163,8 +159,7 @@
                                     </div>
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>Meeting
-                                                Details</h5>
+                                            <h5>{{ __('safety_meeting.meeting_details') }}</h5>
                                         </div>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
@@ -178,8 +173,7 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $MeetingData->department_group))) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Employee
-                                                                    List</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.employee_list') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -194,7 +188,7 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydateformat($MeetingData->sdate) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>End Date</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.end_date') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -203,14 +197,14 @@
                                                         </tr>
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Start Time</b>
+                                                                <b>{{ __('safety_meeting.start_time') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaytimeformat($MeetingData->meetingstarttime) }}
                                                             </td>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>End Time</b>
+                                                                <b>{{ __('safety_meeting.end_time') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -218,8 +212,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>Meeting
-                                                                    Agenda</b>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.meeting_agenda') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td colspan="4" style="width: 25%; text-align: left;">
@@ -244,10 +237,10 @@
                                         <div class="col-12">
                                             <div class="card p-3">
                                                 <div class="container-bg p-9 d-flex justify-content-between align-items-center">
-                                                <h5 class="mb-0">Event Details</h5>
+                                                <h5 class="mb-0">{{ __('safety_meeting.event_details') }}</h5>
                                                     <span class="btn btn-xs btn-success float-end addMorcerti"
                                                         id="">
-                                                        <i class="fa fa-plus-square"></i> Add More
+                                                        <i class="fa fa-plus-square"></i> {{ __('safety_meeting.add_more') }}
                                                     </span>
                                                 </div>
                                                 <div class="card-body">
@@ -257,13 +250,13 @@
                                                             <div class="row fw-bold text-dark border-bottom pb-2"
                                                                 style="background-color: #f8f9fa;">
                                                                 <div class="col-md-7">
-                                                                    Event Title <span class="text-danger">*</span>
+                                                                    {{ __('safety_meeting.event_title') }} <span class="text-danger">*</span>
                                                                 </div>
                                                                 <div class="col-md-4">
-                                                                    Image <span class="text-danger">*</span>
+                                                                    {{ __('safety_meeting.image') }} <span class="text-danger">*</span>
                                                                 </div>
                                                                 <div class="col-md-1">
-                                                                    Action
+                                                                    {{ __('safety_meeting.action') }}
                                                                 </div>
                                                             </div>
                                                             @if (!empty($eventData) && count($eventData) > 0)
@@ -277,7 +270,7 @@
                                                                             <input type="text"
                                                                                 name="event[{{ $key + 1 }}]"
                                                                                 class="form-control"
-                                                                                placeholder="Enter the Event Title"
+                                                                                placeholder="{{ __('safety_meeting.enter_event_title') }}"
                                                                                 value="{{ $event->event_title }}">
                                                                         </div>
                                                                         <div class="col-md-4">
@@ -291,10 +284,9 @@
                                                                                     </div>
                                                                                     <span class="btn-file d-block">
                                                                                         <span
-                                                                                            class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                            attachment</span>
+                                                                                            class="btn btn-sm btn-primary fileinput-new">{{ __('safety_meeting.upload_attachment') }}</span>
                                                                                         <span
-                                                                                            class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                            class="btn btn-sm btn-warning fileinput-exists">{{ __('safety_meeting.change') }}</span>
                                                                                         <input type="file"
                                                                                             name="useeafterfix[{{ $key + 1 }}]"
                                                                                             class="form-control"
@@ -326,7 +318,7 @@
                                                                     <div class="col-md-7">
                                                                         <input type="text" name="event[1]"
                                                                             class="form-control"
-                                                                            placeholder="Enter the Event Title">
+                                                                            placeholder="{{ __('safety_meeting.enter_event_title') }}">
                                                                     </div>
 
                                                                     <div class="col-md-4">
@@ -340,10 +332,9 @@
                                                                                 </div>
                                                                                 <span class="btn-file d-block">
                                                                                     <span
-                                                                                        class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                        attachment</span>
+                                                                                        class="btn btn-sm btn-primary fileinput-new">{{ __('safety_meeting.upload_attachment') }}</span>
                                                                                     <span
-                                                                                        class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                        class="btn btn-sm btn-warning fileinput-exists">{{ __('safety_meeting.change') }}</span>
                                                                                     <input type="file"
                                                                                         name="useeafterfix[1]"
                                                                                         class="form-control"
@@ -369,13 +360,13 @@
                                             </div>
                                             <div class="card p-3">
                                                 <div class="container-bg p-9 d-flex justify-content-between align-items-center">
-                                                <h5 class="mb-0">Minitues Of Meeting (MOM)</h5>
+                                                <h5 class="mb-0">{{ __('safety_meeting.mom_section') }}</h5>
 
                                                 </div>
                                                 <div class="card-body">
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Create New MOM</label>
+                                                            <label class="form-label require">{{ __('safety_meeting.create_new_mom') }}</label>
                                                             <textarea name="mintue_of_meet" id="mintue_of_meet">{{ old('mintue_of_meet', $mom ?? '') }}</textarea>
                                                         </div>
                                                     </div>
@@ -383,9 +374,9 @@
                                             </div>
                                             <div class="card p-3">
                                                 <div class="container-bg p-9 d-flex justify-content-between align-items-center">
-                                                    <h5 class="mb-0">Task Details</h5>
+                                                    <h5 class="mb-0">{{ __('safety_meeting.task_details_section') }}</h5>
                                                     <span class="btn btn-xs btn-success float-end addMore" id="">
-                                                        <i class="fa fa-plus-square"></i> Add More
+                                                        <i class="fa fa-plus-square"></i> {{ __('safety_meeting.add_more') }}
                                                     </span>
                                                 </div>
                                                 <div>
@@ -406,35 +397,32 @@
                                                                         <div class="col-md-3">
                                                                             <div class="form-group form-input">
                                                                                 <label
-                                                                                    class="form-label require">Title</label>
+                                                                                    class="form-label require">{{ __('safety_meeting.title') }}</label>
                                                                                 <input type="text"
                                                                                     name="title[{{ $index + 1 }}]"
                                                                                     id="title" class="form-control"
-                                                                                    placeholder="Enter Title"
+                                                                                    placeholder="{{ __('safety_meeting.enter_title') }}"
                                                                                     value="{{ $task->task_title }}">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-3 mt">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Task
-                                                                                    Details</label>
+                                                                                <label class="form-label require">{{ __('safety_meeting.task_details_label') }}</label>
                                                                                 <input type="text"
                                                                                     name="task_details[{{ $index + 1 }}]"
                                                                                     id="task_details" class="form-control"
-                                                                                    placeholder="Enter Task Details"
+                                                                                    placeholder="{{ __('safety_meeting.enter_task_details') }}"
                                                                                     value="{{ $task->task_description }}">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Assigned
-                                                                                    To</label>
+                                                                                <label class="form-label require">{{ __('safety_meeting.assigned_to') }}</label>
                                                                                 <select
                                                                                     name="assigned_to[{{ $index + 1 }}]"
                                                                                     class="form-control select2 assigned_to"
                                                                                     style="width: 100%">
-                                                                                    <option value="">Select Employee
-                                                                                    </option>
+                                                                                    <option value="">{{ __('common.select_emp') }}</option>
                                                                                     @foreach ($allemployee as $key => $value)
                                                                                         <option
                                                                                             value="{{ $value->user_id }}"
@@ -450,8 +438,7 @@
                                                                         </div>
                                                                         <div class="col-md-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">Target
-                                                                                    Date</label>
+                                                                                <label class="form-label require">{{ __('safety_meeting.target_date') }}</label>
                                                                                 <input type="date"
                                                                                     name="target_date[{{ $index + 1 }}]"
                                                                                     class="form-control target-date"
@@ -474,30 +461,27 @@
                                                                 <div class="row task-row">
                                                                     <div class="col-md-3">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">Title</label>
+                                                                            <label class="form-label require">{{ __('safety_meeting.title') }}</label>
                                                                             <input type="text" name="title[1]"
                                                                                 id="title" class="form-control"
-                                                                                placeholder="Enter Title">
+                                                                                placeholder="{{ __('safety_meeting.enter_title') }}">
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-md-3 mt">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">Task
-                                                                                Details</label>
+                                                                            <label class="form-label require">{{ __('safety_meeting.task_details_label') }}</label>
                                                                             <input type="text" name="task_details[1]"
                                                                                 id="task_details" class="form-control"
-                                                                                placeholder="Enter Task Details">
+                                                                                placeholder="{{ __('safety_meeting.enter_task_details') }}">
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-md-3">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">Assigned
-                                                                                To</label>
+                                                                            <label class="form-label require">{{ __('safety_meeting.assigned_to') }}</label>
                                                                             <select name="assigned_to[1]"
                                                                                 class="form-control select2 assigned_to"
                                                                                 style="width: 100%">
-                                                                                <option value="">Select Employee
-                                                                                </option>
+                                                                                <option value="">{{ __('common.select_emp') }}</option>
                                                                                 @foreach ($allemployee as $key => $value)
                                                                                     <option value="{{ $value->user_id }}">
                                                                                         {{ $value->emp_name }}</option>
@@ -509,8 +493,7 @@
                                                                     </div>
                                                                     <div class="col-md-3">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">Target
-                                                                                Date</label>
+                                                                            <label class="form-label require">{{ __('safety_meeting.target_date') }}</label>
                                                                             <input type="date" name="target_date[1]"
                                                                                 class="form-control target-date">
                                                                         </div>
@@ -575,7 +558,7 @@
             });
 
             return isValid;
-        }, "This employee already has a task with the same target date.");
+        }, "{{ __('safety_meeting.duplicate_employee_date') }}");
         $.validator.addMethod("ckEditorLength", function(value, element, params) {
 
             let editorData = CKEDITOR.instances[element.id].getData();
@@ -585,7 +568,7 @@
 
             return plainText.length >= params[0] && plainText.length <= params[1];
 
-        }, "Invalid length");
+        }, "{{ __('common.message_error') }}");
         $(document).ready(function() {
             $(document).on('submit', '#event_data', function(e) {
                 e.preventDefault();
@@ -640,33 +623,33 @@
                 },
                 messages: {
                     'title[1]': {
-                        required: "Task title is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 25 characters allowed"
+                        required: "{{ __('safety_meeting.task_title_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
+                        maxlength: "{{ __('common.validate_max_length') }}"
                     },
                     'target_date[1]': {
-                        required: "Target date is required",
-                        uniqueEmployeeDate: "This employee already has a task on this date"
+                        required: "{{ __('safety_meeting.target_date_required') }}",
+                        uniqueEmployeeDate: "{{ __('safety_meeting.duplicate_employee_date_short') }}"
                     },
                     'task_details[1]': {
-                        required: "Task description is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 25 characters allowed"
+                        required: "{{ __('safety_meeting.task_desc_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
+                        maxlength: "{{ __('common.validate_max_length') }}"
                     },
                     'assigned_to[1]': {
-                        required: "Please select an employee",
+                        required: "{{ __('safety_meeting.select_employee_required') }}",
                     },
                     'useeafterfix[1]': {
-                        required: "image is required",
+                        required: "{{ __('safety_meeting.image_required') }}",
                     },
                     'event[1]': {
-                        required: "Event title is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters"
+                        required: "{{ __('safety_meeting.event_title_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
+                        maxlength: "{{ __('safety_meeting.meeting_agenda_max') }}"
                     },
                     mintue_of_meet: {
-                        required: "MOM is required",
-                        ckEditorLength: "Minimum 5 and Maximum 600 characters required"
+                        required: "{{ __('safety_meeting.mom_required') }}",
+                        ckEditorLength: "{{ __('safety_meeting.mom_length') }}"
                     }
                 },
                 errorElement: 'span',
@@ -720,9 +703,9 @@
                 let count = maxIndex + 1;
                 let inputGroup = `
                         <div class="row align-items-start border-bottom py-3 event-box" data-id="">
-                            <!-- Event Title -->
+                            <!-- {{ __('safety_meeting.event_title') }} -->
                             <div class="col-md-7">
-                                <input type="text" name="event[${count}]" class="form-control" placeholder="Enter the Event Title">
+                                <input type="text" name="event[${count}]" class="form-control" placeholder="{{ __('safety_meeting.enter_event_title') }}">
                             </div>
                             <!-- Event Image -->
                             <div class="col-md-4">
@@ -732,8 +715,8 @@
                                             <img src="{{ asset('assets/images/photo.png') }}" />
                                         </div>
                                         <span class="btn-file d-block">
-                                            <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                            <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                            <span class="btn btn-sm btn-primary fileinput-new">{{ __('safety_meeting.upload_attachment') }}</span>
+                                            <span class="btn btn-sm btn-warning fileinput-exists">{{ __('safety_meeting.change') }}</span>
                                             <input type="file" name="useeafterfix[${count}]" class="form-control" accept="image/png, image/jpeg, image/jpg">
                                         </span>
                                     </div>
@@ -758,9 +741,9 @@
                         return $.trim(value);
                     },
                     messages: {
-                        required: "Event title is required",
-                        minlength: "Please enter at least 3 characters",
-                        maxlength: "Maximum 20 characters"
+                        required: "{{ __('safety_meeting.event_title_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
+                        maxlength: "{{ __('safety_meeting.meeting_agenda_max') }}"
                     }
                 });
 
@@ -769,7 +752,7 @@
                         return $(`input[name="existing_image[${count}]"]`).length === 0;
                     },
                     messages: {
-                        required: "Image is required",
+                        required: "{{ __('safety_meeting.image_required') }}",
                     }
                 });
 
@@ -788,23 +771,23 @@
                 <div class="row">
                     <div class="col-md-3">
                         <div class="form-group form-input">
-                            <label class="form-label require">Title</label>
-                            <input type="text" name="title[${rowCount}]" class="form-control" placeholder="Enter Title">
+                            <label class="form-label require">{{ __('safety_meeting.title') }}</label>
+                            <input type="text" name="title[${rowCount}]" class="form-control" placeholder="{{ __('safety_meeting.enter_title') }}">
                         </div>
                     </div>
                     <div class="col-md-3 mt">
                         <div class="form-group form-input">
-                            <label class="form-label require">Task Details</label>
+                            <label class="form-label require">{{ __('safety_meeting.task_details_label') }}</label>
                             <input type="text" name="task_details[${rowCount}]" class="form-control"
-                                placeholder="Enter Task Details">
+                                placeholder="{{ __('safety_meeting.enter_task_details') }}">
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group form-input">
-                            <label class="form-label require">Assigned To</label>
+                            <label class="form-label require">{{ __('safety_meeting.assigned_to') }}</label>
                             <select name="assigned_to[${rowCount}]" class="form-control select3 assigned_to"
                                 style="width: 100%">
-                                <option value="">Select Employee</option>
+                                <option value="">{{ __('common.select_emp') }}</option>
                                 @foreach ($allemployee as $key => $value)
                                 <option value="{{ $value->user_id }}">{{ $value->emp_name }}</option>
                                 @endforeach
@@ -813,7 +796,7 @@
                     </div>
                     <div class="col-md-3">
                         <div class="form-group form-input">
-                            <label class="form-label require">Target Date</label>
+                            <label class="form-label require">{{ __('safety_meeting.target_date') }}</label>
                             <input type="date" name="target_date[${rowCount}]" class="form-control target-date">
                         </div>
                     </div>
@@ -841,9 +824,9 @@
                         return $.trim(value);
                         },
                     messages: {
-                        required: "Task title is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed"
+                        required: "{{ __('safety_meeting.task_title_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
+                        maxlength: "{{ __('common.validate_max_length') }}"
                     }
                 });
 
@@ -855,9 +838,9 @@
                         return $.trim(value);
                     },
                     messages: {
-                        required: "Task description is required",
-                        minlength: "Minimum 3 characters required",
-                        maxlength: "Maximum 255 characters allowed"
+                        required: "{{ __('safety_meeting.task_desc_required') }}",
+                        minlength: "{{ __('safety_meeting.meeting_title_min') }}",
+                        maxlength: "{{ __('common.validate_max_length') }}"
                     }
                 });
 
@@ -865,8 +848,8 @@
                     required: true,
                     uniqueEmployeeDate: true,
                     messages: {
-                        required: "Please select an employee",
-                        uniqueEmployeeDate: "This employee already has a task on this date"
+                        required: "{{ __('safety_meeting.select_employee_required') }}",
+                        uniqueEmployeeDate: "{{ __('safety_meeting.duplicate_employee_date_short') }}"
                     }
                 });
 
@@ -874,8 +857,8 @@
                     required: true,
                     uniqueEmployeeDate: true,
                     messages: {
-                        required: "Target date is required",
-                        uniqueEmployeeDate: "This employee already has a task on this date"
+                        required: "{{ __('safety_meeting.target_date_required') }}",
+                        uniqueEmployeeDate: "{{ __('safety_meeting.duplicate_employee_date_short') }}"
                     }
                 });
             });
@@ -900,13 +883,13 @@
                 let equipId = box.data('id');
 
                 Swal.fire({
-                    title: 'Are you sure?',
-                    text: "Do you really want to delete this  Event?",
+                    title: '{{ __('safety_meeting.confirm_delete_title') }}',
+                    text: "{{ __('safety_meeting.confirm_delete_event') }}",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
+                    confirmButtonText: '{{ __('safety_meeting.yes_delete') }}'
                 }).then((result) => {
                     if (result.isConfirmed) {
                         if (equipId) {
@@ -924,13 +907,13 @@
                                     if (response.status === 'success') {
                                         box.remove();
                                     } else {
-                                        Swal.fire('Error',
-                                            'Unable to delete Event.',
+                                        Swal.fire('{{ __('safety_meeting.error') }}',
+                                            '{{ __('safety_meeting.unable_delete_event') }}',
                                             'error');
                                     }
                                 },
                                 error: function() {
-                                    Swal.fire('Error', 'Server error occurred.',
+                                    Swal.fire('{{ __('safety_meeting.error') }}', '{{ __('safety_meeting.server_error') }}',
                                         'error');
                                 }
                             });
@@ -942,8 +925,8 @@
             } else {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Warning',
-                    text: 'At least one Event is required.',
+                    title: '{{ __('safety_meeting.warning') }}',
+                    text: '{{ __('safety_meeting.at_least_one_event') }}',
                     confirmButtonColor: '#d33'
                 });
             }
@@ -955,13 +938,13 @@
                 let box = $(this).closest('.task-box');
                 let taskId = box.data('id');
                 Swal.fire({
-                    title: 'Are you sure?',
-                    text: "Do you really want to delete this  Task Details?",
+                    title: '{{ __('safety_meeting.confirm_delete_title') }}',
+                    text: "{{ __('safety_meeting.confirm_delete_task') }}",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
+                    confirmButtonText: '{{ __('safety_meeting.yes_delete') }}'
                 }).then((result) => {
                     if (result.isConfirmed) {
                         if (taskId) {
@@ -979,13 +962,13 @@
                                     if (response.status === 'success') {
                                         box.remove();
                                     } else {
-                                        Swal.fire('Error',
-                                            'Unable to delete Task.',
+                                        Swal.fire('{{ __('safety_meeting.error') }}',
+                                            '{{ __('safety_meeting.unable_delete_task') }}',
                                             'error');
                                     }
                                 },
                                 error: function() {
-                                    Swal.fire('Error', 'Server error occurred.',
+                                    Swal.fire('{{ __('safety_meeting.error') }}', '{{ __('safety_meeting.server_error') }}',
                                         'error');
                                 }
                             });
@@ -997,8 +980,8 @@
             } else {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Warning',
-                    text: 'At least one Task is required.',
+                    title: '{{ __('safety_meeting.warning') }}',
+                    text: '{{ __('safety_meeting.at_least_one_task') }}',
                     confirmButtonColor: '#d33'
                 });
             }
@@ -1016,7 +999,7 @@
                     success: function(data) {
                         $('#subcat_id').empty();
                         $('#subcat_id').append(
-                            '<option value="">Select Subcategory</option>');
+                            '<option value="">{{ __('safety_meeting.select_subcategory') }}</option>');
                         $.each(data, function(index, item) {
                             $('#subcat_id').append($('<option>', {
                                 value: item.id,
