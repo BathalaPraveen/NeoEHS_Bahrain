@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Supplier')
+@section('title', __('chemical.add_supp'))
 @section('pageurl', admin_url('chemical/supplier'))
 @section('content')
     <div class="main-content app-content">
@@ -12,10 +12,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Chemical Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('chemical/supplier') }}"
-                                    class="">Supplier</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Supplier Add</li>
+                                    class="">{{ __('chemical.supplier_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.add_supp') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -29,7 +29,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Supplier</h5>
+                                            <h5 class="card-title">{{ __('chemical.add_supp') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('chemical/supplier') }}"></x-button-back>
@@ -37,7 +37,6 @@
                                     </div>
                                 </div>
                                 <hr />
-
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="basic-form">
@@ -47,80 +46,94 @@
                                                 <div class="row">
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input ">
-                                                            <label class="form-label require">Supplier Company Name</label>
+                                                            <label
+                                                                class="form-label require">{{ __('chemical.supplier_comp_name') }}</label>
                                                             <input type="text" name="company_name" id='company_name'
                                                                 class="form-control"
-                                                                placeholder="Enter Supplier Company Name">
+                                                                placeholder="{{ __('chemical.enter_supp_comp_name') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Contact Person</label>
+                                                            <label
+                                                                class="form-label">{{ __('chemical.cont_person') }}</label>
                                                             <input type="text" name="contact_person" id='contact_person'
-                                                                class="form-control" placeholder="Enter Contact Person">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_cont_person') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Mobile Number</label>
+                                                            <label
+                                                                class="form-label">{{ __('chemical.mobile_no') }}</label>
                                                             <input type="text" name="mobile_number" id='mobile_number'
-                                                                class="form-control" placeholder="Enter Mobile Number">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_mobile_no') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Phone Number</label>
+                                                            <label class="form-label">{{ __('chemical.phone_no') }}</label>
                                                             <input type="text" name="phone_number" id='phone_number'
-                                                                class="form-control" placeholder="Enter Phone Number">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_phone_no') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Email ID</label>
+                                                            <label class="form-label">{{ __('chemical.email_id') }}</label>
                                                             <input type="text" name="email" id='email'
-                                                                class="form-control" placeholder="Enter email Id">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_email_id') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Address 1</label>
+                                                            <label class="form-label">{{ __('chemical.address1') }}</label>
                                                             <input type="text" name="address1" id='address1'
-                                                                class="form-control" placeholder="Enter Address 1">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_address1') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Address 2</label>
+                                                            <label class="form-label">{{ __('chemical.address2') }}</label>
                                                             <input type="text" name="address2" id='address2'
-                                                                class="form-control" placeholder="Enter Address 2">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_address2') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">City</label>
+                                                            <label class="form-label">{{ __('chemical.city') }}</label>
                                                             <input type="text" name="city" id='city'
-                                                                class="form-control" placeholder="Enter city">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_city') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">State</label>
+                                                            <label class="form-label">{{ __('chemical.state') }}</label>
                                                             <input type="text" name="state" id='state'
-                                                                class="form-control" placeholder="Enter Sate">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_state') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Country</label>
+                                                            <label class="form-label">{{ __('chemical.country') }}</label>
                                                             <input type="text" name="country" id='country'
-                                                                class="form-control" placeholder="Enter Country">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_country') }}">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 mt-2">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Zip Code</label>
+                                                            <label
+                                                                class="form-label">{{ __('chemical.zip_code') }}</label>
                                                             <input type="text" name="zip_code" id='zip_code'
-                                                                class="form-control" placeholder="Enter Zipcode">
+                                                                class="form-control"
+                                                                placeholder="{{ __('chemical.enter_zip_code') }}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -163,28 +176,26 @@
                             return $.trim(value);
                         },
                         remote: {
-                        url: "{{ admin_url('chemical/supplier/unique') }}",
-                        type: "post",
-                        data: {
-                            _token: "{{ csrf_token() }}",
-                            company_name: function () {
-                                return $('#company_name').val();
-                            },
-                            id: function () {
-                                return $('#id').val(); // empty in add, filled in edit
+                            url: "{{ admin_url('chemical/supplier/unique') }}",
+                            type: "post",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                company_name: function() {
+                                    return $('#company_name').val();
+                                },
+                                id: function() {
+                                    return $('#id').val(); // empty in add, filled in edit
+                                }
                             }
-                        }
-                    },
-
-                }
+                        },
+                    }
                 },
                 messages: {
                     company_name: {
-                        required: "Supplier Company Name is required",
-                        minlength: "Minimum 3 characters required",
-                        remote: "Supplier Company Name already exists"
+                        required: "{{ __('chemical.supp_comp_name_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        remote: "{{ __(__('chemical.supp_comp_name_exists')) }}"
                     },
-
                 },
                 errorElement: 'span',
                 errorPlacement: function(error, element) {

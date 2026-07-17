@@ -1,5 +1,4 @@
 <?php
-
 return [
     'add' => 'Ajouter',
     'import' => 'Importer',
@@ -66,7 +65,6 @@ return [
     'indian' => 'Indien',
     'personal_details' => 'Informations personnelles',
     'loc_details' => 'Détails de l’emplacement',
-
     'company_id' => 'ID de l’entreprise',
     'company_name' => 'Nom de l’entreprise',
     'company_import' => 'Importer une entreprise',
@@ -75,7 +73,6 @@ return [
     'company_add' => 'Ajouter une entreprise',
     'company_edit' => 'Modifier l’entreprise',
     'short_name' => 'Nom abrégé',
-
     'select_comp' => 'Sélectionner une entreprise',
     'select_emp' => 'Sélectionner un employé',
     'select_unit' => 'Sélectionner une unité',
@@ -102,16 +99,13 @@ return [
     'loc' => 'Emplacement',
     'pending' => 'En attente',
     'unknown' => 'Inconnu',
-
     'des_name' => 'Nom du poste',
     'des_id' => 'ID du poste',
-
     'name' => 'Nom',
     'contact' => 'Contact',
     'employee_details' => 'Informations de l’employé',
     'employee' => 'Employé',
     'xlfilemax5mb' => 'Seuls les fichiers .xlsx sont autorisés, taille maximale 5 Mo.',
-
     'emp_id' => 'ID de l’employé',
     'emp_name' => 'Nom de l’employé',
     'enter_emp_name' => 'Saisir le nom de l’employé',
@@ -162,11 +156,9 @@ return [
     'user_role' => 'Rôle utilisateur',
     'reporter_name' => 'Nom du déclarant',
     'reporter_dis' => 'Fonction du déclarant',
-
     // project
     'project_name' => 'Projet',
     'project_id' => 'ID du projet',
-
     // contractor
     'contract_name' => 'Nom du sous-traitant',
     'contract_id' => 'ID du sous-traitant',
@@ -195,7 +187,6 @@ return [
     'change_img' => 'Changer l’image',
     'change_passw' => 'Changer le mot de passe',
     'remove' => 'Supprimer',
-
     'er_fet_unit' => 'Erreur lors de la récupération de l’unité. Veuillez réessayer.',
     'er_fet_loc' => 'Erreur lors de la récupération de l’emplacement. Veuillez réessayer.',
     'er_fet_dep' => 'Erreur lors de la récupération du département. Veuillez réessayer.',
@@ -208,11 +199,9 @@ return [
     'closed' => 'Fermé',
     'no_data_found' => 'Aucune donnée trouvée',
     'failed_load_data' => 'Échec du chargement des données',
-
     'addmore' => 'Ajouter plus',
     'res_person' => 'Responsable',
     'select_res_person' => 'Sélectionner le responsable',
-
     'act_log_det' => 'Détails du journal des actions',
     'act_dec' => 'Description de l’action',
     'attachments' => 'Pièces jointes',
@@ -258,7 +247,6 @@ return [
     'request_failed' => 'Échec de la requête.',
     'preview' => 'Aperçu',
     'field_required' => 'Ce champ est obligatoire',
-
     'action_details' => 'Détails de l’action',
     'ca_assigned_to' => 'Action corrective attribuée à',
     'designation' => 'Fonction',
@@ -271,7 +259,6 @@ return [
     'ca_no' => 'N° AC',
     'audit_no' => 'N° d’audit',
     'type' => 'Type',
-
     'maxchar_70' => 'Le nombre maximum de caractères ne doit pas dépasser 70',
     'something_went_wrong_short' => 'Une erreur est survenue',
     'save' => 'Enregistrer',
@@ -279,13 +266,11 @@ return [
     'in_progress' => 'En cours',
     'completed' => 'Terminé',
     'line_no' => 'N° de ligne',
-
     'file_name' => 'Nom du fichier',
     'download' => 'Télécharger',
     'went_wrong' => 'Une erreur est survenue !',
     'error_occurred_try_later' => 'Une erreur est survenue. Veuillez réessayer plus tard.',
     'no_data_found_alt' => 'Aucune donnée trouvée',
-
     'jan' => 'Janvier',
     'feb' => 'Février',
     'mar' => 'Mars',
@@ -298,7 +283,6 @@ return [
     'oct' => 'Octobre',
     'nov' => 'Novembre',
     'dec' => 'Décembre',
-
     'download_svg' => 'Télécharger SVG',
     'download_png' => 'Télécharger PNG',
     'download_csv' => 'Télécharger CSV',
@@ -323,4 +307,7 @@ return [
     'login_url' => 'URL de connexion',
     'dear' => 'Cher/Chère',
     'page' => 'Page',
+    'reported_by' => 'Signalé par',
+    'uploads' => 'Téléchargements',
+    'des' => 'Désignation',
 ];
