@@ -151,6 +151,7 @@ return [
     'compliance_desc_max' => 'Maximum 600 characters allowed',
     'image_required_msg' => 'Image is required',
     'dispose_waste_modal' => 'Dispose Waste',
+    'dispose_btn' => 'Dispose',
     'company_name_ph' => 'Company Name',
     'location_name_ph' => 'Location Name',
     'unit_name_ph' => 'Unit Name',
@@ -187,6 +188,62 @@ return [
     'chart_count' => 'Count',
     'chart_waste_stoke' => 'Waste Stoke',
     'chart_report' => 'Report',
+    'chart_waste_report' => 'Waste Report',
     'change' => 'Change',
+
+    // Controller: validation "please enter" messages (shared across category/subcategory/wastetype/management)
+    'please_enter_waste_category_name' => 'Please enter Waste Category Name',
+    'please_enter_category_name' => 'Please enter Category Name',
+    'please_enter_waste_subcategory_name' => 'Please enter Waste Sub Category Name',
+    'please_enter_waste_uom' => 'Please enter Waste UOM',
+    'please_enter_uom' => 'Please enter UOM',
+    'please_enter_vendor_name' => 'Please enter Vendor Name',
+    'please_enter_waste_type' => 'Please enter Waste Type',
+    'please_enter_quantity' => 'Please enter Quantity',
+
+    // Controller: delete success messages
+    'category_deleted_success' => 'Category deleted successfully',
+    'uom_deleted_success' => 'UOM deleted successfully',
+    'subcategory_deleted_success' => 'Sub Category deleted successfully',
+    'vendor_deleted_success' => 'Vendor deleted successfully',
+
+    // Controller: PDF/Excel "Details" page titles (content pagetitle, distinct from view <title>)
+    'waste_category_pdf_details_title' => 'Waste Category Details',
+    'waste_uom_pdf_details_title' => 'Waste UOM Details',
+    'waste_subcategory_pdf_details_title' => 'Waste Sub Category Details',
+    'waste_type_pdf_details_title' => 'Waste Type Name Details',
+    'waste_vendor_pdf_details_title' => 'Waste Vendor Details',
+
+    // Controller: PDF/Excel filenames
+    'waste_category_pdf_filename' => 'Waste Category.pdf',
+    'waste_category_excel_filename' => 'Waste Category.xlsx',
+    'waste_uom_pdf_filename' => 'Waste uom.pdf',
+    'waste_uom_excel_filename' => 'Waste uom.xlsx',
+    'waste_subcategory_pdf_filename' => 'Waste Sub Category.pdf',
+    'waste_subcategory_excel_filename' => 'Waste Sub Category.xlsx',
+    'waste_type_pdf_filename' => 'Waste Type.pdf',
+    'waste_type_excel_filename' => 'Waste Type.xlsx',
+    'waste_vendor_pdf_filename' => 'Waste vendor.pdf',
+    'waste_vendor_excel_filename' => 'Waste Vendor.xlsx',
+    'waste_management_pdf_filename' => 'Waste_Management.pdf',
+    'waste_management_excel_filename' => 'Waste Management.xlsx',
+    'waste_management_report_pdf_filename' => 'Waste_Management_report.pdf',
+    'waste_management_report_excel_filename' => 'Waste Management Report.xlsx',
+
+    // Controller: dashboard
+    'waste_management_link_name' => 'Waste Management',
+
+    // Controller: waste management disposal update
+    'update_error_try_later' => 'Something went wrong. Please try again later.',
+
+    // Controller: notification (currently unused / commented out in source, kept for future use)
+    'waste_management_updated_notification' => 'Waste Management has been updated',
+    'waste_management_updated_by' => ':user has updated Waste Management on :date and Reported Date & Time :datetime',
+
+    // Dashboard: RTL / chart download filenames
+    'no_data_found' => 'No Data Found',
+    'failed_to_load_data' => 'Failed to load data',
+    'waste_stoke_monthwise' => 'Waste_Stoke_Monthwise',
+    'waste_report_monthwise' => 'Waste_Report_MonthWise',
 
 ];

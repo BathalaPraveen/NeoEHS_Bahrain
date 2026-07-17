@@ -33,8 +33,8 @@ class Waste_SubCategory extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-                            $btn .= '<a href="' . admin_url('waste_subcategory/edit/' . encryptId($row->was_cat_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
-                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->was_cat_id) . '"  title="Delete">
+                            $btn .= '<a href="' . admin_url('waste_subcategory/edit/' . encryptId($row->was_cat_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->was_cat_id) . '"  title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             return $btn;
@@ -47,7 +47,7 @@ class Waste_SubCategory extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -98,8 +98,8 @@ class Waste_SubCategory extends Controller
                 'sub_categories' => 'required',
             ];
             $messages = [
-                'main_category_id.required' => 'Please enter Waste Category Name',
-                'sub_categories.required' => 'Please enter Waste Sub Category Name',
+                'main_category_id.required' => __('waste_management.please_enter_waste_category_name'),
+                'sub_categories.required' => __('waste_management.please_enter_waste_subcategory_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -107,16 +107,16 @@ class Waste_SubCategory extends Controller
             }
             try {
                 $designation = $this->waste_subcategory->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('waste_subcategory/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('waste_subcategory/list'));
         }
     }
@@ -129,19 +129,19 @@ class Waste_SubCategory extends Controller
                 'sub_categories' => 'required',
             ];
             $messages = [
-                'main_category_id.required' => 'Please enter Waste Category Name',
-                'sub_categories.required' => 'Please enter Waste Sub Category Name',
+                'main_category_id.required' => __('waste_management.please_enter_waste_category_name'),
+                'sub_categories.required' => __('waste_management.please_enter_waste_subcategory_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->waste_subcategory->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('waste_subcategory/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('waste_subcategory/list'));
         }
     }
@@ -150,9 +150,9 @@ class Waste_SubCategory extends Controller
         try {
             $id = decryptId($request->id);
             $this->waste_subcategory->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Sub Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('waste_management.subcategory_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function Delete_sub(Request $request)
@@ -160,9 +160,9 @@ class Waste_SubCategory extends Controller
         try {
             $id = $request->id;
             $this->waste_subcategory->deleterecordsub($id);
-            return response()->json(['status' => 'success', 'msg' => 'Sub Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('waste_management.subcategory_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -170,18 +170,18 @@ class Waste_SubCategory extends Controller
         try {
             $allData = $this->waste_subcategory->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Waste Category',
-                'Waste Sub Category',
+                __('waste_management.waste_category_col'),
+                __('waste_management.waste_subcategory_col'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Waste Sub Category Details",
+                'pagetitle' => __('waste_management.waste_subcategory_pdf_details_title'),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -197,7 +197,7 @@ class Waste_SubCategory extends Controller
             $view = view('waste_management.waste_subcategory.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Waste Sub Category.pdf";
+            $filename = __('waste_management.waste_subcategory_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -208,12 +208,12 @@ class Waste_SubCategory extends Controller
         try {
             $allData = $this->waste_subcategory->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Waste Category',
-                'Waste Sub Category',
+                __('waste_management.waste_category_col'),
+                __('waste_management.waste_subcategory_col'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -226,7 +226,7 @@ class Waste_SubCategory extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Waste Sub Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('waste_management.waste_subcategory_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData

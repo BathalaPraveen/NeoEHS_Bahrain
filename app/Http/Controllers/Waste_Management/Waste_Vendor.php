@@ -44,10 +44,10 @@ class Waste_Vendor extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             // if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('waste_vendor/edit/' . encryptId($row->vendor_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('waste_vendor/edit/' . encryptId($row->vendor_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             // }
                             // if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->vendor_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->vendor_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             // }
@@ -61,7 +61,7 @@ class Waste_Vendor extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -116,7 +116,7 @@ class Waste_Vendor extends Controller
                 'vendor_name' => 'required',
             ];
             $messages = [
-                'vendor_name.required' => 'Please enter Vendor Name',
+                'vendor_name.required' => __('waste_management.please_enter_vendor_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -124,16 +124,16 @@ class Waste_Vendor extends Controller
             }
             try {
                  $this->waste_vendor->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('waste_vendor/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('waste_vendor/list'));
         }
     }
@@ -178,18 +178,18 @@ class Waste_Vendor extends Controller
                 'vendor_name' => 'required',
             ];
             $messages = [
-                'vendor_name.required' => 'Please enter Vendor Name',
+                'vendor_name.required' => __('waste_management.please_enter_vendor_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->waste_vendor->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('waste_vendor/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('waste_vendor/list'));
         }
     }
@@ -198,9 +198,9 @@ class Waste_Vendor extends Controller
         try {
             $id = decryptId($request->id);
             $this->waste_vendor->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Vendor deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('waste_management.vendor_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -208,25 +208,25 @@ class Waste_Vendor extends Controller
         try {
             $allData = $this->waste_vendor->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Vendor ID',
+                __('waste_management.vendor_id_col'),
                  __('common.company_name'),
                  __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Vendor Name',
-                'Category',
-                'Contact Person',
-                'Contact Number',
+                __('waste_management.vendor_name_label'),
+                __('waste_management.category_col'),
+                __('waste_management.contact_person_col'),
+                __('common.contact_no'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Waste Vendor Details",
+                'pagetitle' => __('waste_management.waste_vendor_pdf_details_title'),
             );
             $property = [
                 'tempDir' => 'public/pdf/temp/',
@@ -242,7 +242,7 @@ class Waste_Vendor extends Controller
             $view = view('waste_management.waste_vendor.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Waste vendor.pdf";
+            $filename = __('waste_management.waste_vendor_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -253,19 +253,19 @@ class Waste_Vendor extends Controller
         try {
             $allData = $this->waste_vendor->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
            $header = [
                 __("common.sno"),
-                'Vendor ID',
+                __('waste_management.vendor_id_col'),
                  __('common.company_name'),
                  __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Vendor Name',
-                'Category',
-                'Contact Person',
-                'Contact Number',
+                __('waste_management.vendor_name_label'),
+                __('waste_management.category_col'),
+                __('waste_management.contact_person_col'),
+                __('common.contact_no'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -285,7 +285,7 @@ class Waste_Vendor extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Waste Vendor.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('waste_management.waste_vendor_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData

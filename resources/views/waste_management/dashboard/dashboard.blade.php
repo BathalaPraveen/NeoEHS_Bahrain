@@ -278,16 +278,18 @@
                     ) {
                         $('#wastestoke').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('waste_management.no_data_found') }}
                             </div>
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     WasteStokeMonthChart = new ApexCharts(
                         document.querySelector("#wastestoke"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -295,15 +297,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Waste_Stoke_Monthwise",
+                                            filename: "{{ __('waste_management.waste_stoke_monthwise') }}",
                                             headerCategory: "{{ __('waste_management.chart_month') }}",
                                             headerValue: "{{ __('waste_management.chart_waste') }}"
                                         },
                                         svg: {
-                                            filename: "Waste_Stoke_Monthwise"
+                                            filename: "{{ __('waste_management.waste_stoke_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Waste_Stoke_Monthwise"
+                                            filename: "{{ __('waste_management.waste_stoke_monthwise') }}"
                                         }
                                     }
                                 },
@@ -311,11 +313,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -329,9 +330,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -339,6 +340,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -372,7 +374,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#wastestoke').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('waste_management.failed_to_load_data') }}</div>"
                     );
                 }
             });
@@ -410,16 +412,18 @@
                     ) {
                         $('#reportMonthChart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('waste_management.no_data_found') }}
                     </div>
                 `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     WasteReportMonthChart = new ApexCharts(
                         document.querySelector("#reportMonthChart"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -427,15 +431,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Waste_Report_MonthWise",
+                                            filename: "{{ __('waste_management.waste_report_monthwise') }}",
                                             headerCategory: "{{ __('waste_management.chart_month') }}",
                                             headerValue: "{{ __('waste_management.chart_count') }}"
                                         },
                                         svg: {
-                                            filename: "Waste_Report_MonthWise"
+                                            filename: "{{ __('waste_management.waste_report_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Waste_Report_MonthWise"
+                                            filename: "{{ __('waste_management.waste_report_monthwise') }}"
                                         }
                                     }
                                 },
@@ -443,11 +447,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -461,9 +464,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -471,6 +474,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -504,7 +508,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#reportMonthChart').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('waste_management.failed_to_load_data') }}</div>"
                     );
                 }
             });
