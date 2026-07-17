@@ -91,26 +91,26 @@
     }
 </style>
 @section('pdf')
-    <div style="width:100%;">
+    <div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         {{-- Main Header --}}
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    INVESTIGATION - {{ $inc_nodif_data->incident_notify_id ?? '' }}
+                    {{ __('incident.investigation_prefix') }} {{ $inc_nodif_data->incident_notify_id ?? '' }}
                 </td>
             </tr>
         </table>
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">1. Basic Facts</td>
+                <td colspan="4" class="section-header">{{ __('incident.inv_sec_1') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Event Date</td>
+                <td class="label-cell">{{ __('incident.event_date') }}</td>
                 <td class="value-cell">
                     {{ Displaydateformat($inc_nodif_data->event_date) }}
                 </td>
-                <td class="label-cell">Event Time</td>
+                <td class="label-cell">{{ __('incident.event_time') }}</td>
                 <td class="value-cell">
                     {{ $inc_nodif_data->event_time ?? '-' }}
                 </td>
@@ -139,11 +139,11 @@
             </tr>
 
             <tr>
-                <td class="label-cell">Work Related</td>
+                <td class="label-cell">{{ __('incident.work_related') }}</td>
                 <td class="value-cell">
-                    {{ $details['IncidentInvestigationData']['incident_work_related'] == 'Y' ? 'Yes' : 'No' }}
+                    {{ $details['IncidentInvestigationData']['incident_work_related'] == 'Y' ? __('common.yes') : __('common.no') }}
                 </td>
-                <td class="label-cell">Activity</td>
+                <td class="label-cell">{{ __('incident.activity') }}</td>
                 <td class="value-cell">
                     {{ $details['IncidentInvestigationData']['activity'] ?? '-' }}
                 </td>
@@ -152,11 +152,11 @@
         @if (!empty($selectedClass))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">2. Incident Classification</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_2') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Incident Classification</td>
+                    <td class="label-cell">{{ __('incident.incident_classification') }}</td>
                     <td class="value-cell" colspan="3">
                         @php
                             $selectedClass = collect($inc_class)->whereIn('classfication_mst_id', $checkClassify ?? []);
@@ -179,7 +179,7 @@
         </tr>
         </table>
     @else
-        <span style="color:#999;">No data available</span>
+        <span style="color:#999;">{{ __('incident.no_data_available') }}</span>
         @endif
         </td>
         </tr>
@@ -189,14 +189,14 @@
         @if (count($details['superiorAllDetails'] ?? []) > 0)
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">3. Supervisor / Superior Details</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_3') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Employee Name</b></td>
-                    <td class="label-cell"><b>Employee ID</b></td>
-                    <td class="label-cell"><b>Phone</b></td>
-                    <td class="label-cell"><b>Present</b></td>
+                    <td class="label-cell"><b>{{ __('common.emp_name') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.emp_id') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.phone') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.present') }}</b></td>
                 </tr>
 
                 @php
@@ -216,13 +216,13 @@
                         </td>
                         <td class="value-cell">
                             @php $present = $superior['present'] ?? ''; @endphp
-                            {{ $present === 'Y' ? 'Yes' : ($present === 'N' ? 'No' : '-') }}
+                            {{ $present === 'Y' ? __('common.yes') : ($present === 'N' ? __('common.no') : '-') }}
                         </td>
                     </tr>
                 @empty
                     <tr>
                         <td colspan="4" class="value-cell" style="text-align:center;">
-                            No data available
+                            {{ __('incident.no_data_available') }}
                         </td>
                     </tr>
                 @endforelse
@@ -231,14 +231,14 @@
         @if (count($investigation_emp) > 0)
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">3a. Investigation Team</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_3a') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Employee Name</b></td>
-                    <td class="label-cell"><b>Employee ID</b></td>
-                    <td class="label-cell"><b>Designation</b></td>
-                    <td class="label-cell"><b>Phone Number</b></td>
+                    <td class="label-cell"><b>{{ __('common.emp_name') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.emp_id') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.des') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.ph_num') }}</b></td>
                 </tr>
 
                 @if (!empty($investigation_emp) && count($investigation_emp) > 0)
@@ -261,7 +261,7 @@
                 @else
                     <tr>
                         <td colspan="4" class="value-cell" style="text-align:center;">
-                            No data available
+                            {{ __('incident.no_data_available') }}
                         </td>
                     </tr>
                 @endif
@@ -270,26 +270,26 @@
         @if (!empty($inc_nodif_data))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">4. Who informed about the incident</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_4') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Employee ID</td>
+                    <td class="label-cell">{{ __('common.emp_id') }}</td>
                     <td class="value-cell">
                         {{ $inc_nodif_data->ic_passport_no ?? '-' }}
                     </td>
-                    <td class="label-cell">Name</td>
+                    <td class="label-cell">{{ __('incident.name') }}</td>
                     <td class="value-cell">
                         {{ $inc_nodif_data->event_report_name ?? '-' }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Designation</td>
+                    <td class="label-cell">{{ __('common.des') }}</td>
                     <td class="value-cell">
                         {{ getUserdesignation($inc_nodif_data->event_report_designation) ?? '-' }}
                     </td>
-                    <td class="label-cell">Phone Number</td>
+                    <td class="label-cell">{{ __('common.ph_num') }}</td>
                     <td class="value-cell">
                         {{ $inc_nodif_data->phone_no ?? '-' }}
                     </td>
@@ -299,7 +299,7 @@
         @if (!empty($details['IncidentInvestigationData']['inc_authority_involved']))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">5. Was an authority involved</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_5') }}</td>
                 </tr>
 
                 @php
@@ -308,11 +308,11 @@
 
                 @if ($involved === 'Y' || $involved === 'N')
                     <tr>
-                        <td class="label-cell">Was an authority involved</td>
+                        <td class="label-cell">{{ __('incident.authority_involved') }}</td>
                         <td class="value-cell">
-                            {{ $involved === 'Y' ? 'Yes' : 'No' }}
+                            {{ $involved === 'Y' ? __('common.yes') : __('common.no') }}
                         </td>
-                        <td class="label-cell">Description</td>
+                        <td class="label-cell">{{ __('incident.description') }}</td>
                         <td class="value-cell">
                             @if ($involved === 'Y')
                                 {{ strip_tags($details['IncidentInvestigationData']['authority_involved_detail'] ?? '-') }}
@@ -324,7 +324,7 @@
                 @else
                     <tr>
                         <td colspan="4" class="value-cell" style="text-align:center;">
-                            No data selected
+                            {{ __('incident.no_data_selected') }}
                         </td>
                     </tr>
                 @endif
@@ -334,16 +334,16 @@
             <table class="info-table">
                 <tr>
                     <td colspan="5" class="section-header">
-                        6(a). Injured Person (IP) Details (provide the details of all IPs involved) - Employee
+                        {{ __('incident.inv_sec_6a') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Employee Name</b></td>
-                    <td class="label-cell"><b>Employee ID</b></td>
-                    <td class="label-cell"><b>Designation</b></td>
-                    <td class="label-cell"><b>Department</b></td>
-                    <td class="label-cell"><b>Department Head</b></td>
+                    <td class="label-cell"><b>{{ __('common.emp_name') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.emp_id') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.des') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.dept_name') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.dept_head') }}</b></td>
                 </tr>
 
                 @php
@@ -371,7 +371,7 @@
                 @empty
                     <tr>
                         <td colspan="5" class="value-cell" style="text-align:center;">
-                            No data available
+                            {{ __('incident.no_data_available') }}
                         </td>
                     </tr>
                 @endforelse
@@ -381,15 +381,15 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        6(b). Injured Person (IP) Details (provide the details of all IPs involved) - Contractor / Visitor
+                        {{ __('incident.inv_sec_6b') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Contractor Name</b></td>
-                    <td class="label-cell"><b>Designation</b></td>
-                    <td class="label-cell"><b>Phone Number</b></td>
-                    <td class="label-cell"><b>Remarks</b></td>
+                    <td class="label-cell"><b>{{ __('incident.contractor_name') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.des') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.ph_num') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.remarks') }}</b></td>
                 </tr>
 
                 @php
@@ -414,7 +414,7 @@
                 @empty
                     <tr>
                         <td colspan="4" class="value-cell" style="text-align:center;">
-                            No data available
+                            {{ __('incident.no_data_available') }}
                         </td>
                     </tr>
                 @endforelse
@@ -423,11 +423,11 @@
         @if (!empty($details['IncidentInvestigationData']['competency_records']))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">7. Competency Records</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_7') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Competency Record</td>
+                    <td class="label-cell">{{ __('incident.competency_record') }}</td>
                     <td class="value-cell" colspan="3">
                         {{ strip_tags($details['IncidentInvestigationData']['competency_records'] ?? '') }}
                     </td>
@@ -438,7 +438,7 @@
             <table class="info-table">
                 <tr>
                     <td colspan="6" class="section-header">
-                        8. Asset Details (Provide the details of all assets involved)
+                        {{ __('incident.inv_sec_8') }}
                     </td>
                 </tr>
 
@@ -454,12 +454,12 @@
                         $details['IncidentInvestigationData']['asset_details'] === 'Y')
 
                     <tr>
-                        <td class="label-cell"><b>Estimated Cost of Damage</b></td>
-                        <td class="label-cell"><b>Operator / Driver / Vessel Master</b></td>
-                        <td class="label-cell"><b>Phone No</b></td>
-                        <td class="label-cell"><b>Owner / Company Name</b></td>
-                        <td class="label-cell"><b>Plate No</b></td>
-                        <td class="label-cell"><b>Description</b></td>
+                        <td class="label-cell"><b>{{ __('incident.est_cost_damage') }}</b></td>
+                        <td class="label-cell"><b>{{ __('incident.operator_driver_master') }}</b></td>
+                        <td class="label-cell"><b>{{ __('incident.phone_no') }}</b></td>
+                        <td class="label-cell"><b>{{ __('incident.owner_company_name') }}</b></td>
+                        <td class="label-cell"><b>{{ __('incident.plate_no') }}</b></td>
+                        <td class="label-cell"><b>{{ __('incident.description') }}</b></td>
                     </tr>
 
                     @forelse ($assetList as $asset)
@@ -474,13 +474,13 @@
                     @empty
                         <tr>
                             <td colspan="6" class="value-cell" style="text-align:center;">
-                                No asset details available
+                                {{ __('incident.no_asset_details') }}
                             </td>
                         </tr>
                     @endforelse
                 @else
                     <tr>
-                        <td colspan="6" class="value-cell">No</td>
+                        <td colspan="6" class="value-cell">{{ __('common.no') }}</td>
                     </tr>
                 @endif
             </table>
@@ -489,15 +489,15 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        9(a). Persons Interviewed – Employee
+                        {{ __('incident.inv_sec_9a') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Employee Name</b></td>
-                    <td class="label-cell"><b>Employee ID</b></td>
-                    <td class="label-cell"><b>Designation</b></td>
-                    <td class="label-cell"><b>Phone Number</b></td>
+                    <td class="label-cell"><b>{{ __('common.emp_name') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.emp_id') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.des') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.ph_num') }}</b></td>
                 </tr>
 
                 @php
@@ -522,7 +522,7 @@
                 @empty
                     <tr>
                         <td colspan="4" class="value-cell" style="text-align:center;">
-                            No data available
+                            {{ __('incident.no_data_available') }}
                         </td>
                     </tr>
                 @endforelse
@@ -532,15 +532,15 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        9(b). Persons Interviewed – Contractor
+                        {{ __('incident.inv_sec_9b') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Contractor Name</b></td>
-                    <td class="label-cell"><b>Designation</b></td>
-                    <td class="label-cell"><b>Phone Number</b></td>
-                    <td class="label-cell"><b>Remarks</b></td>
+                    <td class="label-cell"><b>{{ __('incident.contractor_name') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.des') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.ph_num') }}</b></td>
+                    <td class="label-cell"><b>{{ __('common.remarks') }}</b></td>
                 </tr>
 
                 @php
@@ -565,7 +565,7 @@
                 @empty
                     <tr>
                         <td colspan="4" class="value-cell" style="text-align:center;">
-                            No data available
+                            {{ __('incident.no_data_available') }}
                         </td>
                     </tr>
                 @endforelse
@@ -575,16 +575,16 @@
             <table class="info-table">
                 <tr>
                     <td colspan="5" class="section-header">
-                        10. Sequence of Circumstances (Read-Only View)
+                        {{ __('incident.inv_sec_10') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Step 1</b></td>
-                    <td class="label-cell"><b>Step 2</b></td>
-                    <td class="label-cell"><b>Step 3</b></td>
-                    <td class="label-cell"><b>Step 4</b></td>
-                    <td class="label-cell"><b>Step 5</b></td>
+                    <td class="label-cell"><b>{{ __('incident.step_1') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.step_2') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.step_3') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.step_4') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.step_5') }}</b></td>
                 </tr>
 
                 @php
@@ -612,7 +612,7 @@
                 @empty
                     <tr>
                         <td colspan="5" class="value-cell" style="text-align:center;">
-                            No data available
+                            {{ __('incident.no_data_available') }}
                         </td>
                     </tr>
                 @endforelse
@@ -621,11 +621,11 @@
         @if (!empty($details['IncidentInvestigationData']['immediate_causes']))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">11. Immediate Causes</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_11') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Description</td>
+                    <td class="label-cell">{{ __('incident.description') }}</td>
                     <td class="value-cell" colspan="3">
                         {{ strip_tags($details['IncidentInvestigationData']['immediate_causes'] ?? '') }}
                     </td>
@@ -635,11 +635,11 @@
         @if (!empty($details['IncidentInvestigationData']['possible_root_causes']))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">12. Possible Root Causes</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_12') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Description</td>
+                    <td class="label-cell">{{ __('incident.description') }}</td>
                     <td class="value-cell" colspan="3">
                         {{ strip_tags($details['IncidentInvestigationData']['possible_root_causes'] ?? '') }}
                     </td>
@@ -649,11 +649,11 @@
         @if (!empty($details['IncidentInvestigationData']['contribute_causal_factor']))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">13. Contributing Causal Factors</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_13') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Description</td>
+                    <td class="label-cell">{{ __('incident.description') }}</td>
                     <td class="value-cell" colspan="3">
                         {{ strip_tags($details['IncidentInvestigationData']['contribute_causal_factor'] ?? '') }}
                     </td>
@@ -663,11 +663,11 @@
         @if (!empty($details['rootUpload']->description))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">14. Root Cause Analysis</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_14') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Description</td>
+                    <td class="label-cell">{{ __('incident.description') }}</td>
                     <td class="value-cell" colspan="3">
                         {{ strip_tags($details['rootUpload']->description ?? '') }}
                     </td>
@@ -677,13 +677,13 @@
         @if (!empty($details['IncidentInvestigationData']['hazard_risk_identify']))
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">15. Was the Hazard / Risk Identified?</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_15') }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Was the Hazard / Risk Identified?</td>
+                    <td class="label-cell">{{ __('incident.hazard_risk_identified') }}</td>
                     <td class="value-cell" colspan="3">
-                        {{ $details['IncidentInvestigationData']['hazard_risk_identify'] == 'Y' ? 'Yes' : 'No' }}
+                        {{ $details['IncidentInvestigationData']['hazard_risk_identify'] == 'Y' ? __('common.yes') : __('common.no') }}
                     </td>
                 </tr>
             </table>
@@ -692,15 +692,14 @@
             <table class="info-table">
                 <tr>
                     <td colspan="3" class="section-header">
-                        16. Action Plan (All action to be transferred to "Incident/Accident Tracking and Recording
-                        Register")
+                        {{ __('incident.inv_sec_16') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Corrective / Preventive</b></td>
-                    <td class="label-cell"><b>Responsibility (by whom?)</b></td>
-                    <td class="label-cell"><b>Date by when</b></td>
+                    <td class="label-cell"><b>{{ __('incident.corrective_preventive') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.responsibility_by_whom') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.date_by_when') }}</b></td>
                 </tr>
 
                 @php
@@ -722,7 +721,7 @@
                 @empty
                     <tr>
                         <td colspan="3" class="value-cell" style="text-align:center;">
-                            No data available
+                            {{ __('incident.no_data_available') }}
                         </td>
                     </tr>
                 @endforelse
@@ -732,13 +731,13 @@
             <table class="info-table">
                 <tr>
                     <td colspan="2" class="section-header">
-                        17. Attachments (Witness statement, training record, photo/sketch, division report etc)
+                        {{ __('incident.inv_sec_17') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell"><b>Uploaded File</b></td>
-                    <td class="label-cell"><b>Description</b></td>
+                    <td class="label-cell"><b>{{ __('incident.uploaded_file') }}</b></td>
+                    <td class="label-cell"><b>{{ __('incident.description') }}</b></td>
                 </tr>
 
                 @php
@@ -755,12 +754,12 @@
                             @endphp
 
                             @if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif']))
-                                <img src="{{ asset($filePath) }}" alt="Uploaded Image"
+                                <img src="{{ asset($filePath) }}" alt="{{ __('incident.uploaded_image') }}"
                                     style="max-width:150px; max-height:100px;">
                             @elseif ($ext === 'pdf')
-                                <a href="{{ asset($filePath) }}" target="_blank">View Document</a>
+                                <a href="{{ asset($filePath) }}" target="_blank">{{ __('incident.view_document') }}</a>
                             @else
-                                <span style="color:#999;">Unsupported file</span>
+                                <span style="color:#999;">{{ __('incident.unsupported_file') }}</span>
                             @endif
                         </td>
                         <td class="value-cell">
@@ -770,7 +769,7 @@
                 @empty
                     <tr>
                         <td colspan="2" class="value-cell" style="text-align:center;">
-                            No uploaded files available
+                            {{ __('incident.no_uploaded_files') }}
                         </td>
                     </tr>
                 @endforelse
@@ -780,7 +779,7 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        18. This accident is avoidable?
+                        {{ __('incident.inv_sec_18') }}
                     </td>
                 </tr>
 
@@ -790,11 +789,11 @@
 
                 @if ($involvedAccident === 'Y' || $involvedAccident === 'N')
                     <tr>
-                        <td class="label-cell">This accident is avoidable</td>
+                        <td class="label-cell">{{ __('incident.accident_avoidable') }}</td>
                         <td class="value-cell">
-                            {{ $involvedAccident === 'Y' ? 'Yes' : 'No' }}
+                            {{ $involvedAccident === 'Y' ? __('common.yes') : __('common.no') }}
                         </td>
-                        <td class="label-cell">Description</td>
+                        <td class="label-cell">{{ __('incident.description') }}</td>
                         <td class="value-cell">
                             @if ($involvedAccident === 'Y')
                                 {{ strip_tags($details['IncidentInvestigationData']['accitent_avoidable_des'] ?? '-') }}
@@ -806,7 +805,7 @@
                 @else
                     <tr>
                         <td colspan="4" class="value-cell" style="text-align:center;">
-                            No data selected
+                            {{ __('incident.no_data_selected') }}
                         </td>
                     </tr>
                 @endif
@@ -816,12 +815,12 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        19. Proposed Action / Recommendation
+                        {{ __('incident.inv_sec_19') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Proposed Action / Recommendation</td>
+                    <td class="label-cell">{{ __('incident.proposed_action') }}</td>
                     <td class="value-cell" colspan="3">
                         {{ strip_tags($details['IncidentInvestigationData']['invest_proposed_action'] ?? '') }}
                     </td>
@@ -831,28 +830,28 @@
         @if (!empty($review_data) && count($review_data) > 0)
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">Reviewed Log Details</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_reviewed_log') }}</td>
                 </tr>
 
                 @foreach ($review_data as $data)
                     <tr>
-                        <td class="label-cell">Name</td>
+                        <td class="label-cell">{{ __('incident.name') }}</td>
                         <td class="value-cell">
                             {{ getUserName($data->approver_log_id) ?? 'N/A' }}
                         </td>
-                        <td class="label-cell">Reviewed Date & Time</td>
+                        <td class="label-cell">{{ __('incident.reviewed_date_time') }}</td>
                         <td class="value-cell">
                             {{ Displaydatetimeformat($data->approval_date_time) }}
                         </td>
                     </tr>
                     <tr>
-                        <td class="label-cell">Remark</td>
+                        <td class="label-cell">{{ __('incident.remark') }}</td>
                         <td class="value-cell">
                             {{ $data->app_description }}
                         </td>
-                        <td class="label-cell">Review Status</td>
+                        <td class="label-cell">{{ __('incident.review_status') }}</td>
                         <td class="value-cell">
-                            {{ $data->approval_type_id == 1 ? 'Approval' : ($data->approval_type_id == 2 ? 'Reject' : 'Pending') }}
+                            {{ $data->approval_type_id == 1 ? __('incident.approval') : ($data->approval_type_id == 2 ? __('incident.reject') : __('incident.pending')) }}
                         </td>
                     </tr>
                 @endforeach
@@ -861,28 +860,28 @@
         @if (!empty($verified_data) && count($verified_data) > 0)
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">Verified Log Details</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_verified_log') }}</td>
                 </tr>
 
                 @foreach ($verified_data as $data)
                     <tr>
-                        <td class="label-cell">Name</td>
+                        <td class="label-cell">{{ __('incident.name') }}</td>
                         <td class="value-cell">
                             {{ getUserName($data->approver_log_id) ?? 'N/A' }}
                         </td>
-                        <td class="label-cell">Verified Date & Time</td>
+                        <td class="label-cell">{{ __('incident.verified_date_time') }}</td>
                         <td class="value-cell">
                             {{ Displaydatetimeformat($data->approval_date_time) }}
                         </td>
                     </tr>
                     <tr>
-                        <td class="label-cell">Remark</td>
+                        <td class="label-cell">{{ __('incident.remark') }}</td>
                         <td class="value-cell">
                             {{ $data->app_description }}
                         </td>
-                        <td class="label-cell">Verify Status</td>
+                        <td class="label-cell">{{ __('incident.verify_status') }}</td>
                         <td class="value-cell">
-                            {{ $data->approval_type_id == 3 ? 'Approval' : ($data->approval_type_id == 4 ? 'Reject' : 'Pending') }}
+                            {{ $data->approval_type_id == 3 ? __('incident.approval') : ($data->approval_type_id == 4 ? __('incident.reject') : __('incident.pending')) }}
                         </td>
                     </tr>
                 @endforeach
@@ -891,28 +890,28 @@
         @if (!empty($approved_data) && count($approved_data) > 0)
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">Approved Log Details</td>
+                    <td colspan="4" class="section-header">{{ __('incident.inv_sec_approved_log') }}</td>
                 </tr>
 
                 @foreach ($approved_data as $data)
                     <tr>
-                        <td class="label-cell">Name</td>
+                        <td class="label-cell">{{ __('incident.name') }}</td>
                         <td class="value-cell">
                             {{ getUserName($data->approver_log_id) ?? 'N/A' }}
                         </td>
-                        <td class="label-cell">Approved Date & Time</td>
+                        <td class="label-cell">{{ __('incident.approved_date_time') }}</td>
                         <td class="value-cell">
                             {{ Displaydatetimeformat($data->approval_date_time) }}
                         </td>
                     </tr>
                     <tr>
-                        <td class="label-cell">Remark</td>
+                        <td class="label-cell">{{ __('incident.remark') }}</td>
                         <td class="value-cell">
                             {{ $data->app_description }}
                         </td>
-                        <td class="label-cell">Approve Status</td>
+                        <td class="label-cell">{{ __('incident.approve_status') }}</td>
                         <td class="value-cell">
-                            {{ $data->approval_type_id == 5 ? 'Approval' : ($data->approval_type_id == 6 ? 'Reject' : 'Pending') }}
+                            {{ $data->approval_type_id == 5 ? __('incident.approval') : ($data->approval_type_id == 6 ? __('incident.reject') : __('incident.pending')) }}
                         </td>
                     </tr>
                 @endforeach
