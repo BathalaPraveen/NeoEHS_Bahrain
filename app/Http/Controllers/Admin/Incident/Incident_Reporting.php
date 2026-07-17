@@ -527,14 +527,9 @@ class Incident_Reporting extends Controller
                 'Attachments' => $Attachments,
                 'pagetitle' => __('incident.incident_report'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('admin.incident.reporting.exportpdf', $data);
             $html = $view->render();
@@ -624,14 +619,9 @@ class Incident_Reporting extends Controller
                 'content' => $allData,
                 'pagetitle' =>  __("incident.inc_reporting_details"),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;

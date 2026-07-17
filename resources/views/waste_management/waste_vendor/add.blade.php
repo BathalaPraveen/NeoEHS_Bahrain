@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Vendor Add')
+@section('title', __('waste_management.vendor_add_title'))
 @section('pageurl', admin_url('waste_vendor/list'))
 @section('content')
     <style>
@@ -27,9 +27,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Waste Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Sub Catergory</li>
-                            <li class="breadcrumb-item active" aria-current="page">Sub Catergory Add</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.waste_management_title') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.sub_category') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.sub_category_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -43,7 +43,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Vendor</h5>
+                                            <h5 class="card-title">{{ __('waste_management.vendor_add_title') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('waste_vendor/list') }}"></x-button-back>
@@ -59,11 +59,10 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;" id="card-header-box">Reporter
-                                                        Details</label>
+                                                        style="color:white; font-size:18px;" id="card-header-box">{{ __('waste_management.reporter_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Reporter Name</label>
+                                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
                                                             <input type="text" readonly name="obs_reporter"
                                                                 id='obs_reporter' class="form-control"
                                                                 value="{{ $username }}">
@@ -82,7 +81,7 @@
                                                         value={{ $Desig_id }}>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Reported Date and Time</label>
+                                                            <label class="form-label">{{ __('common.reported_date_time') }}</label>
                                                             <input type="text" readonly name="atar_report_datetime"
                                                                 id='obs_reporter' class="form-control"
                                                                 value="{{ DisplayDatetimeformat($currentDateTime) }}">
@@ -93,8 +92,7 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style=" color:white; font-size:18px;" id="card-header-box">Operating
-                                                        Management Details</label>
+                                                        style=" color:white; font-size:18px;" id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label
@@ -157,22 +155,22 @@
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                     <label for="" class="fw-bold p-2  bg-primary"
                                                         style="color:white; font-size:18px;" id="card-header-box">
-                                                        Vendor Details
+                                                        {{ __('waste_management.vendor_details') }}
                                                     </label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Vendor Name</label>
+                                                            <label class="form-label require">{{ __('waste_management.vendor_name_label') }}</label>
                                                             <input type="text" class="form-control" id="vendorName"
-                                                                name="vendor_name" placeholder="Enter Vendor Name"
+                                                                name="vendor_name" placeholder="{{ __('waste_management.enter_vendor_name') }}"
                                                                 required>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Vendor Category</label>
+                                                            <label class="form-label require">{{ __('waste_management.vendor_category') }}</label>
                                                             <select name="main_category_id" id="mainCategory"
                                                                 class="form-control select2" style="width: 100%">
-                                                                <option value="">Choose Category</option>
+                                                                <option value="">{{ __('waste_management.choose_category') }}</option>
                                                                 @foreach ($mainCategories as $category)
                                                                     <option value="{{ $category->was_main_cat_id }}">
                                                                         {{ $category->was_main_cat_name }}</option>
@@ -183,46 +181,45 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="contactPerson" class="form-label">Contact
-                                                            Person</label>
+                                                        <label for="contactPerson" class="form-label">{{ __('waste_management.contact_person') }}</label>
                                                         <input type="text" class="form-control" id="contactPerson"
-                                                            name="contact_person" placeholder="Enter Contact Person">
+                                                            name="contact_person" placeholder="{{ __('waste_management.enter_contact_person') }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="telephone" class="form-label">Telephone Number</label>
+                                                        <label for="telephone" class="form-label">{{ __('waste_management.telephone_number') }}</label>
                                                         <input type="tel" pattern="\d{10}" maxlength="10"
                                                             class="form-control" id="telephone" name="telephone"
-                                                            placeholder="Enter 10-digit phone number">
+                                                            placeholder="{{ __('waste_management.enter_phone_10digit') }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="address1" class="form-label">Address 1</label>
+                                                        <label for="address1" class="form-label">{{ __('waste_management.address_1') }}</label>
                                                         <input type="text" class="form-control" id="address1"
-                                                            name="address_1" placeholder="Enter Address 1">
+                                                            name="address_1" placeholder="{{ __('waste_management.enter_address_1') }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="address2" class="form-label">Address 2</label>
+                                                        <label for="address2" class="form-label">{{ __('waste_management.address_2') }}</label>
                                                         <input type="text" class="form-control" id="address2"
-                                                            name="address_2" placeholder="Enter Address 2">
+                                                            name="address_2" placeholder="{{ __('waste_management.enter_address_2') }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="city" class="form-label">City</label>
+                                                        <label for="city" class="form-label">{{ __('waste_management.city') }}</label>
                                                         <input type="text" class="form-control" id="city"
-                                                            name="city" placeholder="Enter City">
+                                                            name="city" placeholder="{{ __('waste_management.enter_city') }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="state" class="form-label">State</label>
+                                                        <label for="state" class="form-label">{{ __('waste_management.state') }}</label>
                                                         <input type="text" class="form-control" id="state"
-                                                            name="state" placeholder="Enter State">
+                                                            name="state" placeholder="{{ __('waste_management.enter_state') }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="country" class="form-label">Country</label>
+                                                        <label for="country" class="form-label">{{ __('waste_management.country') }}</label>
                                                         <input type="text" class="form-control" id="country"
-                                                            name="country" placeholder="Enter Country">
+                                                            name="country" placeholder="{{ __('waste_management.enter_country') }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="zipcode" class="form-label">Zipcode</label>
+                                                        <label for="zipcode" class="form-label">{{ __('waste_management.zipcode') }}</label>
                                                         <input type="text" class="form-control" id="zipcode"
-                                                            name="zipcode" placeholder="Enter ZipCode">
+                                                            name="zipcode" placeholder="{{ __('waste_management.enter_zipcode') }}">
                                                     </div>
                                                 </div>
                                             </div>
@@ -261,7 +258,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -270,11 +267,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -286,7 +283,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -294,11 +291,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -311,7 +308,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -320,11 +317,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -364,24 +361,24 @@
         },
         messages: {
             cont_company: {
-                required: "Company Name is Required"
+                required: "{{ __('waste_management.company_name_required') }}"
             },
             cont_location: {
-                required: "Location Name is Required"
+                required: "{{ __('waste_management.location_name_required') }}"
             },
             cont_unit: {
-                required: "Unit Name is Required"
+                required: "{{ __('waste_management.unit_name_required') }}"
             },
             cont_dept: {
-                required: "Department Name is Required"
+                required: "{{ __('waste_management.department_name_required') }}"
             },
             vendor_name: {
-                required: "Vendor Name is Required",
-                minlength: "Vendor Name must be at least 3 characters",
-                maxlength: "Vendor Name must not exceed 25 characters"
+                required: "{{ __('waste_management.vendor_name_required') }}",
+                minlength: "{{ __('waste_management.vendor_name_min') }}",
+                maxlength: "{{ __('waste_management.vendor_name_max') }}"
             },
             main_category_id: {  
-                required: "Vendor Category is Required"
+                required: "{{ __('waste_management.vendor_category_required') }}"
             }
         },
         errorElement: 'span',
