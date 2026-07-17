@@ -31,7 +31,7 @@ class ManageDocumentEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ('New Document has been created, details are as follows :'),
+            subject: __('document.manage_document_email_subject'),
         );
     }
 

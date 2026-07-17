@@ -31,9 +31,8 @@ class LegalComplianceApproval extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         $subject = ($this->details['atar_app_status'] == 3)
-            ? '"Approved" the action item and "Closed" the Legal Compliance, details are as follows:
-'
-            : '"Rejected" the action item :';
+            ? __('legal.action_item_approved_closed_subject')
+            : __('legal.action_item_rejected_subject');
 
         return new Envelope(subject: $subject);
     }

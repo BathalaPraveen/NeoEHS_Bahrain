@@ -16,33 +16,33 @@
                     <tr>
                         <td colspan="4" align="center"
                             style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Schedule Approval Details</b>
+                            <b>{{ __('machinery.schedule_approval_details') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approved By</b>
+                            <b>{{ __('machinery.approved_by') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ $details['so_name'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approved Date and Time</b>
+                            <b>{{ __('machinery.approved_date_time') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             Displaydatetimeformat($details['datetime']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Remarks</b>
+                            <b>{{ __('common.remarks') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             $details['approve_des'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Scheduled By</b>
+                            <b>{{ __('machinery.scheduled_by') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             getUsername($details['scheduled_by']) }}</td>
@@ -53,4 +53,3 @@
     </tr>
 </table>
 @stop
-

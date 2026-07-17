@@ -327,5 +327,8 @@ return [
     'irrelevant' => 'Irrelevant',
     'waiting_for_approval' => 'Waiting For Approval',
     'rejected_approver' => 'Rejected - Approver',
+    
+// g
+    'status_req' => 'Status is required.',
 
 ];

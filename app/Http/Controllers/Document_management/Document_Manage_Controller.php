@@ -83,20 +83,20 @@ class Document_Manage_Controller extends Controller
                             $role = $user->role;
                             $btn = '';
                             if (CheckUserPermission('view') && $row->document_appr_status !=3) {
-                                $btn .= ' <a href="' . admin_url('manage_document/view/' . encryptId($row->document_auto_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('manage_document/view/' . encryptId($row->document_auto_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('edit') && ($role == ROLE_SUPERADMIN || $role == ROLE_ADMIN) && $row->document_appr_status !=2 && $row->document_appr_status !=1) {
-                                $btn .= '<a href="' . admin_url('manage_document/edit/' . encryptId($row->document_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('manage_document/edit/' . encryptId($row->document_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete') && ($role == ROLE_SUPERADMIN || $role == ROLE_ADMIN)){
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->document_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->document_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= ' <a href="' . admin_url('manage_document/pdf/' . encryptId($row->document_auto_id)) . '" class="" title="PDF">
+                                $btn .= ' <a href="' . admin_url('manage_document/pdf/' . encryptId($row->document_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
@@ -110,7 +110,7 @@ class Document_Manage_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -192,10 +192,10 @@ class Document_Manage_Controller extends Controller
                 'cont_dept' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
+                'cont_company.required' => __('administration.compname_req'),
+                'cont_location.required' => __('administration.location_name_req'),
+                'cont_unit.required' => __('administration.unitname_req'),
+                'cont_dept.required' => __('administration.department_name_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -221,7 +221,7 @@ class Document_Manage_Controller extends Controller
                         }
                     }
                     if (!$files) {
-                        throw new Exception("No images uploaded.");
+                        throw new Exception(__('common.image_upload_required'));
                     }
                 }
                 $document_type = $this->document_type->find($id->document_doc_type);
@@ -244,7 +244,7 @@ class Document_Manage_Controller extends Controller
                     Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
                     // Notification
                     $notfid = $id['document_auto_id'];
-                    $message = 'New Document has been created';
+                    $message = __('document.new_document_created');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -252,9 +252,7 @@ class Document_Manage_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(value: array(
                             'title' => $message,
-                            'message' => getUsername($details['document_reporter_id']) . ' has created a New Document on ' . displaydateformat($details['created_at']) . ' and
-                            Reported Date & Time' .
-                                Displaydatetimeformat($details['document_report_datetime']),
+                            'message' => getUsername($details['document_reporter_id']) . __('document.has_created_new_document') . displaydateformat($details['created_at']) . __('document.and_reported_date_time') . Displaydatetimeformat($details['document_report_datetime']),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -265,15 +263,15 @@ class Document_Manage_Controller extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('manage_document/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('manage_document/list'));
         }
     }
@@ -319,10 +317,10 @@ class Document_Manage_Controller extends Controller
                 'cont_dept' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
+                'cont_company.required' => __('administration.compname_req'),
+                'cont_location.required' => __('administration.location_name_req'),
+                'cont_unit.required' => __('administration.unitname_req'),
+                'cont_dept.required' => __('administration.department_name_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -369,7 +367,7 @@ class Document_Manage_Controller extends Controller
                 // dd($officer_email);
                 Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
                 $notfid = $id;
-                $message = 'Document has been updated';
+                $message = __('document.document_has_been_updated');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -377,9 +375,7 @@ class Document_Manage_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['document_reporter_id']) . ' has created a New Document on ' . displaydateformat($details['updated_at']) . ' and
-                            Reported Date & Time' .
-                            Displaydatetimeformat($details['document_report_datetime']),
+                        'message' => getUsername($details['document_reporter_id']) . __('document.has_created_new_document') . displaydateformat($details['updated_at']) . __('document.and_reported_date_time') . Displaydatetimeformat($details['document_report_datetime']),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -390,12 +386,12 @@ class Document_Manage_Controller extends Controller
                 );
                 notificationSave($notificationData);
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('manage_document/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong. Please try again later.');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('manage_document/list'));
         }
     }
@@ -426,9 +422,9 @@ class Document_Manage_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->manage_document->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Manage Document deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('document.document_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -436,16 +432,16 @@ class Document_Manage_Controller extends Controller
         try {
             $allData = $this->manage_document->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Manage Document ID',
-                'Document Type',
-                'Document Name',
-                'Reporter Name',
-                'Reported Date & Time',
-                'Document Status',
+                __('document.manage_document_id'),
+                __('document.document_type'),
+                __('document.document_name'),
+                __('document.reporter_name'),
+                __('common.reported_date_time'),
+                __('document.document_status'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -459,10 +455,13 @@ class Document_Manage_Controller extends Controller
                 $export[] =  Displaydatetimeformat($data->document_report_datetime);
                 $export[] =  strip_tags(getDocStatus($data->document_appr_status));
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Manage document.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('document.manage_document') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -476,37 +475,41 @@ class Document_Manage_Controller extends Controller
         try {
             $allData = $this->manage_document->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Manage Document ID',
-                'Document Type',
-                'Document Name',
-                'Reporter Name',
-                'Reported Date & Time',
-                'Document Status',
+                __('document.manage_document_id'),
+                __('document.document_type'),
+                __('document.document_name'),
+                __('document.reporter_name'),
+                __('common.reported_date_time'),
+                __('document.document_status'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Manage Document Details",
+                'pagetitle' => __('document.manage_document_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+             $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $view = view('document_management.manage_document.pdf', $data);
             $html = $view->render();
+             if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-            $filename = "Manage_document.pdf";
+            $filename = __('document.manage_document') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -522,8 +525,8 @@ class Document_Manage_Controller extends Controller
                 'document_appr_status' => 'required',
             ];
             $messages = [
-                'doc_appr_desc.required' => 'Description is required.',
-                'document_appr_status.required' => 'Status is required.',
+                'doc_appr_desc.required' => __('administration.description_req'),
+                'document_appr_status.required' => __('common.status_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -555,11 +558,11 @@ class Document_Manage_Controller extends Controller
                 $notfid = $id;
                 if ($details['document_appr_status'] == 2) {
                        $assignedUsers = array($details['document_reporter_id']);
-                    $message = 'Document Management has been "Approved" and "Closed" the Document';
+                    $message = __('document.document_approved_closed');
                        $webLink = admin_url('manage_document/view/' . encryptId($notfid));
                 } else {
                      $assignedUsers = array($details['document_reporter_id']);
-                    $message = 'Document Management has been "Rejected"';
+                    $message = __('document.document_rejected');
                       $webLink = admin_url('manage_document/edit/' . encryptId($notfid));
                 }
                 $officer_email = getUseremail($assignedUsers);
@@ -582,15 +585,15 @@ class Document_Manage_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('manage_document/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('manage_document/list'));
         }
     }
@@ -609,21 +612,25 @@ class Document_Manage_Controller extends Controller
                 'document_type' => $document_type,
                 'image' => $image,
                 'actionimage' => $actionimage,
-                'pagetitle' => "Document Report",
+                'pagetitle' => __('document.document_report'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+             $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('document_management.manage_document.docmanage_pdf', $data);
             $html = $view->render();
+             if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-            $filename = "manage_document.pdf";
+            $filename = __('document.manage_document') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

@@ -64,7 +64,7 @@ class Document_Assign_Controller extends Controller
                             $today = date('Y-m-d');
                             $stat  = $row->doc_assign_app_status;
                             if (!empty($row->doc_assign_end_date) && strtotime($row->doc_assign_end_date) < strtotime($today) && $stat == '1') {
-                                return "<label class='btn btn-xs btn-danger'>Expired</label>";
+                                return "<label class='btn btn-xs btn-danger'>" . __('document.expired') . "</label>";
                             } else {
                                 return $row->status_text;
                             }
@@ -76,20 +76,20 @@ class Document_Assign_Controller extends Controller
                             $role = $user->role;
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                            $btn .= ' <a href="' . admin_url('assign_document/view/' . encryptId($row->doc_assign_auto_id)) . '" class="" title="View">
+                            $btn .= ' <a href="' . admin_url('assign_document/view/' . encryptId($row->doc_assign_auto_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('edit') && ($role == ROLE_SUPERADMIN || $role == ROLE_ADMIN)){
-                            $btn .= '<a href="' . admin_url('assign_document/edit/' . encryptId($row->doc_assign_auto_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                            $btn .= '<a href="' . admin_url('assign_document/edit/' . encryptId($row->doc_assign_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete') && ($role == ROLE_SUPERADMIN || $role == ROLE_ADMIN)){
-                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->doc_assign_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->doc_assign_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
                             // if (CheckUserPermission('pdf') ) {
-                            $btn .= ' <a href="' . admin_url('assign_document/pdf/' . encryptId($row->doc_assign_auto_id)) . '" class="" title="PDF">
+                            $btn .= ' <a href="' . admin_url('assign_document/pdf/' . encryptId($row->doc_assign_auto_id)) . '" class="" title="' . __('common.pdf') . '">
                                 <i class="fas fa-file-pdf"></i>
                                 </a>';
                             // }
@@ -103,7 +103,7 @@ class Document_Assign_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -190,10 +190,10 @@ class Document_Assign_Controller extends Controller
                 'cont_dept' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
+                'cont_company.required' => __('administration.compname_req'),
+                'cont_location.required' => __('administration.location_name_req'),
+                'cont_unit.required' => __('administration.unitname_req'),
+                'cont_dept.required' => __('administration.department_name_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -206,7 +206,7 @@ class Document_Assign_Controller extends Controller
                 // $employee = $this->employee->find($id->doc_assign_emp_id);
                 if ($request->action_type != 0) {
                     $details = [
-                        'doc_assign_id' => $id->doc_assign_id,//DOC-ASSINU0007
+                        'doc_assign_id' => $id->doc_assign_id,
                         'doc_assign_comp_id' => $id->doc_assign_comp_id,
                         'doc_assign_plant_id' => $id->doc_assign_plant_id,
                         'doc_assign_spec_loc_id' => $id->doc_assign_spec_loc_id,
@@ -221,7 +221,7 @@ class Document_Assign_Controller extends Controller
                     $officer_email = getUseremail([$details['doc_assign_reporter_id'], $details['doc_assign_emp_id']]);
                     Mail::to($officer_email)->queue(new AssignDocumentEmail($details));
                     $notfid = $id['doc_assign_docname_id'];
-                    $message = 'Document has been Assigned';
+                    $message = __('document.document_has_been_assigned');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = array(
                         'notification_type' => 1,
@@ -229,8 +229,7 @@ class Document_Assign_Controller extends Controller
                         'notification_message' => $message,
                         'mobile_notification' => json_encode(array(
                             'title' => $message,
-                            'message' => getUsername($details['doc_assign_reporter_id']) . ' has been assigned a Document to ' . getUsername($details['doc_assign_emp_id']) . ' Start Date
-                            ' . Displaydateformat($details['doc_assign_start_date']) . ' to End Date ' . Displaydateformat($details['doc_assign_end_date']),
+                            'message' => getUsername($details['doc_assign_reporter_id']) . __('document.has_been_assigned_document_to') . getUsername($details['doc_assign_emp_id']) . __('document.start_date') . Displaydateformat($details['doc_assign_start_date']) . __('document.to_end_date') . Displaydateformat($details['doc_assign_end_date']),
                             'icon' => $img,
                             'module' => 1,
                             'style' => 'font-size: 1rem;'
@@ -239,18 +238,17 @@ class Document_Assign_Controller extends Controller
                         'assigned_user' => implode(',', [ $details['doc_assign_emp_id']]),
                         'created_by' => Auth::id(),
                     );
-                    // dd($notificationData);
                     notificationSave($notificationData);
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('assign_document/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('assign_document/list'));
         }
     }
@@ -263,9 +261,7 @@ class Document_Assign_Controller extends Controller
             $id = decryptId($request->doc_assign_auto_id);
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
             $docassignData = $this->assign_document->find($id);
-            // dd($docassignData);
             $selectedEmployee = explode(',', $docassignData->doc_assign_emp_id);
-            // dd($selectedEmployee);
             $unitName = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
             $document_type  = $this->document_type->select('doc_document_id', 'doc_document_type')->where('doc_document_status', '1')->get();
             $manage_document  = $this->manage_document->select('document_auto_id', 'document_doc_name')->where('document_appr_status', '2')->get();
@@ -296,7 +292,6 @@ class Document_Assign_Controller extends Controller
     public function Update(Request $request)
     {
         try {
-            // dd( $request);
             $id = decryptId($request->id);
             $employees = $request->employee ?? [];
             $rules = [
@@ -306,10 +301,10 @@ class Document_Assign_Controller extends Controller
                 'cont_dept' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
+                'cont_company.required' => __('administration.compname_req'),
+                'cont_location.required' => __('administration.location_name_req'),
+                'cont_unit.required' => __('administration.unitname_req'),
+                'cont_dept.required' => __('administration.department_name_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -336,18 +331,18 @@ class Document_Assign_Controller extends Controller
                 Mail::to($officer_email)->queue(new AssignDocUpdateEmail($details));
                 // Notification
                 $notfid = $id;
-                $message = 'Assign Document has been updated';
+                $message = __('document.assign_document_has_been_updated');
                 $img = asset('assets/images/notifcation.png');
                 foreach ($employees as $empId) {
                     $notificationData = array(
                         'notification_type' => 1,
                         'module_type' => 4,
-                        'notification_message' => 'Assign Document has been updated',
+                        'notification_message' => __('document.assign_document_has_been_updated'),
                         'mobile_notification' => json_encode([
-                            'title' => 'Assign Document Updated',
-                            'message' => getUsername(Auth::id()) . ' has updated a Document on ' 
+                            'title' => __('document.assign_document_updated'),
+                            'message' => getUsername(Auth::id()) . __('document.has_updated_document_on') 
                                 . displaydateformat($details['updated_at']) .
-                                ' Reported Date & Time ' .
+                                __('document.reported_date_time') .
                                 Displaydatetimeformat($details['doc_assign_report_datetime']),
                             'icon' => asset('assets/images/notifcation.png'),
                             'module' => 1,
@@ -360,12 +355,12 @@ class Document_Assign_Controller extends Controller
                     notificationSave($notificationData);
                 }
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('assign_document/list'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong. Please try again later.');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('assign_document/list'));
         }
     }
@@ -395,9 +390,9 @@ class Document_Assign_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->assign_document->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Assign Document deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('document.assign_document_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -405,18 +400,18 @@ class Document_Assign_Controller extends Controller
         try {
             $allData = $this->assign_document->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
-                 __("common.sno"),
-                'Document Assign ID',
+                __("common.sno"),
+                __('document.document_assign_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Reporter Name',
-                'Reported Date & Time',
-                'Document Status',
+                __('document.reporter_name'),
+                __('common.reported_date_time'),
+                __('document.document_status'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -432,15 +427,18 @@ class Document_Assign_Controller extends Controller
                 $export[] =  $data->emp_name;
                 $export[] =  Displaydatetimeformat($data->doc_assign_report_datetime);
                 if (strtotime($data->doc_assign_end_date) < strtotime($today) && $data->doc_assign_app_status == '1') {
-                    $export[] = "Expired";
+                    $export[] = __("document.expired");
                 } else {
                     $export[] = strip_tags(getAssStatus($data->doc_assign_app_status));
                 }
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Assign Document.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('document.document_assign') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -454,38 +452,42 @@ class Document_Assign_Controller extends Controller
         try {
             $allData = $this->assign_document->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
-               __("common.sno"),
-                'Document Assign ID',
+                __("common.sno"),
+                __('document.document_assign_id'),
                 __("common.company_name"),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Reporter Name',
-                'Reported Date & Time',
-                'Document Status',
+                __('document.reporter_name'),
+                __('common.reported_date_time'),
+                __('document.document_status'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Assign Document Details",
+                'pagetitle' => __('document.assign_document_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+             $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('document_management.assign_document.pdf', $data);
             $html = $view->render();
+             if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-            $filename = "Assign_Document.pdf";
+            $filename = __('document.document_assign') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -505,22 +507,26 @@ class Document_Assign_Controller extends Controller
                 'document_type' => $document_type->doc_document_type ?? '',
                 'document_name' => $document_name->document_doc_name ?? '',
                 'employees' => $employees,
-                'pagetitle' => "Assign Document Report",
+                'pagetitle' => __('document.assign_document_report'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+             $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $view = view('document_management.assign_document.assigndoc_pdf', $data);
             $html = $view->render();
+             if (app()->getLocale() != 'ar') {
+                $mpdf->autoScriptToLang = true;
+                $mpdf->autoLangToFont = true;
+            }
             $mpdf->WriteHTML($html);
-            $filename = "assigndoc.pdf";
+            $filename = __('document.document_assign') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

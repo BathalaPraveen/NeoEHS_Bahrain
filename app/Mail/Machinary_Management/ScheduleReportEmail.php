@@ -31,9 +31,8 @@ class ScheduleReportEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         $subject = ($this->details['UpdateorCreate'] == 1)
-            ? 'Assigned Engineer has been Listed The Spare Parts, details are as follows :
-'
-            : 'Assigned Engineer has been Updated The Spare Parts, details are as follows :';
+            ? __('machinery.spare_parts_listed_email_subject')
+            : __('machinery.spare_parts_updated_email_subject');
 
         return new Envelope(subject: $subject);
     }
